@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,13 +24,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -64,7 +71,7 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a lecture des infos sur le 1er maillage"); 
     return -1;
   }
-  printf("Maillage de nom %s et de dimension %d \n",maa,mdim);
+  printf("Maillage de nom %s et de dimension "IFORMAT" \n",maa,mdim);
 
 
   /* Lecture du nombre de arretes */
@@ -72,7 +79,7 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a la lecture du nombre de arrete ");
     return -1;
   }
-  printf("Nombre d'arretes : %d \n",narr);
+  printf("Nombre d'arretes : "IFORMAT" \n",narr);
 
   /* Allocations memoires */
 

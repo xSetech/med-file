@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -22,28 +22,31 @@
 med_err
 MEDelementsEcr(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_switch mode_switch,
 	       char *nom,med_booleen inom,med_int *num,med_booleen inum,
-	       med_int *fam,med_int nele,med_entite_maillage typ_ent, 
+	       med_int *fam,med_int nele,med_entite_maillage type_ent, 
 	       med_geometrie_element typ_geo,med_connectivite typ_conn)
 {
   med_err ret;
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
 
   /* Ecriture de la connectivite */
-  if ((ret = MEDconnEcr(fid,maa,mdim,connectivite,mode_switch,nele,typ_ent,typ_geo,
+  if ((ret = MEDconnEcr(fid,maa,mdim,connectivite,mode_switch,nele,_type_ent,typ_geo,
 			typ_conn)) < 0)
     return -1;
 
   /* Ecriture des noms */
   if (inom == MED_VRAI)
-    if ((ret = MEDnomEcr(fid,maa,nom,nele,typ_ent,typ_geo)) < 0)
+    if ((ret = MEDnomEcr(fid,maa,nom,nele,_type_ent,typ_geo)) < 0)
       return -1;
 
   /* Ecriture des numeros */
   if (inum == MED_VRAI)
-    if ((ret = MEDnumEcr(fid,maa,num,nele,typ_ent,typ_geo)) < 0)
+    if ((ret = MEDnumEcr(fid,maa,num,nele,_type_ent,typ_geo)) < 0)
       return -1;
 
   /* Ecriture des numeros de familles */
-  if ((ret = MEDfamEcr(fid,maa,fam,nele,typ_ent,typ_geo)) < 0)
+  if ((ret = MEDfamEcr(fid,maa,fam,nele,_type_ent,typ_geo)) < 0)
     return -1;
 
   return 0;

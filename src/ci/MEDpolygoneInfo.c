@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -34,6 +34,9 @@ MEDpolygoneInfo(med_idt fid, char *maa, med_entite_maillage type_ent, med_connec
   char nom_geo[MED_TAILLE_NOM_ENTITE+1];
   char nom_dataset[MED_TAILLE_NOM_ENTITE+1];
   med_int res = 0;
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
    */
@@ -50,7 +53,7 @@ MEDpolygoneInfo(med_idt fid, char *maa, med_entite_maillage type_ent, med_connec
   /*
    * Acces au groupe HDF des entites (MAILLE | FACE)
    */
-  if ((ret = _MEDnomEntite(nom_ent,type_ent)) < 0)
+  if ((ret = _MEDnomEntite(nom_ent,_type_ent)) < 0)
     return -1;
   if ((entid = _MEDdatagroupOuvrir(maaid,nom_ent)) < 0)
     return -1;

@@ -109,3 +109,8 @@ MEDunvLire.c\
 MEDversionConforme.c\
 MEDversionDonner.c\
 MEDversionLire.c
+
+libci_la_SOURCES += MEDchampEcr231.c MEDchampEcr232.c MEDchampEcr233.c \
+	MEDjointCr231.c MEDjointCr232.c \
+	MEDfamCr231.c MEDfamCr232.c 
+

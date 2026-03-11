@@ -1,13 +1,21 @@
+#!/bin/sh
 file=test1
-./${file} > /dev/null 2>&1 && ${H5DUMP} ${file}.med > ${file}.dump  && ( \
+test "x${CPYMED}" = "xyes" && ${CP} ${SRCDIR}/test.med.ref ${BUILDDIR}/${file}.med && chmod 644 ${BUILDDIR}/${file}.med
+output=/dev/null && test "x${OUTPUT}" = "xyes" && output=${file}.out
+${CHECKER} ${EXECDIR}/${file} > ${output} 2>&1 && ${H5DUMP} ${BUILDDIR}/${file}.med > ${BUILDDIR}/${file}.dump && ( \
 sed -e 's/DATATYPE  H5T_STD_I32BE//g' -e 's/DATATYPE  H5T_STD_I32LE//g'	 \
     -e 's/DATATYPE  H5T_STD_I64BE//g' -e 's/DATATYPE  H5T_STD_I64LE//g'  \
     -e 's/DATATYPE  H5T_IEEE_F64BE//g' -e 's/DATATYPE  H5T_IEEE_F64LE//g'  \
-	${file}.dump > ${file}.dump.tmp && \
+    -e 's/HDF5.*{//g' \
+${BUILDDIR}/${file}.dump > ${BUILDDIR}/${file}.dump.tmp && \
 sed -e 's/DATATYPE  H5T_STD_I32BE//g' -e 's/DATATYPE  H5T_STD_I32LE//g'	 \
     -e 's/DATATYPE  H5T_STD_I64BE//g' -e 's/DATATYPE  H5T_STD_I64LE//g'  \
     -e 's/DATATYPE  H5T_IEEE_F64BE//g' -e 's/DATATYPE  H5T_IEEE_F64LE//g'  \
-	 ${SRCDIR}/dumps.ref/${file}.dump > ${file}.dump.ref && \
-diff ${file}.dump.ref ${file}.dump.tmp && \
-rm -f ${file}.dump.tmp && rm -f ${file}.dump.ref )
+    -e 's/HDF5.*{//g' \
+${SRCDIR}/dumps.ref/${file}.dump > ${BUILDDIR}/${file}.dump.ref && \
+diff ${BUILDDIR}/${file}.dump.ref ${BUILDDIR}/${file}.dump.tmp && \
+rm -f ${BUILDDIR}/${file}.dump.tmp && rm -f ${BUILDDIR}/${file}.dump.ref )
 
+
+
+#${EXECDIR}/dump.sh `basename $0 | sed 's/\.sh//g' `

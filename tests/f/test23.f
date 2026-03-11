@@ -1,5 +1,5 @@
 C*************************************************************************
-C COPYRIGHT (C) 1999 - 2003  EDF R&D
+C COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -44,7 +44,7 @@ C
 	data maa /"maa1"/
 
 C       ** Creation du fichier test23.med                   **
- 	call efouvr(fid,'test23.med',MED_CREATION, cret)
+ 	call efouvr(fid,'test23.med',MED_LECTURE_ECRITURE, cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du fichier'

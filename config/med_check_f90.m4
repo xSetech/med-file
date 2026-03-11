@@ -17,6 +17,8 @@ then
 
     ## Looking for "$f90prog" presence 
     AC_PROG_FC([$f90prog],[Fortran 90])
+    AC_FC_LIBRARY_LDFLAGS
+    ##AC_FC_WRAPPERS Inutile car pas d'interface spécifique f90 
 
     if test -z "$FC" ; then
 	AC_MSG_ERROR([Can't find $f90prog command, please verify your env. var. PATH])

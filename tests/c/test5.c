@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -25,11 +25,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -79,7 +88,7 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a la lecture du nombre de noeuds dans : ");
     ret = -1;
   } else
-    printf("Nombre de noeuds : %d \n",nnoe);
+    printf("Nombre de noeuds : "IFORMAT" \n",nnoe);
 
   /* Allocations memoires */
   if (nnoe > 0) {
@@ -185,21 +194,23 @@ int main (int argc, char **argv)
   }
 
   /* Lecture des noms des noeuds (optionnel dans un maillage MED) */
-  if (nnoe > 0)
+  if ((nnoe > 0)) {
     if (MEDnomLire(fid,maa,nomnoe,nnoe,MED_NOEUD,0) < 0)
       inonoe = MED_FAUX;
     else
       inonoe = MED_VRAI;
+  }
 
   /* Lecture des numeros des noeuds (optionnel dans un maillage MED) */
-  if (nnoe > 0)
+  if ((nnoe > 0)) {
     if (MEDnumLire(fid,maa,numnoe,nnoe,MED_NOEUD,0) < 0)
       inunoe = MED_FAUX;
     else
       inunoe = MED_VRAI;
+  }
 
   /* Lecture des numeros de familles des noeuds */	      
-  if (nnoe > 0)
+  if ((nnoe > 0))
     if (MEDfamLire(fid,maa,nufano,nnoe,MED_NOEUD,0) < 0) {
       MESSAGE("Erreur a la lecture des numeros de famille des noeuds");
       ret = -1;
@@ -246,11 +257,11 @@ int main (int argc, char **argv)
 	{
 	  printf("\nNumeros des noeuds : \n");
 	  for (i=0;i<nnoe;i++)
-	      printf("%d ",*(numnoe+i));
+	      printf(IFORMAT" ",*(numnoe+i));
 	}
       printf("\nNumeros des familles des noeuds : \n");
       for (i=0;i<nnoe;i++)
-	printf("%d ",*(nufano+i));
+	printf(IFORMAT" ",*(nufano+i));
       printf("\n");
     }
 

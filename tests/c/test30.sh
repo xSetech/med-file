@@ -1,1 +1,3 @@
-./test30 test29.med > /dev/null 2>&1
+file=test30
+output=/dev/null && test "x${OUTPUT}" = "xyes" && output=${file}.out
+${CHECKER} ${EXECDIR}/${file} test29.med > ${output} 2>&1

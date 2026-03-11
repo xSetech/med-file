@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -25,10 +25,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <string.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -53,7 +63,7 @@ int main (int argc, char **argv)
     ret = -1;
   } 
   if (ret == 0)
-    printf("- Nombre de maillage dans test2.med = %d\n",nmaa);
+    printf("- Nombre de maillage dans test2.med = "IFORMAT"\n",nmaa);
 
   /* Boucle sur tous les maillages, pour chaque maillage, on lit :
      - Le nom.
@@ -76,13 +86,13 @@ int main (int argc, char **argv)
       inomu = MEDunvLire(fid,maa,nomu);
       /* affichage des donnees lues */
       if (inomu < 0)
-	printf("maillage %d de nom %s, de dimension %d \n",i+1,maa,mdim);
+	printf("maillage "IFORMAT" de nom %s, de dimension "IFORMAT" \n",i+1,maa,mdim);
       else
-	printf("maillage %d de nom %s, de dimension %d et de nom univ. %s\n",i+1,maa,mdim,nomu);	
+	printf("maillage "IFORMAT" de nom %s, de dimension "IFORMAT" et de nom univ. %s\n",i+1,maa,mdim,nomu);	
       if (edim > 0)
-	printf("La dimension de l'espace est %d \n",edim);
+	printf("La dimension de l'espace est "IFORMAT" \n",edim);
       else
-	printf("La dimension de l'espace est %d \n",mdim);
+	printf("La dimension de l'espace est "IFORMAT" \n",mdim);
       if (type == MED_STRUCTURE)
 	printf("Il s'agit d'un maillage structure \n");
       else

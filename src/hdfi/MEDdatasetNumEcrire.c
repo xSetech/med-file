@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -35,6 +35,9 @@
  *     - psize     (IN) : Taille du profil à utiliser, MED_NOPF si pas de profil 
  *                        (référence les élements, cette taille ne prend pas en compte le nombre de pts de gauss ni la dimension )  
  *       - pflmod  (IN) : Indique comment lire les informations en mémoire { MED_COMPACT, MED_GLOBALE }. 
+ *       - modifpfl(IN) : Si psize != MED_NOPF :
+ *                         - modifpfl == 1   indique que la taille ou le contenu du profil a changé
+ *                         - modifpfl == 0   indique que la taille ou le contenu du profil n'a pas changé
  *       - pfltab  (IN) : Tableau contenant les n° déléments à traiter (1....oo)
  *       - ngauss  (IN) : Nombre de points de GAUSS par élément
  *     - size (IN)     : Taille du tableau de valeurs
@@ -45,305 +48,23 @@
 
 med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 			     med_mode_switch interlace, med_size nbdim, med_size fixdim, 
-			     med_size psize, med_mode_profil pflmod, med_size * pfltab,
+			     med_size psize, med_mode_profil pflmod, med_int modifpfl, med_size * pfltab,
 			     med_int ngauss, med_size *size,  unsigned char *val)
 {
-  med_idt    dataset, dataspace = 0, memspace = 0;
-  med_size  start_mem[1],start_data[1],*pflmem,*pfldsk;
-  med_size   stride[1],count[1],pcount[1],pflsize[1];
-  med_err    ret;
-  int        i,j,index,type_hdf;
-  int        dim, firstdim, dimutil, lastdim ;
+  char *  name = "_MEDdatasetNumEcrire";
+  int     dummy=0;
+  med_err fret=-1;
+  med_int majeur, mineur, release;
+  MedFuncType func;
 
-  /* Verify fixdim is between [0, nbdim] ( 0 is MED_ALL ) */
-  if ( fixdim > nbdim ) 
-    return -1;
+  MEDversionLire(pere, &majeur, &mineur, &release);
 
-  switch(type) 
-    {
-    case MED_FLOAT64 :
-      type_hdf = H5T_NATIVE_DOUBLE;
-      break;
-      
-    case MED_INT32 :
-      type_hdf = H5T_NATIVE_INT;
-      break;
- 
-    case MED_INT64 :
-      type_hdf = H5T_NATIVE_LONG;
-      break;
-      
-    default :
-      return -1;
-    }
+  func = _MEDversionedApi(name,majeur,mineur,release);
+  if ( func != (MedFuncType) NULL )
+    func  (dummy, pere, nom,  type,
+	    interlace, nbdim, fixdim,
+	    psize, pflmod, modifpfl, pfltab,
+	    ngauss, size,val, &fret);
 
-
-  if ((dataset = H5Dopen(pere,nom)) < 0)
-    {
-      /* Whatever the size of the profil is we create a dataset with the size of the value array                   */
-      /* Then if we used the MED_LECTURE_AJOUT mode we can append a new dimension to a previous one in the dataset */
-      /* When we'll use the compression mode, the space used by unused values would be easily compressed           */
-  
-      if ((dataspace = H5Screate_simple(1,size,NULL)) < 0)
-	return -1;
-      if ((dataset = H5Dcreate(pere,nom,type_hdf,dataspace,
-			       H5P_DEFAULT)) < 0)
-	return -1;      
-    }
-  else
-    if ( MED_MODE_ACCES == MED_LECTURE_AJOUT )
-      {
-	H5Dclose(dataset);
-	return -1;
-      }
-    else
-      if ((dataspace = H5Dget_space(dataset)) <0)
-	return -1;
-
-
-  switch(interlace) 
-    {  /* switch Interlace */
-    case MED_FULL_INTERLACE :
-      
-      /*Initialisation des indices de boucle du traitement de l'entrelacement en fonction de la dimension fixee*/
-      if ( fixdim != MED_ALL) 
-	{ 
-	  firstdim = fixdim-1;
-	  lastdim  = fixdim;
-	  dimutil  = 1;
-	} else	{
-	  firstdim = 0;
-	  lastdim  = nbdim;
-	  dimutil  = nbdim; 
-	}
-
-      count [0] = (*size)/(nbdim);
-
-
-      if ( psize == MED_NOPF ) {  
-
-	/* Creation d'un data space mémoire de dimension 1, de longeur size, et de longeur maxi size */
-	if ( (memspace = H5Screate_simple (1, size, NULL)) <0)
-	  return -1;
-	
-	stride[0] = nbdim;  
-
-	for (dim=firstdim; dim < lastdim; dim++) {
-	  
-	  start_mem[0] = dim;
-	  if ( (ret = H5Sselect_hyperslab (memspace, H5S_SELECT_SET, start_mem, stride, 
-					   count, NULL)) <0)
-	    return -1; 
-	  
-	  start_data[0] = dim*count[0];
-	  if ( (ret = H5Sselect_hyperslab (dataspace, H5S_SELECT_SET, start_data, NULL, 
-					   count, NULL)) <0)
-	    return -1; 
-	  
-	  if ((ret = H5Dwrite(dataset,type_hdf,memspace,dataspace,
-			      H5P_DEFAULT, val)) < 0)
-	    return -1;
-	}
-	
-      } else { /* psize != MED_NOPF */
-	
-	pflsize [0] = psize*ngauss*nbdim;
-	pcount  [0] = psize*ngauss*dimutil;
-	pflmem      = (med_size *) malloc (sizeof(med_size)*pcount[0]);
-	pfldsk      = (med_size *) malloc (sizeof(med_size)*pcount[0]);
-	
-	switch(pflmod)
-	  { /* switch pflmod pout FULL_INTERLACE*/
-	  case MED_GLOBAL :
-
-	    /* Creation d'un data space mémoire de dimension 1, de longeur size, et de longeur maxi size */
-	    if ( (memspace = H5Screate_simple (1, size, NULL)) <0)
-	      return -1;
-
-	    for (dim=firstdim; dim < lastdim; dim++) {
-	      
-	      for (i=0; i < psize; i++)              /* i balaye les élements du profil */
-		for (j=0; j < ngauss; j++) {         
-		  index = i*ngauss+j + (dim-firstdim)*(psize*ngauss);
-		  pflmem[index] = (pfltab[i]-1)*ngauss*nbdim + j*nbdim+dim;
-		  pfldsk[index] = dim*count[0] + (pfltab[i]-1)*ngauss+j;	     
-		}
-	    }
-	     
-	    if ( (ret = H5Sselect_elements(memspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pflmem ) ) <0) 
-	      return -1; 
-	      
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pfldsk ) ) <0) 
-	      return -1; 
-	    
-	    break;
-	    
-	  case MED_COMPACT :
-
-	    /* Creation d'un data space mémoire de dimension 1, de la longeur du profil          */
-	    /* La dimension utilisée est ici nbdim, même pour un profil compact on suppose       */
-	    /*  que l'utilisateur a toutes les coordonées stockées, même si il en demande qu'une */ 
-
-	    if ( (memspace = H5Screate_simple (1, pflsize, NULL)) <0)
-	      return -1;
-	    
-	    for (dim=firstdim; dim < lastdim; dim++) {
-	      
-	      for (i=0; i < psize; i++)              /* i balaye les élements du profil */
-		for (j=0; j < ngauss; j++) {         
-		  index = i*ngauss+j + (dim-firstdim)*(psize*ngauss);
-		  pflmem[index] = i*ngauss*nbdim + j*nbdim+dim;
-		  pfldsk[index] = dim*count[0] + (pfltab[i]-1)*ngauss+j;	     
-		}
-	    }
-	    
-	    if ( (ret = H5Sselect_elements(memspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pflmem ) ) <0) 
-	      return -1; 
-	    
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pfldsk ) ) <0) 
-	      return -1; 
-	     
-	    break;
-	  
-	  default :
-	    return -1; 
-	  }
-
-	if ((ret = H5Dwrite(dataset,type_hdf,memspace,dataspace,H5P_DEFAULT, val)) < 0)
-	  return -1;
-	
-	free(pflmem);
-	free(pfldsk);
-      }
-      
-      
-      break;
-      
-    case MED_NO_INTERLACE :
-
-      /*Initialisation des indices de boucle du traitement de l'entrelacement en fonction de la dimension fixee*/
-
-      count[0] = (*size)/nbdim;
-
-      if ( psize == MED_NOPF ) {  
-	
-	if ( fixdim != MED_ALL) 
-	  start_data[0] = (fixdim-1)*count[0];
-	else {
-	  count[0] = *size;
-	  start_data[0] =  0;
-	};
-	
-	if ( (ret = H5Sselect_hyperslab (dataspace, H5S_SELECT_SET, start_data, NULL, 
-					 count, NULL)) <0)
-	  return -1; 
-	
-	if ((ret = H5Dwrite(dataset,type_hdf,dataspace,dataspace,
-			    H5P_DEFAULT, val)) < 0)
-	  return -1;
-	
-      } else {
-
-	if ( fixdim != MED_ALL) 
-	  { 
-	    firstdim = fixdim-1;
-	    lastdim  = fixdim;
-	    dimutil  = 1;
-	  } else	{
-	    firstdim = 0;
-	    lastdim  = nbdim;
-	    dimutil  = nbdim; 
-	  }
-	
-	pflsize [0] = psize*ngauss*nbdim;
-  	pcount  [0] = psize*ngauss*dimutil; /* nom pas très coherent avec count !!! A revoir */	
-	pfldsk     = (med_size *) malloc(sizeof(med_size)*pcount[0]);
-
-	switch(pflmod)
-	  { /*switch plfmod pour NO_INTERLACE */
-	  case MED_GLOBAL :
-	    
-	    for (dim=firstdim; dim < lastdim; dim++) {
-	      
-	      for (i=0; i < psize; i++)              /* i balaye le nbre d'élements du profil                */
-		for (j=0; j < ngauss; j++) { 
-		  index = i*ngauss+j + (dim-firstdim)*(psize*ngauss);
-		  pfldsk[index] = dim*count[0]+(pfltab[i]-1)*ngauss+j;	    
-		}
-	    }
-	    
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hsize_t **) pfldsk ) ) <0) 
-	      return -1;
-	    
-	    if ((ret = H5Dwrite(dataset,type_hdf,dataspace,dataspace,H5P_DEFAULT, val)) < 0)
-	      return -1;
-	    
-	    break;
-	    
-	  case MED_COMPACT :
-	    
-	    /* Creation d'un data space mémoire de dimension 1, de la longeur du profil          */
-	    /* La dimension utilisée est ici nbdim, même pour un profil compact on suppose       */
-	    /*  que l'utilisateur a toutes les coordonées stockées, même si il en demande qu'une */ 
-
-	    if ( (memspace = H5Screate_simple (1, pflsize, NULL)) <0)
-	      return -1;
-
-	    pflmem     = (med_size *) malloc (sizeof(med_size)*pcount[0]);
-	    
-	    /* Le profil COMPACT est contigüe, mais il est possible que l'on selectionne uniquemenent une dimension*/
-	   
-	    index = 0;
-	    for (dim=firstdim; dim < lastdim; dim++) {
-	      
-	      for (i=0; i < psize; i++)              /* i balaye le nbre d'élements du profil                */
-		for (j=0; j < ngauss; j++) {
-		  /*FORMULATION 1ere : index = i*ngauss+j + (dim-firstdim)*(psize*ngauss);*/
-	          /*FORMULATION 1ere : pflmem[index] = dim*(psize*ngauss) + i*ngauss+j;*/
-		  pflmem[index] = ( (dim*psize) + i )*ngauss + j;
-		  pfldsk[index] = dim*count[0]  + (pfltab[i]-1)*ngauss+j;
-		  index++;
-		}
-	    }
-	     
-	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET,pcount[0], (const hsize_t **) pflmem ) ) <0) 
-	      return -1; 
-	      
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hsize_t **) pfldsk ) ) <0) 
-	      return -1;
-	   
-	    if ((ret = H5Dwrite(dataset,type_hdf,memspace,dataspace,H5P_DEFAULT, val)) < 0)
-	      return -1;
-
-	    free(pflmem);
-	    
-	    break;
-	    
-	  default :
-	    return -1;	    
-	    
-	  }
-   
-	free(pfldsk);
-	
-      };
-
-      break;
-      
-    default :
-      return -1;
-    }
-  
-  
-  if (memspace) 
-    if ((ret = H5Sclose(memspace)) < 0)
-      return -1;
-  
-  if ((ret = H5Sclose(dataspace)) < 0)
-    return -1;
-  
-  if ((ret = H5Dclose(dataset)) < 0)
-    return -1;      
-  
-  return 0;
+  return fret;
 }

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,19 +24,29 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdlib.h>
 
-int main() {
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
+
+int main (int argc, char **argv)
+
+{
   med_idt fid;
   med_int majeur, mineur, release;
 
   /* Creation du fichier test18.med */
-  if ((fid = MEDouvrir("test18.med",MED_CREATION)) < 0) {
+  if ((fid = MEDouvrir("test18.med",MODE_ACCES)) < 0) {
     MESSAGE("Erreur a la creation du fichier test18.med");
     return -1;
   }
-  fprintf(stdout,"- Creation du fichier test18.med \n",fid);
+  fprintf(stdout,"- Creation du fichier test18.med \n");
   
   if (MEDfermer(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier");
@@ -48,7 +58,7 @@ int main() {
    * Quelle version de la bibliotheque MED est utilisee ?
    */
   MEDversionDonner(&majeur, &mineur, &release);
-  fprintf(stdout,"- Version de MED utilisee pour lire le fichier : %d.%d.%d \n",majeur,mineur,release); 
+  fprintf(stdout,"- Version de MED utilisee pour lire le fichier : "IFORMAT"."IFORMAT"."IFORMAT" \n",majeur,mineur,release); 
   /*
    * Le fichier à lire est-il au bon format de fichier HDF ?
    */
@@ -70,7 +80,7 @@ int main() {
     MESSAGE("Erreur a l'ouverture du fichier test18.med");
     return -1;
   }
-  fprintf(stdout,"- Ouverture du fichier en lecture \n",fid);
+  fprintf(stdout,"- Ouverture du fichier en lecture \n");
 
   /*
    * Une fois le fichier ouvert on peut avoir acces au numero de version complet
@@ -79,7 +89,7 @@ int main() {
     MESSAGE("Erreur a la lecture du numero de version de la bibliothèque ");
     return -1;
   }
-  fprintf(stdout,"- Ce fichier a ete cree avec MED %d.%d.%d \n",majeur,mineur,release); 
+  fprintf(stdout,"- Ce fichier a ete cree avec MED "IFORMAT"."IFORMAT"."IFORMAT" \n",majeur,mineur,release); 
 
   if (MEDfermer(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier");

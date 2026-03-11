@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -78,7 +78,7 @@ MEDgaussLire(med_idt fid, med_float *refcoo, med_float *gscoo, med_float * wg, m
    * On stocke les coordonnées de référence dans un dataset
    */
  
-  if ( _MEDdatasetNumLire(locid,MED_NOM_COO,MED_FLOAT64,mode_coo,(type_geo/100),MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+  if ( _MEDdatasetNumLire(locid,MED_NOM_COO,MED_FLOAT64,mode_coo,(type_geo/100),MED_ALL,MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 			  (unsigned char*) refcoo)  < 0 ) {
     MESSAGE("Impossible de lire le dataset : ");SSCRUTE(MED_NOM_COO);
     goto ERROR;
@@ -88,7 +88,7 @@ MEDgaussLire(med_idt fid, med_float *refcoo, med_float *gscoo, med_float * wg, m
    * On stocke les points d'intégration dans un dataset
    */
    
-  if ( _MEDdatasetNumLire(locid,MED_NOM_GAU,MED_FLOAT64,mode_coo,(type_geo/100),MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+  if ( _MEDdatasetNumLire(locid,MED_NOM_GAU,MED_FLOAT64,mode_coo,(type_geo/100),MED_ALL,MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 			  (unsigned char*) gscoo)  < 0 ) {
     MESSAGE("Impossible de lire le dataset : ");SSCRUTE(MED_NOM_GAU);
     goto ERROR;
@@ -98,7 +98,7 @@ MEDgaussLire(med_idt fid, med_float *refcoo, med_float *gscoo, med_float * wg, m
    * On stocke les poids dans un dataset
    */
    
-  if ( _MEDdatasetNumLire(locid,MED_NOM_VAL,MED_FLOAT64,mode_coo,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+  if ( _MEDdatasetNumLire(locid,MED_NOM_VAL,MED_FLOAT64,mode_coo,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 			  (unsigned char*) wg)  < 0 ) {
     MESSAGE("Impossible de lire le dataset : ");SSCRUTE(MED_NOM_VAL);
     goto ERROR;
@@ -114,7 +114,7 @@ MEDgaussLire(med_idt fid, med_float *refcoo, med_float *gscoo, med_float * wg, m
 
   if ( locid > 0 ) if ( _MEDdatagroupFermer(locid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(locid); ret = -1;
+    ISCRUTE_id(locid); ret = -1;
   }
   
   return ret;

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -25,10 +25,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
 
-int main ()
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
+
+int main (int argc, char **argv)
+
+
 {
   med_idt fid;
   char nom_scalaire[MED_TAILLE_NOM+1];
@@ -63,7 +73,7 @@ int main ()
       ISCRUTE(i);
       return -1;
     }
-    printf("- Scalaire n°%d de nom %s \n",i,nom_scalaire);
+    printf("- Scalaire n°"IFORMAT" de nom %s \n",i,nom_scalaire);
     if (type == MED_FLOAT64)
       printf("  Type flottant. \n");
     else
@@ -77,7 +87,7 @@ int main ()
       MESSAGE("Erreur a la lecture du nombre de pas de temps");
       return -1;
     }
-    printf("   Nombre de valeurs stockees : %d \n",npdt);
+    printf("   Nombre de valeurs stockees : "IFORMAT" \n",npdt);
 
     for (j=1;j<=npdt;j++) {
 
@@ -87,15 +97,15 @@ int main ()
 	return -1;
       }
 
-      printf("   Valeur n°%d : \n",j);
+      printf("   Valeur n°"IFORMAT" : \n",j);
       if (numdt == MED_NOPDT) 
 	printf("   - Aucun de pas de temps \n");
       else
-	printf("   - Pas de de temps de numero %d de valeur %f [%s] \n",numdt,dt,dt_unit);
+	printf("   - Pas de de temps de numero "IFORMAT" de valeur %f [%s] \n",numdt,dt,dt_unit);
       if (numo == MED_NONOR)
 	printf("   - Aucun numero d'ordre \n");
       else
-	printf("   - Numero d'ordre : %d \n",numo);
+	printf("   - Numero d'ordre : "IFORMAT" \n",numo);
 
       /* Lecture de la valeur flottante associee au pas de temps */
       if (type == MED_FLOAT64) {
@@ -112,7 +122,7 @@ int main ()
 	  SSCRUTE(nom_scalaire); ISCRUTE(numdt);ISCRUTE(numo);
 	  return -1;
 	}
-	printf("    - Valeur : %d \n",vali);
+	printf("    - Valeur : "IFORMAT" \n",vali);
       }			  
     }
 

@@ -268,8 +268,8 @@ Création d'un joint dans un maillage.
 
 <P>
 <UL>
-<LI> Le nom des maillages local ou distant sont des chaînes de MED_TAILLE_NOM (32) caractères.
-<LI> Le nom du joint est une chaîne de  MED_TAILLE_NOM (32) caractères.
+<LI> Le nom des maillages local ou distant sont des chaînes de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
+<LI> Le nom du joint est une chaîne de  MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> La description est une chaîne de MED_TAILLE_DESC (200) caractères.
 </UL>
 </P>
@@ -330,7 +330,7 @@ Lecture du nombre de joints dans un maillage.
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 </UL>
 </P>
 
@@ -410,8 +410,8 @@ Lecture des informations sur un joint. Les données lues sont :
 
 <P>
 <UL>
-<LI> Le nom des maillages local et distant sont des chaînes de MED_TAILLE_NOM (32) caractères.
-<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> Le nom des maillages local et distant sont des chaînes de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
+<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C). 
 <LI> La chaîne de description est une chaîne de MED_TAILLE_DESC (200) caractères.
 <LI> Si un maillage contient "n" joints, les indices vont de 1 à "n".
 </UL>
@@ -492,15 +492,15 @@ Ecriture du contenu d'une correspondance dans un joint pour les couples de type 
 
 <P>
 <UL>
-<LI> Le nom du maillages local est une chaîne de MED_TAILLE_NOM (32) caractères.
-<LI> Les noms du joint et de la correspondance sont des chaînes de MED_TAILLE_NOM (32) caractères. 
+<LI> Le nom du maillages local est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
+<LI> Les noms du joint et de la correspondance sont des chaînes de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C). 
 <LI> Si un joint contient "n" correspondances, les indices vont de 1 à "n".
 <LI>	Le tableau des correspondances "corrtab" est un tableau à 1 dimension de taille égale à "2 * n". 
   Les correspondances y sont rangées 2 à 2. 
 <LI>	Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE. 
 <LI> Le type géométrique peut être :
 <ul>
-<li>	Pour les noeuds : 0. 
+<li>	Pour les noeuds : MED_NONE. 
 <li> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
 <li> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
 <li>	Pour les arêtes : MED_SEG2 et MED_SEG3. 
@@ -588,15 +588,15 @@ Lecture du contenu d'une correspondance dans un joint pour les couples de type p
 
 <P>
 <UL>
-<LI> Le nom du maillages local est une chaîne de MED_TAILLE_NOM (32) caractères.
-<LI> Les noms du joint et de la correspondance sont des chaînes de MED_TAILLE_NOM (32) caractères. 
+<LI> Le nom du maillages local est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
+<LI> Les noms du joint et de la correspondance sont des chaînes de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C). 
 <LI> Si un joint contient "n" correspondances, les indices vont de 1 à "n".
 <LI>	Le tableau des correspondances "corrtab" est un tableau à 1 dimension de taille égale à "2 * n". 
   Les correspondances y sont rangées 2 à 2. 
 <LI>	Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE. 
 <LI> Le type géométrique peut être :
 <ul>
-<li>	Pour les noeuds : 0. 
+<li>	Pour les noeuds : MED_NONE. 
 <li> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
 <li> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
 <li>	Pour les arêtes : MED_SEG2 et MED_SEG3. 
@@ -640,7 +640,7 @@ MEDjointnCorres (med_idt fid, char *maa, char *jn,
 <LI> <B>typ_geo_distant</B> (IN) : type géométrique des entités du sous-domaine en vis à vis
 </UL>
 
-<LI> <B>Code retourné</B> : nombre de correspondances si réussite, -1 sinon.
+<LI> <B>Code retourné</B> : nombre de correspondances de ce type dans le joint.
 </UL>
 
 <H3> <A NAME="efjnco">Interface FORTRAN</A></H3>
@@ -678,8 +678,8 @@ Lecture du nombre de correspondance dans un joint pour deux types donnés en rega
 
 <P>
 <UL>
-<LI> Les noms des maillages local et distant sont des chaîne de MED_TAILLE_NOM (32) caractères.
-<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> Les noms des maillages local et distant sont des chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
+<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C). 
 <LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
 </UL>
 </P>
@@ -698,7 +698,7 @@ Lecture du nombre de correspondance dans un joint pour deux types donnés en rega
 <LI> <B>Nom</B> : <B>MEDjointTypeCorres</B>
 <LI> <B>Signature</B> :
 <PRE>
-med_int
+med_err
 MEDjointTypeCorres (med_idt fid, char *maa, char *jn, med_int int,
   		    med_entite_maillage *typ_ent_local,   med_geometrie_element *typ_geo_local,
 		    med_entite_maillage *typ_ent_distant, med_geometrie_element *typ_geo_distant)
@@ -716,7 +716,7 @@ MEDjointTypeCorres (med_idt fid, char *maa, char *jn, med_int int,
 <LI> <B>typ_geo_distant</B> (OUT) : type géométrique des entités du sous-domaine en vis à vis
 </UL>
 
-<LI> <B>Code retourné</B> : nombre de correspondances si réussite, -1 sinon.
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
 </UL>
 
 <H3> <A NAME="efjtco">Interface FORTRAN</A></H3>
@@ -754,8 +754,8 @@ Lecture du type des données en regard dans une correspondance.
 
 <P>
 <UL>
-<LI> Les noms des maillages local et distant sont des chaîne de MED_TAILLE_NOM (32) caractères.
-<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> Les noms des maillages local et distant sont des chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
+<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C). 
 <LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
 </UL>
 </P>
@@ -828,13 +828,13 @@ Ecriture d'une numérotation globale sur un maillage pour un type d'entité et un 
 
 <P>
 <UL>
-<LI> Le nom du maillage local est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage local est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des numéros "num" est un tableau à 1 dimension de taille égale à "n".
 <LI> Les numéros globaux sont obligatoirement supérieur à 1
 <LI>	Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE. 
 <LI> Le type géométrique peut être :
 <ul>
-<li>	Pour les noeuds : 0. 
+<li>	Pour les noeuds : MED_NONE. 
 <li> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
 <li> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
 <li>	Pour les arêtes : MED_SEG2 et MED_SEG3.
@@ -913,13 +913,13 @@ Lecture d'une numérotation globale sur un maillage pour un type d'entité et un t
 
 <P>
 <UL>
-<LI> Le nom du maillage local est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage local est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des numéros "num" est un tableau à 1 dimension de taille égale à "n".
 <LI> Les numéros globaux sont obligatoirement supérieur à 1
 <LI>	Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE. 
 <LI> Le type géométrique peut être :
 <ul>
-<li>	Pour les noeuds : 0. 
+<li>	Pour les noeuds : MED_NONE. 
 <li> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
 <li> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
 <li>	Pour les arêtes : MED_SEG2 et MED_SEG3.

@@ -1,5 +1,5 @@
 C*************************************************************************
-C COPYRIGHT (C) 1999 - 2003  EDF R&D
+C COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -52,7 +52,7 @@ C
 	data  comp2  /"x","y"/, unit2 /"cm","cm"/
 C
 C       Creation du fichier test27.med
-	call efouvr(fid,'test27.med',MED_CREATION, cret)
+	call efouvr(fid,'test27.med',MED_LECTURE_ECRITURE, cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du fichier'
@@ -95,10 +95,10 @@ C       On specifie la nature du maillage structure
 	endif      
 C
 C       On definit les indices de la grille selon chaque dimension
-	indice(1) = 1.1
-	indice(2) = 1.2
-	indice(3) = 1.3
-	indice(4) = 1.4
+	indice(1) = 1.1D0
+	indice(2) = 1.2D0
+	indice(3) = 1.3D0
+	indice(4) = 1.4D0
 	nind = 4
 	axe = 1
 	comp = 'X'
@@ -111,10 +111,10 @@ C       On definit les indices de la grille selon chaque dimension
 	endif      
 	print *,'Ecriture des indices des coordonnees selon axe X'
 C
-	indice(1) = 2.1
-	indice(2) = 2.2
-	indice(3) = 2.3
-	indice(4) = 2.4
+	indice(1) = 2.1D0
+	indice(2) = 2.2D0
+	indice(3) = 2.3D0
+	indice(4) = 2.4D0
 	nind = 4
 	axe = 2
 	comp = 'Y'

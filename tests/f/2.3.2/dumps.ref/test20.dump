@@ -1,0 +1,29 @@
+HDF5 "test20.med" {
+GROUP "/" {
+   GROUP "INFOS_GENERALES" {
+      ATTRIBUTE "MAJ" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+      ATTRIBUTE "MIN" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 3
+         }
+      }
+      ATTRIBUTE "REL" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+   }
+   GROUP "MNT" {
+   }
+}
+}

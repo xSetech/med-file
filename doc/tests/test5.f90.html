@@ -1,207 +1,211 @@
 <html>
 <head>
-<title>~/TMP/test5.f90.html</title>
-<meta name="Generator" content="Vim/6.2">
+<title>/misc/View_Dev_V2.3/med.src/med/tests/f/test5.f90.html</title>
+<meta name="Generator" content="Vim/7.0">
+<meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
 </head>
-<body bgcolor="#f8fcf8" text="#000000">
+<body bgcolor="#ffffff" text="#000000">
 <pre>
-<font color="#a02828">  1</font>  <font color="#0000f8">!*************************************************************************</font>
-<font color="#a02828">  2</font>  <font color="#0000f8">! COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
-<font color="#a02828">  3</font>  <font color="#0000f8">! THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
-<font color="#a02828">  4</font>  <font color="#0000f8">! IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
-<font color="#a02828">  5</font>  <font color="#0000f8">! AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
-<font color="#a02828">  6</font>  <font color="#0000f8">! EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
-<font color="#a02828">  7</font>  <font color="#0000f8">!</font>
-<font color="#a02828">  8</font>  <font color="#0000f8">! THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
-<font color="#a02828">  9</font>  <font color="#0000f8">! WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
-<font color="#a02828"> 10</font>  <font color="#0000f8">! MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
-<font color="#a02828"> 11</font>  <font color="#0000f8">! LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
-<font color="#a02828"> 12</font>  <font color="#0000f8">!</font>
-<font color="#a02828"> 13</font>  <font color="#0000f8">! YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
-<font color="#a02828"> 14</font>  <font color="#0000f8">! ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
-<font color="#a02828"> 15</font>  <font color="#0000f8">! INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
-<font color="#a02828"> 16</font>  <font color="#0000f8">!</font>
-<font color="#a02828"> 17</font>  <font color="#0000f8">!**************************************************************************</font>
-<font color="#a02828"> 18</font>
-<font color="#a02828"> 19</font>  <font color="#0000f8">!     *******************************************************************************</font>
-<font color="#a02828"> 20</font>  <font color="#0000f8">!     * - Nom du fichier : test5.f90</font>
-<font color="#a02828"> 21</font>  <font color="#0000f8">!     *</font>
-<font color="#a02828"> 22</font>  <font color="#0000f8">!     * - Description : lecture des noeuds d'un maillage MED.</font>
-<font color="#a02828"> 23</font>  <font color="#0000f8">!     *</font>
-<font color="#a02828"> 24</font>  <font color="#0000f8">!     ******************************************************************************</font>
-<font color="#a02828"> 25</font>        <font color="#a020f0">program</font> test5
-<font color="#a02828"> 26</font>  <font color="#0000f8">!     </font>
-<font color="#a02828"> 27</font>        <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
-<font color="#a02828"> 28</font>        <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
-<font color="#a02828"> 29</font>  <font color="#0000f8">!     </font>
-<font color="#a02828"> 30</font>  <font color="#0000f8">!     </font>
-<font color="#a02828"> 31</font>        <font color="#288850"><b>integer</b></font> cret, ret
-<font color="#a02828"> 32</font>        <font color="#288850"><b>integer</b></font> fid
-<font color="#a02828"> 33</font>
-<font color="#a02828"> 34</font>  <font color="#0000f8">!     ** la dimension du maillage                         **</font>
-<font color="#a02828"> 35</font>        <font color="#288850"><b>integer</b></font> mdim
-<font color="#a02828"> 36</font>  <font color="#0000f8">!     ** nom du maillage de longueur maxi MED_TAILLE_NOM  **</font>
-<font color="#a02828"> 37</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> maa
-<font color="#a02828"> 38</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> desc
-<font color="#a02828"> 39</font>  <font color="#0000f8">!     ** le nombre de noeuds                              **</font>
-<font color="#a02828"> 40</font>        <font color="#288850"><b>integer</b></font> nnoe
-<font color="#a02828"> 41</font>  <font color="#0000f8">!     ** table des coordonnees                            **</font>
-<font color="#a02828"> 42</font>  <font color="#288850"><b>      real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>, <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font> (:) ::  coo
-<font color="#a02828"> 43</font>  <font color="#288850"><b>      real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>, <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font> (:) ::  coo2
-<font color="#a02828"> 44</font>  <font color="#0000f8">!     ** tables des noms et des unites des coordonnees    **</font>
-<font color="#a02828"> 45</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font> nomcoo(<font color="#f800f8">2</font>)
-<font color="#a02828"> 46</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font> unicoo(<font color="#f800f8">2</font>)
-<font color="#a02828"> 47</font>  <font color="#0000f8">!     ** tables des noms, numeros, numeros de familles des noeuds  **</font>
-<font color="#a02828"> 48</font>  <font color="#0000f8">!     autant d'elements que de noeuds - les noms ont pout longueur **</font>
-<font color="#a02828"> 49</font>  <font color="#0000f8">!     MED_TAILLE_PNOM=8                                            </font>
-<font color="#a02828"> 50</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font>, <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font> (:) :: nomnoe
-<font color="#a02828"> 51</font>        <font color="#288850"><b>integer</b></font>,     <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font> (:) :: numnoe
-<font color="#a02828"> 52</font>        <font color="#288850"><b>integer</b></font>,     <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font> (:) :: nufano
-<font color="#a02828"> 53</font>        <font color="#288850"><b>integer</b></font>,     <font color="#288850"><b>parameter</b></font>                  :: profil(<font color="#f800f8">2</font>) <font color="#a02828"><b>=</b></font>  (<font color="#a02828"><b>/</b></font> <font color="#f800f8">2</font>, <font color="#f800f8">3</font> <font color="#a02828"><b>/</b></font>)
-<font color="#a02828"> 54</font>
-<font color="#a02828"> 55</font>        <font color="#288850"><b>integer</b></font> i,rep
-<font color="#a02828"> 56</font>  <font color="#288850"><b>      logical</b></font> inonoe,inunoe
-<font color="#a02828"> 57</font>        <font color="#288850"><b>integer</b></font> <font color="#288850"><b>type</b></font>
-<font color="#a02828"> 58</font>
-<font color="#a02828"> 59</font>  <font color="#0000f8">!     Ouverture du fichier en lecture seule             **</font>
-<font color="#a02828"> 60</font>        <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test4.med'</font>,MED_LECTURE, cret)
-<font color="#a02828"> 61</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 62</font>
-<font color="#a02828"> 63</font>  <font color="#0000f8">!   ** Lecture des infos concernant le premier maillage **</font>
-<font color="#a02828"> 64</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 65</font>           <font color="#a020f0">call</font> efmaai(fid,<font color="#f800f8">1</font>,maa,mdim,<font color="#288850"><b>type</b></font>,desc,cret)
-<font color="#a02828"> 66</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 67</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 68</font>
-<font color="#a02828"> 69</font>
-<font color="#a02828"> 70</font>  <font color="#0000f8">!   ** Combien de noeuds a lire  **</font>
-<font color="#a02828"> 71</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 72</font>           nnoe <font color="#a02828"><b>=</b></font> <font color="#f800f8">0</font>
-<font color="#a02828"> 73</font>           <font color="#a020f0">call</font> efnema(fid,maa,MED_COOR,MED_NOEUD,<font color="#f800f8">0</font>,<font color="#f800f8">0</font>,        &amp;
-<font color="#a02828"> 74</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>        nnoe,cret)
-<font color="#a02828"> 75</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 76</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret,<font color="#f800f8">' Nombre de noeuds : '</font>,nnoe
-<font color="#a02828"> 77</font>
-<font color="#a02828"> 78</font>
-<font color="#a02828"> 79</font>  <font color="#0000f8">!   ** Allocations memoires :  **</font>
-<font color="#a02828"> 80</font>  <font color="#0000f8">!   ** table des coordonnees   **</font>
-<font color="#a02828"> 81</font>  <font color="#0000f8">!     profil : (dimension * nombre de noeuds ) **</font>
-<font color="#a02828"> 82</font>  <font color="#0000f8">!   ** table des des numeros, des numeros de familles des noeuds</font>
-<font color="#a02828"> 83</font>  <font color="#0000f8">!   ** table des noms des noeuds ** </font>
-<font color="#a02828"> 84</font>
-<font color="#a02828"> 85</font>        <font color="#a02828"><b>allocate</b></font>( coo(nnoe<font color="#a02828"><b>*</b></font>mdim),coo2(nnoe<font color="#a02828"><b>*</b></font>mdim), numnoe(nnoe),nufano(nnoe<span style="background-color: #f8fc00"><font color="#0000f8">),  &amp;</font></span>
-<font color="#a02828"> 86</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>     nomnoe(nnoe),STAT<font color="#a02828"><b>=</b></font>ret )
-<font color="#a02828"> 87</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,ret
-<font color="#a02828"> 88</font>
-<font color="#a02828"> 89</font>
-<font color="#a02828"> 90</font>  <font color="#0000f8">!   ** Lecture des composantes n°2 des coordonnees des noeuds      **</font>
-<font color="#a02828"> 91</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 92</font>           <font color="#a020f0">call</font> efcool(fid,maa,mdim,coo,MED_FULL_INTERLACE,   &amp;
-<font color="#a02828"> 93</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>        <font color="#f800f8">2</font>,profil,<font color="#f800f8">0</font>,rep,nomcoo,unicoo,cret)
-<font color="#a02828"> 94</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 95</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 96</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Lecture des composantes 2 des coordonnees : '</font>
-<font color="#a02828"> 97</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,coo
-<font color="#a02828"> 98</font>
-<font color="#a02828"> 99</font>  <font color="#0000f8">!   ** Lecture des composantes n°1 des coordonnees des noeuds      **</font>
-<font color="#a02828">100</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">101</font>           <font color="#a020f0">call</font> efcool(fid,maa,mdim,coo,MED_FULL_INTERLACE,   &amp;
-<font color="#a02828">102</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>        <font color="#f800f8">1</font>,profil,<font color="#f800f8">0</font>,rep,nomcoo,unicoo,cret)
-<font color="#a02828">103</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">104</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">105</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Lecture des composantes 1 des coordonnees : '</font>
-<font color="#a02828">106</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,coo
-<font color="#a02828">107</font>
-<font color="#a02828">108</font>  <font color="#0000f8">!   ** Lecture des composantes n°1 des coordonnees des noeuds du profil  **</font>
-<font color="#a02828">109</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">110</font>           <font color="#a020f0">call</font> efcool(fid,maa,mdim,coo2,MED_FULL_INTERLACE,   &amp;
-<font color="#a02828">111</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>        <font color="#f800f8">1</font>,profil,<font color="#f800f8">2</font>,rep,nomcoo,unicoo,cret)
-<font color="#a02828">112</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">113</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">114</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Lecture des composantes 1 des coordonnees avec le profil'</font>
-<font color="#a02828">115</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,coo2
-<font color="#a02828">116</font>
-<font color="#a02828">117</font>  <font color="#0000f8">!   ** Lecture des toutes les composantes des coordonnees des noeuds      **</font>
-<font color="#a02828">118</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">119</font>           <font color="#a020f0">call</font> efcool(fid,maa,mdim,coo2,MED_FULL_INTERLACE,   &amp;
-<font color="#a02828">120</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>        MED_ALL,profil,<font color="#f800f8">0</font>,rep,nomcoo,unicoo,cret)
-<font color="#a02828">121</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">122</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">123</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Lecture des toutes les composantes des coordonnees : '</font>
-<font color="#a02828">124</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,coo2
-<font color="#a02828">125</font>
-<font color="#a02828">126</font>  <font color="#0000f8">!   ** Lecture des noms des noeuds (optionnel dans un fichier MED)  **</font>
-<font color="#a02828">127</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">128</font>           <font color="#a020f0">call</font> efnoml(fid,maa,nomnoe,nnoe,MED_NOEUD,         &amp;
-<font color="#a02828">129</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>               <font color="#f800f8">0</font>,ret)
-<font color="#a02828">130</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">131</font>
-<font color="#a02828">132</font>        <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>&lt;</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">133</font>           inonoe <font color="#a02828"><b>=</b></font> <font color="#f800f8">.FALSE.</font>
-<font color="#a02828">134</font>        <font color="#a02828"><b>else</b></font>
-<font color="#a02828">135</font>           inonoe <font color="#a02828"><b>=</b></font> <font color="#f800f8">.TRUE.</font>
-<font color="#a02828">136</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">137</font>
-<font color="#a02828">138</font>  <font color="#0000f8">!  ** Lecture des numeros des noeuds (optionnel dans un fichier MED) **</font>
-<font color="#a02828">139</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">140</font>           <font color="#a020f0">call</font> efnuml(fid,maa,numnoe,nnoe,MED_NOEUD,<font color="#f800f8">0</font>,ret)
-<font color="#a02828">141</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">142</font>        <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>&lt;</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">143</font>           inunoe <font color="#a02828"><b>=</b></font> <font color="#f800f8">.FALSE.</font>
-<font color="#a02828">144</font>        <font color="#a02828"><b>else</b></font>
-<font color="#a02828">145</font>           inunoe <font color="#a02828"><b>=</b></font> <font color="#f800f8">.TRUE.</font>
-<font color="#a02828">146</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">147</font>
-<font color="#a02828">148</font>  <font color="#0000f8">!   ** Lecture des numeros de familles des noeuds                  **      </font>
-<font color="#a02828">149</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">150</font>           <font color="#a020f0">call</font> effaml(fid,maa,nufano,nnoe,MED_NOEUD,<font color="#f800f8">0</font>,cret)
-<font color="#a02828">151</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">152</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">153</font>
-<font color="#a02828">154</font>  <font color="#0000f8">!   ** Fermeture du fichier</font>
-<font color="#a02828">155</font>        <font color="#a020f0">call</font> efferm (fid,cret)
-<font color="#a02828">156</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">157</font>
-<font color="#a02828">158</font>
-<font color="#a02828">159</font>  <font color="#0000f8">!  ** Affichage des resulats                                         **</font>
-<font color="#a02828">160</font>        <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">161</font>
-<font color="#a02828">162</font>
-<font color="#a02828">163</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Type de repere         : &quot;</font>, rep
-<font color="#a02828">164</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Nom des coordonnees    : &quot;</font>
-<font color="#a02828">165</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>, nomcoo
-<font color="#a02828">166</font>
-<font color="#a02828">167</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Unites des coordonnees : &quot;</font>
-<font color="#a02828">168</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>, unicoo
-<font color="#a02828">169</font>
-<font color="#a02828">170</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Coordonnees des noeuds : &quot;</font>
-<font color="#a02828">171</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>, coo
-<font color="#a02828">172</font>
-<font color="#a02828">173</font>           <font color="#a02828"><b>if</b></font> (inonoe) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">174</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Noms des noeuds : &quot;</font>
-<font color="#a02828">175</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,nomnoe
-<font color="#a02828">176</font>           <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">177</font>
-<font color="#a02828">178</font>           <font color="#a02828"><b>if</b></font> (inunoe) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">179</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Numeros des noeuds : &quot;</font>
-<font color="#a02828">180</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,numnoe
-<font color="#a02828">181</font>           <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">182</font>
-<font color="#a02828">183</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Numeros des familles des noeuds : &quot;</font>
-<font color="#a02828">184</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,nufano
-<font color="#a02828">185</font>
-<font color="#a02828">186</font>        <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">187</font>
-<font color="#a02828">188</font>  <font color="#0000f8">! ** Liberation memoire                                            **</font>
-<font color="#a02828">189</font>        <font color="#a02828"><b>deallocate</b></font>(coo,nomnoe,numnoe,nufano);
-<font color="#a02828">190</font>
-<font color="#a02828">191</font>        <font color="#a020f0">end program</font> test5
-<font color="#a02828">192</font>
-<font color="#a02828">193</font>
-<font color="#a02828">194</font>
-<font color="#a02828">195</font>
-<font color="#a02828">196</font>
-<font color="#a02828">197</font>
+<font color="#a52a2a">  1 </font><font color="#0000ff">!*************************************************************************</font>
+<font color="#a52a2a">  2 </font><font color="#0000ff">! COPYRIGHT (C) 1999 - 2007  EDF R&amp;D, CEA/DEN</font>
+<font color="#a52a2a">  3 </font><font color="#0000ff">! THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a52a2a">  4 </font><font color="#0000ff">! IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a52a2a">  5 </font><font color="#0000ff">! AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a52a2a">  6 </font><font color="#0000ff">! EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a52a2a">  7 </font><font color="#0000ff">!</font>
+<font color="#a52a2a">  8 </font><font color="#0000ff">! THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a52a2a">  9 </font><font color="#0000ff">! WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a52a2a"> 10 </font><font color="#0000ff">! MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a52a2a"> 11 </font><font color="#0000ff">! LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a52a2a"> 12 </font><font color="#0000ff">!</font>
+<font color="#a52a2a"> 13 </font><font color="#0000ff">! YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a52a2a"> 14 </font><font color="#0000ff">! ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a52a2a"> 15 </font><font color="#0000ff">! INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a52a2a"> 16 </font><font color="#0000ff">!</font>
+<font color="#a52a2a"> 17 </font><font color="#0000ff">!**************************************************************************</font>
+<font color="#a52a2a"> 18 </font>
+<font color="#a52a2a"> 19 </font><font color="#0000ff">!     *******************************************************************************</font>
+<font color="#a52a2a"> 20 </font><font color="#0000ff">!     * - Nom du fichier : test5.f90</font>
+<font color="#a52a2a"> 21 </font><font color="#0000ff">!     *</font>
+<font color="#a52a2a"> 22 </font><font color="#0000ff">!     * - Description : lecture des noeuds d'un maillage MED.</font>
+<font color="#a52a2a"> 23 </font><font color="#0000ff">!     *</font>
+<font color="#a52a2a"> 24 </font><font color="#0000ff">!     ******************************************************************************</font>
+<font color="#a52a2a"> 25 </font>      <font color="#a020f0">program</font> test5
+<font color="#a52a2a"> 26 </font><font color="#0000ff">!     </font>
+<font color="#a52a2a"> 27 </font>      <font color="#2e8b57"><b>implicit</b></font> <font color="#2e8b57"><b>none</b></font>
+<font color="#a52a2a"> 28 </font>      <font color="#a020f0">include</font> <font color="#ff00ff">'med.hf'</font>
+<font color="#a52a2a"> 29 </font><font color="#0000ff">!     </font>
+<font color="#a52a2a"> 30 </font><font color="#0000ff">!     </font>
+<font color="#a52a2a"> 31 </font>      <font color="#2e8b57"><b>integer</b></font> cret, ret
+<font color="#a52a2a"> 32 </font>      <font color="#2e8b57"><b>integer</b></font> fid
+<font color="#a52a2a"> 33 </font>
+<font color="#a52a2a"> 34 </font><font color="#0000ff">!     ** la dimension du maillage                         **</font>
+<font color="#a52a2a"> 35 </font>      <font color="#2e8b57"><b>integer</b></font> mdim
+<font color="#a52a2a"> 36 </font><font color="#0000ff">!     ** nom du maillage de longueur maxi MED_TAILLE_NOM  **</font>
+<font color="#a52a2a"> 37 </font>      <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">32</font> maa
+<font color="#a52a2a"> 38 </font>      <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">200</font> desc
+<font color="#a52a2a"> 39 </font><font color="#0000ff">!     ** le nombre de noeuds                              **</font>
+<font color="#a52a2a"> 40 </font>      <font color="#2e8b57"><b>integer</b></font> nnoe
+<font color="#a52a2a"> 41 </font><font color="#0000ff">!     ** table des coordonnees                            **</font>
+<font color="#a52a2a"> 42 </font><font color="#2e8b57"><b>      real</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">8</font>, <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font> (:) ::  coo
+<font color="#a52a2a"> 43 </font><font color="#2e8b57"><b>      real</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">8</font>, <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font> (:) ::  coo2
+<font color="#a52a2a"> 44 </font><font color="#0000ff">!     ** tables des noms et des unites des coordonnees    **</font>
+<font color="#a52a2a"> 45 </font>      <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font> nomcoo(<font color="#ff00ff">2</font>)
+<font color="#a52a2a"> 46 </font>      <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font> unicoo(<font color="#ff00ff">2</font>)
+<font color="#a52a2a"> 47 </font><font color="#0000ff">!     ** tables des noms, numeros, numeros de familles des noeuds  **</font>
+<font color="#a52a2a"> 48 </font><font color="#0000ff">!     autant d'elements que de noeuds - les noms ont pout longueur **</font>
+<font color="#a52a2a"> 49 </font><font color="#0000ff">!     MED_TAILLE_PNOM=8                                            </font>
+<font color="#a52a2a"> 50 </font>      <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font>, <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font> (:) :: nomnoe
+<font color="#a52a2a"> 51 </font>      <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font> (:) :: numnoe
+<font color="#a52a2a"> 52 </font>      <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font> (:) :: nufano
+<font color="#a52a2a"> 53 </font>      <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>parameter</b></font>                  :: profil(<font color="#ff00ff">2</font>) <font color="#a52a2a"><b>=</b></font>  (<font color="#a52a2a"><b>/</b></font> <font color="#ff00ff">2</font>, <font color="#ff00ff">3</font> <font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a"> 54 </font>
+<font color="#a52a2a"> 55 </font>      <font color="#2e8b57"><b>integer</b></font> i,rep
+<font color="#a52a2a"> 56 </font><font color="#2e8b57"><b>      logical</b></font> inonoe,inunoe
+<font color="#a52a2a"> 57 </font>      <font color="#2e8b57"><b>integer</b></font> <font color="#2e8b57"><b>type</b></font>
+<font color="#a52a2a"> 58 </font>
+<font color="#a52a2a"> 59 </font><font color="#0000ff">!     Ouverture du fichier en lecture seule             **</font>
+<font color="#a52a2a"> 60 </font>      <font color="#a020f0">call</font> efouvr(fid,<font color="#ff00ff">'test4.med'</font>,MED_LECTURE, cret)
+<font color="#a52a2a"> 61 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 62 </font>
+<font color="#a52a2a"> 63 </font><font color="#0000ff">!   ** Lecture des infos concernant le premier maillage **</font>
+<font color="#a52a2a"> 64 </font>      <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 65 </font>         <font color="#a020f0">call</font> efmaai(fid,<font color="#ff00ff">1</font>,maa,mdim,<font color="#2e8b57"><b>type</b></font>,desc,cret)
+<font color="#a52a2a"> 66 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 67 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 68 </font>
+<font color="#a52a2a"> 69 </font>
+<font color="#a52a2a"> 70 </font><font color="#0000ff">!   ** Combien de noeuds a lire  **</font>
+<font color="#a52a2a"> 71 </font>      <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 72 </font>         nnoe <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">0</font>
+<font color="#a52a2a"> 73 </font>         <font color="#a020f0">call</font> efnema(fid,maa,MED_COOR,MED_NOEUD,<font color="#ff00ff">0</font>,<font color="#ff00ff">0</font>,        &amp;
+<font color="#a52a2a"> 74 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>        nnoe,cret)
+<font color="#a52a2a"> 75 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 76 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret,<font color="#ff00ff">' Nombre de noeuds : '</font>,nnoe
+<font color="#a52a2a"> 77 </font>
+<font color="#a52a2a"> 78 </font>
+<font color="#a52a2a"> 79 </font><font color="#0000ff">!   ** Allocations memoires :  **</font>
+<font color="#a52a2a"> 80 </font><font color="#0000ff">!   ** table des coordonnees   **</font>
+<font color="#a52a2a"> 81 </font><font color="#0000ff">!     profil : (dimension * nombre de noeuds ) **</font>
+<font color="#a52a2a"> 82 </font><font color="#0000ff">!   ** table des des numeros, des numeros de familles des noeuds</font>
+<font color="#a52a2a"> 83 </font><font color="#0000ff">!   ** table des noms des noeuds ** </font>
+<font color="#a52a2a"> 84 </font>
+<font color="#a52a2a"> 85 </font>      <font color="#a52a2a"><b>allocate</b></font>( coo(nnoe<font color="#a52a2a"><b>*</b></font>mdim),coo2(nnoe<font color="#a52a2a"><b>*</b></font>mdim), numnoe(nnoe),nufano(nnoe<span style="background-color: #ffff00"><font color="#0000ff">),  &amp;</font></span>
+<font color="#a52a2a"> 86 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>     nomnoe(nnoe),STAT<font color="#a52a2a"><b>=</b></font>ret )
+<font color="#a52a2a"> 87 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,ret
+<font color="#a52a2a"> 88 </font>
+<font color="#a52a2a"> 89 </font>
+<font color="#a52a2a"> 90 </font><font color="#0000ff">!   ** Lecture des composantes n°2 des coordonnees des noeuds      **</font>
+<font color="#a52a2a"> 91 </font>      <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 92 </font>         <font color="#a020f0">call</font> efcool(fid,maa,mdim,coo,MED_FULL_INTERLACE,   &amp;
+<font color="#a52a2a"> 93 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>        <font color="#ff00ff">2</font>,profil,<font color="#ff00ff">0</font>,rep,nomcoo,unicoo,cret)
+<font color="#a52a2a"> 94 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 95 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 96 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Lecture des composantes 2 des coordonnees : '</font>
+<font color="#a52a2a"> 97 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,coo
+<font color="#a52a2a"> 98 </font>
+<font color="#a52a2a"> 99 </font><font color="#0000ff">!   ** Lecture des composantes n°1 des coordonnees des noeuds      **</font>
+<font color="#a52a2a">100 </font>      <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">101 </font>         <font color="#a020f0">call</font> efcool(fid,maa,mdim,coo,MED_FULL_INTERLACE,   &amp;
+<font color="#a52a2a">102 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>        <font color="#ff00ff">1</font>,profil,<font color="#ff00ff">0</font>,rep,nomcoo,unicoo,cret)
+<font color="#a52a2a">103 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">104 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a">105 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Lecture des composantes 1 des coordonnees : '</font>
+<font color="#a52a2a">106 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,coo
+<font color="#a52a2a">107 </font>
+<font color="#a52a2a">108 </font><font color="#0000ff">!   ** Lecture des composantes n°1 des coordonnees des noeuds du profil  **</font>
+<font color="#a52a2a">109 </font>      <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">110 </font>         <font color="#a020f0">call</font> efcool(fid,maa,mdim,coo2,MED_FULL_INTERLACE,   &amp;
+<font color="#a52a2a">111 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>        <font color="#ff00ff">1</font>,profil,<font color="#ff00ff">2</font>,rep,nomcoo,unicoo,cret)
+<font color="#a52a2a">112 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">113 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a">114 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Lecture des composantes 1 des coordonnees avec le profil </font><span style="background-color: #ffff00"><font color="#0000ff">: '</font></span>
+<font color="#a52a2a">115 </font><font color="#ff00ff">      print *,coo2</font>
+<font color="#a52a2a">116 </font>
+<font color="#a52a2a">117 </font><font color="#ff00ff">!   *</font><span style="background-color: #ffff00"><font color="#0000ff">*</font></span><font color="#ff00ff"> Lecture des toutes les composantes des coordonnees des noeuds    </font><span style="background-color: #ffff00"><font color="#0000ff">  **</font></span>
+<font color="#a52a2a">118 </font><font color="#ff00ff">      if (cret.eq.0) then</font>
+<font color="#a52a2a">119 </font><font color="#ff00ff">         call efcool(fid,maa,mdim,coo2,MED_FULL_INTERLACE,   &amp; </font>
+<font color="#a52a2a">120 </font><font color="#ff00ff">     </font><span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span><font color="#ff00ff">        MED_ALL,profil,0,rep,nomcoo,unicoo,cret)</font>
+<font color="#a52a2a">121 </font><font color="#ff00ff">      endif</font>
+<font color="#a52a2a">122 </font><font color="#ff00ff">      print *,cret</font>
+<font color="#a52a2a">123 </font><font color="#ff00ff">      print *,'</font>Lecture des toutes les composantes des coordonnees : <font color="#ff00ff">'</font>
+<font color="#a52a2a">124 </font><font color="#ff00ff">      print *,coo2</font>
+<font color="#a52a2a">125 </font><font color="#ff00ff"> </font>
+<font color="#a52a2a">126 </font><font color="#ff00ff">!   *</font><span style="background-color: #ffff00"><font color="#0000ff">*</font></span><font color="#ff00ff"> Lecture des noms des noeuds (optionnel dans un fichier MED)  **</font>
+<font color="#a52a2a">127 </font><font color="#ff00ff">      if (cret.eq.0) then</font>
+<font color="#a52a2a">128 </font><font color="#ff00ff">         call efnoml(fid,maa,nomnoe,nnoe,MED_NOEUD,         &amp;</font>
+<font color="#a52a2a">129 </font><font color="#ff00ff">     </font><span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span><font color="#ff00ff">               0,ret)</font>
+<font color="#a52a2a">130 </font><font color="#ff00ff">      endif</font>
+<font color="#a52a2a">131 </font><font color="#ff00ff">    </font>
+<font color="#a52a2a">132 </font><font color="#ff00ff">      if (ret &lt;0) then</font>
+<font color="#a52a2a">133 </font><font color="#ff00ff">         inonoe = .FALSE.</font>
+<font color="#a52a2a">134 </font><font color="#ff00ff">      else</font>
+<font color="#a52a2a">135 </font><font color="#ff00ff">         inonoe = .TRUE.</font>
+<font color="#a52a2a">136 </font><font color="#ff00ff">      endif</font>
+<font color="#a52a2a">137 </font>
+<font color="#a52a2a">138 </font><font color="#ff00ff">!  ** Lecture des numeros des noeuds (optionnel dans un fichier MED) **</font>
+<font color="#a52a2a">139 </font><font color="#ff00ff">      if (cret.eq.0) then</font>
+<font color="#a52a2a">140 </font><font color="#ff00ff">         call efnuml(fid,maa,numnoe,nnoe,MED_NOEUD,0,ret)</font>
+<font color="#a52a2a">141 </font><font color="#ff00ff">      endif</font>
+<font color="#a52a2a">142 </font><font color="#ff00ff">      if (ret &lt;0) then</font>
+<font color="#a52a2a">143 </font><font color="#ff00ff">         inunoe = .FALSE.</font>
+<font color="#a52a2a">144 </font><font color="#ff00ff">      else</font>
+<font color="#a52a2a">145 </font><font color="#ff00ff">         inunoe = .TRUE.</font>
+<font color="#a52a2a">146 </font><font color="#ff00ff">      endif</font>
+<font color="#a52a2a">147 </font><font color="#ff00ff">      </font>
+<font color="#a52a2a">148 </font><font color="#ff00ff">!   *</font><span style="background-color: #ffff00"><font color="#0000ff">*</font></span><font color="#ff00ff"> Lecture des numeros de familles des noeuds                  **     </font><span style="background-color: #ffff00"><font color="#0000ff"> </font></span>
+<font color="#a52a2a">149 </font><font color="#ff00ff">      if (cret.eq.0) then</font>
+<font color="#a52a2a">150 </font><font color="#ff00ff">         call effaml(fid,maa,nufano,nnoe,MED_NOEUD,0,cret)</font>
+<font color="#a52a2a">151 </font><font color="#ff00ff">      endif</font>
+<font color="#a52a2a">152 </font><font color="#ff00ff">      print *,cret</font>
+<font color="#a52a2a">153 </font>
+<font color="#a52a2a">154 </font><font color="#ff00ff">!   *</font><span style="background-color: #ffff00"><font color="#0000ff">*</font></span><font color="#ff00ff"> Fermeture du fichier</font>
+<font color="#a52a2a">155 </font><font color="#ff00ff">      call efferm (fid,cret)</font>
+<font color="#a52a2a">156 </font><font color="#ff00ff">      print *,cret</font>
+<font color="#a52a2a">157 </font><font color="#ff00ff">      </font>
+<font color="#a52a2a">158 </font>
+<font color="#a52a2a">159 </font><font color="#ff00ff">!  ** Affichage des resulats                                         **</font>
+<font color="#a52a2a">160 </font><font color="#ff00ff">      if (cret.eq.0) then</font>
+<font color="#a52a2a">161 </font>
+<font color="#a52a2a">162 </font><font color="#ff00ff">         </font>
+<font color="#a52a2a">163 </font><font color="#ff00ff">         print *,&quot;Type de repere         : &quot;, rep</font>
+<font color="#a52a2a">164 </font><font color="#ff00ff">         print *,&quot;Nom des coordonnees    : &quot;</font>
+<font color="#a52a2a">165 </font><font color="#ff00ff">         print *, nomcoo</font>
+<font color="#a52a2a">166 </font><font color="#ff00ff">         </font>
+<font color="#a52a2a">167 </font><font color="#ff00ff">         print *,&quot;Unites des coordonnees : &quot;</font>
+<font color="#a52a2a">168 </font><font color="#ff00ff">         print *, unicoo</font>
+<font color="#a52a2a">169 </font><font color="#ff00ff">         </font>
+<font color="#a52a2a">170 </font><font color="#ff00ff">         print *,&quot;Coordonnees des noeuds : &quot;</font>
+<font color="#a52a2a">171 </font><font color="#ff00ff">         print *, coo </font>
+<font color="#a52a2a">172 </font><font color="#ff00ff">         </font>
+<font color="#a52a2a">173 </font><font color="#ff00ff">         if (inonoe) then</font>
+<font color="#a52a2a">174 </font><font color="#ff00ff">            print *,&quot;Noms des noeuds : &quot;</font>
+<font color="#a52a2a">175 </font><font color="#ff00ff">            print *,nomnoe</font>
+<font color="#a52a2a">176 </font><font color="#ff00ff">         endif</font>
+<font color="#a52a2a">177 </font>
+<font color="#a52a2a">178 </font><font color="#ff00ff">         if (inunoe) then</font>
+<font color="#a52a2a">179 </font><font color="#ff00ff">            print *,&quot;Numeros des noeuds : &quot;</font>
+<font color="#a52a2a">180 </font><font color="#ff00ff">            print *,numnoe</font>
+<font color="#a52a2a">181 </font><font color="#ff00ff">         endif</font>
+<font color="#a52a2a">182 </font>
+<font color="#a52a2a">183 </font><font color="#ff00ff">         print *,&quot;Numeros des familles des noeuds : &quot;</font>
+<font color="#a52a2a">184 </font><font color="#ff00ff">         print *,nufano</font>
+<font color="#a52a2a">185 </font><font color="#ff00ff">         </font>
+<font color="#a52a2a">186 </font><font color="#ff00ff">      endif</font>
+<font color="#a52a2a">187 </font><font color="#ff00ff">      </font>
+<font color="#a52a2a">188 </font><font color="#ff00ff">! ** </font><span style="background-color: #ffff00"><font color="#0000ff">L</font></span><font color="#ff00ff">iberation memoire                                            **</font>
+<font color="#a52a2a">189 </font><font color="#ff00ff">      deallocate(coo,nomnoe,numnoe,nufano);</font>
+<font color="#a52a2a">190 </font>
+<font color="#a52a2a">191 </font><font color="#ff00ff">! **  Code retour</font>
+<font color="#a52a2a">192 </font><font color="#ff00ff">      call efexit(cret)</font>
+<font color="#a52a2a">193 </font><font color="#ff00ff">      </font>
+<font color="#a52a2a">194 </font><font color="#ff00ff">      end program test5</font>
+<font color="#a52a2a">195 </font>
+<font color="#a52a2a">196 </font>
+<font color="#a52a2a">197 </font>
+<font color="#a52a2a">198 </font>
+<font color="#a52a2a">199 </font>
+<font color="#a52a2a">200 </font>
 </pre>
 </body>
 </html>

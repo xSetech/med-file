@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2002  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -36,9 +36,9 @@
 med_err
 MEDlienEcr(med_idt fid, char *lienval, char *maa)
 {
-  med_idt gid, chid, did;
+  med_idt gid=0, chid=0, did=0;
   med_size dimd[1];
-  med_err ret;
+  med_err ret=-1;
   char chemin[MED_TAILLE_LIENS+1];
   med_int n ;
   
@@ -55,20 +55,20 @@ MEDlienEcr(med_idt fid, char *lienval, char *maa)
   if ((gid = _MEDdatagroupOuvrir(fid,chemin)) < 0)
     if ((gid = _MEDdatagroupCreer(fid,chemin)) < 0) {
       MESSAGE("Impossible de creer le groupe MED_LIENS : ");
-      SSCRUTE(chemin); return -1;
+      SSCRUTE(chemin); goto ERROR;
     }
 
   /*
    * Si le groupe "maa" n'existe pas, on le cree
    * Sinon => erreur
    */
-  if ((chid = _MEDdatagroupOuvrir(gid,maa)) >= 0) {
-    MESSAGE("Le lien existe déjà : ");
-    SSCRUTE(maa); return -1;
-  }
-
-  if ((chid = _MEDdatagroupCreer(gid,maa)) < 0)
-    return -1;
+  NOFINALBLANK(maa,ERROR);
+  if ((chid = _MEDdatagroupOuvrir(gid,maa)) < 0) 
+    if ((chid = _MEDdatagroupCreer(gid,maa)) < 0) {
+      MESSAGE("Erreur à la création du lien au maillage : ");
+      SSCRUTE(maa);
+      goto ERROR;
+    }
 
   /*
    * On stocke "n" sous forme d'attribut
@@ -76,7 +76,7 @@ MEDlienEcr(med_idt fid, char *lienval, char *maa)
   n = strlen(lienval);
   if ((ret = _MEDattrEntierEcrire(chid,MED_NOM_NBR,&n)) < 0) {
     MESSAGE("Erreur à l'écriture de l'attribut n : ");
-    ISCRUTE(n); return -1;
+    ISCRUTE(n); goto ERROR;
   }
 
   /*
@@ -85,16 +85,23 @@ MEDlienEcr(med_idt fid, char *lienval, char *maa)
   dimd[0] = n;
   if ((ret = _MEDdatasetStringEcrire(chid,MED_NOM_LIE,dimd,lienval))<0) {
     MESSAGE("Impossible d'ecrire le dataset lienval de taille  : ");
-    ISCRUTE(n); return -1;
+    ISCRUTE(n); goto ERROR;
   }
 
   /*
    * On ferme tout
    */
-  if ((ret = _MEDdatagroupFermer(chid)) < 0)
-    return -1;
-  if ((ret = _MEDdatagroupFermer(gid)) < 0)
-    return -1;
+  ret =0;
+ ERROR:
+  if (chid>0)     if (_MEDdatagroupFermer(chid) < 0) {
+    MESSAGE("Impossible de fermer le datagroup : ");
+    ISCRUTE_id(chid);ret=-1; 
+  }
+  
+  if (gid>0)     if (_MEDdatagroupFermer(gid) < 0) {
+    MESSAGE("Impossible de fermer le datagroup : ");
+    ISCRUTE_id(gid);ret=-1;
+  }
 
-  return 0; 
+  return ret;
 }

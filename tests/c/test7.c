@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,12 +24,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -76,7 +84,7 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a la lecture du nombre de mailles MED_TRIA3");
     return -1;
   }
-  printf("Nombre de MED_SEG2 : %d - nombre de MED_TRIA3 : %d\n",nse2,ntr3);
+  printf("Nombre de MED_SEG2 : "IFORMAT" - nombre de MED_TRIA3 : "IFORMAT"\n",nse2,ntr3);
 
   /* Allocations memoire */ 
   tse2 = 2;
@@ -96,14 +104,14 @@ int main (int argc, char **argv)
   if (MEDconnLire(fid,maa,mdim,se2_1,MED_FULL_INTERLACE,profil,2,
 		  MED_ARETE,MED_SEG2,MED_DESC) < 0) {
     MESSAGE("Erreur a la lecture de la connectivite des segments");
-    ret = -1;
+    return -1;
   }
 
   /* Lecture de la connectivite des segments */
   if (MEDconnLire(fid,maa,mdim,se2_2,MED_FULL_INTERLACE,NULL,0,
 		  MED_ARETE  ,MED_SEG2,MED_DESC) < 0) {
     MESSAGE("Erreur a la lecture de la connectivite des segments");
-    ret = -1;
+    return -1;
   }
 
   /* Lecture (optionnelle) des noms des segments */
@@ -121,14 +129,14 @@ int main (int argc, char **argv)
   /* Lecture des numeros des familles des segments */
   if (MEDfamLire(fid,maa,nufase2,nse2,MED_ARETE,MED_SEG2) < 0) {
     MESSAGE("Erreur a la lecture des numéros de famille des segments");
-    ret = -1;
+    return -1;
   }
 
   /* Lecture de la connectivite des triangles */
   if (MEDconnLire(fid,maa,mdim,tr3,MED_NO_INTERLACE,NULL,0,MED_MAILLE,MED_TRIA3,
 		     MED_DESC) < 0) {
     MESSAGE("Erreur a la lecture de la connectivite des triangles");
-    ret = -1;
+    return -1;
   }
 
   /* Lecture (optionnelle) des noms des triangles */
@@ -146,24 +154,24 @@ int main (int argc, char **argv)
   /* Lecture des numeros des familles des triangles */
   if (ret = MEDfamLire(fid,maa,nufatr3,ntr3,MED_MAILLE,MED_TRIA3) < 0) {
     MESSAGE("Erreur a la lecture des numeros de famille des segments");
-    ret = -1;
+    return -1;
   }
 
   /* Fermeture du fichier */
   if (MEDfermer(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier");
-    ret = -1;
+    return -1;
   }
 
   /* Affichage */
   if (ret == 0) {
     printf("Connectivite des segments (1): \n");
     for (i=0;i<nse2*tse2;i++)
-      printf("%d ",*(se2_1+i));
+      printf(IFORMAT" ",*(se2_1+i));
     printf("\n");
     printf("Connectivite des segments (2): \n");
     for (i=0;i<nse2*tse2;i++)
-      printf("%d ",*(se2_2+i));
+      printf(IFORMAT" ",*(se2_2+i));
     if (inoele) {
       printf("\nNoms des segments :\n");
       for (i=0;i<nse2;i++) {
@@ -175,15 +183,15 @@ int main (int argc, char **argv)
     if (inuele) {
       printf("\nNumeros des segments :\n");
       for (i=0;i<nse2;i++)
-	printf("%d ",*(numse2+i));
+	printf(IFORMAT" ",*(numse2+i));
     }      
     printf("\nNumeros des familles des segments :\n");
     for (i=0;i<nse2;i++)
-      printf("%d ",*(nufase2+i));
+      printf(IFORMAT" ",*(nufase2+i));
 
     printf("\nConnectivite des triangles : \n");
     for (i=0;i<ntr3*ttr3;i++)
-      printf("%d ",*(tr3+i));
+      printf(IFORMAT" ",*(tr3+i));
     if (inoele) {
       printf("\nNoms des triangles :\n");
       for (i=0;i<ntr3;i++) {
@@ -195,11 +203,11 @@ int main (int argc, char **argv)
     if (inuele) {
       printf("\nNumeros des triangles :\n");
       for (i=0;i<ntr3;i++)
-	printf("%d ",*(numtr3+i));
+	printf(IFORMAT" ",*(numtr3+i));
     }      
     printf("\nNumeros des familles des triangles :\n");
     for (i=0;i<ntr3;i++)
-      printf("%d ",*(nufatr3+i));
+      printf(IFORMAT" ",*(nufatr3+i));
     
     printf("\n");
   }

@@ -1,16 +1,16 @@
-HDF5 "test10.med" {
+
 GROUP "/" {
    GROUP "CHA" {
       GROUP "champ entier" {
          ATTRIBUTE "NCO" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 3
             }
          }
          ATTRIBUTE "TYP" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 24
@@ -43,21 +43,21 @@ GROUP "/" {
          GROUP "ARE.SE2" {
             GROUP "                  -1                  -1" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 0
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
@@ -89,22 +89,10 @@ GROUP "/" {
                }
                GROUP "maa1" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 5
-                     }
-                  }
-                  ATTRIBUTE "PFL" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "                                "
                      }
                   }
                   ATTRIBUTE "GAU" {
@@ -120,14 +108,26 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 1
                      }
                   }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
                   DATASET "CO" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SIMPLE { ( 15 ) / ( 15 ) }
                      DATA {
                      (0): 0, 10, 20, 30, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
@@ -139,21 +139,21 @@ GROUP "/" {
          GROUP "FAC.TR6" {
             GROUP "                  -1                  -1" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 0
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
@@ -185,22 +185,10 @@ GROUP "/" {
                }
                GROUP "maa1" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 5
-                     }
-                  }
-                  ATTRIBUTE "PFL" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "                                "
                      }
                   }
                   ATTRIBUTE "GAU" {
@@ -216,14 +204,26 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 1
                      }
                   }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
                   DATASET "CO" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SIMPLE { ( 15 ) / ( 15 ) }
                      DATA {
                      (0): 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 12, 22, 32, 42
@@ -235,21 +235,21 @@ GROUP "/" {
          GROUP "MAI.TR6" {
             GROUP "                  -1                  -1" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 0
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
@@ -281,10 +281,29 @@ GROUP "/" {
                }
                GROUP "maa1" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 5
+                     }
+                  }
+                  ATTRIBUTE "GAU" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
+                  ATTRIBUTE "NGA" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 1
                      }
                   }
                   ATTRIBUTE "PFL" {
@@ -299,30 +318,11 @@ GROUP "/" {
                      (0): "PROFIL(champ2)"
                      }
                   }
-                  ATTRIBUTE "GAU" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "                                "
-                     }
-                  }
-                  ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): 1
-                     }
-                  }
                   DATASET "CO" {
-                     DATATYPE  H5T_STD_I32LE
-                     DATASPACE  SIMPLE { ( 15 ) / ( 15 ) }
+                     
+                     DATASPACE  SIMPLE { ( 9 ) / ( 9 ) }
                      DATA {
-                     (0): 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 22, 0, 42
+                     (0): 0, 0, 0, 0, 0, 0, 2, 22, 42
                      }
                   }
                }
@@ -331,21 +331,21 @@ GROUP "/" {
          GROUP "NOE" {
             GROUP "                  -1                  -1" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 0
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
@@ -377,22 +377,10 @@ GROUP "/" {
                }
                GROUP "maa1" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 5
-                     }
-                  }
-                  ATTRIBUTE "PFL" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "                                "
                      }
                   }
                   ATTRIBUTE "GAU" {
@@ -408,14 +396,26 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 1
                      }
                   }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
                   DATASET "CO" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SIMPLE { ( 15 ) / ( 15 ) }
                      DATA {
                      (0): 0, 0, 0, 0, 0, 1, 11, 21, 31, 41, 0, 0, 0, 0, 0
@@ -425,16 +425,253 @@ GROUP "/" {
             }
          }
       }
-      GROUP "champ reel" {
+      GROUP "champ entier 3" {
          ATTRIBUTE "NCO" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 2
             }
          }
          ATTRIBUTE "TYP" {
-            DATATYPE  H5T_STD_I32LE
+            
+            DATASPACE  SCALAR
+            DATA {
+            (0): 24
+            }
+         }
+         ATTRIBUTE "NOM" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 33;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "comp1           comp2           "
+            }
+         }
+         ATTRIBUTE "UNI" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 33;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "unit1           unit2           "
+            }
+         }
+         GROUP "NOE.QU4" {
+            GROUP "                  -1                  -1" {
+               ATTRIBUTE "NDT" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): -1
+                  }
+               }
+               ATTRIBUTE "PDT" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 0
+                  }
+               }
+               ATTRIBUTE "NOR" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): -1
+                  }
+               }
+               ATTRIBUTE "UNI" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 17;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "                "
+                  }
+               }
+               ATTRIBUTE "MAI" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 33;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "maa1"
+                  }
+               }
+               GROUP "maa1" {
+                  ATTRIBUTE "NBR" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 20
+                     }
+                  }
+                  ATTRIBUTE "GAU" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
+                  ATTRIBUTE "NGA" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 4
+                     }
+                  }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
+                  DATASET "CO" {
+                     
+                     DATASPACE  SIMPLE { ( 40 ) / ( 40 ) }
+                     DATA {
+                     (0): 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110,
+                     (12): 120, 130, 140, 150, 160, 170, 180, 190, 0, 0, 0,
+                     (23): 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                     }
+                  }
+               }
+               GROUP "maa2" {
+                  ATTRIBUTE "NBR" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 20
+                     }
+                  }
+                  ATTRIBUTE "GAU" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
+                  ATTRIBUTE "NGA" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 4
+                     }
+                  }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
+                  DATASET "CO" {
+                     
+                     DATASPACE  SIMPLE { ( 40 ) / ( 40 ) }
+                     DATA {
+                     (0): 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110,
+                     (12): 120, 130, 140, 150, 160, 170, 180, 190, 1, 11, 21,
+                     (23): 31, 41, 51, 61, 71, 81, 91, 101, 111, 121, 131,
+                     (34): 141, 151, 161, 171, 181, 191
+                     }
+                  }
+               }
+               GROUP "maa3" {
+                  ATTRIBUTE "NBR" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 20
+                     }
+                  }
+                  ATTRIBUTE "GAU" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
+                  ATTRIBUTE "NGA" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 4
+                     }
+                  }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "PROFIL(champ2)"
+                     }
+                  }
+                  DATASET "CO" {
+                     
+                     DATASPACE  SIMPLE { ( 24 ) / ( 24 ) }
+                     DATA {
+                     (0): 0, 10, 20, 30, 80, 90, 100, 110, 160, 170, 180,
+                     (11): 190, 1, 11, 21, 31, 81, 91, 101, 111, 161, 171,
+                     (22): 181, 191
+                     }
+                  }
+               }
+            }
+         }
+      }
+      GROUP "champ reel" {
+         ATTRIBUTE "NCO" {
+            
+            DATASPACE  SCALAR
+            DATA {
+            (0): 2
+            }
+         }
+         ATTRIBUTE "TYP" {
+            
             DATASPACE  SCALAR
             DATA {
             (0): 6
@@ -467,21 +704,21 @@ GROUP "/" {
          GROUP "MAI.TR6" {
             GROUP "                   1                   2" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 1
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 5.5
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 2
@@ -513,22 +750,10 @@ GROUP "/" {
                }
                GROUP "maa3" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 6
-                     }
-                  }
-                  ATTRIBUTE "PFL" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "                                "
                      }
                   }
                   ATTRIBUTE "GAU" {
@@ -544,14 +769,26 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 3
                      }
                   }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
                   DATASET "CO" {
-                     DATATYPE  H5T_IEEE_F64LE
+                     
                      DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
                      DATA {
                      (0): 0, 2, 10, 12, 20, 22, 0, 0, 0, 0, 0, 0
@@ -561,21 +798,21 @@ GROUP "/" {
             }
             GROUP "                   1                  -1" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 1
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 5.5
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
@@ -607,22 +844,10 @@ GROUP "/" {
                }
                GROUP "maa1" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 6
-                     }
-                  }
-                  ATTRIBUTE "PFL" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "                                "
                      }
                   }
                   ATTRIBUTE "GAU" {
@@ -638,23 +863,7 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): 6
-                     }
-                  }
-                  DATASET "CO" {
-                     DATATYPE  H5T_IEEE_F64LE
-                     DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
-                     DATA {
-                     (0): 0, 0, 0, 0, 0, 0, 1, 3, 11, 13, 21, 23
-                     }
-                  }
-               }
-               GROUP "maa2" {
-                  ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 6
@@ -672,6 +881,22 @@ GROUP "/" {
                      (0): "                                "
                      }
                   }
+                  DATASET "CO" {
+                     
+                     DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
+                     DATA {
+                     (0): 0, 0, 0, 0, 0, 0, 1, 3, 11, 13, 21, 23
+                     }
+                  }
+               }
+               GROUP "maa2" {
+                  ATTRIBUTE "NBR" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 6
+                     }
+                  }
                   ATTRIBUTE "GAU" {
                      DATATYPE  H5T_STRING {
                            STRSIZE 33;
@@ -685,14 +910,26 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 3
                      }
                   }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "                                "
+                     }
+                  }
                   DATASET "CO" {
-                     DATATYPE  H5T_IEEE_F64LE
+                     
                      DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
                      DATA {
                      (0): 0, 2, 10, 12, 20, 22, 0, 0, 0, 0, 0, 0
@@ -702,21 +939,21 @@ GROUP "/" {
             }
             GROUP "                   2                   2" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 2
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 5.6
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 2
@@ -748,22 +985,10 @@ GROUP "/" {
                }
                GROUP "maa1" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 6
-                     }
-                  }
-                  ATTRIBUTE "PFL" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "PROFIL(champ(1))"
                      }
                   }
                   ATTRIBUTE "GAU" {
@@ -779,26 +1004,10 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 1
-                     }
-                  }
-                  DATASET "CO" {
-                     DATATYPE  H5T_IEEE_F64LE
-                     DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
-                     DATA {
-                     (0): 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0
-                     }
-                  }
-               }
-               GROUP "maa2" {
-                  ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): 6
                      }
                   }
                   ATTRIBUTE "PFL" {
@@ -811,6 +1020,22 @@ GROUP "/" {
                      DATASPACE  SCALAR
                      DATA {
                      (0): "PROFIL(champ(1))"
+                     }
+                  }
+                  DATASET "CO" {
+                     
+                     DATASPACE  SIMPLE { ( 2 ) / ( 2 ) }
+                     DATA {
+                     (0): 2, 3
+                     }
+                  }
+               }
+               GROUP "maa2" {
+                  ATTRIBUTE "NBR" {
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 6
                      }
                   }
                   ATTRIBUTE "GAU" {
@@ -826,38 +1051,50 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 3
                      }
                   }
-                  DATASET "CO" {
-                     DATATYPE  H5T_IEEE_F64LE
-                     DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
                      DATA {
-                     (0): 0, 0, 0, 12, 20, 22, 0, 0, 0, 13, 21, 23
+                     (0): "PROFIL(champ(1))"
+                     }
+                  }
+                  DATASET "CO" {
+                     
+                     DATASPACE  SIMPLE { ( 6 ) / ( 6 ) }
+                     DATA {
+                     (0): 12, 20, 22, 13, 21, 23
                      }
                   }
                }
             }
             GROUP "                   3                   2" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 3
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 5.7
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 2
@@ -889,22 +1126,10 @@ GROUP "/" {
                }
                GROUP "maa1" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 6
-                     }
-                  }
-                  ATTRIBUTE "PFL" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "PROFIL(champ(1))"
                      }
                   }
                   ATTRIBUTE "GAU" {
@@ -920,38 +1145,50 @@ GROUP "/" {
                      }
                   }
                   ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 1
                      }
                   }
-                  DATASET "CO" {
-                     DATATYPE  H5T_IEEE_F64LE
-                     DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
+                  ATTRIBUTE "PFL" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
                      DATA {
-                     (0): 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0
+                     (0): "PROFIL(champ(1))"
+                     }
+                  }
+                  DATASET "CO" {
+                     
+                     DATASPACE  SIMPLE { ( 2 ) / ( 2 ) }
+                     DATA {
+                     (0): 0, 3
                      }
                   }
                }
             }
             GROUP "                  -1                  -1" {
                ATTRIBUTE "NDT" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
                   }
                }
                ATTRIBUTE "PDT" {
-                  DATATYPE  H5T_IEEE_F64LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 0
                   }
                }
                ATTRIBUTE "NOR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): -1
@@ -983,7 +1220,26 @@ GROUP "/" {
                }
                GROUP "maa1" {
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 6
+                     }
+                  }
+                  ATTRIBUTE "GAU" {
+                     DATATYPE  H5T_STRING {
+                           STRSIZE 33;
+                           STRPAD H5T_STR_NULLTERM;
+                           CSET H5T_CSET_ASCII;
+                           CTYPE H5T_C_S1;
+                        }
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): "Model n1"
+                     }
+                  }
+                  ATTRIBUTE "NGA" {
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 6
@@ -1001,27 +1257,8 @@ GROUP "/" {
                      (0): "                                "
                      }
                   }
-                  ATTRIBUTE "GAU" {
-                     DATATYPE  H5T_STRING {
-                           STRSIZE 33;
-                           STRPAD H5T_STR_NULLTERM;
-                           CSET H5T_CSET_ASCII;
-                           CTYPE H5T_C_S1;
-                        }
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): "Model n1"
-                     }
-                  }
-                  ATTRIBUTE "NGA" {
-                     DATATYPE  H5T_STD_I32LE
-                     DATASPACE  SCALAR
-                     DATA {
-                     (0): 6
-                     }
-                  }
                   DATASET "CO" {
-                     DATATYPE  H5T_IEEE_F64LE
+                     
                      DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
                      DATA {
                      (0): 0, 2, 10, 12, 20, 22, 1, 3, 11, 13, 21, 23
@@ -1035,7 +1272,7 @@ GROUP "/" {
    GROUP "ENS_MAA" {
       GROUP "maa1" {
          ATTRIBUTE "DIM" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 3
@@ -1054,7 +1291,7 @@ GROUP "/" {
             }
          }
          ATTRIBUTE "TYP" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 0
@@ -1063,7 +1300,7 @@ GROUP "/" {
       }
       GROUP "maa3" {
          ATTRIBUTE "DIM" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 3
@@ -1082,7 +1319,7 @@ GROUP "/" {
             }
          }
          ATTRIBUTE "TYP" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 0
@@ -1093,28 +1330,28 @@ GROUP "/" {
    GROUP "GAUSS" {
       GROUP "Model n1" {
          ATTRIBUTE "NBR" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 6
             }
          }
          ATTRIBUTE "GEO" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 206
             }
          }
          DATASET "COO" {
-            DATATYPE  H5T_IEEE_F64LE
+            
             DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
             DATA {
             (0): -1, -1, 1, -1, 0, 0, 1, -1, -1, 0, -1, 0
             }
          }
          DATASET "GAU" {
-            DATATYPE  H5T_IEEE_F64LE
+            
             DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
             DATA {
             (0): -0.816848, -0.816848, 0.633695, -0.787794, -0.106103,
@@ -1123,7 +1360,7 @@ GROUP "/" {
             }
          }
          DATASET "VAL" {
-            DATATYPE  H5T_IEEE_F64LE
+            
             DATASPACE  SIMPLE { ( 6 ) / ( 6 ) }
             DATA {
             (0): 0.219903, 0.219903, 0.219903, 0.446763, 0.446763, 0.446763
@@ -1132,28 +1369,28 @@ GROUP "/" {
       }
       GROUP "Model n2" {
          ATTRIBUTE "NBR" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 3
             }
          }
          ATTRIBUTE "GEO" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 206
             }
          }
          DATASET "COO" {
-            DATATYPE  H5T_IEEE_F64LE
+            
             DATASPACE  SIMPLE { ( 12 ) / ( 12 ) }
             DATA {
             (0): -1, -1, 1, -1, 0, 0, 1, -1, -1, 0, -1, 0
             }
          }
          DATASET "GAU" {
-            DATATYPE  H5T_IEEE_F64LE
+            
             DATASPACE  SIMPLE { ( 6 ) / ( 6 ) }
             DATA {
             (0): -0.666667, -0.666667, 0.333333, 0.333333, -0.666667,
@@ -1161,7 +1398,7 @@ GROUP "/" {
             }
          }
          DATASET "VAL" {
-            DATATYPE  H5T_IEEE_F64LE
+            
             DATASPACE  SIMPLE { ( 3 ) / ( 3 ) }
             DATA {
             (0): 0.666667, 0.666667, 0.666667
@@ -1171,31 +1408,31 @@ GROUP "/" {
    }
    GROUP "INFOS_GENERALES" {
       ATTRIBUTE "MAJ" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
          (0): 2
          }
       }
       ATTRIBUTE "MIN" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
          (0): 3
          }
       }
       ATTRIBUTE "REL" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
-         (0): 1
+         (0): 5
          }
       }
    }
    GROUP "LIENS" {
       GROUP "maa2" {
          ATTRIBUTE "NBR" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 13
@@ -1219,14 +1456,14 @@ GROUP "/" {
    GROUP "PROFILS" {
       GROUP "PROFIL(champ(1))" {
          ATTRIBUTE "NBR" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 1
             }
          }
          DATASET "PFL" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
             DATA {
             (0): 2
@@ -1235,14 +1472,14 @@ GROUP "/" {
       }
       GROUP "PROFIL(champ2)" {
          ATTRIBUTE "NBR" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 3
             }
          }
          DATASET "PFL" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SIMPLE { ( 3 ) / ( 3 ) }
             DATA {
             (0): 1, 3, 5

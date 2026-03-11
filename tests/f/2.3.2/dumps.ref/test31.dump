@@ -1,0 +1,170 @@
+
+GROUP "/" {
+   GROUP "ENS_MAA" {
+      GROUP "maa1" {
+         ATTRIBUTE "DIM" {
+            
+            DATASPACE  SCALAR
+            DATA {
+            (0): 2
+            }
+         }
+         ATTRIBUTE "DES" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 201;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "un maillage pour test4"
+            }
+         }
+         ATTRIBUTE "TYP" {
+            
+            DATASPACE  SCALAR
+            DATA {
+            (0): 0
+            }
+         }
+         GROUP "NOE" {
+            DATASET "COO" {
+               
+               DATASPACE  SIMPLE { ( 8 ) / ( 8 ) }
+               DATA {
+               (0): 0, 2, 4, 6, 1, 3, 5, 7
+               }
+               ATTRIBUTE "NBR" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 4
+                  }
+               }
+               ATTRIBUTE "REP" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 0
+                  }
+               }
+               ATTRIBUTE "NOM" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 33;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "x               y               "
+                  }
+               }
+               ATTRIBUTE "UNI" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 33;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "cm              cm              "
+                  }
+               }
+            }
+            DATASET "FAM" {
+               
+               DATASPACE  SIMPLE { ( 4 ) / ( 4 ) }
+               DATA {
+               (0): 0, 1, 2, 2
+               }
+               ATTRIBUTE "NBR" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 4
+                  }
+               }
+            }
+            DATASET "GLB" {
+               
+               DATASPACE  SIMPLE { ( 4 ) / ( 4 ) }
+               DATA {
+               (0): 101, 102, 103, 104
+               }
+               ATTRIBUTE "NBR" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 4
+                  }
+               }
+            }
+            DATASET "NOM" {
+               DATATYPE  H5T_STRING {
+                     STRSIZE 1;
+                     STRPAD H5T_STR_NULLTERM;
+                     CSET H5T_CSET_ASCII;
+                     CTYPE H5T_C_S1;
+                  }
+               DATASPACE  SIMPLE { ( 65 ) / ( 65 ) }
+               DATA {
+               (0): "n", "o", "m", "1", " ", " ", " ", " ", " ", " ", " ",
+               (11): " ", " ", " ", " ", " ", "n", "o", "m", "2", " ", " ",
+               (22): " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", "n",
+               (33): "o", "m", "3", " ", " ", " ", " ", " ", " ", " ", " ",
+               (44): " ", " ", " ", " ", "n", "o", "m", "4", " ", " ", " ",
+               (55): " ", " ", " ", " ", " ", " ", " ", " ", " ", ""
+               }
+               ATTRIBUTE "NBR" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 4
+                  }
+               }
+            }
+            DATASET "NUM" {
+               
+               DATASPACE  SIMPLE { ( 4 ) / ( 4 ) }
+               DATA {
+               (0): 1, 2, 3, 4
+               }
+               ATTRIBUTE "NBR" {
+                  
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 4
+                  }
+               }
+            }
+         }
+      }
+   }
+   GROUP "INFOS_GENERALES" {
+      ATTRIBUTE "MAJ" {
+         
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+      ATTRIBUTE "MIN" {
+         
+         DATASPACE  SCALAR
+         DATA {
+         (0): 3
+         }
+      }
+      ATTRIBUTE "REL" {
+         
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+   }
+}
+}

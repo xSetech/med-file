@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -47,30 +47,24 @@ nedffamc(med_int *fid,char *maa,med_int *lon1,char *fam,med_int *lon2,
 	 med_int *n_groupe)
 #endif
 {
-  med_int ret;
-  char *  fn1, *fn2, *fn3, *fn4;
 
-  fn1 = _MED2cstring(maa, (int) * lon1);
-  fn2 = _MED1cstring(fam, (int) * lon2,MED_TAILLE_NOM);
-  fn3 = _MED1cstring(attr_desc,(int) * lon3,
-		     (int) *n_attr*MED_TAILLE_DESC);
-  fn4 = _MED1cstring(groupe, (int) * lon4,
-		     (int) *n_groupe*MED_TAILLE_LNOM);
+
+  char *  name = "nedffamc";
+  int     dummy;
+  med_err fret=-1;
+  med_int majeur, mineur, release;
+  MedFuncType func;
+
+  MEDversionLire( (med_idt) *fid, &majeur, &mineur, &release );
   
-  if (!fn1 || !fn2 || !fn3 || !fn4)
-    return -1; 
+  func = _MEDversionedApi(name,majeur,mineur,release);
+  if ( func != (MedFuncType) NULL )
+    func (dummy, fid, maa, lon1, fam, lon2, 
+	  num, attr_ident, attr_val, attr_desc, 
+	  lon3, n_attr, groupe , lon4, 
+	  n_groupe , &fret);
 
-  ret = (med_int) MEDfamCr((med_idt) *fid,fn1,fn2,(med_int) *num, 
-			   (med_int *) attr_ident,
-			   (med_int *) attr_val, fn3, (med_int) *n_attr, fn4, 
-			   (med_int) *n_groupe);
-
-  _MEDcstringFree(fn1);
-  _MEDcstringFree(fn2); 
-  _MEDcstringFree(fn3);
-  _MEDcstringFree(fn4);
-
-  return(ret);   
+  return fret;
 }
 
 #ifdef PPRO_NT

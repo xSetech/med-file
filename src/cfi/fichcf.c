@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -21,6 +21,9 @@
 #include <med_config.h>
 #include <string.h>
 #include <stdlib.h>
+
+extern void *MedVersionedApiF;
+extern void f77ApiIsSet(void * obj);
 
 #define nedfouvr F77_FUNC(edfouvr,EDFOUVR)
 #define nedfferm F77_FUNC(edfferm,EDFFERM)
@@ -45,6 +48,13 @@ nedfouvr (char *nom,med_int * acces,med_int *lon)
 {
   char *fn;
   int ret;
+
+  /* Cette méthode a pour unique but de forcer la construction
+   de l'objet MedVersionedApiF et donc la mise à jour de MedVersionedApi
+  avec les APis fortran. Certain compilateur supprime le symbole MedVersionedApiF
+  croyant qu'il nest pas utilisé et la mise à jour de MedVersionedApi n'est
+  alors pas effectuée.*/
+  f77ApiIsSet(MedVersionedApiF);
 
   fn = _MED2cstring(nom, (int) * lon);
   if (!fn)
@@ -100,6 +110,7 @@ nedffien (med_int *fid,med_int *quoi,char *str)
 
   /* Solution temporaire */
   longueur = MEDlFichDes((med_idt) *fid);
+  ISCRUTE(longueur);
   fs1 = (char *) malloc(sizeof(char)*longueur+1);
   
   ret = (med_int) MEDfichEntete((med_idt) *fid,(med_fich_info) *quoi,(char *) fs1);

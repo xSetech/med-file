@@ -311,7 +311,8 @@ Les routines disponibles permettent de :
      <ul>
      <li> Les noeuds. 
      <li> Les éléments.
-     <lI> Les points de Gauss des éléments.
+     <li> Les points de Gauss des éléments.
+     <li> Les noeuds par maille.
      </UL>
      Ces valeurs peuvent être associées à
      <ul>
@@ -337,7 +338,8 @@ Les routines disponibles permettent de :
      <ul>
      <li> Les noeuds. 
      <li> Les éléments.
-     <lI> Les points de Gauss des éléments.
+     <li> Les points de Gauss des éléments.
+     <li> Les noeuds par maille.
      </UL>
      Ces valeurs peuvent être associées à
      <ul>
@@ -511,7 +513,7 @@ Cr&eacute;ation d'un champ dans un fichier. </p>
 
 
 
-<li> Le nom d'un champ est un cha&icirc;ne de MED_TAILLE_NOM (32) caract&egrave;res.
+<li> Le nom d'un champ est une cha&icirc;ne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 </li><li>
 Un champ est compos&eacute; d'une ou plusieurs composantes scalaires.
 Chaque
@@ -933,6 +935,46 @@ Ce mot clé indique qu'il est inutile de créer une localisation factice avec des 
 
 
 
+
+
+
+<h4>Champ aux noeuds par maille</h4>
+
+
+
+
+<P>
+<UL>
+<LI> Les
+valeurs du champ peuvent &ecirc;tre d&eacute;finies aux noeuds par maille.
+ Les points de Gauss &eacute;tant sans objet dans ce cas, le param&egrave;tre
+ &lt;locname&gt; est inutilis&eacute;.
+
+<li>Les valeurs (scalaires, vectorielles) aux noeuds d'un &eacute;l&eacute;ment
+ doivent &ecirc;tre contig&uuml;es (quel que soit le mode d'entrelacement).
+
+<lI> Dans le cas d' un
+champ &agrave; plus d'une composante,&nbsp; le mode
+d'entrelacement&nbsp; &lt;modswt&gt; s'applique &agrave; la valeur en
+chaque noeud comme dans le cas d'une valeur (vectorielle) sur une
+entit&eacute; classique.
+
+<LI> La valeur de &lt;nbelem&gt; doit prendre en compte le
+nombre de noeuds par maille.<br>
+
+
+<LI> Il
+est possible d'utiliser les
+deux types de s&eacute;lection d&eacute;finies
+pr&eacute;c&eacute;dement.<br>
+
+
+</UL>
+</P>
+
+
+
+
 <h3><a name="4.4">Remarques</a></h3>
 
 
@@ -950,18 +992,18 @@ Ce mot clé indique qu'il est inutile de créer une localisation factice avec des 
 
   <li> <b>modswt</b> (IN) : MED_FULL_INTERLACE ou MED_NO_INTERLACE.
   </li>
-  <li> <b>locname</b> (IN) : nom de la localisation de taille MED_TAILLE_NOM,
+  <li> <b>locname</b> (IN) : nom de la localisation de taille MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C),
 MED_NOGAUSS sinon.
   </li>
   <li> <b>numco</b> (IN) : num&eacute;ro de composante &agrave;
 s&eacute;lectionner pour l'&eacute;criture s'il y a lieu ou MED_ALL.
   </li>
-  <li> <b>profil</b> (IN) : nom du profil  de taille MED_TAILLE_NOM, &agrave; utiliser s'il y a
+  <li> <b>profil</b> (IN) : nom du profil de taille MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C), &agrave; utiliser s'il y a
 lieu, MED_NOPFL sinon.</li><li><b>pflmod </b>(IN) : {MED_NO_PFLMOD,MED_COMPACT,MED_GLOBAL}.</li>
 
   
   <li> <b>typent</b> (IN) : type d'entit&eacute; sur lequel porte les
-r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE ou MED_NOEUD_MAILLE.
   </li>
   <li> <b>typgeo</b> (IN) : type g&eacute;om&eacute;trique de
 l'entit&eacute; s'il y a lieu :
@@ -1018,7 +1060,7 @@ MED_NONOR sinon.</li>
 
 </ul>
 
-  <li><i>Evolutions apport&eacute;es par MED-fichier V2.2 :</i> 
+  <li><i>Evolutions apport&eacute;es par MED-fichier V2.2 :</i>
   <ul>
   <LI> Disparition
 du param&egrave;tre "mode" qui sp&eacute;cifiait le mode
@@ -1041,6 +1083,19 @@ diff&eacute;rents de valeurs en pr&eacute;cisant des nom de maillages
 différents. 
 <LI> Il est possible de sp&eacute;cifier le mode de
 stockage m&eacute;moire utilis&eacute; pour un profil.
+</UL>
+</li>
+
+
+  <li><i>Evolutions apport&eacute;es par MED-fichier V2.3.3 :</i>
+  <ul>
+  <LI> Valeur MED_NOEUD_MAILLE possible pour le param&egrave;tre &lt;typent&gt;
+  </UL>
+  <li><i>Apport fonctionnel de MED-fichier V2.3.3 : </i>
+
+<UL>
+<LI> Il est d&eacute;sormais possible de stocker des champs aux noeuds par
+ &eacute;l&eacute;ment.
 </UL>
 </li>
 
@@ -1312,7 +1367,7 @@ Retourne les informations propres &agrave; l'identification d'un champ
 
 <p>
 <UL>
-<LI> Un champ est identifi&eacute; par un nom "cha" de taille MED_TAILLE_NOM (32) caract&egrave;res.
+<LI> Un champ est identifi&eacute; par un nom "cha" de taille MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 
 <li>
 Un champ est compos&eacute; d'une ou plusieurs composantes scalaires.
@@ -1533,15 +1588,14 @@ diff&eacute;rent en fonction&nbsp; du couple ("typent","typgeo"), la pr&eacute;s
 documentation l'interdit. Cette routine verra son interface modifi&eacute;e par
 la suppression des param&egrave;tres &lt;typent&gt; et &lt;typegeo&gt;.<br>
 
-<LI>Le nom du champ est cod&eacute; sur MED_TAILLE_NOM (32)
-caract&egrave;res.
+<LI>Le nom du champ est cod&eacute; sur MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 
 <LI> Quelques remarques sur les paramètres :
 <ul>
 
 
   <li> <b>typent</b> (IN) : type d'entit&eacute; sur lequel porte les
-r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE ou MED_NOEUD_MAILLE.
   </li>
   <li> <b>typgeo</b> (IN) : type g&eacute;om&eacute;trique de
 l'entit&eacute; s'il y a lieu :
@@ -2192,7 +2246,7 @@ r&eacute;f&eacute;rences multiples aux maillages :
 <UL>
 
 <LI>Le calcul du nombre de valeurs prend en compte le nombre de points
-de Gauss mais pas le nombre de composantes du champ. Il
+de Gauss (ou le nombre de noeuds par maille) mais pas le nombre de composantes du champ. Il
 convient donc de multiplier le nombre de valeurs obtenu par le nombre
 de composantes du champ.
 
@@ -2272,7 +2326,7 @@ dans "val".
       <li> <b>numco</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro de composante &agrave;
 s&eacute;lectionner pour la lecture s'il y a lieu.
       </li>
-      <li> <b>locname</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : nom du mod&ugrave;le de localisation des points de Gauss pour le type g&eacute;om&eacute;trique concern&eacute;.
+      <li> <b>locname</b>&nbsp;&nbsp;&nbsp; (OUT) : nom du mod&ugrave;le de localisation des points de Gauss pour le type g&eacute;om&eacute;trique concern&eacute;.
       </li>
       <li> <b>profil</b>&nbsp;&nbsp;&nbsp;&nbsp; (OUT) : nom du profil utilis&eacute;.</li><li><b>pflmod</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Indique comment lire les informations en m&eacute;moire. </li>
 
@@ -2635,6 +2689,40 @@ dans le paramètre &lt;locname&gt;. Ce mot clé indique qu'il est inutile de lire 
 </UL>
 
 
+<h4>Lecture des valeurs aux noeuds par maille</h4>
+
+
+
+
+
+
+<UL>
+<LI> Les
+valeurs du champ peuvent &ecirc;tre d&eacute;finies sur les noeuds par maille
+d'un maillage.
+
+<LI> Les
+valeurs (scalaires, vectorielles) aux noeuds d'un
+&eacute;l&eacute;ment sont contig&uuml;es (quel que soit le mode
+d'entrelacement). Dans le cas d' un
+champ &agrave; plus d'une composante,&nbsp; le mode
+d'entrelacement&nbsp; &lt;modswt&gt; s'applique &agrave; la valeur en
+chaque noeud comme dans le cas d'une valeur (vectorielle) sur
+une
+entit&eacute; classique. 
+
+<LI> La taille de &lt;val&gt; retourn&eacute;e par
+la routine <i>MEDnVal/efnval</i> prendre en compte le
+nombre de noeuds par maille utilis&eacute;.
+
+<LI> Il
+est possible d'avoir les
+deux types de s&eacute;lection d&eacute;finies
+pr&eacute;c&eacute;dement.<br>
+
+</UL>
+
+
 
 
 
@@ -2669,7 +2757,7 @@ Précisions supplémentaires sur les paramètres :
 
   <li> <b>modswt</b> &nbsp;&nbsp; &nbsp; (IN) : MED_FULL_INTERLACE ou MED_NO_INTERLACE.
   </li>
-  <li> <b>locname</b> (OUT) : nom de la localisation de taille MED_TAILLE_NOM,
+  <li> <b>locname</b> (OUT) : nom de la localisation de taille MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C),
 MED_NOGAUSS sinon.</li><li><b>numco</b>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; (IN) : num&eacute;ro de composante &agrave;
 s&eacute;lectionner pour la lecture s'il y a lieu,
 MED_ALL sinon..
@@ -2679,7 +2767,7 @@ MED_ALL sinon..
 lieu, MED_NOPFL sinon.
   </li>
   <li> <b>pflmod&nbsp;&nbsp; &nbsp; &nbsp; </b>(IN) : {MED_NO_PFLMOD,MED_COMPACT,MED_GLOBAL}.</li><li><b>typent</b>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; (IN) : type d'entit&eacute; sur lequel porte les
-r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE ou MED_NOEUD_MAILLE.
   </li>
 
   <li> <b>typgeo</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : type g&eacute;om&eacute;trique de

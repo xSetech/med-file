@@ -1,5 +1,30 @@
 include $(top_srcdir)/config/automake.common
+include $(srcdir)/config/medimport.common
+
+AUTOMAKE_OPTIONS = foreign
+
+SUBDIRS 	 = include 2.1.x 2.3.1 .
+
+AM_CPPFLAGS+= -I$(srcdir)/include
+
+lib_LTLIBRARIES   = libmedimport.la 
+libmedimport_la_SOURCES = libmedimport.c
+nodist_EXTRA_libmedimport_la_SOURCES = dummy1.cxx
+libmedimport_la_LDFLAGS = -L$(top_builddir)/src/ -lmed -no-undefined -version-info 0:0:0
+libmedimport_la_LIBADD  = 2.1.x/libMaj21To22.la 2.3.1/libMaj231To232.la $(FLIBS)
+
+lib_LTLIBRARIES   += libmedimportcxx.la 
+libmedimportcxx_la_SOURCES = libmedimportbuilt.cxx
+libmedimportcxx_la_LDFLAGS = -L$(top_builddir)/src/ -lmed -no-undefined -version-info 0:0:0
+libmedimportcxx_la_LIBADD  = 2.1.x/libMaj21To22cxx.la 2.3.1/libMaj231To232cxx.la $(FLIBS)
+CLEANFILES = libmedimportbuilt.cxx
 
 bin_PROGRAMS = medimport
-medimport_LDADD  = $(top_builddir)/src/libmed.la
+medimport_SOURCES = medimport.c
+nodist_EXTRA_medimport_SOURCES = dummy2.cxx
+medimport_LDADD  = ./libmedimport.la $(top_builddir)/src/libmed.la
+
+noinst_PROGRAMS = medimportcxx
+medimportcxx_SOURCES = medimportcxx.cxx
+medimportcxx_LDADD  = ./libmedimportcxx.la $(top_builddir)/src/libmed.la
 

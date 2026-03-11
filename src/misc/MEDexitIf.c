@@ -20,13 +20,13 @@ void exit_if(char * fichier,int ligne, int condition,char * message, char * arg)
     return;
   if (message != NULL)
     if (arg == NULL)
-      fprintf(stderr,"%s : %d : >>>> ERREUR : %s  n",
+      fprintf(stderr,"%s : %d : >>>> ERREUR : %s  \n",
 	      fichier,ligne,message);
     else
-      fprintf(stderr,"%s : %d : >>>> ERREUR : %s %s n",
+      fprintf(stderr,"%s : %d : >>>> ERREUR : %s %s \n",
 	      fichier,ligne,message,arg);
   else
-    fprintf(stderr,"%s : %d : >>>> ERREUR d'allocation memoire n",
+    fprintf(stderr,"%s : %d : >>>> ERREUR d'allocation memoire \n",
 	    fichier,ligne);
   exit(EXIT_FAILURE);
 } 

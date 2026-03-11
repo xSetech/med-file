@@ -1,5 +1,5 @@
 C*************************************************************************
-C COPYRIGHT (C) 1999 - 2003  EDF R&D
+C COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -29,11 +29,11 @@ C
 	include 'med.hf'
 C
 C
-        integer cret,fid, domdst
-        character*32 maa , jnt, maadst,nodenn,nodent
-	character*200 des,dcornn,dcornt
-        integer nmaa, mdim ,ncor, nnoe, type, ind
-        integer cor(6),numglb(100),i
+        integer cret,fid
+        character*32 maa
+	character*200 des
+        integer nmaa, mdim , nnoe, type, ind
+        integer numglb(100),i
 
 
 C  ** Ouverture du fichier test31.med **
@@ -74,7 +74,7 @@ C ** lecture des infos pour le premier maillage
 
 
          print '(A,I1,A,A4,A,I1,A,I4)','maillage '
-     &        ,i,' de nom ',maa,' et de dimension ',mdim,
+     &        ,ind,' de nom ',maa,' et de dimension ',mdim,
      &        ' comportant le nombre de noeud ',nnoe
 
 C ** construction des numeros globaux

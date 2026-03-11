@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -47,7 +47,8 @@ char *_MED2cstring(char *chaine, int longueur)
   if ((nouvelle = (char *) malloc(sizeof(char)*(long_reelle+1))) == NULL)
     return NULL;
 
-  for (i=0;i<long_reelle+1;i++)
+  /* +1 en trop mais caractère écrasé par le caractère null */
+  for (i=0;i<long_reelle+1 ;i++)
     *(nouvelle+i) = *(chaine+i);
   *(nouvelle+long_reelle) = '\0';
 

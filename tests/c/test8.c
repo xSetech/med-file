@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,12 +24,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_idt fid;
   char maa[MED_TAILLE_NOM+1] ="maa1";
@@ -47,7 +55,7 @@ int main (int argc, char **argv)
   int nfamn = 2;
 
   /* Creation du fichier "test8.med" */
-  if ((fid = MEDouvrir("test8.med",MED_CREATION)) < 0) {
+  if ((fid = MEDouvrir("test8.med",MODE_ACCES)) < 0) {
     MESSAGE("Erreur a la creation du fichier test8.med");
     return -1;
   }
@@ -85,14 +93,14 @@ int main (int argc, char **argv)
   for (i=0;i<nfame;i++) {
     strcpy(nomfam,"FAMILLE_ELEMENT_");
     numfam = -(i+1);
-    sprintf(nomfam,"%s%d",nomfam,-numfam);
+    sprintf(nomfam,"%s"IFORMAT,nomfam,-numfam);
     attide = 1;
     attval = numfam*100;
     natt = 1;
     strcpy(attdes,"description attribut");
     strcpy(gro,"groupe1");
     ngro = 1;
-    printf("%s - %d - %d - %d - %d \n",nomfam,numfam,attide,attval,
+    printf("%s - "IFORMAT" - "IFORMAT" - "IFORMAT" - "IFORMAT" \n",nomfam,numfam,attide,attval,
 	   ngro);
     if (MEDfamCr(fid,maa,nomfam,numfam,&attide,&attval,attdes,
 		 natt,gro,ngro) < 0) {
@@ -106,7 +114,7 @@ int main (int argc, char **argv)
   for (i=0;i<nfamn;i++) {
     strcpy(nomfam,"FAMILLE_NOEUD_");
     numfam = i+1;
-    sprintf(nomfam,"%s%d",nomfam,numfam);
+    sprintf(nomfam,"%s"IFORMAT,nomfam,numfam);
     attide = 1;
     attval = numfam*100;
     natt = 1;

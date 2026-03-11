@@ -15,6 +15,7 @@ AC_DEFUN([AC_CHECK_SIZEOF_FORTRAN], [
       cp conftest.$ac_objext conftestf.$ac_objext
       old_LDFLAGS="$LDFLAGS"
       LDFLAGS="conftestf.$ac_objext $LDFLAGS"
+#"$ac_cv_f77_libs"
       AC_TRY_RUN([
 #       include <stdio.h>
 #         define CSIZE F77_FUNC(csize,CSIZE)

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -25,12 +25,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -65,7 +73,7 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a la lecture du nombre de famille");
     return -1;
   }
-  printf("Nombre de familles : %d \n",nfam);
+  printf("Nombre de familles : "IFORMAT" \n",nfam);
 
   /* Lecture de chaque famille */
   for (i=0;i<nfam;i++) {
@@ -85,7 +93,7 @@ int main (int argc, char **argv)
     }
 
     if (ret == 0)
-      printf("Famille %d a %d attributs et %d groupes \n",i+1,natt,ngro); 
+      printf("Famille "IFORMAT" a "IFORMAT" attributs et "IFORMAT" groupes \n",i+1,natt,ngro); 
 
     /* Lecture des informations sur la famille */
     if (ret == 0) {
@@ -103,12 +111,12 @@ int main (int argc, char **argv)
       }
 
       if (ret == 0) {
-	printf("Famille de nom %s et de numero %d : \n",nomfam,numfam);
+	printf("Famille de nom %s et de numero "IFORMAT" : \n",nomfam,numfam);
 	printf("Attributs : \n");
 	for (j=0;j<natt;j++) {
 	  strncpy(str1,attdes+j*MED_TAILLE_DESC,MED_TAILLE_DESC);
 	  str1[MED_TAILLE_DESC] = '\0';
-	  printf("ide = %d - val = %d - des = %s\n",*(attide+j),
+	  printf("ide = "IFORMAT" - val = "IFORMAT" - des = %s\n",*(attide+j),
 		 *(attval+j),str1);
 	}
 	free(attide);

@@ -1,32 +1,32 @@
-HDF5 "test21.med" {
+
 GROUP "/" {
    GROUP "INFOS_GENERALES" {
       ATTRIBUTE "MAJ" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
          (0): 2
          }
       }
       ATTRIBUTE "MIN" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
          (0): 3
          }
       }
       ATTRIBUTE "REL" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
-         (0): 1
+         (0): 5
          }
       }
    }
    GROUP "NUM_DATA" {
       GROUP "VariableEntiere" {
          ATTRIBUTE "TYP" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 28
@@ -46,21 +46,21 @@ GROUP "/" {
          }
          GROUP "                   1                  -1" {
             ATTRIBUTE "NDT" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): 1
                }
             }
             ATTRIBUTE "PDT" {
-               DATATYPE  H5T_IEEE_F64LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): 5.5
                }
             }
             ATTRIBUTE "NOR" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): -1
@@ -79,7 +79,7 @@ GROUP "/" {
                }
             }
             ATTRIBUTE "VAL" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): -789
@@ -88,21 +88,21 @@ GROUP "/" {
          }
          GROUP "                  -1                  -1" {
             ATTRIBUTE "NDT" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): -1
                }
             }
             ATTRIBUTE "PDT" {
-               DATATYPE  H5T_IEEE_F64LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): 0
                }
             }
             ATTRIBUTE "NOR" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): -1
@@ -121,7 +121,7 @@ GROUP "/" {
                }
             }
             ATTRIBUTE "VAL" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): 56
@@ -131,7 +131,7 @@ GROUP "/" {
       }
       GROUP "VariableFlottante" {
          ATTRIBUTE "TYP" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 6
@@ -151,21 +151,21 @@ GROUP "/" {
          }
          GROUP "                   1                   2" {
             ATTRIBUTE "NDT" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): 1
                }
             }
             ATTRIBUTE "PDT" {
-               DATATYPE  H5T_IEEE_F64LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): 5.5
                }
             }
             ATTRIBUTE "NOR" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): 2
@@ -184,7 +184,7 @@ GROUP "/" {
                }
             }
             ATTRIBUTE "VAL" {
-               DATATYPE  H5T_IEEE_F64LE
+               
                DATASPACE  SCALAR
                DATA {
                (0): 67.98

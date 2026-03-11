@@ -189,7 +189,7 @@ ngauss*type_geo/100)</li>
       <li>&nbsp;<span style="font-weight: bold;">wg&nbsp;</span>&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; (IN) : Poids &agrave;
 appliquer aux points d'int&eacute;gration (tableau de taille ngauss)</li>
-      <li><span style="font-weight: bold;">locname</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Nom &agrave; associer &agrave; la localisation (MED_TAILLE_NOM) <br>
+      <li><span style="font-weight: bold;">locname</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Nom &agrave; associer &agrave; la localisation (MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C)) <br>
       </li>
 </ul>
   </li>
@@ -241,7 +241,7 @@ dimension(typegeo/100) que celui de l'&eacute;l&eacute;ment de r&eacute;f&eacute
 
 <h3> <a name="1.4">Remarques</a></h3>
 <UL>
-<LI> Le nom de la localisation est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom de la localisation est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <li> Le mot clé <i>MED_GAUSS_ELNO</i> est un mot clé réservé qui ne peut pas être utilisé
      comme nom de localisation.
 <LI>
@@ -279,7 +279,7 @@ dans la routine <i>MEDchampEcr/efchae</i>.
   <li> <b>Param&egrave;tres</b> :
     <ul>
       <li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : descripteur du fichier</li><li><span style="font-weight: bold;">indice&nbsp;&nbsp;</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : it&eacute;rateur (commence &agrave; 1)</li>
-      <li><span style="font-weight: bold;">locname</span>&nbsp; (OUT): Nom associ&eacute; &agrave; la localisation (MED_TAILLE_NOM) <br>
+      <li><span style="font-weight: bold;">locname</span>&nbsp; (OUT): Nom associ&eacute; &agrave; la localisation (MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C)) <br>
       </li>
       <li><span style="font-weight: bold;">type_geo </span>(OUT): Le type g&eacute;om&eacute;trique de l'entit&eacute; concern&eacute; {MED_POINT,MED_SEG2 ......}</li>
       <li><span style="font-weight: bold;">ngauss&nbsp;&nbsp;</span>&nbsp;&nbsp; (OUT): Nombre de points de Gauss pour l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence consid&eacute;r&eacute;</li>
@@ -354,7 +354,7 @@ r&eacute;f&eacute;rence (tableau de taille ngauss*type_geo/100)</li>
       <li><span style="font-weight: bold;">mode_coo</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Choix du type d'entrelacement utilis&eacute; en m&eacute;moire pour refcoo et gscoo <br>
       </li>
 
-      <li><span style="font-weight: bold;">locname</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Nom &agrave; associer &agrave; la localisation (MED_TAILLE_NOM) <br>
+      <li><span style="font-weight: bold;">locname</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Nom &agrave; associer &agrave; la localisation (MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C)) <br>
       </li>
 
       
@@ -411,7 +411,7 @@ r&eacute;f&eacute;rence. <br>
 
 <p>
 <UL>
-<LI> Le nom de la localisation est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom de la localisation est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI>
 Le type d'entrelacement utilis&eacute; en m&eacute;moire est soit : <br>
 <ul>

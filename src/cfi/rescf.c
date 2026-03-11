@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -129,10 +129,8 @@ nedfchae(med_int *fid, char *maa, med_int *lon1,
     printf(" - Valeur de val[%d]: |%f|\n", i, ( (double *) val)[i]);
   printf(" - Valeur de interlace: |%d|\n", *interlace);
   printf(" - Valeur de nbval    : |%d|\n", *n);
-  printf(" - Valeur de ngauss   : |%d|\n", *ngauss);
   printf(" - Valeur de numco    : |%d|\n", *numco);
   printf(" - Valeur de profil   : |%s|\n", fn3);
-  printf(" - Valeur de mode     : |%d|\n", *mode);
   printf(" - Valeur de type_ent : |%d|\n", *type_ent);
   printf(" - Valeur de type_geo : |%d|\n", *type_geo);
   printf(" - Valeur de numdt    : |%d|\n", *numdt);

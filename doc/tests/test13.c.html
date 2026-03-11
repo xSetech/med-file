@@ -1,215 +1,228 @@
 <html>
 <head>
-<title>~/TMP/test13.c.html</title>
-<meta name="Generator" content="Vim/6.2">
+<title>/misc/View_Dev_V2.3/med.src/med/tests/c/test13.c.html</title>
+<meta name="Generator" content="Vim/7.0">
+<meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
 </head>
-<body bgcolor="#f8fcf8" text="#000000">
+<body bgcolor="#ffffff" text="#000000">
 <pre>
-<font color="#a02828">  1</font>  <font color="#0000f8">/*</font><font color="#0000f8">************************************************************************</font>
-<font color="#a02828">  2</font>  <font color="#0000f8">* COPYRIGHT (C) </font><font color="#f800f8">1999</font><font color="#0000f8"> - </font><font color="#f800f8">2003</font><font color="#0000f8">  EDF R&amp;D</font>
-<font color="#a02828">  3</font>  <font color="#0000f8">* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
-<font color="#a02828">  4</font>  <font color="#0000f8">* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
-<font color="#a02828">  5</font>  <font color="#0000f8">* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
-<font color="#a02828">  6</font>  <font color="#0000f8">* EITHER VERSION </font><font color="#f800f8">2.1</font><font color="#0000f8"> OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
-<font color="#a02828">  7</font>  <font color="#0000f8">*  </font>
-<font color="#a02828">  8</font>  <font color="#0000f8">* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
-<font color="#a02828">  9</font>  <font color="#0000f8">* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
-<font color="#a02828"> 10</font>  <font color="#0000f8">* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
-<font color="#a02828"> 11</font>  <font color="#0000f8">* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
-<font color="#a02828"> 12</font>  <font color="#0000f8">*</font>
-<font color="#a02828"> 13</font>  <font color="#0000f8">* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
-<font color="#a02828"> 14</font>  <font color="#0000f8">* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
-<font color="#a02828"> 15</font>  <font color="#0000f8">* INC., </font><font color="#f800f8">59</font><font color="#0000f8"> TEMPLE PLACE, SUITE </font><font color="#f800f8">330</font><font color="#0000f8">, BOSTON, MA </font><font color="#a020f0">0</font><font color="#f800f8">2111</font><font color="#0000f8">-</font><font color="#f800f8">1307</font><font color="#0000f8"> USA</font>
-<font color="#a02828"> 16</font>  <font color="#0000f8">*</font>
-<font color="#a02828"> 17</font>  <font color="#0000f8">************************************************************************</font><font color="#0000f8">*/</font>
-<font color="#a02828"> 18</font>
-<font color="#a02828"> 19</font>  <font color="#0000f8">/*</font><font color="#0000f8">*****************************************************************************</font>
-<font color="#a02828"> 20</font>  <font color="#0000f8"> * - Nom du fichier : test13.c</font>
-<font color="#a02828"> 21</font>  <font color="#0000f8"> *</font>
-<font color="#a02828"> 22</font>  <font color="#0000f8"> * - Description : lecture des equivalences d'un maillage MED.</font>
-<font color="#a02828"> 23</font>  <font color="#0000f8"> *</font>
-<font color="#a02828"> 24</font>  <font color="#0000f8"> ****************************************************************************</font><font color="#0000f8">*/</font>
-<font color="#a02828"> 25</font>
-<font color="#a02828"> 26</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;med.h&gt;</font>
-<font color="#a02828"> 27</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;med_utils.h&gt;</font>
-<font color="#a02828"> 28</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;stdio.h&gt;</font>
-<font color="#a02828"> 29</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;string.h&gt;</font>
-<font color="#a02828"> 30</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;stdlib.h&gt;</font>
-<font color="#a02828"> 31</font>
-<font color="#a02828"> 32</font>  <font color="#0000f8">/*</font><font color="#0000f8"> On prend en compte tous les types de mailles concernees</font>
-<font color="#a02828"> 33</font>  <font color="#0000f8">   par les equivalences </font><font color="#0000f8">*/</font>
-<font color="#a02828"> 34</font>  <font color="#a020f0">#define MED_NBR_MAILLE_EQU </font><font color="#f800f8">8</font>
-<font color="#a02828"> 35</font>
-<font color="#a02828"> 36</font>  <font color="#288850"><b>int</b></font> main (<font color="#288850"><b>int</b></font> argc, <font color="#288850"><b>char</b></font> **argv)
-<font color="#a02828"> 37</font>  {
-<font color="#a02828"> 38</font>    med_err ret = <font color="#f800f8">0</font>;
-<font color="#a02828"> 39</font>    med_idt fid;
-<font color="#a02828"> 40</font>    <font color="#288850"><b>char</b></font> maa[MED_TAILLE_NOM+<font color="#f800f8">1</font>];
-<font color="#a02828"> 41</font>    med_int mdim;
-<font color="#a02828"> 42</font>    med_int nequ,ncor;
-<font color="#a02828"> 43</font>    med_int *cor;
-<font color="#a02828"> 44</font>    <font color="#288850"><b>char</b></font> equ[MED_TAILLE_NOM+<font color="#f800f8">1</font>];
-<font color="#a02828"> 45</font>    <font color="#288850"><b>char</b></font> des[MED_TAILLE_DESC+<font color="#f800f8">1</font>];
-<font color="#a02828"> 46</font>    med_geometrie_element typmai[MED_NBR_GEOMETRIE_MAILLE+<font color="#f800f8">1</font>] = {MED_POINT1,MED_SEG2,
-<font color="#a02828"> 47</font>                                    MED_SEG3,MED_TRIA3,
-<font color="#a02828"> 48</font>                                    MED_TRIA6,MED_QUAD4,
-<font color="#a02828"> 49</font>                                    MED_QUAD8,MED_POLYGONE};
-<font color="#a02828"> 50</font>    med_geometrie_element typfac[MED_NBR_GEOMETRIE_FACE+<font color="#f800f8">1</font>] = {MED_TRIA3,MED_TRIA6,
-<font color="#a02828"> 51</font>                                  MED_QUAD4,MED_QUAD8,
-<font color="#a02828"> 52</font>                                  MED_POLYGONE};
-<font color="#a02828"> 53</font>    med_geometrie_element typare[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};
-<font color="#a02828"> 54</font>    <font color="#288850"><b>int</b></font> i,j,k;
-<font color="#a02828"> 55</font>    med_maillage type;
-<font color="#a02828"> 56</font>
-<font color="#a02828"> 57</font>    <font color="#a02828"><b>if</b></font> (argc != <font color="#f800f8">2</font>) {
-<font color="#a02828"> 58</font>      MESSAGE(<font color="#f800f8">&quot;Il faut passer un fichier MED en paramètre&quot;</font>);
-<font color="#a02828"> 59</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828"> 60</font>    }
-<font color="#a02828"> 61</font>
-<font color="#a02828"> 62</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Ouverture du fichier passe en argument en lecture seule </font><font color="#0000f8">*/</font>
-<font color="#a02828"> 63</font>    <font color="#a02828"><b>if</b></font> ((fid = MEDouvrir(argv[<font color="#f800f8">1</font>],MED_LECTURE)) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828"> 64</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a l'ouverture du fichier : &quot;</font>); SSCRUTE(argv[<font color="#f800f8">1</font>]);
-<font color="#a02828"> 65</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828"> 66</font>    }
-<font color="#a02828"> 67</font>
-<font color="#a02828"> 68</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Lecture des infos sur le premier maillage </font><font color="#0000f8">*/</font>
-<font color="#a02828"> 69</font>    <font color="#a02828"><b>if</b></font> (MEDmaaInfo(fid,<font color="#f800f8">1</font>,maa,&amp;mdim,&amp;type,des) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828"> 70</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a lecture des infos sur le 1er maillage&quot;</font>);
-<font color="#a02828"> 71</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828"> 72</font>    }
-<font color="#a02828"> 73</font>    printf(<font color="#f800f8">&quot;Maillage de nom </font><font color="#6858c8">%s</font><font color="#f800f8"> et de dimension </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,maa,mdim);
-<font color="#a02828"> 74</font>
-<font color="#a02828"> 75</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Lecture du nombre d'equivalence </font><font color="#0000f8">*/</font>
-<font color="#a02828"> 76</font>    <font color="#a02828"><b>if</b></font> ((nequ = MEDnEquiv(fid,maa)) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828"> 77</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture du nombre d'equivalence&quot;</font>);
-<font color="#a02828"> 78</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828"> 79</font>    }
-<font color="#a02828"> 80</font>    printf(<font color="#f800f8">&quot;Nombre d'equivalences : </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,nequ);
-<font color="#a02828"> 81</font>
-<font color="#a02828"> 82</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Lecture de toutes les equivalences du maillage </font><font color="#0000f8">*/</font>
-<font color="#a02828"> 83</font>    <font color="#a02828"><b>if</b></font> (nequ &gt; <font color="#f800f8">0</font>)
-<font color="#a02828"> 84</font>      <font color="#a02828"><b>for</b></font> (i = <font color="#f800f8">0</font>;i&lt;nequ;i++) {
-<font color="#a02828"> 85</font>        printf(<font color="#f800f8">&quot;Equivalence numero : </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,i+<font color="#f800f8">1</font>);
-<font color="#a02828"> 86</font>
-<font color="#a02828"> 87</font>        <font color="#0000f8">/*</font><font color="#0000f8"> Lecture des infos sur l'equivalence </font><font color="#0000f8">*/</font>
-<font color="#a02828"> 88</font>        <font color="#a02828"><b>if</b></font> (MEDequivInfo(fid,maa,i+<font color="#f800f8">1</font>,equ,des) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828"> 89</font>          MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture de l'equivalence d'indice&quot;</font>);
-<font color="#a02828"> 90</font>          ISCRUTE(i+<font color="#f800f8">1</font>);
-<font color="#a02828"> 91</font>          <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828"> 92</font>        }
-<font color="#a02828"> 93</font>        printf(<font color="#f800f8">&quot;Nom de l'equivalence: </font><font color="#6858c8">%s</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,equ);
-<font color="#a02828"> 94</font>        printf(<font color="#f800f8">&quot;Description de l'equivalence : </font><font color="#6858c8">%s</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,des);
-<font color="#a02828"> 95</font>
-<font color="#a02828"> 96</font>        <font color="#0000f8">/*</font><font color="#0000f8"> Lecture des correspondances sur les differents types d'entites </font><font color="#0000f8">*/</font>
-<font color="#a02828"> 97</font>
-<font color="#a02828"> 98</font>        <font color="#0000f8">/*</font><font color="#0000f8"> Les noeuds </font><font color="#0000f8">*/</font>
-<font color="#a02828"> 99</font>        <font color="#a02828"><b>if</b></font> ((ncor = MEDnCorres(fid,maa,equ,MED_NOEUD,<font color="#f800f8">0</font>)) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">100</font>          MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture du nombre de correspondance sur les noeuds&quot;</font>);
-<font color="#a02828">101</font>          <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828">102</font>        }
-<font color="#a02828">103</font>        printf(<font color="#f800f8">&quot;Il y a </font><font color="#6858c8">%d</font><font color="#f800f8"> correspondances sur les noeuds </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,ncor);
-<font color="#a02828">104</font>        <font color="#a02828"><b>if</b></font> (ncor &gt; <font color="#f800f8">0</font>) {
-<font color="#a02828">105</font>          cor = (med_int*) malloc(<font color="#a02828"><b>sizeof</b></font>(med_int)*ncor*<font color="#f800f8">2</font>);
-<font color="#a02828">106</font>          <font color="#a02828"><b>if</b></font> (MEDequivLire(fid,maa,equ,cor,ncor,MED_NOEUD,<font color="#f800f8">0</font>) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">107</font>              MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture des correspondances sur les noeuds&quot;</font>);
-<font color="#a02828">108</font>              ret = -<font color="#f800f8">1</font>;
-<font color="#a02828">109</font>          }
-<font color="#a02828">110</font>        <font color="#a02828"><b>if</b></font> (ret == <font color="#f800f8">0</font>)
-<font color="#a02828">111</font>          <font color="#a02828"><b>for</b></font> (j=<font color="#f800f8">0</font>;j&lt;ncor;j++)
-<font color="#a02828">112</font>              printf(<font color="#f800f8">&quot;Correspondance </font><font color="#6858c8">%d</font><font color="#f800f8"> : </font><font color="#6858c8">%d</font><font color="#f800f8"> et </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,j+<font color="#f800f8">1</font>,*(cor+<font color="#f800f8">2</font>*j),
-<font color="#a02828">113</font>              *(cor+<font color="#f800f8">2</font>*j+<font color="#f800f8">1</font>));
-<font color="#a02828">114</font>          free(cor);
-<font color="#a02828">115</font>        }
-<font color="#a02828">116</font>
-<font color="#a02828">117</font>        <font color="#0000f8">/*</font><font color="#0000f8"> Les mailles : on ne prend pas en compte les mailles 3D </font><font color="#0000f8">*/</font>
-<font color="#a02828">118</font>        <font color="#a02828"><b>if</b></font> (ret == <font color="#f800f8">0</font>)
-<font color="#a02828">119</font>          <font color="#a02828"><b>for</b></font> (j=<font color="#f800f8">0</font>;j&lt;MED_NBR_MAILLE_EQU;j++) {
-<font color="#a02828">120</font>
-<font color="#a02828">121</font>              <font color="#a02828"><b>if</b></font> ((ncor = MEDnCorres(fid,maa,equ,MED_MAILLE,typmai[j])) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">122</font>                  MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture du nombre de correspondance sur les mailles : &quot;</font>);
-<font color="#a02828">123</font>                  ISCRUTE(typmai[j]);
-<font color="#a02828">124</font>                  <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828">125</font>              }
-<font color="#a02828">126</font>              printf(<font color="#f800f8">&quot;Il y a </font><font color="#6858c8">%d</font><font color="#f800f8"> correspondances sur les mailles </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,ncor,
-<font color="#a02828">127</font>              typmai[j]);
-<font color="#a02828">128</font>              <font color="#a02828"><b>if</b></font> (ncor &gt; <font color="#f800f8">0</font>) {
-<font color="#a02828">129</font>                  cor = (med_int*) malloc(<font color="#a02828"><b>sizeof</b></font>(med_int)*ncor*<font color="#f800f8">2</font>);
-<font color="#a02828">130</font>                  <font color="#a02828"><b>if</b></font> (MEDequivLire(fid,maa,equ,cor,ncor,MED_MAILLE,
-<font color="#a02828">131</font>                       typmai[j]) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">132</font>                      MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture des correspondances sur les mailles : &quot;</font>);
-<font color="#a02828">133</font>                      ISCRUTE(typmai[j]);
-<font color="#a02828">134</font>                      ret = -<font color="#f800f8">1</font>;
-<font color="#a02828">135</font>              }
-<font color="#a02828">136</font>              <font color="#a02828"><b>if</b></font> (ret == <font color="#f800f8">0</font>)
-<font color="#a02828">137</font>                  <font color="#a02828"><b>for</b></font> (k=<font color="#f800f8">0</font>;k&lt;ncor;k++)
-<font color="#a02828">138</font>                      printf(<font color="#f800f8">&quot;Correspondance </font><font color="#6858c8">%d</font><font color="#f800f8"> : </font><font color="#6858c8">%d</font><font color="#f800f8"> et </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,k+<font color="#f800f8">1</font>,*(cor+<font color="#f800f8">2</font>*k),
-<font color="#a02828">139</font>                      *(cor+<font color="#f800f8">2</font>*k+<font color="#f800f8">1</font>));
-<font color="#a02828">140</font>                  free(cor);
-<font color="#a02828">141</font>        }
-<font color="#a02828">142</font>      }
-<font color="#a02828">143</font>
-<font color="#a02828">144</font>        <font color="#0000f8">/*</font><font color="#0000f8"> Les faces </font><font color="#0000f8">*/</font>
-<font color="#a02828">145</font>        <font color="#a02828"><b>if</b></font> (ret == <font color="#f800f8">0</font>)
-<font color="#a02828">146</font>          <font color="#a02828"><b>for</b></font> (j=<font color="#f800f8">0</font>;j&lt;MED_NBR_GEOMETRIE_FACE+<font color="#f800f8">1</font>;j++) {
-<font color="#a02828">147</font>              <font color="#a02828"><b>if</b></font> ((ncor = MEDnCorres(fid,maa,equ,MED_FACE,typfac[j])) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">148</font>                  MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture du nombre de correspondance sur les faces : &quot;</font>);
-<font color="#a02828">149</font>                  ISCRUTE(typfac[j]);
-<font color="#a02828">150</font>          <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828">151</font>          }
-<font color="#a02828">152</font>          printf(<font color="#f800f8">&quot;Il y a </font><font color="#6858c8">%d</font><font color="#f800f8"> correspondances sur les faces </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,ncor,
-<font color="#a02828">153</font>               typfac[j]);
-<font color="#a02828">154</font>          <font color="#a02828"><b>if</b></font> (ncor &gt; <font color="#f800f8">0</font>) {
-<font color="#a02828">155</font>              cor = (med_int*) malloc(<font color="#a02828"><b>sizeof</b></font>(med_int)*ncor*<font color="#f800f8">2</font>);
-<font color="#a02828">156</font>              <font color="#a02828"><b>if</b></font> (MEDequivLire(fid,maa,equ,cor,ncor,MED_FACE,
-<font color="#a02828">157</font>                       typfac[j]) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">158</font>                  MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture des correspondances sur les faces : &quot;</font>);
-<font color="#a02828">159</font>                  ISCRUTE(typfac[j]);
-<font color="#a02828">160</font>                  ret = -<font color="#f800f8">1</font>;
-<font color="#a02828">161</font>              }
-<font color="#a02828">162</font>              <font color="#a02828"><b>if</b></font> (ret == <font color="#f800f8">0</font>)
-<font color="#a02828">163</font>                  <font color="#a02828"><b>for</b></font> (k=<font color="#f800f8">0</font>;k&lt;ncor;k++)
-<font color="#a02828">164</font>                      printf(<font color="#f800f8">&quot;Correspondance </font><font color="#6858c8">%d</font><font color="#f800f8"> : </font><font color="#6858c8">%d</font><font color="#f800f8"> et </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,k+<font color="#f800f8">1</font>,*(cor+<font color="#f800f8">2</font>*k),
-<font color="#a02828">165</font>                          *(cor+<font color="#f800f8">2</font>*k+<font color="#f800f8">1</font>));
-<font color="#a02828">166</font>                  free(cor);
-<font color="#a02828">167</font>              }
-<font color="#a02828">168</font>          }
-<font color="#a02828">169</font>
-<font color="#a02828">170</font>        <font color="#0000f8">/*</font><font color="#0000f8">  Les aretes </font><font color="#0000f8">*/</font>
-<font color="#a02828">171</font>        <font color="#a02828"><b>if</b></font> (ret == <font color="#f800f8">0</font>)
-<font color="#a02828">172</font>          <font color="#a02828"><b>for</b></font> (j=<font color="#f800f8">0</font>;j&lt;MED_NBR_GEOMETRIE_ARETE;j++) {
-<font color="#a02828">173</font>              <font color="#a02828"><b>if</b></font> ((ncor = MEDnCorres(fid,maa,equ,MED_ARETE,typare[j])) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">174</font>                  MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture du nombre de correspondance sur les aretes : &quot;</font>);
-<font color="#a02828">175</font>                  ISCRUTE(typare[j]);
-<font color="#a02828">176</font>                  <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828">177</font>              }
-<font color="#a02828">178</font>              printf(<font color="#f800f8">&quot;Il y a </font><font color="#6858c8">%d</font><font color="#f800f8"> correspondances sur les aretes </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,ncor,
-<font color="#a02828">179</font>                  typare[j]);
-<font color="#a02828">180</font>              <font color="#a02828"><b>if</b></font> (ncor &gt; <font color="#f800f8">0</font>) {
-<font color="#a02828">181</font>                  cor = (med_int*) malloc(<font color="#a02828"><b>sizeof</b></font>(med_int)*ncor*<font color="#f800f8">2</font>);
-<font color="#a02828">182</font>              <font color="#a02828"><b>if</b></font> (MEDequivLire(fid,maa,equ,cor,ncor,MED_ARETE,
-<font color="#a02828">183</font>                         typare[j]) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">184</font>                  MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture des correspondances sur les faces : &quot;</font>);
-<font color="#a02828">185</font>                  ISCRUTE(typare[j]);
-<font color="#a02828">186</font>                  ret = -<font color="#f800f8">1</font>;
-<font color="#a02828">187</font>              }
-<font color="#a02828">188</font>              <font color="#a02828"><b>if</b></font> (ret == <font color="#f800f8">0</font>)
-<font color="#a02828">189</font>                  <font color="#a02828"><b>for</b></font> (k=<font color="#f800f8">0</font>;k&lt;ncor;k++)
-<font color="#a02828">190</font>                      printf(<font color="#f800f8">&quot;Correspondance </font><font color="#6858c8">%d</font><font color="#f800f8"> : </font><font color="#6858c8">%d</font><font color="#f800f8"> et </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,k+<font color="#f800f8">1</font>,*(cor+<font color="#f800f8">2</font>*k),
-<font color="#a02828">191</font>                          *(cor+<font color="#f800f8">2</font>*k+<font color="#f800f8">1</font>));
-<font color="#a02828">192</font>                  free(cor);
-<font color="#a02828">193</font>              }
-<font color="#a02828">194</font>          }
-<font color="#a02828">195</font>
-<font color="#a02828">196</font>      }
-<font color="#a02828">197</font>
-<font color="#a02828">198</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Fermeture du fichier </font><font color="#0000f8">*/</font>
-<font color="#a02828">199</font>    <font color="#a02828"><b>if</b></font> (MEDfermer(fid) &lt; <font color="#f800f8">0</font>) {
-<font color="#a02828">200</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la fermeture du fichier &quot;</font>);
-<font color="#a02828">201</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-<font color="#a02828">202</font>    }
-<font color="#a02828">203</font>
-<font color="#a02828">204</font>    <font color="#a02828"><b>return</b></font> ret;
-<font color="#a02828">205</font>  }
+<font color="#a52a2a">  1 </font><font color="#0000ff">/*</font><font color="#0000ff">************************************************************************</font>
+<font color="#a52a2a">  2 </font><font color="#0000ff">* COPYRIGHT (C) 1999 - 2007  EDF R&amp;D, CEA/DEN</font>
+<font color="#a52a2a">  3 </font><font color="#0000ff">* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a52a2a">  4 </font><font color="#0000ff">* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a52a2a">  5 </font><font color="#0000ff">* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a52a2a">  6 </font><font color="#0000ff">* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a52a2a">  7 </font><font color="#0000ff">*  </font>
+<font color="#a52a2a">  8 </font><font color="#0000ff">* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a52a2a">  9 </font><font color="#0000ff">* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a52a2a"> 10 </font><font color="#0000ff">* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a52a2a"> 11 </font><font color="#0000ff">* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a52a2a"> 12 </font><font color="#0000ff">*</font>
+<font color="#a52a2a"> 13 </font><font color="#0000ff">* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a52a2a"> 14 </font><font color="#0000ff">* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a52a2a"> 15 </font><font color="#0000ff">* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a52a2a"> 16 </font><font color="#0000ff">*</font>
+<font color="#a52a2a"> 17 </font><font color="#0000ff">************************************************************************</font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 18 </font>
+<font color="#a52a2a"> 19 </font><font color="#0000ff">/*</font><font color="#0000ff">*****************************************************************************</font>
+<font color="#a52a2a"> 20 </font><font color="#0000ff"> * - Nom du fichier : test13.c</font>
+<font color="#a52a2a"> 21 </font><font color="#0000ff"> *</font>
+<font color="#a52a2a"> 22 </font><font color="#0000ff"> * - Description : lecture des equivalences d'un maillage MED.</font>
+<font color="#a52a2a"> 23 </font><font color="#0000ff"> *</font>
+<font color="#a52a2a"> 24 </font><font color="#0000ff"> ****************************************************************************</font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 25 </font>
+<font color="#a52a2a"> 26 </font><font color="#a020f0">#include </font><font color="#ff00ff">&lt;med.h&gt;</font>
+<font color="#a52a2a"> 27 </font><font color="#a020f0">#define MESGERR</font>
+<font color="#a52a2a"> 28 </font><font color="#a020f0">#include </font><font color="#ff00ff">&lt;med_utils.h&gt;</font>
+<font color="#a52a2a"> 29 </font>
+<font color="#a52a2a"> 30 </font><font color="#a020f0">#ifdef DEF_LECT_ECR</font>
+<font color="#a52a2a"> 31 </font><font color="#a020f0">#define MODE_ACCES MED_LECTURE_ECRITURE</font>
+<font color="#a52a2a"> 32 </font><font color="#a020f0">#elif DEF_LECT_AJOUT</font>
+<font color="#a52a2a"> 33 </font><font color="#a020f0">#define MODE_ACCES MED_LECTURE_AJOUT</font>
+<font color="#a52a2a"> 34 </font><font color="#a020f0">#else</font>
+<font color="#a52a2a"> 35 </font><font color="#a020f0">#define MODE_ACCES MED_CREATION</font>
+<font color="#a52a2a"> 36 </font><font color="#a020f0">#endif</font>
+<font color="#a52a2a"> 37 </font>
+<font color="#a52a2a"> 38 </font><font color="#0000ff">/*</font><font color="#0000ff"> On prend en compte tous les types de mailles concernees</font>
+<font color="#a52a2a"> 39 </font><font color="#0000ff"> *    par les equivalences </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 40 </font><font color="#a020f0">#define MED_NBR_MAILLE_EQU </font><font color="#ff00ff">8</font>
+<font color="#a52a2a"> 41 </font>
+<font color="#a52a2a"> 42 </font><font color="#2e8b57"><b>int</b></font> main (<font color="#2e8b57"><b>int</b></font> argc, <font color="#2e8b57"><b>char</b></font> **argv)
+<font color="#a52a2a"> 43 </font>
+<font color="#a52a2a"> 44 </font>
+<font color="#a52a2a"> 45 </font>{
+<font color="#a52a2a"> 46 </font>  med_err ret = <font color="#ff00ff">0</font>;
+<font color="#a52a2a"> 47 </font>  med_idt fid;
+<font color="#a52a2a"> 48 </font>  <font color="#2e8b57"><b>char</b></font> maa[MED_TAILLE_NOM+<font color="#ff00ff">1</font>];
+<font color="#a52a2a"> 49 </font>  med_int mdim;
+<font color="#a52a2a"> 50 </font>  med_int nequ,ncor;
+<font color="#a52a2a"> 51 </font>  med_int *cor;
+<font color="#a52a2a"> 52 </font>  <font color="#2e8b57"><b>char</b></font> equ[MED_TAILLE_NOM+<font color="#ff00ff">1</font>];
+<font color="#a52a2a"> 53 </font>  <font color="#2e8b57"><b>char</b></font> des[MED_TAILLE_DESC+<font color="#ff00ff">1</font>];
+<font color="#a52a2a"> 54 </font>  med_geometrie_element typmai[MED_NBR_GEOMETRIE_MAILLE+<font color="#ff00ff">1</font>] = {MED_POINT1,MED_SEG2,
+<font color="#a52a2a"> 55 </font>                                                              MED_SEG3,MED_TRIA3,
+<font color="#a52a2a"> 56 </font>                                                              MED_TRIA6,MED_QUAD4,
+<font color="#a52a2a"> 57 </font>                                                              MED_QUAD8,MED_POLYGONE};
+<font color="#a52a2a"> 58 </font>  med_geometrie_element typfac[MED_NBR_GEOMETRIE_FACE+<font color="#ff00ff">1</font>] = {MED_TRIA3,MED_TRIA6,
+<font color="#a52a2a"> 59 </font>                                                            MED_QUAD4,MED_QUAD8,
+<font color="#a52a2a"> 60 </font>                                                            MED_POLYGONE};
+<font color="#a52a2a"> 61 </font>  med_geometrie_element typare[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};
+<font color="#a52a2a"> 62 </font>  <font color="#2e8b57"><b>int</b></font> i,j,k;
+<font color="#a52a2a"> 63 </font>  med_maillage type;
+<font color="#a52a2a"> 64 </font>
+<font color="#a52a2a"> 65 </font>  <font color="#a52a2a"><b>if</b></font> (argc != <font color="#ff00ff">2</font>) {
+<font color="#a52a2a"> 66 </font>    MESSAGE(<font color="#ff00ff">&quot;Il faut passer un fichier MED en paramètre&quot;</font>);
+<font color="#a52a2a"> 67 </font>    <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a"> 68 </font>  }
+<font color="#a52a2a"> 69 </font>
+<font color="#a52a2a"> 70 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Ouverture du fichier passe en argument en lecture seule </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 71 </font>  <font color="#a52a2a"><b>if</b></font> ((fid = MEDouvrir(argv[<font color="#ff00ff">1</font>],MED_LECTURE)) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a"> 72 </font>    MESSAGE(<font color="#ff00ff">&quot;Erreur a l'ouverture du fichier : &quot;</font>); SSCRUTE(argv[<font color="#ff00ff">1</font>]);
+<font color="#a52a2a"> 73 </font>    <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a"> 74 </font>  }
+<font color="#a52a2a"> 75 </font>
+<font color="#a52a2a"> 76 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Lecture des infos sur le premier maillage </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 77 </font>  <font color="#a52a2a"><b>if</b></font> (MEDmaaInfo(fid,<font color="#ff00ff">1</font>,maa,&amp;mdim,&amp;type,des) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a"> 78 </font>    MESSAGE(<font color="#ff00ff">&quot;Erreur a lecture des infos sur le 1er maillage&quot;</font>);
+<font color="#a52a2a"> 79 </font>    <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a"> 80 </font>  }
+<font color="#a52a2a"> 81 </font>  printf(<font color="#ff00ff">&quot;Maillage de nom </font><font color="#6a5acd">%s</font><font color="#ff00ff"> et de dimension </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,maa,mdim);
+<font color="#a52a2a"> 82 </font>
+<font color="#a52a2a"> 83 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Lecture du nombre d'equivalence </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 84 </font>  <font color="#a52a2a"><b>if</b></font> ((nequ = MEDnEquiv(fid,maa)) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a"> 85 </font>    MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre d'equivalence&quot;</font>);
+<font color="#a52a2a"> 86 </font>    <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a"> 87 </font>  }
+<font color="#a52a2a"> 88 </font>  printf(<font color="#ff00ff">&quot;Nombre d'equivalences : </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,nequ);
+<font color="#a52a2a"> 89 </font>
+<font color="#a52a2a"> 90 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Lecture de toutes les equivalences du maillage </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 91 </font>  <font color="#a52a2a"><b>if</b></font> (nequ &gt; <font color="#ff00ff">0</font>)
+<font color="#a52a2a"> 92 </font>    <font color="#a52a2a"><b>for</b></font> (i = <font color="#ff00ff">0</font>;i&lt;nequ;i++) {
+<font color="#a52a2a"> 93 </font>      printf(<font color="#ff00ff">&quot;Equivalence numero : </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,i+<font color="#ff00ff">1</font>);
+<font color="#a52a2a"> 94 </font>
+<font color="#a52a2a"> 95 </font>      <font color="#0000ff">/*</font><font color="#0000ff"> Lecture des infos sur l'equivalence </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 96 </font>      <font color="#a52a2a"><b>if</b></font> (MEDequivInfo(fid,maa,i+<font color="#ff00ff">1</font>,equ,des) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a"> 97 </font>        MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture de l'equivalence d'indice&quot;</font>);
+<font color="#a52a2a"> 98 </font>        ISCRUTE(i+<font color="#ff00ff">1</font>);
+<font color="#a52a2a"> 99 </font>        <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">100 </font>      }
+<font color="#a52a2a">101 </font>      printf(<font color="#ff00ff">&quot;Nom de l'equivalence: </font><font color="#6a5acd">%s</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,equ);
+<font color="#a52a2a">102 </font>      printf(<font color="#ff00ff">&quot;Description de l'equivalence : </font><font color="#6a5acd">%s</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,des);
+<font color="#a52a2a">103 </font>
+<font color="#a52a2a">104 </font>      <font color="#0000ff">/*</font><font color="#0000ff"> Lecture des correspondances sur les differents types d'entites </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">105 </font>
+<font color="#a52a2a">106 </font>      <font color="#0000ff">/*</font><font color="#0000ff"> Les noeuds </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">107 </font>      <font color="#a52a2a"><b>if</b></font> ((ncor = MEDnCorres(fid,maa,equ,MED_NOEUD,<font color="#ff00ff">0</font>)) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">108 </font>        MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre de correspondance sur les noeuds&quot;</font>);
+<font color="#a52a2a">109 </font>        <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">110 </font>      }
+<font color="#a52a2a">111 </font>      printf(<font color="#ff00ff">&quot;Il y a </font><font color="#6a5acd">%d</font><font color="#ff00ff"> correspondances sur les noeuds </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,ncor);
+<font color="#a52a2a">112 </font>      <font color="#a52a2a"><b>if</b></font> (ncor &gt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">113 </font>        cor = (med_int*) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_int)*ncor*<font color="#ff00ff">2</font>);
+<font color="#a52a2a">114 </font>        <font color="#a52a2a"><b>if</b></font> (MEDequivLire(fid,maa,equ,cor,ncor,MED_NOEUD,<font color="#ff00ff">0</font>) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">115 </font>          MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des correspondances sur les noeuds&quot;</font>);
+<font color="#a52a2a">116 </font>          ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">117 </font>        }
+<font color="#a52a2a">118 </font>        <font color="#a52a2a"><b>if</b></font> (ret == <font color="#ff00ff">0</font>)
+<font color="#a52a2a">119 </font>          <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;ncor;j++)
+<font color="#a52a2a">120 </font>            printf(<font color="#ff00ff">&quot;Correspondance </font><font color="#6a5acd">%d</font><font color="#ff00ff"> : </font><font color="#6a5acd">%d</font><font color="#ff00ff"> et </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,j+<font color="#ff00ff">1</font>,*(cor+<font color="#ff00ff">2</font>*j),
+<font color="#a52a2a">121 </font>                   *(cor+<font color="#ff00ff">2</font>*j+<font color="#ff00ff">1</font>));
+<font color="#a52a2a">122 </font>        free(cor);
+<font color="#a52a2a">123 </font>      }
+<font color="#a52a2a">124 </font>
+<font color="#a52a2a">125 </font>      <font color="#0000ff">/*</font><font color="#0000ff"> Les mailles : on ne prend pas en compte les mailles 3D </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">126 </font>      <font color="#a52a2a"><b>if</b></font> (ret == <font color="#ff00ff">0</font>)
+<font color="#a52a2a">127 </font>        <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;MED_NBR_MAILLE_EQU;j++) {
+<font color="#a52a2a">128 </font>
+<font color="#a52a2a">129 </font>          <font color="#a52a2a"><b>if</b></font> ((ncor = MEDnCorres(fid,maa,equ,MED_MAILLE,typmai[j])) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">130 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre de correspondance sur les mailles : &quot;</font>);
+<font color="#a52a2a">131 </font>            ISCRUTE(typmai[j]);
+<font color="#a52a2a">132 </font>            <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">133 </font>          }
+<font color="#a52a2a">134 </font>          printf(<font color="#ff00ff">&quot;Il y a </font><font color="#6a5acd">%d</font><font color="#ff00ff"> correspondances sur les mailles </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,ncor,
+<font color="#a52a2a">135 </font>                 typmai[j]);
+<font color="#a52a2a">136 </font>          <font color="#a52a2a"><b>if</b></font> (ncor &gt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">137 </font>            cor = (med_int*) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_int)*ncor*<font color="#ff00ff">2</font>);
+<font color="#a52a2a">138 </font>            <font color="#a52a2a"><b>if</b></font> (MEDequivLire(fid,maa,equ,cor,ncor,MED_MAILLE,
+<font color="#a52a2a">139 </font>                             typmai[j]) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">140 </font>              MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des correspondances sur les mailles : &quot;</font>);
+<font color="#a52a2a">141 </font>              ISCRUTE(typmai[j]);
+<font color="#a52a2a">142 </font>              ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">143 </font>            }
+<font color="#a52a2a">144 </font>            <font color="#a52a2a"><b>if</b></font> (ret == <font color="#ff00ff">0</font>)
+<font color="#a52a2a">145 </font>              <font color="#a52a2a"><b>for</b></font> (k=<font color="#ff00ff">0</font>;k&lt;ncor;k++)
+<font color="#a52a2a">146 </font>                printf(<font color="#ff00ff">&quot;Correspondance </font><font color="#6a5acd">%d</font><font color="#ff00ff"> : </font><font color="#6a5acd">%d</font><font color="#ff00ff"> et </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,k+<font color="#ff00ff">1</font>,*(cor+<font color="#ff00ff">2</font>*k),
+<font color="#a52a2a">147 </font>                       *(cor+<font color="#ff00ff">2</font>*k+<font color="#ff00ff">1</font>));
+<font color="#a52a2a">148 </font>            free(cor);
+<font color="#a52a2a">149 </font>          }
+<font color="#a52a2a">150 </font>        }
+<font color="#a52a2a">151 </font>
+<font color="#a52a2a">152 </font>      <font color="#0000ff">/*</font><font color="#0000ff"> Les faces </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">153 </font>      <font color="#a52a2a"><b>if</b></font> (ret == <font color="#ff00ff">0</font>)
+<font color="#a52a2a">154 </font>        <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;MED_NBR_GEOMETRIE_FACE+<font color="#ff00ff">1</font>;j++) {
+<font color="#a52a2a">155 </font>          <font color="#a52a2a"><b>if</b></font> ((ncor = MEDnCorres(fid,maa,equ,MED_FACE,typfac[j])) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">156 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre de correspondance sur les faces : &quot;</font>);
+<font color="#a52a2a">157 </font>            ISCRUTE(typfac[j]);
+<font color="#a52a2a">158 </font>            <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">159 </font>          }
+<font color="#a52a2a">160 </font>          printf(<font color="#ff00ff">&quot;Il y a </font><font color="#6a5acd">%d</font><font color="#ff00ff"> correspondances sur les faces </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,ncor,
+<font color="#a52a2a">161 </font>                 typfac[j]);
+<font color="#a52a2a">162 </font>          <font color="#a52a2a"><b>if</b></font> (ncor &gt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">163 </font>            cor = (med_int*) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_int)*ncor*<font color="#ff00ff">2</font>);
+<font color="#a52a2a">164 </font>            <font color="#a52a2a"><b>if</b></font> (MEDequivLire(fid,maa,equ,cor,ncor,MED_FACE,
+<font color="#a52a2a">165 </font>                             typfac[j]) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">166 </font>              MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des correspondances sur les faces : &quot;</font>);
+<font color="#a52a2a">167 </font>              ISCRUTE(typfac[j]);
+<font color="#a52a2a">168 </font>              ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">169 </font>            }
+<font color="#a52a2a">170 </font>            <font color="#a52a2a"><b>if</b></font> (ret == <font color="#ff00ff">0</font>)
+<font color="#a52a2a">171 </font>              <font color="#a52a2a"><b>for</b></font> (k=<font color="#ff00ff">0</font>;k&lt;ncor;k++)
+<font color="#a52a2a">172 </font>                printf(<font color="#ff00ff">&quot;Correspondance </font><font color="#6a5acd">%d</font><font color="#ff00ff"> : </font><font color="#6a5acd">%d</font><font color="#ff00ff"> et </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,k+<font color="#ff00ff">1</font>,*(cor+<font color="#ff00ff">2</font>*k),
+<font color="#a52a2a">173 </font>                       *(cor+<font color="#ff00ff">2</font>*k+<font color="#ff00ff">1</font>));
+<font color="#a52a2a">174 </font>            free(cor);
+<font color="#a52a2a">175 </font>          }
+<font color="#a52a2a">176 </font>        }
+<font color="#a52a2a">177 </font>
+<font color="#a52a2a">178 </font>      <font color="#0000ff">/*</font><font color="#0000ff">  Les aretes </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">179 </font>      <font color="#a52a2a"><b>if</b></font> (ret == <font color="#ff00ff">0</font>)
+<font color="#a52a2a">180 </font>        <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;MED_NBR_GEOMETRIE_ARETE;j++) {
+<font color="#a52a2a">181 </font>          <font color="#a52a2a"><b>if</b></font> ((ncor = MEDnCorres(fid,maa,equ,MED_ARETE,typare[j])) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">182 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre de correspondance sur les aretes : &quot;</font>);
+<font color="#a52a2a">183 </font>            ISCRUTE(typare[j]);
+<font color="#a52a2a">184 </font>            <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">185 </font>          }
+<font color="#a52a2a">186 </font>          printf(<font color="#ff00ff">&quot;Il y a </font><font color="#6a5acd">%d</font><font color="#ff00ff"> correspondances sur les aretes </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,ncor,
+<font color="#a52a2a">187 </font>                 typare[j]);
+<font color="#a52a2a">188 </font>          <font color="#a52a2a"><b>if</b></font> (ncor &gt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">189 </font>            cor = (med_int*) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_int)*ncor*<font color="#ff00ff">2</font>);
+<font color="#a52a2a">190 </font>           <font color="#a52a2a"><b>if</b></font> (MEDequivLire(fid,maa,equ,cor,ncor,MED_ARETE,
+<font color="#a52a2a">191 </font>                               typare[j]) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">192 </font>             MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des correspondances sur les faces : &quot;</font>);
+<font color="#a52a2a">193 </font>             ISCRUTE(typare[j]);
+<font color="#a52a2a">194 </font>             ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">195 </font>           }
+<font color="#a52a2a">196 </font>           <font color="#a52a2a"><b>if</b></font> (ret == <font color="#ff00ff">0</font>)
+<font color="#a52a2a">197 </font>             <font color="#a52a2a"><b>for</b></font> (k=<font color="#ff00ff">0</font>;k&lt;ncor;k++)
+<font color="#a52a2a">198 </font>               printf(<font color="#ff00ff">&quot;Correspondance </font><font color="#6a5acd">%d</font><font color="#ff00ff"> : </font><font color="#6a5acd">%d</font><font color="#ff00ff"> et </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,k+<font color="#ff00ff">1</font>,*(cor+<font color="#ff00ff">2</font>*k),
+<font color="#a52a2a">199 </font>                      *(cor+<font color="#ff00ff">2</font>*k+<font color="#ff00ff">1</font>));
+<font color="#a52a2a">200 </font>           free(cor);
+<font color="#a52a2a">201 </font>          }
+<font color="#a52a2a">202 </font>        }
+<font color="#a52a2a">203 </font>
+<font color="#a52a2a">204 </font>    }
+<font color="#a52a2a">205 </font>
+<font color="#a52a2a">206 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Fermeture du fichier </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">207 </font>  <font color="#a52a2a"><b>if</b></font> (MEDfermer(fid) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">208 </font>    MESSAGE(<font color="#ff00ff">&quot;Erreur a la fermeture du fichier &quot;</font>);
+<font color="#a52a2a">209 </font>    <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">210 </font>  }
+<font color="#a52a2a">211 </font>
+<font color="#a52a2a">212 </font>  <font color="#a52a2a"><b>return</b></font> ret;
+<font color="#a52a2a">213 </font>}
+<font color="#a52a2a">214 </font>
+<font color="#a52a2a">215 </font>
+<font color="#a52a2a">216 </font>
+<font color="#a52a2a">217 </font>
 </pre>
 </body>
 </html>

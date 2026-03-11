@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -26,12 +26,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -59,7 +67,7 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a la lecture du nombre de maillage");
     return -1;
   }
-  printf("Nombre de maillages = %d\n",nmaa);
+  printf("Nombre de maillages = "IFORMAT"\n",nmaa);
 
   for (i=0;i<nmaa;i++) {
 
@@ -68,21 +76,21 @@ int main (int argc, char **argv)
       MESSAGE("Erreur a la lecture des infos sur le maillage");
       return -1;
     }
-    printf("maillage %d de nom [%s] et de dimension : %d \n",i+1,maa,mdim);
+    printf("maillage %d de nom [%s] et de dimension : "IFORMAT" \n",i+1,maa,mdim);
     
     /* Combien de mailles polygones en mode nodal */
     if ((npoly = MEDnEntMaa(fid,maa,MED_CONN,MED_MAILLE,MED_POLYGONE,MED_NOD)) < 0) {
       MESSAGE("Erreur a la lecture du nombre de mailles MED_POLYGONE");
       return -1;
     }
-    printf("Nombre de mailles polygones en mode nodal : %d \n",npoly); 
+    printf("Nombre de mailles polygones en mode nodal : "IFORMAT" \n",npoly); 
 
     /* Quelle taille pour le tableau des connectivites */
     if (MEDpolygoneInfo(fid,maa,MED_MAILLE,MED_NOD,&taille) < 0) {
       MESSAGE("Erreur a la lecture des infos sur les maillaes MED_POLYGONE");
       return -1;
     }
-    printf("Taille a allouer pour la connectivite des polygones : %d \n",taille); 
+    printf("Taille a allouer pour la connectivite des polygones : "IFORMAT" \n",taille); 
 
     /* Allocation memoire : 
      *  - tableau d'index : npoly + 1
@@ -123,7 +131,7 @@ int main (int argc, char **argv)
 
     /* lecture des numeros de familles */
     if (ret == 0) {
-      if (ret = MEDfamLire(fid,maa,fam,npoly,MED_MAILLE,MED_POLYGONE) < 0) {
+      if ((ret = MEDfamLire(fid,maa,fam,npoly,MED_MAILLE,MED_POLYGONE)) < 0) {
 	MESSAGE("Erreur a la lecture des numeros de famille des mailles MED_POLYGONE");
 	ret = -1;
       }
@@ -133,18 +141,18 @@ int main (int argc, char **argv)
     if (ret == 0) {
       printf("Affichage des resultats \n");
       for (j=0;j<npoly;j++) {
-	printf(">> Maille MED_POLYGONE %d : \n",j+1);
+	printf(">> Maille MED_POLYGONE "IFORMAT" : \n",j+1);
 	printf("---- Connectivite       ----- : [ ");
 	ind1 = *(index+j)-1;
 	ind2 = *(index+j+1)-1;
 	for (k=ind1;k<ind2;k++)
-	  printf("%d ",*(con+k));
+	  printf(IFORMAT" ",*(con+k));
 	printf(" ] \n");
 	strncpy(tmp,nom+j*MED_TAILLE_PNOM,MED_TAILLE_PNOM);
 	tmp[MED_TAILLE_PNOM] = '\0';
 	printf("---- Nom                ----- : %s \n",tmp);
-	printf("---- Numero             ----- : %d \n",*(num+j));
-	printf("---- Numero de famille  ----- : %d \n",*(fam+j));
+	printf("---- Numero             ----- : "IFORMAT" \n",*(num+j));
+	printf("---- Numero de famille  ----- : "IFORMAT" \n",*(fam+j));
       }
     }
 

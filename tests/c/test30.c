@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,12 +24,25 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
+
+int afficheCorres(med_idt fid, char *maa, char *jnt,
+                 med_entite_maillage typ_ent_local,   med_geometrie_element typ_geo_local,
+                 med_entite_maillage typ_ent_distant, med_geometrie_element typ_geo_distant,
+                 char *type);
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -60,14 +73,14 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a lecture des infos sur le 1er maillage"); 
     return -1;
   }
-  printf("Maillage de nom %s et de dimension %d \n",maa,mdim);
+  printf("Maillage de nom %s et de dimension "IFORMAT" \n",maa,mdim);
 
   /* Lecture du nombre de joints */
   if ((njnt = MEDnJoint(fid,maa)) < 0) {
     MESSAGE("Erreur a la lecture du nombre de joints"); 
     return -1;
   }
-  printf("Nombre de joints : %d \n",njnt);
+  printf("Nombre de joints : "IFORMAT" \n",njnt);
 
   /* Lecture de tous les joints du maillage */
   if (njnt > 0)
@@ -77,12 +90,12 @@ int main (int argc, char **argv)
       /* Lecture des infos sur le joints */
       if (MEDjointInfo(fid,maa,i+1,jnt,des,&ndom,maa_dist) < 0) {
 	MESSAGE("Erreur a la lecture du joint d'indice");
-	ISCRUTE(i+1);
+	ISCRUTE_int(i+1);
 	return -1;
       }
       printf("Nom du joint: %s \n",jnt);
       printf("Description du joint      : %s \n",des);
-      printf("Domaine en regard         : %d \n",ndom);
+      printf("Domaine en regard         : "IFORMAT" \n",ndom);
       printf("Maillage distant          : %s \n",maa_dist);
 
 
@@ -135,7 +148,7 @@ int afficheCorres(med_idt fid, char *maa, char *jnt,
 {
   med_int nc;
   med_int *cortab;
-  int k,ncor,ret;
+  int k,ncor,ret=0;
 
   if ((nc = MEDjointnCorres(fid,maa,jnt,typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant)) < 0) {
     MESSAGE("Erreur a la lecture des infos sur le nombre d'entite en regard de type");
@@ -143,21 +156,22 @@ int afficheCorres(med_idt fid, char *maa, char *jnt,
     return -1;
   }
 	
-  printf("nb de couples d'entites en regard %s: %d \n",type,nc);
+  printf("nb de couples d'entites en regard %s: "IFORMAT" \n",type,nc);
   
   if (nc > 0) {
     cortab = (med_int*) malloc(sizeof(med_int)*nc*2);
-    if (ret =MEDjointLire(fid,maa,jnt,cortab,nc*2,
-			 typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant) < 0) {
+    if ((ret=MEDjointLire(fid,maa,jnt,cortab,nc*2,
+			  typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant)) < 0) {
       MESSAGE("Erreur a la lecture des correspondances sur ");
       SSCRUTE(type);
       ret = -1;
     }
     if (ret == 0)
       for (k=0;k<nc;k++)
-	printf("Correspondance %d : %d et %d \n",k+1,*(cortab+2*k),
+	printf("Correspondance %d : "IFORMAT" et "IFORMAT" \n",k+1,*(cortab+2*k),
 	       *(cortab+2*k+1));
     free(cortab);
   }
+  return ret;
 }
 

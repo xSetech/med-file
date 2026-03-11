@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,10 +24,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
 
-int main()
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
+
+int main (int argc, char **argv)
+
+
 {
   int i;
   med_idt fid,mid,mid2;
@@ -48,7 +58,7 @@ int main()
     MESSAGE("Erreur a la lecture du nombre de champs");
     return -1;
   }
-  printf("Nombre de champs dans test2.med : %d \n",ncha);
+  printf("Nombre de champs dans test2.med :"IFORMAT" \n",ncha);
 
   /* On fait le montage dans test2.med de tous les champs de test10.med */
   mid = MEDmonter(fid,"test10.med",MED_CHAMP);
@@ -63,7 +73,7 @@ int main()
     MESSAGE("Erreur a la lecture du nombre de champ");
     return -1;
   }
-  printf("Nombre de champs dans test2.med apres montage : %d \n",ncha);
+  printf("Nombre de champs dans test2.med apres montage : "IFORMAT" \n",ncha);
 
   /* On s'assure que les champs sont bien accessibles */
   for (i=1;i<=ncha;i++) {
@@ -80,7 +90,7 @@ int main()
       return -1;
     }
 
-    printf("Champ de nom [%s] de type %d et avec %d composantes \n",nom,type,ncomp);
+    printf("Champ de nom [%s] de type %d et avec "IFORMAT" composantes \n",nom,type,ncomp);
   }
 
   /* On demonte le fichier */
@@ -95,7 +105,7 @@ int main()
     MESSAGE("Erreur a la lecture du nombre de champ");
     return -1;
   }
-  printf("Nombre de champs dans test2.med apres demontage: %d \n",ncha);
+  printf("Nombre de champs dans test2.med apres demontage: "IFORMAT" \n",ncha);
 
   /* On ferme le fichier test2.med */
   if (MEDfermer(fid) < 0) {
@@ -105,7 +115,7 @@ int main()
   printf("On ferme le fichier test2.med \n");
 
   /* Creation du fichier test20.med */
-  if ((fid = MEDouvrir("test20.med",MED_CREATION))  < 0) {
+  if ((fid = MEDouvrir("test20.med",MODE_ACCES))  < 0) {
     MESSAGE("Erreur a la creation du fichier test20.med");
     return -1;
   }
@@ -125,7 +135,7 @@ int main()
     MESSAGE("Erreur lors de la lecture du nombre de maillage");
     return -1;
   }
-  printf("Nombre de maillages apres montage de test2.med : %d\n",nmaa);
+  printf("Nombre de maillages apres montage de test2.med : "IFORMAT"\n",nmaa);
 
   /* Montage dans test20.med de tous les champs de test10.med */
   mid = MEDmonter(fid,"test10.med",MED_CHAMP);
@@ -140,7 +150,7 @@ int main()
     MESSAGE("Erreur lors de la lecture du nombre de champ");
     return -1;
   }
-  printf("Nombre de champs dans test20.med apres montage : %d \n",ncha);
+  printf("Nombre de champs dans test20.med apres montage : "IFORMAT" \n",ncha);
 
   /* Demontage du fichier test10.med */
   if (MEDdemonter(fid,mid,MED_CHAMP) < 0) {

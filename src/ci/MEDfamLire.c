@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2005  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -36,6 +36,9 @@ MEDfamLire(med_idt fid,char *maa, med_int *fam, med_int n,
   char nom_ent[MED_TAILLE_NOM_ENTITE+1];
   char nom_geo[MED_TAILLE_NOM_ENTITE+1];
   med_int i;
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -57,10 +60,10 @@ MEDfamLire(med_idt fid,char *maa, med_int *fam, med_int n,
    * On met a jour le nom du Data Group representant
    * le type des entites
    */
-   if (_MEDnomEntite(nom_ent,type_ent) < 0) {
+   if (_MEDnomEntite(nom_ent,_type_ent) < 0) {
     MESSAGE("L'entité demandée n'est pas une entité <med_entite_maillage> : ");
     SSCRUTE(nom_ent); 
-    ISCRUTE(type_ent);
+    ISCRUTE(_type_ent);
     goto ERREUR;
   }
 
@@ -70,7 +73,7 @@ MEDfamLire(med_idt fid,char *maa, med_int *fam, med_int n,
    if ((entid = _MEDdatagroupOuvrir(maaid,nom_ent)) < 0) { 
      MESSAGE("Impossible d'accéder au groupe des entités : ");
      SSCRUTE(nom_ent); 
-     ISCRUTE(type_ent);
+     ISCRUTE(_type_ent);
      goto ERREUR;
    }
 
@@ -79,7 +82,7 @@ MEDfamLire(med_idt fid,char *maa, med_int *fam, med_int n,
     * Pour les mailles, les faces et le aretes, on cree
     * si le "Data Group" du type geometrique => erreur
     */
-   if ((type_ent==MED_MAILLE)||(type_ent==MED_FACE)||(type_ent==MED_ARETE))
+   if ((_type_ent==MED_MAILLE)||(_type_ent==MED_FACE)||(_type_ent==MED_ARETE))
      {
        if (_MEDnomGeometrie(nom_geo,type_geo) < 0) {
 	 MESSAGE("L'entité demandée n'est pas un élément <med_geometrie_element> : ");
@@ -111,14 +114,14 @@ MEDfamLire(med_idt fid,char *maa, med_int *fam, med_int n,
 #if defined(HAVE_F77INT64)
    if (_MEDdatasetNumLire(root,MED_NOM_FAM,MED_INT64,
 			  MED_NO_INTERLACE,1,MED_ALL,
-			  MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+			  MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 			  (unsigned char *)fam) < 0)
      for (i=0; i<n; i++)
        *(fam+i) = 0;
 #else
    if (_MEDdatasetNumLire(root,MED_NOM_FAM,MED_INT32,
 			  MED_NO_INTERLACE,1,MED_ALL,
-			  MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+			  MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 			  (unsigned char *)fam) < 0)
      for (i=0; i<n; i++)
        *(fam+i) = 0;

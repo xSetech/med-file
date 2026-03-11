@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -26,12 +26,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -61,7 +69,7 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a lecture du nombre de maillage");
     return -1;
   }
-  printf("Nombre de maillages = %d\n",nmaa);
+  printf("Nombre de maillages = "IFORMAT"\n",nmaa);
 
   for (i=0;i<nmaa;i++)
     if (ret == 0) {
@@ -71,14 +79,14 @@ int main (int argc, char **argv)
 	MESSAGE("Erreur a lecture des infos sur le maillage");
 	return -1;
       }
-      printf("maillage %d de nom [%s] et de dimension : %d \n",i+1,maa,mdim);
+      printf("maillage "IFORMAT" de nom [%s] et de dimension : "IFORMAT" \n",i+1,maa,mdim);
       
       /* Combien de mailles polyedres en mode nodal */
       if ((npoly = MEDnEntMaa(fid,maa,MED_CONN,MED_MAILLE,MED_POLYEDRE,MED_NOD)) < 0) {
 	MESSAGE("Erreur a lecture du nombre de maille MED_POLYEDRE en mode nodal");
 	return -1;
       }
-      printf("Nombre de mailles polyedres : %d \n",npoly); 
+      printf("Nombre de mailles polyedres : "IFORMAT" \n",npoly); 
       
       /* Quelle taille pour le tableau des connectivites et d'indexation 
 	 en mode MED_NOD */
@@ -86,8 +94,8 @@ int main (int argc, char **argv)
 	MESSAGE("Erreur a lecture des infos sur les polyedres");
 	return -1;
       }
-      printf("Taille a allouer pour la connectivite nodale des polyedres : %d \n",taille);
-      printf("Taille a allouer pour le tableau d'indexation des faces : %d \n",nf); 
+      printf("Taille a allouer pour la connectivite nodale des polyedres : "IFORMAT" \n",taille);
+      printf("Taille a allouer pour le tableau d'indexation des faces : "IFORMAT" \n",nf); 
       
       /* Quelle taille pour le tableau des connectivites et d'indexation 
 	 en mode MED_DESC */
@@ -95,8 +103,8 @@ int main (int argc, char **argv)
 	MESSAGE("Erreur a la lecture des infos sur les polyedres");
 	return -1;
       }
-      printf("Taille a allouer pour la connectivite descendante des polyedres : %d \n",taille2);
-      printf("Taille a allouer pour le tableau d'indexation des types de faces : %d \n",nf2); 
+      printf("Taille a allouer pour la connectivite descendante des polyedres : "IFORMAT" \n",taille2);
+      printf("Taille a allouer pour le tableau d'indexation des types de faces : "IFORMAT" \n",nf2); 
       
       /* Allocation memoire : 
        *  - tableau indexp et indexp2 : npoly + 1
@@ -161,7 +169,7 @@ int main (int argc, char **argv)
       if (ret == 0) {
 	printf("Affichage des resultats \n");
 	for (j=0;j<npoly;j++) {
-	  printf(">> Maille MED_POLYEDRE %d : \n",j+1);
+	  printf(">> Maille MED_POLYEDRE "IFORMAT" : \n",j+1);
 	  printf("---- Connectivite nodale      ----- : \n"); 
 	  nfaces  = *(indexp+j+1) - *(indexp+j);
 	  /* ind1 = indice dans "indexf" pour acceder aux numeros des faces */
@@ -172,7 +180,7 @@ int main (int argc, char **argv)
 	    nnoeuds = *(indexf+ind1+k+1) - *(indexf+ind1+k);
 	    printf("   - Face %d : [ ", k+1);
 	    for (l=0;l<nnoeuds;l++)
-	      printf(" %d ",*(conn+ind2+l));
+	      printf(" "IFORMAT" ",*(conn+ind2+l));
 	    printf(" ] \n"); 
 	  }
 	  printf("---- Connectivite descendante ----- : \n");
@@ -180,12 +188,12 @@ int main (int argc, char **argv)
 	  /* ind1 = indice dans "conn2" pour acceder aux numeros des faces */
 	  ind1 = *(indexp2+j) - 1;
 	  for (k=0;k<nfaces;k++) 
-	    printf("   - Face %d de numero : %d et de type %d \n", k+1,*(conn2+ind1+k),*(indexf2+ind1+k));
+	    printf("   - Face %d de numero : "IFORMAT" et de type "IFORMAT" \n", k+1,*(conn2+ind1+k),*(indexf2+ind1+k));
 	  strncpy(tmp,nom+j*MED_TAILLE_PNOM,MED_TAILLE_PNOM);
 	  tmp[MED_TAILLE_PNOM] = '\0';
 	  printf("---- Nom                      ----- : %s \n",tmp);
-	  printf("---- Numero                   ----- : %d \n",*(num+j));
-	  printf("---- Numero de famille        ----- : %d \n",*(fam+j));
+	  printf("---- Numero                   ----- : "IFORMAT" \n",*(num+j));
+	  printf("---- Numero de famille        ----- : "IFORMAT" \n",*(fam+j));
 	}
       }
       

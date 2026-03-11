@@ -1,152 +1,153 @@
 <html>
 <head>
-<title>~/TMP/test17.f90.html</title>
-<meta name="Generator" content="Vim/6.2">
+<title>/misc/View_Dev_V2.3/med.src/med/tests/f/test17.f90.html</title>
+<meta name="Generator" content="Vim/7.0">
+<meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
 </head>
-<body bgcolor="#f8fcf8" text="#000000">
+<body bgcolor="#ffffff" text="#000000">
 <pre>
-<font color="#a02828">  1</font>  <font color="#0000f8">!*************************************************************************</font>
-<font color="#a02828">  2</font>  <font color="#0000f8">! COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
-<font color="#a02828">  3</font>  <font color="#0000f8">! THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
-<font color="#a02828">  4</font>  <font color="#0000f8">! IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
-<font color="#a02828">  5</font>  <font color="#0000f8">! AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
-<font color="#a02828">  6</font>  <font color="#0000f8">! EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
-<font color="#a02828">  7</font>  <font color="#0000f8">!</font>
-<font color="#a02828">  8</font>  <font color="#0000f8">! THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
-<font color="#a02828">  9</font>  <font color="#0000f8">! WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
-<font color="#a02828"> 10</font>  <font color="#0000f8">! MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
-<font color="#a02828"> 11</font>  <font color="#0000f8">! LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
-<font color="#a02828"> 12</font>  <font color="#0000f8">!</font>
-<font color="#a02828"> 13</font>  <font color="#0000f8">! YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
-<font color="#a02828"> 14</font>  <font color="#0000f8">! ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
-<font color="#a02828"> 15</font>  <font color="#0000f8">! INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
-<font color="#a02828"> 16</font>  <font color="#0000f8">!</font>
-<font color="#a02828"> 17</font>  <font color="#0000f8">!**************************************************************************</font>
-<font color="#a02828"> 18</font>
-<font color="#a02828"> 19</font>  <font color="#0000f8">! ******************************************************************************</font>
-<font color="#a02828"> 20</font>  <font color="#0000f8">! * - Nom du fichier : test17.f90</font>
-<font color="#a02828"> 21</font>  <font color="#0000f8">! *</font>
-<font color="#a02828"> 22</font>  <font color="#0000f8">! * - Description : lecture d'elements de maillages MED ecrits par test16</font>
-<font color="#a02828"> 23</font>  <font color="#0000f8">! *                 via les routines de niveau 2</font>
-<font color="#a02828"> 24</font>  <font color="#0000f8">! *                 - equivalent a test17.f90</font>
-<font color="#a02828"> 25</font>  <font color="#0000f8">! *</font>
-<font color="#a02828"> 26</font>  <font color="#0000f8">! ******************************************************************************</font>
-<font color="#a02828"> 27</font>
-<font color="#a02828"> 28</font>        <font color="#a020f0">program</font> test17
-<font color="#a02828"> 29</font>
-<font color="#a02828"> 30</font>        <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
-<font color="#a02828"> 31</font>        <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
-<font color="#a02828"> 32</font>
-<font color="#a02828"> 33</font>        <font color="#288850"><b>integer</b></font>      :: cret,ret, fid, nse2, mdim
-<font color="#a02828"> 34</font>        <font color="#288850"><b>integer</b></font>,     <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font>(:) ::se2
-<font color="#a02828"> 35</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font>, <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font>(:) ::nomse2
-<font color="#a02828"> 36</font>        <font color="#288850"><b>integer</b></font>,     <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font>(:) ::numse2,nufase2
-<font color="#a02828"> 37</font>        <font color="#288850"><b>integer</b></font>      ntr3
-<font color="#a02828"> 38</font>        <font color="#288850"><b>integer</b></font>,     <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font>(:) ::tr3
-<font color="#a02828"> 39</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font>, <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font>(:) ::nomtr3
-<font color="#a02828"> 40</font>        <font color="#288850"><b>integer</b></font>,     <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font>(:) ::numtr3
-<font color="#a02828"> 41</font>        <font color="#288850"><b>integer</b></font>,     <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font>(:) ::nufatr3
-<font color="#a02828"> 42</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font>  :: maa <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;maa1&quot;</font>
-<font color="#a02828"> 43</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> :: desc
-<font color="#a02828"> 44</font>  <font color="#288850"><b>      logical</b></font>      :: inoele1,inuele1,inoele2,inuele2
-<font color="#a02828"> 45</font>        <font color="#288850"><b>integer</b></font>      tse2,ttr3
-<font color="#a02828"> 46</font>        <font color="#288850"><b>integer</b></font> i,<font color="#288850"><b>type</b></font>
-<font color="#a02828"> 47</font>
-<font color="#a02828"> 48</font>  <font color="#0000f8">!   ** Ouverture du fichier test16.med en lecture seule **</font>
-<font color="#a02828"> 49</font>        <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test16.med'</font>,MED_LECTURE, cret)
-<font color="#a02828"> 50</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 51</font>
-<font color="#a02828"> 52</font>  <font color="#0000f8">!   ** Lecture des informations sur le 1er maillage **</font>
-<font color="#a02828"> 53</font>         <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 54</font>              <font color="#a020f0">call</font> efmaai(fid,<font color="#f800f8">1</font>,maa,mdim,<font color="#288850"><b>type</b></font>,desc,cret)
-<font color="#a02828"> 55</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Maillage de nom : &quot;</font>,maa,<font color="#f800f8">&quot; et de dimension &quot;</font>,mdim
-<font color="#a02828"> 56</font>         <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 57</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 58</font>
-<font color="#a02828"> 59</font>  <font color="#0000f8">!  ** Lecture du nombre de triangles et de segments **</font>
-<font color="#a02828"> 60</font>          <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 61</font>              <font color="#a020f0">call</font> efnema(fid,maa,MED_CONN,MED_ARETE,MED_SEG2,MED_DESC,
-<font color="#a02828"> 62</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                  nse2,cret)
-<font color="#a02828"> 63</font>          <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 64</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 65</font>
-<font color="#a02828"> 66</font>          <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 67</font>              <font color="#a020f0">call</font> efnema(fid,maa,MED_CONN,MED_MAILLE,MED_TRIA3,MED_DESC,
-<font color="#a02828"> 68</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                  ntr3,cret)
-<font color="#a02828"> 69</font>          <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 70</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 71</font>
-<font color="#a02828"> 72</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Nombre de MED_SEG2 : &quot;</font>,nse2,<font color="#f800f8">&quot; - nombre de MED_TRIA3 : &quot;</font><span style="background-color: #f8fc00"><font color="#0000f8">,ntr3</font></span>
-<font color="#a02828"> 73</font>
-<font color="#a02828"> 74</font>  <font color="#0000f8">!  ** Allocations memoire ** </font>
-<font color="#a02828"> 75</font>          tse2 <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font>;
-<font color="#a02828"> 76</font>          <font color="#a02828"><b>allocate</b></font>(se2(tse2<font color="#a02828"><b>*</b></font>nse2),nomse2(nse2),numse2(nse2),nufase2(nse2),<span style="background-color: #f8fc00"><font color="#0000f8">STAT=ret)</font></span>
-<font color="#a02828"> 77</font>          ttr3 <font color="#a02828"><b>=</b></font> <font color="#f800f8">3</font>;
-<font color="#a02828"> 78</font>          <font color="#a02828"><b>allocate</b></font>(tr3(ntr3<font color="#a02828"><b>*</b></font>ttr3),nomtr3(ntr3),numtr3(ntr3),nufatr3(ntr3),<span style="background-color: #f8fc00"><font color="#0000f8">STAT=ret)</font></span>
-<font color="#a02828"> 79</font>
-<font color="#a02828"> 80</font>  <font color="#0000f8">!  ** Lecture des aretes segments MED_SEG2 : </font>
-<font color="#a02828"> 81</font>  <font color="#0000f8">!     - Connectivite,</font>
-<font color="#a02828"> 82</font>  <font color="#0000f8">!     - Noms (optionnel)</font>
-<font color="#a02828"> 83</font>  <font color="#0000f8">!     - Numeros (optionnel)</font>
-<font color="#a02828"> 84</font>  <font color="#0000f8">!     - Numeros de familles **</font>
-<font color="#a02828"> 85</font>          <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 86</font>              <font color="#a020f0">call</font> efelel(fid,maa,mdim,se2,MED_NO_INTERLACE,nomse2,inoele1
-<font color="#a02828"> 87</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                   ,numse2,inuele1,
-<font color="#a02828"> 88</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                   nufase2,nse2,MED_ARETE,MED_SEG2,MED_DESC,cret)
-<font color="#a02828"> 89</font>          <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 90</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 91</font>
-<font color="#a02828"> 92</font>
-<font color="#a02828"> 93</font>  <font color="#0000f8">!  ** lecture des mailles triangles MED_TRIA3 : </font>
-<font color="#a02828"> 94</font>  <font color="#0000f8">!     - Connectivite,</font>
-<font color="#a02828"> 95</font>  <font color="#0000f8">!     - Noms (optionnel)</font>
-<font color="#a02828"> 96</font>  <font color="#0000f8">!     - Numeros (optionnel)</font>
-<font color="#a02828"> 97</font>  <font color="#0000f8">!     - Numeros de familles **</font>
-<font color="#a02828"> 98</font>          <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 99</font>              <font color="#a020f0">call</font> efelel(fid,maa,mdim,tr3,MED_NO_INTERLACE,nomtr3,inoele2
-<font color="#a02828">100</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                  ,numtr3,inuele2,
-<font color="#a02828">101</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                  nufatr3,ntr3,MED_MAILLE,MED_TRIA3,MED_DESC,cret)
-<font color="#a02828">102</font>          <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">103</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">104</font>
-<font color="#a02828">105</font>  <font color="#0000f8">! ** Fermeture du fichier **</font>
-<font color="#a02828">106</font>          <font color="#a020f0">call</font> efferm (fid,cret)
-<font color="#a02828">107</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">108</font>
-<font color="#a02828">109</font>  <font color="#0000f8">! ** Affichage **</font>
-<font color="#a02828">110</font>          <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">111</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Connectivite des segments : &quot;</font>,nse2
-<font color="#a02828">112</font>
-<font color="#a02828">113</font>              <font color="#a02828"><b>if</b></font> (inoele1) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">114</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Noms des segments : &quot;</font>,nomse2
-<font color="#a02828">115</font>              <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">116</font>
-<font color="#a02828">117</font>              <font color="#a02828"><b>if</b></font> (inuele1) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">118</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Numeros des segments : &quot;</font>,numse2
-<font color="#a02828">119</font>              <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">120</font>
-<font color="#a02828">121</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Numeros des familles des segments : &quot;</font>,nufase2
-<font color="#a02828">122</font>
-<font color="#a02828">123</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Connectivite des triangles : &quot;</font>,tr3
-<font color="#a02828">124</font>
-<font color="#a02828">125</font>              <font color="#a02828"><b>if</b></font> (inoele2) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">126</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Noms des triangles :&quot;</font>, nomtr3
-<font color="#a02828">127</font>              <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">128</font>
-<font color="#a02828">129</font>              <font color="#a02828"><b>if</b></font> (inuele2) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">130</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Numeros des triangles :&quot;</font>, numtr3
-<font color="#a02828">131</font>              <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">132</font>
-<font color="#a02828">133</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Numeros des familles des triangles :&quot;</font>, nufatr3
-<font color="#a02828">134</font>
-<font color="#a02828">135</font>          <font color="#a02828"><b>end if</b></font>
-<font color="#a02828">136</font>
-<font color="#a02828">137</font>
-<font color="#a02828">138</font>  <font color="#0000f8">! ** Nettoyage memoire **</font>
-<font color="#a02828">139</font>          <font color="#a02828"><b>deallocate</b></font>(se2,nomse2,numse2,nufase2);
-<font color="#a02828">140</font>          <font color="#a02828"><b>deallocate</b></font>(tr3,nomtr3,numtr3,nufatr3);
-<font color="#a02828">141</font>
-<font color="#a02828">142</font>          <font color="#a020f0">end program</font> test17
+<font color="#a52a2a">  1 </font><font color="#0000ff">!*************************************************************************</font>
+<font color="#a52a2a">  2 </font><font color="#0000ff">! COPYRIGHT (C) 1999 - 2007  EDF R&amp;D, CEA/DEN</font>
+<font color="#a52a2a">  3 </font><font color="#0000ff">! THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a52a2a">  4 </font><font color="#0000ff">! IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a52a2a">  5 </font><font color="#0000ff">! AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a52a2a">  6 </font><font color="#0000ff">! EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a52a2a">  7 </font><font color="#0000ff">!</font>
+<font color="#a52a2a">  8 </font><font color="#0000ff">! THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a52a2a">  9 </font><font color="#0000ff">! WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a52a2a"> 10 </font><font color="#0000ff">! MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a52a2a"> 11 </font><font color="#0000ff">! LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a52a2a"> 12 </font><font color="#0000ff">!</font>
+<font color="#a52a2a"> 13 </font><font color="#0000ff">! YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a52a2a"> 14 </font><font color="#0000ff">! ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a52a2a"> 15 </font><font color="#0000ff">! INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a52a2a"> 16 </font><font color="#0000ff">!</font>
+<font color="#a52a2a"> 17 </font><font color="#0000ff">!**************************************************************************</font>
+<font color="#a52a2a"> 18 </font>
+<font color="#a52a2a"> 19 </font><font color="#0000ff">! ******************************************************************************</font>
+<font color="#a52a2a"> 20 </font><font color="#0000ff">! * - Nom du fichier : test17.f90</font>
+<font color="#a52a2a"> 21 </font><font color="#0000ff">! *</font>
+<font color="#a52a2a"> 22 </font><font color="#0000ff">! * - Description : lecture d'elements de maillages MED ecrits par test16</font>
+<font color="#a52a2a"> 23 </font><font color="#0000ff">! *                 via les routines de niveau 2</font>
+<font color="#a52a2a"> 24 </font><font color="#0000ff">! *                 - equivalent a test17.f90</font>
+<font color="#a52a2a"> 25 </font><font color="#0000ff">! *</font>
+<font color="#a52a2a"> 26 </font><font color="#0000ff">! ******************************************************************************</font>
+<font color="#a52a2a"> 27 </font>
+<font color="#a52a2a"> 28 </font><font color="#a020f0">program</font> test17
+<font color="#a52a2a"> 29 </font>
+<font color="#a52a2a"> 30 </font>  <font color="#2e8b57"><b>implicit</b></font> <font color="#2e8b57"><b>none</b></font>
+<font color="#a52a2a"> 31 </font>  <font color="#a020f0">include</font> <font color="#ff00ff">'med.hf'</font>
+<font color="#a52a2a"> 32 </font>
+<font color="#a52a2a"> 33 </font>  <font color="#2e8b57"><b>integer</b></font>      :: cret,ret, fid, nse2, mdim
+<font color="#a52a2a"> 34 </font>  <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) ::se2
+<font color="#a52a2a"> 35 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font>, <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) ::nomse2
+<font color="#a52a2a"> 36 </font>  <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) ::numse2,nufase2
+<font color="#a52a2a"> 37 </font>  <font color="#2e8b57"><b>integer</b></font>      ntr3
+<font color="#a52a2a"> 38 </font>  <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) ::tr3
+<font color="#a52a2a"> 39 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font>, <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) ::nomtr3
+<font color="#a52a2a"> 40 </font>  <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) ::numtr3
+<font color="#a52a2a"> 41 </font>  <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) ::nufatr3
+<font color="#a52a2a"> 42 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">32</font>  :: maa <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">&quot;maa1&quot;</font>
+<font color="#a52a2a"> 43 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">200</font> :: desc
+<font color="#a52a2a"> 44 </font><font color="#2e8b57"><b>  logical</b></font>      :: inoele1,inuele1,inoele2,inuele2
+<font color="#a52a2a"> 45 </font>  <font color="#2e8b57"><b>integer</b></font>      tse2,ttr3
+<font color="#a52a2a"> 46 </font>  <font color="#2e8b57"><b>integer</b></font> i,<font color="#2e8b57"><b>type</b></font>
+<font color="#a52a2a"> 47 </font>
+<font color="#a52a2a"> 48 </font>  <font color="#0000ff">!   ** Ouverture du fichier test16.med en lecture seule **</font>
+<font color="#a52a2a"> 49 </font>  <font color="#a020f0">call</font> efouvr(fid,<font color="#ff00ff">'test16.med'</font>,MED_LECTURE, cret)
+<font color="#a52a2a"> 50 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 51 </font>
+<font color="#a52a2a"> 52 </font>  <font color="#0000ff">!   ** Lecture des informations sur le 1er maillage **</font>
+<font color="#a52a2a"> 53 </font>  <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 54 </font>     <font color="#a020f0">call</font> efmaai(fid,<font color="#ff00ff">1</font>,maa,mdim,<font color="#2e8b57"><b>type</b></font>,desc,cret)
+<font color="#a52a2a"> 55 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Maillage de nom : &quot;</font>,maa,<font color="#ff00ff">&quot; et de dimension &quot;</font>,mdim
+<font color="#a52a2a"> 56 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 57 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 58 </font>
+<font color="#a52a2a"> 59 </font>   <font color="#0000ff">!  ** Lecture du nombre de triangles et de segments **</font>
+<font color="#a52a2a"> 60 </font>  <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 61 </font>     <font color="#a020f0">call</font> efnema(fid,maa,MED_CONN,MED_ARETE,MED_SEG2,MED_DESC,nse2,cret)
+<font color="#a52a2a"> 62 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 63 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 64 </font>
+<font color="#a52a2a"> 65 </font>  <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 66 </font>     <font color="#a020f0">call</font> efnema(fid,maa,MED_CONN,MED_MAILLE,MED_TRIA3,MED_DESC,ntr3,cret)
+<font color="#a52a2a"> 67 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 68 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 69 </font>
+<font color="#a52a2a"> 70 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Nombre de MED_SEG2 : &quot;</font>,nse2,<font color="#ff00ff">&quot; - nombre de MED_TRIA3 : &quot;</font>,ntr3
+<font color="#a52a2a"> 71 </font>
+<font color="#a52a2a"> 72 </font>  <font color="#0000ff">!  ** Allocations memoire ** </font>
+<font color="#a52a2a"> 73 </font>  tse2 <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">2</font>;
+<font color="#a52a2a"> 74 </font>  <font color="#a52a2a"><b>allocate</b></font>(se2(tse2<font color="#a52a2a"><b>*</b></font>nse2),nomse2(nse2),numse2(nse2),nufase2(nse2),STAT<font color="#a52a2a"><b>=</b></font>ret)
+<font color="#a52a2a"> 75 </font>  ttr3 <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">3</font>;
+<font color="#a52a2a"> 76 </font>  <font color="#a52a2a"><b>allocate</b></font>(tr3(ntr3<font color="#a52a2a"><b>*</b></font>ttr3),nomtr3(ntr3),numtr3(ntr3),nufatr3(ntr3),STAT<font color="#a52a2a"><b>=</b></font>ret)
+<font color="#a52a2a"> 77 </font>
+<font color="#a52a2a"> 78 </font>  <font color="#0000ff">!  ** Lecture des aretes segments MED_SEG2 : </font>
+<font color="#a52a2a"> 79 </font>  <font color="#0000ff">!     - Connectivite,</font>
+<font color="#a52a2a"> 80 </font>  <font color="#0000ff">!     - Noms (optionnel)</font>
+<font color="#a52a2a"> 81 </font>  <font color="#0000ff">!     - Numeros (optionnel)</font>
+<font color="#a52a2a"> 82 </font>  <font color="#0000ff">!     - Numeros de familles **</font>
+<font color="#a52a2a"> 83 </font>  <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 84 </font>     <font color="#a020f0">call</font> efelel(fid,maa,mdim,se2,MED_NO_INTERLACE,nomse2,inoele1,numse2,inuele1,    <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a"> 85 </font>          <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span><span style="background-color: #ff0000"><font color="#ffffff">                     </font></span>  nufase2,nse2,MED_ARETE,MED_SEG2,MED_DESC,cret)
+<font color="#a52a2a"> 86 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 87 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 88 </font>
+<font color="#a52a2a"> 89 </font>
+<font color="#a52a2a"> 90 </font>  <font color="#0000ff">!  ** lecture des mailles triangles MED_TRIA3 : </font>
+<font color="#a52a2a"> 91 </font>  <font color="#0000ff">!     - Connectivite,</font>
+<font color="#a52a2a"> 92 </font>  <font color="#0000ff">!     - Noms (optionnel)</font>
+<font color="#a52a2a"> 93 </font>  <font color="#0000ff">!     - Numeros (optionnel)</font>
+<font color="#a52a2a"> 94 </font>  <font color="#0000ff">!     - Numeros de familles **</font>
+<font color="#a52a2a"> 95 </font>  <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 96 </font>     <font color="#a020f0">call</font> efelel(fid,maa,mdim,tr3,MED_NO_INTERLACE,nomtr3,inoele2,numtr3,inuele2,  <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a"> 97 </font>          <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span><span style="background-color: #ff0000"><font color="#ffffff">                     </font></span>  nufatr3,ntr3,MED_MAILLE,MED_TRIA3,MED_DESC,cret)
+<font color="#a52a2a"> 98 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 99 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a">100 </font>
+<font color="#a52a2a">101 </font>  <font color="#0000ff">! ** Fermeture du fichier **</font>
+<font color="#a52a2a">102 </font>  <font color="#a020f0">call</font> efferm (fid,cret)
+<font color="#a52a2a">103 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a">104 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>
+<font color="#a52a2a">105 </font>  <font color="#0000ff">! ** Affichage **</font>
+<font color="#a52a2a">106 </font>  <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">107 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Connectivite des segments : &quot;</font>,nse2
+<font color="#a52a2a">108 </font>
+<font color="#a52a2a">109 </font>      <font color="#a52a2a"><b>if</b></font> (inoele1) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">110 </font>         <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Noms des segments : &quot;</font>,nomse2
+<font color="#a52a2a">111 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">112 </font>
+<font color="#a52a2a">113 </font>      <font color="#a52a2a"><b>if</b></font> (inuele1) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">114 </font>         <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Numeros des segments : &quot;</font>,numse2
+<font color="#a52a2a">115 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">116 </font>
+<font color="#a52a2a">117 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Numeros des familles des segments : &quot;</font>,nufase2
+<font color="#a52a2a">118 </font>
+<font color="#a52a2a">119 </font>
+<font color="#a52a2a">120 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Connectivite des triangles : &quot;</font>,tr3
+<font color="#a52a2a">121 </font>
+<font color="#a52a2a">122 </font>      <font color="#a52a2a"><b>if</b></font> (inoele2) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">123 </font>         <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Noms des triangles :&quot;</font>, nomtr3
+<font color="#a52a2a">124 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">125 </font>
+<font color="#a52a2a">126 </font>      <font color="#a52a2a"><b>if</b></font> (inuele2) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">127 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Numeros des triangles :&quot;</font>, numtr3
+<font color="#a52a2a">128 </font>      <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">129 </font>
+<font color="#a52a2a">130 </font>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Numeros des familles des triangles :&quot;</font>, nufatr3
+<font color="#a52a2a">131 </font>
+<font color="#a52a2a">132 </font>   <font color="#a52a2a"><b>end if</b></font>
+<font color="#a52a2a">133 </font>
+<font color="#a52a2a">134 </font>
+<font color="#a52a2a">135 </font>   <font color="#0000ff">! ** Nettoyage memoire **</font>
+<font color="#a52a2a">136 </font>   <font color="#a52a2a"><b>deallocate</b></font>(se2,nomse2,numse2,nufase2);
+<font color="#a52a2a">137 </font>   <font color="#a52a2a"><b>deallocate</b></font>(tr3,nomtr3,numtr3,nufatr3);
+<font color="#a52a2a">138 </font>
+<font color="#a52a2a">139 </font>   <font color="#0000ff">! ** Code retour</font>
+<font color="#a52a2a">140 </font>   <font color="#a020f0">call</font> efexit(cret)
+<font color="#a52a2a">141 </font>
+<font color="#a52a2a">142 </font> <font color="#a020f0">end program</font> test17
 </pre>
 </body>
 </html>

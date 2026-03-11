@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -42,6 +42,9 @@ MEDgro2famCr(med_idt fid,char *maillage,char *groupes,med_int *index,med_int ngr
   char *gro;
   med_int num,ngro,natt;
   med_int *nummai;
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
 
   /* Premiere phase : on etablit la liste des groupes
      pour chaque entite */
@@ -79,7 +82,7 @@ MEDgro2famCr(med_idt fid,char *maillage,char *groupes,med_int *index,med_int ngr
 	 - Si ce n'est pas le cas, on cree un nouveau numero 
       */
       trouvee = 0;
-      for (j=0;j<i-1;j++)
+      for (j=0;j<i;j++)
 	if (*(numfam+j) != 0) {
 	  est_egale = 1;
 	  for (k=0;k<ngroup/8+1;k++)
@@ -94,7 +97,7 @@ MEDgro2famCr(med_idt fid,char *maillage,char *groupes,med_int *index,med_int ngr
 
       if (! trouvee) {
 	nfam ++;
-	if (type_ent == MED_NOEUD)
+	if (_type_ent == MED_NOEUD)
 	  *(numfam+i) = nfam;
 	else
 	  *(numfam+i) = -nfam;
@@ -116,7 +119,7 @@ MEDgro2famCr(med_idt fid,char *maillage,char *groupes,med_int *index,med_int ngr
 	/* on definit, le nom, le numero, la liste des noms de groupes 
 	   de la famille */
 	num = *(numfam+j);
-	if (type_ent == MED_NOEUD)
+	if (_type_ent == MED_NOEUD)
 	  sprintf(nom,"FAMILLE_NOEUD_%d",i);
 	else 
 	  sprintf(nom,"FAMILLE_ELEMENT_%d",i);
@@ -153,9 +156,9 @@ MEDgro2famCr(med_idt fid,char *maillage,char *groupes,med_int *index,med_int ngr
    * Quatrieme phase : on ecrit les numeros de familles 
    */
   if (ret == 0) {
-    if (type_ent == MED_NOEUD) 
+    if (_type_ent == MED_NOEUD) 
       ret = MEDfamEcr(fid,maillage,numfam,nent,MED_NOEUD,(med_geometrie_element) 0);
-    if (type_ent == MED_MAILLE || MED_FACE || MED_ARETE) {
+    if (_type_ent == MED_MAILLE || _type_ent == MED_FACE || _type_ent == MED_ARETE) {
       som = 0;
       for (i=0;i<ngeo;i++) {
 	if (ret == 0) {
@@ -164,7 +167,7 @@ MEDgro2famCr(med_idt fid,char *maillage,char *groupes,med_int *index,med_int ngr
 	  nummai = (med_int *) malloc(sizeof(med_int)*m);
 	  for(j=0;j<m;j++)
 	    *(nummai+j) = *(numfam+som+j);
-	  ret = MEDfamEcr(fid,maillage,nummai,m,type_ent,*(type_geo+i));
+	  ret = MEDfamEcr(fid,maillage,nummai,m,_type_ent,*(type_geo+i));
 	  free(nummai);
 	  som += m;
 	}

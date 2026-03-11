@@ -1,0 +1,512 @@
+HDF5 "test8.med" {
+GROUP "/" {
+   GROUP "ENS_MAA" {
+      GROUP "maa1" {
+         ATTRIBUTE "DIM" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 2
+            }
+         }
+         ATTRIBUTE "DES" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 201;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "un maillage pour test8"
+            }
+         }
+         ATTRIBUTE "TYP" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 0
+            }
+         }
+         GROUP "FAS" {
+            GROUP "ELEME" {
+               GROUP "FAMILLE_ELEMENT_1" {
+                  ATTRIBUTE "NUM" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): -1
+                     }
+                  }
+                  GROUP "ATT" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "DES" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 201 ) / ( 201 ) }
+                        DATA {
+                        (0): "d", "e", "s", "c", "r", "i", "p", "t", "i",
+                        (9): "o", "n", " ", "a", "t", "t", "r", "i", "b",
+                        (18): "u", "t", "", "", "", "", "", "", "", "", "",
+                        (29): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (41): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (53): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (65): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (77): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (89): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (101): "", "", "", "", "", "", "", "", "", "", "",
+                        (112): "", "", "", "", "", "", "", "", "", "", "",
+                        (123): "", "", "", "", "", "", "", "", "", "", "",
+                        (134): "", "", "", "", "", "", "", "", "", "", "",
+                        (145): "", "", "", "", "", "", "", "", "", "", "",
+                        (156): "", "", "", "", "", "", "", "", "", "", "",
+                        (167): "", "", "", "", "", "", "", "", "", "", "",
+                        (178): "", "", "", "", "", "", "", "", "", "", "",
+                        (189): "", "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                     DATASET "IDE" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "VAL" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): -100
+                        }
+                     }
+                  }
+                  GROUP "GRO" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "NOM" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 81 ) / ( 81 ) }
+                        DATA {
+                        (0): "g", "r", "o", "u", "p", "e", "1", "", "", "",
+                        (10): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (22): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (34): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (46): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (58): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (70): "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                  }
+               }
+               GROUP "FAMILLE_ELEMENT_2" {
+                  ATTRIBUTE "NUM" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): -2
+                     }
+                  }
+                  GROUP "ATT" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "DES" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 201 ) / ( 201 ) }
+                        DATA {
+                        (0): "d", "e", "s", "c", "r", "i", "p", "t", "i",
+                        (9): "o", "n", " ", "a", "t", "t", "r", "i", "b",
+                        (18): "u", "t", "", "", "", "", "", "", "", "", "",
+                        (29): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (41): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (53): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (65): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (77): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (89): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (101): "", "", "", "", "", "", "", "", "", "", "",
+                        (112): "", "", "", "", "", "", "", "", "", "", "",
+                        (123): "", "", "", "", "", "", "", "", "", "", "",
+                        (134): "", "", "", "", "", "", "", "", "", "", "",
+                        (145): "", "", "", "", "", "", "", "", "", "", "",
+                        (156): "", "", "", "", "", "", "", "", "", "", "",
+                        (167): "", "", "", "", "", "", "", "", "", "", "",
+                        (178): "", "", "", "", "", "", "", "", "", "", "",
+                        (189): "", "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                     DATASET "IDE" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "VAL" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): -200
+                        }
+                     }
+                  }
+                  GROUP "GRO" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "NOM" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 81 ) / ( 81 ) }
+                        DATA {
+                        (0): "g", "r", "o", "u", "p", "e", "1", "", "", "",
+                        (10): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (22): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (34): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (46): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (58): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (70): "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                  }
+               }
+               GROUP "FAMILLE_ELEMENT_3" {
+                  ATTRIBUTE "NUM" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): -3
+                     }
+                  }
+                  GROUP "ATT" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "DES" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 201 ) / ( 201 ) }
+                        DATA {
+                        (0): "d", "e", "s", "c", "r", "i", "p", "t", "i",
+                        (9): "o", "n", " ", "a", "t", "t", "r", "i", "b",
+                        (18): "u", "t", "", "", "", "", "", "", "", "", "",
+                        (29): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (41): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (53): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (65): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (77): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (89): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (101): "", "", "", "", "", "", "", "", "", "", "",
+                        (112): "", "", "", "", "", "", "", "", "", "", "",
+                        (123): "", "", "", "", "", "", "", "", "", "", "",
+                        (134): "", "", "", "", "", "", "", "", "", "", "",
+                        (145): "", "", "", "", "", "", "", "", "", "", "",
+                        (156): "", "", "", "", "", "", "", "", "", "", "",
+                        (167): "", "", "", "", "", "", "", "", "", "", "",
+                        (178): "", "", "", "", "", "", "", "", "", "", "",
+                        (189): "", "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                     DATASET "IDE" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "VAL" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): -300
+                        }
+                     }
+                  }
+                  GROUP "GRO" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "NOM" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 81 ) / ( 81 ) }
+                        DATA {
+                        (0): "g", "r", "o", "u", "p", "e", "1", "", "", "",
+                        (10): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (22): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (34): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (46): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (58): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (70): "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                  }
+               }
+            }
+            GROUP "FAMILLE_ZERO" {
+               ATTRIBUTE "NUM" {
+                  DATATYPE  H5T_STD_I32LE
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 0
+                  }
+               }
+            }
+            GROUP "NOEUD" {
+               GROUP "FAMILLE_NOEUD_1" {
+                  ATTRIBUTE "NUM" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 1
+                     }
+                  }
+                  GROUP "ATT" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "DES" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 201 ) / ( 201 ) }
+                        DATA {
+                        (0): "d", "e", "s", "c", "r", "i", "p", "t", "i",
+                        (9): "o", "n", " ", "a", "t", "t", "r", "i", "b",
+                        (18): "u", "t", "", "", "", "", "", "", "", "", "",
+                        (29): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (41): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (53): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (65): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (77): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (89): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (101): "", "", "", "", "", "", "", "", "", "", "",
+                        (112): "", "", "", "", "", "", "", "", "", "", "",
+                        (123): "", "", "", "", "", "", "", "", "", "", "",
+                        (134): "", "", "", "", "", "", "", "", "", "", "",
+                        (145): "", "", "", "", "", "", "", "", "", "", "",
+                        (156): "", "", "", "", "", "", "", "", "", "", "",
+                        (167): "", "", "", "", "", "", "", "", "", "", "",
+                        (178): "", "", "", "", "", "", "", "", "", "", "",
+                        (189): "", "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                     DATASET "IDE" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "VAL" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): 100
+                        }
+                     }
+                  }
+                  GROUP "GRO" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "NOM" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 81 ) / ( 81 ) }
+                        DATA {
+                        (0): "g", "r", "o", "u", "p", "e", "1", "", "", "",
+                        (10): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (22): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (34): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (46): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (58): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (70): "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                  }
+               }
+               GROUP "FAMILLE_NOEUD_2" {
+                  ATTRIBUTE "NUM" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 2
+                     }
+                  }
+                  GROUP "ATT" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "DES" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 201 ) / ( 201 ) }
+                        DATA {
+                        (0): "d", "e", "s", "c", "r", "i", "p", "t", "i",
+                        (9): "o", "n", " ", "a", "t", "t", "r", "i", "b",
+                        (18): "u", "t", "", "", "", "", "", "", "", "", "",
+                        (29): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (41): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (53): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (65): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (77): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (89): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (101): "", "", "", "", "", "", "", "", "", "", "",
+                        (112): "", "", "", "", "", "", "", "", "", "", "",
+                        (123): "", "", "", "", "", "", "", "", "", "", "",
+                        (134): "", "", "", "", "", "", "", "", "", "", "",
+                        (145): "", "", "", "", "", "", "", "", "", "", "",
+                        (156): "", "", "", "", "", "", "", "", "", "", "",
+                        (167): "", "", "", "", "", "", "", "", "", "", "",
+                        (178): "", "", "", "", "", "", "", "", "", "", "",
+                        (189): "", "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                     DATASET "IDE" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "VAL" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
+                        DATA {
+                        (0): 200
+                        }
+                     }
+                  }
+                  GROUP "GRO" {
+                     ATTRIBUTE "NBR" {
+                        DATATYPE  H5T_STD_I32LE
+                        DATASPACE  SCALAR
+                        DATA {
+                        (0): 1
+                        }
+                     }
+                     DATASET "NOM" {
+                        DATATYPE  H5T_STRING {
+                              STRSIZE 1;
+                              STRPAD H5T_STR_NULLTERM;
+                              CSET H5T_CSET_ASCII;
+                              CTYPE H5T_C_S1;
+                           }
+                        DATASPACE  SIMPLE { ( 81 ) / ( 81 ) }
+                        DATA {
+                        (0): "g", "r", "o", "u", "p", "e", "1", "", "", "",
+                        (10): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (22): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (34): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (46): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (58): "", "", "", "", "", "", "", "", "", "", "", "",
+                        (70): "", "", "", "", "", "", "", "", "", "", ""
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+   GROUP "INFOS_GENERALES" {
+      ATTRIBUTE "MAJ" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+      ATTRIBUTE "MIN" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 3
+         }
+      }
+      ATTRIBUTE "REL" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 1
+         }
+      }
+   }
+}
+}

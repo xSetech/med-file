@@ -21,11 +21,16 @@ MEDdatasetStringLire.c \
 MEDfichierCreer.c \
 MEDfichierFermer.c \
 MEDfichierOuvrir.c \
+MEDfichierNo.c \
 MEDindiceInfo.c \
 MEDindiceNum.c \
 MEDmodeErreurVerrouiller.c \
 MEDnObjets.c \
 MEDobjetIdentifer.c \
 MEDfichierMonter.c \
-MEDfichierDemonter.c 
+MEDfichierDemonter.c \
+MEDobjetsOuverts.c
+
+libhdfi_la_SOURCES += MEDdatasetNumEcrire231.c MEDdatasetNumEcrire232.c \
+		      MEDdatasetNumLire231.c MEDdatasetNumLire232.c
 

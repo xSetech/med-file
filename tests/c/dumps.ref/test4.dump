@@ -1,9 +1,9 @@
-HDF5 "test4.med" {
+
 GROUP "/" {
    GROUP "ENS_MAA" {
       GROUP "maa1" {
          ATTRIBUTE "DIM" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 2
@@ -22,7 +22,7 @@ GROUP "/" {
             }
          }
          ATTRIBUTE "TYP" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 0
@@ -30,20 +30,20 @@ GROUP "/" {
          }
          GROUP "NOE" {
             DATASET "COO" {
-               DATATYPE  H5T_IEEE_F64LE
+               
                DATASPACE  SIMPLE { ( 8 ) / ( 8 ) }
                DATA {
                (0): 0, 2, 4, 6, 1, 3, 5, 7
                }
                ATTRIBUTE "NBR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 4
                   }
                }
                ATTRIBUTE "REP" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 0
@@ -75,13 +75,13 @@ GROUP "/" {
                }
             }
             DATASET "FAM" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SIMPLE { ( 4 ) / ( 4 ) }
                DATA {
                (0): 0, 1, 2, 2
                }
                ATTRIBUTE "NBR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 4
@@ -105,7 +105,7 @@ GROUP "/" {
                (55): " ", " ", " ", " ", " ", " ", " ", " ", " ", ""
                }
                ATTRIBUTE "NBR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 4
@@ -113,13 +113,13 @@ GROUP "/" {
                }
             }
             DATASET "NUM" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SIMPLE { ( 4 ) / ( 4 ) }
                DATA {
                (0): 1, 2, 3, 4
                }
                ATTRIBUTE "NBR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 4
@@ -131,24 +131,24 @@ GROUP "/" {
    }
    GROUP "INFOS_GENERALES" {
       ATTRIBUTE "MAJ" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
          (0): 2
          }
       }
       ATTRIBUTE "MIN" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
          (0): 3
          }
       }
       ATTRIBUTE "REL" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
-         (0): 1
+         (0): 5
          }
       }
    }

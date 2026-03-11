@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -51,7 +51,7 @@ MEDprofilLire(med_idt fid,med_int *pflval, char *profilname)
 #if defined(HAVE_F77INT64)
   if ( _MEDdatasetNumLire(gid,MED_NOM_PFL,MED_INT64,
 				 MED_NO_INTERLACE,1,MED_ALL,
-				 MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+				 MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 				 (unsigned char *) pflval) < 0) {
     MESSAGE("Impossible de lire le dataset : ");
     SSCRUTE(MED_NOM_PFL); goto ERROR;
@@ -59,7 +59,7 @@ MEDprofilLire(med_idt fid,med_int *pflval, char *profilname)
 #else
   if ( _MEDdatasetNumLire(gid,MED_NOM_PFL,MED_INT32,
 				 MED_NO_INTERLACE,1,MED_ALL,
-				 MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+				 MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 				 (unsigned char *) pflval) < 0) {
     MESSAGE("Impossible de lire le dataset : ");
     SSCRUTE(MED_NOM_PFL); goto ERROR;
@@ -76,7 +76,7 @@ MEDprofilLire(med_idt fid,med_int *pflval, char *profilname)
 
   if ( gid > 0 ) if ( _MEDdatagroupFermer(gid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(gid); ret = -1; 
+    ISCRUTE_id(gid); ret = -1; 
   }
 
   return ret;

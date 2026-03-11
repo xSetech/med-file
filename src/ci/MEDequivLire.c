@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -27,13 +27,16 @@ extern int mode_interlace;
 
 med_err 
 MEDequivLire(med_idt fid, char *maa, char *eq, med_int *corr, med_int n,
-            med_entite_maillage typ_ent,med_geometrie_element typ_geo)
+            med_entite_maillage type_ent,med_geometrie_element typ_geo)
 {
   med_idt eqid, datagroup;
   med_err ret;
   char chemin[MED_TAILLE_MAA+MED_TAILLE_EQS+2*MED_TAILLE_NOM+1]; 
   char nomdatagroup[MED_TAILLE_NOM+1];
   char tmp[MED_TAILLE_NOM_ENTITE+1];
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
 
   if (typ_geo == MED_TETRA4 || typ_geo == MED_TETRA10 ||
       typ_geo == MED_HEXA8  || typ_geo == MED_HEXA20  ||
@@ -59,9 +62,9 @@ MEDequivLire(med_idt fid, char *maa, char *eq, med_int *corr, med_int n,
   /*
    * Lecture de l'equivalence
    */
-  if ((ret = _MEDnomEntite(nomdatagroup,typ_ent)) < 0)
+  if ((ret = _MEDnomEntite(nomdatagroup,_type_ent)) < 0)
     return -1;
-  if ((typ_ent != MED_NOEUD))
+  if ((_type_ent != MED_NOEUD))
     {
       if ((ret = _MEDnomGeometrie(tmp,typ_geo)) < 0)
 	return -1;
@@ -73,13 +76,13 @@ MEDequivLire(med_idt fid, char *maa, char *eq, med_int *corr, med_int n,
 #if defined(HAVE_F77INT64)
   if ((ret =  _MEDdatasetNumLire(datagroup,MED_NOM_COR,MED_INT64,
 				 MED_NO_INTERLACE,1,MED_ALL,
-				 MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+				 MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 				 (unsigned char *) corr)) < 0)
     return -1;
 #else
   if ((ret =  _MEDdatasetNumLire(datagroup,MED_NOM_COR,MED_INT32,
 				 MED_NO_INTERLACE,1,MED_ALL,
-				 MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+				 MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 				 (unsigned char *) corr)) < 0)
     return -1;
 #endif

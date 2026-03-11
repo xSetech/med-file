@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -28,13 +28,19 @@ MEDprofilEcr(med_idt fid,med_int *pflval,med_int n,char *profilname)
 {
   med_idt gid, chid;
   med_size dimd[1];
-  med_err ret;
+  med_err ret=-1;
   char chemin[MED_TAILLE_PROFILS+1];
+  med_mode_acces MED_MODE_ACCES;
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
    */
   _MEDmodeErreurVerrouiller();
+
+  if ( (MED_MODE_ACCES = _MEDmodeAcces(fid) ) == MED_UNDEF_MODE_ACCES ) {
+    MESSAGE("Impossible de déterminer le mode d'acces au fichier ");
+    goto ERROR;
+  }
 
   /* 
    * Si le groupe "PROFILS" n'existe pas, on le cree
@@ -51,6 +57,7 @@ MEDprofilEcr(med_idt fid,med_int *pflval,med_int n,char *profilname)
    * Si le groupe "profilname" n'existe pas, on le cree
    * Sinon => erreur
    */
+  NOFINALBLANK(profilname,ERROR);
   if ((chid = _MEDdatagroupOuvrir(gid,profilname)) >= 0) {
     if ( MED_MODE_ACCES != MED_LECTURE_ECRITURE ) {
       MESSAGE("Le profil existe déjà : ");
@@ -73,10 +80,10 @@ MEDprofilEcr(med_idt fid,med_int *pflval,med_int n,char *profilname)
    */
   dimd[0] = n;
 #if defined(HAVE_F77INT64)
-  ret =  _MEDdatasetNumEcrire(chid,MED_NOM_PFL,MED_INT64,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+  ret =  _MEDdatasetNumEcrire(chid,MED_NOM_PFL,MED_INT64,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 			      (unsigned char*) pflval);
 #else
-  ret =  _MEDdatasetNumEcrire(chid,MED_NOM_PFL,MED_INT32,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+  ret =  _MEDdatasetNumEcrire(chid,MED_NOM_PFL,MED_INT32,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 			      (unsigned char*) pflval);
 #endif
   if (ret < 0 ) {
@@ -91,12 +98,12 @@ MEDprofilEcr(med_idt fid,med_int *pflval,med_int n,char *profilname)
    */
   if (chid>0)     if (_MEDdatagroupFermer(chid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(chid); ret = -1;
+    ISCRUTE_id(chid); ret = -1;
   }
 
   if (gid>0)     if (_MEDdatagroupFermer(gid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(gid); ret = -1;
+    ISCRUTE_id(gid); ret = -1;
   }
 
   return ret;

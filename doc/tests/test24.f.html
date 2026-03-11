@@ -1,148 +1,173 @@
 <html>
 <head>
-<title>~/TMP/test24.f.html</title>
-<meta name="Generator" content="Vim/6.2">
+<title>/misc/View_Dev_V2.3/med.src/med/tests/f/test24.f.html</title>
+<meta name="Generator" content="Vim/7.0">
+<meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
 </head>
-<body bgcolor="#f8fcf8" text="#000000">
+<body bgcolor="#ffffff" text="#000000">
 <pre>
-<font color="#a02828">  1</font>  <font color="#0000f8">C*************************************************************************</font>
-<font color="#a02828">  2</font>  <font color="#0000f8">C COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
-<font color="#a02828">  3</font>  <font color="#0000f8">C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
-<font color="#a02828">  4</font>  <font color="#0000f8">C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
-<font color="#a02828">  5</font>  <font color="#0000f8">C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
-<font color="#a02828">  6</font>  <font color="#0000f8">C EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
-<font color="#a02828">  7</font>  <font color="#0000f8">C</font>
-<font color="#a02828">  8</font>  <font color="#0000f8">C THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
-<font color="#a02828">  9</font>  <font color="#0000f8">C WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
-<font color="#a02828"> 10</font>  <font color="#0000f8">C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
-<font color="#a02828"> 11</font>  <font color="#0000f8">C LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
-<font color="#a02828"> 12</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 13</font>  <font color="#0000f8">C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
-<font color="#a02828"> 14</font>  <font color="#0000f8">C ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
-<font color="#a02828"> 15</font>  <font color="#0000f8">C INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
-<font color="#a02828"> 16</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 17</font>  <font color="#0000f8">C**************************************************************************</font>
-<font color="#a02828"> 18</font>
-<font color="#a02828"> 19</font>  <font color="#0000f8">C       *******************************************************************************</font>
-<font color="#a02828"> 20</font>  <font color="#0000f8">C       * - Nom du fichier : test24.f</font>
-<font color="#a02828"> 21</font>  <font color="#0000f8">C       *</font>
-<font color="#a02828"> 22</font>  <font color="#0000f8">C       * - Description : lecture de mailles MED_POLYGONE dans le maillage MED</font>
-<font color="#a02828"> 23</font>  <font color="#0000f8">C       *                 du fichier test23.med   </font>
-<font color="#a02828"> 24</font>  <font color="#0000f8">C       *</font>
-<font color="#a02828"> 25</font>  <font color="#0000f8">C       ******************************************************************************</font>
-<font color="#a02828"> 26</font>          <font color="#a020f0">program</font> test24
-<font color="#a02828"> 27</font>  <font color="#0000f8">C       </font>
-<font color="#a02828"> 28</font>          <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
-<font color="#a02828"> 29</font>          <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
-<font color="#a02828"> 30</font>  <font color="#0000f8">C   </font>
-<font color="#a02828"> 31</font>          <font color="#288850"><b>integer</b></font> cret, fid,mdim,nmaa,npoly,i,j,k,taille
-<font color="#a02828"> 32</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> maa
-<font color="#a02828"> 33</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> desc
-<font color="#a02828"> 34</font>          <font color="#288850"><b>integer</b></font> ni, n
-<font color="#a02828"> 35</font>          <font color="#288850"><b>parameter</b></font> (ni<font color="#a02828"><b>=</b></font><font color="#f800f8">4</font>, n<font color="#a02828"><b>=</b></font><font color="#f800f8">3</font>)
-<font color="#a02828"> 36</font>          <font color="#288850"><b>integer</b></font> <font color="#6858c8">index</font>(ni),ind1,ind2
-<font color="#a02828"> 37</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font> nom(n)
-<font color="#a02828"> 38</font>          <font color="#288850"><b>integer</b></font> num(n),fam(n)
-<font color="#a02828"> 39</font>          <font color="#288850"><b>integer</b></font> con(<font color="#f800f8">16</font>)
-<font color="#a02828"> 40</font>          <font color="#288850"><b>integer</b></font> <font color="#288850"><b>type</b></font>
-<font color="#a02828"> 41</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 42</font>  <font color="#0000f8">C       Ouverture du fichier test23.med en lecture seule</font>
-<font color="#a02828"> 43</font>          <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test23.med'</font>,MED_LECTURE, cret)
-<font color="#a02828"> 44</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 45</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ouverture du fichier test23.med'</font>
-<font color="#a02828"> 46</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 47</font>  <font color="#0000f8">C       Lecture du nombre de maillages</font>
-<font color="#a02828"> 48</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>)  <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 49</font>             <font color="#a020f0">call</font> efnmaa(fid,nmaa,cret)
-<font color="#a02828"> 50</font>             <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 51</font>             <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Nombre de maillages : '</font>,nmaa
-<font color="#a02828"> 52</font>          <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 53</font>  <font color="#0000f8">C   </font>
-<font color="#a02828"> 54</font>  <font color="#0000f8">C       Lecture de toutes les mailles MED_POLYGONE</font>
-<font color="#a02828"> 55</font>  <font color="#0000f8">C       dans chaque maillage</font>
-<font color="#a02828"> 56</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 57</font>             <font color="#a02828"><b>do</b></font> <font color="#f800f8">10</font> i<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,nmaa
-<font color="#a02828"> 58</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 59</font>  <font color="#0000f8">C             Info sur chaque maillage</font>
-<font color="#a02828"> 60</font>                <font color="#a020f0">call</font> efmaai(fid,i,maa,mdim,<font color="#288850"><b>type</b></font>,desc,cret)
-<font color="#a02828"> 61</font>                <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 62</font>                <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Maillage : '</font>,maa
-<font color="#a02828"> 63</font>                <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Dimension : '</font>,mdim
-<font color="#a02828"> 64</font>  <font color="#0000f8">C     </font>
-<font color="#a02828"> 65</font>  <font color="#0000f8">C             Combien de mailles polygones</font>
-<font color="#a02828"> 66</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 67</font>                   <font color="#a020f0">call</font> efnema(fid,maa,MED_CONN,MED_MAILLE,MED_POLYGONE,
-<font color="#a02828"> 68</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                       MED_NOD,npoly,cret)
-<font color="#a02828"> 69</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 70</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Nombre de mailles MED_POLYGONE : '</font>,npoly
-<font color="#a02828"> 71</font>                <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 72</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 73</font>  <font color="#0000f8">C             Taille des connectivites</font>
-<font color="#a02828"> 74</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 75</font>                   <font color="#a020f0">call</font> efpygi(fid,maa,MED_MAILLE,MED_NOD,taille,cret)
-<font color="#a02828"> 76</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 77</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Taille de la connectivite : '</font>,taille
-<font color="#a02828"> 78</font>                <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 79</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 80</font>  <font color="#0000f8">C             Lecture de la connectivite</font>
-<font color="#a02828"> 81</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 82</font>                   <font color="#a020f0">call</font> efpgcl(fid,maa,<font color="#6858c8">index</font>,npoly<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>,con,MED_MAILLE,
-<font color="#a02828"> 83</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                       MED_NOD,cret)
-<font color="#a02828"> 84</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 85</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Lecture de la connectivite des polygones'</font>
-<font color="#a02828"> 86</font>                <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 87</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 88</font>  <font color="#0000f8">C             Lecture des noms</font>
-<font color="#a02828"> 89</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 90</font>                   <font color="#a020f0">call</font> efnoml(fid,maa,nom,npoly,MED_MAILLE,MED_POLYGONE,
-<font color="#a02828"> 91</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                       cret)
-<font color="#a02828"> 92</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828"> 93</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Lecture des noms'</font>
-<font color="#a02828"> 94</font>                <font color="#a02828"><b>endif</b></font>
-<font color="#a02828"> 95</font>  <font color="#0000f8">C</font>
-<font color="#a02828"> 96</font>  <font color="#0000f8">C             Lecture des numeros</font>
-<font color="#a02828"> 97</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828"> 98</font>                   <font color="#a020f0">call</font> efnuml(fid,maa,num,npoly,MED_MAILLE,MED_POLYGONE,
-<font color="#a02828"> 99</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                       cret)
-<font color="#a02828">100</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">101</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Lecture des numeros'</font>
-<font color="#a02828">102</font>                <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">103</font>  <font color="#0000f8">C</font>
-<font color="#a02828">104</font>  <font color="#0000f8">C             Lecture des numeros de familles</font>
-<font color="#a02828">105</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">106</font>                   <font color="#a020f0">call</font> effaml(fid,maa,fam,npoly,MED_MAILLE,MED_POLYGONE,
-<font color="#a02828">107</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                       cret)
-<font color="#a02828">108</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">109</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Lecture des numeros de famille'</font>
-<font color="#a02828">110</font>                <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">111</font>  <font color="#0000f8">C</font>
-<font color="#a02828">112</font>  <font color="#0000f8">C             Affichage des resultats</font>
-<font color="#a02828">113</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
-<font color="#a02828">114</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Affichage des resultats'</font>
-<font color="#a02828">115</font>                   <font color="#a02828"><b>do</b></font> <font color="#f800f8">20</font> j<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,npoly
-<font color="#a02828">116</font>  <font color="#0000f8">C</font>
-<font color="#a02828">117</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'&gt;&gt; Maille polygone '</font>,j
-<font color="#a02828">118</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'---- Connectivite      ---- : '</font>
-<font color="#a02828">119</font>                      ind1 <font color="#a02828"><b>=</b></font> <font color="#6858c8">index</font>(j)
-<font color="#a02828">120</font>                      ind2 <font color="#a02828"><b>=</b></font> <font color="#6858c8">index</font>(j<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>)
-<font color="#a02828">121</font>                      <font color="#a02828"><b>do</b></font> <font color="#f800f8">30</font> k<font color="#a02828"><b>=</b></font>ind1,ind2<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
-<font color="#a02828">122</font>                         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,con(k)
-<font color="#a02828">123</font>   <font color="#6858c8">30</font>                 <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">124</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'---- Nom               ---- : '</font>,nom(j)
-<font color="#a02828">125</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'---- Numero            ----:  '</font>,num(j)
-<font color="#a02828">126</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'---- Numero de famille ---- : '</font>,fam(j)
-<font color="#a02828">127</font>  <font color="#0000f8">C</font>
-<font color="#a02828">128</font>   <font color="#6858c8">20</font>              <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">129</font>                <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">130</font>  <font color="#0000f8">C</font>
-<font color="#a02828">131</font>   <font color="#6858c8">10</font>        <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">132</font>          <font color="#a02828"><b>endif</b></font>
-<font color="#a02828">133</font>  <font color="#0000f8">C</font>
-<font color="#a02828">134</font>  <font color="#0000f8">C       Fermeture du fichier</font>
-<font color="#a02828">135</font>          <font color="#a020f0">call</font> efferm (fid,cret)
-<font color="#a02828">136</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
-<font color="#a02828">137</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Fermeture du fichier'</font>
-<font color="#a02828">138</font>          <font color="#a020f0">end</font>
+<font color="#a52a2a">  1 </font>C<font color="#a52a2a"><b>*************************************************************************</b></font>
+<font color="#a52a2a">  2 </font>C COPYRIGHT (C) <font color="#ff00ff">1999</font> <font color="#a52a2a"><b>-</b></font> <font color="#ff00ff">2007</font>  EDF R<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>D, CEA<font color="#a52a2a"><b>/</b></font>DEN
+<font color="#a52a2a">  3 </font>C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND<font color="#a52a2a"><b>/</b></font>OR MODIFY
+<font color="#a52a2a">  4 </font>C IT UNDER THE TERMS OF THE GNU LESSER GENERAL <font color="#2e8b57"><b>PUBLIC</b></font> LICENSE
+<font color="#a52a2a">  5 </font>C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION;
+<font color="#a52a2a">  6 </font>C EITHER VERSION <font color="#ff00ff">2.1</font> OF THE LICENSE, OR (AT YOUR OPTION) <font color="#008b8b">ANY</font> LATER VERSION.
+<font color="#a52a2a">  7 </font>C
+<font color="#a52a2a">  8 </font>C THIS LIBRARY IS DISTRIBUTED <font color="#2e8b57"><b>IN</b></font> THE HOPE THAT IT WILL BE USEFUL, BUT
+<font color="#a52a2a">  9 </font>C WITHOUT <font color="#008b8b">ANY</font> WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
+<font color="#a52a2a"> 10 </font>C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
+<font color="#a52a2a"> 11 </font>C LESSER GENERAL <font color="#2e8b57"><b>PUBLIC</b></font> LICENSE FOR MORE DETAILS.
+<font color="#a52a2a"> 12 </font>C
+<font color="#a52a2a"> 13 </font>C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL <font color="#2e8b57"><b>PUBLIC</b></font> LICENSE
+<font color="#a52a2a"> 14 </font>C ALONG WITH THIS LIBRARY; <font color="#a52a2a"><b>IF</b></font> <font color="#008b8b">NOT</font>, <font color="#a52a2a"><b>WRITE</b></font> <font color="#a52a2a"><b>TO</b></font> THE FREE SOFTWARE FOUNDATION,
+<font color="#a52a2a"> 15 </font>C INC., <font color="#ff00ff">59</font> TEMPLE PLACE, SUITE <font color="#ff00ff">330</font>, BOSTON, MA <font color="#ff00ff">02111</font><font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1307</font> USA
+<font color="#a52a2a"> 16 </font>C
+<font color="#a52a2a"> 17 </font>C<font color="#a52a2a"><b>**************************************************************************</b></font>
+<font color="#a52a2a"> 18 </font>
+<font color="#a52a2a"> 19 </font>C       <font color="#a52a2a"><b>*******************************************************************************</b></font>
+<font color="#a52a2a"> 20 </font>C       <font color="#a52a2a"><b>*</b></font> <font color="#a52a2a"><b>-</b></font> Nom du fichier : test24.f
+<font color="#a52a2a"> 21 </font>C       <font color="#a52a2a"><b>*</b></font>
+<font color="#a52a2a"> 22 </font>C       <font color="#a52a2a"><b>*</b></font> <font color="#a52a2a"><b>-</b></font> Description : lecture de mailles MED_POLYGONE dans le maillage MED
+<font color="#a52a2a"> 23 </font>C       <font color="#a52a2a"><b>*</b></font>                 du fichier test23.med
+<font color="#a52a2a"> 24 </font>C       <font color="#a52a2a"><b>*</b></font>
+<font color="#a52a2a"> 25 </font>C       <font color="#a52a2a"><b>******************************************************************************</b></font>
+<font color="#a52a2a"> 26 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a020f0">program</font> test23
+<font color="#a52a2a"> 27 </font>C
+<font color="#a52a2a"> 28 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#2e8b57"><b>implicit</b></font> <font color="#2e8b57"><b>none</b></font>
+<font color="#a52a2a"> 29 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a020f0">include</font> <font color="#ff00ff">'med.hf'</font>
+<font color="#a52a2a"> 30 </font>C<span style="background-color: #ff0000"><font color="#ffffff">       </font></span>
+<font color="#a52a2a"> 31 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#2e8b57"><b>integer</b></font> cret, fid,mdim,nmaa,npoly,i,j,k,taille
+<font color="#a52a2a"> 32 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">32</font> maa
+<font color="#a52a2a"> 33 </font> <span style="background-color: #ff0000"><font color="#ffffff">       </font></span><font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">200</font> desc
+<font color="#a52a2a"> 34 </font>        <font color="#2e8b57"><b>integer</b></font> ni, n
+<font color="#a52a2a"> 35 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#2e8b57"><b>parameter</b></font> (ni<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">4</font>, n<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">3</font>)
+<font color="#a52a2a"> 36 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#2e8b57"><b>integer</b></font> <font color="#008b8b">index</font>(ni),ind1,ind2
+<font color="#a52a2a"> 37 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font> nom(n)
+<font color="#a52a2a"> 38 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#2e8b57"><b>integer</b></font> num(n),fam(n)
+<font color="#a52a2a"> 39 </font>        <font color="#2e8b57"><b>integer</b></font> con(<font color="#ff00ff">16</font>)
+<font color="#a52a2a"> 40 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#2e8b57"><b>integer</b></font> <font color="#2e8b57"><b>type</b></font>
+<font color="#a52a2a"> 41 </font>C
+<font color="#a52a2a"> 42 </font>C       Ouverture du fichier test23.med en lecture seule
+<font color="#a52a2a"> 43 </font> <span style="background-color: #ff0000"><font color="#ffffff">       </font></span><font color="#a020f0">call</font> efouvr(fid,<font color="#ff00ff">'test23.med'</font>,MED_LECTURE, cret)
+<font color="#a52a2a"> 44 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 45 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 46 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur ouverture du fichier'</font>
+<font color="#a52a2a"> 47 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 48 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 49 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Ouverture du fichier test23.med'</font>
+<font color="#a52a2a"> 50 </font>C
+<font color="#a52a2a"> 51 </font>C       Lecture du nombre de maillages
+<font color="#a52a2a"> 52 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a020f0">call</font> efnmaa(fid,nmaa,cret)
+<font color="#a52a2a"> 53 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 54 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 55 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur lecture nombre de maillage'</font>
+<font color="#a52a2a"> 56 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 57 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 58 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Nombre de maillages : '</font>,nmaa
+<font color="#a52a2a"> 59 </font>C
+<font color="#a52a2a"> 60 </font>C       Lecture de toutes les mailles MED_POLYGONE
+<font color="#a52a2a"> 61 </font>C       dans chaque maillage
+<font color="#a52a2a"> 62 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>do</b></font> <font color="#ff00ff">10</font> i<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,nmaa
+<font color="#a52a2a"> 63 </font>C
+<font color="#a52a2a"> 64 </font>C          Info sur chaque maillage
+<font color="#a52a2a"> 65 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efmaai(fid,i,maa,mdim,<font color="#2e8b57"><b>type</b></font>,desc,cret)
+<font color="#a52a2a"> 66 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 67 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur lecture infos maillage'</font>
+<font color="#a52a2a"> 68 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 69 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 70 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 71 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Maillage : '</font>,maa
+<font color="#a52a2a"> 72 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Dimension : '</font>,mdim
+<font color="#a52a2a"> 73 </font>C
+<font color="#a52a2a"> 74 </font>C          Combien de mailles polygones
+<font color="#a52a2a"> 75 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efnema(fid,maa,MED_CONN,MED_MAILLE,MED_POLYGONE,
+<font color="#a52a2a"> 76 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>                       MED_NOD,npoly,cret)
+<font color="#a52a2a"> 77 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 78 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 79 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur lecture du nombre de polygone'</font>
+<font color="#a52a2a"> 80 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 81 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 82 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Nombre de mailles MED_POLYGONE : '</font>,npoly
+<font color="#a52a2a"> 83 </font>C
+<font color="#a52a2a"> 84 </font>C          Taille des connectivites
+<font color="#a52a2a"> 85 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efpygi(fid,maa,MED_MAILLE,MED_NOD,taille,cret)
+<font color="#a52a2a"> 86 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 87 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 88 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur lecture infos polygones'</font>
+<font color="#a52a2a"> 89 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 90 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 91 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Taille de la connectivite : '</font>,taille
+<font color="#a52a2a"> 92 </font>C
+<font color="#a52a2a"> 93 </font>C          Lecture de la connectivite
+<font color="#a52a2a"> 94 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efpgcl(fid,maa,<font color="#008b8b">index</font>,npoly<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>,con,MED_MAILLE,
+<font color="#a52a2a"> 95 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>                       MED_NOD,cret)
+<font color="#a52a2a"> 96 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a"> 97 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 98 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur lecture des connectivites polygones'</font>
+<font color="#a52a2a"> 99 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">100 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">101 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Lecture de la connectivite des polygones'</font>
+<font color="#a52a2a">102 </font>C
+<font color="#a52a2a">103 </font>C          Lecture des noms
+<font color="#a52a2a">104 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efnoml(fid,maa,nom,npoly,MED_MAILLE,MED_POLYGONE,
+<font color="#a52a2a">105 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>                       cret)
+<font color="#a52a2a">106 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a">107 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">108 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur lecture des noms des polygones'</font>
+<font color="#a52a2a">109 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">110 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">111 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Lecture des noms'</font>
+<font color="#a52a2a">112 </font>C
+<font color="#a52a2a">113 </font>C          Lecture des numeros
+<font color="#a52a2a">114 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efnuml(fid,maa,num,npoly,MED_MAILLE,MED_POLYGONE,
+<font color="#a52a2a">115 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>                       cret)
+<font color="#a52a2a">116 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a">117 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">118 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur lecture des numeros des polygones'</font>
+<font color="#a52a2a">119 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">120 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">121 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Lecture des numeros'</font>
+<font color="#a52a2a">122 </font>C
+<font color="#a52a2a">123 </font>C          Lecture des numeros de familles
+<font color="#a52a2a">124 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> effaml(fid,maa,fam,npoly,MED_MAILLE,MED_POLYGONE,
+<font color="#a52a2a">125 </font>     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>                       cret)
+<font color="#a52a2a">126 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a">127 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">128 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur lecture des numeros de famille des</font>
+<font color="#a52a2a">129 </font><font color="#ff00ff">     </font><span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span><font color="#ff00ff"> polygones'</font>
+<font color="#a52a2a">130 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">131 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">132 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Lecture des numeros de famille'</font>
+<font color="#a52a2a">133 </font>C
+<font color="#a52a2a">134 </font>C          Affichage des resultats
+<font color="#a52a2a">135 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Affichage des resultats'</font>
+<font color="#a52a2a">136 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>do</b></font> <font color="#ff00ff">20</font> j<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,npoly
+<font color="#a52a2a">137 </font>C
+<font color="#a52a2a">138 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'&gt;&gt; Maille polygone '</font>,j
+<font color="#a52a2a">139 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'---- Connectivite      ---- : '</font>
+<font color="#a52a2a">140 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      ind1 <font color="#a52a2a"><b>=</b></font> <font color="#008b8b">index</font>(j)
+<font color="#a52a2a">141 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      ind2 <font color="#a52a2a"><b>=</b></font> <font color="#008b8b">index</font>(j<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">142 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>do</b></font> <font color="#ff00ff">30</font> k<font color="#a52a2a"><b>=</b></font>ind1,ind2<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">143 </font><span style="background-color: #ff0000"><font color="#ffffff">                </font></span> <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,con(k)
+<font color="#a52a2a">144 </font> <font color="#6a5acd">30</font><span style="background-color: #ff0000"><font color="#ffffff">     </font></span>      <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">145 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'---- Nom               ---- : '</font>,nom(j)
+<font color="#a52a2a">146 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'---- Numero            ----:  '</font>,num(j)
+<font color="#a52a2a">147 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>      <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'---- Numero de famille ---- : '</font>,fam(j)
+<font color="#a52a2a">148 </font>C
+<font color="#a52a2a">149 </font> <font color="#6a5acd">20</font><span style="background-color: #ff0000"><font color="#ffffff">     </font></span>   <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">150 </font>C
+<font color="#a52a2a">151 </font> <font color="#6a5acd">10</font><span style="background-color: #ff0000"><font color="#ffffff">     </font></span><font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">152 </font>C
+<font color="#a52a2a">153 </font>C       Fermeture du fichier
+<font color="#a52a2a">154 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a020f0">call</font> efferm (fid,cret)
+<font color="#a52a2a">155 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,cret
+<font color="#a52a2a">156 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">157 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Erreur fermeture du fichier'</font>
+<font color="#a52a2a">158 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span>   <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">159 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">160 </font><span style="background-color: #ff0000"><font color="#ffffff">        </font></span><font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'Fermeture du fichier'</font>
+<font color="#a52a2a">161 </font>C
+<font color="#a52a2a">162 </font>        <font color="#a020f0">end</font>
 </pre>
 </body>
 </html>

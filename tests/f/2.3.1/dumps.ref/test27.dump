@@ -1,0 +1,274 @@
+HDF5 "test27.med" {
+GROUP "/" {
+   GROUP "ENS_MAA" {
+      GROUP "grille cartesienne" {
+         ATTRIBUTE "DIM" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 2
+            }
+         }
+         ATTRIBUTE "DES" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 201;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "un exemple de grille cartesienne"
+            }
+         }
+         ATTRIBUTE "TYP" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 1
+            }
+         }
+         ATTRIBUTE "GTY" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 0
+            }
+         }
+         GROUP "MAI" {
+            GROUP "QU4" {
+            }
+         }
+         GROUP "NOE" {
+            DATASET "IN1" {
+               DATATYPE  H5T_IEEE_F64LE
+               DATASPACE  SIMPLE { ( 4 ) / ( 4 ) }
+               DATA {
+               (0): 1.1, 1.2, 1.3, 1.4
+               }
+               ATTRIBUTE "NBR" {
+                  DATATYPE  H5T_STD_I32LE
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 4
+                  }
+               }
+               ATTRIBUTE "NOM" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 17;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "X                "
+                  }
+               }
+               ATTRIBUTE "UNI" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 17;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "cm               "
+                  }
+               }
+            }
+            DATASET "IN2" {
+               DATATYPE  H5T_IEEE_F64LE
+               DATASPACE  SIMPLE { ( 4 ) / ( 4 ) }
+               DATA {
+               (0): 2.1, 2.2, 2.3, 2.4
+               }
+               ATTRIBUTE "NBR" {
+                  DATATYPE  H5T_STD_I32LE
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 4
+                  }
+               }
+               ATTRIBUTE "NOM" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 17;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "Y                "
+                  }
+               }
+               ATTRIBUTE "UNI" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 17;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "cm               "
+                  }
+               }
+            }
+         }
+      }
+      GROUP "grille standard" {
+         ATTRIBUTE "DIM" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 2
+            }
+         }
+         ATTRIBUTE "DES" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 201;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "un exemple de grille standard"
+            }
+         }
+         ATTRIBUTE "TYP" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 1
+            }
+         }
+         ATTRIBUTE "GTY" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 2
+            }
+         }
+         GROUP "MAI" {
+            GROUP "QU4" {
+            }
+         }
+         GROUP "NOE" {
+            DATASET "COO" {
+               DATATYPE  H5T_IEEE_F64LE
+               DATASPACE  SIMPLE { ( 8 ) / ( 8 ) }
+               DATA {
+               (0): 0, 1, 0, 1, 0, 0, 1, 1
+               }
+               ATTRIBUTE "NBR" {
+                  DATATYPE  H5T_STD_I32LE
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 4
+                  }
+               }
+               ATTRIBUTE "REP" {
+                  DATATYPE  H5T_STD_I32LE
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 0
+                  }
+               }
+               ATTRIBUTE "NOM" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 33;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "x               y               "
+                  }
+               }
+               ATTRIBUTE "UNI" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 33;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "cm              cm              "
+                  }
+               }
+               ATTRIBUTE "IN1" {
+                  DATATYPE  H5T_STD_I32LE
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 2
+                  }
+               }
+               ATTRIBUTE "IN2" {
+                  DATATYPE  H5T_STD_I32LE
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 2
+                  }
+               }
+            }
+         }
+      }
+      GROUP "maillage vide" {
+         ATTRIBUTE "DIM" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 3
+            }
+         }
+         ATTRIBUTE "DES" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 201;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "un maillage vide"
+            }
+         }
+         ATTRIBUTE "TYP" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 0
+            }
+         }
+      }
+   }
+   GROUP "INFOS_GENERALES" {
+      ATTRIBUTE "MAJ" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+      ATTRIBUTE "MIN" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 3
+         }
+      }
+      ATTRIBUTE "REL" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 1
+         }
+      }
+   }
+}
+}

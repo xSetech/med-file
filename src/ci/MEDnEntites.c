@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -20,7 +20,7 @@
 #include <med_config.h>
 
 med_int
-MEDnEntites(med_idt fid,char *maa,med_entite_maillage typ_ent, 
+MEDnEntites(med_idt fid,char *maa,med_entite_maillage type_ent, 
             med_connectivite typ_con)
 {
   med_int total = 0;
@@ -36,8 +36,11 @@ MEDnEntites(med_idt fid,char *maa,med_entite_maillage typ_ent,
   med_geometrie_element typ_fac[MED_NBR_GEOMETRIE_FACE] = {MED_TRIA3,MED_TRIA6,
                                                     MED_QUAD4,MED_QUAD8};
   med_geometrie_element typ_are[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};  
+  med_entite_maillage _type_ent=type_ent;
 
-  switch (typ_ent)
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
+
+  switch (_type_ent)
   {
      case MED_MAILLE :
         for (i=0;i<MED_NBR_GEOMETRIE_MAILLE;i++)

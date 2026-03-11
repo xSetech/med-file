@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,13 +24,16 @@
 
 /* Gestion des fichiers HDF */
 extern
-med_idt _MEDfichierCreer(char *nom);
+med_idt _MEDfichierCreer(char *nom, med_mode_acces mode);
 
 extern
 med_idt _MEDfichierOuvrir(char *nom,med_mode_acces mode);
 
 extern
 med_err _MEDfichierFermer(med_idt fid);
+
+extern
+med_err _MEDfichierNo(med_idt id, unsigned long * fileno);
 
 extern
 med_err _MEDfichierMonter(med_idt pid, const char *nom, med_idt fid);
@@ -66,15 +69,15 @@ med_err _MEDdatasetFermer(med_idt id);
 extern
 med_err _MEDdatasetNumEcrire (med_idt pere,char *nom, med_type_champ type,
 			      med_mode_switch interlace, med_size nbdim, med_size fixdim, 
-			      med_size psize, med_mode_profil pflmod, med_size * profil, med_int ngauss,
-			      med_size *size,  unsigned char *val);
+			      med_size psize, med_mode_profil pflmod, med_int modifpfl, med_size * profil,
+			      med_int ngauss, med_size *size,  unsigned char *val);
 
 
 extern
 med_err _MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 			   med_mode_switch interlace, med_size nbdim, med_size fixdim, 
-			   med_size psize, med_mode_profil pflmod,med_size * pfltab, med_int ngauss,
-			   unsigned char *val);
+			   med_size psize, med_mode_profil pflmod, med_int pflcmp, med_size * pfltab,
+               med_int ngauss, med_int nbelem, unsigned char *val);
 
 extern
 med_err _MEDdatasetStringEcrire(med_idt pere,char *nom,med_size *dimd,
@@ -122,7 +125,10 @@ med_err _MEDobjetIdentifier(med_idt fid,char *chemin,int indice,void *nom);
 extern 
 med_err _MEDnObjets(med_idt fid,char *chemin,int *n);
 
-/*extern 
-void _MEDmodeErreurVerrouiller(void); */
+extern 
+void _MEDmodeErreurVerrouiller(void);
+
+extern
+void _MEDobjetsOuverts(med_idt fid);
 
 #endif /* MED_HDFI_H */

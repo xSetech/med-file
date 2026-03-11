@@ -13,6 +13,7 @@
 <TABLE width=80%>
 <TR>
 <TD>
+
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
  Documentation de la bibliothèque MED-fichier V2.3 : Guide d'utilisation - Module "MED_Joint".
@@ -28,6 +29,7 @@
 
 <TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
 <TR>
+
 <TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
 </TR>
 <TR>
@@ -37,6 +39,7 @@
 <UL>
 <LI> <A HREF="#1.1">Qu'est ce qui définit un maillage distribué?</A>
 <LI> <A HREF="#1.2">Routines disponibles </A>
+<LI> <A HREF="#1.3">Un fichier maître et un sous-fichier par sous-domaine </A>
 </UL>
 
 <LI> <A HREF="#2.">Modèles de programmation</A>
@@ -45,6 +48,7 @@
 <LI> <A HREF="#2.2">Ecrire un tableau de correspondances dans un joint</A>
 <LI> <A HREF="#2.3">Lire le nombre de joints dans un maillage</A>
 <LI> <A HREF="#2.4">Accéder aux joints dans un maillage</A>
+
 <LI> <A HREF="#2.5">Lire les informations sur un joint</A>
 <LI> <A HREF="#2.8">Accéder aux tableaux de correspondances dans un joint</A>
 <LI> <A HREF="#2.6">Lire le nombre de correspondance dans un tableau de correspondances</A>
@@ -52,6 +56,7 @@
 </UL>
 <LI> <A HREF="#3.">Exemples de programmation</A>
 <UL>
+
 <LI> <A HREF="#3.1">Exemple de création d'un joint  dans un maillage</A>
 <LI> <A HREF="#3.2">Exemple de lecture de toutes les joint d'un maillage</A>
 <LI> <A HREF="#3.3">Exemple d'ajout d'une numérotation globale dans un maillage </A>
@@ -59,6 +64,7 @@
 </UL>
 <LI> <A HREF="#4.">Conventions sur la définition des correspondances dans une joint</A>
 </UL>
+
 </TD>
 </TR>
 </TABLE>
@@ -97,6 +103,7 @@ sous-domaines constitue un joint. Dans un cadre très général, les
 
  <ul>
 <li> La jointure de deux maillages qui se correspondent parfaitement : on parle alors de <it> raccordement conforme</it>
+
 <li>  La jointure de deux maillages de pavage différent : <it> raccordement non conforme</it>
 <li> Le recouvrement de deux maillages qu'il soit conforme ou non.
 </ul>
@@ -119,6 +126,80 @@ Un maillage distribué est donc entièrement déterminé par la donnée
 <li>      par une numérotation globale optionnelle des entités.
 </ol>
 
+
+
+
+<H3> <A NAME="1.3">Un fichier maître et un sous-fichier par sous-domaine</A></H3>
+
+
+Comme les maillages sont distribués, les données MED s’y rattachant peuvent être stockées dans plusieurs fichiers. La liste de ces fichiers est rassemblée dans un fichier maître au format ASCII . Ce fichier permet de repérer où se trouvent stockées les parties de maillages distribuées correspondant à chaque sous-domaine. Il contient :
+<ul> 
+<li>Un entête d’identification : <it># MED Fichier v 2.3 </it>
+<li>	Le nombre de sous-domaines sur lesquels sont distribués les maillages
+<li>	Les informations nécessaires pour repérer les parties de maillages affectés à chaque sous-domaine. Pour ce faire, il y a autant de lignes que de parties de maillages distribués. Chaque ligne se compose :
+<ul>
+ <li>Du nom de maillage global
+ <li>Du numero de sous-domaine concerné
+ <li>Du nom de maillage local correspondant au maillage global sur ce sous-domaine
+ <li>Du nom d’hôte de la machine hébergeant le fichier MED contenant ces informations Ce nom d’hôte peut éventuellement être l’adresse IP de la machine. Il ne comportera pas de blanc.
+ <li>Du chemin absolu ou relatif menant à ce fichier
+</ul>
+</ul>
+
+Le fichier ASCII sera au format unix, et le retour à la ligne est un
+caractère ASCII 10 (caractère Carriage Return seul sans caractère Line
+Feed comme sous windows).
+<BR>
+<BR>
+ Dans les chemins, les sous répertoires
+seront délimités par le caractère '/’. Toute ligne commençant par
+'#’ sera ignorée par la librairie (commentaires). Mais un '#’ en
+cours de ligne ne sera pas interprété comme un commentaire.
+<BR>
+<BR>
+Les fichiers MED correspondant à chaque sous-domaine sont repérés par
+leur chemin absolu ou relatif dans le système de fichier. Dans le cas
+relatif, l’accès aux fichiers depuis la librairie pourra dépendre de
+la machine ou du système d’exploitation sur lequel on s’exécute. A
+charge de l’utilisateur de vérifier l’interprétation cohérente des
+chemins de fichiers relatifs.
+ 
+<BR>
+<BR>
+<BR>
+<center> <IMG src='../png/temp-vitesse.png'> </center> 
+<BR>
+
+
+Voici un exemple de fichier maître, décrivant la répartition de 2
+maillages VIT et TEMP sur 4 sous domaines disjoints. Le calcul
+s’effectue sur un solide (où seule est définie la température) baigné
+d’un liquide (ou sont définies les vitesses et températures)
+
+
+<listing>
+# MED Fichier v 2.3
+#
+# Nombre de sous-domaines
+4
+#
+# fichiers MED par sous-domaine
+VIT 1 VIT_1 localhost /absolute/path/fichier_dom_1
+VIT 2 VIT_2 localhost /absolute/path/fichier_dom_2
+TEMP 1 TEMP_1 localhost /absolute/path/fichier_dom_1
+TEMP 2 TEMP_2 localhost /absolute/path/fichier_dom_2
+TEMP 3 TEMP_3 localhost /absolute/path/fichier_dom_3
+TEMP 4 TEMP_4 localhost /absolute/path/fichier_dom_4
+</listing>
+
+La création ou la transformation du fichier maître est à la charge du
+découpeur. On suppose que ce fichier est cohérent dès l’utilisation de
+la librairie.
+
+
+
+
+
 <P>
 <H3> <A NAME="1.2">Routines Disponibles</A></H3>
 
@@ -133,6 +214,7 @@ Les routines disponibles permettent de :
 <LI> Lire un tableau de correspondances entre binômes d'entités du maillage dans un joint.
 <LI> Lire le nombre de couples en correspondance d'un type donné dans un joint.
 <LI> Ecrire la numérotation globale associé à un type d'entité pour la repérer sur le domaine global</LI>
+
 <LI> Lire la numérotation globale associé à un type d'entité pour la repérer sur le domaine global</LI>
 </UL>
 
@@ -155,6 +237,7 @@ joint dans un maillage.
 <P>
 Remarques :
 <UL>
+
 <LI> L'écriture des joints dans un maillage est optionnelle : un maillage
      peut contenir de zéro à plusieurs joints.
 <LI> Pour chaque joint, il s'agit :
@@ -179,6 +262,7 @@ Remarques :
 <ul>
 <lI> La présence de joints dans un maillage est optionnelle : un maillage
      peut contenir de zéro à plusieurs joints.
+
 </ul>
 </P>
 
@@ -200,7 +284,8 @@ La routine <i> <a href="joint_reference.html#MEDjointInfo">MEDjointInfo</a>/<a h
 <UL>
 <LI> Le nom.
 <LI> La description.
-<LI> Le numéro du sous-domaine en regard.
+<LI> Le numéro du sous-domaine en regard  (la numérotation des sous-domaines est celle définie dans le fichier maitre).
+
 <LI> le nom des  maillages local et distant en regard.
 </UL>
 </P>
@@ -213,8 +298,9 @@ permet d'écrire un tableau de correspondance dans un
 joint pour deux types d'entités en regard (MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE). Si cette
 entité correspond à un élément, il faut en plus préciser le type géométrique de l'élément.
 Ce type géométrique peut être :
+
 <UL>
-<LI> Pour les noeuds : 0.
+<LI> Pour les noeuds : MED_NONE.
 <LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
 <LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
 <LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
@@ -239,6 +325,7 @@ se fait de la manière suivante :
 <LI> Lire le nombre de correspondance portant sur ces deux types d'entités en regard  dans le joint.
 <LI> Si ce nombre est positif, lire le tableau des correspondances.
 </UL>
+
 </UL>
 
 <H3> <A NAME="2.6">Lire le nombre de correspondances dans un tableau de correspondances</A></H3>
@@ -250,8 +337,9 @@ types d'entité (MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE) en regard. Si une
 entité correspond à un élément, il faut en plus préciser le type géométrique des éléments.
 Ce type géométrique peut être :
 <UL>
-<LI> Pour les noeuds : 0.
+<LI> Pour les noeuds : MED_NONE.
 <LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+
 <LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
 <LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
 </UL> 
@@ -264,8 +352,9 @@ La routine <a href="joint_reference.html#MEDjointLire">MEDjointLire</a>/<a href=
 joint pour un couple de types d'entité (MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE) en regard. 
 Si une entité correspond à un élément, il faut en plus préciser le type géométrique de l'élément.
 Ce type géométrique peut être :
+
 <UL>
-<LI> Pour les noeuds : 0.
+<LI> Pour les noeuds : MED_NONE.
 <LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
 <LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
 <LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
@@ -288,6 +377,7 @@ Le programme suivant va :
 <Li> Créer le fichier "test29.med".
 <li> Créer dans ce fichier un maillage non structuré.
 <LI> Créer dans ce maillage un joint.
+
 <LI> Ecrire dans le joint un tableau de correspondances sur les types en regard (MED_NOEUD,MED_NOEUD).
 <LI> Ecrire dans le joint un tableau de correspondances sur les types en regard (MED_NOEUD,MED_TRIA3).
 <li> Fermer le fichier "test29.med". 
@@ -298,6 +388,7 @@ Accès aux sources :
 <ul>
 <li> <A TARGET="top" HREF="../tests/test29.c.html">Version C</A>.
 <li> <A TARGET="top" HREF="../tests/test29.f.html">Version FORTRAN</A>.
+
 </ul>
 </P>
 
@@ -312,6 +403,7 @@ joints d'un maillage. Ce programme va :
 <li> Ouvrir le fichier MED dont le nom est passé en argument en mode MED_LECTURE.
 <li> Accéder au premier maillage du fichier.
 <LI> Lire le nombre de joints dans ce maillage.
+
 <li> Pour chaque joint :
 <ul>
 <li> Lire les informations sur le joint.
@@ -326,6 +418,7 @@ joints d'un maillage. Ce programme va :
 Accès aux sources :
 <ul>
 <li> <A TARGET="top" HREF="../tests/test30.c.html">Version C</A>.
+
 <li> <A TARGET="top" HREF="../tests/test30.f.html">Version FORTRAN</A>.
 </ul>
 
@@ -338,6 +431,7 @@ Le programme suivant va :
 <ul>
 <Li> Ouvrir le fichier passé en paramètre.
 <li> Accéder au premier maillage du fichier.
+
 <LI> Ajouter  sur ce maillage une numérotation globale sur les noeuds.
 <li> Fermer le fichier passé en paramètre. 
 </ul>
@@ -360,6 +454,7 @@ Le programme suivant va :
 <LI> Lire  sur ce maillage une numérotation globale sur les noeuds.
 <li> Fermer le fichier passé en paramètre... 
 </ul>
+
 </P>
 <P>
 Accès aux sources :
@@ -388,5 +483,9 @@ signifie qu'on a les 3 correspondances suivantes :
 
 <HR NOSHADE>
 
+
+
+
 </BODY>
 </HTML>
+

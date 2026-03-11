@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -33,6 +33,13 @@ med_err _MEDnomEntite(char *nom_ent,med_entite_maillage type_ent)
    switch(type_ent)
      {
      case MED_NOEUD :
+       strcpy(nom_ent,MED_NOM_NOE);
+       break;
+
+       /* MED_NOEUD_...ne devrait pas intervenir à ce niveau, 
+	  mais évite une modification sélective
+	  dans les API de gestion des champs */
+     case MED_NOEUD_MAILLE :
        strcpy(nom_ent,MED_NOM_NOE);
        break;
 

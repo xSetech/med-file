@@ -1,5 +1,5 @@
 C*************************************************************************
-C COPYRIGHT (C) 1999 - 2003  EDF R&D
+C COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -95,7 +95,8 @@ C          On repere le type de la grille
 		 call efexit(-1)
 	      endif      
 	      if (type .eq. MED_GRILLE_CARTESIENNE) then
-		 print *,'- Nature de la grille : MED_GRILLE_CARTESIENNE'
+		 print *,'- Nature de la grille :',
+     &                   'MED_GRILLE_CARTESIENNE'
 	      endif
 	      if (type .eq. MED_GRILLE_STANDARD) then
 		 print *,'- Nature de la grille : MED_GRILLE_STANDARD'
@@ -160,7 +161,8 @@ C                fournie par le parametre quoi
 		 print *,'- Axe ',axe
 		 print *,'- Nombre d indices : ',nind
 C                Lecture des indices des coordonnees de la grille
-		 call eficol(fid,maa,mdim,indice,nind,axe,comp,unit,cret)
+		 call eficol(fid,maa,mdim,indice,nind,axe,comp,unit,
+     &                       cret)
 		 print *,cret
 		 if (cret .ne. 0 ) then
 		    print *,'Erreur lecture indices de coordonnées'

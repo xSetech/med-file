@@ -7,7 +7,8 @@ doc_DATA = \
 ./medimport.jpg\
 ./xmdump1.jpg\
 ./xmdump2.jpg\
-./xmdump3.jpg
+./xmdump3.jpg\
+./xmdump4.jpg
 
 EXTRA_DIST = \
 ./xmdump.jpg\
@@ -15,4 +16,5 @@ EXTRA_DIST = \
 ./medimport.jpg\
 ./xmdump1.jpg\
 ./xmdump2.jpg\
-./xmdump3.jpg
+./xmdump3.jpg\
+./xmdump4.jpg

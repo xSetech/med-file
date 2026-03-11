@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -47,11 +47,21 @@ med_idt _MEDfichierOuvrir(char *nom,med_mode_acces mode)
       break;
 
     default :
+      MESSAGE("Le mode d'accès demandé pour le fichier :");
+      SSCRUTE(nom);
+      MESSAGE("n'est pas compris");
       return -1;
     }  
 
-  if ((fid = H5Fopen(nom,hdf_mode,H5P_DEFAULT)) < 0)
+  if ((fid = H5Fopen(nom,hdf_mode,H5P_DEFAULT)) < 0) {
+    MESSAGE("Impossible d'ouvrir le fichier :");
+    SSCRUTE(nom);
+    MESSAGE("en mode :");
+    ISCRUTE_int(mode);
     return -1;
+  }
+
+  _MEDsetModeAcces(fid,mode);
 
   return fid;
 }

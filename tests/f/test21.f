@@ -1,5 +1,5 @@
 C*************************************************************************
-C COPYRIGHT (C) 1999 - 2003  EDF R&D
+C COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -39,13 +39,15 @@ C
       data desc1 / "Une premiere description" /
       data desc2 / "Une seconde description" /
       parameter (vali1 = 56,vali2 = -789)
-      parameter (valr1 = 67.98)
-      parameter (edtuni="",dtunit1="ms")
+      parameter (valr1 = 67.98D0)
+    
+      parameter (edtuni="                "
+     1         ,dtunit1="ms")
 C
 C     
 C     Creation du fichier test21.med
 C
-      call efouvr(fid,'test21.med',MED_CREATION,cret)
+      call efouvr(fid,'test21.med',MED_LECTURE_ECRITURE,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation du fichier'
@@ -65,7 +67,7 @@ C
 C
 C     Ecriture d'une valeur sans pas de temps ni numero d'ordre
 C
-      dt =0.0
+      dt =0.0D0
       call efscee(fid,nom1,vali1,MED_NOPDT,edtuni,dt,MED_NONOR,cret)
       print *,cret
       if (cret .ne. 0 ) then
@@ -76,7 +78,7 @@ C
 C
 C     Ecriture d'une valeur avec pas de temps et sans numero d'ordre
 C
-      dt = 5.5
+      dt = 5.5D0
       call efscee(fid,nom1,vali2,1,dtunit1,dt,MED_NONOR,cret)
       print *,cret
       if (cret .ne. 0 ) then

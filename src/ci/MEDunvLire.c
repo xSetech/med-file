@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -39,9 +39,9 @@
 med_err 
 MEDunvLire(med_idt fid, char *maa,char *nomu)
 {
-  med_idt maaid;
+  med_idt maaid=0;
   char chemin [MED_TAILLE_MAA+MED_TAILLE_NOM+1];
-  med_err ret;
+  med_err ret=-1;
 
   /*
    * On inhibe le gestionnaire d'erreur
@@ -54,22 +54,28 @@ MEDunvLire(med_idt fid, char *maa,char *nomu)
   strcpy(chemin,MED_MAA);
   strcat(chemin,maa);
   if ((maaid = _MEDdatagroupOuvrir(fid,chemin)) < 0)
-      return -1;
+      goto ERROR;
 
   /*
    * Creation/Ecriture de l'attribut nom universel 
    */
   if ((ret = _MEDattrStringLire(maaid,MED_NOM_UNV,MED_TAILLE_LNOM,
 			       nomu )) < 0)
-    return -1;
+    goto ERROR;
 
   /* 
    * Nettoyages divers
    */
-  if ((ret = _MEDdatagroupFermer(maaid)) < 0)
-    return -1;
- 
-  return 0;
+
+  ret=0;
+ ERROR:
+
+  if ( maaid> 0 ) if ( _MEDdatagroupFermer(maaid) < 0) {
+  MESSAGE("Impossible de fermer le datagroup : ");
+    ISCRUTE_id(maaid);ret = -1; 
+  }
+    
+  return ret;
 }
   
 

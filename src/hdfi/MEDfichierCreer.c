@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -28,7 +28,7 @@
  *     - nom (IN) : le nom du fichier
  * - Resultat : ID du fichier en cas de succes, -1 sinon
  */ 
-med_idt _MEDfichierCreer(char *nom)
+med_idt _MEDfichierCreer(char *nom, med_mode_acces mode)
 {
   med_idt fid,gid;
   med_err ret;
@@ -45,7 +45,9 @@ med_idt _MEDfichierCreer(char *nom)
 			       H5P_DEFAULT,H5P_DEFAULT)) < 0)
     return -1;
 
-  if ((gid = _MEDdatagroupCreer(fid,MED_NOM_INFOS)) < 0)
+  _MEDsetModeAcces(fid,MED_LECTURE_ECRITURE);
+
+  if ((gid = _MEDdatagroupCreer(fid,MED_INFOS)) < 0)
     return -1;
 
   /* Numero de versions de MED */
@@ -61,6 +63,8 @@ med_idt _MEDfichierCreer(char *nom)
   /* On ferme tout */
   if ((ret = _MEDdatagroupFermer(gid)) < 0)
     return -1;
+
+  _MEDsetModeAcces(fid,mode);
 
   return fid;
 }

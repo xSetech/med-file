@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -40,7 +40,7 @@ __stdcall EDFSCAC(med_int *fid,char *scalaire, unsigned int bidon1,
                   med_int *lon1,med_int *data_type, char *desc, 
                   unsigned int bidon2, med_int *lon2)
 #else
-med_int
+  med_int
 nedfscac(med_int *fid,char *scalaire,med_int *lon1,med_int *data_type,
 	 char *desc,med_int *lon2)
 #endif
@@ -68,11 +68,11 @@ nedfscac(med_int *fid,char *scalaire,med_int *lon1,med_int *data_type,
 #ifdef PPRO_NT
 med_int
 __stdcall EDFSCEE(med_int *fid, 
-		  char *scalaire, unsigned int bidon1, med_int *lon1, med_int *val
+		  char *scalaire, unsigned int bidon1, med_int *lon1, med_int *val,
 		  med_int *numdt, char *dt_unit, unsigned int bidon2, med_int *lon2, 
 		  med_float *dt, med_int *numo) 
 #else
-med_int
+  med_int
 nedfscee(med_int *fid, 
 	 char *scalaire, med_int *lon1, med_int *val,
 	 med_int *numdt, char *dt_unit, med_int *lon2, 
@@ -102,11 +102,11 @@ nedfscee(med_int *fid,
 #ifdef PPRO_NT
 med_int
 __stdcall EDFSCFE(med_int *fid, 
-		  char *scalaire, unsigned int bidon1, med_int *lon1, med_float *val
+		  char *scalaire, unsigned int bidon1, med_int *lon1, med_float *val,
 		  med_int *numdt, char *dt_unit, unsigned int bidon2, med_int *lon2, 
 		  med_float *dt, med_int *numo) 
 #else
-med_int
+  med_int
 nedfscfe(med_int *fid, 
 	 char *scalaire, med_int *lon1, med_float *val,
 	 med_int *numdt, char *dt_unit, med_int *lon2, 
@@ -123,8 +123,8 @@ nedfscfe(med_int *fid,
     return(-1); 
     
   ret = (int) MEDscalaireFlottantEcr((med_idt) *fid,(char *)fn1,(med_float) *val,
-				   (med_int) *numdt, (char *) fn2, (med_float) *dt, 
-				   (med_int) *numo );
+				     (med_int) *numdt, (char *) fn2, (med_float) *dt, 
+				     (med_int) *numo );
 
   _MEDcstringFree(fn1);
   _MEDcstringFree(fn2);
@@ -137,7 +137,7 @@ nedfscfe(med_int *fid,
 med_int 
 __stdcall EDFNSCA(med_int *fid)
 #else
-med_int 
+  med_int 
 nedfnsca(med_int *fid)
 #endif
 {
@@ -154,7 +154,7 @@ med_int
 __stdcall EDFSCAI(med_int *fid, med_int *ind, char *scalaire, unsigned int bidon1,
                   med_int *data_type, char *desc, unsigned int bidon2)
 #else
-med_int 
+  med_int 
 nedfscai(med_int *fid,med_int *ind,char *scalaire,
 	 med_int *data_type,char *desc)
 #endif
@@ -170,7 +170,7 @@ nedfscai(med_int *fid,med_int *ind,char *scalaire,
     return -1;     
 
   ret = (med_int) MEDscalaireInfo((med_idt) *fid, (int)*ind, (char *)fs1, 
-			       &typechamp ,(char *)fs2);
+				  &typechamp ,(char *)fs2);
   *data_type = (med_int) typechamp;
    
   strncpy(scalaire,fs1,MED_TAILLE_NOM);
@@ -188,7 +188,7 @@ nedfscai(med_int *fid,med_int *ind,char *scalaire,
 med_int
 __stdcall EDFNSPD(med_int *fid,char *scalaire, unsigned int bidon1, med_int *lon1)
 #else
-med_int 
+  med_int 
 nedfnspd(med_int *fid,char *scalaire, med_int *lon1)
 #endif
 {
@@ -214,7 +214,7 @@ __stdcall EDFSPDI(med_int *fid, char *scalaire, unsigned int bidon1, med_int *lo
 		  med_int *indice,med_int *numdt, char *dt_unit, unsigned int bidon2,
 		  med_float *dt, med_int *numo)
 #else
-med_int 
+  med_int 
 nedfspdi(med_int *fid,char *scalaire, med_int *lon1,med_int *indice,
 	 med_int *numdt,char *dt_unit, med_float *dt, med_int *numo)
 #endif
@@ -229,8 +229,8 @@ nedfspdi(med_int *fid,char *scalaire, med_int *lon1,med_int *indice,
     return(-1); 
 
   ret = (med_int) MEDscalairePasdetempsInfo((med_idt) *fid,(char *) fn1,(int) *indice, 
-				    (med_int *) numdt, (char *) fs1, 
-				    (med_float *) dt, (med_int *) numo);
+					    (med_int *) numdt, (char *) fs1, 
+					    (med_float *) dt, (med_int *) numo);
 
   strncpy(dt_unit,fs1,MED_TAILLE_PNOM);
   _MEDfstring(dt_unit,MED_TAILLE_PNOM);
@@ -243,10 +243,10 @@ nedfspdi(med_int *fid,char *scalaire, med_int *lon1,med_int *indice,
 #ifdef PPRO_NT
 med_int
 __stdcall EDFSCEL(med_int *fid, 
-		  char *scalaire, unsigned int bidon1, med_int *lon1, med_int *val
+		  char *scalaire, unsigned int bidon1, med_int *lon1, med_int *val,
 		  med_int *numdt,med_int *numo) 
 #else
-med_int
+  med_int
 nedfscel(med_int *fid, 
 	 char *scalaire, med_int *lon1, med_int *val,
 	 med_int *numdt,med_int *numo) 
@@ -272,10 +272,10 @@ nedfscel(med_int *fid,
 #ifdef PPRO_NT
 med_int
 __stdcall EDFSCFL(med_int *fid, 
-		  char *scalaire, unsigned int bidon1, med_int *lon1, med_float *val
+		  char *scalaire, unsigned int bidon1, med_int *lon1, med_float *val,
 		  med_int *numdt,med_int *numo) 
 #else
-med_int
+  med_int
 nedfscfl(med_int *fid, 
 	 char *scalaire, med_int *lon1, med_float *val,
 	 med_int *numdt, med_int *numo) 
@@ -290,7 +290,7 @@ nedfscfl(med_int *fid,
     return(-1); 
 
   ret = (med_int) MEDscalaireFlottantLire((med_idt) *fid,(char *)fn1,(med_float *) val,
-					(med_int) *numdt, (med_int ) *numo);
+					  (med_int) *numdt, (med_int ) *numo);
 
   _MEDcstringFree(fn1);
 

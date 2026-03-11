@@ -1,4 +1,4 @@
-#!@WISH@ -f
+#!/usr/bin/wish -f
 
 # le titre
 wm  title . mdump 
@@ -65,6 +65,21 @@ pack .option4.o -side left
 pack $mc -side left
 pack .option4 -side top -fill x
 
+# Affichage complet ou structure seulement ?
+frame .option0 -background white
+label .option0.o -text " Affichage : " -padx 0 -background white
+set choix_structure ""
+set af [frame .option0.mc -borderwidth 5  -background white]
+radiobutton $af.1 -variable choix_structure -text " AFFICHAGE COMPLET                  " \
+ -value ""
+radiobutton $af.2 -variable choix_structure \
+ -text " STRUCTURE SEULEMENT           " -value "--structure"
+pack $af.1 -side left
+pack $af.2 -side right
+pack .option0.o -side left
+pack $af -side left
+pack .option0 -side top -fill x
+
 # le numero de maillage
 frame .option3 -background white
 label .option3.o -text " Numero de maillage : " -padx 0 -background white
@@ -91,14 +106,14 @@ focus .top.file
 
 # la commande dump
 proc Dump { } {
-   global exec_path file input log but choix_connectivite choix_stockage numero choix_lecture
+   global exec_path choix_structure file input log but choix_structure choix_connectivite choix_stockage numero choix_lecture
 
 # on suppose que bindir c'est $prefix/bin ce qui malheureusement peut ne pas etre le cas si l'utilisateur utilise l'option de configure !!!
-# il faudrait peut-etre comparer @prefix@/bin et @bindir@ pour etre sur ! 
-   set cmd "@prefix@/bin/mdump"  
+# il faudrait peut-etre comparer /usr/local/bin et ${exec_prefix}/bin pour etre sur ! 
+   set cmd "/usr/local/bin/mdump"  
 
    if { $choix_lecture == "LECTURE_EN_TETE_SEULEMENT" } {
-     if [catch {open "|$cmd $file $numero $choix_connectivite $choix_lecture |& cat"} input] {
+     if [catch {open "|$cmd $choix_structure $file $numero $choix_connectivite $choix_lecture |& cat"} input] {
        $log insert end $input\n
      } else {
        $but config -text Stop -command Stop
@@ -106,7 +121,7 @@ proc Dump { } {
        fileevent $input readable Log
      }
    } else {
-     if [catch {open "|$cmd $file $numero $choix_connectivite $choix_stockage |& cat"} input] {
+     if [catch {open "|$cmd $choix_structure $file $numero $choix_connectivite $choix_stockage |& cat"} input] {
        $log insert end $input\n
      } else {
        $but config -text Stop -command Stop

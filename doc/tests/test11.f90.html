@@ -1,607 +1,631 @@
 <html>
 <head>
-<title>~/TMP/test11.f90.html</title>
-<meta name="Generator" content="Vim/6.2">
+<title>/misc/View_Dev_V2.3/med.src/med/tests/f/test11.f90.html</title>
+<meta name="Generator" content="Vim/7.0">
+<meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
 </head>
-<body bgcolor="#f8fcf8" text="#000000">
+<body bgcolor="#ffffff" text="#000000">
 <pre>
-<font color="#a02828">  1</font>  !*************************************************************************
-<font color="#a02828">  2</font>  ! COPYRIGHT (C) <font color="#f800f8">1999</font> - <font color="#f800f8">2003</font>  EDF R&amp;D
-<font color="#a02828">  3</font>  ! THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-<font color="#a02828">  4</font>  ! IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE
-<font color="#a02828">  5</font>  ! AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION;
-<font color="#a02828">  6</font>  ! EITHER VERSION <font color="#f800f8">2.1</font> OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-<font color="#a02828">  7</font>  !
-<font color="#a02828">  8</font>  ! THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-<font color="#a02828">  9</font>  ! WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-<font color="#a02828"> 10</font>  ! MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-<font color="#a02828"> 11</font>  ! LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-<font color="#a02828"> 12</font>  !
-<font color="#a02828"> 13</font>  ! YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-<font color="#a02828"> 14</font>  ! ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-<font color="#a02828"> 15</font>  ! INC., <font color="#f800f8">59</font> TEMPLE PLACE, SUITE <font color="#f800f8">330</font>, BOSTON, MA <font color="#a020f0">0</font><font color="#f800f8">2111</font>-<font color="#f800f8">1307</font> USA
-<font color="#a02828"> 16</font>  !
-<font color="#a02828"> 17</font>  !**************************************************************************
-<font color="#a02828"> 18</font>
-<font color="#a02828"> 19</font>
-<font color="#a02828"> 20</font>  ! ******************************************************************************
-<font color="#a02828"> 21</font>  ! * - Nom du fichier : test11.f90
-<font color="#a02828"> 22</font>  ! *
-<font color="#a02828"> 23</font>  ! * - Description : lecture de champs de resultats MED
-<font color="#a02828"> 24</font>  ! *
-<font color="#a02828"> 25</font>  ! *****************************************************************************
-<font color="#a02828"> 26</font>
-<font color="#a02828"> 27</font>  program test11
-<font color="#a02828"> 28</font>
-<font color="#a02828"> 29</font>    implicit none
-<font color="#a02828"> 30</font>    include 'med.hf'
-<font color="#a02828"> 31</font>
-<font color="#a02828"> 32</font>
-<font color="#a02828"> 33</font>    integer       cret,ret,lret,retmem, fid
-<font color="#a02828"> 34</font>    integer       USER_INTERLACE,USER_MODE
-<font color="#a02828"> 35</font>    character*<font color="#f800f8">32</font>  :: maa,nomcha,pflname,nomlien,locname
-<font color="#a02828"> 36</font>    character*<font color="#f800f8">200</font> desc
-<font color="#a02828"> 37</font>    character*<font color="#f800f8">255</font> argc
-<font color="#a02828"> 38</font>    character*<font color="#f800f8">16</font>, allocatable, dimension(:) :: comp,unit
-<font color="#a02828"> 39</font>    character*<font color="#f800f8">16</font>  dtunit
-<font color="#a02828"> 40</font>    integer       mdim,ncomp,ncha,npro,nln,pflsize,nval
-<font color="#a02828"> 41</font>    integer,      allocatable, dimension(:) :: pflval
-<font color="#a02828"> 42</font>    integer       ngauss,nloc
-<font color="#a02828"> 43</font>    integer       t1,t2,t3,typcha,type,type_geo
-<font color="#a02828"> 44</font>    real*<font color="#f800f8">8</font>,       allocatable, dimension(:) :: refcoo, gscoo, wg
-<font color="#a02828"> 45</font>    character*<font color="#f800f8">255</font> lien
-<font color="#a02828"> 46</font>    integer       i,j
-<font color="#a02828"> 47</font>    integer       getFieldsOn
-<font color="#a02828"> 48</font>
-<font color="#a02828"> 49</font>    parameter (USER_INTERLACE = MED_FULL_INTERLACE)
-<font color="#a02828"> 50</font>    parameter (USER_MODE = MED_COMPACT )
-<font color="#a02828"> 51</font>
-<font color="#a02828"> 52</font>    cret=<font color="#f800f8">0</font>;ret=<font color="#f800f8">0</font>;lret=<font color="#f800f8">0</font>;retmem=<font color="#f800f8">0</font>
-<font color="#a02828"> 53</font>    print *,<font color="#f800f8">&quot;Indiquez le fichier med a decrire : &quot;</font>
-<font color="#a02828"> 54</font>    !!read(*,'(A)') argc
-<font color="#a02828"> 55</font>    argc=<font color="#f800f8">&quot;test10.med&quot;</font>
-<font color="#a02828"> 56</font>
-<font color="#a02828"> 57</font>    !  ** ouverture du fichier **
-<font color="#a02828"> 58</font>    call efouvr(fid,argc,MED_LECTURE, ret)
-<font color="#a02828"> 59</font>    <font color="#a02828"><b>if</b></font> (ret .ne. <font color="#f800f8">0</font>) call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828"> 60</font>
-<font color="#a02828"> 61</font>    !  ** info sur le premier maillage **
-<font color="#a02828"> 62</font>    call efmaai(fid,<font color="#f800f8">1</font>,maa,mdim,type,desc,ret)
-<font color="#a02828"> 63</font>    <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828"> 64</font>       print *, <font color="#f800f8">&quot;Erreur a la lecture des informations sur le maillage : &quot;</font>, &amp;
-<font color="#a02828"> 65</font>            &amp; maa,mdim,type,desc
-<font color="#a02828"> 66</font>       call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828"> 67</font>    endif
-<font color="#a02828"> 68</font>
-<font color="#a02828"> 69</font>    write (*,'(/A,A,A,I1)') <font color="#f800f8">&quot;Maillage de nom |&quot;</font>,TRIM(maa),<font color="#f800f8">&quot;| et de dimension &quot;</font>,mdim
-<font color="#a02828"> 70</font>
-<font color="#a02828"> 71</font>    !  ** combien de champs dans le fichier **
-<font color="#a02828"> 72</font>    call efncha(fid,<font color="#f800f8">0</font>,ncha,ret)
-<font color="#a02828"> 73</font>    <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828"> 74</font>       print *, <font color="#f800f8">&quot;Impossible de lire le nombre de champs : &quot;</font>,ncha
-<font color="#a02828"> 75</font>       call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828"> 76</font>    endif
-<font color="#a02828"> 77</font>
-<font color="#a02828"> 78</font>    write (*,'(A,I1/)') <font color="#f800f8">&quot;Nombre de champs : &quot;</font>,ncha
-<font color="#a02828"> 79</font>
-<font color="#a02828"> 80</font>
-<font color="#a02828"> 81</font>    ! ** lecture de tous les champs associes a &lt;maa&gt; **
-<font color="#a02828"> 82</font>    <font color="#a02828"><b>do</b></font> i=<font color="#f800f8">1</font>,ncha
-<font color="#a02828"> 83</font>       lret = <font color="#f800f8">0</font>
-<font color="#a02828"> 84</font>       write(*,'(A,I5)') <font color="#f800f8">&quot;- Champ numero : &quot;</font>,i
-<font color="#a02828"> 85</font>
-<font color="#a02828"> 86</font>       ! ** combien de composantes **
-<font color="#a02828"> 87</font>       call efncha(fid,i,ncomp,ret)
-<font color="#a02828"> 88</font>       <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828"> 89</font>          print *, <font color="#f800f8">&quot;Erreur a la lecture du nombre de composantes : &quot;</font>,ncomp
-<font color="#a02828"> 90</font>          cret = -<font color="#f800f8">1</font>
-<font color="#a02828"> 91</font>       endif
-<font color="#a02828"> 92</font>
-<font color="#a02828"> 93</font>       ! ** allocation memoire de comp et unit **
-<font color="#a02828"> 94</font>       allocate(comp(ncomp),unit(ncomp),STAT=retmem)
-<font color="#a02828"> 95</font>       <font color="#a02828"><b>if</b></font> (retmem .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828"> 96</font>          print *, <font color="#f800f8">&quot;Erreur a l'allocation mémoire de comp et unit : &quot;</font>
-<font color="#a02828"> 97</font>          call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828"> 98</font>       endif
-<font color="#a02828"> 99</font>
-<font color="#a02828">100</font>       ! ** Info sur les champs
-<font color="#a02828">101</font>       call efchai(fid,i,nomcha,typcha,comp,unit,ncomp,ret)
-<font color="#a02828">102</font>       <font color="#a02828"><b>if</b></font> (ret .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">103</font>          print *, <font color="#f800f8">&quot;Erreur a la demande d'information sur les champs : &quot;</font>,nomcha,typcha,comp,unit,ncomp
-<font color="#a02828">104</font>          cret = -<font color="#f800f8">1</font>
-<font color="#a02828">105</font>          <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">106</font>       endif
-<font color="#a02828">107</font>
-<font color="#a02828">108</font>       write(*,'(/5X,A,A)') 'Nom du champ  : ', TRIM(nomcha)
-<font color="#a02828">109</font>       write(*,'(5X,A,I5)') 'Type du champ : ', typcha
-<font color="#a02828">110</font>       <font color="#a02828"><b>do</b></font> j=<font color="#f800f8">1</font>,ncomp
-<font color="#a02828">111</font>          write(*,'(5X,A,I1,A,A,A,A)') 'Composante ',j,'  : ',TRIM(comp(j)),<font color="#f800f8">' '</font>,TRIM(unit(j))
-<font color="#a02828">112</font>       enddo
-<font color="#a02828">113</font>
-<font color="#a02828">114</font>       deallocate(comp,unit)
-<font color="#a02828">115</font>       print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">116</font>
-<font color="#a02828">117</font>       lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_NOEUD, USER_INTERLACE )
-<font color="#a02828">118</font>
-<font color="#a02828">119</font>       <font color="#a02828"><b>if</b></font> (lret .eq. <font color="#f800f8">0</font>) then
-<font color="#a02828">120</font>          lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_MAILLE, USER_INTERLACE )
-<font color="#a02828">121</font>       <font color="#a02828"><b>else</b></font>
-<font color="#a02828">122</font>          print *, <font color="#f800f8">&quot;Erreur a la lecture des champs aux noeuds &quot;</font>; cret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">123</font>       endif
-<font color="#a02828">124</font>
-<font color="#a02828">125</font>       <font color="#a02828"><b>if</b></font> (lret .eq. <font color="#f800f8">0</font>) then
-<font color="#a02828">126</font>          lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_FACE,USER_INTERLACE)
-<font color="#a02828">127</font>       <font color="#a02828"><b>else</b></font>
-<font color="#a02828">128</font>          print *,<font color="#f800f8">&quot;Erreur a la lecture des champs aux mailles &quot;</font>; cret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">129</font>       endif
-<font color="#a02828">130</font>
-<font color="#a02828">131</font>       <font color="#a02828"><b>if</b></font> (lret .eq. <font color="#f800f8">0</font>) then
-<font color="#a02828">132</font>          lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_ARETE,USER_INTERLACE)
-<font color="#a02828">133</font>       <font color="#a02828"><b>else</b></font>
-<font color="#a02828">134</font>          print *,<font color="#f800f8">&quot;Erreur a la lecture des champs aux faces &quot;</font>; cret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">135</font>       endif
-<font color="#a02828">136</font>
-<font color="#a02828">137</font>       <font color="#a02828"><b>if</b></font>  (lret .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">138</font>          print *,<font color="#f800f8">&quot;Erreur a la lecture des champs aux aretes &quot;</font>; cret = -<font color="#f800f8">1</font>
-<font color="#a02828">139</font>       endif
-<font color="#a02828">140</font>
-<font color="#a02828">141</font>    enddo
-<font color="#a02828">142</font>
-<font color="#a02828">143</font>
-<font color="#a02828">144</font>    call efnpro(fid,nval,ret)
-<font color="#a02828">145</font>    write (*,'(5X,A,I2)') 'Nombre de profils stockés : ', nval
-<font color="#a02828">146</font>
-<font color="#a02828">147</font>    <font color="#a02828"><b>if</b></font> (nval .gt. <font color="#f800f8">0</font> ) then
-<font color="#a02828">148</font>       <font color="#a02828"><b>do</b></font> i=<font color="#f800f8">1</font>,nval
-<font color="#a02828">149</font>          call efproi(fid,i,pflname,nval,ret)
-<font color="#a02828">150</font>          write (*,'(5X,A,I2,A,A,A,I2)') 'Profil n ',i,' : ',pflname, ' et de taille',nval
-<font color="#a02828">151</font>       enddo
-<font color="#a02828">152</font>    endif
-<font color="#a02828">153</font>
-<font color="#a02828">154</font>    !  ** Interrogation des liens **
-<font color="#a02828">155</font>    call efnlie(fid,nln,ret)
-<font color="#a02828">156</font>    <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">157</font>       print *,<font color="#f800f8">&quot;Erreur a la lecture du nombre de liens : &quot;</font> &amp;
-<font color="#a02828">158</font>            &amp; ,nln
-<font color="#a02828">159</font>       cret = -<font color="#f800f8">1</font>;
-<font color="#a02828">160</font>    <font color="#a02828"><b>else</b></font>
-<font color="#a02828">161</font>       print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">162</font>       print *,<font color="#f800f8">&quot;Nombre de liens stockes : &quot;</font>,nln;print *,<font color="#f800f8">&quot;&quot;</font>;print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">163</font>       <font color="#a02828"><b>do</b></font> i=<font color="#f800f8">1</font>,nln
-<font color="#a02828">164</font>          call efliei(fid, i, nomlien, nval, ret)
-<font color="#a02828">165</font>          <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">166</font>             print *,<font color="#f800f8">&quot;Erreur a la demande d'information sur le lien n° : &quot;</font>,i
-<font color="#a02828">167</font>             cret = -<font color="#f800f8">1</font>;<font color="#a02828"><b>continue</b></font>;
-<font color="#a02828">168</font>          endif
-<font color="#a02828">169</font>          write (*,'(5X,A,I4,A,A,A,I4)'),<font color="#f800f8">&quot;- Lien n°&quot;</font>,i,<font color="#f800f8">&quot; de nom |&quot;</font>,TRIM(nomlien),<font color="#f800f8">&quot;| et de taille &quot;</font>,nval
-<font color="#a02828">170</font>          !! allocate
-<font color="#a02828">171</font>          lien = <font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">172</font>          call efliel(fid,lien,nval,nomlien,ret)
-<font color="#a02828">173</font>          <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">174</font>             print *,<font color="#f800f8">&quot;Erreur a la lecture du lien : &quot;</font>, lien,nval,nomlien
-<font color="#a02828">175</font>             ret = -<font color="#f800f8">1</font>;
-<font color="#a02828">176</font>          <font color="#a02828"><b>else</b></font>
-<font color="#a02828">177</font>             write (*,'(5X,A,A,A)'),<font color="#f800f8">&quot;|&quot;</font>,TRIM(lien),<font color="#f800f8">&quot;|&quot;</font>;print *,<font color="#f800f8">&quot;&quot;</font>;print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">178</font>          endif
-<font color="#a02828">179</font>          !!deallocate
-<font color="#a02828">180</font>       end <font color="#a02828"><b>do</b></font>
-<font color="#a02828">181</font>    endif
-<font color="#a02828">182</font>
-<font color="#a02828">183</font>    !  ** Interrogation des localisations des points de GAUSS **
-<font color="#a02828">184</font>    call efngau(fid,nloc,ret)
-<font color="#a02828">185</font>    <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">186</font>       print *,<font color="#f800f8">&quot;Erreur a la lecture du nombre de points de Gauss : &quot;</font> &amp;
-<font color="#a02828">187</font>            &amp; ,nloc
-<font color="#a02828">188</font>       cret = -<font color="#f800f8">1</font>;
-<font color="#a02828">189</font>    <font color="#a02828"><b>else</b></font>
-<font color="#a02828">190</font>       print *,<font color="#f800f8">&quot;Nombre de localisations stockees : &quot;</font>,nloc;print *,<font color="#f800f8">&quot;&quot;</font>;print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">191</font>       <font color="#a02828"><b>do</b></font> i=<font color="#f800f8">1</font>,nloc
-<font color="#a02828">192</font>          call efgaui(fid, i, locname, type_geo, ngauss, ret)
-<font color="#a02828">193</font>          <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">194</font>             print *,<font color="#f800f8">&quot;Erreur a la demande d'information sur la localisation n° : &quot;</font>,i
-<font color="#a02828">195</font>             cret = -<font color="#f800f8">1</font>;<font color="#a02828"><b>continue</b></font>;
-<font color="#a02828">196</font>          endif
-<font color="#a02828">197</font>          write (*,'(5X,A,I4,A,A,A,I4)'),<font color="#f800f8">&quot;- Loc n°&quot;</font>,i,<font color="#f800f8">&quot; de nom |&quot;</font>,TRIM(locname) &amp;
-<font color="#a02828">198</font>               &amp;,<font color="#f800f8">&quot;| et nbr. de pts Gauss &quot;</font>,ngauss
-<font color="#a02828">199</font>          t1 = MOD(type_geo,<font color="#f800f8">100</font>)*(type_geo/<font color="#f800f8">100</font>)
-<font color="#a02828">200</font>          t2 = ngauss*(type_geo/<font color="#f800f8">100</font>)
-<font color="#a02828">201</font>          t3 = ngauss
-<font color="#a02828">202</font>          allocate(refcoo(t1),STAT=retmem)
-<font color="#a02828">203</font>          <font color="#a02828"><b>if</b></font> (retmem .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">204</font>             print *, <font color="#f800f8">&quot;Erreur a l'allocation mémoire de refcoo : &quot;</font>
-<font color="#a02828">205</font>             call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828">206</font>          endif;
-<font color="#a02828">207</font>          allocate(gscoo(t2),STAT=retmem)
-<font color="#a02828">208</font>          <font color="#a02828"><b>if</b></font> (retmem .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">209</font>             print *, <font color="#f800f8">&quot;Erreur a l'allocation mémoire de gscoo : &quot;</font>
-<font color="#a02828">210</font>             call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828">211</font>          endif;
-<font color="#a02828">212</font>          allocate(wg(t3),STAT=retmem)
-<font color="#a02828">213</font>          <font color="#a02828"><b>if</b></font> (retmem .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">214</font>             print *, <font color="#f800f8">&quot;Erreur a l'allocation mémoire de wg : &quot;</font>
-<font color="#a02828">215</font>             call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828">216</font>          endif;
-<font color="#a02828">217</font>          call efgaul(fid, refcoo, gscoo, wg, USER_INTERLACE, locname, ret )
-<font color="#a02828">218</font>          <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">219</font>             print *,<font color="#f800f8">&quot;Erreur a la lecture  des valeurs de la localisation : &quot;</font> &amp;
-<font color="#a02828">220</font>                  &amp; ,locname
-<font color="#a02828">221</font>             cret = -<font color="#f800f8">1</font>;
-<font color="#a02828">222</font>          <font color="#a02828"><b>else</b></font>
-<font color="#a02828">223</font>             write (*,'(5X,A,I4)'),<font color="#f800f8">&quot;Coordonnees de l'element de reference de type &quot;</font>,type_geo
-<font color="#a02828">224</font>             <font color="#a02828"><b>do</b></font> j=<font color="#f800f8">1</font>,t1
-<font color="#a02828">225</font>                write(*,'(5X,E20<font color="#f800f8">.8</font>)'),refcoo(j)
-<font color="#a02828">226</font>             enddo
-<font color="#a02828">227</font>             print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">228</font>             write (*,'(5X,A)'),<font color="#f800f8">&quot;Localisation des points de GAUSS : &quot;</font>
-<font color="#a02828">229</font>             <font color="#a02828"><b>do</b></font> j=<font color="#f800f8">1</font>,t2
-<font color="#a02828">230</font>                write(*,'(5X,E20<font color="#f800f8">.8</font>)'),gscoo(j)
-<font color="#a02828">231</font>             enddo
-<font color="#a02828">232</font>             print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">233</font>             write (*,'(5X,A)'),<font color="#f800f8">&quot;Poids associes aux points de GAUSS &quot;</font>
-<font color="#a02828">234</font>             <font color="#a02828"><b>do</b></font> j=<font color="#f800f8">1</font>,t3
-<font color="#a02828">235</font>                write(*,'(5X,E20<font color="#f800f8">.8</font>)'),wg(j)
-<font color="#a02828">236</font>             enddo
-<font color="#a02828">237</font>             print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">238</font>          endif
-<font color="#a02828">239</font>          deallocate(refcoo)
-<font color="#a02828">240</font>          deallocate(gscoo)
-<font color="#a02828">241</font>          deallocate(wg)
-<font color="#a02828">242</font>       enddo
-<font color="#a02828">243</font>    endif
-<font color="#a02828">244</font>
-<font color="#a02828">245</font>    call efferm (fid,ret)
-<font color="#a02828">246</font>
-<font color="#a02828">247</font>    call efexit(cret)
-<font color="#a02828">248</font>
-<font color="#a02828">249</font>  end program test11
-<font color="#a02828">250</font>
-<font color="#a02828">251</font>
-<font color="#a02828">252</font>  integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
-<font color="#a02828">253</font>    implicit none
-<font color="#a02828">254</font>    include 'med.hf'
-<font color="#a02828">255</font>
-<font color="#a02828">256</font>    integer      ::fid,typcha,ncomp,entite,stockage
-<font color="#a02828">257</font>    character(LEN=*)  nomcha
-<font color="#a02828">258</font>
-<font color="#a02828">259</font>    integer      :: j,k,l,m,n,nb_geo,cret,ret,retmem,nvl,nref
-<font color="#a02828">260</font>    integer      :: nbpdtnor,pflsize,ngauss,nval
-<font color="#a02828">261</font>    integer,     allocatable, dimension(:) :: pflval
-<font color="#a02828">262</font>    integer,     allocatable, dimension(:) :: vale
-<font color="#a02828">263</font>    integer      :: numdt,numo,lnsize,nbrefmaa
-<font color="#a02828">264</font>    real*<font color="#f800f8">8</font>,      allocatable, dimension(:) :: valr
-<font color="#a02828">265</font>    real*<font color="#f800f8">8</font>       dt
-<font color="#a02828">266</font>    logical      local
-<font color="#a02828">267</font>    character*<font color="#f800f8">32</font> :: pflname,locname,maa_ass
-<font color="#a02828">268</font>    character*<font color="#f800f8">16</font> :: dt_unit
-<font color="#a02828">269</font>    character*<font color="#f800f8">255</font>:: lien
-<font color="#a02828">270</font>    integer       USER_MODE
-<font color="#a02828">271</font>
-<font color="#a02828">272</font>    integer,pointer,dimension(:) :: type_geo
-<font color="#a02828">273</font>    integer,target  :: typ_noeud(<font color="#f800f8">1</font>) = (/ MED_NONE /)
-<font color="#a02828">274</font>    integer,target  :: typmai(MED_NBR_GEOMETRIE_MAILLE+<font color="#f800f8">2</font>) =  (/ MED_POINT1,MED_SEG2,   &amp;
-<font color="#a02828">275</font>         &amp;  MED_SEG3,MED_TRIA3,     &amp;
-<font color="#a02828">276</font>         &amp;  MED_QUAD4,MED_TRIA6,    &amp;
-<font color="#a02828">277</font>         &amp;  MED_QUAD8,MED_TETRA4,   &amp;
-<font color="#a02828">278</font>         &amp;  MED_PYRA5,MED_PENTA6,   &amp;
-<font color="#a02828">279</font>         &amp;  MED_HEXA8,MED_TETRA10,  &amp;
-<font color="#a02828">280</font>         &amp;  MED_PYRA13,MED_PENTA15,  &amp;
-<font color="#a02828">281</font>         &amp;  MED_HEXA20,MED_POLYGONE,&amp;
-<font color="#a02828">282</font>         &amp;  MED_POLYEDRE/)
-<font color="#a02828">283</font>
-<font color="#a02828">284</font>    integer,target :: typfac(MED_NBR_GEOMETRIE_FACE+<font color="#f800f8">1</font>) = (/MED_TRIA3,MED_TRIA6,       &amp;
-<font color="#a02828">285</font>         &amp;  MED_QUAD4,MED_QUAD8,MED_POLYGONE/)
-<font color="#a02828">286</font>    integer,target ::typare(MED_NBR_GEOMETRIE_ARETE) = (/MED_SEG2,MED_SEG3/)
-<font color="#a02828">287</font>
-<font color="#a02828">288</font>    character(LEN=<font color="#f800f8">12</font>),pointer,dimension(:) :: AFF
-<font color="#a02828">289</font>    character(LEN=<font color="#f800f8">12</font>),target,dimension(MED_NBR_GEOMETRIE_MAILLE+<font color="#f800f8">2</font>) :: FMED_GEOMETRIE_MAILLE_AFF = (/&amp;
-<font color="#a02828">290</font>         &amp;  <font color="#f800f8">&quot;MED_POINT1  &quot;</font>,&amp;
-<font color="#a02828">291</font>         &amp;  <font color="#f800f8">&quot;MED_SEG2    &quot;</font>,&amp;
-<font color="#a02828">292</font>         &amp;  <font color="#f800f8">&quot;MED_SEG3    &quot;</font>,&amp;
-<font color="#a02828">293</font>         &amp;  <font color="#f800f8">&quot;MED_TRIA3   &quot;</font>,&amp;
-<font color="#a02828">294</font>         &amp;  <font color="#f800f8">&quot;MED_QUAD4   &quot;</font>,&amp;
-<font color="#a02828">295</font>         &amp;  <font color="#f800f8">&quot;MED_TRIA6   &quot;</font>,&amp;
-<font color="#a02828">296</font>         &amp;  <font color="#f800f8">&quot;MED_QUAD8   &quot;</font>,&amp;
-<font color="#a02828">297</font>         &amp;  <font color="#f800f8">&quot;MED_TETRA4  &quot;</font>,&amp;
-<font color="#a02828">298</font>         &amp;  <font color="#f800f8">&quot;MED_PYRA5   &quot;</font>,&amp;
-<font color="#a02828">299</font>         &amp;  <font color="#f800f8">&quot;MED_PENTA6  &quot;</font>,&amp;
-<font color="#a02828">300</font>         &amp;  <font color="#f800f8">&quot;MED_HEXA8   &quot;</font>,&amp;
-<font color="#a02828">301</font>         &amp;  <font color="#f800f8">&quot;MED_TETRA10 &quot;</font>,&amp;
-<font color="#a02828">302</font>         &amp;  <font color="#f800f8">&quot;MED_PYRA13  &quot;</font>,&amp;
-<font color="#a02828">303</font>         &amp;  <font color="#f800f8">&quot;MED_PENTA15 &quot;</font>,&amp;
-<font color="#a02828">304</font>         &amp;  <font color="#f800f8">&quot;MED_HEXA20  &quot;</font>,&amp;
-<font color="#a02828">305</font>         &amp;  <font color="#f800f8">&quot;MED_POLYGONE&quot;</font>,&amp;
-<font color="#a02828">306</font>         &amp;  <font color="#f800f8">&quot;MED_POLYEDRE&quot;</font>  /)
-<font color="#a02828">307</font>
-<font color="#a02828">308</font>    character(LEN=<font color="#f800f8">12</font>),target,dimension(MED_NBR_GEOMETRIE_FACE+<font color="#f800f8">1</font>) :: FMED_GEOMETRIE_FACE_AFF = (/&amp;
-<font color="#a02828">309</font>         &amp;  <font color="#f800f8">&quot;MED_TRIA3   &quot;</font>,&amp;
-<font color="#a02828">310</font>         &amp;  <font color="#f800f8">&quot;MED_TRIA6   &quot;</font>,&amp;
-<font color="#a02828">311</font>         &amp;  <font color="#f800f8">&quot;MED_QUAD4   &quot;</font>,&amp;
-<font color="#a02828">312</font>         &amp;  <font color="#f800f8">&quot;MED_QUAD8   &quot;</font>,&amp;
-<font color="#a02828">313</font>         &amp;  <font color="#f800f8">&quot;MED_POLYGONE&quot;</font> /)
-<font color="#a02828">314</font>
-<font color="#a02828">315</font>    character(LEN=<font color="#f800f8">12</font>),target,dimension(MED_NBR_GEOMETRIE_ARETE) :: FMED_GEOMETRIE_ARETE_AFF = (/&amp;
-<font color="#a02828">316</font>         &amp;  <font color="#f800f8">&quot;MED_SEG2    &quot;</font>,&amp;
-<font color="#a02828">317</font>         &amp;  <font color="#f800f8">&quot;MED_SEG3    &quot;</font> /)
-<font color="#a02828">318</font>
-<font color="#a02828">319</font>    character(LEN=<font color="#f800f8">12</font>),target,dimension(<font color="#f800f8">1</font>) :: FMED_GEOMETRIE_NOEUD_AFF = (/ &amp;
-<font color="#a02828">320</font>         &amp;  <font color="#f800f8">&quot;(AUCUN)     &quot;</font>/)
-<font color="#a02828">321</font>
-<font color="#a02828">322</font>    character(LEN=<font color="#f800f8">12</font>),target,dimension(<font color="#f800f8">0</font>:<font color="#f800f8">3</font>) :: FMED_ENTITE_MAILLAGE_AFF =(/ &amp;
-<font color="#a02828">323</font>         &amp;  <font color="#f800f8">&quot;MED_MAILLE  &quot;</font>, &amp;
-<font color="#a02828">324</font>         &amp;  <font color="#f800f8">&quot;MED_FACE    &quot;</font>, &amp;
-<font color="#a02828">325</font>         &amp;  <font color="#f800f8">&quot;MED_ARETE   &quot;</font>, &amp;
-<font color="#a02828">326</font>         &amp;  <font color="#f800f8">&quot;MED_NOEUD   &quot;</font>/)
-<font color="#a02828">327</font>
-<font color="#a02828">328</font>    parameter (USER_MODE = MED_COMPACT )
-<font color="#a02828">329</font>
-<font color="#a02828">330</font>  !!  write(*,'(A0)'), FMED_GEOMETRIE_NOEUD_AFF(<font color="#f800f8">1</font>)
-<font color="#a02828">331</font>  !!  write(*,'(A0)'), FMED_GEOMETRIE_MAILLE_AFF(<font color="#f800f8">1</font>)
-<font color="#a02828">332</font>  !!  write(*,'(A0)'), FMED_GEOMETRIE_FACE_AFF(<font color="#f800f8">1</font>)
-<font color="#a02828">333</font>  !!  write(*,'(A0)'), FMED_GEOMETRIE_ARETE_AFF(<font color="#f800f8">1</font>)
-<font color="#a02828">334</font>
-<font color="#a02828">335</font>    nbpdtnor=<font color="#f800f8">0</font>;pflsize=<font color="#f800f8">0</font>;ngauss=<font color="#f800f8">0</font>;nval=<font color="#f800f8">0</font>
-<font color="#a02828">336</font>    numdt = <font color="#f800f8">0</font>;numo=<font color="#f800f8">0</font>;retmem=<font color="#f800f8">0</font>
-<font color="#a02828">337</font>    cret=<font color="#f800f8">0</font>;ret=<font color="#f800f8">0</font>
-<font color="#a02828">338</font>
-<font color="#a02828">339</font>    nullify(type_geo)
-<font color="#a02828">340</font>    nullify(AFF)
-<font color="#a02828">341</font>
-<font color="#a02828">342</font>
-<font color="#a02828">343</font>    select <font color="#a02828"><b>case</b></font> (entite)
-<font color="#a02828">344</font>    <font color="#a02828"><b>case</b></font> (MED_NOEUD)
-<font color="#a02828">345</font>       type_geo =&gt; typ_noeud
-<font color="#a02828">346</font>          nb_geo   = <font color="#f800f8">1</font>
-<font color="#a02828">347</font>          AFF      =&gt; FMED_GEOMETRIE_NOEUD_AFF
-<font color="#a02828">348</font>       <font color="#a02828"><b>case</b></font> (MED_MAILLE)
-<font color="#a02828">349</font>          type_geo =&gt; typmai
-<font color="#a02828">350</font>             nb_geo   = MED_NBR_GEOMETRIE_MAILLE+<font color="#f800f8">2</font>
-<font color="#a02828">351</font>             AFF      =&gt; FMED_GEOMETRIE_MAILLE_AFF
-<font color="#a02828">352</font>          <font color="#a02828"><b>case</b></font> (MED_FACE)
-<font color="#a02828">353</font>             type_geo =&gt; typfac;
-<font color="#a02828">354</font>                nb_geo   = MED_NBR_GEOMETRIE_FACE+<font color="#f800f8">1</font>
-<font color="#a02828">355</font>                AFF      =&gt;  FMED_GEOMETRIE_FACE_AFF
-<font color="#a02828">356</font>             <font color="#a02828"><b>case</b></font>  (MED_ARETE)
-<font color="#a02828">357</font>                type_geo =&gt; typare
-<font color="#a02828">358</font>                   nb_geo   = MED_NBR_GEOMETRIE_ARETE
-<font color="#a02828">359</font>                   AFF      =&gt;  FMED_GEOMETRIE_ARETE_AFF
-<font color="#a02828">360</font>                end select
-<font color="#a02828">361</font>
-<font color="#a02828">362</font>                <font color="#a02828"><b>do</b></font> k=<font color="#f800f8">1</font>,nb_geo
-<font color="#a02828">363</font>
-<font color="#a02828">364</font>                   ! ** Combien de (PDT,NOR) a lire **
-<font color="#a02828">365</font>                   call efnpdt(fid,nomcha,entite,type_geo(k),nbpdtnor,ret)
-<font color="#a02828">366</font>                   <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">367</font>                      print *, <font color="#f800f8">&quot;Impossible de lire le nombre de pas de temps : &quot;</font> &amp;
-<font color="#a02828">368</font>                           &amp; ,k,nomcha,entite,FMED_ENTITE_MAILLAGE_AFF(entite) &amp;
-<font color="#a02828">369</font>                           &amp; ,type_geo(k),AFF(type_geo(k))
-<font color="#a02828">370</font>                      cret = -<font color="#f800f8">1</font>
-<font color="#a02828">371</font>                   end <font color="#a02828"><b>if</b></font>
-<font color="#a02828">372</font>                   <font color="#a02828"><b>if</b></font>(nbpdtnor &lt; <font color="#f800f8">1</font> ) <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">373</font>
-<font color="#a02828">374</font>                   <font color="#a02828"><b>do</b></font> j=<font color="#f800f8">1</font>,nbpdtnor
-<font color="#a02828">375</font>
-<font color="#a02828">376</font>
-<font color="#a02828">377</font>                      call efpdti(fid, nomcha, entite, type_geo(k), &amp;
-<font color="#a02828">378</font>                           &amp; j, ngauss, numdt, numo, dt_unit,  &amp;
-<font color="#a02828">379</font>                           &amp; dt, maa_ass, local, nbrefmaa, ret )
-<font color="#a02828">380</font>                      <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">381</font>                         print *, <font color="#f800f8">&quot;Erreur a la demande d'information sur (pdt,nor) : &quot;</font> &amp;
-<font color="#a02828">382</font>                              &amp; ,nomcha,entite, type_geo(k), ngauss, numdt, numo, dt_unit &amp;
-<font color="#a02828">383</font>                              &amp; ,dt, maa_ass, local, nbrefmaa
-<font color="#a02828">384</font>                         cret = -<font color="#f800f8">1</font>
-<font color="#a02828">385</font>                      end <font color="#a02828"><b>if</b></font>
-<font color="#a02828">386</font>
-<font color="#a02828">387</font>                      <font color="#a02828"><b>if</b></font> (numdt .eq. MED_NOPDT) then
-<font color="#a02828">388</font>                         write(*,'(5X,A)') 'Pas de pas de temps'
-<font color="#a02828">389</font>                      <font color="#a02828"><b>else</b></font>
-<font color="#a02828">390</font>                         write(*,'(5X,A,I5,A,E20<font color="#f800f8">.8</font>,A,A,A)') 'Pas de temps n° ' &amp;
-<font color="#a02828">391</font>                              &amp;  ,numdt,' (', dt ,') ', 'et d''unite ',TRIM(dt_unit)
-<font color="#a02828">392</font>                      endif
-<font color="#a02828">393</font>                      <font color="#a02828"><b>if</b></font> (numo .eq. MED_NONOR) then
-<font color="#a02828">394</font>                         write(*,'(5X,A)')     'Pas de numero d''ordre'
-<font color="#a02828">395</font>                      <font color="#a02828"><b>else</b></font>
-<font color="#a02828">396</font>                         write(*,'(5X,A,I5)')  'Numero d ordre            : ', numo
-<font color="#a02828">397</font>                      endif
-<font color="#a02828">398</font>                      write(*,'(5X,A,I5)') 'Nombre de points de gauss : ',ngauss
-<font color="#a02828">399</font>                      write(*,'(5X,A,A)')  'Maillage associe          : ', TRIM(maa_ass)
-<font color="#a02828">400</font>
-<font color="#a02828">401</font>                      ! ** Le maillage reference est-il porte par un autre fichier **
-<font color="#a02828">402</font>                      <font color="#a02828"><b>if</b></font> ( local .eq. .<font color="#f800f8">false</font>. ) then
-<font color="#a02828">403</font>                         call efnvli(fid,maa_ass,nvl,ret)
-<font color="#a02828">404</font>                        <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">405</font>                            print *, <font color="#f800f8">&quot;Erreur a la lecture de la taille du lien : &quot;</font> &amp;
-<font color="#a02828">406</font>                                 &amp; , maa_ass, local, nvl
-<font color="#a02828">407</font>                            cret = -<font color="#f800f8">1</font>
-<font color="#a02828">408</font>                         end <font color="#a02828"><b>if</b></font>
-<font color="#a02828">409</font>                         !! allocate(lien(nvl),STAT=retmem)
-<font color="#a02828">410</font>                         <font color="#a02828"><b>if</b></font> (retmem .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">411</font>                            print *, <font color="#f800f8">&quot;Erreur a l'allocation mémoire de lien : &quot;</font>
-<font color="#a02828">412</font>                            call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828">413</font>                         endif
-<font color="#a02828">414</font>                         call efliel(fid,lien,nvl,maa_ass,ret)
-<font color="#a02828">415</font>                         <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">416</font>                            print *,<font color="#f800f8">&quot;Erreur a la lecture du lien : &quot;</font> &amp;
-<font color="#a02828">417</font>                                 &amp; ,maa_ass,lien
-<font color="#a02828">418</font>                            cret = -<font color="#f800f8">1</font>
-<font color="#a02828">419</font>                         <font color="#a02828"><b>else</b></font>
-<font color="#a02828">420</font>                            print *,lien
-<font color="#a02828">421</font>                            write(*,'(5X,A,A,A)'),'Le maillage |',maa_ass, &amp;
-<font color="#a02828">422</font>                                 &amp; '| est porte par un fichier distant |'
-<font color="#a02828">423</font>                            write(*,'(5X,A,A)'),lien,<font color="#f800f8">'|'</font>
-<font color="#a02828">424</font>                         endif
-<font color="#a02828">425</font>                         !! deallocate(lien)
-<font color="#a02828">426</font>                      endif
-<font color="#a02828">427</font>
-<font color="#a02828">428</font>                      ! ** Combien de maillages lies aux (nomcha,ent,geo,numdt,numo)  **
-<font color="#a02828">429</font>                      ! ** Notons que cette information est egalement disponible **
-<font color="#a02828">430</font>                      ! ** a partir de MEDpasdetempsInfo **
-<font color="#a02828">431</font>                     call efnref(fid,nomcha,entite,type_geo(k),numdt,numo,nref,ret)
-<font color="#a02828">432</font>                     <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">433</font>                         print *,<font color="#f800f8">&quot;Erreur a la demande du nombre de maillages references par le champ : &quot;</font>, &amp;
-<font color="#a02828">434</font>                              &amp; nomcha,numdt,numo
-<font color="#a02828">435</font>                         cret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">436</font>                      endif
-<font color="#a02828">437</font>
-<font color="#a02828">438</font>                      <font color="#a02828"><b>do</b></font> l=<font color="#f800f8">1</font>,nbrefmaa
-<font color="#a02828">439</font>
-<font color="#a02828">440</font>                         call efrefi(fid,nomcha,entite,type_geo(k), &amp;
-<font color="#a02828">441</font>                              &amp; l,numdt, numo, maa_ass, local, ngauss, ret)
-<font color="#a02828">442</font>                         <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">443</font>                            print *,<font color="#f800f8">&quot;Erreur a la demande d'information sur le maillage utilise par le champ n° : &quot;</font> &amp;
-<font color="#a02828">444</font>                                 &amp; ,nomcha,entite,type_geo(k), &amp;
-<font color="#a02828">445</font>                                 &amp; l,numdt, numo, maa_ass
-<font color="#a02828">446</font>                            cret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">447</font>                         endif
-<font color="#a02828">448</font>
-<font color="#a02828">449</font>                         ! ** Prend en compte le nbre de pt de gauss automatiquement **
-<font color="#a02828">450</font>                         call efnval(fid,nomcha,entite,type_geo(k),numdt,numo,maa_ass,USER_MODE,nval,cret)
-<font color="#a02828">451</font>                         <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">452</font>                            print *,<font color="#f800f8">&quot;Erreur a la lecture du nombre de valeurs du champ : &quot;</font> &amp;
-<font color="#a02828">453</font>                                 &amp; ,nomcha,entite,type_geo(k), &amp;
-<font color="#a02828">454</font>                                 &amp; numdt, numo, maa_ass
-<font color="#a02828">455</font>                            cret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>
-<font color="#a02828">456</font>                         endif
-<font color="#a02828">457</font>                         write(*,'(5X,A,I5,A,I5,A,A,A,A,A,A,A,I5,A)') &amp;
-<font color="#a02828">458</font>                              &amp; 'Il y a ',nval,' valeurs en mode ',USER_MODE, &amp;
-<font color="#a02828">459</font>                              &amp; ' . Chaque entite ',TRIM(FMED_ENTITE_MAILLAGE_AFF(entite)), &amp;
-<font color="#a02828">460</font>                              &amp; ' de type geometrique ',TRIM(AFF(k)),' associes au maillage |',maa_ass, &amp;
-<font color="#a02828">461</font>                              &amp; '| a ',ngauss,' pts de gauss '
-<font color="#a02828">462</font>
-<font color="#a02828">463</font>                         ! ** Le maillage reference est-il porte par un autre fichier **
-<font color="#a02828">464</font>                         <font color="#a02828"><b>if</b></font> ( local .eq. .<font color="#f800f8">false</font>. ) then
-<font color="#a02828">465</font>
-<font color="#a02828">466</font>                            call efnvli(fid,maa_ass,nvl,ret)
-<font color="#a02828">467</font>                            <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">468</font>                               print *, <font color="#f800f8">&quot;Erreur a la lecture de la taille du lien : &quot;</font> &amp;
-<font color="#a02828">469</font>                                    &amp; , maa_ass, local, nvl
-<font color="#a02828">470</font>                               cret = -<font color="#f800f8">1</font>
-<font color="#a02828">471</font>                            end <font color="#a02828"><b>if</b></font>
-<font color="#a02828">472</font>
-<font color="#a02828">473</font>                            !! allocate(lien(nvl),STAT=retmem)
-<font color="#a02828">474</font>                            <font color="#a02828"><b>if</b></font> (retmem .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">475</font>                               print *, <font color="#f800f8">&quot;Erreur a l'allocation mémoire de comp et unit : &quot;</font>
-<font color="#a02828">476</font>                               call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828">477</font>                            endif
-<font color="#a02828">478</font>
-<font color="#a02828">479</font>                            call efliel(fid,lien,nvl,maa_ass,ret)
-<font color="#a02828">480</font>                            <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">481</font>                               print *,<font color="#f800f8">&quot;Erreur a la lecture du lien : &quot;</font> &amp;
-<font color="#a02828">482</font>                                    &amp; ,maa_ass,lien
-<font color="#a02828">483</font>                               cret = -<font color="#f800f8">1</font>
-<font color="#a02828">484</font>                            <font color="#a02828"><b>else</b></font>
-<font color="#a02828">485</font>                               write(*,'(5X,A,A,A,A,A)') 'Le maillage |',maa_ass, &amp;
-<font color="#a02828">486</font>                                    &amp; '| est porte par un fichier distant |',lien,<font color="#f800f8">'|'</font>
-<font color="#a02828">487</font>                            endif
-<font color="#a02828">488</font>                            !! deallocate(lien)
-<font color="#a02828">489</font>                         endif
-<font color="#a02828">490</font>
-<font color="#a02828">491</font>                         ! **Lecture des valeurs du champ **
-<font color="#a02828">492</font>                         <font color="#a02828"><b>if</b></font> (typcha .eq. MED_FLOAT64) then
-<font color="#a02828">493</font>                            allocate(valr(ncomp*nval),STAT=retmem)
-<font color="#a02828">494</font>
-<font color="#a02828">495</font>                            call efchal(fid,maa_ass,nomcha,valr,stockage,MED_ALL,locname, &amp;
-<font color="#a02828">496</font>                                 &amp; pflname,USER_MODE,entite,type_geo(k),numdt,numo,ret)
-<font color="#a02828">497</font>
-<font color="#a02828">498</font>                            <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">499</font>                               print *,<font color="#f800f8">&quot;Erreur a la lecture du nombre de valeurs du champ : &quot;</font>, &amp;
-<font color="#a02828">500</font>                                    &amp;  maa_ass,nomcha,valr,stockage,MED_ALL,locname, &amp;
-<font color="#a02828">501</font>                                    &amp;  pflname,USER_MODE,entite,type_geo(k),numdt,numo
-<font color="#a02828">502</font>                               cret = -<font color="#f800f8">1</font>;
-<font color="#a02828">503</font>                            endif
-<font color="#a02828">504</font>                         <font color="#a02828"><b>else</b></font>
-<font color="#a02828">505</font>                            allocate(vale(ncomp*nval),STAT=retmem)
-<font color="#a02828">506</font>
-<font color="#a02828">507</font>                            call efchal(fid,maa_ass,nomcha,vale,stockage,MED_ALL,locname, &amp;
-<font color="#a02828">508</font>                                 &amp;  pflname,USER_MODE,entite,type_geo(k),numdt,numo,ret)
-<font color="#a02828">509</font>                            <font color="#a02828"><b>if</b></font> (ret.ne<font color="#f800f8">.0</font>) then
-<font color="#a02828">510</font>                               print *,<font color="#f800f8">&quot;Erreur a la lecture des valeurs du champ : &quot;</font>,&amp;
-<font color="#a02828">511</font>                                    &amp; maa_ass,nomcha,vale,stockage,MED_ALL,locname, &amp;
-<font color="#a02828">512</font>                                    &amp; pflname,USER_MODE,entite,type_geo(k),numdt,numo
-<font color="#a02828">513</font>                               cret = -<font color="#f800f8">1</font>;
-<font color="#a02828">514</font>                            endif
-<font color="#a02828">515</font>
-<font color="#a02828">516</font>                         endif
-<font color="#a02828">517</font>
-<font color="#a02828">518</font>                         select <font color="#a02828"><b>case</b></font> (stockage)
-<font color="#a02828">519</font>                         <font color="#a02828"><b>case</b></font> (MED_FULL_INTERLACE)
-<font color="#a02828">520</font>                            write(*,'(5X,A)'),<font color="#f800f8">&quot;- Valeurs :&quot;</font>;  write(*,'(5X,A)'),<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">521</font>                            <font color="#a02828"><b>do</b></font> m=<font color="#f800f8">0</font>,(nval/ngauss-<font color="#f800f8">1</font>)
-<font color="#a02828">522</font>                               write(*,*),<font color="#f800f8">&quot;|&quot;</font>
-<font color="#a02828">523</font>                               <font color="#a02828"><b>do</b></font> n=<font color="#f800f8">0</font>,(ngauss*ncomp-<font color="#f800f8">1</font>)
-<font color="#a02828">524</font>                                  <font color="#a02828"><b>if</b></font> (typcha .eq. MED_FLOAT64) then
-<font color="#a02828">525</font>                                     write(*,'(1X,E20<font color="#f800f8">.5</font>,1X)'),valr( m*ngauss*ncomp+n +<font color="#f800f8">1</font> )
-<font color="#a02828">526</font>                                  <font color="#a02828"><b>else</b></font>
-<font color="#a02828">527</font>                                     write(*,'(1X,I8,1X)'),vale( m*ngauss*ncomp+n +<font color="#f800f8">1</font> )
-<font color="#a02828">528</font>                                  end <font color="#a02828"><b>if</b></font>
-<font color="#a02828">529</font>                               enddo
-<font color="#a02828">530</font>                            enddo
-<font color="#a02828">531</font>                         <font color="#a02828"><b>case</b></font> (MED_NO_INTERLACE)
-<font color="#a02828">532</font>                            write(*,'(5X,A)'),<font color="#f800f8">&quot;- Valeurs :&quot;</font>;  write(*,'(5X,A)'),<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">533</font>                            <font color="#a02828"><b>do</b></font> m=<font color="#f800f8">0</font>,ncomp-<font color="#f800f8">1</font>
-<font color="#a02828">534</font>                               write(*,*),<font color="#f800f8">&quot;|&quot;</font>
-<font color="#a02828">535</font>                               <font color="#a02828"><b>do</b></font> n=<font color="#f800f8">0</font>,nval-<font color="#f800f8">1</font>
-<font color="#a02828">536</font>                                  <font color="#a02828"><b>if</b></font> (typcha .eq. MED_FLOAT64) then
-<font color="#a02828">537</font>                                     write(*,'(1X,E20<font color="#f800f8">.5</font>,1X)'),valr(m*nval+n +<font color="#f800f8">1</font>)
-<font color="#a02828">538</font>                                  <font color="#a02828"><b>else</b></font>
-<font color="#a02828">539</font>                                     write(*,'(1X,I8,1X)'),vale(m*nval+n +<font color="#f800f8">1</font>)
-<font color="#a02828">540</font>                                  endif
-<font color="#a02828">541</font>                               enddo
-<font color="#a02828">542</font>                            enddo
-<font color="#a02828">543</font>                         end select
-<font color="#a02828">544</font>
-<font color="#a02828">545</font>                         write(*,*),<font color="#f800f8">&quot;|&quot;</font>
-<font color="#a02828">546</font>                         <font color="#a02828"><b>if</b></font> (typcha .eq. MED_FLOAT64) then
-<font color="#a02828">547</font>                            deallocate(valr)
-<font color="#a02828">548</font>                         <font color="#a02828"><b>else</b></font>
-<font color="#a02828">549</font>                            deallocate(vale)
-<font color="#a02828">550</font>                         endif
-<font color="#a02828">551</font>
-<font color="#a02828">552</font>                         !* Profils
-<font color="#a02828">553</font>                         <font color="#a02828"><b>if</b></font> (pflname .eq. MED_NOPFL) then
-<font color="#a02828">554</font>                            write(*,'(5X,A)') 'Pas de profil'
-<font color="#a02828">555</font>                         <font color="#a02828"><b>else</b></font>
-<font color="#a02828">556</font>                            write(*,'(5X,A,A)') 'Profil :',pflname
-<font color="#a02828">557</font>                            call efnpfl(fid,pflname,pflsize,ret)
-<font color="#a02828">558</font>                            <font color="#a02828"><b>if</b></font> (ret .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">559</font>                               print *,<font color="#f800f8">&quot;Erreur a la lecture du nombre de valeurs du profil : &quot;</font>, &amp;
-<font color="#a02828">560</font>                                    &amp; pflname,pflsize
-<font color="#a02828">561</font>                               cret = -<font color="#f800f8">1</font>;<font color="#a02828"><b>continue</b></font>
-<font color="#a02828">562</font>                            endif
-<font color="#a02828">563</font>                            write(*,'(5X,A,I5)') 'Taille du profil : ',pflsize
-<font color="#a02828">564</font>
-<font color="#a02828">565</font>                            ! ** allocation memoire de pflval **
-<font color="#a02828">566</font>                            allocate(pflval(pflsize),STAT=retmem)
-<font color="#a02828">567</font>                            <font color="#a02828"><b>if</b></font> (retmem .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">568</font>                               print *, <font color="#f800f8">&quot;Erreur a l'allocation mémoire de pflsize : &quot;</font>
-<font color="#a02828">569</font>                               call efexit(-<font color="#f800f8">1</font>)
-<font color="#a02828">570</font>                            endif
-<font color="#a02828">571</font>
-<font color="#a02828">572</font>                            call efpfll(fid,pflval,pflname,ret)
-<font color="#a02828">573</font>                            <font color="#a02828"><b>if</b></font> (cret .ne. <font color="#f800f8">0</font>) write(*,'(I1)') cret
-<font color="#a02828">574</font>                            <font color="#a02828"><b>if</b></font> (ret .ne. <font color="#f800f8">0</font>) then
-<font color="#a02828">575</font>                               print *,<font color="#f800f8">&quot;Erreur a la lecture du profil : &quot;</font>, &amp;
-<font color="#a02828">576</font>                                    &amp; pflname,pflval
-<font color="#a02828">577</font>                               cret = -<font color="#f800f8">1</font>;<font color="#a02828"><b>continue</b></font>
-<font color="#a02828">578</font>                            endif
-<font color="#a02828">579</font>                            write(*,'(5X,A)') 'Valeurs du profil : '
-<font color="#a02828">580</font>                            <font color="#a02828"><b>do</b></font> m=<font color="#f800f8">1</font>,pflsize
-<font color="#a02828">581</font>                               write (*,'(5X,I6)') pflval(m)
-<font color="#a02828">582</font>                            enddo
-<font color="#a02828">583</font>
-<font color="#a02828">584</font>                            deallocate(pflval)
-<font color="#a02828">585</font>
-<font color="#a02828">586</font>                         endif
-<font color="#a02828">587</font>
-<font color="#a02828">588</font>                      enddo
-<font color="#a02828">589</font>
-<font color="#a02828">590</font>                   enddo
-<font color="#a02828">591</font>
-<font color="#a02828">592</font>                enddo
-<font color="#a02828">593</font>
-<font color="#a02828">594</font>                print *,<font color="#f800f8">&quot;&quot;</font>
-<font color="#a02828">595</font>                getFieldsOn=ret
-<font color="#a02828">596</font>
-<font color="#a02828">597</font>              end function getFieldsOn
+<font color="#a52a2a">  1 </font><font color="#0000ff">!*************************************************************************</font>
+<font color="#a52a2a">  2 </font><font color="#0000ff">! COPYRIGHT (C) 1999 - 2007  EDF R&amp;D, CEA/DEN</font>
+<font color="#a52a2a">  3 </font><font color="#0000ff">! THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a52a2a">  4 </font><font color="#0000ff">! IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a52a2a">  5 </font><font color="#0000ff">! AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a52a2a">  6 </font><font color="#0000ff">! EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a52a2a">  7 </font><font color="#0000ff">!</font>
+<font color="#a52a2a">  8 </font><font color="#0000ff">! THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a52a2a">  9 </font><font color="#0000ff">! WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a52a2a"> 10 </font><font color="#0000ff">! MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a52a2a"> 11 </font><font color="#0000ff">! LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a52a2a"> 12 </font><font color="#0000ff">!</font>
+<font color="#a52a2a"> 13 </font><font color="#0000ff">! YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a52a2a"> 14 </font><font color="#0000ff">! ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a52a2a"> 15 </font><font color="#0000ff">! INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a52a2a"> 16 </font><font color="#0000ff">!</font>
+<font color="#a52a2a"> 17 </font><font color="#0000ff">!**************************************************************************</font>
+<font color="#a52a2a"> 18 </font>
+<font color="#a52a2a"> 19 </font>
+<font color="#a52a2a"> 20 </font><font color="#0000ff">! ******************************************************************************</font>
+<font color="#a52a2a"> 21 </font><font color="#0000ff">! * - Nom du fichier : test11.f90</font>
+<font color="#a52a2a"> 22 </font><font color="#0000ff">! *</font>
+<font color="#a52a2a"> 23 </font><font color="#0000ff">! * - Description : lecture de champs de resultats MED </font>
+<font color="#a52a2a"> 24 </font><font color="#0000ff">! *</font>
+<font color="#a52a2a"> 25 </font><font color="#0000ff">! ***************************************************************************** </font>
+<font color="#a52a2a"> 26 </font>
+<font color="#a52a2a"> 27 </font><font color="#a020f0">program</font> test11
+<font color="#a52a2a"> 28 </font>
+<font color="#a52a2a"> 29 </font>  <font color="#2e8b57"><b>implicit</b></font> <font color="#2e8b57"><b>none</b></font>
+<font color="#a52a2a"> 30 </font>  <font color="#a020f0">include</font> <font color="#ff00ff">'med.hf'</font>
+<font color="#a52a2a"> 31 </font>
+<font color="#a52a2a"> 32 </font>
+<font color="#a52a2a"> 33 </font>  <font color="#2e8b57"><b>integer</b></font>       cret,ret,lret,retmem, fid
+<font color="#a52a2a"> 34 </font>  <font color="#2e8b57"><b>integer</b></font>       USER_INTERLACE,USER_MODE
+<font color="#a52a2a"> 35 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">32</font>  :: maa,nomcha,pflname,nomlien,locname
+<font color="#a52a2a"> 36 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">200</font> desc
+<font color="#a52a2a"> 37 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">255</font> argc
+<font color="#a52a2a"> 38 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font>, <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) :: comp,<font color="#a52a2a"><b>unit</b></font>
+<font color="#a52a2a"> 39 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font>  dtunit
+<font color="#a52a2a"> 40 </font>  <font color="#2e8b57"><b>integer</b></font>       mdim,ncomp,ncha,npro,nln,pflsize,nval
+<font color="#a52a2a"> 41 </font>  <font color="#2e8b57"><b>integer</b></font>,      <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) :: pflval
+<font color="#a52a2a"> 42 </font>  <font color="#2e8b57"><b>integer</b></font>       ngauss,nloc
+<font color="#a52a2a"> 43 </font>  <font color="#2e8b57"><b>integer</b></font>       t1,t2,t3,typcha,<font color="#2e8b57"><b>type</b></font>,type_geo
+<font color="#a52a2a"> 44 </font><font color="#2e8b57"><b>  real</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">8</font>,       <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) :: refcoo, gscoo, wg
+<font color="#a52a2a"> 45 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">255</font> lien
+<font color="#a52a2a"> 46 </font>  <font color="#2e8b57"><b>integer</b></font>       i,j
+<font color="#a52a2a"> 47 </font>  <font color="#2e8b57"><b>integer</b></font>       getFieldsOn
+<font color="#a52a2a"> 48 </font>
+<font color="#a52a2a"> 49 </font>  <font color="#2e8b57"><b>parameter</b></font> (USER_INTERLACE <font color="#a52a2a"><b>=</b></font> MED_FULL_INTERLACE)
+<font color="#a52a2a"> 50 </font>  <font color="#2e8b57"><b>parameter</b></font> (USER_MODE <font color="#a52a2a"><b>=</b></font> MED_COMPACT )
+<font color="#a52a2a"> 51 </font>
+<font color="#a52a2a"> 52 </font>  cret<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>;ret<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>;lret<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>;retmem<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>
+<font color="#a52a2a"> 53 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Indiquez le fichier med a decrire : &quot;</font>
+<font color="#a52a2a"> 54 </font>  <font color="#0000ff">!!read(*,'(A)') argc</font>
+<font color="#a52a2a"> 55 </font>  argc<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">&quot;test10.med&quot;</font>
+<font color="#a52a2a"> 56 </font>
+<font color="#a52a2a"> 57 </font>  <font color="#0000ff">!  ** ouverture du fichier **</font>
+<font color="#a52a2a"> 58 </font>  <font color="#a020f0">call</font> efouvr(fid,argc,MED_LECTURE, ret)
+<font color="#a52a2a"> 59 </font>  <font color="#a52a2a"><b>if</b></font> (ret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 60 </font>
+<font color="#a52a2a"> 61 </font>  <font color="#0000ff">!  ** info sur le premier maillage **</font>
+<font color="#a52a2a"> 62 </font>  <font color="#a020f0">call</font> efmaai(fid,<font color="#ff00ff">1</font>,maa,mdim,<font color="#2e8b57"><b>type</b></font>,desc,ret)
+<font color="#a52a2a"> 63 </font>  <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 64 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a la lecture des informations sur le maillage : &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a"> 65 </font>          <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> maa,mdim,<font color="#2e8b57"><b>type</b></font>,desc
+<font color="#a52a2a"> 66 </font>     <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 67 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 68 </font>
+<font color="#a52a2a"> 69 </font>  <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(/A,A,A,I1)'</font>) <font color="#ff00ff">&quot;Maillage de nom |&quot;</font>,<font color="#008b8b">TRIM</font>(maa),<font color="#ff00ff">&quot;| et de dimension &quot;</font>,mdim
+<font color="#a52a2a"> 70 </font>
+<font color="#a52a2a"> 71 </font>  <font color="#0000ff">!  ** combien de champs dans le fichier **</font>
+<font color="#a52a2a"> 72 </font>  <font color="#a020f0">call</font> efncha(fid,<font color="#ff00ff">0</font>,ncha,ret)
+<font color="#a52a2a"> 73 </font>  <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 74 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Impossible de lire le nombre de champs : &quot;</font>,ncha
+<font color="#a52a2a"> 75 </font>     <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 76 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 77 </font>
+<font color="#a52a2a"> 78 </font>  <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(A,I1/)'</font>) <font color="#ff00ff">&quot;Nombre de champs : &quot;</font>,ncha
+<font color="#a52a2a"> 79 </font>
+<font color="#a52a2a"> 80 </font>
+<font color="#a52a2a"> 81 </font>  <font color="#0000ff">! ** lecture de tous les champs associes a &lt;maa&gt; **</font>
+<font color="#a52a2a"> 82 </font>  <font color="#a52a2a"><b>do</b></font> i<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,ncha
+<font color="#a52a2a"> 83 </font>     lret <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">0</font>
+<font color="#a52a2a"> 84 </font>     <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(A,I5)'</font>) <font color="#ff00ff">&quot;- Champ numero : &quot;</font>,i
+<font color="#a52a2a"> 85 </font>
+<font color="#a52a2a"> 86 </font>     <font color="#0000ff">! ** combien de composantes **</font>
+<font color="#a52a2a"> 87 </font>     <font color="#a020f0">call</font> efncha(fid,i,ncomp,ret)
+<font color="#a52a2a"> 88 </font>     <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 89 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a la lecture du nombre de composantes : &quot;</font>,ncomp
+<font color="#a52a2a"> 90 </font>        cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a"> 91 </font>     <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 92 </font>
+<font color="#a52a2a"> 93 </font>     <font color="#0000ff">! ** allocation memoire de comp et unit **</font>
+<font color="#a52a2a"> 94 </font>     <font color="#a52a2a"><b>allocate</b></font>(comp(ncomp),<font color="#a52a2a"><b>unit</b></font>(ncomp),STAT<font color="#a52a2a"><b>=</b></font>retmem)
+<font color="#a52a2a"> 95 </font>     <font color="#a52a2a"><b>if</b></font> (retmem <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a"> 96 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a l'allocation mémoire de comp et unit : &quot;</font>
+<font color="#a52a2a"> 97 </font>        <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a"> 98 </font>     <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a"> 99 </font>
+<font color="#a52a2a">100 </font>     <font color="#0000ff">! ** Info sur les champs</font>
+<font color="#a52a2a">101 </font>     <font color="#a020f0">call</font> efchai(fid,i,nomcha,typcha,comp,<font color="#a52a2a"><b>unit</b></font>,ncomp,ret)
+<font color="#a52a2a">102 </font>     <font color="#a52a2a"><b>if</b></font> (ret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">103 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a la demande d'information sur les champs : &quot;</font>,nomcha,typcha,comp,<font color="#a52a2a"><b>unit</b></font>,ncomp
+<font color="#a52a2a">104 </font>        cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">105 </font>        <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">106 </font>     <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">107 </font>
+<font color="#a52a2a">108 </font>     <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(/5X,A,A)'</font>) <font color="#ff00ff">'Nom du champ  : '</font>, <font color="#008b8b">TRIM</font>(nomcha)
+<font color="#a52a2a">109 </font>     <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I5)'</font>) <font color="#ff00ff">'Type du champ : '</font>, typcha
+<font color="#a52a2a">110 </font>     <font color="#a52a2a"><b>do</b></font> j<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,ncomp
+<font color="#a52a2a">111 </font>        <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I1,A,A,A,A)'</font>) <font color="#ff00ff">'Composante '</font>,j,<font color="#ff00ff">'  : '</font>,<font color="#008b8b">TRIM</font>(comp(j)),<font color="#ff00ff">' '</font>,<font color="#008b8b">TRIM</font>(<font color="#a52a2a"><b>unit</b></font>(j))
+<font color="#a52a2a">112 </font>     <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">113 </font>
+<font color="#a52a2a">114 </font>     <font color="#a52a2a"><b>deallocate</b></font>(comp,<font color="#a52a2a"><b>unit</b></font>)
+<font color="#a52a2a">115 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">116 </font>
+<font color="#a52a2a">117 </font>     lret <font color="#a52a2a"><b>=</b></font> getFieldsOn(fid, nomcha, typcha, ncomp, MED_NOEUD, USER_INTERLACE )
+<font color="#a52a2a">118 </font>
+<font color="#a52a2a">119 </font>     <font color="#a52a2a"><b>if</b></font> (lret <font color="#a52a2a"><b>.eq.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">120 </font>        lret <font color="#a52a2a"><b>=</b></font> getFieldsOn(fid, nomcha, typcha, ncomp, MED_MAILLE, USER_INTERLACE )
+<font color="#a52a2a">121 </font>     <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">122 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a la lecture des champs aux noeuds &quot;</font>; cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">123 </font>     <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">124 </font>
+<font color="#a52a2a">125 </font>     <font color="#a52a2a"><b>if</b></font> (lret <font color="#a52a2a"><b>.eq.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">126 </font>        lret <font color="#a52a2a"><b>=</b></font> getFieldsOn(fid, nomcha, typcha, ncomp, MED_FACE,USER_INTERLACE)
+<font color="#a52a2a">127 </font>     <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">128 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture des champs aux mailles &quot;</font>; cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">129 </font>     <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">130 </font>
+<font color="#a52a2a">131 </font>     <font color="#a52a2a"><b>if</b></font> (lret <font color="#a52a2a"><b>.eq.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">132 </font>        lret <font color="#a52a2a"><b>=</b></font> getFieldsOn(fid, nomcha, typcha, ncomp, MED_ARETE,USER_INTERLACE)
+<font color="#a52a2a">133 </font>     <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">134 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture des champs aux faces &quot;</font>; cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">135 </font>     <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">136 </font>
+<font color="#a52a2a">137 </font>     <font color="#a52a2a"><b>if</b></font> (lret <font color="#a52a2a"><b>.eq.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">138 </font>        lret <font color="#a52a2a"><b>=</b></font> getFieldsOn(fid, nomcha, typcha, ncomp, MED_NOEUD_MAILLE,USER_INTERLACE)
+<font color="#a52a2a">139 </font>     <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">140 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture des champs aux aretes &quot;</font>; cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">141 </font>     <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">142 </font>
+<font color="#a52a2a">143 </font>     <font color="#a52a2a"><b>if</b></font>  (lret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">144 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture des champs aux noeuds des mailles &quot;</font>; cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">145 </font>     <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">146 </font>
+<font color="#a52a2a">147 </font>  <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">148 </font>
+<font color="#a52a2a">149 </font>
+<font color="#a52a2a">150 </font>  <font color="#a020f0">call</font> efnpro(fid,nval,ret)
+<font color="#a52a2a">151 </font>  <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I2)'</font>) <font color="#ff00ff">'Nombre de profils stockés : '</font>, nval
+<font color="#a52a2a">152 </font>
+<font color="#a52a2a">153 </font>  <font color="#a52a2a"><b>if</b></font> (nval <font color="#a52a2a"><b>.gt.</b></font> <font color="#ff00ff">0</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">154 </font>     <font color="#a52a2a"><b>do</b></font> i<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,nval
+<font color="#a52a2a">155 </font>        <font color="#a020f0">call</font> efproi(fid,i,pflname,nval,ret)
+<font color="#a52a2a">156 </font>        <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I2,A,A,A,I2)'</font>) <font color="#ff00ff">'Profil n '</font>,i,<font color="#ff00ff">' : '</font>,pflname, <font color="#ff00ff">' et de taille'</font>,nval
+<font color="#a52a2a">157 </font>     <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">158 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">159 </font>
+<font color="#a52a2a">160 </font>  <font color="#0000ff">!  ** Interrogation des liens **</font>
+<font color="#a52a2a">161 </font>  <font color="#a020f0">call</font> efnlie(fid,nln,ret)
+<font color="#a52a2a">162 </font>  <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">163 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du nombre de liens : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">164 </font>          <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,nln
+<font color="#a52a2a">165 </font>     cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;
+<font color="#a52a2a">166 </font>  <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">167 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">168 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Nombre de liens stockes : &quot;</font>,nln;<font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>;<font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">169 </font>     <font color="#a52a2a"><b>do</b></font> i<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,nln
+<font color="#a52a2a">170 </font>        <font color="#a020f0">call</font> efliei(fid, i, nomlien, nval, ret)
+<font color="#a52a2a">171 </font>        <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">172 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la demande d'information sur le lien n° : &quot;</font>,i
+<font color="#a52a2a">173 </font>           cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;<font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">174 </font>        <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">175 </font>        <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I4,A,A,A,I4)'</font>) <font color="#ff00ff">&quot;- Lien n°&quot;</font>,i,<font color="#ff00ff">&quot; de nom |&quot;</font>,<font color="#008b8b">TRIM</font>(nomlien),<font color="#ff00ff">&quot;| et de taille &quot;</font>,nval
+<font color="#a52a2a">176 </font>        <font color="#0000ff">!! allocate</font>
+<font color="#a52a2a">177 </font>        lien <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">178 </font>        <font color="#a020f0">call</font> efliel(fid,lien,nval,nomlien,ret)
+<font color="#a52a2a">179 </font>        <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">180 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du lien : &quot;</font>, lien,nval,nomlien
+<font color="#a52a2a">181 </font>           ret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;
+<font color="#a52a2a">182 </font>        <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">183 </font>           <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,A,A)'</font>) <font color="#ff00ff">&quot;|&quot;</font>,<font color="#008b8b">TRIM</font>(lien),<font color="#ff00ff">&quot;|&quot;</font>;<font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>;<font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">184 </font>        <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">185 </font>        <font color="#0000ff">!!deallocate</font>
+<font color="#a52a2a">186 </font>     <font color="#a52a2a"><b>end do</b></font>
+<font color="#a52a2a">187 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">188 </font>
+<font color="#a52a2a">189 </font>  <font color="#0000ff">!  ** Interrogation des localisations des points de GAUSS **</font>
+<font color="#a52a2a">190 </font>  <font color="#a020f0">call</font> efngau(fid,nloc,ret)
+<font color="#a52a2a">191 </font>  <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">192 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du nombre de points de Gauss : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">193 </font>          <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,nloc
+<font color="#a52a2a">194 </font>     cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;
+<font color="#a52a2a">195 </font>  <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">196 </font>     <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Nombre de localisations stockees : &quot;</font>,nloc;<font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>;<font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">197 </font>     <font color="#a52a2a"><b>do</b></font> i<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,nloc
+<font color="#a52a2a">198 </font>        <font color="#a020f0">call</font> efgaui(fid, i, locname, type_geo, ngauss, ret)
+<font color="#a52a2a">199 </font>        <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">200 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la demande d'information sur la localisation n° : &quot;</font>,i
+<font color="#a52a2a">201 </font>           cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;<font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">202 </font>        <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">203 </font>        <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I4,A,A,A,I4)'</font>) <font color="#ff00ff">&quot;- Loc n°&quot;</font>,i,<font color="#ff00ff">&quot; de nom |&quot;</font>,<font color="#008b8b">TRIM</font>(locname) <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">204 </font>             <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>,<font color="#ff00ff">&quot;| et nbr. de pts Gauss &quot;</font>,ngauss
+<font color="#a52a2a">205 </font>        t1 <font color="#a52a2a"><b>=</b></font> <font color="#008b8b">MOD</font>(type_geo,<font color="#ff00ff">100</font>)<font color="#a52a2a"><b>*</b></font>(type_geo<font color="#a52a2a"><b>/</b></font><font color="#ff00ff">100</font>)
+<font color="#a52a2a">206 </font>        t2 <font color="#a52a2a"><b>=</b></font> ngauss<font color="#a52a2a"><b>*</b></font>(type_geo<font color="#a52a2a"><b>/</b></font><font color="#ff00ff">100</font>)
+<font color="#a52a2a">207 </font>        t3 <font color="#a52a2a"><b>=</b></font> ngauss
+<font color="#a52a2a">208 </font>        <font color="#a52a2a"><b>allocate</b></font>(refcoo(t1),STAT<font color="#a52a2a"><b>=</b></font>retmem)
+<font color="#a52a2a">209 </font>        <font color="#a52a2a"><b>if</b></font> (retmem <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">210 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a l'allocation mémoire de refcoo : &quot;</font>
+<font color="#a52a2a">211 </font>           <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">212 </font>        <font color="#a52a2a"><b>endif</b></font>;
+<font color="#a52a2a">213 </font>        <font color="#a52a2a"><b>allocate</b></font>(gscoo(t2),STAT<font color="#a52a2a"><b>=</b></font>retmem)
+<font color="#a52a2a">214 </font>        <font color="#a52a2a"><b>if</b></font> (retmem <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">215 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a l'allocation mémoire de gscoo : &quot;</font>
+<font color="#a52a2a">216 </font>           <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">217 </font>        <font color="#a52a2a"><b>endif</b></font>;
+<font color="#a52a2a">218 </font>        <font color="#a52a2a"><b>allocate</b></font>(wg(t3),STAT<font color="#a52a2a"><b>=</b></font>retmem)
+<font color="#a52a2a">219 </font>        <font color="#a52a2a"><b>if</b></font> (retmem <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">220 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a l'allocation mémoire de wg : &quot;</font>
+<font color="#a52a2a">221 </font>           <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">222 </font>        <font color="#a52a2a"><b>endif</b></font>;
+<font color="#a52a2a">223 </font>        <font color="#a020f0">call</font> efgaul(fid, refcoo, gscoo, wg, USER_INTERLACE, locname, ret )
+<font color="#a52a2a">224 </font>        <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">225 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture  des valeurs de la localisation : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">226 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,locname
+<font color="#a52a2a">227 </font>           cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;
+<font color="#a52a2a">228 </font>        <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">229 </font>           <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I4)'</font>) <font color="#ff00ff">&quot;Coordonnees de l'element de reference de type &quot;</font>,type_geo
+<font color="#a52a2a">230 </font>           <font color="#a52a2a"><b>do</b></font> j<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,t1
+<font color="#a52a2a">231 </font>              <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,E20.8)'</font>) refcoo(j)
+<font color="#a52a2a">232 </font>           <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">233 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">234 </font>           <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">&quot;Localisation des points de GAUSS : &quot;</font>
+<font color="#a52a2a">235 </font>           <font color="#a52a2a"><b>do</b></font> j<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,t2
+<font color="#a52a2a">236 </font>              <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,E20.8)'</font>) gscoo(j)
+<font color="#a52a2a">237 </font>           <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">238 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">239 </font>           <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">&quot;Poids associes aux points de GAUSS &quot;</font>
+<font color="#a52a2a">240 </font>           <font color="#a52a2a"><b>do</b></font> j<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,t3
+<font color="#a52a2a">241 </font>              <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,E20.8)'</font>) wg(j)
+<font color="#a52a2a">242 </font>           <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">243 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">244 </font>        <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">245 </font>        <font color="#a52a2a"><b>deallocate</b></font>(refcoo)
+<font color="#a52a2a">246 </font>        <font color="#a52a2a"><b>deallocate</b></font>(gscoo)
+<font color="#a52a2a">247 </font>        <font color="#a52a2a"><b>deallocate</b></font>(wg)
+<font color="#a52a2a">248 </font>     <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">249 </font>  <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">250 </font>
+<font color="#a52a2a">251 </font>  <font color="#a020f0">call</font> efferm (fid,ret)
+<font color="#a52a2a">252 </font>
+<font color="#a52a2a">253 </font>  <font color="#a020f0">call</font> efexit(cret)
+<font color="#a52a2a">254 </font>
+<font color="#a52a2a">255 </font><font color="#a020f0">end program</font> test11
+<font color="#a52a2a">256 </font>
+<font color="#a52a2a">257 </font>
+<font color="#a52a2a">258 </font><font color="#2e8b57"><b>integer</b></font> <font color="#a020f0">function</font> getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
+<font color="#a52a2a">259 </font>  <font color="#2e8b57"><b>implicit</b></font> <font color="#2e8b57"><b>none</b></font>
+<font color="#a52a2a">260 </font>  <font color="#a020f0">include</font> <font color="#ff00ff">'med.hf'</font>
+<font color="#a52a2a">261 </font>
+<font color="#a52a2a">262 </font>  <font color="#2e8b57"><b>integer</b></font>      ::fid,typcha,ncomp,entite,stockage
+<font color="#a52a2a">263 </font>  <font color="#2e8b57"><b>character</b></font>(<font color="#2e8b57"><b>LEN</b></font><font color="#a52a2a"><b>=*</b></font>)  nomcha
+<font color="#a52a2a">264 </font>
+<font color="#a52a2a">265 </font>  <font color="#2e8b57"><b>integer</b></font>      :: j,k,l,m,n,nb_geo,cret,ret,retmem,nvl,nref
+<font color="#a52a2a">266 </font>  <font color="#2e8b57"><b>integer</b></font>      :: nbpdtnor,pflsize,ngauss,ngroup,nval
+<font color="#a52a2a">267 </font>  <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) :: pflval
+<font color="#a52a2a">268 </font>  <font color="#2e8b57"><b>integer</b></font>,     <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) :: vale
+<font color="#a52a2a">269 </font>  <font color="#2e8b57"><b>integer</b></font>      :: numdt,numo,lnsize,nbrefmaa
+<font color="#a52a2a">270 </font><font color="#2e8b57"><b>  real</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">8</font>,      <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) :: valr
+<font color="#a52a2a">271 </font><font color="#2e8b57"><b>  real</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">8</font>       dt
+<font color="#a52a2a">272 </font><font color="#2e8b57"><b>  logical</b></font>      local
+<font color="#a52a2a">273 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">32</font> :: pflname,locname,maa_ass
+<font color="#a52a2a">274 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">16</font> :: dt_unit
+<font color="#a52a2a">275 </font>  <font color="#2e8b57"><b>character</b></font><font color="#a52a2a"><b>*</b></font><font color="#ff00ff">255</font>:: lien
+<font color="#a52a2a">276 </font>  <font color="#2e8b57"><b>integer</b></font>       USER_MODE
+<font color="#a52a2a">277 </font>
+<font color="#a52a2a">278 </font>  <font color="#2e8b57"><b>integer</b></font>,<font color="#2e8b57"><b>pointer</b></font>,<font color="#2e8b57"><b>dimension</b></font>(:) :: type_geo
+<font color="#a52a2a">279 </font>  <font color="#2e8b57"><b>integer</b></font>,<font color="#2e8b57"><b>target</b></font>  :: typ_noeud(<font color="#ff00ff">1</font>) <font color="#a52a2a"><b>=</b></font> (<font color="#a52a2a"><b>/</b></font> MED_NONE <font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">280 </font>  <font color="#2e8b57"><b>integer</b></font>,<font color="#2e8b57"><b>target</b></font>  :: typmai(MED_NBR_GEOMETRIE_MAILLE<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">2</font>) <font color="#a52a2a"><b>=</b></font>  (<font color="#a52a2a"><b>/</b></font> MED_POINT1,MED_SEG2,   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">281 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_SEG3,MED_TRIA3,     <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">282 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_QUAD4,MED_TRIA6,    <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">283 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_QUAD8,MED_TETRA4,   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">284 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_PYRA5,MED_PENTA6,   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">285 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_HEXA8,MED_TETRA10,  <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">286 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_PYRA13,MED_PENTA15,  <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">287 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_HEXA20,MED_POLYGONE,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">288 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_POLYEDRE<font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">289 </font>
+<font color="#a52a2a">290 </font>  <font color="#2e8b57"><b>integer</b></font>,<font color="#2e8b57"><b>target</b></font> :: typfac(MED_NBR_GEOMETRIE_FACE<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>) <font color="#a52a2a"><b>=</b></font> (<font color="#a52a2a"><b>/</b></font>MED_TRIA3,MED_TRIA6,       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">291 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  MED_QUAD4,MED_QUAD8,MED_POLYGONE<font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">292 </font>  <font color="#2e8b57"><b>integer</b></font>,<font color="#2e8b57"><b>target</b></font> ::typare(MED_NBR_GEOMETRIE_ARETE) <font color="#a52a2a"><b>=</b></font> (<font color="#a52a2a"><b>/</b></font>MED_SEG2,MED_SEG3<font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">293 </font>
+<font color="#a52a2a">294 </font>  <font color="#2e8b57"><b>character</b></font>(<font color="#2e8b57"><b>LEN</b></font><font color="#a52a2a"><b>=</b></font><font color="#ff00ff">12</font>),<font color="#2e8b57"><b>pointer</b></font>,<font color="#2e8b57"><b>dimension</b></font>(:) :: AFF
+<font color="#a52a2a">295 </font>  <font color="#2e8b57"><b>character</b></font>(<font color="#2e8b57"><b>LEN</b></font><font color="#a52a2a"><b>=</b></font><font color="#ff00ff">12</font>),<font color="#2e8b57"><b>target</b></font>,<font color="#2e8b57"><b>dimension</b></font>(MED_NBR_GEOMETRIE_MAILLE<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">2</font>) :: FMED_GEOMETRIE_MAILLE_AFF <font color="#a52a2a"><b>=</b></font> (<font color="#a52a2a"><b>/</b></font><span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">296 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_POINT1  &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">297 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_SEG2    &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">298 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_SEG3    &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">299 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_TRIA3   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">300 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_QUAD4   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">301 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_TRIA6   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">302 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_QUAD8   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">303 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_TETRA4  &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">304 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_PYRA5   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">305 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_PENTA6  &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">306 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_HEXA8   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">307 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_TETRA10 &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">308 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_PYRA13  &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">309 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_PENTA15 &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">310 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_HEXA20  &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">311 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_POLYGONE&quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">312 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_POLYEDRE&quot;</font>  <font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">313 </font>
+<font color="#a52a2a">314 </font>  <font color="#2e8b57"><b>character</b></font>(<font color="#2e8b57"><b>LEN</b></font><font color="#a52a2a"><b>=</b></font><font color="#ff00ff">12</font>),<font color="#2e8b57"><b>target</b></font>,<font color="#2e8b57"><b>dimension</b></font>(MED_NBR_GEOMETRIE_FACE<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>) :: FMED_GEOMETRIE_FACE_AFF <font color="#a52a2a"><b>=</b></font> (<font color="#a52a2a"><b>/</b></font><span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">315 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_TRIA3   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">316 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_TRIA6   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">317 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_QUAD4   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">318 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_QUAD8   &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">319 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_POLYGONE&quot;</font> <font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">320 </font>
+<font color="#a52a2a">321 </font>  <font color="#2e8b57"><b>character</b></font>(<font color="#2e8b57"><b>LEN</b></font><font color="#a52a2a"><b>=</b></font><font color="#ff00ff">12</font>),<font color="#2e8b57"><b>target</b></font>,<font color="#2e8b57"><b>dimension</b></font>(MED_NBR_GEOMETRIE_ARETE) :: FMED_GEOMETRIE_ARETE_AFF <font color="#a52a2a"><b>=</b></font> (<font color="#a52a2a"><b>/</b></font><span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">322 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_SEG2    &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">323 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_SEG3    &quot;</font> <font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">324 </font>
+<font color="#a52a2a">325 </font>  <font color="#2e8b57"><b>character</b></font>(<font color="#2e8b57"><b>LEN</b></font><font color="#a52a2a"><b>=</b></font><font color="#ff00ff">12</font>),<font color="#2e8b57"><b>target</b></font>,<font color="#2e8b57"><b>dimension</b></font>(<font color="#ff00ff">1</font>) :: FMED_GEOMETRIE_NOEUD_AFF <font color="#a52a2a"><b>=</b></font> (<font color="#a52a2a"><b>/</b></font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">326 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;(AUCUN)     &quot;</font><font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">327 </font>
+<font color="#a52a2a">328 </font>
+<font color="#a52a2a">329 </font>  <font color="#2e8b57"><b>character</b></font>(<font color="#2e8b57"><b>LEN</b></font><font color="#a52a2a"><b>=</b></font><font color="#ff00ff">17</font>),<font color="#2e8b57"><b>target</b></font>,<font color="#2e8b57"><b>dimension</b></font>(<font color="#ff00ff">0</font>:<font color="#ff00ff">4</font>) :: FMED_ENTITE_MAILLAGE_AFF <font color="#a52a2a"><b>=</b></font>(<font color="#a52a2a"><b>/</b></font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">330 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_MAILLE       &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">331 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_FACE         &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">332 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_ARETE        &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">333 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_NOEUD        &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">334 </font>       <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  <font color="#ff00ff">&quot;MED_NOEUD_MAILLE &quot;</font><font color="#a52a2a"><b>/</b></font>)
+<font color="#a52a2a">335 </font>
+<font color="#a52a2a">336 </font>  <font color="#2e8b57"><b>parameter</b></font> (USER_MODE <font color="#a52a2a"><b>=</b></font> MED_COMPACT )
+<font color="#a52a2a">337 </font>
+<font color="#a52a2a">338 </font>  <font color="#0000ff">!!  write (*,'(A0)')  FMED_GEOMETRIE_NOEUD_AFF(1)</font>
+<font color="#a52a2a">339 </font>  <font color="#0000ff">!!  write (*,'(A0)')  FMED_GEOMETRIE_MAILLE_AFF(1)</font>
+<font color="#a52a2a">340 </font>  <font color="#0000ff">!!  write (*,'(A0)')  FMED_GEOMETRIE_FACE_AFF(1)</font>
+<font color="#a52a2a">341 </font>  <font color="#0000ff">!!  write (*,'(A0)')  FMED_GEOMETRIE_ARETE_AFF(1)</font>
+<font color="#a52a2a">342 </font>
+<font color="#a52a2a">343 </font>  nbpdtnor<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>;pflsize<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>;ngauss<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>;nval<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>
+<font color="#a52a2a">344 </font>  numdt <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">0</font>;numo<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>;retmem<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>
+<font color="#a52a2a">345 </font>  cret<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>;ret<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>
+<font color="#a52a2a">346 </font>
+<font color="#a52a2a">347 </font>  <font color="#a52a2a"><b>nullify</b></font>(type_geo)
+<font color="#a52a2a">348 </font>  <font color="#a52a2a"><b>nullify</b></font>(AFF)
+<font color="#a52a2a">349 </font>
+<font color="#a52a2a">350 </font>
+<font color="#a52a2a">351 </font>  <font color="#a52a2a"><b>select case</b></font> (entite)
+<font color="#a52a2a">352 </font>  <font color="#a52a2a"><b>case</b></font> (MED_NOEUD)
+<font color="#a52a2a">353 </font>     type_geo <font color="#a52a2a"><b>=&gt;</b></font> typ_noeud
+<font color="#a52a2a">354 </font>     nb_geo   <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">1</font>
+<font color="#a52a2a">355 </font>     AFF      <font color="#a52a2a"><b>=&gt;</b></font> FMED_GEOMETRIE_NOEUD_AFF
+<font color="#a52a2a">356 </font>  <font color="#a52a2a"><b>case</b></font> (MED_MAILLE)
+<font color="#a52a2a">357 </font>     type_geo <font color="#a52a2a"><b>=&gt;</b></font> typmai
+<font color="#a52a2a">358 </font>     nb_geo   <font color="#a52a2a"><b>=</b></font> MED_NBR_GEOMETRIE_MAILLE<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">2</font>
+<font color="#a52a2a">359 </font>     AFF      <font color="#a52a2a"><b>=&gt;</b></font> FMED_GEOMETRIE_MAILLE_AFF
+<font color="#a52a2a">360 </font>  <font color="#a52a2a"><b>case</b></font> (MED_NOEUD_MAILLE)
+<font color="#a52a2a">361 </font>     type_geo <font color="#a52a2a"><b>=&gt;</b></font> typmai
+<font color="#a52a2a">362 </font>     nb_geo   <font color="#a52a2a"><b>=</b></font> MED_NBR_GEOMETRIE_MAILLE<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">2</font>
+<font color="#a52a2a">363 </font>     AFF      <font color="#a52a2a"><b>=&gt;</b></font> FMED_GEOMETRIE_MAILLE_AFF
+<font color="#a52a2a">364 </font>  <font color="#a52a2a"><b>case</b></font> (MED_FACE)
+<font color="#a52a2a">365 </font>     type_geo <font color="#a52a2a"><b>=&gt;</b></font> typfac;
+<font color="#a52a2a">366 </font>     nb_geo   <font color="#a52a2a"><b>=</b></font> MED_NBR_GEOMETRIE_FACE<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">367 </font>     AFF      <font color="#a52a2a"><b>=&gt;</b></font>  FMED_GEOMETRIE_FACE_AFF
+<font color="#a52a2a">368 </font>  <font color="#a52a2a"><b>case</b></font>  (MED_ARETE)
+<font color="#a52a2a">369 </font>     type_geo <font color="#a52a2a"><b>=&gt;</b></font> typare
+<font color="#a52a2a">370 </font>     nb_geo   <font color="#a52a2a"><b>=</b></font> MED_NBR_GEOMETRIE_ARETE
+<font color="#a52a2a">371 </font>     AFF      <font color="#a52a2a"><b>=&gt;</b></font>  FMED_GEOMETRIE_ARETE_AFF
+<font color="#a52a2a">372 </font>  <font color="#a52a2a"><b>end select</b></font>
+<font color="#a52a2a">373 </font>
+<font color="#a52a2a">374 </font>  <font color="#a52a2a"><b>do</b></font> k<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,nb_geo
+<font color="#a52a2a">375 </font>
+<font color="#a52a2a">376 </font>     <font color="#0000ff">! ** Combien de (PDT,NOR) a lire **</font>
+<font color="#a52a2a">377 </font>     <font color="#a020f0">call</font> efnpdt(fid,nomcha,entite,type_geo(k),nbpdtnor,ret)
+<font color="#a52a2a">378 </font>     <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">379 </font>        <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Impossible de lire le nombre de pas de temps : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">380 </font>             <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,k,nomcha,entite,FMED_ENTITE_MAILLAGE_AFF(entite) <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">381 </font>             <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,type_geo(k),AFF(type_geo(k))
+<font color="#a52a2a">382 </font>        cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">383 </font>     <font color="#a52a2a"><b>end if</b></font>
+<font color="#a52a2a">384 </font>     <font color="#a52a2a"><b>if</b></font>(nbpdtnor <font color="#a52a2a"><b>&lt;</b></font> <font color="#ff00ff">1</font> ) <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">385 </font>
+<font color="#a52a2a">386 </font>     <font color="#a52a2a"><b>do</b></font> j<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,nbpdtnor
+<font color="#a52a2a">387 </font>
+<font color="#a52a2a">388 </font>
+<font color="#a52a2a">389 </font>        <font color="#a020f0">call</font> efpdti(fid, nomcha, entite, type_geo(k), <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">390 </font>             <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> j, ngauss, numdt, numo, dt_unit,  <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">391 </font>             <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> dt, maa_ass, local, nbrefmaa, ret )
+<font color="#a52a2a">392 </font>        <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">393 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a la demande d'information sur (pdt,nor) : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">394 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,nomcha,entite, type_geo(k), ngauss, numdt, numo, dt_unit <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">395 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,dt, maa_ass, local, nbrefmaa
+<font color="#a52a2a">396 </font>           cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">397 </font>        <font color="#a52a2a"><b>end if</b></font>
+<font color="#a52a2a">398 </font>
+<font color="#a52a2a">399 </font>        <font color="#a52a2a"><b>if</b></font> (numdt <font color="#a52a2a"><b>.eq.</b></font> MED_NOPDT) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">400 </font>           <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">'Pas de pas de temps'</font>
+<font color="#a52a2a">401 </font>        <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">402 </font>           <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I5,A,E20.8,A,A,A)'</font>) <font color="#ff00ff">'Pas de temps n° '</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">403 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  ,numdt,<font color="#ff00ff">' ('</font>, dt ,<font color="#ff00ff">') '</font>, <font color="#ff00ff">'et d''unite '</font>,<font color="#008b8b">TRIM</font>(dt_unit)
+<font color="#a52a2a">404 </font>        <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">405 </font>        <font color="#a52a2a"><b>if</b></font> (numo <font color="#a52a2a"><b>.eq.</b></font> MED_NONOR) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">406 </font>           <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>)     <font color="#ff00ff">'Pas de numero d''ordre'</font>
+<font color="#a52a2a">407 </font>        <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">408 </font>           <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I5)'</font>)  <font color="#ff00ff">'Numero d ordre            : '</font>, numo
+<font color="#a52a2a">409 </font>        <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">410 </font>        <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I5)'</font>) <font color="#ff00ff">'Nombre de points de gauss : '</font>,ngauss
+<font color="#a52a2a">411 </font>        <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,A)'</font>)  <font color="#ff00ff">'Maillage associe          : '</font>, <font color="#008b8b">TRIM</font>(maa_ass)
+<font color="#a52a2a">412 </font>
+<font color="#a52a2a">413 </font>        <font color="#0000ff">! ** Le maillage reference est-il porte par un autre fichier **</font>
+<font color="#a52a2a">414 </font>        <font color="#a52a2a"><b>if</b></font> ( <font color="#a52a2a"><b>.not.</b></font> local ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">415 </font>           <font color="#a020f0">call</font> efnvli(fid,maa_ass,nvl,ret)
+<font color="#a52a2a">416 </font>           <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">417 </font>              <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a la lecture de la taille du lien : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">418 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> , maa_ass, local, nvl
+<font color="#a52a2a">419 </font>              cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">420 </font>           <font color="#a52a2a"><b>end if</b></font>
+<font color="#a52a2a">421 </font>           <font color="#0000ff">!! allocate(lien(nvl),STAT=retmem)</font>
+<font color="#a52a2a">422 </font>           <font color="#a52a2a"><b>if</b></font> (retmem <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">423 </font>              <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a l'allocation mémoire de lien : &quot;</font>
+<font color="#a52a2a">424 </font>              <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">425 </font>           <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">426 </font>           lien <font color="#a52a2a"><b>=</b></font><font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">427 </font>           <font color="#a020f0">call</font> efliel(fid,lien,nvl,maa_ass,ret)
+<font color="#a52a2a">428 </font>           <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">429 </font>              <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du lien : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">430 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,maa_ass,lien
+<font color="#a52a2a">431 </font>              cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">432 </font>           <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">433 </font>              <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,A,A,A,A)'</font>) <font color="#ff00ff">'Le maillage |'</font>,<font color="#008b8b">TRIM</font>(maa_ass), <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">434 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> <font color="#ff00ff">'| est porte par un fichier distant |'</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">435 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> <font color="#008b8b">TRIM</font>(lien),<font color="#ff00ff">'|'</font>
+<font color="#a52a2a">436 </font>           <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">437 </font>           <font color="#0000ff">!! deallocate(lien)</font>
+<font color="#a52a2a">438 </font>        <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">439 </font>
+<font color="#a52a2a">440 </font>        <font color="#0000ff">! ** Combien de maillages lies aux (nomcha,ent,geo,numdt,numo)  **</font>
+<font color="#a52a2a">441 </font>        <font color="#0000ff">! ** Notons que cette information est egalement disponible ** </font>
+<font color="#a52a2a">442 </font>        <font color="#0000ff">! ** a partir de MEDpasdetempsInfo **</font>
+<font color="#a52a2a">443 </font>        <font color="#a020f0">call</font> efnref(fid,nomcha,entite,type_geo(k),numdt,numo,nref,ret)
+<font color="#a52a2a">444 </font>        <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">445 </font>           <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la demande du nombre de maillages references par le champ : &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">446 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> nomcha,numdt,numo
+<font color="#a52a2a">447 </font>           cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">448 </font>        <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">449 </font>
+<font color="#a52a2a">450 </font>        <font color="#a52a2a"><b>do</b></font> l<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,nbrefmaa
+<font color="#a52a2a">451 </font>
+<font color="#a52a2a">452 </font>           <font color="#a020f0">call</font> efrefi(fid,nomcha,entite,type_geo(k), <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">453 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> l,numdt, numo, maa_ass, local, ngauss, ret)
+<font color="#a52a2a">454 </font>           <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">455 </font>              <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la demande d'information sur le maillage utilise par le champ n° : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">456 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,nomcha,entite,type_geo(k), <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">457 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> l,numdt, numo, maa_ass
+<font color="#a52a2a">458 </font>              cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">459 </font>           <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">460 </font>
+<font color="#a52a2a">461 </font>           <font color="#0000ff">! ** Prend en compte le nbre de pt de gauss automatiquement **</font>
+<font color="#a52a2a">462 </font>           <font color="#a020f0">call</font> efnval(fid,nomcha,entite,type_geo(k),numdt,numo,maa_ass,USER_MODE,nval,cret)
+<font color="#a52a2a">463 </font>           <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">464 </font>              <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du nombre de valeurs du champ : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">465 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,nomcha,entite,type_geo(k), <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">466 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> numdt, numo, maa_ass
+<font color="#a52a2a">467 </font>              cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">468 </font>           <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">469 </font>           <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I5,A,I5,A,A,A,A,A,A,A,I5,A)'</font>) <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">470 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> <font color="#ff00ff">'Il y a '</font>,nval,<font color="#ff00ff">' valeurs en mode '</font>,USER_MODE, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">471 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> <font color="#ff00ff">' . Chaque entite '</font>,<font color="#008b8b">TRIM</font>(FMED_ENTITE_MAILLAGE_AFF(entite)), <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">472 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> <font color="#ff00ff">' de type geometrique '</font>,<font color="#008b8b">TRIM</font>(AFF(k)),<font color="#ff00ff">' associes au maillage |'</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">473 </font>                <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> <font color="#008b8b">TRIM</font>(maa_ass),<font color="#ff00ff">'| a '</font>,ngauss,<font color="#ff00ff">' pts de gauss '</font>
+<font color="#a52a2a">474 </font>
+<font color="#a52a2a">475 </font>           <font color="#0000ff">! ** Le maillage reference est-il porte par un autre fichier **</font>
+<font color="#a52a2a">476 </font>           <font color="#a52a2a"><b>if</b></font> ( <font color="#a52a2a"><b>.not.</b></font> local ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">477 </font>
+<font color="#a52a2a">478 </font>              <font color="#a020f0">call</font> efnvli(fid,maa_ass,nvl,ret)
+<font color="#a52a2a">479 </font>              <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">480 </font>                 <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a la lecture de la taille du lien : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">481 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> , maa_ass, local, nvl
+<font color="#a52a2a">482 </font>                 cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">483 </font>              <font color="#a52a2a"><b>end if</b></font>
+<font color="#a52a2a">484 </font>
+<font color="#a52a2a">485 </font>              <font color="#0000ff">!! allocate(lien(nvl),STAT=retmem)</font>
+<font color="#a52a2a">486 </font>              <font color="#a52a2a"><b>if</b></font> (retmem <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">487 </font>                 <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a l'allocation mémoire de comp et unit : &quot;</font>
+<font color="#a52a2a">488 </font>                 <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">489 </font>              <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">490 </font>
+<font color="#a52a2a">491 </font>              <font color="#a020f0">call</font> efliel(fid,lien,nvl,maa_ass,ret)
+<font color="#a52a2a">492 </font>              <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">493 </font>                 <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du lien : &quot;</font> <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">494 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> ,maa_ass,lien
+<font color="#a52a2a">495 </font>                 cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">496 </font>              <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">497 </font>                 <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,A,A,A,A)'</font>) <font color="#ff00ff">'Le maillage |'</font>,<font color="#008b8b">TRIM</font>(maa_ass), <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">498 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> <font color="#ff00ff">'| est porte par un fichier distant |'</font>,<font color="#008b8b">TRIM</font>(lien),<font color="#ff00ff">'|'</font>
+<font color="#a52a2a">499 </font>              <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">500 </font>              <font color="#0000ff">!! deallocate(lien)</font>
+<font color="#a52a2a">501 </font>           <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">502 </font>
+<font color="#a52a2a">503 </font>           <font color="#0000ff">! **Lecture des valeurs du champ **</font>
+<font color="#a52a2a">504 </font>           <font color="#a52a2a"><b>if</b></font> (typcha <font color="#a52a2a"><b>.eq.</b></font> MED_FLOAT64) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">505 </font>              <font color="#a52a2a"><b>allocate</b></font>(valr(ncomp<font color="#a52a2a"><b>*</b></font>nval),STAT<font color="#a52a2a"><b>=</b></font>retmem)
+<font color="#a52a2a">506 </font>
+<font color="#a52a2a">507 </font>              <font color="#a020f0">call</font> efchal(fid,maa_ass,nomcha,valr,stockage,MED_ALL,locname, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">508 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> pflname,USER_MODE,entite,type_geo(k),numdt,numo,ret)
+<font color="#a52a2a">509 </font>
+<font color="#a52a2a">510 </font>              <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">511 </font>                 <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du nombre de valeurs du champ : &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">512 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  maa_ass,nomcha,valr,stockage,MED_ALL,locname, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">513 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  pflname,USER_MODE,entite,type_geo(k),numdt,numo
+<font color="#a52a2a">514 </font>                 cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;
+<font color="#a52a2a">515 </font>              <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">516 </font>           <font color="#a52a2a"><b>else</b></font><span style="background-color: #ff0000"><font color="#ffffff"> </font></span>
+<font color="#a52a2a">517 </font>              <font color="#a52a2a"><b>allocate</b></font>(vale(ncomp<font color="#a52a2a"><b>*</b></font>nval),STAT<font color="#a52a2a"><b>=</b></font>retmem)
+<font color="#a52a2a">518 </font>
+<font color="#a52a2a">519 </font>              <font color="#a020f0">call</font> efchal(fid,maa_ass,nomcha,vale,stockage,MED_ALL,locname, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">520 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>  pflname,USER_MODE,entite,type_geo(k),numdt,numo,ret)
+<font color="#a52a2a">521 </font>              <font color="#a52a2a"><b>if</b></font> (ret<font color="#a52a2a"><b>.ne.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">522 </font>                 <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture des valeurs du champ : &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">523 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> maa_ass,nomcha,vale,stockage,MED_ALL,locname, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">524 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> pflname,USER_MODE,entite,type_geo(k),numdt,numo
+<font color="#a52a2a">525 </font>                 cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;
+<font color="#a52a2a">526 </font>              <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">527 </font>
+<font color="#a52a2a">528 </font>           <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">529 </font>
+<font color="#a52a2a">530 </font>           <font color="#a52a2a"><b>if</b></font> (ngauss <font color="#a52a2a"><b>.gt.</b></font> <font color="#ff00ff">1</font> ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">531 </font>              <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,A,A)'</font>) <font color="#ff00ff">&quot;- Modèle de localisation des &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">532 </font>                   <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> <font color="#ff00ff">&quot;points de Gauss de nom &quot;</font>, <font color="#008b8b">TRIM</font>(locname)
+<font color="#a52a2a">533 </font>           <font color="#a52a2a"><b>end if</b></font>
+<font color="#a52a2a">534 </font>
+<font color="#a52a2a">535 </font>           <font color="#a52a2a"><b>if</b></font> ( entite <font color="#a52a2a"><b>.eq.</b></font> MED_NOEUD_MAILLE ) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">536 </font>              ngroup <font color="#a52a2a"><b>=</b></font> <font color="#008b8b">MOD</font>(type_geo(k),<font color="#ff00ff">100</font>)
+<font color="#a52a2a">537 </font>           <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">538 </font>              ngroup <font color="#a52a2a"><b>=</b></font> ngauss
+<font color="#a52a2a">539 </font>           <font color="#a52a2a"><b>end if</b></font>
+<font color="#a52a2a">540 </font>
+<font color="#a52a2a">541 </font>           <font color="#a52a2a"><b>select case</b></font> (stockage)
+<font color="#a52a2a">542 </font>           <font color="#a52a2a"><b>case</b></font> (MED_FULL_INTERLACE)
+<font color="#a52a2a">543 </font>              <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">&quot;- Valeurs :&quot;</font>;  <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">544 </font>              <font color="#a52a2a"><b>do</b></font> m<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>,(nval<font color="#a52a2a"><b>/</b></font>ngroup<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">545 </font>                 <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#a52a2a"><b>*</b></font>) <font color="#ff00ff">&quot;|&quot;</font>
+<font color="#a52a2a">546 </font>                 <font color="#a52a2a"><b>do</b></font> n<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>,(ngroup<font color="#a52a2a"><b>*</b></font>ncomp<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">547 </font>                    <font color="#a52a2a"><b>if</b></font> (typcha <font color="#a52a2a"><b>.eq.</b></font> MED_FLOAT64) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">548 </font>                       <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(1X,E20.5,1X)'</font>) valr( m<font color="#a52a2a"><b>*</b></font>ngroup<font color="#a52a2a"><b>*</b></font>ncomp<font color="#a52a2a"><b>+</b></font>n <font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font> )
+<font color="#a52a2a">549 </font>                    <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">550 </font>                       <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(1X,I8,1X)'</font>) vale( m<font color="#a52a2a"><b>*</b></font>ngroup<font color="#a52a2a"><b>*</b></font>ncomp<font color="#a52a2a"><b>+</b></font>n <font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font> )
+<font color="#a52a2a">551 </font>                    <font color="#a52a2a"><b>end if</b></font>
+<font color="#a52a2a">552 </font>                 <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">553 </font>              <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">554 </font>           <font color="#a52a2a"><b>case</b></font> (MED_NO_INTERLACE)
+<font color="#a52a2a">555 </font>              <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">&quot;- Valeurs :&quot;</font>;  <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">556 </font>              <font color="#a52a2a"><b>do</b></font> m<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>,ncomp<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">557 </font>                 <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#a52a2a"><b>*</b></font>) <font color="#ff00ff">&quot;|&quot;</font>
+<font color="#a52a2a">558 </font>                 <font color="#a52a2a"><b>do</b></font> n<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>,nval<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>
+<font color="#a52a2a">559 </font>                    <font color="#a52a2a"><b>if</b></font> (typcha <font color="#a52a2a"><b>.eq.</b></font> MED_FLOAT64) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">560 </font>                       <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(1X,E20.5,1X)'</font>) valr(m<font color="#a52a2a"><b>*</b></font>nval<font color="#a52a2a"><b>+</b></font>n <font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">561 </font>                    <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">562 </font>                       <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(1X,I8,1X)'</font>) vale(m<font color="#a52a2a"><b>*</b></font>nval<font color="#a52a2a"><b>+</b></font>n <font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">563 </font>                    <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">564 </font>                 <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">565 </font>              <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">566 </font>           <font color="#a52a2a"><b>end select</b></font>
+<font color="#a52a2a">567 </font>
+<font color="#a52a2a">568 </font>           <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#a52a2a"><b>*</b></font>) <font color="#ff00ff">&quot;|&quot;</font>
+<font color="#a52a2a">569 </font>           <font color="#a52a2a"><b>if</b></font> (typcha <font color="#a52a2a"><b>.eq.</b></font> MED_FLOAT64) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">570 </font>              <font color="#a52a2a"><b>deallocate</b></font>(valr)
+<font color="#a52a2a">571 </font>           <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">572 </font>              <font color="#a52a2a"><b>deallocate</b></font>(vale)
+<font color="#a52a2a">573 </font>           <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">574 </font>
+<font color="#a52a2a">575 </font>           <font color="#0000ff">!* Profils</font>
+<font color="#a52a2a">576 </font>           <font color="#a52a2a"><b>if</b></font> (pflname <font color="#a52a2a"><b>.eq.</b></font> MED_NOPFL) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">577 </font>              <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">'Pas de profil'</font>
+<font color="#a52a2a">578 </font>           <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">579 </font>              <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,A)'</font>) <font color="#ff00ff">'Profil :'</font>,pflname
+<font color="#a52a2a">580 </font>              <font color="#a020f0">call</font> efnpfl(fid,pflname,pflsize,ret)
+<font color="#a52a2a">581 </font>              <font color="#a52a2a"><b>if</b></font> (ret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">582 </font>                 <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du nombre de valeurs du profil : &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">583 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> pflname,pflsize
+<font color="#a52a2a">584 </font>                 cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;<font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">585 </font>              <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">586 </font>              <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A,I5)'</font>) <font color="#ff00ff">'Taille du profil : '</font>,pflsize
+<font color="#a52a2a">587 </font>
+<font color="#a52a2a">588 </font>              <font color="#0000ff">! ** allocation memoire de pflval **</font>
+<font color="#a52a2a">589 </font>              <font color="#a52a2a"><b>allocate</b></font>(pflval(pflsize),STAT<font color="#a52a2a"><b>=</b></font>retmem)
+<font color="#a52a2a">590 </font>              <font color="#a52a2a"><b>if</b></font> (retmem <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">591 </font>                 <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>, <font color="#ff00ff">&quot;Erreur a l'allocation mémoire de pflsize : &quot;</font>
+<font color="#a52a2a">592 </font>                 <font color="#a020f0">call</font> efexit(<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+<font color="#a52a2a">593 </font>              <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">594 </font>
+<font color="#a52a2a">595 </font>              <font color="#a020f0">call</font> efpfll(fid,pflval,pflname,ret)
+<font color="#a52a2a">596 </font>              <font color="#a52a2a"><b>if</b></font> (cret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(I1)'</font>) cret
+<font color="#a52a2a">597 </font>              <font color="#a52a2a"><b>if</b></font> (ret <font color="#a52a2a"><b>.ne.</b></font> <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+<font color="#a52a2a">598 </font>                 <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;Erreur a la lecture du profil : &quot;</font>, <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span>
+<font color="#a52a2a">599 </font>                      <span style="background-color: #ffff00"><font color="#0000ff">&amp;</font></span> pflname,pflval
+<font color="#a52a2a">600 </font>                 cret <font color="#a52a2a"><b>=</b></font> <font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>;<font color="#a52a2a"><b>continue</b></font>
+<font color="#a52a2a">601 </font>              <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">602 </font>              <font color="#a52a2a"><b>write</b></font>(<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,A)'</font>) <font color="#ff00ff">'Valeurs du profil : '</font>
+<font color="#a52a2a">603 </font>              <font color="#a52a2a"><b>do</b></font> m<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,pflsize
+<font color="#a52a2a">604 </font>                 <font color="#a52a2a"><b>write</b></font> (<font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">'(5X,I6)'</font>) pflval(m)
+<font color="#a52a2a">605 </font>              <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">606 </font>
+<font color="#a52a2a">607 </font>              <font color="#a52a2a"><b>deallocate</b></font>(pflval)
+<font color="#a52a2a">608 </font>
+<font color="#a52a2a">609 </font>           <font color="#a52a2a"><b>endif</b></font>
+<font color="#a52a2a">610 </font>
+<font color="#a52a2a">611 </font>        <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">612 </font>
+<font color="#a52a2a">613 </font>     <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">614 </font>
+<font color="#a52a2a">615 </font>  <font color="#a52a2a"><b>enddo</b></font>
+<font color="#a52a2a">616 </font>
+<font color="#a52a2a">617 </font>  <font color="#a52a2a"><b>print</b></font> <font color="#a52a2a"><b>*</b></font>,<font color="#ff00ff">&quot;&quot;</font>
+<font color="#a52a2a">618 </font>  getFieldsOn<font color="#a52a2a"><b>=</b></font>ret
+<font color="#a52a2a">619 </font>
+<font color="#a52a2a">620 </font><font color="#a020f0">end function</font> getFieldsOn
 </pre>
 </body>
 </html>

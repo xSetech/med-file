@@ -285,7 +285,7 @@ MED dont le descripteur "fid" est passé en paramètre.
 
 <P>
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des coordonnées "coo" est un tableau à 1 dimension de taille égale à "n * mdim".
 <LI> Le mode de stockage du tableau "coo" en mémoire est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE.
 <LI> Le mode d'écriture est soit MED_ECRI, soit MED_REMP.
@@ -372,7 +372,7 @@ MED dont le descripteur "fid" est passé en paramètre.
 
 <P>
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des coordonnées "coo" est un tableau à 1 dimension de taille égale à "n * mdim" où "n" est le nombre de noeuds..
 <LI> Le mode de stockage du tableau "coo" en mémoire est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE, la routine renvoie les coordonnées en mémoire selon le mode souhaité.
 <LI> Le paramètre "numco" permet de sélectionner une coordonnée en particulier. Si on a 3 coordonnées, "numco" vaut entre 1 et 3. Si on veut lire toutes les coordonnées, affecter la constante MED_ALL à "numco". 
@@ -449,7 +449,7 @@ le descripteur "fid" est passé en paramètre.
 <H3> <A NAME="4.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau "nom" est un tableau à 1 dimension de taille égale à "n * MED_TAILLE_PNOM " (MED_TAILLE_PNOM = 8). 
 <LI> Le mode d'écriture est soit MED_ECRI, soit MED_REMP.
 <LI> La routine MEDnomEcr/efnome étant utilisable également pour les mailles/faces/arêtes, les paramètres
@@ -520,7 +520,7 @@ le descripteur "fid" est passé en paramètre.
 <H3> <A NAME="5.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau "nom" est un tableau à 1 dimension de taille égale à "n * MED_TAILLE_PNOM"
 (MED_TAILLE_PNOM = 8).
 <LI> La routine MEDnomLire/efnoml étant utilisable également pour les mailles/faces/arêtes, les paramètres
@@ -593,7 +593,7 @@ MED dont le descripteur "fid" est passé en paramètre.
 <H3> <A NAME="6.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des numéros "num" est un tableau à 1 dimension de taille égale à "n".
 <LI> Le mode d'écriture est soit MED_ECRI, soit MED_REMP.
 <LI> La routine MEDnumEcr/efnume étant utilisable également pour les mailles/faces/arêtes, les paramètres
@@ -662,7 +662,7 @@ Lecture des numéros des noeuds du maillage "maa" dans le fichier MED identifié p
 <H3> <A NAME="7.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau "num" est un tableau à 1 dimension de taille égale à "n".
 <LI> La routine MEDnumLire/efnuml étant utilisable également pour les mailles/faces/arêtes, les paramètres
 "typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
@@ -731,7 +731,7 @@ Ecriture des numéros des familles des noeuds d'un maillage
 <H3> <A NAME="8.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des numéros de familles "fam" est un tableau à 1 dimension de taille égale à "n".
 <LI> Le mode d'écriture est soit MED_ECRI, soit MED_REMP.
 <LI> La routine MEDfamEcr/effame étant utilisable également pour les mailles/faces/arêtes, les paramètres
@@ -800,7 +800,7 @@ Lecture des numéros des familles des noeuds d'un maillage
 <H3> <A NAME="9.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau "fam" est un tableau à 1 dimension de taille égale à "n".
 <LI> La routine MEDfamLire/effaml étant utilisable également pour les mailles/faces/arêtes, les paramètres
 "typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
@@ -869,7 +869,7 @@ par le descripteur "fid".
 <H3> <A NAME="10.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> La routine MEDnEntMaa/efnmaa étant utilisable également pour les mailles/faces/arêtes, les paramètres
 "quoi", "typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
 "quoi" égal à MED_COORD, "typent" égal à MED_NOEUD et les paramètres "typgeo" et "typcon" à 0.

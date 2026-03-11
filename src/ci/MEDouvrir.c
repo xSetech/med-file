@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -26,7 +26,7 @@
 #include <unistd.h>
 #endif
 
-/* Variable glaable qui gere le mode d'acces aux fichiers */
+/* Variable globale qui gere le mode d'acces aux fichiers */
 /* ATTENTION : si on ouvre plusieurs fichiers, il faut les
    ouvri tous avec le meme mode d'acces */
 med_mode_acces MED_MODE_ACCES;
@@ -48,43 +48,41 @@ MEDouvrir(char *nom, med_mode_acces mode_acces)
   switch(mode_acces)
     {
     case MED_LECTURE :
-      if (access(nom,F_OK))
+      if (access(nom,F_OK)) {
+
+	MESSAGE("Impossible d'accéder aux fichier :");
+	SSCRUTE(nom);
 	return -1;
-      else { 
-	if ((fid = _MEDfichierOuvrir(nom,mode_acces)) < 0)
-	  return -1;
-	MED_MODE_ACCES = MED_LECTURE;
+	
+      } else { 
+	if ((fid = _MEDfichierOuvrir(nom,mode_acces)) < 0)  return -1;
+	/*_MEDsetModeAcces(fid,MED_LECTURE);*/
       };
       break;
 
     case MED_LECTURE_ECRITURE : 
-      if (access(nom,F_OK))
-	{
-	  if ((fid = _MEDfichierCreer(nom)) < 0)
+      if (access(nom,F_OK)) {
+	  if ((fid = _MEDfichierCreer(nom,mode_acces)) < 0)
 	    return -1;
-	}
-      else 
+      } else 
 	if ((fid = _MEDfichierOuvrir(nom,mode_acces)) < 0)
 	  return -1;
-      MED_MODE_ACCES = MED_LECTURE_ECRITURE;
       break;
 
     case MED_LECTURE_AJOUT    :
       if (access(nom,F_OK))
 	{
-	  if ((fid = _MEDfichierCreer(nom)) < 0)
+	  if ((fid = _MEDfichierCreer(nom,mode_acces)) < 0)
 	    return -1;
 	}
       else 
 	if ((fid = _MEDfichierOuvrir(nom,mode_acces)) < 0)
 	  return -1;
-      MED_MODE_ACCES = MED_LECTURE_AJOUT;
       break;
       
     case MED_CREATION :
-      if ((fid = _MEDfichierCreer(nom)) < 0)
+      if ((fid = _MEDfichierCreer(nom,MED_LECTURE_ECRITURE)) < 0)
 	return -1;
-      MED_MODE_ACCES = MED_LECTURE_ECRITURE;
       break;
 
     default :

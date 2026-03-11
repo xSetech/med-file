@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -37,6 +37,12 @@ med_err _MEDdatasetStringEcrire(med_idt pere, char *nom, med_size *dimd, char *v
   med_idt datatype = 0;
   med_idt dataspace = 0;
   med_err ret;
+  med_mode_acces MED_MODE_ACCES;
+
+  if ( (MED_MODE_ACCES = _MEDmodeAcces(pere) ) == MED_UNDEF_MODE_ACCES ) {
+    MESSAGE("Impossible de déterminer le mode d'acces au fichier ");
+    return -1;
+  }
 
   if ((dataset = H5Dopen(pere,nom)) < 0)
     {

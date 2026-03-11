@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,16 +24,24 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 /* On prend en compte tous les types de mailles concernees
-   par les equivalences */
+ *    par les equivalences */
 #define MED_NBR_MAILLE_EQU 8
-
+ 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -70,14 +78,14 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a lecture des infos sur le 1er maillage"); 
     return -1;
   }
-  printf("Maillage de nom %s et de dimension %d \n",maa,mdim);
+  printf("Maillage de nom %s et de dimension "IFORMAT" \n",maa,mdim);
 
   /* Lecture du nombre d'equivalence */
   if ((nequ = MEDnEquiv(fid,maa)) < 0) {
     MESSAGE("Erreur a la lecture du nombre d'equivalence"); 
     return -1;
   }
-  printf("Nombre d'equivalences : %d \n",nequ);
+  printf("Nombre d'equivalences : "IFORMAT" \n",nequ);
 
   /* Lecture de toutes les equivalences du maillage */
   if (nequ > 0)
@@ -87,7 +95,7 @@ int main (int argc, char **argv)
       /* Lecture des infos sur l'equivalence */
       if (MEDequivInfo(fid,maa,i+1,equ,des) < 0) {
 	MESSAGE("Erreur a la lecture de l'equivalence d'indice");
-	ISCRUTE(i+1);
+	ISCRUTE_int(i+1);
 	return -1;
       }
       printf("Nom de l'equivalence: %s \n",equ);
@@ -100,7 +108,7 @@ int main (int argc, char **argv)
 	MESSAGE("Erreur a la lecture du nombre de correspondance sur les noeuds");
 	return -1;
       }
-      printf("Il y a %d correspondances sur les noeuds \n",ncor);
+      printf("Il y a "IFORMAT" correspondances sur les noeuds \n",ncor);
       if (ncor > 0) {
 	cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
 	if (MEDequivLire(fid,maa,equ,cor,ncor,MED_NOEUD,0) < 0) {
@@ -109,7 +117,7 @@ int main (int argc, char **argv)
 	}
 	if (ret == 0)
 	  for (j=0;j<ncor;j++)
-	    printf("Correspondance %d : %d et %d \n",j+1,*(cor+2*j),
+	    printf("Correspondance %d : "IFORMAT" et "IFORMAT" \n",j+1,*(cor+2*j),
 		   *(cor+2*j+1));
 	free(cor);
       }
@@ -120,22 +128,22 @@ int main (int argc, char **argv)
 
 	  if ((ncor = MEDnCorres(fid,maa,equ,MED_MAILLE,typmai[j])) < 0) {
 	    MESSAGE("Erreur a la lecture du nombre de correspondance sur les mailles : ");
-	    ISCRUTE(typmai[j]);
+	    ISCRUTE_int(typmai[j]);
 	    return -1;
 	  }
-	  printf("Il y a %d correspondances sur les mailles %d \n",ncor,
+	  printf("Il y a "IFORMAT" correspondances sur les mailles %d \n",ncor,
 		 typmai[j]);
 	  if (ncor > 0) {
 	    cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
 	    if (MEDequivLire(fid,maa,equ,cor,ncor,MED_MAILLE,
 			     typmai[j]) < 0) {
 	      MESSAGE("Erreur a la lecture des correspondances sur les mailles : ");
-	      ISCRUTE(typmai[j]);
+	      ISCRUTE_int(typmai[j]);
 	      ret = -1;
 	    }
 	    if (ret == 0)
 	      for (k=0;k<ncor;k++)
-		printf("Correspondance %d : %d et %d \n",k+1,*(cor+2*k),
+		printf("Correspondance %d : "IFORMAT" et "IFORMAT" \n",k+1,*(cor+2*k),
 		       *(cor+2*k+1));
 	    free(cor);
 	  }
@@ -146,22 +154,22 @@ int main (int argc, char **argv)
 	for (j=0;j<MED_NBR_GEOMETRIE_FACE+1;j++) {
 	  if ((ncor = MEDnCorres(fid,maa,equ,MED_FACE,typfac[j])) < 0) {
 	    MESSAGE("Erreur a la lecture du nombre de correspondance sur les faces : ");
-	    ISCRUTE(typfac[j]);
+	    ISCRUTE_int(typfac[j]);
 	    return -1;
 	  }
-	  printf("Il y a %d correspondances sur les faces %d \n",ncor,
+	  printf("Il y a %d correspondances sur les faces "IFORMAT" \n",ncor,
 		 typfac[j]);
 	  if (ncor > 0) {
 	    cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
 	    if (MEDequivLire(fid,maa,equ,cor,ncor,MED_FACE,
 			     typfac[j]) < 0) {
 	      MESSAGE("Erreur a la lecture des correspondances sur les faces : ");
-	      ISCRUTE(typfac[j]);
+	      ISCRUTE_int(typfac[j]);
 	      ret = -1;
 	    }
 	    if (ret == 0)  
 	      for (k=0;k<ncor;k++)
-		printf("Correspondance %d : %d et %d \n",k+1,*(cor+2*k),
+		printf("Correspondance %d : "IFORMAT" et "IFORMAT" \n",k+1,*(cor+2*k),
 		       *(cor+2*k+1));
 	    free(cor);
 	  }
@@ -172,22 +180,22 @@ int main (int argc, char **argv)
 	for (j=0;j<MED_NBR_GEOMETRIE_ARETE;j++) {
 	  if ((ncor = MEDnCorres(fid,maa,equ,MED_ARETE,typare[j])) < 0) {
 	    MESSAGE("Erreur a la lecture du nombre de correspondance sur les aretes : ");
-	    ISCRUTE(typare[j]);
+	    ISCRUTE_int(typare[j]);
 	    return -1;
 	  }
-	  printf("Il y a %d correspondances sur les aretes %d \n",ncor,
+	  printf("Il y a "IFORMAT" correspondances sur les aretes %d \n",ncor,
 		 typare[j]);
 	  if (ncor > 0) {
 	    cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
 	   if (MEDequivLire(fid,maa,equ,cor,ncor,MED_ARETE,
 			       typare[j]) < 0) {
 	     MESSAGE("Erreur a la lecture des correspondances sur les faces : ");
-	     ISCRUTE(typare[j]);
+	     ISCRUTE_int(typare[j]);
 	     ret = -1;
 	   }
 	   if (ret == 0)
 	     for (k=0;k<ncor;k++)
-	       printf("Correspondance %d : %d et %d \n",k+1,*(cor+2*k),
+	       printf("Correspondance %d : "IFORMAT" et "IFORMAT" \n",k+1,*(cor+2*k),
 		      *(cor+2*k+1));
 	   free(cor);
 	  }

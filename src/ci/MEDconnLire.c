@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -42,6 +42,9 @@ MEDconnLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_sw
   int dim,nnoe,ndes;
   int taille;  
   int i,j;
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
   
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -60,7 +63,7 @@ MEDconnLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_sw
    * On met a jour le nom du Data Group representant
    * le type des entites
    */
-   if ((ret = _MEDnomEntite(nom_ent,type_ent)) < 0)
+   if ((ret = _MEDnomEntite(nom_ent,_type_ent)) < 0)
      return -1;
    /*
     * Si le Data Group des entites n'existe pas => erreur
@@ -80,7 +83,7 @@ MEDconnLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_sw
     * Si le Data Set de la connectivite n'existe pas => erreur
     * Si oui => on le lit
     */
-   if ((ret=_MEDparametresGeometrie(type_ent,type_geo,&dim,&nnoe,&ndes))<0)
+   if ((ret=_MEDparametresGeometrie(_type_ent,type_geo,&dim,&nnoe,&ndes))<0)
      return -1;
 
    psize = psizetmp;
@@ -111,13 +114,13 @@ MEDconnLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_sw
 #if defined(HAVE_F77INT64)
    if ((ret = _MEDdatasetNumLire(geoid,nom_dataset,MED_INT64,
 				 mode_switch,(med_size)taille,MED_ALL,
-				 psize,MED_COMPACT,pfltab,MED_NOPG,
+				 psize,MED_COMPACT,MED_PFL_NON_COMPACT,pfltab,MED_NOPG,0,
 				 (unsigned char*) connectivite)) < 0)
      return -1;
 #else
    if ((ret = _MEDdatasetNumLire(geoid,nom_dataset,MED_INT32,
 				 mode_switch,(med_size) taille,MED_ALL,
-				 psize,MED_COMPACT,pfltab,MED_NOPG,
+				 psize,MED_COMPACT,MED_PFL_NON_COMPACT,pfltab,MED_NOPG,0,
 				 (unsigned char*) connectivite)) < 0)
      return -1;
 #endif 

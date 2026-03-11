@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -26,10 +26,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <string.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_idt fid;
   /* la dimension du maillage */
@@ -49,7 +59,7 @@ int main (int argc, char **argv)
   char unit2[2*MED_TAILLE_PNOM+1] = "cm              cm              ";
 
   /* Creation du fichier test27.med */
-  fid = MEDouvrir("test27.med",MED_CREATION);
+  fid = MEDouvrir("test27.med",MODE_ACCES);
   if (fid < 0) {
     MESSAGE("Erreur a la creation du fichier test27.med");
     return -1;

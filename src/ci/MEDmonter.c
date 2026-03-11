@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -34,6 +34,7 @@ MEDmonter(med_idt fid, const char *acces,med_type_donnee type)
   med_idt root,id, did;
   char chemin[MED_TAILLE_NOM+1];
   char acces_montage[2*MED_TAILLE_NOM+1];
+  med_mode_acces MED_MODE_ACCES;
 
   /*
    * On inhibe le gestionnaire d'erreur HDF
@@ -46,6 +47,11 @@ MEDmonter(med_idt fid, const char *acces,med_type_donnee type)
    */
   if (access(acces,F_OK))
     return -1;
+
+  if ( (MED_MODE_ACCES = _MEDmodeAcces(fid) ) == MED_UNDEF_MODE_ACCES ) {
+    MESSAGE("Impossible de déterminer le mode d'acces au fichier ");
+    return -1;
+  }
 
   /*
    * On ouvre le fichier "acces" selon le mode d'acces MED_MODE_ACCES

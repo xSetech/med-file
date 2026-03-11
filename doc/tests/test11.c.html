@@ -1,378 +1,516 @@
 <html>
 <head>
-<title>~/DOC_MEDV2.2.0_REDACTION/tests/test11.c.html</title>
-<meta name="Generator" content="Vim/6.2">
+<title>/misc/View_Dev_V2.3/med.src/med/tests/c/test11.c.html</title>
+<meta name="Generator" content="Vim/7.0">
+<meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
 </head>
 <body bgcolor="#ffffff" text="#000000">
 <pre>
-<font color="#0000f8">/*</font><font color="#0000f8">************************************************************************</font>
-<font color="#0000f8">* COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
-<font color="#0000f8">* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
-<font color="#0000f8">* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
-<font color="#0000f8">* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
-<font color="#0000f8">* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
-<font color="#0000f8">*  </font>
-<font color="#0000f8">* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
-<font color="#0000f8">* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
-<font color="#0000f8">* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
-<font color="#0000f8">* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
-<font color="#0000f8">*</font>
-<font color="#0000f8">* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
-<font color="#0000f8">* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
-<font color="#0000f8">* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
-<font color="#0000f8">*</font>
-<font color="#0000f8">************************************************************************</font><font color="#0000f8">*/</font>
-
-<font color="#0000f8">/*</font><font color="#0000f8">*****************************************************************************</font>
-<font color="#0000f8"> * - Nom du fichier : test11.c</font>
-<font color="#0000f8"> *</font>
-<font color="#0000f8"> * - Description : lecture de champs de resultats MED </font>
-<font color="#0000f8"> *</font>
-<font color="#0000f8"> ****************************************************************************</font><font color="#0000f8">*/</font>
-
-<font color="#a020f0">#include </font><font color="#f800f8">&lt;med.h&gt;</font>
-<font color="#a020f0">#include </font><font color="#f800f8">&lt;med_utils.h&gt;</font>
-<font color="#a020f0">#include </font><font color="#f800f8">&lt;stdio.h&gt;</font>
-<font color="#a020f0">#include </font><font color="#f800f8">&lt;string.h&gt;</font>
-<font color="#a020f0">#include </font><font color="#f800f8">&lt;stdlib.h&gt;</font>
-
-<font color="#a020f0">#define USER_INTERLACE MED_FULL_INTERLACE</font>
-
-
-med_err getFieldsOn(med_idt fid, <font color="#288850"><b>char</b></font> * nomcha, med_type_champ typcha, med_int ncomp,
-                    med_entite_maillage entite, med_mode_switch stockage);
-
-<font color="#288850"><b>int</b></font> main (<font color="#288850"><b>int</b></font> argc, <font color="#288850"><b>char</b></font> **argv)
-{
-  med_err ret,lret;
-  med_idt fid;
-  <font color="#288850"><b>char</b></font> * fichier;
-  <font color="#288850"><b>char</b></font> maa[MED_TAILLE_NOM+<font color="#f800f8">1</font>];
-  <font color="#288850"><b>char</b></font> desc[MED_TAILLE_DESC+<font color="#f800f8">1</font>];
-  <font color="#288850"><b>char</b></font> pflname[MED_TAILLE_NOM+<font color="#f800f8">1</font>],nomlien[MED_TAILLE_NOM+<font color="#f800f8">1</font>];
-  <font color="#288850"><b>char</b></font> * lien = <font color="#f800f8">NULL</font>;
-  <font color="#288850"><b>char</b></font> *comp, *unit;
-  <font color="#288850"><b>char</b></font> nomcha  [MED_TAILLE_NOM+<font color="#f800f8">1</font>];
-  med_int mdim,ncomp,ncha,npro,nln,pflsize,*pflval,nval;
-  med_type_champ typcha;
-  med_maillage type;
-  <font color="#288850"><b>int</b></font> i,j;
-
-  <font color="#a02828"><b>if</b></font> (argc != <font color="#f800f8">2</font>) {
-    MESSAGE(<font color="#f800f8">&quot;Aucun nom de fichier précisé, fichier test10.med utilisé &quot;</font>);
-    fichier = <font color="#f800f8">&quot;test10.med&quot;</font>;
-  } <font color="#a02828"><b>else</b></font> {
-    fichier = argv[<font color="#f800f8">1</font>];
-  };
-
-
-  <font color="#0000f8">/*</font><font color="#0000f8"> Ouverture du fichier med </font><font color="#0000f8">*/</font>
-  <font color="#a02828"><b>if</b></font> ((fid = MEDouvrir(fichier,MED_LECTURE)) &lt; <font color="#f800f8">0</font>){
-    MESSAGE(<font color="#f800f8">&quot;Erreur à l'ouverture du fichier : &quot;</font>);SSCRUTE(fichier);
-    <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-  }
-
-  ret = <font color="#f800f8">0</font>;
-
-  <font color="#0000f8">/*</font><font color="#0000f8"> infos sur le premier maillage </font><font color="#0000f8">*/</font>
-  <font color="#a02828"><b>if</b></font> ( (ret = MEDmaaInfo(fid,<font color="#f800f8">1</font>,maa,&amp;mdim,&amp;type,desc)) &lt;<font color="#f800f8">0</font> ) {
-    MESSAGE(<font color="#f800f8">&quot;Erreur à l'ouverture du fichier : &quot;</font>);
-    <font color="#a02828"><b>return</b></font> ret;
-  }
-
-  printf(<font color="#f800f8">&quot;Maillage de nom </font><font color="#6858c8">%s</font><font color="#f800f8"> et de dimension </font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,maa,mdim);
-
-  <font color="#0000f8">/*</font><font color="#0000f8"> combien de champs dans le fichier </font><font color="#0000f8">*/</font>
-  <font color="#a02828"><b>if</b></font> ((ncha = MEDnChamp(fid,<font color="#f800f8">0</font>)) &lt; <font color="#f800f8">0</font>) {
-    MESSAGE(<font color="#f800f8">&quot;Impossible de lire le nombre de champs : &quot;</font>);ISCRUTE(ncha);
-    <font color="#a02828"><b>return</b></font> ncha;
-  }
-
-  printf(<font color="#f800f8">&quot;Nombre de champs : |</font><font color="#6858c8">%d</font><font color="#f800f8">| </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,ncha);
-
-  <font color="#0000f8">/*</font><font color="#0000f8"> lecture de tous les champs  </font><font color="#0000f8">*/</font>
-  <font color="#a02828"><b>for</b></font> (i =<font color="#f800f8">0</font>;i&lt;ncha;i++) {
-    lret = <font color="#f800f8">0</font>;
-    printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\n</font><font color="#f800f8">Champ numero : |</font><font color="#6858c8">%d</font><font color="#f800f8">| </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,i+<font color="#f800f8">1</font>);
-
-    <font color="#0000f8">/*</font><font color="#0000f8"> Lecture du nombre de composantes </font><font color="#0000f8">*/</font>
-    <font color="#a02828"><b>if</b></font> ((ncomp = MEDnChamp(fid,i+<font color="#f800f8">1</font>)) &lt; <font color="#f800f8">0</font>) {
-      MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture du nombre de composantes : &quot;</font>); ISCRUTE(ncomp);
-      ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;
-    }
-
-    <font color="#0000f8">/*</font><font color="#0000f8"> Lecture du type du champ, des noms des composantes et du nom de l'unité</font><font color="#0000f8">*/</font>
-    comp = (<font color="#288850"><b>char</b></font>*) malloc(ncomp*MED_TAILLE_PNOM+<font color="#f800f8">1</font>);
-    EXIT_IF(comp == <font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>);
-    unit = (<font color="#288850"><b>char</b></font>*) malloc(ncomp*MED_TAILLE_PNOM+<font color="#f800f8">1</font>);
-    EXIT_IF(unit == <font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>);
-
-    <font color="#a02828"><b>if</b></font> ( MEDchampInfo(fid,i+<font color="#f800f8">1</font>,nomcha,&amp;typcha,comp,unit,ncomp) &lt; <font color="#f800f8">0</font> ) {
-      MESSAGE(<font color="#f800f8">&quot;Erreur à la demande d'information sur les champs : &quot;</font>);
-      ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;
-    }
-
-    printf(<font color="#f800f8">&quot;Nom du champ : |</font><font color="#6858c8">%s</font><font color="#f800f8">| de type |</font><font color="#6858c8">%d</font><font color="#f800f8">|</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,nomcha,typcha);
-    printf(<font color="#f800f8">&quot;Nom des composantes : |</font><font color="#6858c8">%s</font><font color="#f800f8">|</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,comp);
-    printf(<font color="#f800f8">&quot;Unites des composantes : |</font><font color="#6858c8">%s</font><font color="#f800f8">| </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,unit);
-
-    free(comp);
-    free(unit);
-
-
-    lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_NOEUD,USER_INTERLACE );
-
-    <font color="#a02828"><b>if</b></font> (lret == <font color="#f800f8">0</font>) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_MAILLE, USER_INTERLACE );
-    <font color="#a02828"><b>else</b></font> { MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture des champs aux noeuds &quot;</font>); ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;}
-
-    <font color="#a02828"><b>if</b></font> (lret == <font color="#f800f8">0</font>) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_FACE,USER_INTERLACE);
-    <font color="#a02828"><b>else</b></font> { MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture des champs aux mailles &quot;</font>); ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;}
-
-    <font color="#a02828"><b>if</b></font> (lret == <font color="#f800f8">0</font>) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_ARETE,USER_INTERLACE);
-    <font color="#a02828"><b>else</b></font> {MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture des champs aux faces &quot;</font>); ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;}
-
-    <font color="#a02828"><b>if</b></font>  (lret != <font color="#f800f8">0</font>) {MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture des champs aux aretes &quot;</font>); ret = -<font color="#f800f8">1</font>;};
-  }
-
-
-  <font color="#0000f8">/*</font><font color="#0000f8"> Interrogation des profils </font><font color="#0000f8">*/</font>
-  npro = MEDnProfil(fid);
-
-  printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\n</font><font color="#f800f8">Nombre de profils stockés : </font><font color="#6858c8">%i</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,npro);
-  <font color="#a02828"><b>for</b></font> (i=<font color="#f800f8">1</font> ; i &lt;= npro ; i++ ) {
-    <font color="#a02828"><b>if</b></font> ( MEDprofilInfo(fid, i, pflname, &amp;nval) &lt; <font color="#f800f8">0</font>)  {
-      MESSAGE(<font color="#f800f8">&quot;Erreur à la demande d'information sur le profil n° : &quot;</font>); ISCRUTE(i);
-      ret = -<font color="#f800f8">1</font>;<font color="#a02828"><b>continue</b></font>;
-    }
-    printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">- Profil n°</font><font color="#6858c8">%i</font><font color="#f800f8"> de nom |</font><font color="#6858c8">%s</font><font color="#f800f8">| et de taille </font><font color="#6858c8">%i</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,i,pflname,nval);
-    pflval = (med_int*) malloc(<font color="#a02828"><b>sizeof</b></font>(med_int)*nval);
-    <font color="#a02828"><b>if</b></font> ( MEDprofilLire(fid, pflval, pflname) &lt; <font color="#f800f8">0</font>) {
-      MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture des valeurs du profil : &quot;</font>);
-      SSCRUTE(pflname);
-      ret = -<font color="#f800f8">1</font>;<font color="#a02828"><b>continue</b></font>;
-    }
-    <font color="#a02828"><b>for</b></font> (j=<font color="#f800f8">0</font>;j&lt;nval;j++) printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t\t</font><font color="#6858c8">%i</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,*(pflval+j));
-    free(pflval);
-  }
-
-  <font color="#0000f8">/*</font><font color="#0000f8"> Interrogation des liens </font><font color="#0000f8">*/</font>
-  nln = MEDnLien(fid);
-
-  printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\n</font><font color="#f800f8">Nombre de liens stockés : </font><font color="#6858c8">%i</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,nln);
-  <font color="#a02828"><b>for</b></font> (i=<font color="#f800f8">1</font> ; i &lt;= nln ; i++ ) {
-    <font color="#a02828"><b>if</b></font> ( MEDlienInfo(fid, i, nomlien, &amp;nval) &lt; <font color="#f800f8">0</font>)  {
-      MESSAGE(<font color="#f800f8">&quot;Erreur à la demande d'information sur le lien n° : &quot;</font>); ISCRUTE(i);
-      ret = -<font color="#f800f8">1</font>;<font color="#a02828"><b>continue</b></font>;
-    }
-    printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">- Lien n°</font><font color="#6858c8">%i</font><font color="#f800f8"> de nom |</font><font color="#6858c8">%s</font><font color="#f800f8">| et de taille </font><font color="#6858c8">%i</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,i,nomlien,nval);
-
-    lien = malloc(nval*<font color="#a02828"><b>sizeof</b></font>(<font color="#288850"><b>char</b></font>));
-    EXIT_IF(lien == <font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>);
-
-    <font color="#a02828"><b>if</b></font> ( MEDlienLire(fid, lien, nomlien) &lt; <font color="#f800f8">0</font> )  {
-      MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture du lien : &quot;</font>);
-      SSCRUTE(nomlien);SSCRUTE(lien);
-      ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;
-    }
-    printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t\t</font><font color="#f800f8">|</font><font color="#6858c8">%s</font><font color="#f800f8">|</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,lien);
-    free(lien);
-  }
-
-
-  <font color="#0000f8">/*</font><font color="#0000f8"> fermeture du fichier </font><font color="#0000f8">*/</font>
-  <font color="#a02828"><b>if</b></font> ( MEDfermer(fid) &lt; <font color="#f800f8">0</font>) <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
-
-  <font color="#a02828"><b>return</b></font> ret;
-}
-
-med_err getFieldsOn(med_idt fid, <font color="#288850"><b>char</b></font> * nomcha, med_type_champ typcha, med_int ncomp,
-                    med_entite_maillage entite, med_mode_switch stockage) {
-
-  <font color="#288850"><b>int</b></font> j,k,l,m,nb_geo;
-  med_int nbpdtnor,pflsize,*pflval,ngauss,*vale,nval;
-  med_int numdt,numo,lnsize,nbrefmaa;
-  med_float *valr,dt;
-  med_err ret=<font color="#f800f8">0</font>;
-  med_booleen local;
-  <font color="#288850"><b>char</b></font> pflname [MED_TAILLE_NOM+<font color="#f800f8">1</font>];
-  <font color="#288850"><b>char</b></font> locname [MED_TAILLE_NOM+<font color="#f800f8">1</font>];
-  <font color="#288850"><b>char</b></font> * lien = <font color="#f800f8">NULL</font>;
-  <font color="#288850"><b>char</b></font> maa_ass [MED_TAILLE_NOM+<font color="#f800f8">1</font>];
-  <font color="#288850"><b>char</b></font> dt_unit [MED_TAILLE_PNOM+<font color="#f800f8">1</font>]=<font color="#f800f8">&quot;&quot;</font>;
-
-  med_geometrie_element * type_geo;
-  med_geometrie_element typ_noeud[<font color="#f800f8">1</font>] = { (med_geometrie_element) <font color="#f800f8">0</font> };
-  med_geometrie_element typmai[MED_NBR_GEOMETRIE_MAILLE+<font color="#f800f8">2</font>] = {MED_POINT1,MED_SEG2,
-                                                              MED_SEG3,MED_TRIA3,
-                                                              MED_TRIA6,MED_QUAD4,
-                                                              MED_QUAD8,MED_TETRA4,
-                                                              MED_TETRA10,MED_HEXA8,
-                                                              MED_HEXA20,MED_PENTA6,
-                                                              MED_PENTA15,MED_PYRA5,
-                                                              MED_PYRA13,
-                                                              MED_POLYGONE,
-                                                              MED_POLYEDRE};
-  med_geometrie_element typfac[MED_NBR_GEOMETRIE_FACE+<font color="#f800f8">1</font>] = {MED_TRIA3,MED_TRIA6,
-                                                            MED_QUAD4,MED_QUAD8,
-                                                            MED_POLYGONE};
-  med_geometrie_element typare[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};
-
-  <font color="#a02828"><b>switch</b></font> (entite) {
-  <font color="#a02828"><b>case</b></font> MED_NOEUD :
-    type_geo = typ_noeud;
-    nb_geo   = <font color="#f800f8">1</font>;
-    <font color="#a02828"><b>break</b></font>;
-  <font color="#a02828"><b>case</b></font>  MED_MAILLE :
-    type_geo = typmai;
-    nb_geo   = MED_NBR_GEOMETRIE_MAILLE+<font color="#f800f8">2</font>;
-    <font color="#a02828"><b>break</b></font>;
-  <font color="#a02828"><b>case</b></font>  MED_FACE :
-    type_geo = typfac;
-    nb_geo   = MED_NBR_GEOMETRIE_FACE+<font color="#f800f8">1</font>;
-    <font color="#a02828"><b>break</b></font>;
-  <font color="#a02828"><b>case</b></font>  MED_ARETE :
-    type_geo = typare;
-    nb_geo   = MED_NBR_GEOMETRIE_ARETE;
-    <font color="#a02828"><b>break</b></font>;
-  }
-
-
-  <font color="#a02828"><b>for</b></font> (k=<font color="#f800f8">0</font>;k&lt;nb_geo;k++) {
-
-    <font color="#0000f8">/*</font><font color="#0000f8"> Combien de (PDT,NOR) a lire </font><font color="#0000f8">*/</font>
-    nbpdtnor = MEDnPasdetemps(fid,nomcha,entite,type_geo[k]);
-    <font color="#a02828"><b>if</b></font> (nbpdtnor &lt; <font color="#f800f8">1</font> ) <font color="#a02828"><b>continue</b></font>;
-
-    <font color="#a02828"><b>for</b></font> (j=<font color="#f800f8">0</font>;j&lt;nbpdtnor;j++) {
-
-      <font color="#a02828"><b>if</b></font> ( MEDpasdetempsInfo(fid,nomcha,entite,type_geo[k],
-                              j+<font color="#f800f8">1</font>, &amp;ngauss, &amp;numdt, &amp;numo, dt_unit,
-                             &amp;dt, maa_ass, &amp;local, &amp;nbrefmaa) &lt;<font color="#f800f8">0</font>) {
-        MESSAGE(<font color="#f800f8">&quot;Erreur à la demande d'information sur (pdt,nor) : &quot;</font>);
-        ISCRUTE(numdt); ISCRUTE(numo);
-        ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;
-      };
-
-      printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\n\t</font><font color="#f800f8">Pas de Temps n° |</font><font color="#6858c8">%4i</font><font color="#f800f8">| (</font><font color="#6858c8">%f</font><font color="#f800f8">), N°d'ordre |</font><font color="#6858c8">%4i</font><font color="#f800f8">|, avec |</font><font color="#6858c8">%i</font><font color="#f800f8">| pts de gauss.</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,
-             numdt,dt,numo,ngauss);
-
-      printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">Le maillage par défaut est : |</font><font color="#6858c8">%s</font><font color="#f800f8">|, sur un total de : |</font><font color="#6858c8">%i</font><font color="#f800f8">| maillages associés</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,
-             maa_ass, nbrefmaa);
-
-      <font color="#0000f8">/*</font><font color="#0000f8"> Le maillage référencé est-il porté par un autre fichier </font><font color="#0000f8">*/</font>
-      <font color="#a02828"><b>if</b></font> ( !local ) {
-
-        <font color="#a02828"><b>if</b></font> ( (lnsize=MEDnValLien(fid,maa_ass) ) &lt; <font color="#f800f8">0</font> )  {
-          MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture de la taille du lien : &quot;</font>);
-          SSCRUTE(maa_ass);
-          ret = -<font color="#f800f8">1</font>;
-        } <font color="#a02828"><b>else</b></font> {
-
-          lien = malloc(lnsize*<font color="#a02828"><b>sizeof</b></font>(<font color="#288850"><b>char</b></font>));
-          EXIT_IF(lien == <font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>);
-
-          <font color="#a02828"><b>if</b></font> ( MEDlienLire(fid, lien, maa_ass) &lt; <font color="#f800f8">0</font> )  {
-            MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture du lien : &quot;</font>);
-            SSCRUTE(maa_ass);SSCRUTE(lien);
-            ret = -<font color="#f800f8">1</font>;
-          } <font color="#a02828"><b>else</b></font> {
-            printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">Le maillage |</font><font color="#6858c8">%s</font><font color="#f800f8">| est porté par un fichier distant |</font><font color="#6858c8">%s</font><font color="#f800f8">|</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,maa_ass,lien);
-          }
-          free(lien);
-        }
-      }
-
-      <font color="#0000f8">/*</font><font color="#0000f8"> Combien de maillages liés aux (nomcha,ent,geo,numdt,numo)  </font><font color="#0000f8">*/</font>
-      <font color="#0000f8">/*</font><font color="#0000f8"> Notons que cette information est également disponible à partir de MEDpasdetempsInfo </font><font color="#0000f8">*/</font>
-      <font color="#a02828"><b>if</b></font> ( (nbrefmaa = MEDnChampRef(fid,nomcha,entite,type_geo[k],numdt,numo) ) &lt; <font color="#f800f8">0</font> ) {
-        MESSAGE(<font color="#f800f8">&quot;Erreur à la demande du nombre de maillages référencés par le champ : &quot;</font>);
-        SSCRUTE(nomcha); ISCRUTE(numdt); ISCRUTE(numo);
-        ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;
-      };
-
-      <font color="#a02828"><b>for</b></font> (l=<font color="#f800f8">0</font>;l&lt;nbrefmaa;l++) {
-
-        <font color="#a02828"><b>if</b></font> ( MEDchampRefInfo(fid,nomcha,entite,type_geo[k],
-                             l+<font color="#f800f8">1</font>,numdt, numo, maa_ass, &amp;local, &amp;ngauss) &lt;<font color="#f800f8">0</font> ) {
-          MESSAGE(<font color="#f800f8">&quot;Erreur à la demande d'information sur le maillage utilisé par le champ n° : &quot;</font>);
-          ISCRUTE(l+<font color="#f800f8">1</font>);
-          ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;
-        };
-
-        <font color="#0000f8">/*</font><font color="#0000f8">prend en compte le nbre de pt de gauss automatiquement </font><font color="#0000f8">*/</font>
-        <font color="#a02828"><b>if</b></font> ((nval = MEDnVal(fid,nomcha,entite,type_geo[k],numdt,numo,maa_ass)) &lt;= <font color="#f800f8">0</font>)   {
-          MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture du nombre de valeurs du champ : &quot;</font>);
-          SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
-          ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;
-        };
-
-
-        printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">- Il y a </font><font color="#6858c8">%d</font><font color="#f800f8"> valeurs (</font><font color="#6858c8">%s</font><font color="#f800f8">) avec |</font><font color="#6858c8">%i</font><font color="#f800f8">| pts de gauss </font><font color="#6858c8">\</font>
-<font color="#f800f8">sur les mailles de type </font><font color="#6858c8">%d</font><font color="#f800f8"> associés au maillage |</font><font color="#6858c8">%s</font><font color="#f800f8">|</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,
-               nval,dt_unit,ngauss,type_geo[k],maa_ass);
-
-
-        <font color="#0000f8">/*</font><font color="#0000f8">Lecture des valeurs du champ </font><font color="#0000f8">*/</font>
-        <font color="#a02828"><b>if</b></font> (typcha == MED_FLOAT64) {
-
-          valr = (med_float*) calloc(ncomp*nval,<font color="#a02828"><b>sizeof</b></font>(med_float));
-          EXIT_IF(valr == <font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>);
-          <font color="#a02828"><b>if</b></font> ( MEDchampLire(fid,maa_ass,nomcha,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr,stockage,MED_ALL,locname,
-                            pflname,entite,type_geo[k],numdt,numo) &lt; <font color="#f800f8">0</font> ) {
-            MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture du nombre de valeurs du champ : &quot;</font>);
-            SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
-            ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
-            ret = -<font color="#f800f8">1</font>;
-          };
-          <font color="#a02828"><b>for</b></font> (m=<font color="#f800f8">0</font>;m&lt;nval*ncomp;m++) printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">- Valeurs : </font><font color="#6858c8">%f</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,*(valr+m));
-          free(valr);
-
-        } <font color="#a02828"><b>else</b></font> {
-
-          vale = (med_int*) calloc(ncomp*nval,<font color="#a02828"><b>sizeof</b></font>(med_int));
-          EXIT_IF(vale == <font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>);
-          <font color="#a02828"><b>if</b></font> ( MEDchampLire(fid,maa_ass,nomcha,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)vale,MED_FULL_INTERLACE,MED_ALL,locname,
-                            pflname,entite,type_geo[k],numdt,numo) &lt; <font color="#f800f8">0</font> ) {
-            MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture des valeurs du champ : &quot;</font>);
-            SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
-            ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
-            ret = -<font color="#f800f8">1</font>;
-          };
-          <font color="#a02828"><b>for</b></font> (m=<font color="#f800f8">0</font>;m&lt;nval*ncomp;m++) printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">- Valeurs : </font><font color="#6858c8">%i</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,*(vale+m));
-          free(vale);
-        }
-
-        <font color="#0000f8">/*</font><font color="#0000f8">Lecture du profil associé </font><font color="#0000f8">*/</font>
-        <font color="#a02828"><b>if</b></font> (strcmp(pflname,MED_NOPFL) == <font color="#f800f8">0</font> )
-          printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">- Profil : MED_NOPFL</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
-        <font color="#a02828"><b>else</b></font> {
-
-          <font color="#a02828"><b>if</b></font> ( (pflsize = MEDnValProfil(fid,pflname)) &lt;<font color="#f800f8">0</font> )  {
-            MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture du nombre de valeurs du profil : &quot;</font>);
-            SSCRUTE(pflname);
-            ret = -<font color="#f800f8">1</font>; <font color="#a02828"><b>continue</b></font>;
-          }
-
-          printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#f800f8">- Profil : |</font><font color="#6858c8">%s</font><font color="#f800f8">| de taille |</font><font color="#6858c8">%i</font><font color="#f800f8">|</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,pflname,pflsize);
-
-          pflval = (med_int*) malloc(<font color="#a02828"><b>sizeof</b></font>(med_int)*pflsize);
-          EXIT_IF(pflval == <font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>,<font color="#f800f8">NULL</font>);
-          <font color="#a02828"><b>if</b></font> ( MEDprofilLire(fid,pflval,pflname) &lt;<font color="#f800f8">0</font>) {
-            MESSAGE(<font color="#f800f8">&quot;Erreur à la lecture des valeurs du profil : &quot;</font>);
-            SSCRUTE(pflname);
-            ret = -<font color="#f800f8">1</font>;
-          }
-          <font color="#a02828"><b>for</b></font> (m=<font color="#f800f8">0</font>;m&lt;pflsize;m++) printf(<font color="#f800f8">&quot;</font><font color="#6858c8">\t</font><font color="#6858c8">%i</font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,*(pflval+m));
-          free(pflval);
-
-        }
-
-      }
-    }
-  } <font color="#0000f8">/*</font><font color="#0000f8"> fin for sur les mailles</font><font color="#0000f8">*/</font>
-
-  <font color="#a02828"><b>return</b></font> ret;
-}
+<font color="#a52a2a">  1 </font><font color="#0000ff">/*</font><font color="#0000ff">************************************************************************</font>
+<font color="#a52a2a">  2 </font><font color="#0000ff"> * COPYRIGHT (C) 1999 - 2007  EDF R&amp;D, CEA/DEN</font>
+<font color="#a52a2a">  3 </font><font color="#0000ff"> * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a52a2a">  4 </font><font color="#0000ff"> * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a52a2a">  5 </font><font color="#0000ff"> * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a52a2a">  6 </font><font color="#0000ff"> * EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a52a2a">  7 </font><font color="#0000ff"> *  </font>
+<font color="#a52a2a">  8 </font><font color="#0000ff"> * THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a52a2a">  9 </font><font color="#0000ff"> * WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a52a2a"> 10 </font><font color="#0000ff"> * MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a52a2a"> 11 </font><font color="#0000ff"> * LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a52a2a"> 12 </font><font color="#0000ff"> *</font>
+<font color="#a52a2a"> 13 </font><font color="#0000ff"> * YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a52a2a"> 14 </font><font color="#0000ff"> * ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a52a2a"> 15 </font><font color="#0000ff"> * INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a52a2a"> 16 </font><font color="#0000ff"> *</font>
+<font color="#a52a2a"> 17 </font><font color="#0000ff"> ************************************************************************</font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 18 </font>
+<font color="#a52a2a"> 19 </font><font color="#0000ff">/*</font><font color="#0000ff">*****************************************************************************</font>
+<font color="#a52a2a"> 20 </font><font color="#0000ff"> * - Nom du fichier : test11.c</font>
+<font color="#a52a2a"> 21 </font><font color="#0000ff"> *</font>
+<font color="#a52a2a"> 22 </font><font color="#0000ff"> * - Description : lecture de champs de resultats MED </font>
+<font color="#a52a2a"> 23 </font><font color="#0000ff"> *</font>
+<font color="#a52a2a"> 24 </font><font color="#0000ff"> ****************************************************************************</font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 25 </font>
+<font color="#a52a2a"> 26 </font><font color="#a020f0">#include </font><font color="#ff00ff">&lt;med.h&gt;</font>
+<font color="#a52a2a"> 27 </font><font color="#a020f0">#define MESGERR</font>
+<font color="#a52a2a"> 28 </font><font color="#a020f0">#include </font><font color="#ff00ff">&lt;med_utils.h&gt;</font>
+<font color="#a52a2a"> 29 </font>
+<font color="#a52a2a"> 30 </font><font color="#a020f0">#ifdef DEF_LECT_ECR</font>
+<font color="#a52a2a"> 31 </font><font color="#a020f0">#define MODE_ACCES MED_LECTURE_ECRITURE</font>
+<font color="#a52a2a"> 32 </font><font color="#a020f0">#elif DEF_LECT_AJOUT</font>
+<font color="#a52a2a"> 33 </font><font color="#a020f0">#define MODE_ACCES MED_LECTURE_AJOUT</font>
+<font color="#a52a2a"> 34 </font><font color="#a020f0">#else</font>
+<font color="#a52a2a"> 35 </font><font color="#a020f0">#define MODE_ACCES MED_CREATION</font>
+<font color="#a52a2a"> 36 </font><font color="#a020f0">#endif</font>
+<font color="#a52a2a"> 37 </font>
+<font color="#a52a2a"> 38 </font><font color="#a020f0">#ifndef USER_INTERLACE</font>
+<font color="#a52a2a"> 39 </font><font color="#a020f0">#define USER_INTERLACE MED_FULL_INTERLACE</font>
+<font color="#a52a2a"> 40 </font><font color="#a020f0">#endif</font>
+<font color="#a52a2a"> 41 </font>
+<font color="#a52a2a"> 42 </font><font color="#a020f0">#define USER_MODE MED_COMPACT</font>
+<font color="#a52a2a"> 43 </font>
+<font color="#a52a2a"> 44 </font>med_err getFieldsOn(med_idt fid, <font color="#2e8b57"><b>char</b></font> * nomcha, med_type_champ typcha, med_int ncomp,
+<font color="#a52a2a"> 45 </font>                    med_entite_maillage entite, med_mode_switch stockage);
+<font color="#a52a2a"> 46 </font>
+<font color="#a52a2a"> 47 </font><font color="#2e8b57"><b>int</b></font> main (<font color="#2e8b57"><b>int</b></font> argc, <font color="#2e8b57"><b>char</b></font> **argv)
+<font color="#a52a2a"> 48 </font>
+<font color="#a52a2a"> 49 </font>
+<font color="#a52a2a"> 50 </font>{
+<font color="#a52a2a"> 51 </font>  med_err ret,lret;
+<font color="#a52a2a"> 52 </font>  med_idt fid;
+<font color="#a52a2a"> 53 </font>  <font color="#2e8b57"><b>char</b></font> * fichier = <font color="#ff00ff">NULL</font>;
+<font color="#a52a2a"> 54 </font>  <font color="#2e8b57"><b>char</b></font> maa[MED_TAILLE_NOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a"> 55 </font>  <font color="#2e8b57"><b>char</b></font> desc[MED_TAILLE_DESC+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a"> 56 </font>  <font color="#2e8b57"><b>char</b></font> pflname[MED_TAILLE_NOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>,nomlien[MED_TAILLE_NOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a"> 57 </font>  <font color="#2e8b57"><b>char</b></font> locname[MED_TAILLE_NOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a"> 58 </font>  <font color="#2e8b57"><b>char</b></font> * lien = <font color="#ff00ff">NULL</font>;
+<font color="#a52a2a"> 59 </font>  <font color="#2e8b57"><b>char</b></font> *comp= <font color="#ff00ff">NULL</font>, *unit= <font color="#ff00ff">NULL</font>;
+<font color="#a52a2a"> 60 </font>  <font color="#2e8b57"><b>char</b></font> nomcha  [MED_TAILLE_NOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a"> 61 </font>  med_int mdim,ncomp,ncha,npro,nln,pflsize,*pflval,nval;
+<font color="#a52a2a"> 62 </font>  med_int ngauss,nloc;
+<font color="#a52a2a"> 63 </font>  <font color="#2e8b57"><b>int</b></font> t1,t2,t3;
+<font color="#a52a2a"> 64 </font>  med_type_champ typcha;
+<font color="#a52a2a"> 65 </font>  med_maillage type;
+<font color="#a52a2a"> 66 </font>  med_geometrie_element type_geo;
+<font color="#a52a2a"> 67 </font>  med_float *refcoo, *gscoo, *wg;
+<font color="#a52a2a"> 68 </font>  <font color="#2e8b57"><b>int</b></font> i,j;
+<font color="#a52a2a"> 69 </font>
+<font color="#a52a2a"> 70 </font>  <font color="#a52a2a"><b>if</b></font> (argc != <font color="#ff00ff">2</font>) {
+<font color="#a52a2a"> 71 </font>    MESSAGE(<font color="#ff00ff">&quot;Aucun nom de fichier precise, fichier test10.med utilise &quot;</font>);
+<font color="#a52a2a"> 72 </font>    fichier = <font color="#ff00ff">&quot;test10.med&quot;</font>;
+<font color="#a52a2a"> 73 </font>  } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a"> 74 </font>    fichier = argv[<font color="#ff00ff">1</font>];
+<font color="#a52a2a"> 75 </font>  };
+<font color="#a52a2a"> 76 </font>
+<font color="#a52a2a"> 77 </font>
+<font color="#a52a2a"> 78 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Ouverture du fichier med </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 79 </font>  <font color="#a52a2a"><b>if</b></font> ((fid = MEDouvrir(fichier,MED_LECTURE)) &lt; <font color="#ff00ff">0</font>){
+<font color="#a52a2a"> 80 </font>    MESSAGE(<font color="#ff00ff">&quot;Erreur a l'ouverture du fichier : &quot;</font>);SSCRUTE(fichier);
+<font color="#a52a2a"> 81 </font>    <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a"> 82 </font>  }
+<font color="#a52a2a"> 83 </font>
+<font color="#a52a2a"> 84 </font>  ret = <font color="#ff00ff">0</font>;
+<font color="#a52a2a"> 85 </font>
+<font color="#a52a2a"> 86 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> infos sur le premier maillage </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 87 </font>  <font color="#a52a2a"><b>if</b></font> (  MEDmaaInfo(fid,<font color="#ff00ff">1</font>,maa,&amp;mdim,&amp;type,desc) &lt; <font color="#ff00ff">0</font> ) {
+<font color="#a52a2a"> 88 </font>    MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des informations sur le maillage : &quot;</font>);
+<font color="#a52a2a"> 89 </font>    SSCRUTE(maa);ISCRUTE(mdim);ISCRUTE(type);SSCRUTE(desc);
+<font color="#a52a2a"> 90 </font>    <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a"> 91 </font>  }
+<font color="#a52a2a"> 92 </font>
+<font color="#a52a2a"> 93 </font>  printf(<font color="#ff00ff">&quot;Maillage de nom |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| et de dimension </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,maa,mdim);
+<font color="#a52a2a"> 94 </font>
+<font color="#a52a2a"> 95 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> combien de champs dans le fichier </font><font color="#0000ff">*/</font>
+<font color="#a52a2a"> 96 </font>  <font color="#a52a2a"><b>if</b></font> ((ncha = MEDnChamp(fid,<font color="#ff00ff">0</font>)) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a"> 97 </font>    MESSAGE(<font color="#ff00ff">&quot;Impossible de lire le nombre de champs : &quot;</font>);ISCRUTE(ncha);
+<font color="#a52a2a"> 98 </font>    <font color="#a52a2a"><b>return</b></font> ncha;
+<font color="#a52a2a"> 99 </font>  }
+<font color="#a52a2a">100 </font>
+<font color="#a52a2a">101 </font>  printf(<font color="#ff00ff">&quot;Nombre de champs : </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,ncha);
+<font color="#a52a2a">102 </font>
+<font color="#a52a2a">103 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> lecture de tous les champs  </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">104 </font>  <font color="#a52a2a"><b>for</b></font> (i =<font color="#ff00ff">0</font>;i&lt;ncha;i++) {
+<font color="#a52a2a">105 </font>    lret = <font color="#ff00ff">0</font>;
+<font color="#a52a2a">106 </font>    printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n</font><font color="#ff00ff">Champ numero : </font><font color="#6a5acd">%d</font><font color="#ff00ff"> </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,i+<font color="#ff00ff">1</font>);
+<font color="#a52a2a">107 </font>
+<font color="#a52a2a">108 </font>    <font color="#0000ff">/*</font><font color="#0000ff"> Lecture du nombre de composantes </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">109 </font>    <font color="#a52a2a"><b>if</b></font> ((ncomp = MEDnChamp(fid,i+<font color="#ff00ff">1</font>)) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">110 </font>      MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre de composantes : &quot;</font>); ISCRUTE(ncomp);
+<font color="#a52a2a">111 </font>      ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">112 </font>    }
+<font color="#a52a2a">113 </font>
+<font color="#a52a2a">114 </font>    <font color="#0000ff">/*</font><font color="#0000ff"> Lecture du type du champ, des noms des composantes et du nom de l'unite</font><font color="#0000ff">*/</font>
+<font color="#a52a2a">115 </font>    comp = (<font color="#2e8b57"><b>char</b></font>*) malloc(ncomp*MED_TAILLE_PNOM+<font color="#ff00ff">1</font>);
+<font color="#a52a2a">116 </font>    EXIT_IF(comp == <font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>);
+<font color="#a52a2a">117 </font>    unit = (<font color="#2e8b57"><b>char</b></font>*) malloc(ncomp*MED_TAILLE_PNOM+<font color="#ff00ff">1</font>);
+<font color="#a52a2a">118 </font>    EXIT_IF(unit == <font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>);
+<font color="#a52a2a">119 </font>
+<font color="#a52a2a">120 </font>    <font color="#a52a2a"><b>if</b></font> ( MEDchampInfo(fid,i+<font color="#ff00ff">1</font>,nomcha,&amp;typcha,comp,unit,ncomp) &lt; <font color="#ff00ff">0</font> ) {
+<font color="#a52a2a">121 </font>      MESSAGE(<font color="#ff00ff">&quot;Erreur a la demande d'information sur les champs : &quot;</font>);
+<font color="#a52a2a">122 </font>      ISCRUTE(i+<font color="#ff00ff">1</font>);SSCRUTE(nomcha);ISCRUTE(typcha);SSCRUTE(comp);SSCRUTE(unit);
+<font color="#a52a2a">123 </font>      ISCRUTE(ncomp);
+<font color="#a52a2a">124 </font>      ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">125 </font>    }
+<font color="#a52a2a">126 </font>
+<font color="#a52a2a">127 </font>    printf(<font color="#ff00ff">&quot;Nom du champ : |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| de type </font><font color="#6a5acd">%d</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,nomcha,typcha);
+<font color="#a52a2a">128 </font>    printf(<font color="#ff00ff">&quot;Nom des composantes : |</font><font color="#6a5acd">%s</font><font color="#ff00ff">|</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,comp);
+<font color="#a52a2a">129 </font>    printf(<font color="#ff00ff">&quot;Unites des composantes : |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,unit);
+<font color="#a52a2a">130 </font>
+<font color="#a52a2a">131 </font>    free(comp);
+<font color="#a52a2a">132 </font>    free(unit);
+<font color="#a52a2a">133 </font>
+<font color="#a52a2a">134 </font>
+<font color="#a52a2a">135 </font>    lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_NOEUD, USER_INTERLACE );
+<font color="#a52a2a">136 </font>
+<font color="#a52a2a">137 </font>    <font color="#a52a2a"><b>if</b></font> (lret == <font color="#ff00ff">0</font>) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_MAILLE, USER_INTERLACE );
+<font color="#a52a2a">138 </font>    <font color="#a52a2a"><b>else</b></font> { MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des champs aux noeuds &quot;</font>); ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;}
+<font color="#a52a2a">139 </font>
+<font color="#a52a2a">140 </font>    <font color="#a52a2a"><b>if</b></font> (lret == <font color="#ff00ff">0</font>) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_FACE,USER_INTERLACE);
+<font color="#a52a2a">141 </font>    <font color="#a52a2a"><b>else</b></font> { MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des champs aux mailles &quot;</font>); ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;}
+<font color="#a52a2a">142 </font>
+<font color="#a52a2a">143 </font>    <font color="#a52a2a"><b>if</b></font> (lret == <font color="#ff00ff">0</font>) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_ARETE,USER_INTERLACE);
+<font color="#a52a2a">144 </font>    <font color="#a52a2a"><b>else</b></font> {MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des champs aux faces &quot;</font>); ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;}
+<font color="#a52a2a">145 </font>
+<font color="#a52a2a">146 </font>    <font color="#a52a2a"><b>if</b></font> (lret == <font color="#ff00ff">0</font>) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_NOEUD_MAILLE,USER_INTERLACE);
+<font color="#a52a2a">147 </font>    <font color="#a52a2a"><b>else</b></font> {MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des champs aux aretes&quot;</font>); ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;}
+<font color="#a52a2a">148 </font>
+<font color="#a52a2a">149 </font>    <font color="#a52a2a"><b>if</b></font>  (lret != <font color="#ff00ff">0</font>) {MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des champs aux noeuds des mailles &quot;</font>); ret = -<font color="#ff00ff">1</font>;};
+<font color="#a52a2a">150 </font>  }
+<font color="#a52a2a">151 </font>
+<font color="#a52a2a">152 </font>
+<font color="#a52a2a">153 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Interrogation des profils </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">154 </font>  npro = MEDnProfil(fid);
+<font color="#a52a2a">155 </font>
+<font color="#a52a2a">156 </font>  printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n</font><font color="#ff00ff">Nombre de profils stockes : </font><font color="#6a5acd">%i</font><font color="#6a5acd">\n\n</font><font color="#ff00ff">&quot;</font>,npro);
+<font color="#a52a2a">157 </font>  <font color="#a52a2a"><b>for</b></font> (i=<font color="#ff00ff">1</font> ; i &lt;= npro ; i++ ) {
+<font color="#a52a2a">158 </font>    <font color="#a52a2a"><b>if</b></font> ( MEDprofilInfo(fid, i, pflname, &amp;nval) &lt; <font color="#ff00ff">0</font>)  {
+<font color="#a52a2a">159 </font>      MESSAGE(<font color="#ff00ff">&quot;Erreur a la demande d'information sur le profil n° : &quot;</font>); ISCRUTE(i);
+<font color="#a52a2a">160 </font>      ret = -<font color="#ff00ff">1</font>;<font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">161 </font>    }
+<font color="#a52a2a">162 </font>    printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Profil n°</font><font color="#6a5acd">%i</font><font color="#ff00ff"> de nom |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| et de taille </font><font color="#6a5acd">%i</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,i,pflname,nval);
+<font color="#a52a2a">163 </font>    pflval = (med_int*) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_int)*nval);
+<font color="#a52a2a">164 </font>    <font color="#a52a2a"><b>if</b></font> ( MEDprofilLire(fid, pflval, pflname) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">165 </font>      MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des valeurs du profil : &quot;</font>);
+<font color="#a52a2a">166 </font>      SSCRUTE(pflname);
+<font color="#a52a2a">167 </font>      ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">168 </font>    } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">169 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">170 </font>      <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;nval;j++) printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%i</font><font color="#ff00ff"> &quot;</font>,*(pflval+j));
+<font color="#a52a2a">171 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n\n</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">172 </font>    }
+<font color="#a52a2a">173 </font>    free(pflval);
+<font color="#a52a2a">174 </font>  }
+<font color="#a52a2a">175 </font>
+<font color="#a52a2a">176 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Interrogation des liens </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">177 </font>  nln = MEDnLien(fid);
+<font color="#a52a2a">178 </font>
+<font color="#a52a2a">179 </font>  printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n</font><font color="#ff00ff">Nombre de liens stockes : </font><font color="#6a5acd">%i</font><font color="#6a5acd">\n\n</font><font color="#ff00ff">&quot;</font>,nln);
+<font color="#a52a2a">180 </font>  <font color="#a52a2a"><b>for</b></font> (i=<font color="#ff00ff">1</font> ; i &lt;= nln ; i++ ) {
+<font color="#a52a2a">181 </font>    <font color="#a52a2a"><b>if</b></font> ( MEDlienInfo(fid, i, nomlien, &amp;nval) &lt; <font color="#ff00ff">0</font>)  {
+<font color="#a52a2a">182 </font>      MESSAGE(<font color="#ff00ff">&quot;Erreur a la demande d'information sur le lien n° : &quot;</font>); ISCRUTE(i);
+<font color="#a52a2a">183 </font>      ret = -<font color="#ff00ff">1</font>;<font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">184 </font>    }
+<font color="#a52a2a">185 </font>    printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Lien n°</font><font color="#6a5acd">%i</font><font color="#ff00ff"> de nom |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| et de taille </font><font color="#6a5acd">%i</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,i,nomlien,nval);
+<font color="#a52a2a">186 </font>
+<font color="#a52a2a">187 </font>    lien = malloc((nval+<font color="#ff00ff">1</font>)*<font color="#a52a2a"><b>sizeof</b></font>(<font color="#2e8b57"><b>char</b></font>));
+<font color="#a52a2a">188 </font>    EXIT_IF(lien == <font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>);
+<font color="#a52a2a">189 </font>
+<font color="#a52a2a">190 </font>    <font color="#a52a2a"><b>if</b></font> ( MEDlienLire(fid, lien, nomlien) &lt; <font color="#ff00ff">0</font> )  {
+<font color="#a52a2a">191 </font>      MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du lien : &quot;</font>);
+<font color="#a52a2a">192 </font>      SSCRUTE(nomlien);SSCRUTE(lien);
+<font color="#a52a2a">193 </font>      ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">194 </font>    } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">195 </font>      lien[nval] = <font color="#6a5acd">'\0'</font>;
+<font color="#a52a2a">196 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t\t</font><font color="#ff00ff">|</font><font color="#6a5acd">%s</font><font color="#ff00ff">|</font><font color="#6a5acd">\n\n</font><font color="#ff00ff">&quot;</font>,lien);
+<font color="#a52a2a">197 </font>    }
+<font color="#a52a2a">198 </font>    free(lien);
+<font color="#a52a2a">199 </font>  }
+<font color="#a52a2a">200 </font>
+<font color="#a52a2a">201 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> Interrogation des localisations des points de GAUSS </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">202 </font>  nloc = MEDnGauss(fid);
+<font color="#a52a2a">203 </font>
+<font color="#a52a2a">204 </font>  printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n</font><font color="#ff00ff">Nombre de localisations stockees : </font><font color="#6a5acd">%i</font><font color="#6a5acd">\n\n</font><font color="#ff00ff">&quot;</font>,nloc);
+<font color="#a52a2a">205 </font>  <font color="#a52a2a"><b>for</b></font> (i=<font color="#ff00ff">1</font> ; i &lt;= nloc ; i++ ) {
+<font color="#a52a2a">206 </font>    <font color="#a52a2a"><b>if</b></font> ( MEDgaussInfo(fid, i, locname, &amp;type_geo, &amp;ngauss) &lt; <font color="#ff00ff">0</font>)  {
+<font color="#a52a2a">207 </font>      MESSAGE(<font color="#ff00ff">&quot;Erreur a la demande d'information sur la localisation n° : &quot;</font>); ISCRUTE(i);
+<font color="#a52a2a">208 </font>      ret = -<font color="#ff00ff">1</font>;<font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">209 </font>    }
+<font color="#a52a2a">210 </font>    printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Loc. n°</font><font color="#6a5acd">%i</font><font color="#ff00ff"> de nom |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| et nbr. de pts de GAUSS </font><font color="#6a5acd">%i</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,i,locname,ngauss);
+<font color="#a52a2a">211 </font>    t1 = (type_geo%<font color="#ff00ff">100</font>)*(type_geo/<font color="#ff00ff">100</font>);
+<font color="#a52a2a">212 </font>    t2 = ngauss*(type_geo/<font color="#ff00ff">100</font>);
+<font color="#a52a2a">213 </font>    t3 = ngauss;
+<font color="#a52a2a">214 </font>    refcoo = (med_float *) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_float)*t1 );
+<font color="#a52a2a">215 </font>    gscoo  = (med_float *) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_float)*t2 );
+<font color="#a52a2a">216 </font>    wg     = (med_float *) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_float)*t3 );
+<font color="#a52a2a">217 </font>
+<font color="#a52a2a">218 </font>    <font color="#a52a2a"><b>if</b></font> ( MEDgaussLire(fid, refcoo, gscoo, wg, USER_INTERLACE, locname ) &lt; <font color="#ff00ff">0</font>) {
+<font color="#a52a2a">219 </font>      MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des valeurs de la localisation : &quot;</font>);
+<font color="#a52a2a">220 </font>      SSCRUTE(locname);
+<font color="#a52a2a">221 </font>      ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">222 </font>    } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">223 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">  Coordonnees de l'element de reference de type </font><font color="#6a5acd">%i</font><font color="#ff00ff"> :</font><font color="#6a5acd">\n\t\t</font><font color="#ff00ff">&quot;</font>,type_geo);
+<font color="#a52a2a">224 </font>      <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;t1;j++) printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%f</font><font color="#ff00ff"> &quot;</font>,*(refcoo+j));
+<font color="#a52a2a">225 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">226 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">  Localisation des points de GAUSS : </font><font color="#6a5acd">\n\t\t</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">227 </font>      <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;t2;j++) printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%f</font><font color="#ff00ff"> &quot;</font>,*(gscoo+j));
+<font color="#a52a2a">228 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">229 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">  Poids associes aux points de GAUSS :</font><font color="#6a5acd">\n\t\t</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">230 </font>      <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;t3;j++) printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%f</font><font color="#ff00ff"> &quot;</font>,*(wg+j));
+<font color="#a52a2a">231 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n\n</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">232 </font>    }
+<font color="#a52a2a">233 </font>    free(refcoo);
+<font color="#a52a2a">234 </font>    free(gscoo);
+<font color="#a52a2a">235 </font>    free(wg);
+<font color="#a52a2a">236 </font>  }
+<font color="#a52a2a">237 </font>
+<font color="#a52a2a">238 </font>
+<font color="#a52a2a">239 </font>  <font color="#0000ff">/*</font><font color="#0000ff"> fermeture du fichier </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">240 </font>  <font color="#a52a2a"><b>if</b></font> ( MEDfermer(fid) &lt; <font color="#ff00ff">0</font>) <font color="#a52a2a"><b>return</b></font> -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">241 </font>
+<font color="#a52a2a">242 </font>  <font color="#a52a2a"><b>return</b></font> ret;
+<font color="#a52a2a">243 </font>}
+<font color="#a52a2a">244 </font>
+<font color="#a52a2a">245 </font>med_err getFieldsOn(med_idt fid, <font color="#2e8b57"><b>char</b></font> * nomcha, med_type_champ typcha, med_int ncomp,
+<font color="#a52a2a">246 </font>                    med_entite_maillage entite, med_mode_switch stockage) {
+<font color="#a52a2a">247 </font>
+<font color="#a52a2a">248 </font>  <font color="#2e8b57"><b>int</b></font> j,k,l,m,n,nb_geo;
+<font color="#a52a2a">249 </font>  med_int nbpdtnor=<font color="#ff00ff">0</font>,pflsize,*pflval,ngauss=<font color="#ff00ff">0</font>,ngroup,*vale=<font color="#ff00ff">NULL</font>,nval;
+<font color="#a52a2a">250 </font>  med_int numdt=<font color="#ff00ff">0</font>,numo=<font color="#ff00ff">0</font>,lnsize,nbrefmaa;
+<font color="#a52a2a">251 </font>  med_float *valr=<font color="#ff00ff">NULL</font>,dt=<font color="#ff00ff">0.0</font>;
+<font color="#a52a2a">252 </font>  med_err ret=<font color="#ff00ff">0</font>;
+<font color="#a52a2a">253 </font>  med_booleen local;
+<font color="#a52a2a">254 </font>  <font color="#2e8b57"><b>char</b></font> pflname [MED_TAILLE_NOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a">255 </font>  <font color="#2e8b57"><b>char</b></font> locname [MED_TAILLE_NOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a">256 </font>  <font color="#2e8b57"><b>char</b></font> * lien = <font color="#ff00ff">NULL</font>;
+<font color="#a52a2a">257 </font>  <font color="#2e8b57"><b>char</b></font> maa_ass [MED_TAILLE_NOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a">258 </font>  <font color="#2e8b57"><b>char</b></font> dt_unit [MED_TAILLE_PNOM+<font color="#ff00ff">1</font>]=<font color="#ff00ff">&quot;&quot;</font>;
+<font color="#a52a2a">259 </font>
+<font color="#a52a2a">260 </font>
+<font color="#a52a2a">261 </font>  med_geometrie_element * type_geo;
+<font color="#a52a2a">262 </font>  med_geometrie_element typ_noeud[<font color="#ff00ff">1</font>] = { MED_NONE };
+<font color="#a52a2a">263 </font>  med_geometrie_element typmai[MED_NBR_GEOMETRIE_MAILLE+<font color="#ff00ff">2</font>] = {MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3,
+<font color="#a52a2a">264 </font>                                                              MED_QUAD4, MED_TRIA6,MED_QUAD8, MED_TETRA4,
+<font color="#a52a2a">265 </font>                                                              MED_PYRA5, MED_PENTA6, MED_HEXA8, MED_TETRA10,
+<font color="#a52a2a">266 </font>                                                              MED_PYRA13, MED_PENTA15, MED_HEXA20,
+<font color="#a52a2a">267 </font>                                                              MED_POLYGONE, MED_POLYEDRE};
+<font color="#a52a2a">268 </font>  med_geometrie_element typfac[MED_NBR_GEOMETRIE_FACE+<font color="#ff00ff">1</font>] = {MED_TRIA3,MED_TRIA6,
+<font color="#a52a2a">269 </font>                                                            MED_QUAD4,MED_QUAD8,
+<font color="#a52a2a">270 </font>                                                            MED_POLYGONE};
+<font color="#a52a2a">271 </font>  med_geometrie_element typare[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};
+<font color="#a52a2a">272 </font>
+<font color="#a52a2a">273 </font>  <font color="#2e8b57"><b>char</b></font> ** AFF;
+<font color="#a52a2a">274 </font>
+<font color="#a52a2a">275 </font>  <font color="#a52a2a"><b>switch</b></font> (entite) {
+<font color="#a52a2a">276 </font>  <font color="#a52a2a"><b>case</b></font> MED_NOEUD :
+<font color="#a52a2a">277 </font>    type_geo = typ_noeud;
+<font color="#a52a2a">278 </font>    nb_geo   = <font color="#ff00ff">1</font>;
+<font color="#a52a2a">279 </font>    AFF      = MED_GEOMETRIE_NOEUD_AFF;
+<font color="#a52a2a">280 </font>    <font color="#a52a2a"><b>break</b></font>;
+<font color="#a52a2a">281 </font>  <font color="#a52a2a"><b>case</b></font>  MED_MAILLE :
+<font color="#a52a2a">282 </font>  <font color="#a52a2a"><b>case</b></font>  MED_NOEUD_MAILLE :
+<font color="#a52a2a">283 </font>    type_geo = typmai;
+<font color="#a52a2a">284 </font>    nb_geo   = MED_NBR_GEOMETRIE_MAILLE+<font color="#ff00ff">2</font>;
+<font color="#a52a2a">285 </font>    AFF      = MED_GEOMETRIE_MAILLE_AFF;
+<font color="#a52a2a">286 </font>    <font color="#a52a2a"><b>break</b></font>;
+<font color="#a52a2a">287 </font>  <font color="#a52a2a"><b>case</b></font>  MED_FACE :
+<font color="#a52a2a">288 </font>    type_geo = typfac;
+<font color="#a52a2a">289 </font>    nb_geo   = MED_NBR_GEOMETRIE_FACE+<font color="#ff00ff">1</font>;
+<font color="#a52a2a">290 </font>    AFF      = MED_GEOMETRIE_FACE_AFF;
+<font color="#a52a2a">291 </font>    <font color="#a52a2a"><b>break</b></font>;
+<font color="#a52a2a">292 </font>  <font color="#a52a2a"><b>case</b></font>  MED_ARETE :
+<font color="#a52a2a">293 </font>    type_geo = typare;
+<font color="#a52a2a">294 </font>    nb_geo   = MED_NBR_GEOMETRIE_ARETE;
+<font color="#a52a2a">295 </font>    AFF      = MED_GEOMETRIE_ARETE_AFF;
+<font color="#a52a2a">296 </font>    <font color="#a52a2a"><b>break</b></font>;
+<font color="#a52a2a">297 </font>  }
+<font color="#a52a2a">298 </font>
+<font color="#a52a2a">299 </font>
+<font color="#a52a2a">300 </font>  <font color="#a52a2a"><b>for</b></font> (k=<font color="#ff00ff">0</font>;k&lt;nb_geo;k++) {
+<font color="#a52a2a">301 </font>
+<font color="#a52a2a">302 </font>    <font color="#0000ff">/*</font><font color="#0000ff"> Combien de (PDT,NOR) a lire </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">303 </font>    nbpdtnor = MEDnPasdetemps(fid,nomcha,entite,type_geo[k]);
+<font color="#a52a2a">304 </font>    <font color="#a52a2a"><b>if</b></font> (nbpdtnor &lt; <font color="#ff00ff">1</font> ) <font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">305 </font>
+<font color="#a52a2a">306 </font>    <font color="#a52a2a"><b>for</b></font> (j=<font color="#ff00ff">0</font>;j&lt;nbpdtnor;j++) {
+<font color="#a52a2a">307 </font>
+<font color="#a52a2a">308 </font>      <font color="#a52a2a"><b>if</b></font> ( MEDpasdetempsInfo(fid,nomcha,entite,type_geo[k],
+<font color="#a52a2a">309 </font>                             j+<font color="#ff00ff">1</font>, &amp;ngauss, &amp;numdt, &amp;numo, dt_unit,
+<font color="#a52a2a">310 </font>                             &amp;dt, maa_ass, &amp;local, &amp;nbrefmaa) &lt;<font color="#ff00ff">0</font>) {
+<font color="#a52a2a">311 </font>        MESSAGE(<font color="#ff00ff">&quot;Erreur a la demande d'information sur (pdt,nor) : &quot;</font>);
+<font color="#a52a2a">312 </font>        ISCRUTE(numdt); ISCRUTE(numo);
+<font color="#a52a2a">313 </font>        ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">314 </font>      };
+<font color="#a52a2a">315 </font>
+<font color="#a52a2a">316 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n</font><font color="#ff00ff">  +Pas de Temps n.</font><font color="#6a5acd">%i</font><font color="#ff00ff"> (</font><font color="#6a5acd">%f</font><font color="#ff00ff">) [</font><font color="#6a5acd">%s</font><font color="#ff00ff">], n. d'ordre </font><font color="#6a5acd">%i</font><font color="#ff00ff">, avec </font><font color="#6a5acd">%i</font><font color="#ff00ff"> pts de gauss sur le maillage par defaut.</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,numdt,dt,dt_unit,numo,ngauss);
+<font color="#a52a2a">317 </font>
+<font color="#a52a2a">318 </font>      printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">Le maillage par defaut est : |</font><font color="#6a5acd">%s</font><font color="#ff00ff">|, sur un total de : </font><font color="#6a5acd">%i</font><font color="#ff00ff"> maillages associes</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,
+<font color="#a52a2a">319 </font>             maa_ass, nbrefmaa);
+<font color="#a52a2a">320 </font>
+<font color="#a52a2a">321 </font>      <font color="#0000ff">/*</font><font color="#0000ff"> Le maillage reference est-il porte par un autre fichier </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">322 </font>      <font color="#a52a2a"><b>if</b></font> ( !local ) {
+<font color="#a52a2a">323 </font>
+<font color="#a52a2a">324 </font>        <font color="#a52a2a"><b>if</b></font> ( (lnsize=MEDnValLien(fid,maa_ass) ) &lt; <font color="#ff00ff">0</font> )  {
+<font color="#a52a2a">325 </font>          MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture de la taille du lien : &quot;</font>);
+<font color="#a52a2a">326 </font>          SSCRUTE(maa_ass);
+<font color="#a52a2a">327 </font>          ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">328 </font>        } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">329 </font>
+<font color="#a52a2a">330 </font>          lien = malloc(lnsize*<font color="#a52a2a"><b>sizeof</b></font>(<font color="#2e8b57"><b>char</b></font>));
+<font color="#a52a2a">331 </font>          EXIT_IF(lien == <font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>);
+<font color="#a52a2a">332 </font>
+<font color="#a52a2a">333 </font>          <font color="#a52a2a"><b>if</b></font> ( MEDlienLire(fid, lien, maa_ass) &lt; <font color="#ff00ff">0</font> )  {
+<font color="#a52a2a">334 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du lien : &quot;</font>);
+<font color="#a52a2a">335 </font>            SSCRUTE(maa_ass);SSCRUTE(lien);
+<font color="#a52a2a">336 </font>            ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">337 </font>          } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">338 </font>            printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">Le maillage |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| est porte par un fichier distant |</font><font color="#6a5acd">%s</font><font color="#ff00ff">|</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,maa_ass,lien);
+<font color="#a52a2a">339 </font>          }
+<font color="#a52a2a">340 </font>          free(lien);
+<font color="#a52a2a">341 </font>        }
+<font color="#a52a2a">342 </font>      }
+<font color="#a52a2a">343 </font>
+<font color="#a52a2a">344 </font>      <font color="#0000ff">/*</font><font color="#0000ff"> Combien de maillages lies aux (nomcha,ent,geo,numdt,numo)  </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">345 </font>      <font color="#0000ff">/*</font><font color="#0000ff"> Notons que cette information est egalement disponible a partir de MEDpasdetempsInfo </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">346 </font>      <font color="#a52a2a"><b>if</b></font> ( (nbrefmaa = MEDnChampRef(fid,nomcha,entite,type_geo[k],numdt,numo) ) &lt; <font color="#ff00ff">0</font> ) {
+<font color="#a52a2a">347 </font>        MESSAGE(<font color="#ff00ff">&quot;Erreur a la demande du nombre de maillages references par le champ : &quot;</font>);
+<font color="#a52a2a">348 </font>        SSCRUTE(nomcha);
+<font color="#a52a2a">349 </font>        ISCRUTE(entite);ISCRUTE(type_geo[k]);
+<font color="#a52a2a">350 </font>        SSCRUTE(MED_ENTITE_MAILLAGE_AFF[(<font color="#2e8b57"><b>int</b></font>)entite]);SSCRUTE(AFF[k]);
+<font color="#a52a2a">351 </font>        ISCRUTE(numdt); ISCRUTE(numo);
+<font color="#a52a2a">352 </font>        ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">353 </font>      };
+<font color="#a52a2a">354 </font>
+<font color="#a52a2a">355 </font>      <font color="#a52a2a"><b>for</b></font> (l=<font color="#ff00ff">0</font>;l&lt;nbrefmaa;l++) {
+<font color="#a52a2a">356 </font>
+<font color="#a52a2a">357 </font>        <font color="#a52a2a"><b>if</b></font> ( MEDchampRefInfo(fid,nomcha,entite,type_geo[k],
+<font color="#a52a2a">358 </font>                             l+<font color="#ff00ff">1</font>,numdt, numo, maa_ass, &amp;local, &amp;ngauss) &lt;<font color="#ff00ff">0</font> ) {
+<font color="#a52a2a">359 </font>          MESSAGE(<font color="#ff00ff">&quot;Erreur a la demande d'information sur le maillage utilise par le champ n° : &quot;</font>);
+<font color="#a52a2a">360 </font>          SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+<font color="#a52a2a">361 </font>          ISCRUTE(l+<font color="#ff00ff">1</font>);ISCRUTE(numdt); ISCRUTE(numo);SSCRUTE(maa_ass);
+<font color="#a52a2a">362 </font>          ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">363 </font>        };
+<font color="#a52a2a">364 </font>
+<font color="#a52a2a">365 </font>        <font color="#0000ff">/*</font><font color="#0000ff"> Prend en compte le nbre de pt de gauss automatiquement </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">366 </font>        <font color="#a52a2a"><b>if</b></font> ((nval = MEDnVal(fid,nomcha,entite,type_geo[k],numdt,numo,maa_ass,USER_MODE)) &lt;= <font color="#ff00ff">0</font>)   {
+<font color="#a52a2a">367 </font>          MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre de valeurs du champ : &quot;</font>);
+<font color="#a52a2a">368 </font>          SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+<font color="#a52a2a">369 </font>          ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);ISCRUTE(USER_MODE);
+<font color="#a52a2a">370 </font>          ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">371 </font>        };
+<font color="#a52a2a">372 </font>
+<font color="#a52a2a">373 </font>
+<font color="#a52a2a">374 </font>        printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Il y a </font><font color="#6a5acd">%d</font><font color="#ff00ff"> valeurs en mode </font><font color="#6a5acd">%i</font><font color="#ff00ff">. Chaque entite </font><font color="#6a5acd">%s</font><font color="#6a5acd">\</font>
+<font color="#a52a2a">375 </font><font color="#ff00ff"> de type geometrique </font><font color="#6a5acd">%s</font><font color="#ff00ff"> associes au maillage |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| a </font><font color="#6a5acd">%i</font><font color="#ff00ff"> pts de gauss </font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,
+<font color="#a52a2a">376 </font>               nval,USER_MODE,MED_ENTITE_MAILLAGE_AFF[(<font color="#2e8b57"><b>int</b></font>)entite],AFF[k],maa_ass,ngauss);
+<font color="#a52a2a">377 </font>
+<font color="#a52a2a">378 </font>        <font color="#0000ff">/*</font><font color="#0000ff"> Le maillage reference est-il porte par un autre fichier </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">379 </font>        <font color="#a52a2a"><b>if</b></font> ( !local ) {
+<font color="#a52a2a">380 </font>
+<font color="#a52a2a">381 </font>          <font color="#a52a2a"><b>if</b></font> ( (lnsize=MEDnValLien(fid,maa_ass) ) &lt; <font color="#ff00ff">0</font> )  {
+<font color="#a52a2a">382 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture de la taille du lien : &quot;</font>);
+<font color="#a52a2a">383 </font>            SSCRUTE(maa_ass);
+<font color="#a52a2a">384 </font>            ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">385 </font>          } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">386 </font>
+<font color="#a52a2a">387 </font>            lien = malloc(lnsize*<font color="#a52a2a"><b>sizeof</b></font>(<font color="#2e8b57"><b>char</b></font>) + <font color="#ff00ff">1</font>);
+<font color="#a52a2a">388 </font>            EXIT_IF(lien == <font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>);
+<font color="#a52a2a">389 </font>
+<font color="#a52a2a">390 </font>            <font color="#a52a2a"><b>if</b></font> ( MEDlienLire(fid, lien, maa_ass) &lt; <font color="#ff00ff">0</font> )  {
+<font color="#a52a2a">391 </font>              MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du lien : &quot;</font>);
+<font color="#a52a2a">392 </font>              SSCRUTE(maa_ass);SSCRUTE(lien);
+<font color="#a52a2a">393 </font>              ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">394 </font>            } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">395 </font>              lien[lnsize] = <font color="#6a5acd">'\0'</font>;
+<font color="#a52a2a">396 </font>              printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">Le maillage |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| est porte par un fichier distant |</font><font color="#6a5acd">%s</font><font color="#ff00ff">|</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,maa_ass,lien);
+<font color="#a52a2a">397 </font>            }
+<font color="#a52a2a">398 </font>            free(lien);
+<font color="#a52a2a">399 </font>          }
+<font color="#a52a2a">400 </font>        }
+<font color="#a52a2a">401 </font>
+<font color="#a52a2a">402 </font>        <font color="#0000ff">/*</font><font color="#0000ff">Lecture des valeurs du champ </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">403 </font>        <font color="#a52a2a"><b>if</b></font> (typcha == MED_FLOAT64) {
+<font color="#a52a2a">404 </font>
+<font color="#a52a2a">405 </font>          valr = (med_float*) calloc(ncomp*nval,<font color="#a52a2a"><b>sizeof</b></font>(med_float));
+<font color="#a52a2a">406 </font>          EXIT_IF(valr == <font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>);
+<font color="#a52a2a">407 </font>          <font color="#a52a2a"><b>if</b></font> ( MEDchampLire(fid,maa_ass,nomcha,(<font color="#2e8b57"><b>unsigned</b></font> <font color="#2e8b57"><b>char</b></font>*)valr,stockage,MED_ALL,locname,
+<font color="#a52a2a">408 </font>                            pflname,USER_MODE,entite,type_geo[k],numdt,numo) &lt; <font color="#ff00ff">0</font> ) {
+<font color="#a52a2a">409 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre de valeurs du champ : &quot;</font>);
+<font color="#a52a2a">410 </font>            SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+<font color="#a52a2a">411 </font>            ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
+<font color="#a52a2a">412 </font>            ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">413 </font>          };
+<font color="#a52a2a">414 </font>
+<font color="#a52a2a">415 </font>        } <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">416 </font>
+<font color="#a52a2a">417 </font>          vale = (med_int*) calloc(ncomp*nval,<font color="#a52a2a"><b>sizeof</b></font>(med_int));
+<font color="#a52a2a">418 </font>          EXIT_IF(vale == <font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>);
+<font color="#a52a2a">419 </font>          <font color="#a52a2a"><b>if</b></font> ( MEDchampLire(fid,maa_ass,nomcha,(<font color="#2e8b57"><b>unsigned</b></font> <font color="#2e8b57"><b>char</b></font>*)vale,stockage,MED_ALL,locname,
+<font color="#a52a2a">420 </font>                            pflname,USER_MODE,entite,type_geo[k],numdt,numo) &lt; <font color="#ff00ff">0</font> ) {
+<font color="#a52a2a">421 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des valeurs du champ : &quot;</font>);
+<font color="#a52a2a">422 </font>            SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+<font color="#a52a2a">423 </font>            ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
+<font color="#a52a2a">424 </font>            ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">425 </font>          };
+<font color="#a52a2a">426 </font>
+<font color="#a52a2a">427 </font>        }
+<font color="#a52a2a">428 </font>
+<font color="#a52a2a">429 </font>        <font color="#a52a2a"><b>if</b></font> ( ngauss &gt; <font color="#ff00ff">1</font> )
+<font color="#a52a2a">430 </font>          printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Modèle de localisation des points de Gauss de nom |</font><font color="#6a5acd">%s</font><font color="#ff00ff">|</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,locname);
+<font color="#a52a2a">431 </font>
+<font color="#a52a2a">432 </font>        <font color="#a52a2a"><b>if</b></font> (entite == MED_NOEUD_MAILLE)
+<font color="#a52a2a">433 </font>          ngroup = type_geo[k] % <font color="#ff00ff">100</font>;
+<font color="#a52a2a">434 </font>        <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">435 </font>          ngroup = ngauss;
+<font color="#a52a2a">436 </font>
+<font color="#a52a2a">437 </font>        <font color="#a52a2a"><b>switch</b></font> (stockage) {
+<font color="#a52a2a">438 </font>
+<font color="#a52a2a">439 </font>        <font color="#a52a2a"><b>case</b></font> MED_FULL_INTERLACE :
+<font color="#a52a2a">440 </font>          printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Valeurs :</font><font color="#6a5acd">\n\t</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">441 </font>          <font color="#a52a2a"><b>for</b></font> (m=<font color="#ff00ff">0</font>;m&lt;nval/ngroup;m++) {
+<font color="#a52a2a">442 </font>            printf(<font color="#ff00ff">&quot;|&quot;</font>);
+<font color="#a52a2a">443 </font>            <font color="#a52a2a"><b>for</b></font> (n=<font color="#ff00ff">0</font>;n&lt;ngroup*ncomp;n++)
+<font color="#a52a2a">444 </font>              <font color="#a52a2a"><b>if</b></font> (typcha == MED_FLOAT64)
+<font color="#a52a2a">445 </font>                printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%f</font><font color="#ff00ff"> &quot;</font>,*(valr+(m*ngroup*ncomp)+n));
+<font color="#a52a2a">446 </font>              <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">447 </font>                printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%d</font><font color="#ff00ff"> &quot;</font>,*(vale+(m*ngroup*ncomp)+n));
+<font color="#a52a2a">448 </font>
+<font color="#a52a2a">449 </font>          }
+<font color="#a52a2a">450 </font>          <font color="#a52a2a"><b>break</b></font>;
+<font color="#a52a2a">451 </font>
+<font color="#a52a2a">452 </font>          <font color="#0000ff">/*</font><font color="#0000ff">Affichage en fonction du profil à traiter</font><font color="#0000ff">*/</font>
+<font color="#a52a2a">453 </font>        <font color="#a52a2a"><b>case</b></font> MED_NO_INTERLACE :
+<font color="#a52a2a">454 </font>          printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Valeurs :</font><font color="#6a5acd">\n\t</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">455 </font>          <font color="#a52a2a"><b>for</b></font> (m=<font color="#ff00ff">0</font>;m&lt;ncomp;m++) {
+<font color="#a52a2a">456 </font>            printf(<font color="#ff00ff">&quot;|&quot;</font>);
+<font color="#a52a2a">457 </font>            <font color="#a52a2a"><b>for</b></font> (n=<font color="#ff00ff">0</font>;n&lt;nval;n++)
+<font color="#a52a2a">458 </font>              <font color="#a52a2a"><b>if</b></font> (typcha == MED_FLOAT64)
+<font color="#a52a2a">459 </font>                printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%f</font><font color="#ff00ff"> &quot;</font>,*(valr+(m*nval)+n));
+<font color="#a52a2a">460 </font>              <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">461 </font>                printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%d</font><font color="#ff00ff"> &quot;</font>,*(vale+(m*nval)+n));
+<font color="#a52a2a">462 </font>          }
+<font color="#a52a2a">463 </font>          <font color="#a52a2a"><b>break</b></font>;
+<font color="#a52a2a">464 </font>        }
+<font color="#a52a2a">465 </font>
+<font color="#a52a2a">466 </font>        printf(<font color="#ff00ff">&quot;|</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">467 </font>        <font color="#a52a2a"><b>if</b></font> (typcha == MED_FLOAT64) {
+<font color="#a52a2a">468 </font>          <font color="#a52a2a"><b>if</b></font> ( valr ) {free(valr);valr = <font color="#ff00ff">NULL</font>;}}
+<font color="#a52a2a">469 </font>        <font color="#a52a2a"><b>else</b></font>
+<font color="#a52a2a">470 </font>          <font color="#a52a2a"><b>if</b></font> (vale) { free(vale);vale = <font color="#ff00ff">NULL</font>; }
+<font color="#a52a2a">471 </font>
+<font color="#a52a2a">472 </font>        <font color="#0000ff">/*</font><font color="#0000ff">Lecture du profil associe </font><font color="#0000ff">*/</font>
+<font color="#a52a2a">473 </font>        <font color="#a52a2a"><b>if</b></font> (strcmp(pflname,MED_NOPFL) == <font color="#ff00ff">0</font> )
+<font color="#a52a2a">474 </font>          printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Profil : MED_NOPFL</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">475 </font>        <font color="#a52a2a"><b>else</b></font> {
+<font color="#a52a2a">476 </font>
+<font color="#a52a2a">477 </font>          <font color="#a52a2a"><b>if</b></font> ( (pflsize = MEDnValProfil(fid,pflname)) &lt;<font color="#ff00ff">0</font> )  {
+<font color="#a52a2a">478 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture du nombre de valeurs du profil : &quot;</font>);
+<font color="#a52a2a">479 </font>            SSCRUTE(pflname);
+<font color="#a52a2a">480 </font>            ret = -<font color="#ff00ff">1</font>; <font color="#a52a2a"><b>continue</b></font>;
+<font color="#a52a2a">481 </font>          }
+<font color="#a52a2a">482 </font>
+<font color="#a52a2a">483 </font>          printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">- Profil : |</font><font color="#6a5acd">%s</font><font color="#ff00ff">| de taille </font><font color="#6a5acd">%i</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>,pflname,pflsize);
+<font color="#a52a2a">484 </font>
+<font color="#a52a2a">485 </font>          pflval = (med_int*) malloc(<font color="#a52a2a"><b>sizeof</b></font>(med_int)*pflsize);
+<font color="#a52a2a">486 </font>          EXIT_IF(pflval == <font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>,<font color="#ff00ff">NULL</font>);
+<font color="#a52a2a">487 </font>          <font color="#a52a2a"><b>if</b></font> ( MEDprofilLire(fid,pflval,pflname) &lt;<font color="#ff00ff">0</font>) {
+<font color="#a52a2a">488 </font>            MESSAGE(<font color="#ff00ff">&quot;Erreur a la lecture des valeurs du profil : &quot;</font>);
+<font color="#a52a2a">489 </font>            SSCRUTE(pflname);
+<font color="#a52a2a">490 </font>            ret = -<font color="#ff00ff">1</font>;
+<font color="#a52a2a">491 </font>          }
+<font color="#a52a2a">492 </font>          printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\t</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">493 </font>          <font color="#a52a2a"><b>for</b></font> (m=<font color="#ff00ff">0</font>;m&lt;pflsize;m++) printf(<font color="#ff00ff">&quot; </font><font color="#6a5acd">%i</font><font color="#ff00ff"> &quot;</font>,*(pflval+m));
+<font color="#a52a2a">494 </font>          printf(<font color="#ff00ff">&quot;</font><font color="#6a5acd">\n</font><font color="#ff00ff">&quot;</font>);
+<font color="#a52a2a">495 </font>          free(pflval);
+<font color="#a52a2a">496 </font>
+<font color="#a52a2a">497 </font>        }
+<font color="#a52a2a">498 </font>
+<font color="#a52a2a">499 </font>      }
+<font color="#a52a2a">500 </font>    }
+<font color="#a52a2a">501 </font>  } <font color="#0000ff">/*</font><font color="#0000ff"> fin for sur les mailles</font><font color="#0000ff">*/</font>
+<font color="#a52a2a">502 </font>
+<font color="#a52a2a">503 </font>  <font color="#a52a2a"><b>return</b></font> ret;
+<font color="#a52a2a">504 </font>}
+<font color="#a52a2a">505 </font>
 </pre>
 </body>
 </html>

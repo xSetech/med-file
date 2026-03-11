@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -25,10 +25,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <string.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   int i;
   med_err ret = 0;
@@ -75,7 +85,7 @@ int main (int argc, char **argv)
       MESSAGE("Erreur a la lecture des infos sur le maillage");
       return -1;
     }   
-    printf("Maillage de nom [%s] de dimension %d \n",maa,mdim);
+    printf("Maillage de nom [%s] de dimension "IFORMAT" \n",maa,mdim);
     if (type_maillage == MED_STRUCTURE)
       printf("- Type : Maillage structure \n");
     else
@@ -101,7 +111,7 @@ int main (int argc, char **argv)
 	MESSAGE("Erreur a la lecture du nombre de noeuds");
 	return -1;
       }   
-      printf("Nombre de noeuds : %d \n",nnoeuds);
+      printf("Nombre de noeuds : "IFORMAT" \n",nnoeuds);
       
       structure_grille = (med_int *) malloc(sizeof(med_int)*mdim);
       if (MEDstructureCoordLire(fid,maa,mdim,structure_grille) < 0) {
@@ -111,7 +121,7 @@ int main (int argc, char **argv)
       if (ret == 0) {
 	printf("Structure des noeuds de la grille : [ ");
 	for (j=0;j<mdim;j++)
-	  printf(" %d ",*(structure_grille+j));
+	  printf(" "IFORMAT" ",*(structure_grille+j));
 	printf(" ] \n");
 	free(structure_grille);
       }
@@ -121,8 +131,8 @@ int main (int argc, char **argv)
 	comp2 = (char *) malloc(sizeof(char)*(mdim*MED_TAILLE_PNOM+1));
 	unit2 = (char *) malloc(sizeof(char)*(mdim*MED_TAILLE_PNOM+1));
 
-	if (ret = MEDcoordLire(fid,maa,mdim,coo,MED_FULL_INTERLACE,MED_ALL,NULL,0,
-			       &repere,comp2,unit2) < 0) {
+	if ((ret = MEDcoordLire(fid,maa,mdim,coo,MED_FULL_INTERLACE,MED_ALL,NULL,0,
+				&repere,comp2,unit2)) < 0) {
 	  MESSAGE("Erreur a la lecture des coordonnees des noeuds");
 	  ret = -1;
 	}   
@@ -164,7 +174,7 @@ int main (int argc, char **argv)
 	  MESSAGE("Erreur a la lecture de la taille de l'indice");
 	  return -1;
 	}   
-	printf("Lecture de la taille de l'indice : %d \n",nind);
+	printf("Lecture de la taille de l'indice : "IFORMAT" \n",nind);
 	
 	  /* on lit le tableau des indices */
 	indices = (med_float *) malloc(sizeof(med_float)*nind);

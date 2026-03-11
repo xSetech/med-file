@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -34,10 +34,25 @@
 med_err 
 _MEDnObjets(med_idt fid,char *chemin,int *n)
 {
-  int idx;
+  /*int idx;*/
+  /*   if ((idx  = H5Giterate(fid,chemin,NULL,_MEDindiceNum,(void *)n)) < 0) */
+  /*     return -1; */
 
-  if ((idx  = H5Giterate(fid,chemin,NULL,_MEDindiceNum,(void *)n)) < 0)
-    return -1;
+  /* EF */
+  med_err ret=-1;
+  med_idt id=0;
+  herr_t  err;
+  hsize_t num_obj=0;
 
-  return 0;
+  if ( (id = H5Gopen(fid,chemin)) < 0   ) goto ERROR;
+
+  if ( (err =H5Gget_num_objs(id,&num_obj) ) < 0 ) goto ERROR; 
+
+  ret = 0;
+  *n = (med_err) num_obj;
+
+ ERROR:
+  if (id) H5Gclose(id);
+
+  return ret;
 }

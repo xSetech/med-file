@@ -8,7 +8,12 @@ AUX_DIST	= $(ac_aux_dir)/config.guess \
 		  $(ac_aux_dir)/mdate-sh \
 		  $(ac_aux_dir)/missing \
 		  $(ac_aux_dir)/mkinstalldirs \
-		  $(ac_aux_dir)/depcomp
+		  $(ac_aux_dir)/depcomp \
+		  $(ac_aux_dir)/libtool.m4 \
+		  $(ac_aux_dir)/ltoptions.m4\
+		  $(ac_aux_dir)/ltsugar.m4\
+		  $(ac_aux_dir)/ltversion.m4\
+		  $(ac_aux_dir)/lt~obsolete.m4
 
 ##AUX_DIST_EXTRA  = $(ac_aux_dir)/
 
@@ -17,5 +22,5 @@ EXTRA_DIST = bootstrap LGPL $(ac_aux_dir)/automake.common
 MAINTAINERCLEANFILES = Makefile.in aclocal.m4 configure config-h.in stamp-h.in config.cache config.h.in config.log config.status $(AUX_DIST)
 
 # Process the following directories
-SUBDIRS = include src tests tools doc
+SUBDIRS = include src tools doc
 

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -35,9 +35,9 @@
    <locname> est à passer en paramètre de MEDchampEcrire.
  */
 
-#include <med_outils.h>
 #include <med.h>
 #include <med_config.h>
+#include <med_outils.h>
 
 #include <string.h>
 #include <stdlib.h>
@@ -51,11 +51,17 @@ MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_
   med_err ret = -1;
   med_int typegeo = -1;
   char chemin[MED_TAILLE_GAUSS+1]="";
+  med_mode_acces MED_MODE_ACCES;
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
    */
   _MEDmodeErreurVerrouiller();
+
+  if ( (MED_MODE_ACCES = _MEDmodeAcces(fid) ) == MED_UNDEF_MODE_ACCES ) {
+    MESSAGE("Impossible de déterminer le mode d'acces au fichier ");
+    goto ERROR;
+  }
 
   /*
    * MED_GAUSS_ELNO est un mot cle reserve
@@ -80,6 +86,8 @@ MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_
    * Si le groupe <locname> n'existe pas, on le cree
    * Sinon => erreur
    */
+  NOFINALBLANK(locname,ERROR);
+
   if ((chid = _MEDdatagroupOuvrir(gid,locname)) >= 0) {
     if ( MED_MODE_ACCES != MED_LECTURE_ECRITURE ) {
       MESSAGE("Le nom de localisation existe déjà : ");
@@ -118,10 +126,10 @@ MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_
    */
  
   dimd[0] = (type_geo%100)*(type_geo/100); 
-  if ( _MEDdatasetNumEcrire(chid,MED_NOM_COO,MED_FLOAT64,mode_coo,(type_geo/100),MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+  if ( _MEDdatasetNumEcrire(chid,MED_NOM_COO,MED_FLOAT64,mode_coo,(type_geo/100),MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 			    (unsigned char*) refcoo)  < 0 ) {
     MESSAGE("Impossible d'ecrire le dataset : ");SSCRUTE(MED_NOM_COO);
-    ISCRUTE(dimd); goto ERROR;
+    ISCRUTE_size(dimd[0]); goto ERROR;
   }
 
   /*
@@ -129,10 +137,10 @@ MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_
    */
    
   dimd[0] = ngauss*(type_geo/100);
-  if ( _MEDdatasetNumEcrire(chid,MED_NOM_GAU,MED_FLOAT64,mode_coo,(type_geo/100),MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+  if ( _MEDdatasetNumEcrire(chid,MED_NOM_GAU,MED_FLOAT64,mode_coo,(type_geo/100),MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 			    (unsigned char*) gscoo)  < 0 ) {
     MESSAGE("Impossible d'ecrire le dataset : ");SSCRUTE(MED_NOM_GAU);
-    ISCRUTE(dimd); goto ERROR;
+    ISCRUTE_size(dimd[0]); goto ERROR;
   }
   
   /*
@@ -140,12 +148,12 @@ MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_
    */
    
   dimd[0] = ngauss; 
-  if ( _MEDdatasetNumEcrire(chid,MED_NOM_VAL,MED_FLOAT64,mode_coo,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+  if ( _MEDdatasetNumEcrire(chid,MED_NOM_VAL,MED_FLOAT64,mode_coo,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 			    (unsigned char*) wg)  < 0 ) {
     MESSAGE("Impossible d'ecrire le dataset : ");SSCRUTE(MED_NOM_VAL);
-    ISCRUTE(dimd); goto ERROR;
+    ISCRUTE_size(dimd[0]); goto ERROR;
   }
-  
+
 
   ret = 0;
 
@@ -157,12 +165,12 @@ MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_
   
   if (chid>0)     if (_MEDdatagroupFermer(chid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(chid); ret = -1; 
+    ISCRUTE_id(chid); ret = -1; 
   }
 
   if (gid>0)     if (_MEDdatagroupFermer(gid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(gid); ret = -1; 
+    ISCRUTE_id(gid); ret = -1; 
   }
   
   return ret;

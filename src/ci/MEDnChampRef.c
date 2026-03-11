@@ -40,22 +40,21 @@ med_int MEDnChampRef(med_idt fid, char * cha, med_entite_maillage type_ent,
   strcat(chemin,"/");
 
   /* 
-   * On construit le nom du datagroup de niveau 1 <type_ent>[.<type_geo>] n'existe pas => erreur
+   * On construit le nom du datagroup de niveau 1 <_type_ent>[.<type_geo>] n'existe pas => erreur
    */
+
   if ( _MEDnomEntite(nomdatagroup1,type_ent ) < 0) {
     MESSAGE("L'entité demandée n'est pas une entité <med_entite_maillage> : ");
     SSCRUTE(chemin); ISCRUTE(type_ent); return -1;
   };
-
-  if ((type_ent != MED_NOEUD))
-    {
-      if ( _MEDnomGeometrie(tmp1,type_geo) < 0) {
-	MESSAGE("Le type géométrique demandé n'est pas un <med_geometrie_element> : ");
-	SSCRUTE(chemin); ISCRUTE(type_geo); return -1;
-      };
-      strcat(nomdatagroup1,".");
-      strcat(nomdatagroup1,tmp1);
-    }
+  if ((type_ent != MED_NOEUD)) {
+    if ( _MEDnomGeometrie(tmp1,type_geo) < 0) {
+      MESSAGE("Le type géométrique demandé n'est pas un <med_geometrie_element> : ");
+      SSCRUTE(chemin); ISCRUTE(type_geo); return -1;
+    };
+    strcat(nomdatagroup1,".");
+    strcat(nomdatagroup1,tmp1);
+  }
   strcat(chemin,nomdatagroup1);
   strcat(chemin,"/");
 

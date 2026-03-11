@@ -957,7 +957,11 @@ Acc&egrave;s aux sources :
 
 
 <H1> <A NAME="4.">Conventions utilis&eacute;es pour d&eacute;finir les entit&eacute;s d'un maillage MED</A></H1>
-
+<ul>
+<li> Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités.   
+<li> Tous les éléments ont une numérotation propre à leur type géométrique. Par exemple, la définition d'une connectivité descendante MED_HEXA8 se base sur des faces MED_QUAD4 numérotés de 1..nq où nq correspond au nombre de faces MED_QUAD4.
+Une numérotion globale implicite existe sur les éléments, elle consiste à parcourir l'ensemble des types géométrique dans l'ordre de définition du modèle de données.  
+</ul>
 <H3> <A NAME="4.1">Convention sur la d&eacute;finition de la connectivit&eacute; des &eacute;l&eacute;ments g&eacute;om&eacute;triques</A></H3>
 
 <P>

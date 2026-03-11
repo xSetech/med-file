@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -19,7 +19,6 @@
 #include <med.h>
 #include <med_config.h>
 #include <med_outils.h>
-
 #include <string.h>
 #include <stdlib.h>
 
@@ -27,66 +26,20 @@ med_err
 MEDjointCr(med_idt fid,char *maa_lcl, char *jn, char *desc,
 	   med_int dom,char *maa_dist)
 {
-  med_idt root,jntid;
-  med_err ret;
-  char chemin[MED_TAILLE_MAA+MED_TAILLE_JNT+MED_TAILLE_NOM+1];
-  char tmp[MED_TAILLE_JNT+1];
-  med_int nbc=0;
+  char *  name = "MEDjointCr";
+  int     dummy=0;
+  med_err fret=-1;
+  med_int majeur, mineur, release;
+  MedFuncType func;
 
-  /*
-   * On inhibe le gestionnaire d'erreur HDF 5
-   */
-  _MEDmodeErreurVerrouiller();
+  MEDversionLire(fid, &majeur, &mineur, &release);
+  
+  func = _MEDversionedApi(name,majeur,mineur,release);
+  if ( func != (MedFuncType) NULL )
+    func (dummy, fid, maa_lcl, jn, desc,
+	  dom, maa_dist , &fret);
 
-  /* 
-   * Si le Data Group "JNT" n'existe pas, on le cree
-   */
-  strcpy(chemin,MED_MAA);
-  strcat(chemin,maa_lcl);
-  strncpy(tmp,MED_JNT,MED_TAILLE_JNT-1);
-  tmp[MED_TAILLE_JNT-1] = '\0';
-  strcat(chemin,tmp);
-  if ((root = _MEDdatagroupOuvrir(fid,chemin)) < 0)
-    if ((root = _MEDdatagroupCreer(fid,chemin)) < 0)
-      return -1;
 
-  /*
-   * Si un joint du meme nom existe => erreur
-   * Sinon on le cree
-   */
-  if ((jntid = _MEDdatagroupOuvrir(root,jn)) >= 0)
-    return -1;
-  if ((jntid = _MEDdatagroupCreer(root,jn)) < 0)
-    return -1;
+  return fret;
 
-  /*
-   * L'attribut "DES"
-   */
-  if ((ret = _MEDattrStringEcrire(jntid,MED_NOM_DES,MED_TAILLE_DESC,desc)) < 0)
-    return -1;
-
-  /*
-   * L'attribut "MAI"
-   */
-  if ((ret = _MEDattrStringEcrire(jntid,MED_NOM_MAI,MED_TAILLE_MAA,maa_dist)) < 0)
-    return -1;
-
-  /*
-   * L'attribut "DOM"
-   */
-  if ((ret = _MEDattrEntierEcrire(jntid,MED_NOM_DOM,&dom)) < 0)
-    return -1;
-
-  /*
-   * On ferme tout 
-   */
-  if ((ret = _MEDdatagroupFermer(jntid)) < 0)
-    return -1;
-  if ((ret = _MEDdatagroupFermer(root)) < 0)
-    return -1;
-
-  return 0 ; 
 }
-
-
-

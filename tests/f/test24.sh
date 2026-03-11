@@ -1,1 +1,1 @@
-./test24 > /dev/null 2>&1
+${EXECDIR}/test24 > /dev/null 2>&1

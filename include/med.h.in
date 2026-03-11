@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -20,6 +20,18 @@
 #define MED_H
 
 #include <hdf5.h>
+
+#define HDF5_VERSION (H5_VERS_MAJOR * 10000 + H5_VERS_MINOR * 100  + H5_VERS_RELEASE )
+#if HDF5_VERSION < 10607
+#define HDF5_SELECT_BUG (const hsize_t **)
+#else
+#define HDF5_SELECT_BUG
+#endif
+
+
+#define MED_NUM_MAJEUR @MED_NUM_MAJEUR@
+#define MED_NUM_MINEUR @MED_NUM_MINEUR@
+#define MED_NUM_RELEASE @MED_NUM_RELEASE@
 
 #define MED_NULL       (void *) NULL
 #define MED_MAX_PARA        20
@@ -42,25 +54,27 @@ typedef enum {MED_FULL_INTERLACE,
 
 typedef enum {MED_NO_PFLMOD,
               MED_GLOBAL,
-	      MED_COMPACT }  med_mode_profil; 
+	      MED_COMPACT }  med_mode_profil;
+          
+typedef enum {MED_PFL_NON_COMPACT, MED_PFL_COMPACT} med_lecture_profil;
 
 /* 
    MED_LECTURE          : Ouverture en lecture seule
    MED_LECTURE_ECRITURE : Ouverture en lecture/ecriture, si un élément existe il est écrasé
    MED_LECTURE_AJOUT    : Ouverture en lecture/ecriture, si un élément existe une erreur est générée
    MED_CREATION         : Créer le fichier s'il n'existe pas, l'écrase sinon
-   MED_MODE_ACCESS      : Variable globale interne le mode d'ouverture
+   MED_MODE_ACCESS      : Variable globale interne initialisée au mode d'ouverture
 */
-typedef enum {MED_LECTURE, MED_LECTURE_ECRITURE, MED_LECTURE_AJOUT, MED_CREATION} med_mode_acces; 
-extern med_mode_acces MED_MODE_ACCES; 
+typedef enum {MED_LECTURE, MED_LECTURE_ECRITURE, 
+	MED_LECTURE_AJOUT, MED_CREATION, MED_UNDEF_MODE_ACCES} med_mode_acces; 
 
 typedef enum {MED_NON_STRUCTURE, MED_STRUCTURE} med_maillage;
 
 typedef enum {MED_GRILLE_CARTESIENNE, MED_GRILLE_POLAIRE, MED_GRILLE_STANDARD} med_type_grille;
 
-typedef enum {MED_MAILLE, MED_FACE, MED_ARETE, MED_NOEUD} med_entite_maillage; 
+typedef enum {MED_MAILLE, MED_FACE, MED_ARETE, MED_NOEUD, MED_NOEUD_MAILLE } med_entite_maillage;
 
-extern char *  MED_ENTITE_MAILLAGE_AFF[4];
+extern char * MED_ENTITE_MAILLAGE_AFF[5];
 
 typedef enum {MED_COOR, MED_CONN, MED_NOM, MED_NUM, MED_FAM,MED_COOR_IND1,MED_COOR_IND2,MED_COOR_IND3} med_table;
 

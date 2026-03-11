@@ -1,5 +1,5 @@
 C*************************************************************************
-C COPYRIGHT (C) 1999 - 2003  EDF R&D
+C COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -74,7 +74,7 @@ C
       data indgeo    /  1,4,6,7 /
 C      
 C     ** Creation du fichier test19.med
-      call efouvr(fid,'test19.med',MED_CREATION, cret)
+      call efouvr(fid,'test19.med',MED_LECTURE_ECRITURE, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation du fichier'

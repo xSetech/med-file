@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -49,7 +49,7 @@ MEDnPasdetemps(med_idt fid,char *cha,med_entite_maillage type_ent,
   strcpy(chemin,MED_CHA);
   strcat(chemin,cha);
   strcat(chemin,"/");
- 
+
   if ((ret = _MEDnomEntite(nomdatagroup1,type_ent)) < 0)
     return -1;
   if ((type_ent != MED_NOEUD))

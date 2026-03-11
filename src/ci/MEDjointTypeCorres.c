@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -83,8 +83,9 @@ MEDjointTypeCorres(med_idt fid, char *maa, char *jn,int ind,
       *typ_ent_distant = typ_geo_ent[geo_ent_distant][0];
       *typ_geo_distant = typ_geo_ent[geo_ent_distant][1];
       
-      if (nent=MEDjointnCorres(fid,maa,jn,*typ_ent_local,*typ_geo_local,
-				*typ_ent_distant,*typ_geo_distant)>0) {
+      if ( (nent=MEDjointnCorres(fid,maa,jn,*typ_ent_local,*typ_geo_local,
+				*typ_ent_distant,*typ_geo_distant)
+	    ) >0 ) {
 	ind_type_courrant ++;
       }
     }

@@ -642,7 +642,7 @@ Dans le cas de maillage réparti sur plusieurs sous-domaines
 l'attribut optionnel "numero global" recevra le numéro du
 noeud par rapport au domaine global. Le support de
 maillages distribué est décrit
-dans la section <a href="modele_de_donnees.html#joints">???</a>.
+dans la section <a href="joint_utilisateur.html"> Joints</a> du guide utilisateur.
 </P>
 
 
@@ -1344,6 +1344,7 @@ On peut associer une valeur scalaire par composante du champ à :
 <LI> Un élément (maille, face ou arête).
 </UL>
 <LI> Aux points de Gauss d'un élément d'un maillage.
+<li> Aux noeuds d'un élément d'un maillage.
 </ul>
 </P>
 
@@ -1367,6 +1368,7 @@ contient donc de un à plusieurs objets "Valeur par composante" et
 porte une référence vers un objet "Noeud".
 </P>
 
+
 <P>
 La classe "Valeur sur élément" permet d'associer une valeur scalaire par
 composante du champ  :
@@ -1376,6 +1378,10 @@ composante du champ  :
 <li> Soit aux points de Gauss d'un élément d'un maillage. Dans ce cas, l'objet 
      contient de un à plusieurs objets "Valeur au point de Gauss" 
      (un objet par point de Gauss). Un objet "Valeur au point de Gauss"
+     contient lui-même de un à plusieurs objets "Valeur par composante".
+<li> Soit aux noeuds qui composent cet élément. Dans ce cas, l'objet 
+     contient de un à plusieurs objets "Valeur au noeud" 
+     (un objet par noeud). Un objet "Valeur au noeud"
      contient lui-même de un à plusieurs objets "Valeur par composante".
 </ul>
 De plus un objet "Valeur sur élément" porte une référence

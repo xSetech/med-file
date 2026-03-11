@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -50,7 +50,7 @@ MEDnVal(med_idt fid, char *cha, med_entite_maillage type_ent,
   char chemin_i [MED_TAILLE_CHA+(MED_TAILLE_NOM+1)+(2*MED_TAILLE_NOM_ENTITE+2)+(2*MED_MAX_PARA+1)+(MED_TAILLE_NOM)+1]="";  
   char pfltmp[MED_TAILLE_NOM+1]="";
   char maa_i [MED_TAILLE_NOM+1]="";
-  med_size   psize=0;
+  med_int   psize=0;
   
   /*
    * On inhibe le gestionnaire d'erreur HDF 
@@ -65,15 +65,16 @@ MEDnVal(med_idt fid, char *cha, med_entite_maillage type_ent,
   strcat(chemin,"/");
 
   /* On cree le nom du datagroup de niveau 1  <type_ent>[.<type_geo>] */
+  /* modif pour la version 2.3.3 */
+  
   if ( _MEDnomEntite(nomdatagroup1,type_ent) < 0 )
     goto ERROR;
-  if ((type_ent != MED_NOEUD))
-    {
-      if ( _MEDnomGeometrie(tmp1,type_geo) < 0)
-	goto ERROR;
-      strcat(nomdatagroup1,".");
-      strcat(nomdatagroup1,tmp1);
-    }
+  if ((type_ent != MED_NOEUD)) {
+    if ( _MEDnomGeometrie(tmp1,type_geo) < 0)
+      goto ERROR;
+    strcat(nomdatagroup1,".");
+    strcat(nomdatagroup1,tmp1);
+  }
   strcat(chemin,nomdatagroup1);
   strcat(chemin,"/");
 
@@ -139,6 +140,9 @@ MEDnVal(med_idt fid, char *cha, med_entite_maillage type_ent,
       ISCRUTE(ngauss);goto ERROR;
     };   
 
+    if (type_ent == MED_NOEUD_MAILLE )
+      ngauss = type_geo % 100;
+
     n= ngauss * psize;
     
     break;
@@ -154,7 +158,7 @@ MEDnVal(med_idt fid, char *cha, med_entite_maillage type_ent,
     if (datagroup3>0) 
       if ( _MEDdatagroupFermer(datagroup3) < 0) {
 	MESSAGE("Impossible de fermer le datagroup : ");
-	ISCRUTE(datagroup3); n = -1; 
+	ISCRUTE_int(datagroup3); n = -1; 
       } 
   
   return n;

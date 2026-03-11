@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -25,10 +25,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
 
-int main ()
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
+
+int main (int argc, char **argv)
+
+
 {
   med_err ret;
   med_idt fid;
@@ -41,7 +51,7 @@ int main ()
   med_float valr1 = 67.98;
  
   /* Creation du fichier test21.med */
-  if ((fid = MEDouvrir("test21.med",MED_CREATION)) < 0) {
+  if ((fid = MEDouvrir("test21.med",MODE_ACCES)) < 0) {
     MESSAGE("Erreur a la creation du fichier test21.med");
     return -1;
   }

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -18,10 +18,28 @@
 
 #ifndef MED_MISC_H
 #define MED_MISC_H
+
 #include <med.h>
+#include <stdarg.h>
+
+/* type fonction MED pour le versionement des APIs */
+typedef void (*MedFuncType)(int,...) ;
+
+extern 
+MedFuncType    _MEDversionedApi(char * name, med_int majeur,
+				 med_int mineur, med_int release);
+
+extern 
+med_mode_acces _MEDmodeAcces (med_idt oid);
+
+extern
+med_err _MEDsetModeAcces(med_idt fid, med_mode_acces mode);
 
 
 /* CHAINES DE CARACTERES FORTRAN => C */
+extern
+med_err _MEDcstring(char *source, char *dest);
+
 extern
 char *_MED1cstring(char *chaine,int longueur_reelle,int longueur_fixee);
 

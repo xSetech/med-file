@@ -72,12 +72,12 @@ EXTRA_DIST = \
 ./modele_de_donnees.html\
 ./noeud_reference.html\
 ./noeud_utilisateur.html\
-./root.html\
+./root.html.in\
 ./utilitaires.html\
 ./user_guide.html\
 ./medimport.html\
 ./scalaire_reference.html\
-./installation.html\
+./installation.html.in\
 ./scalaire_utilisateur.html\
 ./passageV2.1_V2.2.html\
 ./passageV2.2_V2.3.html\

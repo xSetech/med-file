@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -31,7 +31,7 @@
 #ifdef PPRO_NT
 med_int 
 __stdcall EDFGAUI(med_int *fid, med_int *indice, char * locname, unsigned int bidon,
-		  (med_int) *typ_geo, med_int *ngauss)
+		  med_int *typ_geo, med_int *ngauss)
 #else
 med_int
 nedfgaui(med_int *fid,med_int *indice, char * locname,

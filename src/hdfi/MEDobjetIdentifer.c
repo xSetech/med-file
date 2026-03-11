@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -33,7 +33,7 @@
  *     - nom     (OUT)    : le nom 
  * - Resultat : 0 en cas de succes, -1 sinon
  */ 
-med_err 
+med_err
 _MEDobjetIdentifier(med_idt fid,char *chemin,int indice,void *nom)
 {
   int idx;
@@ -44,3 +44,4 @@ _MEDobjetIdentifier(med_idt fid,char *chemin,int indice,void *nom)
 
   return 0;
 }
+

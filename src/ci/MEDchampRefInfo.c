@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2002  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -70,15 +70,16 @@ MEDchampRefInfo(med_idt fid,char *champ,
   /* 
    * Si le Data Group  de niveau 1 <type_ent>[.<type_geo>] n'existe pas => erreur
    */
+  /* modif pour la version 2.3.3 */
+  
   if (_MEDnomEntite(nomdatagroup1,type_ent) < 0)
     goto ERROR;
-  if ((type_ent != MED_NOEUD))
-    {
-      if (_MEDnomGeometrie(tmp1,type_geo) < 0)
-	goto ERROR;
-      strcat(nomdatagroup1,".");
-      strcat(nomdatagroup1,tmp1);
-    }
+  if ((type_ent != MED_NOEUD)) {
+    if (_MEDnomGeometrie(tmp1,type_geo) < 0)
+      goto ERROR;
+    strcat(nomdatagroup1,".");
+    strcat(nomdatagroup1,tmp1);
+  }
   strcat(chemin,nomdatagroup1);
   strcat(chemin,"/");
 
@@ -97,7 +98,7 @@ MEDchampRefInfo(med_idt fid,char *champ,
   num = indice - 1;
   if (_MEDobjetIdentifier(fid,chemin,num,maa) < 0) {
     MESSAGE("Impossible de trouver un groupe à l'indice spécifié : ");
-    SSCRUTE(chemin); SSCRUTE(num); goto ERROR;
+    SSCRUTE(chemin); ISCRUTE_int(num); goto ERROR;
   };
   strcat(chemin,maa);
  
@@ -115,7 +116,7 @@ MEDchampRefInfo(med_idt fid,char *champ,
   /* Lire le nbre des points de GAUSS*/
   if (_MEDattrEntierLire(datagroup3,MED_NOM_NGA,ngauss) < 0) {
     MESSAGE("Erreur à la lecture de l'attribut MED_NOM_NGA : ");
-    ISCRUTE(ngauss);goto ERROR;
+    ISCRUTE(*ngauss);goto ERROR;
   };
 
 
@@ -149,12 +150,12 @@ MEDchampRefInfo(med_idt fid,char *champ,
   
   if (datagroup3>0)     if (_MEDdatagroupFermer(datagroup3) < 0) {
       MESSAGE("Impossible de fermer le datagroup : ");
-      SSCRUTE(datagroup3); ret = -1; 
+      ISCRUTE_int(datagroup3); ret = -1; 
   }
   
   if (gid_maa>0)  if (_MEDdatagroupFermer(gid_maa) < 0) {
       MESSAGE("Impossible de fermer le datagroup : ");
-      SSCRUTE(gid_maa); ret = -1; 
+      ISCRUTE_id(gid_maa); ret = -1; 
   }
   
   if (gid_lien>0) if (_MEDdatagroupFermer(gid_lien) < 0) {

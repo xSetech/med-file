@@ -1,9 +1,9 @@
-HDF5 "test19.med" {
+
 GROUP "/" {
    GROUP "ENS_MAA" {
       GROUP "maillage_test19" {
          ATTRIBUTE "DIM" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 2
@@ -22,7 +22,7 @@ GROUP "/" {
             }
          }
          ATTRIBUTE "TYP" {
-            DATATYPE  H5T_STD_I32LE
+            
             DATASPACE  SCALAR
             DATA {
             (0): 0
@@ -32,7 +32,7 @@ GROUP "/" {
             GROUP "ELEME" {
                GROUP "FAMILLE_ELEMENT_1" {
                   ATTRIBUTE "NUM" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): -1
@@ -40,7 +40,7 @@ GROUP "/" {
                   }
                   GROUP "GRO" {
                      ATTRIBUTE "NBR" {
-                        DATATYPE  H5T_STD_I32LE
+                        
                         DATASPACE  SCALAR
                         DATA {
                         (0): 2
@@ -79,7 +79,7 @@ GROUP "/" {
                }
                GROUP "FAMILLE_ELEMENT_2" {
                   ATTRIBUTE "NUM" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): -2
@@ -87,7 +87,7 @@ GROUP "/" {
                   }
                   GROUP "GRO" {
                      ATTRIBUTE "NBR" {
-                        DATATYPE  H5T_STD_I32LE
+                        
                         DATASPACE  SCALAR
                         DATA {
                         (0): 1
@@ -117,7 +117,7 @@ GROUP "/" {
                }
                GROUP "FAMILLE_ELEMENT_3" {
                   ATTRIBUTE "NUM" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): -3
@@ -125,7 +125,7 @@ GROUP "/" {
                   }
                   GROUP "GRO" {
                      ATTRIBUTE "NBR" {
-                        DATATYPE  H5T_STD_I32LE
+                        
                         DATASPACE  SCALAR
                         DATA {
                         (0): 1
@@ -155,7 +155,7 @@ GROUP "/" {
                }
                GROUP "FAMILLE_ELEMENT_4" {
                   ATTRIBUTE "NUM" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): -4
@@ -163,7 +163,7 @@ GROUP "/" {
                   }
                   GROUP "GRO" {
                      ATTRIBUTE "NBR" {
-                        DATATYPE  H5T_STD_I32LE
+                        
                         DATASPACE  SCALAR
                         DATA {
                         (0): 2
@@ -203,7 +203,7 @@ GROUP "/" {
             }
             GROUP "FAMILLE_ZERO" {
                ATTRIBUTE "NUM" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 0
@@ -213,7 +213,7 @@ GROUP "/" {
             GROUP "NOEUD" {
                GROUP "FAMILLE_NOEUD_1" {
                   ATTRIBUTE "NUM" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 1
@@ -221,7 +221,7 @@ GROUP "/" {
                   }
                   GROUP "GRO" {
                      ATTRIBUTE "NBR" {
-                        DATATYPE  H5T_STD_I32LE
+                        
                         DATASPACE  SCALAR
                         DATA {
                         (0): 2
@@ -260,7 +260,7 @@ GROUP "/" {
                }
                GROUP "FAMILLE_NOEUD_2" {
                   ATTRIBUTE "NUM" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 2
@@ -268,7 +268,7 @@ GROUP "/" {
                   }
                   GROUP "GRO" {
                      ATTRIBUTE "NBR" {
-                        DATATYPE  H5T_STD_I32LE
+                        
                         DATASPACE  SCALAR
                         DATA {
                         (0): 1
@@ -298,7 +298,7 @@ GROUP "/" {
                }
                GROUP "FAMILLE_NOEUD_3" {
                   ATTRIBUTE "NUM" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 3
@@ -306,7 +306,7 @@ GROUP "/" {
                   }
                   GROUP "GRO" {
                      ATTRIBUTE "NBR" {
-                        DATATYPE  H5T_STD_I32LE
+                        
                         DATASPACE  SCALAR
                         DATA {
                         (0): 1
@@ -336,7 +336,7 @@ GROUP "/" {
                }
                GROUP "FAMILLE_NOEUD_4" {
                   ATTRIBUTE "NUM" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 4
@@ -344,7 +344,7 @@ GROUP "/" {
                   }
                   GROUP "GRO" {
                      ATTRIBUTE "NBR" {
-                        DATATYPE  H5T_STD_I32LE
+                        
                         DATASPACE  SCALAR
                         DATA {
                         (0): 2
@@ -386,13 +386,13 @@ GROUP "/" {
          GROUP "MAI" {
             GROUP "SE2" {
                DATASET "FAM" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SIMPLE { ( 3 ) / ( 3 ) }
                   DATA {
                   (0): -1, -2, -3
                   }
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 3
@@ -402,13 +402,13 @@ GROUP "/" {
             }
             GROUP "TE4" {
                DATASET "FAM" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SIMPLE { ( 1 ) / ( 1 ) }
                   DATA {
                   (0): -3
                   }
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 1
@@ -418,13 +418,13 @@ GROUP "/" {
             }
             GROUP "TR3" {
                DATASET "FAM" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SIMPLE { ( 2 ) / ( 2 ) }
                   DATA {
                   (0): -4, 0
                   }
                   ATTRIBUTE "NBR" {
-                     DATATYPE  H5T_STD_I32LE
+                     
                      DATASPACE  SCALAR
                      DATA {
                      (0): 2
@@ -435,13 +435,13 @@ GROUP "/" {
          }
          GROUP "NOE" {
             DATASET "FAM" {
-               DATATYPE  H5T_STD_I32LE
+               
                DATASPACE  SIMPLE { ( 6 ) / ( 6 ) }
                DATA {
                (0): 1, 2, 3, 4, 0, 3
                }
                ATTRIBUTE "NBR" {
-                  DATATYPE  H5T_STD_I32LE
+                  
                   DATASPACE  SCALAR
                   DATA {
                   (0): 6
@@ -453,24 +453,24 @@ GROUP "/" {
    }
    GROUP "INFOS_GENERALES" {
       ATTRIBUTE "MAJ" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
          (0): 2
          }
       }
       ATTRIBUTE "MIN" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
          (0): 3
          }
       }
       ATTRIBUTE "REL" {
-         DATATYPE  H5T_STD_I32LE
+         
          DATASPACE  SCALAR
          DATA {
-         (0): 1
+         (0): 5
          }
       }
    }

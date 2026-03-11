@@ -1,6 +1,6 @@
-HDF5 "test2.med" {
+
 ATTRIBUTE "/ENS_MAA/maa1/DIM" {
-   DATATYPE  H5T_STD_I32LE
+   
    DATASPACE  SCALAR
    DATA {
    (0): 3
@@ -19,7 +19,7 @@ ATTRIBUTE "/ENS_MAA/maa1/DES" {
    }
 }
 ATTRIBUTE "/ENS_MAA/maa1/TYP" {
-   DATATYPE  H5T_STD_I32LE
+   
    DATASPACE  SCALAR
    DATA {
    (0): 0
@@ -27,7 +27,7 @@ ATTRIBUTE "/ENS_MAA/maa1/TYP" {
 }
 GROUP "/ENS_MAA/maa2" {
    ATTRIBUTE "DIM" {
-      DATATYPE  H5T_STD_I32LE
+      
       DATASPACE  SCALAR
       DATA {
       (0): 2
@@ -46,14 +46,14 @@ GROUP "/ENS_MAA/maa2" {
       }
    }
    ATTRIBUTE "TYP" {
-      DATATYPE  H5T_STD_I32LE
+      
       DATASPACE  SCALAR
       DATA {
       (0): 0
       }
    }
    ATTRIBUTE "ESP" {
-      DATATYPE  H5T_STD_I32LE
+      
       DATASPACE  SCALAR
       DATA {
       (0): 3
@@ -62,7 +62,7 @@ GROUP "/ENS_MAA/maa2" {
 }
 GROUP "/ENS_MAA/maa3" {
    ATTRIBUTE "DIM" {
-      DATATYPE  H5T_STD_I32LE
+      
       DATASPACE  SCALAR
       DATA {
       (0): 1
@@ -81,33 +81,37 @@ GROUP "/ENS_MAA/maa3" {
       }
    }
    ATTRIBUTE "TYP" {
-      DATATYPE  H5T_STD_I32LE
+      
       DATASPACE  SCALAR
       DATA {
       (0): 1
       }
    }
+   GROUP "MAI" {
+      GROUP "SE2" {
+      }
+   }
 }
 GROUP "/INFOS_GENERALES" {
    ATTRIBUTE "MAJ" {
-      DATATYPE  H5T_STD_I32LE
+      
       DATASPACE  SCALAR
       DATA {
       (0): 2
       }
    }
    ATTRIBUTE "MIN" {
-      DATATYPE  H5T_STD_I32LE
+      
       DATASPACE  SCALAR
       DATA {
       (0): 3
       }
    }
    ATTRIBUTE "REL" {
-      DATATYPE  H5T_STD_I32LE
+      
       DATASPACE  SCALAR
       DATA {
-      (0): 1
+      (0): 5
       }
    }
 }

@@ -81,6 +81,7 @@ Les routines disponibles permettent de :
      <li> Les noeuds. 
      <li> Les éléments.
      <lI> Les points de Gauss des éléments.
+     <li> Les noeuds par maille.
      </UL>
      Ces valeurs peuvent être associées à
      <ul>
@@ -107,6 +108,7 @@ Les routines disponibles permettent de :
      <li> Les noeuds. 
      <li> Les éléments.
      <lI> Les points de Gauss des éléments.
+     <li> Les noeuds par maille.
      </UL>
      Ces valeurs peuvent être associées à
      <ul>
@@ -128,7 +130,7 @@ Ces routines sont détaillées dans le <A HREF="champ_reference.html" target="root
 <P>
 La routine <i>MEDChampCr/efchac</i> permet de créer un champ dans un fichier
 MED.
-Un champ est identifié par son nom qui est une chaîne de MED_TAILLE_NOM (32) caractères.
+Un champ est identifié par son nom qui est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 </P>
 
 <P>
@@ -160,6 +162,7 @@ Les valeurs peuvent porter sur :
 <li> Les noeuds. 
 <li> Les éléments.
 <lI> Les points de Gauss des éléments.
+<li> Les noeuds par maille.
 </UL>
 Ces valeurs peuvent être associées à
 <ul>
@@ -421,7 +424,7 @@ Les informations lues sont :
 Remarques :
 <ul>
 <li> 
-Un champ est identifié par son nom qui est une chaîne de MED_TAILLE_NOM (32) caractères.
+Un champ est identifié par son nom qui est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <li>
 Un champ est composé de plusieurs composantes scalaires. Chaque composante
 se voit attribuer un nom et une unité.
@@ -519,7 +522,8 @@ Remarques :
 <LI> <i>MED_COMPACT</i> : Le nombre de valeurs définies par le profil.
 <LI> <i>MED_GLOBAL</I> : Le nombre total de valeurs du champ.
 </ul>
-<LI> Cette routine prend en compte le nombre de points de Gauss, mais pas
+<LI> Cette routine prend en compte le nombre de points de Gauss ou le nombre
+ de noeuds par maille, mais pas
      le nombre de composantes du champ. A l'allocation, il convient donc
      de multiplier le nombre de valeur obtenu par le nombre de composantes.
 </ul>
@@ -537,6 +541,7 @@ Les valeurs peuvent porter sur :
 <li> Les noeuds. 
 <li> Les éléments.
 <lI> Les points de Gauss des éléments.
+<li> Les noeuds par maille.
 </UL>
 <LI> Pour une séquence de calcul (pas de temps/numéro d'ordre).
 <LI> Pour un maillage donné. 
@@ -584,8 +589,8 @@ Remarques :
 Le programme suivant présente les différents cas d'utilisations
 possibles quant à l'écriture de valeurs d'un champ de résultat dans un fichier MED -i.e :
 <ul>
-<LI> Création dans le fichier "test10.med" de deux champs : un champ entier et un champ réel.
-<LI> Ecriture de valeurs de résultats dans ces deux champs selon différents cas d'utilisation :
+<LI> Création dans le fichier "test10.med" de trois champs : deux champs entier et un champ réel.
+<LI> Ecriture de valeurs de résultats dans ces trois champs selon différents cas d'utilisation :
 <ul>
 <li> Avec et sans séquence de calcul. Pour une même séquence les valeurs
      peuvent porter sur les entités de plusieurs maillages. Les maillages
@@ -599,6 +604,7 @@ possibles quant à l'écriture de valeurs d'un champ de résultat dans un fichier M
 <li> Eléments.
 <li> Points de Gauss des éléments. Dans ces cas là, les éléments de référence de 
      la localisation des points de Gauss sont créés dans le fichier.
+<li> noeuds par maille.
 </ul>
 </ul>
 <LI> Fermeture du fichier "test10.med".
@@ -685,6 +691,7 @@ d'un ou plusieurs maillages. Les valeurs peuvent porter sur :
 <li> Les noeuds. 
 <li> Les éléments.
 <lI> Les points de Gauss des éléments.
+<li> Les noeuds par maille.
 </UL>
 Ces valeurs peuvent être associées à
 <ul>

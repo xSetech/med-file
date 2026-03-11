@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -47,12 +47,12 @@ med_err
 MEDunvCr(med_idt fid, char *maa)
 {
   med_idt maaid;
-  char chemin [MED_TAILLE_MAA+MED_TAILLE_NOM+1];
-  char nomu   [MED_TAILLE_LNOM+1];    
+  char chemin [MED_TAILLE_MAA+MED_TAILLE_NOM+1]="";
+  char nomu   [MED_TAILLE_LNOM+1]="";    
   time_t  temps;
 #ifdef PPRO_NT
   struct timeb   tp;
-  char   lpBuffer [UNLEN+1];
+  char   lpBuffer [UNLEN+1]="";
   long   nSize   = UNLEN+1;
 #else
   struct timeval tp;
@@ -75,7 +75,7 @@ MEDunvCr(med_idt fid, char *maa)
   /*
    * Creation/Ecriture de l'attribut nom universel 
    */
-  
+
 #ifdef PPRO_NT
   if ( GetUserName(lpBuffer,&nSize) == 0 ) return -1;
   if ( nSize > MED_TAILLE_NOM ) nSize = MED_TAILLE_NOM;

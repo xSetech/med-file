@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -22,23 +22,26 @@
 med_err
 MEDelementsLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_switch mode_switch,
 	       char *nom,med_booleen *inom,med_int *num,med_booleen *inum,
-	       med_int *fam,med_int nele,med_entite_maillage typ_ent, 
+	       med_int *fam,med_int nele,med_entite_maillage type_ent, 
 	       med_geometrie_element typ_geo,med_connectivite typ_conn)
 {
   med_int i;
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
 
   /* 
    * Lecture de la connectivite :
    * - On renvoie -1 en cas d'échec
    */
   if (MEDconnLire(fid,maa,mdim,connectivite,mode_switch,0,MED_NOPF,
-			 typ_ent,typ_geo,typ_conn) < 0)
+			 _type_ent,typ_geo,typ_conn) < 0)
     return -1;
 
   /* 
    * Lecture des noms (presence optionnelle dans un maillage MED)
    */
-  if (MEDnomLire(fid,maa,nom,nele,typ_ent,typ_geo) < 0)
+  if (MEDnomLire(fid,maa,nom,nele,_type_ent,typ_geo) < 0)
     *inom = MED_FAUX;
   else
     *inom = MED_VRAI;
@@ -46,7 +49,7 @@ MEDelementsLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mod
   /* 
    * Lecture des numeros (presence optionnelle dans un maillage MED)
    */
-  if (MEDnumLire(fid,maa,num,nele,typ_ent,typ_geo) < 0)
+  if (MEDnumLire(fid,maa,num,nele,_type_ent,typ_geo) < 0)
     *inum = MED_FAUX;
   else
     *inum = MED_VRAI;
@@ -55,7 +58,7 @@ MEDelementsLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mod
    *  - si pas de numeros de familles, cela siginifie qu'ils 
    *    tous egaux a 0
    */
-  if (MEDfamLire(fid,maa,fam,nele,typ_ent,typ_geo) < 0)
+  if (MEDfamLire(fid,maa,fam,nele,_type_ent,typ_geo) < 0)
     for (i=0;i<nele;i++)
       *(fam+i) = 0;
   

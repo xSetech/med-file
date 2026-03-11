@@ -1,3 +1,87 @@
+Modification dans la version 2.3.5 :
+
+- ID 67 : Problème de lecture des types géométriques en correspondance dans des joints en F90 avec int64
+	
+- ID 65 : Objets HDF restant ouverts après utilisation de MEDjointnCoress et MEDglobalNumLire.
+
+- ID 62 : Dysfontionement de la routine MEDglobalNumEcr en l'absence de
+	  numérotation optionnelle.
+
+- ID 63 : Ajout d'un include cstring dans MEDerreur.cxx necessaire à la compilation sous gcc 4.3.1.
+
+- ID 64 : Correction du Makefile.am de medimport (difficulté de compilation
+          sous OSX)
+
+Modification dans la version 2.3.4 :
+
+- ID55 : Une optimisation dans la couche basse de MED fichier permet aux routines MEDnAttribut et MEDnGroupe d'avoir 
+	 un temps d'execution très réduit par rapport aux versions MED antérieures.
+
+- ID52 :  MED_NUM_MAJEUR, MED_NUM_MINEUR, et MED_NUM_RELEASE sont définis dans med.h
+
+- ID53 :  Correction d'un bug dans MEDunvCr qui provoquait parfois un débordement mémoire 
+	
+Modification dans la version 2.3.3 :
+
+- ID37 :  Anomalie de la routine "MEDgro2famCr" corrigée
+
+- ID38 :  Symboles indéfinis dans la bibliothèque libMedC supprimés
+
+- ID39 :  Possibilité d'enregistrer des champs aux noeuds par élément (indépendant des points de Gauss)
+
+- ID40 :  Documentation sur la numérotation des processeurs dans l'utilisation des joints
+
+- ID41 :  La documentation précise d'utiliser MED_NONE pour la correspondance des noeuds dans les joints
+	
+- ID48 :  Ecriture du nombre de points de gauss incorrect dans le nom de la localisation de référence généré par medimport
+  	  (présence d'un blanc si le nombre de points de Gauss est sur 1 digit)
+
+- ID43 :  medimport est maintenant disponible sous forme de bibliothèque C et C++ (avec exceptions standards et MEDerreur)
+
+- ID44 :  Ajout de paramètres à l'utilitaire "mdump" (mdump --champs, mdump --sequence, mdump --maillage)
+	
+Modification dans la version 2.3.2 :
+
+- ID4  :  Affichage des maillages structurés dans l'utilitaire "mdump"
+	
+- ID22 :  Divers bugs concernant les liens
+	
+- ID19 :  Affichage erroné des équivalences et joints dans mdump
+	
+- ID15 :  Incohérence entre les routines MEDcoordLire/Ecr et MEDdimEspaceCr dans la documentation
+	
+- ID17 :  Affichage désordonné de la connectivité dans mdump
+	
+- ID33 :  Verification de la présence de la famille 0 dans mdump
+
+- ID31 :  Evolution de l'utilitaire medimport pour MED 2.3.2
+	
+- ID14 :  Correction d'affichages multiples des champs en présence de plusieurs maillages dans "mdump"
+	
+- ID28 :  Vérifier la version du fichier dans mdump avant de lancer l'affichage
+	
+- ID34 :  Indiquer dans la FAQ que l'écriture du n° de famille 0 pour les noeuds et les éléments est optionnel
+	
+- ID3  :  Compactage dans le fichier des valeurs des champs définies selon un profil
+
+- ID23 :  Gestion des droits d'accès aux fichiers en cas d'ouvertures multiples
+
+- ID32 :  Problème dans l'activation des messages d'erreur
+
+- ID18 :  Installation de type cross-compilation possible en précisant manuellement la taille du int fortran
+
+- ID9  :  Prise en compte complète du mode d'ouverture de fichier MED_LECTURE_ECRITURE 
+
+- ID24 :  Intégration des modifs proposées par OCC pour portage WINDOWS (cf med_win_dll.h )
+
+- ID25 :  Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle si elle est présente n'est jamais utilisée dans la définition des connectivités.
+
+- ID21 :  Mécanisme de drivers pour assurer la compatibilité ascendante entre les versions mineures de MED
+
+- ID11 : Compatibilité avec la procédure d'installation  Code_SATURNE sous Auto Make
+
+- ID35 : Vérification à la création de datagroups que les noms ne se terminent pas par un blanc (en C).
+
 Modification dans la version 2.3.1 :
 
 - FT56 : Par convention, le stockage du n° de famille d'un type déentité donnée

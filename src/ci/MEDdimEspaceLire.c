@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -26,10 +26,9 @@
 med_int 
 MEDdimEspaceLire(med_idt fid, char *maillage)
 {
-  med_idt maaid;
-  med_err ret;
+  med_idt maaid=0;
   char chemin[MED_TAILLE_MAA+MED_TAILLE_NOM+1];
-  med_int dim;
+  med_int dim=-1;
 
   /*
    * On inhibe le gestionnaire d'erreur
@@ -42,19 +41,24 @@ MEDdimEspaceLire(med_idt fid, char *maillage)
   strcpy(chemin,MED_MAA);
   strcat(chemin,maillage);  
   if ((maaid = _MEDdatagroupOuvrir(fid,chemin)) < 0)
-    return -1;
+    goto ERROR;
 
   /*
    * On va lire l'attribut dimension de l'espace
    */
-  if ((ret = _MEDattrEntierLire(maaid,MED_NOM_ESP,&dim)) < 0)
-    return -1;
+  if (_MEDattrEntierLire(maaid,MED_NOM_ESP,&dim) < 0)
+    goto ERROR;
 
   /*
    * Fermetures des objets HDF 
    */
-  if ((ret = _MEDdatagroupFermer(maaid)) < 0)
-    return -1;
+  
+ ERROR:
+
+  if ( maaid> 0 ) if ( _MEDdatagroupFermer(maaid) < 0) {
+  MESSAGE("Impossible de fermer le datagroup : ");
+    ISCRUTE_id(maaid);dim = -1; 
+  }
 
   return dim;
 }

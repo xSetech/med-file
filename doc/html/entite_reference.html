@@ -343,7 +343,7 @@ d'un maillage non structuré.
 <LI> <B>Signature</B> :
 <PRE>
 med_err 
-MEDcoordEcr(med_idt fid, char *maa, med_int mdim, med_float *coo, 
+MEDcoordEcr(med_idt fid, char *maa, med_int edim, med_float *coo,
 	    med_mode_switch mode_switch,med_int n,
 	    med_repere type_rep, char *nom, char *unit)
 </PRE>
@@ -352,7 +352,7 @@ MEDcoordEcr(med_idt fid, char *maa, med_int mdim, med_float *coo,
 <UL>
 <LI> <B>fid</B> (IN) : descripteur du fichier
 <LI> <B>maa</B> (IN) : nom du maillage
-<LI> <B>mdim</B> (IN) : dimension du maillage
+<LI> <B>edim</B> (IN) : dimension du maillage
 <LI> <B>coo</B> (IN) : tableau des coordonnées des noeuds
 <LI> <B>mode_switch</B> (IN) : mode de stockage des coordonnées dans le tableau "coo"
 <LI> <B>n</B> (IN) : nombre de noeuds
@@ -406,7 +406,7 @@ d'un maillage structuré de type MED_GRILLE_STANDARD.
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des coordonnées "coo" est un tableau à 1 dimension de taille égale à "n * mdim".
 <LI> Le mode de stockage du tableau "coo" en mémoire est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE.
 <LI> Le type du repère est soit MED_CART (cartésien), soit MED_CYL (cylindrique), soit MED_SPHER (sphérique).
@@ -429,7 +429,7 @@ d'un maillage structuré de type MED_GRILLE_STANDARD.
 <LI> <B>Signature</B> :
 <PRE>
 med_err 
-MEDcoordLire(med_idt fid, char *maa, med_int mdim, med_float *coo,
+MEDcoordLire(med_idt fid, char *maa, med_int edim, med_float *coo,
 	     med_mode_switch mode_switch,med_int numco,
 	     med_int * pfltab, med_size psize, med_repere *type_rep, char *nom, char *unit)
 </PRE>
@@ -438,7 +438,7 @@ MEDcoordLire(med_idt fid, char *maa, med_int mdim, med_float *coo,
 <UL>
 <LI> <B>fid</B> (IN) : descripteur du fichier
 <LI> <B>maa</B> (IN) : nom du maillage
-<LI> <B>mdim</B> (IN) : dimension du maillage
+<LI> <B>edim</B> (IN) : dimension du maillage
 <LI> <B>coo</B> (OUT) : tableau des coordonnées des noeuds
 <LI> <B>mode_switch</B> (IN) : mode de stockage en mémoire souhaité pour les coordonnées dans le tableau "coo"
 <LI> <B>numco</B> (IN) : numéro de la coordonnée à lire.
@@ -498,7 +498,7 @@ structuré correspondant à une grille MED_GRILLE_STANDARD.
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des coordonnées "coo" est un tableau à 1 dimension de taille égale à "n * mdim" où "n" est le nombre de noeuds.
 <LI> Le mode de stockage du tableau "coo" en mémoire est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE, la routine renvoie les coordonnées en mémoire selon le mode souhaité.
 <LI> Le paramètre "numco" permet de sélectionner une coordonnée en particulier. Si on a 3 coordonnées, "numco" vaut entre 1 et 3. Si on veut lire toutes les coordonnées, affecter la constante MED_ALL à "numco". 
@@ -571,7 +571,7 @@ de type MED_GRILLE_STANDARD.
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau d'entiers représentant la structure est un tableau
      mono dimensionnel dont la taille est celle de la dimension du maillage.
      Chaque élément contient le nombre d'indices par dimension (axe) de la grille.   
@@ -643,7 +643,7 @@ de type MED_GRILLE_STANDARD.
 
 <P>
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau d'entiers représentant la structure est un tableau
      mono dimensionnel dont la taille est celle de la dimension du maillage.
      Chaque élément contient le nombre d'indices par dimension (axe) de la grille.   
@@ -726,7 +726,7 @@ ou MED_GRILLE_POLAIRE.
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le nom de l'axe et l'unité des coordonnées sont des chaînes de MED_TAILLE_PNOM (16) caractères.
 <LI> <i>Nouvelle fonctionnalité MED-fichier V2.2</i> :
      <UL>
@@ -806,7 +806,7 @@ ou MED_GRILLE_POLAIRE.
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le nom de l'axe et l'unité des coordonnées sont des chaînes de MED_TAILLE_PNOM (16) caractères.
 <LI> <i>Nouvelle fonctionnalité MED-fichier V2.2</i> :
      <UL>
@@ -886,7 +886,7 @@ d'un maillage non structuré.
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des connectivités "con" est un tableau à 1 dimension de taille égale à "n * T" où <B>T</B> 
 correspond à la taille mémoire (nombre d'entiers) nécessaire au stockage de la connectivité de l'entité géométrique considérée.
 <LI> Le mode de stockage du tableau "con" en mémoire est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE.
@@ -911,6 +911,9 @@ suivantes :
 <LI> Entité de dimension 1 : "T" = nombre de noeuds.
 </OL>
 </OL>
+<li> Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités.   
+<li> La définition de la connectivité descendante se base sur les numéros propres à chaque type géométrique (exemple : 1..nq pour les MED_QUAD4, 1..nt pour les MED_TRIA3...).   
+
 <LI> <i>Evolutions apportées par MED-fichier V2.2 :</i>
      <UL>
      <LI> Disparition du paramètre "mode" qui spécifiait le mode d'écriture du tableau des connectivités. 
@@ -1000,7 +1003,7 @@ Lecture des connectivités des éléments (mailles/faces/arêtes) d'un maillage non 
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des connectivités "con" est un tableau à 1 dimension de taille égale à "n * T" où <B>T</B> 
 correspond à la taille mémoire (nombre d'entiers) nécessaire au stockage de la connectivité de l'entité géométrique considérée.
 <LI> Le mode de stockage du tableau "con" en mémoire est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE.
@@ -1027,6 +1030,9 @@ suivantes :
 <LI> Entité de dimension 1 : "T" = nombre de noeuds.
 </OL>
 </OL>
+<LI> Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la description des connectivités.   
+<li> La définition de la connectivité descendante se base sur les numéros propres à chaque type géométrique (exemple : 1..nq pour les MED_QUAD4, 1..nt pour les MED_TRIA3...).   
+
 <LI> <i>Evolutions apportées par MED-fichier V2.2 :</i>
      <UL>
      <LI> Simplification du mode de description de la connectivité des éléments 
@@ -1103,7 +1109,7 @@ référencés dans les éléments géométriques de base).
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le mode de stockage est libre -i.e. n'est pas régi par 
      l'ordre des types géométriques (donné par le nombre de
      sommets). Exemple : si on a 2 polygones à 5 sommets (P5)
@@ -1120,6 +1126,9 @@ référencés dans les éléments géométriques de base).
 <LI> En connectivité nodale MED ("typcon" = MED_NOD), les entiers stockés dans le tableau "conn" 
      correspondent à des numéros de noeuds alors qu'en connectivité descendante ("typcon" = MED_DESC),
      ils correspondent à des numéros d'arêtes.
+<li> Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités.   
+<li> La définition de la connectivité descendante se base sur les numéros propres à chaque type géométrique (exemple : 1..nq pour les MED_QUAD4, 1..nt pour les MED_TRIA3...).   
+
 <LI> Le seul mode de stockage du tableau "conn" possible est le mode non entrelacé (MED_NO_INTERLACE).
 <LI> <i>Nouvelle fonctionnalité MED-fichier V2.2</i> :
      <UL>
@@ -1191,7 +1200,7 @@ des polygones.
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Pour récupérer le nombre de polygones, il faut utiliser
      la routine MEDnEntMaa/efnema ce qui permet de déterminer
      la taille du tableau d'"index" passé en paramètre pour la 
@@ -1268,7 +1277,7 @@ référencés dans les éléments géométriques de base).
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le mode de stockage est libre -i.e. n'est pas régi par 
      l'ordre des types géométriques (donné par le nombre de
      sommets). Exemple : si on a 2 polygones à 5 sommets (P5)
@@ -1285,6 +1294,8 @@ référencés dans les éléments géométriques de base).
 <LI> En connectivité nodale MED ("typcon" = MED_NOD), les entiers stockés dans le tableau "conn" 
      correspondent à des numéros de noeuds alors qu'en connectivité descendante ("typcon" = MED_DESC),
      ils correspondent à des numéros d'arêtes.
+<li> Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités.   
+<li> La définition de la connectivité descendante se base sur les numéros propres à chaque type géométrique (exemple : 1..nq pour les MED_QUAD4, 1..nt pour les MED_TRIA3...).   
 <LI> Le seul mode de stockage du tableau "conn" possible est le mode non entrelacé (MED_NO_INTERLACE).
 <LI> <i>Nouvelle fonctionnalité MED-fichier V2.2</i> :
      <UL>
@@ -1362,7 +1373,9 @@ référencés dans les éléments géométriques de base).
 
 <P>
 <UL>
-<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
+<li> Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. 
+<li> La définition de la connectivité descendante se base sur les numéros propres à chaque type géométrique (exemple : 1..nq pour les MED_QUAD4, 1..nt pour les MED_TRIA3...).   
 <LI> Stockage des données en mémoire en connectivité nodale (typcon = MED_NOD) :
 <UL>
 <LI> On accède aux connectivités via un système de double indexation :
@@ -1469,7 +1482,7 @@ référencés dans les éléments géométriques de base).
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Pour récupérer le nombre de polyèdres, il faut utiliser
      la routine <i>MEDnEntMaa/efnema</i> ce qui permet également de
      déterminer la taille du tableau "indexp".
@@ -1535,7 +1548,7 @@ MEDpolyedreConnLire(med_idt fid,char *maa,med_int *indexp,med_int np,med_int *in
 
 <H3> <A NAME="26.3">Description</A></H3>
 
-Ecriture des connectivités des mailles de type MED_POLYEDRE (polyèdres quelconques non
+Lecture des connectivités des mailles de type MED_POLYEDRE (polyèdres quelconques non
 référencés dans les éléments géométriques de base).
 
 <H3> <A NAME="26.4">Remarques</A></H3>
@@ -1543,7 +1556,9 @@ référencés dans les éléments géométriques de base).
 
 <P>
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
+<li> Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. 
+<li> La définition de la connectivité descendante se base sur les numéros propres à chaque type géométrique (exemple : 1..nq pour les MED_QUAD4, 1..nt pour les MED_TRIA3...).   
 <LI> Stockage des données en mémoire en connectivité nodale (typcon = MED_NOD) :
 <UL>
 <LI> On accède aux connectivités via un système de double indexation :
@@ -1648,7 +1663,7 @@ Ecriture des noms des entités (noeuds/mailles/faces/arêtes) d'un maillage.
 <H3> <A NAME="4.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau "nom" est un tableau à 1 dimension de taille égale à "n *MED_TAILLE_PNOM" (MED_TAILLE_PNOM = 16).
 <LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
 <LI> Le type géométrique peut être :
@@ -1728,7 +1743,7 @@ Lecture des noms des éléments (noeuds/mailles/faces/arêtes) d'un maillage.
 <H3> <A NAME="5.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau "nom" est un tableau à 1 dimension de taille égale à "n * MED_TAILLE_PNOM" (MED_TAILLE_PNOM = 16).
 <LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
 <LI> Le type géométrique peut être :
@@ -1806,7 +1821,7 @@ Ecriture des numéros des entités (noeuds/mailles/faces/arêtes) d'un maillage.
 <H3> <A NAME="6.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des numéros "num" est un tableau à 1 dimension de taille égale à "n".
 <LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
 <LI> Le type géométrique peut être :
@@ -1884,7 +1899,7 @@ Lecture des numéros des entités (noeuds/mailles/faces/arêtes) d'un maillage.
 <H3> <A NAME="7.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau "num" est un tableau à 1 dimension de taille égale à "n".
 <LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
 <LI> Le type géométrique peut être :
@@ -1955,7 +1970,7 @@ Ecriture des numéros des familles des entités (noeuds/mailles/faces/arêtes) d'un
 <H3> <A NAME="8.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau des numéros de familles "fam" est un tableau à 1 dimension de taille égale à "n".
 <LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
 <LI> Le type géométrique peut être :
@@ -2033,7 +2048,7 @@ Lecture des numéros des familles des entités (noeuds/mailles/faces/arêtes) d'un 
 <H3> <A NAME="9.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> Le tableau "fam" est un tableau à 1 dimension de taille égale à "n".
 <LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
 <LI> Le type géométrique peut être :
@@ -2116,7 +2131,7 @@ Retourne selon la valeur des paramètres :
 <H3> <A NAME="10.4">Remarques</A></H3>
 
 <UL>
-<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM caract&egrave;res en Fortran (au plus MED_TAILLE_NOM en C).
 <LI> La routine MEDnEntMaa/efnmaa étant utilisable pour tous les types d'entités, les paramètres
 "quoi", "typent" et "typgeo" permettent de spécifier le type exact d'entité considéré :
 <UL>

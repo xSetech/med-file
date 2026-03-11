@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -40,7 +40,7 @@ MEDversionConforme(const char *nom) {
   /*
    * Lecture du numero de version 
    */
-  if ((gid = _MEDdatagroupOuvrir(fid,MED_NOM_INFOS)) < 0) 
+  if ((gid = _MEDdatagroupOuvrir(fid,MED_INFOS)) < 0) 
     return -1;
   
   if ((ret = _MEDattrEntierLire(gid,MED_NOM_MAJEUR,&majeur)) < 0)

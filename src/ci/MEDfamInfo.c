@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -144,13 +144,13 @@ MEDfamInfo(med_idt fid,char *maa,int indice, char *famille,
 #if defined(HAVE_F77INT64)
       if ((ret = _MEDdatasetNumLire(datagroup,MED_NOM_IDE,MED_INT64,
 				    MED_NO_INTERLACE,1,MED_ALL,
-				    MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+				    MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 				    (unsigned char*) attr_ident)) < 0)
 	return -1;     
 #else
       if ((ret = _MEDdatasetNumLire(datagroup,MED_NOM_IDE,MED_INT32,
 				    MED_NO_INTERLACE,1,MED_ALL,
-				    MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+				    MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 				    (unsigned char*) attr_ident)) < 0)
 	return -1;     
 #endif
@@ -161,13 +161,13 @@ MEDfamInfo(med_idt fid,char *maa,int indice, char *famille,
 #if defined(HAVE_F77INT64)
       if ((ret = _MEDdatasetNumLire(datagroup,MED_NOM_VAL,MED_INT64,
 				    MED_NO_INTERLACE,1,MED_ALL,
-				    MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+				    MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 				    (unsigned char *) attr_val)) < 0)
 	return -1;
 #else
       if ((ret = _MEDdatasetNumLire(datagroup,MED_NOM_VAL,MED_INT32,
 				    MED_NO_INTERLACE,1,MED_ALL,
-				    MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
+				    MED_NOPF,MED_NO_PFLMOD,MED_PFL_NON_COMPACT,0,MED_NOPG,0,
 				    (unsigned char *) attr_val)) < 0)
 	return -1;
 #endif

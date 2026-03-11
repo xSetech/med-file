@@ -1,5 +1,5 @@
 C*************************************************************************
-C COPYRIGHT (C) 1999 - 2003  EDF R&D
+C COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -71,7 +71,8 @@ C ** lecture des infos pour le premier maillage
 	call efnema(fid,maa,MED_CONN,MED_ARETE,MED_SEG2,MED_DESC
      1    ,narr,cret)   
 	if (cret .ne. 0 ) then
-	   print *,'Erreur acces au nombre d''arretes du premier maillage'
+	   print *,'Erreur acces au nombre d''arretes',
+     &	           ' du premier maillage'
 	   call efexit(-1)
 	endif      
 

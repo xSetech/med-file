@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -56,7 +56,7 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
 {
   med_err ret=-1;
   med_idt gid=0, datagroup1=0, datagroup2=0,datagroup3=0;
-  med_int ncomp=0, chtype=0, ngauss=0, i=0, pfluse=0;
+  med_int ncomp=0, chtype=0, ngauss=0, i=0, pfluse=0, nbelem = 0;
   char nomdatagroup1[2*MED_TAILLE_NOM_ENTITE+2]="",nomdatagroup2[2*MED_MAX_PARA+1]="";
   char tmp1[MED_TAILLE_NOM_ENTITE+1]="", pfltmp[MED_TAILLE_NOM+1]="";
   char chemin[MED_TAILLE_CHA+MED_TAILLE_NOM+1]="";
@@ -82,18 +82,18 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
   if (_MEDattrEntierLire(gid,MED_NOM_NCO,&ncomp) < 0)
     goto ERROR;
   
- /* 
+  /* 
    * Si le Data Group  de niveau 1 <type_ent>[.<type_geo>] n'existe pas => erreur
    */
+  
   if (_MEDnomEntite(nomdatagroup1,type_ent) < 0)
     goto ERROR;
-  if ((type_ent != MED_NOEUD))
-    {
-      if (_MEDnomGeometrie(tmp1,type_geo) < 0)
-	goto ERROR;
-      strcat(nomdatagroup1,".");
-      strcat(nomdatagroup1,tmp1);
-    }
+  if ( type_ent != MED_NOEUD ) {
+    if (_MEDnomGeometrie(tmp1,type_geo) < 0)
+      goto ERROR;
+    strcat(nomdatagroup1,".");
+    strcat(nomdatagroup1,tmp1);
+  }
   datagroup1 = 0;
   if ( (datagroup1 = _MEDdatagroupOuvrir(gid,nomdatagroup1)) < 0 )
     goto ERROR;
@@ -128,7 +128,7 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
   if (_MEDattrStringLire(datagroup3,MED_NOM_PFL,MED_TAILLE_NOM,pfltmp) < 0)
     goto ERROR;
 
-  if ( pfluse = (strcmp(pfltmp,MED_NOPFLi) && strcmp(pfltmp,"")) ) /* le test MED_NOPFLi pour des raisons de compatibilité */
+  if ( (pfluse = (strcmp(pfltmp,MED_NOPFLi) && strcmp(pfltmp,""))) ) /* le test MED_NOPFLi pour des raisons de compatibilité */
     {
       strcpy(profil,pfltmp);
       if ( (i = MEDnValProfil(fid,profil)) < 0 )
@@ -166,9 +166,16 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
   if ( ! strcmp(locname,MED_NOGAUSSi))
     strcpy(locname,MED_NOGAUSS);
 
+  /* Lire le nbre d'elements */
+  if (_MEDattrEntierLire(datagroup3,MED_NOM_NBR,&nbelem) < 0) {
+    MESSAGE("Erreur à la lecture de l'attribut MED_NOM_NBR : ");
+    ISCRUTE(nbelem);goto ERROR;
+  };
+
   /*
    * Lecture du champ
    */
+
 
   if (_MEDattrEntierLire(gid,MED_NOM_TYP,&chtype) < 0)
     goto ERROR;
@@ -178,7 +185,7 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
     case MED_FLOAT64 :
       if ( _MEDdatasetNumLire(datagroup3,MED_NOM_CO,MED_FLOAT64,
 				     interlace,ncomp,numco,
-				     psize,pflmod,pfltab,ngauss,val)< 0)
+				     psize,pflmod,MED_PFL_COMPACT,pfltab,ngauss,nbelem,val)< 0)
 	goto ERROR;
       break;
 
@@ -186,12 +193,12 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
 #if defined(HAVE_F77INT64) 
      if ( _MEDdatasetNumLire(datagroup3,MED_NOM_CO,MED_INT64,
 				     interlace,ncomp,numco,
-				     psize,pflmod,pfltab,ngauss,val)< 0)
+				     psize,pflmod,MED_PFL_COMPACT,pfltab,ngauss,nbelem,val)< 0)
 	goto ERROR;
 #else
      if ( _MEDdatasetNumLire(datagroup3,MED_NOM_CO,MED_INT32,
 				     interlace,ncomp,numco,
-				     psize,pflmod,pfltab,ngauss,val)< 0)
+				     psize,pflmod,MED_PFL_COMPACT,pfltab,ngauss,nbelem,val)< 0)
 	goto ERROR;
 #endif
      break;
@@ -200,7 +207,7 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
 #if defined(HAVE_F77INT64) 
      if ( _MEDdatasetNumLire(datagroup3,MED_NOM_CO,MED_INT64,
 				     interlace,ncomp,numco,
-				     psize,pflmod,pfltab,ngauss,val)< 0)
+				     psize,pflmod,MED_PFL_COMPACT,pfltab,ngauss,nbelem,val)< 0)
 	goto ERROR;
 #else
      goto ERROR;
@@ -223,22 +230,22 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
  
   if (datagroup3>0)     if (_MEDdatagroupFermer(datagroup3) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(datagroup3); ret = -1; 
+    ISCRUTE_int(datagroup3); ret = -1; 
   }
   
   if (datagroup2>0)     if (_MEDdatagroupFermer(datagroup2) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(datagroup2); ret = -1; 
+    ISCRUTE_int(datagroup2); ret = -1; 
   }
 
   if (datagroup1>0)     if (_MEDdatagroupFermer(datagroup1) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(datagroup1); ret = -1; 
+    ISCRUTE_int(datagroup1); ret = -1; 
   }
   
   if (gid>0)     if (_MEDdatagroupFermer(gid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(gid); ret = -1; 
+    ISCRUTE_id(gid); ret = -1; 
   }
 
   return ret; 

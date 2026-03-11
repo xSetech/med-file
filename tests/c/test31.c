@@ -25,12 +25,20 @@
  *****************************************************************************/
 
 #include <med.h>
+#define MESGERR
 #include <med_utils.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+
+#ifdef DEF_LECT_ECR
+#define MODE_ACCES MED_LECTURE_ECRITURE
+#elif DEF_LECT_AJOUT
+#define MODE_ACCES MED_LECTURE_AJOUT
+#else
+#define MODE_ACCES MED_CREATION
+#endif
 
 int main (int argc, char **argv)
+
+
 {
   med_err ret = 0;
   med_idt fid;
@@ -55,7 +63,7 @@ int main (int argc, char **argv)
     return -1;
   }
 
-  /* Ouverture du fichier passe en argument en lecture seule */
+  /* Ouverture du fichier passe en argument */
   if ((fid = MEDouvrir(argv[1],MED_LECTURE_ECRITURE)) < 0) {
     MESSAGE("Erreur a l'ouverture du fichier : "); SSCRUTE(argv[1]);
     return -1;
@@ -67,14 +75,14 @@ int main (int argc, char **argv)
     MESSAGE("Erreur a la lecture des informations du 1er maillage");
     return -1;
   }
-  printf("Maillage de nom : %s et de dimension : %d \n",maa,mdim);
+  printf("Maillage de nom : %s et de dimension : "IFORMAT" \n",maa,mdim);
 
   /* Lecture du nombre de noeuds */
   if ((nnoe = MEDnEntMaa(fid,maa,MED_COOR,MED_NOEUD,0,0)) < 0) {
     MESSAGE("Erreur a la lecture du nombre de noeuds ");
     return -1;
   }
-  printf("Nombre de noeuds : %d \n",nnoe);
+  printf("Nombre de noeuds : "IFORMAT" \n",nnoe);
 
   /* Allocations memoires */
 

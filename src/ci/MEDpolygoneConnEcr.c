@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -37,6 +37,9 @@ MEDpolygoneConnEcr(med_idt fid, char *maa, med_int *index, med_int ni,
   med_geometrie_element type_geo = MED_POLYGONE;
   med_int n;
   med_size dimd[1];
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -55,7 +58,7 @@ MEDpolygoneConnEcr(med_idt fid, char *maa, med_int *index, med_int ni,
    * On met a jour le nom du groupe HDF representant
    * le type des entites
    */
-   if ((ret = _MEDnomEntite(nom_ent,type_ent)) < 0)
+   if ((ret = _MEDnomEntite(nom_ent,_type_ent)) < 0)
      return -1;
 
    /*
@@ -95,20 +98,20 @@ MEDpolygoneConnEcr(med_idt fid, char *maa, med_int *index, med_int ni,
 
 #if defined(HAVE_F77INT64)
    dimd[0] = ni;
-   if ((ret = _MEDdatasetNumEcrire(geoid,nom_dataset1,MED_INT64,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+   if ((ret = _MEDdatasetNumEcrire(geoid,nom_dataset1,MED_INT64,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 				   (unsigned char*) index)) < 0)
      return -1;
    dimd[0] = index[ni-1] - index[0] ;
-   if ((ret = _MEDdatasetNumEcrire(geoid,nom_dataset2,MED_INT64,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+   if ((ret = _MEDdatasetNumEcrire(geoid,nom_dataset2,MED_INT64,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 				   (unsigned char*) con)) < 0)
      return -1;
 #else
    dimd[0] = ni;
-   if ((ret = _MEDdatasetNumEcrire(geoid,nom_dataset1,MED_INT32,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+   if ((ret = _MEDdatasetNumEcrire(geoid,nom_dataset1,MED_INT32,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 				   (unsigned char*) index)) < 0)
      return -1;
    dimd[0] = index[ni-1] - index[0] ;
-   if ((ret = _MEDdatasetNumEcrire(geoid,nom_dataset2,MED_INT32,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+   if ((ret = _MEDdatasetNumEcrire(geoid,nom_dataset2,MED_INT32,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 				   (unsigned char*) con)) < 0)
      return -1;
 #endif

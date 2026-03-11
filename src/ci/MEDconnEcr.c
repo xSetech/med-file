@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -37,7 +37,10 @@ MEDconnEcr(med_idt fid,char *maa, med_int mdim, med_int *connectivite,med_mode_s
   char nom_dataset[MED_TAILLE_NOM_ENTITE+1];
   int dim, nnoe, ndes;
   int taille;
-  
+  med_entite_maillage _type_ent=type_ent;
+
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
+ 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
    */
@@ -55,7 +58,7 @@ MEDconnEcr(med_idt fid,char *maa, med_int mdim, med_int *connectivite,med_mode_s
    * On met a jour le nom du Data Group representant
    * le type des entites
    */
-   if ((ret = _MEDnomEntite(nom_ent,type_ent)) < 0)
+   if ((ret = _MEDnomEntite(nom_ent,_type_ent)) < 0)
      return -1;
    /*
     * Si le Data Group des entites n'existe pas on le cree
@@ -76,7 +79,7 @@ MEDconnEcr(med_idt fid,char *maa, med_int mdim, med_int *connectivite,med_mode_s
    /*
     * On regarde si le Data Set existe et on le cree sinon
     */
-   if ((ret=_MEDparametresGeometrie(type_ent,type_geo,&dim,&nnoe,&ndes))<0)
+   if ((ret=_MEDparametresGeometrie(_type_ent,type_geo,&dim,&nnoe,&ndes))<0)
      return -1;
 
    switch(type_conn)
@@ -97,16 +100,16 @@ MEDconnEcr(med_idt fid,char *maa, med_int mdim, med_int *connectivite,med_mode_s
    dimd[0] = nbre*taille;
 #if defined(HAVE_F77INT64)
    ret = _MEDdatasetNumEcrire(geoid,nom_dataset,MED_INT64,mode_switch,(med_size)taille,MED_ALL,
-                              MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+                              MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 				    (unsigned char*) connectivite);
 #else
    ret = _MEDdatasetNumEcrire(geoid,nom_dataset,MED_INT32,mode_switch,(med_size)taille,MED_ALL,
-                              MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
+                              MED_NOPF,MED_NO_PFLMOD,0,0,MED_NOPG,dimd,
 				    (unsigned char*) connectivite);
 #endif
   if (ret < 0 ) {
     MESSAGE("Impossible d'ecrire le dataset coon de taille  : ");
-    ISCRUTE(taille); return -1;
+    ISCRUTE_int(taille); return -1;
   }
 
   /*

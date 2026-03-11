@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -141,8 +141,8 @@ nedfjnti (med_int *fid,
   med_int ret;
   char *fn1;
   char fs1[MED_TAILLE_NOM+1];   /* nom du joint OUT */
-  char fs2[MED_TAILLE_DESC+1];  /* nom de la description OUT */
-  char fs3[MED_TAILLE_NOM+1];  /* nom du maillage distant OUT */
+  char fs2[MED_TAILLE_DESC+1];  /* nom de la description   OUT */
+  char fs3[MED_TAILLE_NOM+1];   /* nom du maillage distant OUT */
 
 
   /* nom maillage IN */
@@ -339,15 +339,18 @@ nedfjtco (med_int *fid,
 	  char *maa_lcl,med_int *lon1,
 	  char *jn, med_int *lon2,
 	  int *ind,
-	  med_int * typ_ent_local, med_int * typ_geo_local,
+	  med_int * typ_ent_local,   med_int * typ_geo_local,
 	  med_int * typ_ent_distant, med_int * typ_geo_distant
 	  )
 #endif
 {
   med_int ret;
   char *fn1;
-  char *fn2;                   /* nom joint IN */ 
-
+  char *fn2;            /* nom joint IN */
+  med_entite_maillage   _typ_ent_local;
+  med_geometrie_element _typ_geo_local;
+  med_entite_maillage   _typ_ent_distant;
+  med_geometrie_element _typ_geo_distant;
 
   /* nom maillage IN */
   fn1 = _MED2cstring(maa_lcl, (int) * lon1);
@@ -355,37 +358,29 @@ nedfjtco (med_int *fid,
   /* nom joint IN */
   fn2 = _MED2cstring(jn, (int) * lon2);
 
-  if (!fn1)
-    return(-1); 
+  if (!fn1) return(-1);
 
   ret = (med_int) MEDjointTypeCorres((med_idt) *fid,
-  			           (char *)   fn1,     /* maillage local IN */
-				   (char *)   fn2,    /* nom du joint IN */
-				     (int) *ind,       /* numero de la correspondance  IN*/
-				     (med_entite_maillage*) typ_ent_local, /* type entite local OUT */
-				   (med_entite_maillage*) typ_geo_local,   /* type geometrie local OUT */
-				   (med_entite_maillage*) typ_ent_distant, /* type entite distant OUT */
-				   (med_entite_maillage*) typ_geo_distant  /* type geometrie distant OUT */
-				  );      
-		
-
+                                     (char *)   fn1,    /* maillage local IN */
+                                     (char *)   fn2,    /* nom du joint IN */
+                                     (int) *ind,        /* numero de la correspondance  IN*/
+                                     &_typ_ent_local,   /* type entite local OUT */
+                                     &_typ_geo_local,   /* type geometrie local OUT */
+                                     &_typ_ent_distant, /* type entite distant OUT */
+                                     &_typ_geo_distant  /* type geometrie distant OUT */
+                                  );
+   *typ_ent_local = (med_int) _typ_ent_local;
+   *typ_geo_local = (med_int) _typ_geo_local;
+   *typ_ent_distant = (med_int) _typ_ent_distant;
+   *typ_geo_distant = (med_int) _typ_geo_distant;
 
   _MEDcstringFree(fn1);
   _MEDcstringFree(fn2);
 
 
-  return(ret);   
+  return(ret);
+   
 }
-
-
-
-
-
-
-
-
-
-
 
 
 /* ecriture d'une numerotation globale */

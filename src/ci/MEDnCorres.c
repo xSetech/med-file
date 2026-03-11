@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -24,21 +24,18 @@
 #include <stdlib.h>
 
 med_int 
-MEDnCorres(med_idt fid,char *maa,char *eq,med_entite_maillage typ_ent,
+MEDnCorres(med_idt fid,char *maa,char *eq,med_entite_maillage type_ent,
 	   med_geometrie_element typ_geo)
 {
   med_idt eqid, datagroup;
-  med_err ret;
   char chemin[MED_TAILLE_MAA+MED_TAILLE_EQS+2*MED_TAILLE_NOM+1]; 
   char nomdatagroup[MED_TAILLE_NOM+1];
   char tmp[MED_TAILLE_NOM_ENTITE+1];
-  med_int n;
+  med_int n=-1;
+  med_entite_maillage _type_ent=type_ent;
 
-  if (typ_geo == MED_TETRA4 || typ_geo == MED_TETRA10 ||
-      typ_geo == MED_HEXA8  || typ_geo == MED_HEXA20  ||
-      typ_geo == MED_PENTA6 || typ_geo == MED_PENTA15 ||
-      typ_geo == MED_PYRA5  || typ_geo == MED_PYRA13)
-    return -1;
+  if ( type_ent == MED_NOEUD_MAILLE ) _type_ent=MED_NOEUD ;
+
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -53,29 +50,36 @@ MEDnCorres(med_idt fid,char *maa,char *eq,med_entite_maillage typ_ent,
   strcat(chemin,MED_EQS);
   strcat(chemin,eq);
   if ((eqid = _MEDdatagroupOuvrir(fid,chemin)) < 0)
-    return -1;  
-  if ((ret = _MEDnomEntite(nomdatagroup,typ_ent)) < 0)
-    return -1;
-  if ((typ_ent != MED_NOEUD))
+    goto ERROR;  
+  if ( _MEDnomEntite(nomdatagroup,_type_ent) < 0)
+    goto ERROR;
+  if ((_type_ent != MED_NOEUD))
     {
-      if ((ret = _MEDnomGeometrie(tmp,typ_geo)) < 0)
-	return -1;
+      if ( _MEDnomGeometrie(tmp,typ_geo) < 0)
+	goto ERROR;
       strcat(nomdatagroup,".");
       strcat(nomdatagroup,tmp);
     }
-  if ((datagroup = _MEDdatagroupOuvrir(eqid,nomdatagroup)) < 0)
-    return 0;
-  if ((ret = _MEDattrEntierLire(datagroup,MED_NOM_NBR,&n)) < 0)
-    return -1;
+  if ((datagroup = _MEDdatagroupOuvrir(eqid,nomdatagroup)) < 0) n=0;
+
+  if ( n ) /*peut valoir -1 : OK */
+    if ( _MEDattrEntierLire(datagroup,MED_NOM_NBR,&n) < 0)
+      goto ERROR;
 
   /*
    * On ferme tout
    */
-  if ((ret = _MEDdatagroupFermer(datagroup)) < 0)
-    return -1;
-  if ((ret = _MEDdatagroupFermer(eqid)) < 0)
-    return -1;
+ ERROR:
 
+  if ( datagroup> 0 ) if ( _MEDdatagroupFermer(datagroup) < 0) {
+  MESSAGE("Impossible de fermer le datagroup : ");
+    ISCRUTE_int(datagroup);n = -1; 
+  }
+    if ( eqid> 0 ) if ( _MEDdatagroupFermer(eqid) < 0) {
+  MESSAGE("Impossible de fermer le datagroup : ");
+    ISCRUTE_id(eqid);n = -1; 
+  }
+  
   return n;  
 }
 

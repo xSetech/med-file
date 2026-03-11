@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -31,11 +31,17 @@ MEDscalaireEntierEcr(med_idt fid, char *scalaire,med_int val, med_int numdt, cha
   char nomdatagroup[2*MED_MAX_PARA+1];
   char chemin[MED_TAILLE_NUM_DATA+MED_TAILLE_NOM+1];
   med_int type;
+  med_mode_acces MED_MODE_ACCES;
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
    */
   _MEDmodeErreurVerrouiller();
+
+  if ( (MED_MODE_ACCES = _MEDmodeAcces(fid) ) == MED_UNDEF_MODE_ACCES ) {
+    MESSAGE("Impossible de déterminer le mode d'acces au fichier ");
+    return -1;
+  }
 
   /* 
    * Si le groupe HDF "scalaire"  n'existe pas => erreur

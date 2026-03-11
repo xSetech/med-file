@@ -44,7 +44,8 @@ doc_DATA = \
 ./exemple_connectivite_nodale_polyedres.png\
 ./joint.png\
 ./description-joint.png\
-./sous-domaines.png
+./sous-domaines.png\
+./temp-vitesse.png
 
 EXTRA_DIST = \
 ./med.png\
@@ -89,5 +90,7 @@ EXTRA_DIST = \
 ./exemple_connectivite_nodale_polyedres.png\
 ./joint.png\
 ./description-joint.png\
-./sous-domaines.png
+./sous-domaines.png\
+./temp-vitesse.png
+
 

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -48,7 +48,6 @@ MEDpasdetempsInfo(med_idt fid,char *champ,
                   char * dt_unit, med_float * dt,  char * maa, med_booleen * local, med_int *nmaa)
 
 {
-
   med_err ret=-1;
   med_idt gid=0,datagroup3=0,gid_maa=0,gid_lien=0;
   char chemin      [(MED_TAILLE_CHA+MED_TAILLE_NOM+1)+(2*MED_TAILLE_NOM_ENTITE+2)+2*MED_MAX_PARA+1]="";
@@ -75,20 +74,22 @@ MEDpasdetempsInfo(med_idt fid,char *champ,
   /* 
    * Si le Data Group  de niveau 1 <type_ent>[.<type_geo>] n'existe pas => erreur
    */
+
+  /* modif pour la version 2.3.3 */
+  
   if (_MEDnomEntite(nomdatagroup1,type_ent) < 0) {
     MESSAGE("L'entité demandée n'est pas une entité <med_entite_maillage> : ");
     SSCRUTE(chemin); ISCRUTE(type_ent); goto ERROR;
   };
 
-  if ((type_ent != MED_NOEUD))
-    {
-      if (_MEDnomGeometrie(tmp1,type_geo) < 0) {
-	MESSAGE("Le type géométrique demandé n'est pas un <med_geometrie_element> : ");
-	SSCRUTE(chemin); ISCRUTE(type_geo); goto ERROR;
-      };
-      strcat(nomdatagroup1,".");
-      strcat(nomdatagroup1,tmp1);
-    }
+  if ((type_ent != MED_NOEUD)) {
+    if (_MEDnomGeometrie(tmp1,type_geo) < 0) {
+      MESSAGE("Le type géométrique demandé n'est pas un <med_geometrie_element> : ");
+      SSCRUTE(chemin); ISCRUTE(type_geo); goto ERROR;
+    };
+    strcat(nomdatagroup1,".");
+    strcat(nomdatagroup1,tmp1);
+  }
   strcat(chemin,nomdatagroup1);
   strcat(chemin,"/");
 
@@ -98,7 +99,7 @@ MEDpasdetempsInfo(med_idt fid,char *champ,
   num = indice - 1;
   if (_MEDobjetIdentifier(fid,chemin,num,nomdatagroup2) < 0) {
     MESSAGE("Impossible de trouver un groupe à l'indice spécifié : ");
-    SSCRUTE(chemin); SSCRUTE(num); goto ERROR;
+    SSCRUTE(chemin); ISCRUTE(num); goto ERROR;
   };
   
   strcat(chemin,nomdatagroup2);
@@ -182,7 +183,7 @@ MEDpasdetempsInfo(med_idt fid,char *champ,
   /* Lire le nbre des points de GAUSS*/
   if (_MEDattrEntierLire(datagroup3,MED_NOM_NGA,ngauss) < 0) {
     MESSAGE("Erreur à la lecture de l'attribut MED_NOM_NGA : ");
-    ISCRUTE(ngauss);goto ERROR;
+    ISCRUTE(*ngauss);goto ERROR;
   };
 
 
@@ -202,18 +203,18 @@ MEDpasdetempsInfo(med_idt fid,char *champ,
 
   if (gid_maa>0)  if (_MEDdatagroupFermer(gid_maa) < 0) {
       MESSAGE("Impossible de fermer le datagroup : ");
-      SSCRUTE(gid_maa); ret = -1; 
+      ISCRUTE_id(gid_maa); ret = -1; 
   }
     
  
   if (datagroup3>0)     if (_MEDdatagroupFermer(datagroup3) < 0) {
       MESSAGE("Impossible de fermer le datagroup : ");
-      ISCRUTE(datagroup3); ret = -1; 
+      ISCRUTE_int(datagroup3); ret = -1; 
   }
 
   if (gid>0)     if (_MEDdatagroupFermer(gid) < 0) {
       MESSAGE("Impossible de fermer le datagroup : ");
-      ISCRUTE(gid); ret = -1; 
+      ISCRUTE_id(gid); ret = -1; 
   }
   
   return ret; 

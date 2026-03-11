@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -23,12 +23,6 @@
 #define MED_NOM_MAJEUR "MAJ"
 #define MED_NOM_MINEUR "MIN"
 #define MED_NOM_RELEASE "REL"
-
-#define MED_NUM_MAJEUR 2
-#define MED_NUM_MINEUR 3
-#define MED_NUM_RELEASE 1
-
-#define MED_NOM_INFOS "INFOS_GENERALES"
 
 #define MED_NOM_DESCRIPTEUR "descripteur de fichier"
 #define HDF_VERSION_ACTUELLE "5-1.6.4"
@@ -158,6 +152,9 @@
 #define MED_JNT "/JNT/"
 #define MED_TAILLE_JNT 5
 
+/* Nom du data group contenant la version du fichier */
+#define MED_INFOS "/INFOS_GENERALES/"
+
 /*Pour eviter le bug solaris*/
 #include <malloc.h>
 
@@ -165,4 +162,5 @@
 #include <med_misc.h>
 #include <med_hdfi.h>
 #include <med_utils.h>
+
 #endif /* MED_OUTILS_H */

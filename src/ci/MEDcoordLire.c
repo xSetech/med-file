@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2002  EDF R&D
+* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -16,9 +16,9 @@
 *
 *************************************************************************/
 
-#include <med_outils.h>
 #include <med.h>
 #include <med_config.h>
+#include <med_outils.h>
 
 #include <string.h>
 #include <stdlib.h>
@@ -72,7 +72,7 @@ MEDcoordLire(med_idt fid, char *maa, med_int mdim, med_float *coo,
    */
   if ((ret = _MEDdatasetNumLire(noeid,MED_NOM_COO,MED_FLOAT64,
 				mode_coo,mdim,numco,
-				psize,MED_COMPACT,pfltab,MED_NOPG,
+				psize,MED_COMPACT,MED_PFL_NON_COMPACT,pfltab,MED_NOPG,0,
 				(unsigned char*) coo)) < 0)
     return -1;
 
