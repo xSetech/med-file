@@ -1,0 +1,15 @@
+digraph "parallel" {
+  compound=true
+  node [ fontsize="10", fontname="Helvetica"];
+  edge [ labelfontsize="10", labelfontname="Helvetica"];
+  subgraph clusterdir_65440f2ae1d25fba951efcae1992944a {
+    graph [ bgcolor="#ddddee", pencolor="black", label="tests" fontname="Helvetica", fontsize="10", URL="dir_65440f2ae1d25fba951efcae1992944a.html"]
+  subgraph clusterdir_5b757762c46fa4c30dba834200e294d2 {
+    graph [ bgcolor="#eeeeff", pencolor="black", label="" URL="dir_5b757762c46fa4c30dba834200e294d2.html"];
+    dir_5b757762c46fa4c30dba834200e294d2 [shape=plaintext label="parallel"];
+    dir_0a94b1c11d317c3904485a24a5a47eb6 [shape=box label="f" color="black" fillcolor="white" style="filled" URL="dir_0a94b1c11d317c3904485a24a5a47eb6.html"];
+  }
+  }
+  dir_046b9eab159839b4d82b2c151cc25a4a [shape=box label="remote_src_build" fillcolor="white" style="filled" color="red" URL="dir_046b9eab159839b4d82b2c151cc25a4a.html"];
+  dir_5b757762c46fa4c30dba834200e294d2->dir_046b9eab159839b4d82b2c151cc25a4a [headlabel="12", labeldistance=1.5 headhref="dir_000006_000000.html"];
+}

@@ -179,7 +179,7 @@ MEDstructElementInfo.c
 MEDstructElementConstAttInfoByName.c 
 MEDstructElementConstAttInfo.c 
 MEDstructElementConstAttRd.c 
-MEDstructElementAttSizeof.c  
+MEDstructElementAttSizeof.c 
 MEDstructElementVarAttCr.c 
 MEDstructElementVarAttInfoByName.c 
 MEDstructElementVarAttInfo.c 

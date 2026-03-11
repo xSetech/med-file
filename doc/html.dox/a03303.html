@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier: D&eacute;couvrir les concepts et fonctionnalit&eacute;s avanc&eacute;s</title>
+<title>MED fichier: Introduction</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -39,26 +39,37 @@ $(function() {
 </div><!-- top -->
 <div class="PageDoc"><div class="header">
   <div class="headertitle">
-<div class="title">D&eacute;couvrir les concepts et fonctionnalit&eacute;s avanc&eacute;s </div>  </div>
+<div class="title">Introduction </div>  </div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="____D&eacute;couvrir les concepts et fonctionnalit&eacute;s avanc&eacute;s____"></a>  </p>
+<div class="textblock"><p><a class="anchor" id="____Introduction____"></a>  </p><h3><a class="anchor" id="1."></a><a class="anchor" id="2.1"></a>Pourquoi MED ?</h3>
+<p style="margin-bottom: 0cm"></p>
+<p>Les &eacute;changes de donn&eacute;es sont devenus une n&eacute;cessit&eacute; dans le cadre des &eacute;tudes de simulation multi-physiques faisant collaborer diff&eacute;rents logiciels de calcul scientifique. Pour r&eacute;aliser ces &eacute;changes, il est n&eacute;cessaire de d&eacute;velopper entre les codes des passerelles logicielles. Pour cela deux approches sont possibles. L'approche au cas par cas o&ugrave; pour chaque couple de code devant communiquer, on r&eacute;alise une passerelle sp&eacute;cifique et non r&eacute;utilisable. L'approche standardis&eacute;e qui consiste &agrave; r&eacute;aliser des passerelles logicielles &agrave; base de modules externes r&eacute;utilisables par diff&eacute;rents couples de codes. </p>
+<p style="margin-bottom: 0cm"></p>
+<p>La d&eacute;marche MED (Mod&eacute;lisation et Echange de Donn&eacute;es) s'inscrit dans cette seconde optique. </p>
+<h3>Qu'est-ce que MED ?</h3>
+<p style="margin-bottom: 0cm"></p>
+<p>Cette d&eacute;marche initi&eacute;e par EDF R&amp;D &agrave; la fin des ann&eacute;es 90, a consist&eacute; d'une part &agrave; pr&eacute;ciser la nature des donn&eacute;es &eacute;chang&eacute;es pour d&eacute;finir un mod&egrave;le d'&eacute;change de donn&eacute;es et d'autre part d&eacute;velopper une biblioth&egrave;que informatique permettant de cr&eacute;er et de repr&eacute;senter les donn&eacute;es du mod&egrave;le commun dans des fichiers.</p>
+<p style="margin-bottom: 0cm"></p>
+<p>Le mod&egrave;le de donn&eacute;es MED offre une repr&eacute;sentation standardis&eacute;e des maillages et les champs de r&eacute;sultats. Ce mod&egrave;le est g&eacute;n&eacute;rique et r&eacute;pond aux besoins de beaucoup de codes de calculs scientifiques (thermo-m&eacute;canique, thermo-hydraulique, &eacute;lectromagn&eacute;tisme, etc). La biblioth&egrave;que MED d&eacute;velopp&eacute;e en C et offrant une API C, PYTHON et FORTRAN, permet de cr&eacute;er et lire les maillages et les champs tels que d&eacute;finis par le mod&egrave;le dans des fichiers au format HDF5 (<a href="http://www.hdfgroup.org/HDF5">http://www.hdfgroup.org/HDF5</a>). HDF5 est un format de fichier binaire, portable sur la plupart des syst&egrave;mes d'exploitation (en particulier UNIX, LINUX et WINDOWS).</p>
+<p style="margin-bottom: 0cm"></p>
+<p>HDF5 est &eacute;galement associ&eacute; &agrave; une biblioth&egrave;que informatique qui constitue un pr&eacute;-requis de la biblioth&egrave;que MED. Ces deux biblioth&egrave;ques sont &laquo;&#160;open source&#160;&raquo;, MED &eacute;tant diffus&eacute;e sous les termes de la licence L-GPL.</p>
+<p style="margin-bottom: 0cm"></p>
+<p>Depuis le d&eacute;but des ann&eacute;es 2000, MED est utilis&eacute;e pour standardiser les &eacute;changes de donn&eacute;es entre de nombreux codes de calcul scientifique en particulier &agrave; EDF et au CEA. MED est d'ailleurs depuis cette &eacute;poque co-propri&eacute;t&eacute; d'EDF et du CEA. MED constitue le mod&egrave;le d'&eacute;changes de donn&eacute;es de la plate-forme de simulation num&eacute;rique SALOME (<a href="http://www.salome-platform.org/">http://www.salome-platform.org</a>). Depuis 2001, SALOME est une plate-forme logicielle co-d&eacute;velopp&eacute;e par le CEA et EDF qui offre un environnement d'&eacute;tude int&eacute;gr&eacute; et standardis&eacute; pour les codes de calcul scientifique. </p>
 <p><br  />
 <br  />
  </p>
-<p><a class="anchor" id="____D&eacute;couvrir les concepts et fonctionnalit&eacute;s avanc&eacute;s____"></a> Tous les types et param&egrave;tres utiles &agrave; l'utilisation de l'API de la biblioth&egrave;que MED sont d&eacute;finis dans les fichiers <a class="el" href="a02309.html">med.h</a> (API C) et med.hf (API FORTRAN). Les deux API donnent acc&egrave;s aux m&ecirc;mes fonctionnalit&eacute;s.</p>
-<p>Pour aborder ce chapitre, tous les concepts et fonctionnalit&eacute;s pr&eacute;sent&eacute;s dans le chapitre 2 (Concepts et fonctionnalit&eacute;s de base) sont suppos&eacute;s connus.</p>
-<h3>Fichier MED</h3>
-<p><a class="el" href="a03310.html">Concepts et fonctionnalit&eacute;s avanc&eacute;s sur les fichiers</a>.</p>
-<h3>Maillage MED</h3>
-<p><a class="el" href="a03313.html">Concepts et fonctionnalit&eacute;s avanc&eacute;s sur les maillages</a>.</p>
-<h3>Champ de r&eacute;sultat MED</h3>
-<p><a class="el" href="a03305.html">Concepts et fonctionnalit&eacute;s avanc&eacute;s sur les champs de r&eacute;sultat</a>.</p>
+<p><br  />
+<br  />
+ </p>
+<p><br  />
+<br  />
+ </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Vendredi 8 Octobre 2021 13:44:10 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Mercredi 7 Mai 2025 12:34:36 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

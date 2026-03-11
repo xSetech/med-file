@@ -24104,8 +24104,8 @@ SWIG_init(void) {
   
   SWIG_InstallConstants(d,swig_const_table);
   
-  SWIG_Python_SetConstant(d, "ABSOLUTE_H5IPUBLIC_H",SWIG_FromCharPtr("///local/hdf5-1.10.3.bin//include/H5Ipublic.h"));
-  SWIG_Python_SetConstant(d, "ABSOLUTE_H5PUBLIC_H",SWIG_FromCharPtr("///local/hdf5-1.10.3.bin//include/H5public.h"));
+  SWIG_Python_SetConstant(d, "ABSOLUTE_H5IPUBLIC_H",SWIG_FromCharPtr("///volatile/catB/gk782450/workspace/support/SPNS-44456/prerequisites/hdf5/configure-install/seq//include/H5Ipublic.h"));
+  SWIG_Python_SetConstant(d, "ABSOLUTE_H5PUBLIC_H",SWIG_FromCharPtr("///volatile/catB/gk782450/workspace/support/SPNS-44456/prerequisites/hdf5/configure-install/seq//include/H5public.h"));
   SWIG_Python_SetConstant(d, "HAVE_CC_C99",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HAVE_CUSERID",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HAVE_DLFCN_H",SWIG_From_int(static_cast< int >(1)));
@@ -24119,7 +24119,7 @@ SWIG_init(void) {
   SWIG_Python_SetConstant(d, "HAVE_LIBHDF5",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HAVE_MALLOC_H",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HAVE_PWD_H",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "HAVE_PYTHON",SWIG_FromCharPtr("2.7"));
+  SWIG_Python_SetConstant(d, "HAVE_PYTHON",SWIG_FromCharPtr("3.9"));
   SWIG_Python_SetConstant(d, "HAVE_STDBOOL_H",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HAVE_STDINT_H",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HAVE_STDIO_H",SWIG_From_int(static_cast< int >(1)));
@@ -24141,10 +24141,10 @@ SWIG_init(void) {
   SWIG_Python_SetConstant(d, "PACKAGE",SWIG_FromCharPtr("med"));
   SWIG_Python_SetConstant(d, "PACKAGE_BUGREPORT",SWIG_FromCharPtr("eric.fayolle@edf.fr"));
   SWIG_Python_SetConstant(d, "PACKAGE_NAME",SWIG_FromCharPtr("MED Fichier"));
-  SWIG_Python_SetConstant(d, "PACKAGE_STRING",SWIG_FromCharPtr("MED Fichier 4.1.1"));
+  SWIG_Python_SetConstant(d, "PACKAGE_STRING",SWIG_FromCharPtr("MED Fichier 4.1.2rc4"));
   SWIG_Python_SetConstant(d, "PACKAGE_TARNAME",SWIG_FromCharPtr("med"));
   SWIG_Python_SetConstant(d, "PACKAGE_URL",SWIG_FromCharPtr(""));
-  SWIG_Python_SetConstant(d, "PACKAGE_VERSION",SWIG_FromCharPtr("4.1.1"));
+  SWIG_Python_SetConstant(d, "PACKAGE_VERSION",SWIG_FromCharPtr("4.1.2rc4"));
   SWIG_Python_SetConstant(d, "SIZEOF_FORTRAN_INTEGER",SWIG_From_int(static_cast< int >(4)));
   SWIG_Python_SetConstant(d, "SIZEOF_FORTRAN_INTEGERp8",SWIG_From_int(static_cast< int >(8)));
   SWIG_Python_SetConstant(d, "SIZEOF_HID_T",SWIG_From_int(static_cast< int >(8)));
@@ -24152,7 +24152,7 @@ SWIG_init(void) {
   SWIG_Python_SetConstant(d, "SIZEOF_LONG",SWIG_From_int(static_cast< int >(8)));
   SWIG_Python_SetConstant(d, "SIZEOF_LONG_LONG",SWIG_From_int(static_cast< int >(8)));
   SWIG_Python_SetConstant(d, "STDC_HEADERS",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "VERSION",SWIG_FromCharPtr("4.1.1"));
+  SWIG_Python_SetConstant(d, "VERSION",SWIG_FromCharPtr("4.1.2rc4"));
   SWIG_Python_SetConstant(d, "HDF_VERSION_REF",SWIG_FromCharPtr("5-1.10.2"));
   SWIG_Python_SetConstant(d, "HDF_VERSION_MAJOR_REF",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HDF_VERSION_MINOR_REF",SWIG_From_int(static_cast< int >(10)));
@@ -24161,14 +24161,14 @@ SWIG_init(void) {
   SWIG_Python_SetConstant(d, "H5F_LIBVER_18",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "MED_MAJOR_NUM",SWIG_From_int(static_cast< int >(4)));
   SWIG_Python_SetConstant(d, "MED_MINOR_NUM",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "MED_RELEASE_NUM",SWIG_From_int(static_cast< int >(1)));
+  SWIG_Python_SetConstant(d, "MED_RELEASE_NUM",SWIG_From_int(static_cast< int >(2)));
   SWIG_Python_SetConstant(d, "MED_3_LATEST_MINOR",SWIG_From_int(static_cast< int >(3)));
   SWIG_Python_SetConstant(d, "MED_4_LATEST_MINOR",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "MED_40_LATEST_RELEASE",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "MED_NUM_MAJEUR",SWIG_From_int(static_cast< int >(4)));
   SWIG_Python_SetConstant(d, "MED_NUM_MINEUR",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "MED_NUM_RELEASE",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "MED_VERSION_STR",SWIG_FromCharPtr("4.1.1"));
+  SWIG_Python_SetConstant(d, "MED_NUM_RELEASE",SWIG_From_int(static_cast< int >(2)));
+  SWIG_Python_SetConstant(d, "MED_VERSION_STR",SWIG_FromCharPtr("4.1.2"));
   SWIG_Python_SetConstant(d, "MED_MAX_PARA",SWIG_From_int(static_cast< int >(20)));
   SWIG_Python_SetConstant(d, "MED_COMMENT_SIZE",SWIG_From_int(static_cast< int >(200)));
   SWIG_Python_SetConstant(d, "MED_IDENT_SIZE",SWIG_From_int(static_cast< int >(8)));

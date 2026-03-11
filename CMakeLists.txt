@@ -17,7 +17,7 @@ ENDIF()
 ## Version number 
 SET(MED_NUM_MAJEUR  4)
 SET(MED_NUM_MINEUR  1)
-SET(MED_NUM_RELEASE 1)
+SET(MED_NUM_RELEASE 2)
 
 ## Previous version
 SET(MED_3_LATEST_MINOR 3)
@@ -113,8 +113,8 @@ MED_FIND_MPI()
 IF(MEDFILE_BUILD_PYTHON)
   FIND_PACKAGE(SWIG REQUIRED)
   INCLUDE(${SWIG_USE_FILE})
-  FIND_PACKAGE(PythonLibs REQUIRED)
   FIND_PACKAGE(PythonInterp REQUIRED)  # to get version string ...
+  FIND_PACKAGE(PythonLibs REQUIRED)
 ENDIF()
 
 ## Creation of files med_config.h.cmake

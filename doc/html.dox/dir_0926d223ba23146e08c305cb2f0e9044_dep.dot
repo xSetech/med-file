@@ -1,0 +1,21 @@
+digraph "tools" {
+  compound=true
+  node [ fontsize="10", fontname="Helvetica"];
+  edge [ labelfontsize="10", labelfontname="Helvetica"];
+  subgraph clusterdir_0926d223ba23146e08c305cb2f0e9044 {
+    graph [ bgcolor="#eeeeff", pencolor="black", label="" URL="dir_0926d223ba23146e08c305cb2f0e9044.html"];
+    dir_0926d223ba23146e08c305cb2f0e9044 [shape=plaintext label="tools"];
+    dir_c7c57adee25e6aac13e896262031d145 [shape=box label="mdump" color="black" fillcolor="white" style="filled" URL="dir_c7c57adee25e6aac13e896262031d145.html"];
+    dir_e987da1b98cc766d9d2994129bc34886 [shape=box label="medconforme" color="black" fillcolor="white" style="filled" URL="dir_e987da1b98cc766d9d2994129bc34886.html"];
+    dir_1c6179a65c6b70a76bb5e94858d8e81b [shape=box label="medimport" color="red" fillcolor="white" style="filled" URL="dir_1c6179a65c6b70a76bb5e94858d8e81b.html"];
+  }
+  dir_046b9eab159839b4d82b2c151cc25a4a [shape=box label="remote_src_build" fillcolor="white" style="filled" color="red" URL="dir_046b9eab159839b4d82b2c151cc25a4a.html"];
+  dir_bf8a97fb0c3ce84aa1a41257527ad609 [shape=box label="include" URL="dir_bf8a97fb0c3ce84aa1a41257527ad609.html"];
+  dir_e987da1b98cc766d9d2994129bc34886->dir_046b9eab159839b4d82b2c151cc25a4a [headlabel="3", labeldistance=1.5 headhref="dir_000014_000000.html"];
+  dir_1c6179a65c6b70a76bb5e94858d8e81b->dir_046b9eab159839b4d82b2c151cc25a4a [headlabel="8", labeldistance=1.5 headhref="dir_000009_000000.html"];
+  dir_1c6179a65c6b70a76bb5e94858d8e81b->dir_bf8a97fb0c3ce84aa1a41257527ad609 [headlabel="3", labeldistance=1.5 headhref="dir_000009_000013.html"];
+  dir_c7c57adee25e6aac13e896262031d145->dir_046b9eab159839b4d82b2c151cc25a4a [headlabel="13", labeldistance=1.5 headhref="dir_000012_000000.html"];
+  dir_c7c57adee25e6aac13e896262031d145->dir_bf8a97fb0c3ce84aa1a41257527ad609 [headlabel="3", labeldistance=1.5 headhref="dir_000012_000013.html"];
+  dir_046b9eab159839b4d82b2c151cc25a4a->dir_bf8a97fb0c3ce84aa1a41257527ad609 [headlabel="3", labeldistance=1.5 headhref="dir_000000_000013.html"];
+  dir_bf8a97fb0c3ce84aa1a41257527ad609->dir_046b9eab159839b4d82b2c151cc25a4a [headlabel="10", labeldistance=1.5 headhref="dir_000013_000000.html"];
+}
