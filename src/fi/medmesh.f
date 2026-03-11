@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -1296,7 +1296,7 @@ c
       integer   val(*)
       integer*8 fid
       integer   numdt,numit,entype,geotype
-      integer   dtype,n,cret
+      integer   dtype,cret
       integer   mmhfaaw
       integer*8 flt(*)
 c
@@ -1319,7 +1319,7 @@ c
       integer  val(*)
       integer*8 fid
       integer   numdt,numit,entype,geotype
-      integer   dtype,n,cret
+      integer   dtype,cret
       integer   mmhfaar
       integer*8 flt(*)
 c
@@ -1342,7 +1342,7 @@ c
       character *(*) val
       integer*8 fid
       integer   numdt,numit,entype,geotype
-      integer   dtype,n,cret
+      integer   dtype,cret
       integer   mmhfasw
       integer*8 flt(*)
 c
@@ -1365,7 +1365,7 @@ c
       character *(*) val
       integer*8 fid
       integer   numdt,numit,entype,geotype
-      integer   dtype,n,cret
+      integer   dtype,cret
       integer   mmhfasr
       integer*8 flt(*)
 c

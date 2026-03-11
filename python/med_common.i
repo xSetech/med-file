@@ -39,7 +39,7 @@
 %include "stdint.i"
 #endif
 
-%import  "medenum_module.i"
+%import "medenum_module.i"
 
 /* Inclusion du std_vector.i pour éviter le message : */
 /* error: 'SWIGPY_SLICE_ARG' was not declared in this scope */

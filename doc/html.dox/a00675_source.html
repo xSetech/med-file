@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.9.1"/>
-<title>MED fichier:  Fichier source de MEDimport.hxx</title>
+<title>MED fichier:  Fichier source de medimport.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -35,17 +35,17 @@
   </div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_922008759471ca0eb310ac45b5f91be6.html">tools</a></li><li class="navelem"><a class="el" href="dir_9c366db0edc8bcb5b0602ad782c15d46.html">medimport</a></li><li class="navelem"><a class="el" href="dir_b67824511841553d9e3c9505a4a18e48.html">include</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_922008759471ca0eb310ac45b5f91be6.html">tools</a></li><li class="navelem"><a class="el" href="dir_9c366db0edc8bcb5b0602ad782c15d46.html">medimport</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">MEDimport.hxx</div>  </div>
+<div class="title">medimport.c</div>  </div>
 </div><!--header-->
 <div class="contents">
 <a href="a00675.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment"> *</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -60,23 +60,34 @@
 <div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
 <div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;</div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#ifndef MED_IMPORT_H</span></div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#define MED_IMPORT_H</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;</div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="a00678.html">medimportcxx_win_dll.h</a>&quot;</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;</div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;  <span class="keyword">extern</span> <a class="code" href="a00678_adb2376c23c74c6fe6831caaef089ad6f.html#adb2376c23c74c6fe6831caaef089ad6f">MEDIMPORTCXX_EXPORT</a></div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;  <span class="keywordtype">int</span> <a class="code" href="a00675_a150af53f6b8a79cc52d805eca175a1af.html#a150af53f6b8a79cc52d805eca175a1af">MEDimport</a>(<span class="keywordtype">char</span> * filein, <span class="keywordtype">char</span> *  fileout);</div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;}</div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="ttc" id="a00675_a150af53f6b8a79cc52d805eca175a1af_html_a150af53f6b8a79cc52d805eca175a1af"><div class="ttname"><a href="a00675_a150af53f6b8a79cc52d805eca175a1af.html#a150af53f6b8a79cc52d805eca175a1af">MEDimport</a></div><div class="ttdeci">MEDIMPORTCXX_EXPORT int MEDimport(char *filein, char *fileout)</div><div class="ttdef"><b>Definition:</b> <a href="a00563_source.html#l00092">libmedimport.c:92</a></div></div>
-<div class="ttc" id="a00678_html"><div class="ttname"><a href="a00678.html">medimportcxx_win_dll.h</a></div></div>
-<div class="ttc" id="a00678_adb2376c23c74c6fe6831caaef089ad6f_html_adb2376c23c74c6fe6831caaef089ad6f"><div class="ttname"><a href="a00678_adb2376c23c74c6fe6831caaef089ad6f.html#adb2376c23c74c6fe6831caaef089ad6f">MEDIMPORTCXX_EXPORT</a></div><div class="ttdeci">#define MEDIMPORTCXX_EXPORT</div><div class="ttdef"><b>Definition:</b> <a href="a00678_source.html#l00028">medimportcxx_win_dll.h:28</a></div></div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;</div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="a00676.html">MEDimport.h</a>&quot;</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;</div>
+<div class="line"><a name="l00022"></a><span class="lineno"><a class="line" href="a00675_a0ddf1224851353fc92bfbff6f499fa97.html#a0ddf1224851353fc92bfbff6f499fa97">   22</a></span>&#160;<span class="keywordtype">int</span> <a class="code" href="a00675_a0ddf1224851353fc92bfbff6f499fa97.html#a0ddf1224851353fc92bfbff6f499fa97">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> *argv[]) {</div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;  <span class="keywordtype">char</span> * fileOut;</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;  <span class="keywordtype">int</span>    ret;</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;  <span class="keywordflow">if</span> ( (argc &gt; 3) || (argc &lt; 2) ) {</div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;    fprintf(stderr,<span class="stringliteral">&quot;Nombre de parametre incorrect : medimport filein [fileout]\n&quot;</span>);</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;    <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;  }</div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;  </div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;  <span class="keywordflow">if</span> (argc == 2 ) fileOut=<span class="stringliteral">&quot;&quot;</span>; <span class="keywordflow">else</span> fileOut=argv[2];</div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;  ret = <a class="code" href="a00676_a19fe92429f3f72558fb4360b8f2c2eb8.html#a19fe92429f3f72558fb4360b8f2c2eb8">MEDimport</a>(argv[1], fileOut) ;</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160; </div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160; </div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;}</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;</div>
+<div class="ttc" id="a00676_a19fe92429f3f72558fb4360b8f2c2eb8_html_a19fe92429f3f72558fb4360b8f2c2eb8"><div class="ttname"><a href="a00676_a19fe92429f3f72558fb4360b8f2c2eb8.html#a19fe92429f3f72558fb4360b8f2c2eb8">MEDimport</a></div><div class="ttdeci">MEDIMPORT_EXPORT int MEDimport(char *filein, char *fileout)</div><div class="ttdef"><b>Definition:</b> <a href="a00563_source.html#l00093">libmedimport.c:93</a></div></div>
+<div class="ttc" id="a00676_html"><div class="ttname"><a href="a00676.html">MEDimport.h</a></div></div>
+<div class="ttc" id="a00675_a0ddf1224851353fc92bfbff6f499fa97_html_a0ddf1224851353fc92bfbff6f499fa97"><div class="ttname"><a href="a00675_a0ddf1224851353fc92bfbff6f499fa97.html#a0ddf1224851353fc92bfbff6f499fa97">main</a></div><div class="ttdeci">int main(int argc, char *argv[])</div><div class="ttdef"><b>Definition:</b> <a href="a00675_source.html#l00022">medimport.c:22</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

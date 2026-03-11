@@ -1,5 +1,5 @@
 CMAKE_MINIMUM_REQUIRED(VERSION 2.8.10 FATAL_ERROR)
-PROJECT(MEDFile CXX C)
+PROJECT(MEDFile C CXX)
 
 ## The following signature is still buggy as of CMake 2.8.11 - 
 ## the OPTIONAL is not considered.
@@ -35,6 +35,20 @@ OPTION (MEDFILE_BUILD_SHARED_LIBS "Build MED-file shared libraries" ON)
 OPTION (MEDFILE_BUILD_STATIC_LIBS "Build MED-file static libraries" OFF)
 OPTION (MEDFILE_INSTALL_DOC "Install pre-built documentation" ON)
 OPTION (MEDFILE_BUILD_PYTHON "Build Python bindings (needs SWIG)" OFF)
+
+#-- Add an Option to toggle the generation of the API documentation
+#-- Embedded documentation contains patched doxygen generated fortran documention
+#-- If you rebuild it with your own doxygen Fortran documentation will differ
+option(MEDFILE_BUILD_DOC "Use Doxygen to create the HTML based API documentation" OFF)
+if(MEDFILE_BUILD_DOC)
+  FIND_PACKAGE(Doxygen)
+  if (NOT DOXYGEN_FOUND)
+    message(FATAL_ERROR
+      "Doxygen is needed to build the documentation. Please install it correctly")
+  endif()
+
+  ADD_SUBDIRECTORY(doc)
+endif()
 
 # Option checking.
 IF(MEDFILE_BUILD_SHARED_LIBS AND MEDFILE_BUILD_STATIC_LIBS)
@@ -78,7 +92,7 @@ ENDIF(WIN32)
 IF(WIN32 AND NOT CYGWIN)
    SET(INSTALL_CMAKE_CONFIG_DIR cmake)
 ELSE()
-   SET(INSTALL_CMAKE_CONFIG_DIR share/cmake/${PROJECT_NAME})
+   SET(INSTALL_CMAKE_CONFIG_DIR share/cmake/med-fichier-${MED_STR_VERSION})
 ENDIF()
 SET(INSTALL_INCLUDE_DIR include)
 
@@ -120,8 +134,9 @@ IF(MEDFILE_BUILD_PYTHON)
 ENDIF()
 
 ## Installation of the doc
-IF(MEDFILE_INSTALL_DOC)
-  INSTALL(DIRECTORY doc DESTINATION ${CMAKE_INSTALL_PREFIX}/share)
+IF(MEDFILE_INSTALL_DOC  OR MEDFILE_BUILD_DOC)
+  INSTALL(DIRECTORY doc/html.dox/ DESTINATION ${CMAKE_INSTALL_PREFIX}/share/doc/med-fichier-${MED_STR_VERSION} REGEX "Makefile*" EXCLUDE PATTERN "*.am" EXCLUDE)
+  INSTALL(DIRECTORY doc/gif doc/jpg doc/png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/doc/med-fichier-${MED_STR_VERSION} FILES_MATCHING PATTERN "*.gif" PATTERN "*.jpg" PATTERN "*.svg" PATTERN "*.png")
 ENDIF()
 
 #######################

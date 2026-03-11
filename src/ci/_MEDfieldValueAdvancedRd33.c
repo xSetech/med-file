@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -43,7 +43,6 @@ void _MEDfieldValueAdvancedRd33(int dummy,...) {
   char _locgidname        [MED_LOCALIZATION_GRP_SIZE+MED_NAME_SIZE+1]="";
   char _sectionmeshname      [MED_NAME_SIZE+1]="";
   char _localizationname  [MED_NAME_SIZE+1]=""; /*TODO DEFAULT? */
-  char _geotypename[MED_TAILLE_NOM_ENTITE+1]="", pfltmp[MED_NAME_SIZE+1]="";
   med_filter *               _filter           = NULL;
   med_filter                 _tmpfilter        = MED_FILTER_INIT;
   med_filter                 _paramfilter      = MED_FILTER_INIT;
@@ -168,27 +167,9 @@ void _MEDfieldValueAdvancedRd33(int dummy,...) {
   /*
    * Si le Data Group  de niveau 2 <type_ent>[.<type_geo>] n'existe pas => erreur
    */
-
-  if (_MEDgetEntityTypeName(_datagroupname2,entitytype) < 0) {
-    MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_ENTITY,MED_ERR_VALUE_MSG);
-    ISCRUTE_int(entitytype);SSCRUTE(fieldname);goto ERROR;
-  }
-
-  if ( entitytype != MED_NODE ) {
-
-    if ( entitytype == MED_STRUCT_ELEMENT ) {
-      if ( MEDstructElementName(fid, geotype,_geotypename) < 0 ) {
-	MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDstructElementName");
-	ISCRUTE_int(geotype);goto ERROR;
-      }
-    } else {
-      if ( _MEDgetInternalGeometryTypeName(fid,_geotypename,geotype) < 0) {
-	MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
-	ISCRUTE_int(geotype);SSCRUTE(fieldname);goto ERROR;
-      }
-    }
-      strcat(_datagroupname2,".");
-      strcat(_datagroupname2,_geotypename);
+  if (_MEDgetFieldEntityGeoTypeName(fid,_datagroupname2,entitytype,geotype) < 0) {
+    MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDgetFieldEntityGeoTypeName");
+    SSCRUTE(fieldname);ISCRUTE_int(entitytype);ISCRUTE_int(geotype);goto ERROR;
   }
   _datagroup2 = 0;
   if ( (_datagroup2 = _MEDdatagroupOuvrir(_datagroup1,_datagroupname2)) < 0) {

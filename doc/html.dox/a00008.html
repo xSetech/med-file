@@ -41,7 +41,7 @@
 <div class="contents">
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -57,21 +57,21 @@
 <div class="line"><span class="comment"> */</span></div>
 <div class="line"></div>
 <div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00575.html">med.h</a>&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00577.html">med.h</a>&gt;</span></div>
 <div class="line"><span class="preprocessor">#define MESGERR 1</span></div>
-<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a00589.html">med_utils.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a00591.html">med_utils.h</a>&quot;</span></div>
 <div class="line"></div>
 <div class="line"></div>
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a00560.html">getBlocksOfEntitiesPartition.h</a>&quot;</span></div>
 <div class="line"></div>
 <div class="line"></div>
 <div class="line"><span class="keywordtype">void</span> <a name="a0"></a><a class="code" href="a00559_a1a1e5d889c1ec1e795b6663cbbac7e39.html#a1a1e5d889c1ec1e795b6663cbbac7e39">getContinuousBlocksOfEntities</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> myrank, <span class="keyword">const</span> <span class="keywordtype">int</span> nproc, <span class="keyword">const</span> <span class="keywordtype">int</span> nentities,</div>
-<div class="line">                                    <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> start, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> stride, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> count, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * blocksize,</div>
-<div class="line">                                    <span class="keywordtype">int</span> * <span class="keyword">const</span> lastusedrank, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> lastblocksize ) {</div>
+<div class="line">                                    <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> start, <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> stride, <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> count, <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * blocksize,</div>
+<div class="line">                                    <span class="keywordtype">int</span> * <span class="keyword">const</span> lastusedrank, <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> lastblocksize ) {</div>
 <div class="line"></div>
 <div class="line">    <span class="keywordtype">int</span>      _nusedproc      = nproc;</div>
 <div class="line">    <span class="keywordtype">int</span>      _lastusedrank   = 0;</div>
-<div class="line">    <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> _blocksize      = nentities/nproc;</div>
+<div class="line">    <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> _blocksize      = nentities/nproc;</div>
 <div class="line">    <span class="comment">/* _nblocks_pproc vaut 1 ou 0 si l&#39;on utilise pas tous les processus */</span></div>
 <div class="line">    <span class="keywordtype">int</span>      _nblocks_pproc  = 0;</div>
 <div class="line"></div>
@@ -80,7 +80,7 @@
 <div class="line"><span class="comment">      nombre de processus utilisé jusqu&#39;au minimum d&#39;un processus</span></div>
 <div class="line"><span class="comment">    */</span></div>
 <div class="line">    <span class="keywordflow">for</span> (; (_blocksize &lt; 1) &amp;&amp; ( _nusedproc &gt; 1 ) ; ) {</div>
-<div class="line">      <a name="a1"></a><a class="code" href="a00589_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<span class="stringliteral">&quot;NOT USING ALL PROCESS&quot;</span>);</div>
+<div class="line">      <a name="a1"></a><a class="code" href="a00591_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<span class="stringliteral">&quot;NOT USING ALL PROCESS&quot;</span>);</div>
 <div class="line">      --_nusedproc;</div>
 <div class="line">      _blocksize = nentities/_nusedproc;</div>
 <div class="line">    }</div>
@@ -118,14 +118,14 @@
 <div class="line">}</div>
 <div class="line"></div>
 <div class="line"><span class="keywordtype">void</span> <a name="a2"></a><a class="code" href="a00559_a9a1191a9ceaa2926cc07e5cdd38339cb.html#a9a1191a9ceaa2926cc07e5cdd38339cb">getCyclicBlocksOfEntities</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> myrank, <span class="keyword">const</span> <span class="keywordtype">int</span> nproc, <span class="keyword">const</span> <span class="keywordtype">int</span> nentities,</div>
-<div class="line">                               <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> start, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> stride,  <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> io_count, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * blocksize,</div>
-<div class="line">                               <span class="keywordtype">int</span> * <span class="keyword">const</span> lastusedrank, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> lastblocksize ) {</div>
+<div class="line">                               <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> start, <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> stride,  <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> io_count, <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * blocksize,</div>
+<div class="line">                               <span class="keywordtype">int</span> * <span class="keyword">const</span> lastusedrank, <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> lastblocksize ) {</div>
 <div class="line"></div>
 <div class="line">    <span class="keywordtype">int</span>      _nusedproc      = nproc;</div>
 <div class="line">    <span class="keywordtype">int</span>      _lastusedrank   = nproc-1;</div>
 <div class="line">    <span class="keywordtype">int</span>      _nblocks_pproc  = *io_count;</div>
 <div class="line">    <span class="keywordtype">int</span>      _nblocks        = _nblocks_pproc*nproc;</div>
-<div class="line">    <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> _blocksize      = 0;</div>
+<div class="line">    <a class="code" href="a00577_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> _blocksize      = 0;</div>
 <div class="line"></div>
 <div class="line">    <span class="keywordflow">if</span> (_nblocks) _blocksize=nentities/_nblocks;</div>
 <div class="line"></div>
@@ -148,7 +148,7 @@
 <div class="line"><span class="comment">      en compte la possible non affectation de certains processus.</span></div>
 <div class="line"><span class="comment">    */</span></div>
 <div class="line">    <span class="keywordflow">if</span> ( _blocksize == 0 ) {</div>
-<div class="line">      <a name="a3"></a><a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Downcasting getCyclicBlocksOfEntities to getContinuousBlocksOfEntities&quot;</span>);</div>
+<div class="line">      <a name="a3"></a><a class="code" href="a00591_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Downcasting getCyclicBlocksOfEntities to getContinuousBlocksOfEntities&quot;</span>);</div>
 <div class="line">      <a class="code" href="a00559_a1a1e5d889c1ec1e795b6663cbbac7e39.html#a1a1e5d889c1ec1e795b6663cbbac7e39">getContinuousBlocksOfEntities</a>(myrank, nproc, nentities,</div>
 <div class="line">                                    start, stride, io_count, blocksize, lastusedrank, lastblocksize );</div>
 <div class="line">      <span class="keywordflow">return</span>;</div>
@@ -182,7 +182,7 @@
 </div><!-- fragment --> </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

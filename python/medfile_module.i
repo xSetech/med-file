@@ -1,5 +1,5 @@
 # -*- coding:utf-8 -*-
-%module medfile
+%module (package="med") medfile
 
 //A inclure avant toute déclaration à SWIG
 %include "med_881.i"

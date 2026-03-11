@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.9.1"/>
-<title>MED fichier:  Fichier source de medimport_win_dll.h</title>
+<title>MED fichier:  Fichier source de MEDimport.h</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -40,12 +40,12 @@
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">medimport_win_dll.h</div>  </div>
+<div class="title">MEDimport.h</div>  </div>
 </div><!--header-->
 <div class="contents">
 <a href="a00676.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment"> *</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -60,24 +60,22 @@
 <div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
 <div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;</div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#ifndef MEDIMPORT_WIN_DLL_H</span></div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#define MEDIMPORT_WIN_DLL_H</span></div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#ifndef MED_IMPORT_H</span></div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#define MED_IMPORT_H</span></div>
 <div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;</div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#if !defined(MED3_USESTATIC) &amp;&amp; defined(PPRO_NT)</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor"># ifdef medimport_EXPORTS</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#  define MEDIMPORT_EXPORT __declspec( dllexport )</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="preprocessor"># else</span></div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="preprocessor">#  define MEDIMPORT_EXPORT __declspec( dllimport )</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="preprocessor"># endif</span></div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="preprocessor">#else</span></div>
-<div class="line"><a name="l00028"></a><span class="lineno"><a class="line" href="a00676_aa70aa0b01ad103d109037215c9fca367.html#aa70aa0b01ad103d109037215c9fca367">   28</a></span>&#160;<span class="preprocessor"># define MEDIMPORT_EXPORT</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;</div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="a00678.html">medimport_win_dll.h</a>&quot;</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;</div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="keyword">extern</span> <a class="code" href="a00678_aa70aa0b01ad103d109037215c9fca367.html#aa70aa0b01ad103d109037215c9fca367">MEDIMPORT_EXPORT</a></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="keywordtype">int</span> <a class="code" href="a00676_a19fe92429f3f72558fb4360b8f2c2eb8.html#a19fe92429f3f72558fb4360b8f2c2eb8">MEDimport</a>(<span class="keywordtype">char</span> * filein, <span class="keywordtype">char</span> *  fileout);</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a00676_a19fe92429f3f72558fb4360b8f2c2eb8_html_a19fe92429f3f72558fb4360b8f2c2eb8"><div class="ttname"><a href="a00676_a19fe92429f3f72558fb4360b8f2c2eb8.html#a19fe92429f3f72558fb4360b8f2c2eb8">MEDimport</a></div><div class="ttdeci">MEDIMPORT_EXPORT int MEDimport(char *filein, char *fileout)</div><div class="ttdef"><b>Definition:</b> <a href="a00563_source.html#l00093">libmedimport.c:93</a></div></div>
+<div class="ttc" id="a00678_html"><div class="ttname"><a href="a00678.html">medimport_win_dll.h</a></div></div>
+<div class="ttc" id="a00678_aa70aa0b01ad103d109037215c9fca367_html_aa70aa0b01ad103d109037215c9fca367"><div class="ttname"><a href="a00678_aa70aa0b01ad103d109037215c9fca367.html#aa70aa0b01ad103d109037215c9fca367">MEDIMPORT_EXPORT</a></div><div class="ttdeci">#define MEDIMPORT_EXPORT</div><div class="ttdef"><b>Definition:</b> <a href="a00678_source.html#l00028">medimport_win_dll.h:28</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

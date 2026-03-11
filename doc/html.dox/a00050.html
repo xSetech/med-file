@@ -41,7 +41,7 @@
 <div class="contents">
 <div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">C*  This file is part of MED.</span></div>
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment">C*</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment">C*  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment">C*  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment">C*  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -62,7 +62,7 @@
 <div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="comment">C * - Description : exemple d&#39;ecriture des familles d&#39;un maillage MED </span></div>
 <div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment">C *</span></div>
 <div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">C *****************************************************************************</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;        <span class="keyword">program</span> <a class="code" href="a00918_ab43583601b0bf5a77f82ad47cde94a89.html#ab43583601b0bf5a77f82ad47cde94a89">test8</a></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;        <span class="keyword">program</span> <a class="code" href="a00921_ab43583601b0bf5a77f82ad47cde94a89.html#ab43583601b0bf5a77f82ad47cde94a89">test8</a></div>
 <div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">C     </span></div>
 <div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;        <span class="keywordtype">implicit none</span></div>
 <div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;        include <span class="stringliteral">&#39;med.hf&#39;</span></div>
@@ -79,7 +79,7 @@
 <div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;        <span class="keywordtype">integer</span>       ngro</div>
 <div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;        <span class="keywordtype">character*80</span>  gro</div>
 <div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;        <span class="keywordtype">integer</span>       nfamn</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;        <span class="keywordtype">character*16</span>   <a class="code" href="a00573_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;        <span class="keywordtype">character*16</span>   <a class="code" href="a00575_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a></div>
 <div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;        </div>
 <div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;        parameter( mdim = 2, nfamn = 2 )</div>
 <div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;        <span class="keyword">data</span>       maa /<span class="stringliteral">&quot;maa1&quot;</span>/</div>
@@ -125,8 +125,8 @@
 <div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;<span class="comment">C  * Creation pour correspondre aux cas tests precedents, 3 familles  *</span></div>
 <div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;<span class="comment">C  *  d&#39;elements (-1,-2,-3) et deux familles de noeuds (1,2)         *</span></div>
 <div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;        <span class="keywordflow">do</span> numfam=-1,-3,-1</div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;           <span class="keyword">write</span>(<a class="code" href="a00573_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a>,<span class="stringliteral">&#39;(I1.0)&#39;</span>) (-numfam)</div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;           nomfam = <span class="stringliteral">&quot;FAMILLE_ELEMENT_&quot;</span>//<a class="code" href="a00573_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a></div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;           <span class="keyword">write</span>(<a class="code" href="a00575_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a>,<span class="stringliteral">&#39;(I1.0)&#39;</span>) (-numfam)</div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;           nomfam = <span class="stringliteral">&quot;FAMILLE_ELEMENT_&quot;</span>//<a class="code" href="a00575_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a></div>
 <div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;           attide = 1</div>
 <div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;           attval = numfam*100</div>
 <div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;           natt = 1</div>
@@ -146,8 +146,8 @@
 <div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;<span class="keywordflow">        end do</span></div>
 <div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;  </div>
 <div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;        <span class="keywordflow">do</span> numfam=1,nfamn</div>
-<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;           <span class="keyword">write</span>(<a class="code" href="a00573_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a>,<span class="stringliteral">&#39;(I1.0)&#39;</span>) numfam</div>
-<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;           nomfam = <span class="stringliteral">&quot;FAMILLE_NOEUD_&quot;</span>//<a class="code" href="a00573_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a></div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;           <span class="keyword">write</span>(<a class="code" href="a00575_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a>,<span class="stringliteral">&#39;(I1.0)&#39;</span>) numfam</div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;           nomfam = <span class="stringliteral">&quot;FAMILLE_NOEUD_&quot;</span>//<a class="code" href="a00575_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a></div>
 <div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;           attide = 1</div>
 <div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;           attval = numfam*100</div>
 <div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;           natt = 1</div>
@@ -184,7 +184,7 @@
 </div><!-- fragment --> </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

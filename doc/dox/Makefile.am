@@ -34,6 +34,8 @@ MEDfileFortran.dox MEDlibraryFortran.dox MEDmeshFortran.dox MEDfieldFortran.dox 
 MEDfamilyFortran.dox MEDlinkFortran.dox MEDfilterFortran.dox MEDparameterFortran.dox MEDlocalizationFortran.dox MEDprofileFortran.dox MEDsupportFortran.dox MEDjointFortran.dox MEDinterpFortran.dox MEDstructElementFortran.dox \
 examples.dox
 
+EXTRA_DIST+= CMakeLists.txt Doxyfile.cfg.cmake.in aliases.als.cmake.in 
+
 htmlclean:
 	rm -f example.dox
 

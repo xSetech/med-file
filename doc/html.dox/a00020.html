@@ -41,7 +41,7 @@
 <div class="contents">
 <div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">C*  This file is part of MED.</span></div>
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment">C*</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment">C*  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment">C*  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment">C*  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -63,7 +63,7 @@
 <div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment">C * - Description : ecriture d&#39;un joint dans un maillage MED </span></div>
 <div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">C *</span></div>
 <div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">C ******************************************************************************</span></div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;        <span class="keyword">program</span> <a class="code" href="a00898_a0fb289e0169914724b76d14db366aefa.html#a0fb289e0169914724b76d14db366aefa">test29</a></div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;        <span class="keyword">program</span> <a class="code" href="a00901_a0fb289e0169914724b76d14db366aefa.html#a0fb289e0169914724b76d14db366aefa">test29</a></div>
 <div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">C     </span></div>
 <div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;        <span class="keywordtype">implicit none</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;        include <span class="stringliteral">&#39;med.hf&#39;</span></div>
@@ -87,7 +87,7 @@
 <div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;</div>
 <div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;</div>
 <div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="comment">C  ** Creation du fichier test29.med **</span></div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;        <span class="keyword">call </span><a class="code" href="a00645_a68bd28216f39b6aac3f3cdeb58ca0343.html#a68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&#39;test29.med&#39;</span>,med_acc_rdwr,cret)</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;        <span class="keyword">call </span><a class="code" href="a00647_a68bd28216f39b6aac3f3cdeb58ca0343.html#a68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&#39;test29.med&#39;</span>,med_acc_rdwr,cret)</div>
 <div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;        print *,cret</div>
 <div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
 <div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;           print *,<span class="stringliteral">&#39;Erreur creation du fichier&#39;</span></div>
@@ -96,7 +96,7 @@
 <div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;</div>
 <div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;  </div>
 <div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">C  ** Creation du maillage **</span></div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;        <span class="keyword">call </span><a class="code" href="a00714_a2197e06484561ced5e71f6edd39fd1fd.html#a2197e06484561ced5e71f6edd39fd1fd">mmhcre</a>(fid,maa,mdim,mdim,</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;        <span class="keyword">call </span><a class="code" href="a00716_a2197e06484561ced5e71f6edd39fd1fd.html#a2197e06484561ced5e71f6edd39fd1fd">mmhcre</a>(fid,maa,mdim,mdim,</div>
 <div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;     &amp;              med_unstructured_mesh,<span class="stringliteral">&#39;Un maillage pour test29&#39;</span>, </div>
 <div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;     &amp;              <span class="stringliteral">&quot;&quot;</span>,med_sort_dtit,med_cartesian,nomcoo,unicoo,cret)</div>
 <div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;        print *,cret  </div>
@@ -106,7 +106,7 @@
 <div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;<span class="keywordflow">        endif</span>      </div>
 <div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;  </div>
 <div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="comment">C ** Creation du joint **</span></div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;        <span class="keyword">call </span><a class="code" href="a00690_a967b0b3fe45b38a26ef8bee3083c9703.html#a967b0b3fe45b38a26ef8bee3083c9703">msdjcr</a>(fid,maa,jnt,des,domdst,maadst,cret)</div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;        <span class="keyword">call </span><a class="code" href="a00692_a967b0b3fe45b38a26ef8bee3083c9703.html#a967b0b3fe45b38a26ef8bee3083c9703">msdjcr</a>(fid,maa,jnt,des,domdst,maadst,cret)</div>
 <div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;        print *,cret  </div>
 <div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
 <div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;           print *,<span class="stringliteral">&#39;Erreur creation joint&#39;</span></div>
@@ -115,7 +115,7 @@
 <div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;        </div>
 <div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;</div>
 <div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;<span class="comment">C ** Ecriture de la correspondance Noeud, Noeud **</span></div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;        <span class="keyword">call </span><a class="code" href="a01071_ga1bfa5efab2c4edb54e5046707251c8ac.html#ga1bfa5efab2c4edb54e5046707251c8ac">msdcrw</a>(fid,maa,jnt,med_no_dt,med_no_it,</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;        <span class="keyword">call </span><a class="code" href="a01074_ga1bfa5efab2c4edb54e5046707251c8ac.html#ga1bfa5efab2c4edb54e5046707251c8ac">msdcrw</a>(fid,maa,jnt,med_no_dt,med_no_it,</div>
 <div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;     &amp;              med_node,med_none,med_node,med_none,</div>
 <div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;     &amp;              ncor,cor,cret)</div>
 <div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;        print *,cret  </div>
@@ -126,7 +126,7 @@
 <div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;</div>
 <div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;</div>
 <div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;<span class="comment">C ** Ecriture de la correspondance Noeud, TRIA3 **</span></div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;        <span class="keyword">call </span><a class="code" href="a01071_ga1bfa5efab2c4edb54e5046707251c8ac.html#ga1bfa5efab2c4edb54e5046707251c8ac">msdcrw</a>(fid,maa,jnt,med_no_dt,med_no_it,</div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;        <span class="keyword">call </span><a class="code" href="a01074_ga1bfa5efab2c4edb54e5046707251c8ac.html#ga1bfa5efab2c4edb54e5046707251c8ac">msdcrw</a>(fid,maa,jnt,med_no_dt,med_no_it,</div>
 <div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;     &amp;              med_node,med_none,med_cell,med_tria3,</div>
 <div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;     &amp;              ncor,cor,cret)</div>
 <div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;        print *,cret  </div>
@@ -136,7 +136,7 @@
 <div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;<span class="keywordflow">        endif</span>      </div>
 <div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;        </div>
 <div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;<span class="comment">C ** Fermeture du fichier                                **</span></div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;        <span class="keyword">call </span><a class="code" href="a00645_abaf92f77da8cad332344587fca32c410.html#abaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)</div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;        <span class="keyword">call </span><a class="code" href="a00647_abaf92f77da8cad332344587fca32c410.html#abaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)</div>
 <div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;        print *,cret</div>
 <div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
 <div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;           print *,<span class="stringliteral">&#39;Erreur fermeture du fichier&#39;</span></div>
@@ -147,7 +147,7 @@
 </div><!-- fragment --> </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

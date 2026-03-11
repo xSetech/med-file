@@ -1,5 +1,4 @@
-<map id="medimport_win_dll.h" name="medimport_win_dll.h">
-<area shape="rect" id="node2" href="$a00674.html" title="MEDimport.h" alt="" coords="72,80,168,107"/>
-<area shape="rect" id="node3" href="$a00563.html" title="libmedimport.c" alt="" coords="5,155,112,181"/>
-<area shape="rect" id="node4" href="$a00673.html" title="medimport.c" alt="" coords="136,155,229,181"/>
+<map id="medimport.c" name="medimport.c">
+<area shape="rect" id="node2" href="$a00676.html" title="MEDimport.h" alt="" coords="27,80,123,107"/>
+<area shape="rect" id="node3" href="$a00678.html" title="medimport_win_dll.h" alt="" coords="5,155,145,181"/>
 </map>

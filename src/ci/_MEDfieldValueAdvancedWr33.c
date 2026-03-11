@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -31,22 +31,20 @@ void  _MEDfieldValueAdvancedWr33(int dummy,...) {
   med_int               _nconstituentpervalue=0, _profilearraysize=0;
   med_bool              _defaultprofileexist=MED_FALSE,_defaultlocalizationexist=MED_FALSE;
   med_bool              _attexist=MED_FALSE;
-/*   med_bool              _profilparameterexist=MED_FALSE; */
   med_bool              _profilehaschanged=MED_FALSE,_filterparameterexist=MED_FALSE;
   med_int               _nvaluesperentity=0,_nsectioncell=1;
   med_field_type        _fieldtype=0;
   med_int               _intfieldtype=0;
   med_geometry_type     _locgeotype=0;
   med_int               _intlocgeotype=0;
-  char _gidname           [MED_FIELD_GRP_SIZE+MED_NAME_SIZE+1]="";
-  char _datagroupname1    [2*MED_MAX_PARA+1]="";
-  char _datagroupname2    [2*MED_TAILLE_NOM_ENTITE+2]="";
-  char _profilename       [MED_NAME_SIZE+1]="";
-  char _locgidname        [MED_LOCALIZATION_GRP_SIZE+MED_NAME_SIZE+1]=MED_LOCALIZATION_GRP;
-  char _sectionmeshname      [MED_NAME_SIZE+1]="";
-  char _sectiongeotypename   [MED_NAME_SIZE+1]="";
-  char _geotypename       [MED_TAILLE_NOM_ENTITE+1]="";
-  char _defaultprofilename[MED_NAME_SIZE+1]=MED_NO_PROFILE;
+  char _gidname                [MED_FIELD_GRP_SIZE+MED_NAME_SIZE+1]="";
+  char _datagroupname1         [2*MED_MAX_PARA+1]="";
+  char _datagroupname2         [2*MED_TAILLE_NOM_ENTITE+2]="";
+  char _profilename            [MED_NAME_SIZE+1]="";
+  char _locgidname             [MED_LOCALIZATION_GRP_SIZE+MED_NAME_SIZE+1]=MED_LOCALIZATION_GRP;
+  char _sectionmeshname        [MED_NAME_SIZE+1]="";
+  char _sectiongeotypename     [MED_NAME_SIZE+1]="";
+  char _defaultprofilename     [MED_NAME_SIZE+1]=MED_NO_PROFILE;
   char _defaultlocalizationname[MED_NAME_SIZE+1]=MED_NO_LOCALIZATION;
   med_filter *               _filter           = NULL;
   med_filter                 _tmpfilter        = MED_FILTER_INIT;
@@ -220,46 +218,13 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
       ISCRUTE_int(MED_NO_IT);goto ERROR;
     }
 
-  /*MODEL : MED_NOM_UNI est remonte à la création du champ  */
-  /*Cree ou ouvre l'attribut  MED_NOM_UNI pour écriture */
-/*   if ( numdt == MED_NO_DT ) { */
-/*     if ( _MEDattributeStringWr(_datagroup1,MED_NOM_UNI,MED_SNAME_SIZE,MED_PNOM_BLANC) < 0) { */
-/*       MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_NOM_UNI); */
-/*       goto ERROR; */
-/*     } */
-/*   } else */
-/*     if ( _MEDattributeStringWr(_datagroup1,MED_NOM_UNI,MED_SNAME_SIZE,dt_unit) < 0) { */
-/*       MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_NOM_UNI); */
-/*       SSCRUTE(dt_unit); */
-/*       goto ERROR; */
-/*     } */
-
-  /* MODEL : Descente du datagroup1 en datagroup2 */
   /*
    *  Creation/Ouverture du datagroup de niveau 2 <entitytype>[.<geotype>]
    */
 
-  if (_MEDgetEntityTypeName(_datagroupname2,entitytype) < 0) {
-    MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_ENTITY,MED_ERR_VALUE_MSG);
-    ISCRUTE_int(entitytype);SSCRUTE(fieldname);goto ERROR;
-  }
-
-
-  if ( entitytype != MED_NODE ) {
-
-    if ( entitytype == MED_STRUCT_ELEMENT ) {
-      if ( MEDstructElementName(fid, geotype,_geotypename) < 0 ) {
-	MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDstructElementName");
-	ISCRUTE_int(geotype);goto ERROR;
-      }
-    } else {
-      if ( _MEDgetInternalGeometryTypeName(fid,_geotypename,geotype) < 0) {
-	MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
-	ISCRUTE_int(geotype);SSCRUTE(fieldname);goto ERROR;
-      }
-    }
-    strcat(_datagroupname2,".");
-    strcat(_datagroupname2,_geotypename);
+  if (_MEDgetFieldEntityGeoTypeName(fid,_datagroupname2,entitytype,geotype) < 0) {
+    MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDgetFieldEntityGeoTypeName");
+    SSCRUTE(fieldname);ISCRUTE_int(entitytype);ISCRUTE_int(geotype);goto ERROR;
   }
 
   _datagroup2 = 0;
@@ -268,8 +233,6 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
       MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_DATAGROUP,_datagroupname2);
       SSCRUTE(fieldname);goto ERROR;
     }
-
-  /* MODEL : déplacement de l'attribut MED_NOM_PFL */
 
   /*Cree ou ouvre  l'attribut MED_NOM_PFL   */
   /* Lit le nom du profil associé s'il en existe déjà un */

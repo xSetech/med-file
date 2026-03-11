@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.9.1"/>
-<title>MED fichier:  Fichier source de MEDimport.h</title>
+<title>MED fichier:  Fichier source de MEDgetGeometryTypeFromName.hxx</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -35,17 +35,17 @@
   </div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_922008759471ca0eb310ac45b5f91be6.html">tools</a></li><li class="navelem"><a class="el" href="dir_9c366db0edc8bcb5b0602ad782c15d46.html">medimport</a></li><li class="navelem"><a class="el" href="dir_b67824511841553d9e3c9505a4a18e48.html">include</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_4355a2d485e74099746b5ef7b7753b0d.html">include</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">MEDimport.h</div>  </div>
+<div class="title">MEDgetGeometryTypeFromName.hxx</div>  </div>
 </div><!--header-->
 <div class="contents">
 <a href="a00674.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment"> *</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -59,23 +59,41 @@
 <div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span></div>
 <div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
-<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;</div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#ifndef MED_IMPORT_H</span></div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#define MED_IMPORT_H</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;</div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="a00676.html">medimport_win_dll.h</a>&quot;</span></div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;<span class="preprocessor">#ifndef MED_GET_GEOTYPE_FROM_NAME_HXX</span></div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#define MED_GET_GEOTYPE_FROM_NAME_HXX</span></div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;</div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &lt;map&gt;</span></div>
 <div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;</div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="keyword">extern</span> <a class="code" href="a00676_aa70aa0b01ad103d109037215c9fca367.html#aa70aa0b01ad103d109037215c9fca367">MEDIMPORT_EXPORT</a></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="keywordtype">int</span> <a class="code" href="a00674_a19fe92429f3f72558fb4360b8f2c2eb8.html#a19fe92429f3f72558fb4360b8f2c2eb8">MEDimport</a>(<span class="keywordtype">char</span> * filein, <span class="keywordtype">char</span> *  fileout);</div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;</div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="ttc" id="a00674_a19fe92429f3f72558fb4360b8f2c2eb8_html_a19fe92429f3f72558fb4360b8f2c2eb8"><div class="ttname"><a href="a00674_a19fe92429f3f72558fb4360b8f2c2eb8.html#a19fe92429f3f72558fb4360b8f2c2eb8">MEDimport</a></div><div class="ttdeci">MEDIMPORT_EXPORT int MEDimport(char *filein, char *fileout)</div><div class="ttdef"><b>Definition:</b> <a href="a00563_source.html#l00092">libmedimport.c:92</a></div></div>
-<div class="ttc" id="a00676_html"><div class="ttname"><a href="a00676.html">medimport_win_dll.h</a></div></div>
-<div class="ttc" id="a00676_aa70aa0b01ad103d109037215c9fca367_html_aa70aa0b01ad103d109037215c9fca367"><div class="ttname"><a href="a00676_aa70aa0b01ad103d109037215c9fca367.html#aa70aa0b01ad103d109037215c9fca367">MEDIMPORT_EXPORT</a></div><div class="ttdeci">#define MEDIMPORT_EXPORT</div><div class="ttdef"><b>Definition:</b> <a href="a00676_source.html#l00028">medimport_win_dll.h:28</a></div></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00577.html">med.h</a>&gt;</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;</div>
+<div class="line"><a name="l00025"></a><span class="lineno"><a class="line" href="a00537.html">   25</a></span>&#160;<span class="keyword">class </span><a class="code" href="a00599_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00537.html">MED_GET_GEOTYPE_FROM_NAME</a> : <span class="keyword">public</span> std::map&lt;std::string,med_geometry_type&gt; </div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;{</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="keyword">public</span> :</div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;  <span class="keyword">static</span> <a class="code" href="a00537.html">MED_GET_GEOTYPE_FROM_NAME</a>&amp; Instance();</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;  <a class="code" href="a00577_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> operator[]( <span class="keyword">const</span> std::string &amp; c ) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;</div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="keyword">private</span>:</div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;  <a class="code" href="a00537.html">MED_GET_GEOTYPE_FROM_NAME</a>();</div>
+<div class="line"><a name="l00033"></a><span class="lineno"><a class="line" href="a00537_a9e3a0edd4d9b2b4b634cf80351c9b713.html#a9e3a0edd4d9b2b4b634cf80351c9b713">   33</a></span>&#160;  <a class="code" href="a00537_a9e3a0edd4d9b2b4b634cf80351c9b713.html#a9e3a0edd4d9b2b4b634cf80351c9b713">MED_GET_GEOTYPE_FROM_NAME</a>(<span class="keyword">const</span> <a class="code" href="a00537.html">MED_GET_GEOTYPE_FROM_NAME</a> &amp;){};</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;  <span class="comment">//MED_GET_GEOTYPE_FROM_NAME&amp; operator =(const MED_GET_GEOTYPE_FROM_NAME &amp;){};</span></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;  ~<a class="code" href="a00537.html">MED_GET_GEOTYPE_FROM_NAME</a>();</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;};</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">// Définit dans med_misc.h inclus via med_outils.h</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">//extern &quot;C&quot; med_geometry_type MEDgetGeometryTypeFromName(const char * const keycharpart);</span></div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a00599_a2654f7f99b488f53e6b08f588ea438ae_html_a2654f7f99b488f53e6b08f588ea438ae"><div class="ttname"><a href="a00599_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a></div><div class="ttdeci">#define MEDC_EXPORT</div><div class="ttdef"><b>Definition:</b> <a href="a00599_source.html#l00029">medC_win_dll.h:29</a></div></div>
+<div class="ttc" id="a00537_html"><div class="ttname"><a href="a00537.html">MED_GET_GEOTYPE_FROM_NAME</a></div><div class="ttdef"><b>Definition:</b> <a href="a00674_source.html#l00025">MEDgetGeometryTypeFromName.hxx:25</a></div></div>
+<div class="ttc" id="a00577_html"><div class="ttname"><a href="a00577.html">med.h</a></div></div>
+<div class="ttc" id="a00577_a1043613afc3cd2e24785dfc7c0452ab8_html_a1043613afc3cd2e24785dfc7c0452ab8"><div class="ttname"><a href="a00577_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a></div><div class="ttdeci">int med_geometry_type</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00191">med.h:191</a></div></div>
+<div class="ttc" id="a00537_a9e3a0edd4d9b2b4b634cf80351c9b713_html_a9e3a0edd4d9b2b4b634cf80351c9b713"><div class="ttname"><a href="a00537_a9e3a0edd4d9b2b4b634cf80351c9b713.html#a9e3a0edd4d9b2b4b634cf80351c9b713">MED_GET_GEOTYPE_FROM_NAME::MED_GET_GEOTYPE_FROM_NAME</a></div><div class="ttdeci">MED_GET_GEOTYPE_FROM_NAME(const MED_GET_GEOTYPE_FROM_NAME &amp;)</div><div class="ttdef"><b>Definition:</b> <a href="a00674_source.html#l00033">MEDgetGeometryTypeFromName.hxx:33</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

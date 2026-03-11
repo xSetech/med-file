@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.9.1"/>
-<title>MED fichier:  Fichier source de MEDlibraryStrVersion.c</title>
+<title>MED fichier:  Fichier source de MEDlibraryHdfStrVersion.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -40,12 +40,12 @@
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">MEDlibraryStrVersion.c</div>  </div>
+<div class="title">MEDlibraryHdfStrVersion.c</div>  </div>
 </div><!--header-->
 <div class="contents">
 <a href="a00698.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment"> *</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -61,39 +61,41 @@
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
 <div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;</div>
 <div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;</div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;</div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00575.html">med.h</a>&gt;</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00579.html">med_config.h</a>&gt;</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00587.html">med_outils.h</a>&gt;</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;</div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<a class="code" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> </div>
-<div class="line"><a name="l00033"></a><span class="lineno"><a class="line" href="a01049_gaca57a917869066297e11cd3fee0b8061.html#gaca57a917869066297e11cd3fee0b8061">   33</a></span>&#160;<a class="code" href="a01049_gaca57a917869066297e11cd3fee0b8061.html#gaca57a917869066297e11cd3fee0b8061">MEDlibraryStrVersion</a>(<span class="keywordtype">char</span>* <span class="keyword">const</span> medversion)</div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;{</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;  <a class="code" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _ret = -1;</div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;  <span class="keywordflow">if</span> (medversion) </div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    <span class="keywordflow">if</span> (sprintf(medversion,<span class="stringliteral">&quot;MED-%d.%d.%d&quot;</span>,<a class="code" href="a00575_a2747c7f52d0ec077e67d15d1b191baf0.html#a2747c7f52d0ec077e67d15d1b191baf0">MED_MAJOR_NUM</a>,<a class="code" href="a00575_a657391dcbf68670f1989bda2b4611f57.html#a657391dcbf68670f1989bda2b4611f57">MED_MINOR_NUM</a>,<a class="code" href="a00575_a9c00b5fdc7d920d32f3ced067bd7ee6f.html#a9c00b5fdc7d920d32f3ced067bd7ee6f">MED_RELEASE_NUM</a>) &lt; 0) {</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;      <span class="keywordflow">goto</span> ERROR;</div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;    }</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;  _ret=0;</div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; ERROR:</div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00577.html">med.h</a>&gt;</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00581.html">med_config.h</a>&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00589.html">med_outils.h</a>&gt;</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;</div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<a class="code" href="a00577_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div>
+<div class="line"><a name="l00032"></a><span class="lineno"><a class="line" href="a01052_ga0ccb781af8d4308bc164012047efed43.html#ga0ccb781af8d4308bc164012047efed43">   32</a></span>&#160;<a class="code" href="a01052_ga0ccb781af8d4308bc164012047efed43.html#ga0ccb781af8d4308bc164012047efed43">MEDlibraryHdfStrVersion</a>(<span class="keywordtype">char</span>* <span class="keyword">const</span>  hdfversion) {</div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;  <a class="code" href="a00577_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _ret = -1;</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;  <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> _major, _minor,_release;</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;  <span class="keywordflow">if</span> (H5get_libversion( &amp;_major, &amp;_minor,  &amp;_release ) &lt; 0) {</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    <a class="code" href="a00591_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00582_ac3d72eee2022402ffdc5851d2dc98584.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00582_a2ec0222aa0c17207c83adbae3ceef9ba.html#a2ec0222aa0c17207c83adbae3ceef9ba">MED_ERR_LIBRARY</a>,<span class="stringliteral">&quot; HDF&quot;</span>);</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;  }</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;  <span class="keywordflow">if</span> (hdfversion)</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    <span class="keywordflow">if</span> (sprintf(hdfversion,<span class="stringliteral">&quot;HDF5-%u.%u.%u&quot;</span>,_major,_minor,_release) &lt; 0)</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;      <span class="keywordflow">goto</span> ERROR;</div>
 <div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;</div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;  <span class="keywordflow">return</span> _ret;</div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;}</div>
-<div class="ttc" id="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba_html_abd29d7c6abaef5da2a5ed1b73464f0ba"><div class="ttname"><a href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div><div class="ttdeci">herr_t med_err</div><div class="ttdef"><b>Definition:</b> <a href="a00575_source.html#l00326">med.h:326</a></div></div>
-<div class="ttc" id="a00575_a2747c7f52d0ec077e67d15d1b191baf0_html_a2747c7f52d0ec077e67d15d1b191baf0"><div class="ttname"><a href="a00575_a2747c7f52d0ec077e67d15d1b191baf0.html#a2747c7f52d0ec077e67d15d1b191baf0">MED_MAJOR_NUM</a></div><div class="ttdeci">#define MED_MAJOR_NUM</div><div class="ttdef"><b>Definition:</b> <a href="a00575_source.html#l00057">med.h:57</a></div></div>
-<div class="ttc" id="a00579_html"><div class="ttname"><a href="a00579.html">med_config.h</a></div></div>
-<div class="ttc" id="a00587_html"><div class="ttname"><a href="a00587.html">med_outils.h</a></div></div>
-<div class="ttc" id="a00575_html"><div class="ttname"><a href="a00575.html">med.h</a></div></div>
-<div class="ttc" id="a00575_a9c00b5fdc7d920d32f3ced067bd7ee6f_html_a9c00b5fdc7d920d32f3ced067bd7ee6f"><div class="ttname"><a href="a00575_a9c00b5fdc7d920d32f3ced067bd7ee6f.html#a9c00b5fdc7d920d32f3ced067bd7ee6f">MED_RELEASE_NUM</a></div><div class="ttdeci">#define MED_RELEASE_NUM</div><div class="ttdef"><b>Definition:</b> <a href="a00575_source.html#l00059">med.h:59</a></div></div>
-<div class="ttc" id="a00575_a657391dcbf68670f1989bda2b4611f57_html_a657391dcbf68670f1989bda2b4611f57"><div class="ttname"><a href="a00575_a657391dcbf68670f1989bda2b4611f57.html#a657391dcbf68670f1989bda2b4611f57">MED_MINOR_NUM</a></div><div class="ttdeci">#define MED_MINOR_NUM</div><div class="ttdef"><b>Definition:</b> <a href="a00575_source.html#l00058">med.h:58</a></div></div>
-<div class="ttc" id="a01049_gaca57a917869066297e11cd3fee0b8061_html_gaca57a917869066297e11cd3fee0b8061"><div class="ttname"><a href="a01049_gaca57a917869066297e11cd3fee0b8061.html#gaca57a917869066297e11cd3fee0b8061">MEDlibraryStrVersion</a></div><div class="ttdeci">med_err MEDlibraryStrVersion(char *const medversion)</div><div class="ttdoc">Renvoie le numéro de version de la librairie MED dans une chaîne de caractères. </div><div class="ttdef"><b>Definition:</b> <a href="a00698_source.html#l00033">MEDlibraryStrVersion.c:33</a></div></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;  _ret=0;</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160; ERROR:</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;  <span class="keywordflow">return</span> _ret;</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;}</div>
+<div class="ttc" id="a00577_abd29d7c6abaef5da2a5ed1b73464f0ba_html_abd29d7c6abaef5da2a5ed1b73464f0ba"><div class="ttname"><a href="a00577_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div><div class="ttdeci">herr_t med_err</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00327">med.h:327</a></div></div>
+<div class="ttc" id="a00591_a07852156956867e0134fc219d370b8d4_html_a07852156956867e0134fc219d370b8d4"><div class="ttname"><a href="a00591_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a></div><div class="ttdeci">#define MED_ERR_(rt, r1, r2, r3)</div><div class="ttdef"><b>Definition:</b> <a href="a00591_source.html#l00158">med_utils.h:158</a></div></div>
+<div class="ttc" id="a00582_ac3d72eee2022402ffdc5851d2dc98584_html_ac3d72eee2022402ffdc5851d2dc98584"><div class="ttname"><a href="a00582_ac3d72eee2022402ffdc5851d2dc98584.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a></div><div class="ttdeci">#define MED_ERR_READ</div><div class="ttdef"><b>Definition:</b> <a href="a00582_source.html#l00025">med_err.h:25</a></div></div>
+<div class="ttc" id="a00582_a2ec0222aa0c17207c83adbae3ceef9ba_html_a2ec0222aa0c17207c83adbae3ceef9ba"><div class="ttname"><a href="a00582_a2ec0222aa0c17207c83adbae3ceef9ba.html#a2ec0222aa0c17207c83adbae3ceef9ba">MED_ERR_LIBRARY</a></div><div class="ttdeci">#define MED_ERR_LIBRARY</div><div class="ttdef"><b>Definition:</b> <a href="a00582_source.html#l00107">med_err.h:107</a></div></div>
+<div class="ttc" id="a00581_html"><div class="ttname"><a href="a00581.html">med_config.h</a></div></div>
+<div class="ttc" id="a01052_ga0ccb781af8d4308bc164012047efed43_html_ga0ccb781af8d4308bc164012047efed43"><div class="ttname"><a href="a01052_ga0ccb781af8d4308bc164012047efed43.html#ga0ccb781af8d4308bc164012047efed43">MEDlibraryHdfStrVersion</a></div><div class="ttdeci">med_err MEDlibraryHdfStrVersion(char *const hdfversion)</div><div class="ttdoc">Renvoie le numéro de version de la librairie HDF utilisée par la bibliothèque MED dans une chaîne de ...</div><div class="ttdef"><b>Definition:</b> <a href="a00698_source.html#l00032">MEDlibraryHdfStrVersion.c:32</a></div></div>
+<div class="ttc" id="a00589_html"><div class="ttname"><a href="a00589.html">med_outils.h</a></div></div>
+<div class="ttc" id="a00577_html"><div class="ttname"><a href="a00577.html">med.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

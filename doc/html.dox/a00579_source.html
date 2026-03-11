@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.9.1"/>
-<title>MED fichier:  Fichier source de med_config.h</title>
+<title>MED fichier:  Fichier source de MED23fieldIterators.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -35,223 +35,225 @@
   </div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_9151ce46683b548ab75f8ecdb4ad8fa2.html">Dev_V4.build</a></li><li class="navelem"><a class="el" href="dir_876a8752a563c82b4bafe070d7838d94.html">include</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_922008759471ca0eb310ac45b5f91be6.html">tools</a></li><li class="navelem"><a class="el" href="dir_efbbbf9a00bcdd198d2d9a09b02d2899.html">mdump</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">med_config.h</div>  </div>
+<div class="title">MED23fieldIterators.c</div>  </div>
 </div><!--header-->
 <div class="contents">
-<a href="a00579.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/* include/med_config.h.  Generated from med_config.h.in by configure.  */</span></div>
-<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment">/* include/med_config.h.in.  Generated from configure.ac by autoheader.  */</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;</div>
-<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment">/* Define this to an absolute name of &lt;H5Ipublic.h&gt;. */</span></div>
-<div class="line"><a name="l00005"></a><span class="lineno"><a class="line" href="a00579_a8662ced4f3ae55826af800bc47651e56.html#a8662ced4f3ae55826af800bc47651e56">    5</a></span>&#160;<span class="preprocessor">#define ABSOLUTE_H5IPUBLIC_H &quot;</span></div>
-<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="preprocessor"></span></div>
-<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="comment">/* Define this to an absolute name of &lt;H5public.h&gt;. */</span></div>
-<div class="line"><a name="l00008"></a><span class="lineno"><a class="line" href="a00579_a2c089bdf344a7f0216925c023afbbc2d.html#a2c089bdf344a7f0216925c023afbbc2d">    8</a></span>&#160;<span class="preprocessor">#define ABSOLUTE_H5PUBLIC_H &quot;</span></div>
-<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="preprocessor"></span></div>
-<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="comment">/* Define to dummy `main&#39; function (if any) required to link to the Fortran</span></div>
-<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="comment">   libraries. */</span></div>
-<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="comment">/* #undef F77_DUMMY_MAIN */</span></div>
-<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;</div>
-<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="comment">/* Define to a macro mangling the given C identifier (in lower and upper</span></div>
-<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment">   case), which must not contain underscores, for linking with Fortran. */</span></div>
-<div class="line"><a name="l00016"></a><span class="lineno"><a class="line" href="a00579_a1d95eeccc21a227ad1f5b1a5e24026b6.html#a1d95eeccc21a227ad1f5b1a5e24026b6">   16</a></span>&#160;<span class="preprocessor">#define F77_FUNC(name,NAME) name ## _</span></div>
+<a href="a00579.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
+<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment"> *</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="comment"> *  (at your option) any later version.</span></div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;<span class="comment"> *</span></div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="comment"> *  MED is distributed in the hope that it will be useful,</span></div>
+<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
+<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="comment"> *  GNU Lesser General Public License for more details.</span></div>
+<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;<span class="comment"> *</span></div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span></div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
+<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
 <div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;</div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="comment">/* As F77_FUNC, but for C identifiers containing underscores. */</span></div>
-<div class="line"><a name="l00019"></a><span class="lineno"><a class="line" href="a00579_a650564a7c99e2e6c95c4bec1b0ca5790.html#a650564a7c99e2e6c95c4bec1b0ca5790">   19</a></span>&#160;<span class="preprocessor">#define F77_FUNC_(name,NAME) name ## _</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;</div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="comment">/* Define if F77 and FC dummy `main&#39; functions are identical. */</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment">/* #undef FC_DUMMY_MAIN_EQ_F77 */</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;</div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">/* The C99 capabilities of C compiler. */</span></div>
-<div class="line"><a name="l00025"></a><span class="lineno"><a class="line" href="a00579_a3493c8a07e19fc0e40e3be29533f1e05.html#a3493c8a07e19fc0e40e3be29533f1e05">   25</a></span>&#160;<span class="preprocessor">#define HAVE_CC_C99 1</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;</div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">/* Define to 1 if you have the `cuserid&#39; function. */</span></div>
-<div class="line"><a name="l00028"></a><span class="lineno"><a class="line" href="a00579_a7913c31fe096f6edde61aac4040820eb.html#a7913c31fe096f6edde61aac4040820eb">   28</a></span>&#160;<span class="preprocessor">#define HAVE_CUSERID 1</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;</div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;dlfcn.h&gt; header file. */</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno"><a class="line" href="a00579_a0ee1617ff2f6885ef384a3dd46f9b9d7.html#a0ee1617ff2f6885ef384a3dd46f9b9d7">   31</a></span>&#160;<span class="preprocessor">#define HAVE_DLFCN_H 1</span></div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;</div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00577.html">med.h</a>&gt;</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00581.html">med_config.h</a>&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;</div>
+<div class="line"><a name="l00022"></a><span class="lineno"><a class="line" href="a00579_a41c6ef2c782709e102bcd601ba7fcec3.html#a41c6ef2c782709e102bcd601ba7fcec3">   22</a></span>&#160;<a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> <a class="code" href="a00579_a41c6ef2c782709e102bcd601ba7fcec3.html#a41c6ef2c782709e102bcd601ba7fcec3">MED23FIELD_GET_ENTITY_TYPE</a>[<a class="code" href="a00577_aa44c5ecb51943c3feac8fbe5ce8b6783.html#aa44c5ecb51943c3feac8fbe5ce8b6783">MED_N_ENTITY_TYPES</a>+2]={</div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;  <a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a>,</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;  <a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;  <a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a9168c75d6fb79842aeb30740f5146d25">MED_DESCENDING_FACE</a>,</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;  <a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e">MED_DESCENDING_EDGE</a>,</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;  <a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>,</div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;  <a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a>,</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;  <a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a>,</div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;  <a class="code" href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;};</div>
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;</div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">/* The size of a Fortran integer for hid_t C type, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00034"></a><span class="lineno"><a class="line" href="a00579_acf1761f9343d37f139f038ec8f8f8604.html#acf1761f9343d37f139f038ec8f8f8604">   34</a></span>&#160;<span class="preprocessor">#define HAVE_F77HIDT64 </span></div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;</div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">/* The size of a Fortran integer, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">/* #undef HAVE_F77INT64 */</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">/* Define to 1 if you have the `ftime&#39; function. */</span></div>
-<div class="line"><a name="l00040"></a><span class="lineno"><a class="line" href="a00579_af6d9806f204321de7bcd2cd2264f6347.html#af6d9806f204321de7bcd2cd2264f6347">   40</a></span>&#160;<span class="preprocessor">#define HAVE_FTIME 1</span></div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">/* Define to 1 if you have the `geteuid&#39; function. */</span></div>
-<div class="line"><a name="l00043"></a><span class="lineno"><a class="line" href="a00579_ab7a5d0b2cfbd47ecc2321adda6e3dd65.html#ab7a5d0b2cfbd47ecc2321adda6e3dd65">   43</a></span>&#160;<span class="preprocessor">#define HAVE_GETEUID 1</span></div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;</div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">/* Define to 1 if you have the `getpwuid&#39; function. */</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno"><a class="line" href="a00579_abd0bc484578d95a3e89d9e1008caf11b.html#abd0bc484578d95a3e89d9e1008caf11b">   46</a></span>&#160;<span class="preprocessor">#define HAVE_GETPWUID 1</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="comment">/* Define to 1 if you have the `gettimeofday&#39; function. */</span></div>
-<div class="line"><a name="l00049"></a><span class="lineno"><a class="line" href="a00579_a32e7ff1da5763e68f44097cb23826415.html#a32e7ff1da5763e68f44097cb23826415">   49</a></span>&#160;<span class="preprocessor">#define HAVE_GETTIMEOFDAY 1</span></div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;H5Ipublic.h&gt; header file. */</span></div>
-<div class="line"><a name="l00052"></a><span class="lineno"><a class="line" href="a00579_af318329052d5a63f5390d77aa0992d41.html#af318329052d5a63f5390d77aa0992d41">   52</a></span>&#160;<span class="preprocessor">#define HAVE_H5IPUBLIC_H 1</span></div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="comment">/* Define to 1 if you have the `H5Pset_fapl_mpio&#39; function. */</span></div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="comment">/* #undef HAVE_H5PSET_FAPL_MPIO */</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;H5public.h&gt; header file. */</span></div>
-<div class="line"><a name="l00058"></a><span class="lineno"><a class="line" href="a00579_a06177eae84d4fa0dc289587c53c867a4.html#a06177eae84d4fa0dc289587c53c867a4">   58</a></span>&#160;<span class="preprocessor">#define HAVE_H5PUBLIC_H 1</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;</div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="comment">/* The size of a int64_t, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00061"></a><span class="lineno"><a class="line" href="a00579_ac7bd6b13e8f847258503c3239349a3c4.html#ac7bd6b13e8f847258503c3239349a3c4">   61</a></span>&#160;<span class="preprocessor">#define HAVE_INT64 </span></div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;</div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;inttypes.h&gt; header file. */</span></div>
-<div class="line"><a name="l00064"></a><span class="lineno"><a class="line" href="a00579_ab90a030ff2790ebdc176660a6dd2a478.html#ab90a030ff2790ebdc176660a6dd2a478">   64</a></span>&#160;<span class="preprocessor">#define HAVE_INTTYPES_H 1</span></div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;<span class="comment">/* Define to 1 if you have the `hdf5&#39; library (-lhdf5). */</span></div>
-<div class="line"><a name="l00067"></a><span class="lineno"><a class="line" href="a00579_a0d73f5cf130e137b29503da8332ddeb9.html#a0d73f5cf130e137b29503da8332ddeb9">   67</a></span>&#160;<span class="preprocessor">#define HAVE_LIBHDF5 1</span></div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;</div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;malloc.h&gt; header file. */</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno"><a class="line" href="a00579_a7981d8bf53b0cb48f41ab0e4ddb7c629.html#a7981d8bf53b0cb48f41ab0e4ddb7c629">   70</a></span>&#160;<span class="preprocessor">#define HAVE_MALLOC_H 1</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;</div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;memory.h&gt; header file. */</span></div>
-<div class="line"><a name="l00073"></a><span class="lineno"><a class="line" href="a00579_ae93a78f9d076138897af441c9f86f285.html#ae93a78f9d076138897af441c9f86f285">   73</a></span>&#160;<span class="preprocessor">#define HAVE_MEMORY_H 1</span></div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;<span class="comment">/* Define if you have the MPI library. */</span></div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;<span class="comment">/* #undef HAVE_MPI */</span></div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;</div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;pwd.h&gt; header file. */</span></div>
-<div class="line"><a name="l00079"></a><span class="lineno"><a class="line" href="a00579_a21a37fa1a02a6705700c685bdef58a8f.html#a21a37fa1a02a6705700c685bdef58a8f">   79</a></span>&#160;<span class="preprocessor">#define HAVE_PWD_H 1</span></div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;</div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;<span class="comment">/* If available, contains the Python version number currently in use. */</span></div>
-<div class="line"><a name="l00082"></a><span class="lineno"><a class="line" href="a00579_a693c2fe86c8ace0c706fa42efecc1b23.html#a693c2fe86c8ace0c706fa42efecc1b23">   82</a></span>&#160;<span class="preprocessor">#define HAVE_PYTHON &quot;2.7&quot;</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;</div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;<span class="comment">/* Define to 1 if stdbool.h conforms to C99. */</span></div>
-<div class="line"><a name="l00085"></a><span class="lineno"><a class="line" href="a00579_a8c3fa1b2f1be8c6f6929548c548cf50a.html#a8c3fa1b2f1be8c6f6929548c548cf50a">   85</a></span>&#160;<span class="preprocessor">#define HAVE_STDBOOL_H 1</span></div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;</div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;stdint.h&gt; header file. */</span></div>
-<div class="line"><a name="l00088"></a><span class="lineno"><a class="line" href="a00579_ab6cd6d1c63c1e26ea2d4537b77148354.html#ab6cd6d1c63c1e26ea2d4537b77148354">   88</a></span>&#160;<span class="preprocessor">#define HAVE_STDINT_H 1</span></div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;</div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;stdlib.h&gt; header file. */</span></div>
-<div class="line"><a name="l00091"></a><span class="lineno"><a class="line" href="a00579_a9e0e434ec1a6ddbd97db12b5a32905e0.html#a9e0e434ec1a6ddbd97db12b5a32905e0">   91</a></span>&#160;<span class="preprocessor">#define HAVE_STDLIB_H 1</span></div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;</div>
-<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;strings.h&gt; header file. */</span></div>
-<div class="line"><a name="l00094"></a><span class="lineno"><a class="line" href="a00579_a405d10d46190bcb0320524c54eafc850.html#a405d10d46190bcb0320524c54eafc850">   94</a></span>&#160;<span class="preprocessor">#define HAVE_STRINGS_H 1</span></div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;</div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;string.h&gt; header file. */</span></div>
-<div class="line"><a name="l00097"></a><span class="lineno"><a class="line" href="a00579_ad4c234dd1625255dc626a15886306e7d.html#ad4c234dd1625255dc626a15886306e7d">   97</a></span>&#160;<span class="preprocessor">#define HAVE_STRING_H 1</span></div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;</div>
-<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;sys/stat.h&gt; header file. */</span></div>
-<div class="line"><a name="l00100"></a><span class="lineno"><a class="line" href="a00579_ace156430ba007d19b4348a950d0c692b.html#ace156430ba007d19b4348a950d0c692b">  100</a></span>&#160;<span class="preprocessor">#define HAVE_SYS_STAT_H 1</span></div>
+<div class="line"><a name="l00033"></a><span class="lineno"><a class="line" href="a00579_a052cb8d67cd4a6543c69354a3c77c8e6.html#a052cb8d67cd4a6543c69354a3c77c8e6">   33</a></span>&#160;<span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> <a class="code" href="a00579_a052cb8d67cd4a6543c69354a3c77c8e6.html#a052cb8d67cd4a6543c69354a3c77c8e6">MED23FIELD_GET_ENTITY_TYPENAME</a>[<a class="code" href="a00577_aa44c5ecb51943c3feac8fbe5ce8b6783.html#aa44c5ecb51943c3feac8fbe5ce8b6783">MED_N_ENTITY_TYPES</a>+2]={</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;  <span class="stringliteral">&quot;MED_UNDEF_ENTITY_TYPE&quot;</span>,</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;  <span class="stringliteral">&quot;MED_MAILLE&quot;</span>,</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;  <span class="stringliteral">&quot;MED_FACE&quot;</span>,</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;  <span class="stringliteral">&quot;MED_ARETE&quot;</span>,</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;  <span class="stringliteral">&quot;MED_NOEUD&quot;</span>,</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;  <span class="stringliteral">&quot;MED_NOEUD_MAILLE&quot;</span>,</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;  <span class="stringliteral">&quot;MED_STRUCT_ELEMENT&quot;</span>,</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;  <span class="stringliteral">&quot;MED_UNDEF_ENTITY_TYPE&quot;</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;};</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;</div>
+<div class="line"><a name="l00044"></a><span class="lineno"><a class="line" href="a00579_a3ff4abce96e812273fad1110a473e061.html#a3ff4abce96e812273fad1110a473e061">   44</a></span>&#160;<a class="code" href="a00577_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00579_a3ff4abce96e812273fad1110a473e061.html#a3ff4abce96e812273fad1110a473e061">MED23FIELD_GET_CELL_GEOMETRY_TYPE</a>[<a class="code" href="a00577_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a>+2]={</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;  <a class="code" href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;  <a class="code" href="a00577_aae1e86a4a1fce025bdadecb5e3e4a705.html#aae1e86a4a1fce025bdadecb5e3e4a705">MED_POINT1</a>,</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;  <a class="code" href="a00577_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;  <a class="code" href="a00577_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;  <a class="code" href="a00577_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;  <a class="code" href="a00577_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;  <a class="code" href="a00577_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;  <a class="code" href="a00577_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;  <a class="code" href="a00577_a8924ab0dac0ab1a0c090e0d7fe842a8f.html#a8924ab0dac0ab1a0c090e0d7fe842a8f">MED_TETRA4</a>,</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;  <a class="code" href="a00577_afce5ab3f1962b80e2f9791b98d82bf9e.html#afce5ab3f1962b80e2f9791b98d82bf9e">MED_PYRA5</a>,</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;  <a class="code" href="a00577_ab7d645843b7016f7f36cb4c5af870683.html#ab7d645843b7016f7f36cb4c5af870683">MED_PENTA6</a>,</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;  <a class="code" href="a00577_ab17f50e219313c79659dabf1fe160dca.html#ab17f50e219313c79659dabf1fe160dca">MED_HEXA8</a>,</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;  <a class="code" href="a00577_a75d946428ccdd04653de5eae5ecdcd9a.html#a75d946428ccdd04653de5eae5ecdcd9a">MED_TETRA10</a>,</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;  <a class="code" href="a00577_ad210e6eb7da4ae0d169813c2979ed640.html#ad210e6eb7da4ae0d169813c2979ed640">MED_PYRA13</a>,</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;  <a class="code" href="a00577_a775f9f630433766a8ee409075adce171.html#a775f9f630433766a8ee409075adce171">MED_PENTA15</a>,</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;  <a class="code" href="a00577_ab92b8cb47f5ce38304cf2fe1fccbde98.html#ab92b8cb47f5ce38304cf2fe1fccbde98">MED_PENTA18</a>,</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;  <a class="code" href="a00577_ace855a144ec03695afcaa291b7fc9c3b.html#ace855a144ec03695afcaa291b7fc9c3b">MED_HEXA20</a>,</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;  <a class="code" href="a00577_a16443cb756f57ecfa39bcdd58f0edf54.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a>,</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;  <a class="code" href="a00577_a17766b9d3ba4c1c46576a97d24e74236.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a>,</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;  <a class="code" href="a00577_affd84bc502815e1d695a5a1254b1017c.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a>,</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;  <a class="code" href="a00577_a10724d7331cfcd5f4cd066d025ed1469.html#a10724d7331cfcd5f4cd066d025ed1469">MED_OCTA12</a>,</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;  <a class="code" href="a00577_aebd94e8163062a93f3d013bfc76eab01.html#aebd94e8163062a93f3d013bfc76eab01">MED_HEXA27</a>,</div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;  <a class="code" href="a00577_a85eec62d6ac09df04ee4e0ca89586273.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a>,</div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;  <a class="code" href="a00577_a7def769876447072a38f819eb69bcda5.html#a7def769876447072a38f819eb69bcda5">MED_POLYGON2</a>,</div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;  <a class="code" href="a00577_ae08587b134662b257542c6b64e6a998a.html#ae08587b134662b257542c6b64e6a998a">MED_POLYHEDRON</a>,</div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;  <a class="code" href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;};</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;</div>
+<div class="line"><a name="l00073"></a><span class="lineno"><a class="line" href="a00579_a1ec38560246753b3c67450c43a842f97.html#a1ec38560246753b3c67450c43a842f97">   73</a></span>&#160;<span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> <a class="code" href="a00579_a1ec38560246753b3c67450c43a842f97.html#a1ec38560246753b3c67450c43a842f97">MED23FIELD_GET_CELL_GEOMETRY_TYPENAME</a>[<a class="code" href="a00577_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a>+2]={</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;  <span class="stringliteral">&quot;MED_POINT1&quot;</span>,</div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;  <span class="stringliteral">&quot;MED_SEG2&quot;</span>,</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;  <span class="stringliteral">&quot;MED_SEG3&quot;</span>,</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;  <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;  <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;  <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;  <span class="stringliteral">&quot;MED_QUAD8&quot;</span>,</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;  <span class="stringliteral">&quot;MED_TETRA4&quot;</span>,</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;  <span class="stringliteral">&quot;MED_PYRA5&quot;</span>,</div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;  <span class="stringliteral">&quot;MED_PENTA6&quot;</span>,</div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;  <span class="stringliteral">&quot;MED_HEXA8&quot;</span>,</div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;  <span class="stringliteral">&quot;MED_TETRA10&quot;</span>,</div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;  <span class="stringliteral">&quot;MED_PYRA13&quot;</span>,</div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;  <span class="stringliteral">&quot;MED_PENTA15&quot;</span>,</div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;  <span class="stringliteral">&quot;MED_PENTA18&quot;</span>,</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;  <span class="stringliteral">&quot;MED_HEXA20&quot;</span>,</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;  <span class="stringliteral">&quot;MED_SEG4&quot;</span>,</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;  <span class="stringliteral">&quot;MED_TRIA7&quot;</span>,</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;  <span class="stringliteral">&quot;MED_QUAD9&quot;</span>,</div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;  <span class="stringliteral">&quot;MED_OCTA12&quot;</span>,</div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;  <span class="stringliteral">&quot;MED_HEXA27&quot;</span>,</div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;  <span class="stringliteral">&quot;MED_POLYGONE&quot;</span>,</div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;  <span class="stringliteral">&quot;MED_POLYGONE2&quot;</span>,</div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;  <span class="stringliteral">&quot;MED_POLYEDRE&quot;</span>,</div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span></div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;};</div>
 <div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;</div>
-<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;sys/timeb.h&gt; header file. */</span></div>
-<div class="line"><a name="l00103"></a><span class="lineno"><a class="line" href="a00579_a0fc0f06a4da5186d2a8a807e5ecb9cd6.html#a0fc0f06a4da5186d2a8a807e5ecb9cd6">  103</a></span>&#160;<span class="preprocessor">#define HAVE_SYS_TIMEB_H 1</span></div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;</div>
-<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;sys/time.h&gt; header file. */</span></div>
-<div class="line"><a name="l00106"></a><span class="lineno"><a class="line" href="a00579_a2aae46056558e9d6fef6380f9678ffe3.html#a2aae46056558e9d6fef6380f9678ffe3">  106</a></span>&#160;<span class="preprocessor">#define HAVE_SYS_TIME_H 1</span></div>
-<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;</div>
-<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;sys/types.h&gt; header file. */</span></div>
-<div class="line"><a name="l00109"></a><span class="lineno"><a class="line" href="a00579_a69dc70bea5d1f8bd2be9740e974fa666.html#a69dc70bea5d1f8bd2be9740e974fa666">  109</a></span>&#160;<span class="preprocessor">#define HAVE_SYS_TYPES_H 1</span></div>
-<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;</div>
-<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;<span class="comment">/* Define to 1 if you have the &lt;unistd.h&gt; header file. */</span></div>
-<div class="line"><a name="l00112"></a><span class="lineno"><a class="line" href="a00579_a219b06937831d0da94d801ab13987639.html#a219b06937831d0da94d801ab13987639">  112</a></span>&#160;<span class="preprocessor">#define HAVE_UNISTD_H 1</span></div>
-<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;</div>
-<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;<span class="comment">/* Define to 1 if the system has the type `_Bool&#39;. */</span></div>
-<div class="line"><a name="l00115"></a><span class="lineno"><a class="line" href="a00579_a862ffdbac7ac8323712310a418b7d9a3.html#a862ffdbac7ac8323712310a418b7d9a3">  115</a></span>&#160;<span class="preprocessor">#define HAVE__BOOL 1</span></div>
-<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;</div>
-<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;<span class="comment">/* Define to the sub-directory where libtool stores uninstalled libraries. */</span></div>
-<div class="line"><a name="l00118"></a><span class="lineno"><a class="line" href="a00579_ac2d5925d76379847dd9fc4747b061659.html#ac2d5925d76379847dd9fc4747b061659">  118</a></span>&#160;<span class="preprocessor">#define LT_OBJDIR &quot;.libs/&quot;</span></div>
-<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;</div>
-<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;<span class="comment">/* Define to 1 if the complete 2.3.6 API is provided. */</span></div>
-<div class="line"><a name="l00121"></a><span class="lineno"><a class="line" href="a00579_abe039ca22ff1fa53d41129277805dfc5.html#abe039ca22ff1fa53d41129277805dfc5">  121</a></span>&#160;<span class="preprocessor">#define MED_API_23 1</span></div>
-<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;</div>
-<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;<span class="comment">/* Return an error if a MED file contains at least one object of a previous</span></div>
-<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;<span class="comment">   data model which is not be managable by a MED3.0 function. */</span></div>
-<div class="line"><a name="l00125"></a><span class="lineno"><a class="line" href="a00579_abbaf768e17ca03a53fbf989f922843ad.html#abbaf768e17ca03a53fbf989f922843ad">  125</a></span>&#160;<span class="preprocessor">#define MED_CHECK_23FORMAT 1</span></div>
-<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;</div>
-<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160;<span class="comment">/* The hdf type to user for 64bits signed integer type. */</span></div>
-<div class="line"><a name="l00128"></a><span class="lineno"><a class="line" href="a00579_a179846548e742e7e6608e2d8eaca8cce.html#a179846548e742e7e6608e2d8eaca8cce">  128</a></span>&#160;<span class="preprocessor">#define MED_H5T_INT64 H5T_NATIVE_LONG</span></div>
-<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;</div>
-<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;<span class="comment">/* Define if the Fortran part of MED library must be compiled. */</span></div>
-<div class="line"><a name="l00131"></a><span class="lineno"><a class="line" href="a00579_acd93b082c2d4ac389f3f3865b07987e6.html#acd93b082c2d4ac389f3f3865b07987e6">  131</a></span>&#160;<span class="preprocessor">#define MED_HAVE_FORTRAN 1</span></div>
-<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;</div>
-<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;<span class="comment">/* Define if the Python part of MED library must be installed. */</span></div>
-<div class="line"><a name="l00134"></a><span class="lineno"><a class="line" href="a00579_a9866171cbb6bac7fbedd7ec4625a7783.html#a9866171cbb6bac7fbedd7ec4625a7783">  134</a></span>&#160;<span class="preprocessor">#define MED_HAVE_PYTHON 1</span></div>
-<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;</div>
-<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;<span class="comment">/* The size of a long imply the size of python integer via swig. */</span></div>
-<div class="line"><a name="l00137"></a><span class="lineno"><a class="line" href="a00579_aa140f68fd201690868abe91ccf1b459a.html#aa140f68fd201690868abe91ccf1b459a">  137</a></span>&#160;<span class="preprocessor">#define MED_SWIG_INT64 </span></div>
-<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;</div>
-<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;<span class="comment">/* MED library will not display error messages. */</span></div>
-<div class="line"><a name="l00140"></a><span class="lineno"><a class="line" href="a00579_a8e315da8f14d473c025c8a1f6af2f979.html#a8e315da8f14d473c025c8a1f6af2f979">  140</a></span>&#160;<span class="preprocessor">#define MESGERR 1</span></div>
-<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;</div>
-<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;<span class="comment">/* Name of package */</span></div>
-<div class="line"><a name="l00143"></a><span class="lineno"><a class="line" href="a00579_aca8570fb706c81df371b7f9bc454ae03.html#aca8570fb706c81df371b7f9bc454ae03">  143</a></span>&#160;<span class="preprocessor">#define PACKAGE &quot;med&quot;</span></div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;</div>
+<div class="line"><a name="l00103"></a><span class="lineno"><a class="line" href="a00579_a84280b3fdcf8f3e4cdd690ba612c36e4.html#a84280b3fdcf8f3e4cdd690ba612c36e4">  103</a></span>&#160;<a class="code" href="a00577_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00579_a84280b3fdcf8f3e4cdd690ba612c36e4.html#a84280b3fdcf8f3e4cdd690ba612c36e4">MED23FIELD_GET_FACE_GEOMETRY_TYPE</a>[<a class="code" href="a00577_ab0fae842b07280cb7fb20f10a68076ee.html#ab0fae842b07280cb7fb20f10a68076ee">MED_N_FACE_FIXED_GEO</a>+2]={</div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;  <a class="code" href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,</div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;  <a class="code" href="a00577_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,</div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;  <a class="code" href="a00577_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,</div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;  <a class="code" href="a00577_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,</div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;  <a class="code" href="a00577_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,</div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;  <a class="code" href="a00577_a17766b9d3ba4c1c46576a97d24e74236.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a>,</div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;  <a class="code" href="a00577_affd84bc502815e1d695a5a1254b1017c.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a>,</div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;  <a class="code" href="a00577_a85eec62d6ac09df04ee4e0ca89586273.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a>,</div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;  <a class="code" href="a00577_a7def769876447072a38f819eb69bcda5.html#a7def769876447072a38f819eb69bcda5">MED_POLYGON2</a>,</div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;  <a class="code" href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a></div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;};</div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;</div>
+<div class="line"><a name="l00116"></a><span class="lineno"><a class="line" href="a00579_a8824b6402348b4c37e83f6dffccd63b8.html#a8824b6402348b4c37e83f6dffccd63b8">  116</a></span>&#160;<span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> <a class="code" href="a00579_a8824b6402348b4c37e83f6dffccd63b8.html#a8824b6402348b4c37e83f6dffccd63b8">MED23FIELD_GET_FACE_GEOMETRY_TYPENAME</a>[<a class="code" href="a00577_ab0fae842b07280cb7fb20f10a68076ee.html#ab0fae842b07280cb7fb20f10a68076ee">MED_N_FACE_FIXED_GEO</a>+2]={</div>
+<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,</div>
+<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;  <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,</div>
+<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;  <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,</div>
+<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;  <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,</div>
+<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;  <span class="stringliteral">&quot;MED_QUAD8&quot;</span>,</div>
+<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;  <span class="stringliteral">&quot;MED_TRIA7&quot;</span>,</div>
+<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;  <span class="stringliteral">&quot;MED_QUAD9&quot;</span>,</div>
+<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;  <span class="stringliteral">&quot;MED_POLYGONE&quot;</span>,</div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;  <span class="stringliteral">&quot;MED_POLYGONE2&quot;</span>,</div>
+<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span></div>
+<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160;};</div>
+<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;</div>
+<div class="line"><a name="l00129"></a><span class="lineno"><a class="line" href="a00579_a4861cfddf635cf88d07a327eada66d00.html#a4861cfddf635cf88d07a327eada66d00">  129</a></span>&#160;<a class="code" href="a00577_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00579_a4861cfddf635cf88d07a327eada66d00.html#a4861cfddf635cf88d07a327eada66d00">MED23FIELD_GET_EDGE_GEOMETRY_TYPE</a>[<a class="code" href="a00577_abc947dde9b1b8982162dde8888a79ab4.html#abc947dde9b1b8982162dde8888a79ab4">MED_N_EDGE_FIXED_GEO</a>+2]={</div>
+<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;  <a class="code" href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,</div>
+<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;  <a class="code" href="a00577_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,</div>
+<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;  <a class="code" href="a00577_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,</div>
+<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;  <a class="code" href="a00577_a16443cb756f57ecfa39bcdd58f0edf54.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a>,</div>
+<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;  <a class="code" href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a></div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;};</div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;</div>
+<div class="line"><a name="l00137"></a><span class="lineno"><a class="line" href="a00579_afebbe7267b2760c61ddefe71f9e08484.html#afebbe7267b2760c61ddefe71f9e08484">  137</a></span>&#160;<span class="keyword">const</span> <span class="keywordtype">char</span> * <a class="code" href="a00579_afebbe7267b2760c61ddefe71f9e08484.html#afebbe7267b2760c61ddefe71f9e08484">MED23FIELD_GET_EDGE_GEOMETRY_TYPENAME</a>[<a class="code" href="a00577_abc947dde9b1b8982162dde8888a79ab4.html#abc947dde9b1b8982162dde8888a79ab4">MED_N_EDGE_FIXED_GEO</a>+2]={</div>
+<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,</div>
+<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;  <span class="stringliteral">&quot;MED_SEG2&quot;</span>,</div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;  <span class="stringliteral">&quot;MED_SEG3&quot;</span>,</div>
+<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;  <span class="stringliteral">&quot;MED_SEG4&quot;</span>,</div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span></div>
+<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160;};</div>
 <div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;</div>
-<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;<span class="comment">/* Define to the address where bug reports for this package should be sent. */</span></div>
-<div class="line"><a name="l00146"></a><span class="lineno"><a class="line" href="a00579_a1d1d2d7f8d2f95b376954d649ab03233.html#a1d1d2d7f8d2f95b376954d649ab03233">  146</a></span>&#160;<span class="preprocessor">#define PACKAGE_BUGREPORT &quot;eric.fayolle@edf.fr&quot;</span></div>
-<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160;</div>
-<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;<span class="comment">/* Define to the full name of this package. */</span></div>
-<div class="line"><a name="l00149"></a><span class="lineno"><a class="line" href="a00579_a1c0439e4355794c09b64274849eb0279.html#a1c0439e4355794c09b64274849eb0279">  149</a></span>&#160;<span class="preprocessor">#define PACKAGE_NAME &quot;MED Fichier&quot;</span></div>
+<div class="line"><a name="l00145"></a><span class="lineno"><a class="line" href="a00579_a2e03fd70f0ae71a10f743dd95af45542.html#a2e03fd70f0ae71a10f743dd95af45542">  145</a></span>&#160;<a class="code" href="a00577_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00579_a2e03fd70f0ae71a10f743dd95af45542.html#a2e03fd70f0ae71a10f743dd95af45542">MED23FIELD_GET_NODE_GEOMETRY_TYPE</a>[<a class="code" href="a00577_a94482e307ec77322dcfd9bde0e8f705f.html#a94482e307ec77322dcfd9bde0e8f705f">MED_N_NODE_FIXED_GEO</a>+2]={</div>
+<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;  <a class="code" href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,</div>
+<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160;  <a class="code" href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,</div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;  MED_NO_GEOTYPE</div>
+<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160;};</div>
 <div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;</div>
-<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;<span class="comment">/* Define to the full name and version of this package. */</span></div>
-<div class="line"><a name="l00152"></a><span class="lineno"><a class="line" href="a00579_ac73e6f903c16eca7710f92e36e1c6fbf.html#ac73e6f903c16eca7710f92e36e1c6fbf">  152</a></span>&#160;<span class="preprocessor">#define PACKAGE_STRING &quot;MED Fichier 4.0.0alpha3&quot;</span></div>
-<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;</div>
-<div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160;<span class="comment">/* Define to the one symbol short name of this package. */</span></div>
-<div class="line"><a name="l00155"></a><span class="lineno"><a class="line" href="a00579_af415af6bfede0e8d5453708afe68651c.html#af415af6bfede0e8d5453708afe68651c">  155</a></span>&#160;<span class="preprocessor">#define PACKAGE_TARNAME &quot;med&quot;</span></div>
+<div class="line"><a name="l00151"></a><span class="lineno"><a class="line" href="a00579_aff72c4fd70c58a38f5ecde25fb0bb16f.html#aff72c4fd70c58a38f5ecde25fb0bb16f">  151</a></span>&#160;<span class="keyword">const</span> <span class="keywordtype">char</span> * <a class="code" href="a00579_aff72c4fd70c58a38f5ecde25fb0bb16f.html#aff72c4fd70c58a38f5ecde25fb0bb16f">MED23FIELD_GET_NODE_GEOMETRY_TYPENAME</a>[<a class="code" href="a00577_a94482e307ec77322dcfd9bde0e8f705f.html#a94482e307ec77322dcfd9bde0e8f705f">MED_N_NODE_FIXED_GEO</a>+2]={</div>
+<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,</div>
+<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,</div>
+<div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160;  <span class="stringliteral">&quot;(AUCUN)&quot;</span></div>
+<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160;};</div>
 <div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160;</div>
-<div class="line"><a name="l00157"></a><span class="lineno">  157</span>&#160;<span class="comment">/* Define to the home page for this package. */</span></div>
-<div class="line"><a name="l00158"></a><span class="lineno"><a class="line" href="a00579_a5c93853116d5a50307b6744f147840aa.html#a5c93853116d5a50307b6744f147840aa">  158</a></span>&#160;<span class="preprocessor">#define PACKAGE_URL &quot;&quot;</span></div>
-<div class="line"><a name="l00159"></a><span class="lineno">  159</span>&#160;</div>
-<div class="line"><a name="l00160"></a><span class="lineno">  160</span>&#160;<span class="comment">/* Define to the version of this package. */</span></div>
-<div class="line"><a name="l00161"></a><span class="lineno"><a class="line" href="a00579_aa326a05d5e30f9e9a4bb0b4469d5d0c0.html#aa326a05d5e30f9e9a4bb0b4469d5d0c0">  161</a></span>&#160;<span class="preprocessor">#define PACKAGE_VERSION &quot;4.0.0alpha3&quot;</span></div>
-<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;</div>
-<div class="line"><a name="l00163"></a><span class="lineno">  163</span>&#160;<span class="comment">/* The size of a Fortran `integer&#39;, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00164"></a><span class="lineno"><a class="line" href="a00579_ae63bbecab182946c278f5c024bc1ae97.html#ae63bbecab182946c278f5c024bc1ae97">  164</a></span>&#160;<span class="preprocessor">#define SIZEOF_FORTRAN_INTEGER 4</span></div>
-<div class="line"><a name="l00165"></a><span class="lineno">  165</span>&#160;</div>
-<div class="line"><a name="l00166"></a><span class="lineno">  166</span>&#160;<span class="comment">/* The size of a Fortran `integer*4&#39;, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;<span class="comment">/* #undef SIZEOF_FORTRAN_INTEGERp4 */</span></div>
-<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160;</div>
-<div class="line"><a name="l00169"></a><span class="lineno">  169</span>&#160;<span class="comment">/* The size of a Fortran `integer*8&#39;, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00170"></a><span class="lineno"><a class="line" href="a00579_a965d14958ec89cbef39e9d83243a9041.html#a965d14958ec89cbef39e9d83243a9041">  170</a></span>&#160;<span class="preprocessor">#define SIZEOF_FORTRAN_INTEGERp8 8</span></div>
-<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;</div>
-<div class="line"><a name="l00172"></a><span class="lineno">  172</span>&#160;<span class="comment">/* The size of `hid_t&#39;, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00173"></a><span class="lineno"><a class="line" href="a00579_a80e358e5fa31896f6a74f8091f9534d3.html#a80e358e5fa31896f6a74f8091f9534d3">  173</a></span>&#160;<span class="preprocessor">#define SIZEOF_HID_T 8</span></div>
-<div class="line"><a name="l00174"></a><span class="lineno">  174</span>&#160;</div>
-<div class="line"><a name="l00175"></a><span class="lineno">  175</span>&#160;<span class="comment">/* The size of `int&#39;, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00176"></a><span class="lineno"><a class="line" href="a00579_a44184cf844a916eee78598ab35fc966b.html#a44184cf844a916eee78598ab35fc966b">  176</a></span>&#160;<span class="preprocessor">#define SIZEOF_INT 4</span></div>
-<div class="line"><a name="l00177"></a><span class="lineno">  177</span>&#160;</div>
-<div class="line"><a name="l00178"></a><span class="lineno">  178</span>&#160;<span class="comment">/* The size of `long&#39;, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00179"></a><span class="lineno"><a class="line" href="a00579_a22aece5d034fd9040a3d01c3797fdfe7.html#a22aece5d034fd9040a3d01c3797fdfe7">  179</a></span>&#160;<span class="preprocessor">#define SIZEOF_LONG 8</span></div>
-<div class="line"><a name="l00180"></a><span class="lineno">  180</span>&#160;</div>
-<div class="line"><a name="l00181"></a><span class="lineno">  181</span>&#160;<span class="comment">/* The size of `long long&#39;, as computed by sizeof. */</span></div>
-<div class="line"><a name="l00182"></a><span class="lineno"><a class="line" href="a00579_acd1ddb89a6f7f17d1c152499173c3eef.html#acd1ddb89a6f7f17d1c152499173c3eef">  182</a></span>&#160;<span class="preprocessor">#define SIZEOF_LONG_LONG 8</span></div>
-<div class="line"><a name="l00183"></a><span class="lineno">  183</span>&#160;</div>
-<div class="line"><a name="l00184"></a><span class="lineno">  184</span>&#160;<span class="comment">/* Define to 1 if you have the ANSI C header files. */</span></div>
-<div class="line"><a name="l00185"></a><span class="lineno"><a class="line" href="a00579_a550e5c272cc3cf3814651721167dcd23.html#a550e5c272cc3cf3814651721167dcd23">  185</a></span>&#160;<span class="preprocessor">#define STDC_HEADERS 1</span></div>
-<div class="line"><a name="l00186"></a><span class="lineno">  186</span>&#160;</div>
-<div class="line"><a name="l00187"></a><span class="lineno">  187</span>&#160;<span class="comment">/* Define to 1 if you can safely include both &lt;sys/time.h&gt; and &lt;time.h&gt;. */</span></div>
-<div class="line"><a name="l00188"></a><span class="lineno"><a class="line" href="a00579_a2b44ef64cf38e064ef11e11f35271380.html#a2b44ef64cf38e064ef11e11f35271380">  188</a></span>&#160;<span class="preprocessor">#define TIME_WITH_SYS_TIME 1</span></div>
-<div class="line"><a name="l00189"></a><span class="lineno">  189</span>&#160;</div>
-<div class="line"><a name="l00190"></a><span class="lineno">  190</span>&#160;<span class="comment">/* Version number of package */</span></div>
-<div class="line"><a name="l00191"></a><span class="lineno"><a class="line" href="a00579_a1c6d5de492ac61ad29aec7aa9a436bbf.html#a1c6d5de492ac61ad29aec7aa9a436bbf">  191</a></span>&#160;<span class="preprocessor">#define VERSION &quot;4.0.0alpha3&quot;</span></div>
-<div class="line"><a name="l00192"></a><span class="lineno">  192</span>&#160;</div>
-<div class="line"><a name="l00193"></a><span class="lineno">  193</span>&#160;<span class="comment">/* Define to empty if `const&#39; does not conform to ANSI C. */</span></div>
-<div class="line"><a name="l00194"></a><span class="lineno">  194</span>&#160;<span class="comment">/* #undef const */</span></div>
-<div class="line"><a name="l00195"></a><span class="lineno">  195</span>&#160;</div>
-<div class="line"><a name="l00196"></a><span class="lineno">  196</span>&#160;<span class="comment">/* Define to the type of a signed integer type of width exactly 32 bits if</span></div>
-<div class="line"><a name="l00197"></a><span class="lineno">  197</span>&#160;<span class="comment">   such a type exists and the standard includes do not define it. */</span></div>
-<div class="line"><a name="l00198"></a><span class="lineno">  198</span>&#160;<span class="comment">/* #undef int32_t */</span></div>
-<div class="line"><a name="l00199"></a><span class="lineno">  199</span>&#160;</div>
-<div class="line"><a name="l00200"></a><span class="lineno">  200</span>&#160;<span class="comment">/* Define to the type of a signed integer type of width exactly 64 bits if</span></div>
-<div class="line"><a name="l00201"></a><span class="lineno">  201</span>&#160;<span class="comment">   such a type exists and the standard includes do not define it. */</span></div>
-<div class="line"><a name="l00202"></a><span class="lineno">  202</span>&#160;<span class="comment">/* #undef int64_t */</span></div>
-<div class="line"><a name="l00203"></a><span class="lineno">  203</span>&#160;</div>
-<div class="line"><a name="l00204"></a><span class="lineno">  204</span>&#160;<span class="comment">/* Define to `unsigned int&#39; if &lt;sys/types.h&gt; does not define. */</span></div>
-<div class="line"><a name="l00205"></a><span class="lineno">  205</span>&#160;<span class="comment">/* #undef size_t */</span></div>
+<div class="ttc" id="a00577_a24ea9c52f5bde41d9a072925249ec06c_html_a24ea9c52f5bde41d9a072925249ec06c"><div class="ttname"><a href="a00577_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a></div><div class="ttdeci">#define MED_QUAD4</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00201">med.h:201</a></div></div>
+<div class="ttc" id="a00577_aa44c5ecb51943c3feac8fbe5ce8b6783_html_aa44c5ecb51943c3feac8fbe5ce8b6783"><div class="ttname"><a href="a00577_aa44c5ecb51943c3feac8fbe5ce8b6783.html#aa44c5ecb51943c3feac8fbe5ce8b6783">MED_N_ENTITY_TYPES</a></div><div class="ttdeci">#define MED_N_ENTITY_TYPES</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00144">med.h:144</a></div></div>
+<div class="ttc" id="a00577_a4a1eb7ba296742a6f5eb8b5b23b39670_html_a4a1eb7ba296742a6f5eb8b5b23b39670"><div class="ttname"><a href="a00577_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a></div><div class="ttdeci">#define MED_TRIA3</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00200">med.h:200</a></div></div>
+<div class="ttc" id="a00577_a85970ad0ffaf58419c2afa36e43b1ea3_html_a85970ad0ffaf58419c2afa36e43b1ea3"><div class="ttname"><a href="a00577_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a></div><div class="ttdeci">#define MED_TRIA6</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00202">med.h:202</a></div></div>
+<div class="ttc" id="a00577_a85eec62d6ac09df04ee4e0ca89586273_html_a85eec62d6ac09df04ee4e0ca89586273"><div class="ttname"><a href="a00577_a85eec62d6ac09df04ee4e0ca89586273.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a></div><div class="ttdeci">#define MED_POLYGON</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00220">med.h:220</a></div></div>
+<div class="ttc" id="a00579_a4861cfddf635cf88d07a327eada66d00_html_a4861cfddf635cf88d07a327eada66d00"><div class="ttname"><a href="a00579_a4861cfddf635cf88d07a327eada66d00.html#a4861cfddf635cf88d07a327eada66d00">MED23FIELD_GET_EDGE_GEOMETRY_TYPE</a></div><div class="ttdeci">med_geometry_type MED23FIELD_GET_EDGE_GEOMETRY_TYPE[MED_N_EDGE_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00129">MED23fieldIterators.c:129</a></div></div>
+<div class="ttc" id="a00577_ab0fae842b07280cb7fb20f10a68076ee_html_ab0fae842b07280cb7fb20f10a68076ee"><div class="ttname"><a href="a00577_ab0fae842b07280cb7fb20f10a68076ee.html#ab0fae842b07280cb7fb20f10a68076ee">MED_N_FACE_FIXED_GEO</a></div><div class="ttdeci">#define MED_N_FACE_FIXED_GEO</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00240">med.h:240</a></div></div>
+<div class="ttc" id="a00577_a7def769876447072a38f819eb69bcda5_html_a7def769876447072a38f819eb69bcda5"><div class="ttname"><a href="a00577_a7def769876447072a38f819eb69bcda5.html#a7def769876447072a38f819eb69bcda5">MED_POLYGON2</a></div><div class="ttdeci">#define MED_POLYGON2</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00221">med.h:221</a></div></div>
+<div class="ttc" id="a00577_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470a9168c75d6fb79842aeb30740f5146d25"><div class="ttname"><a href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a9168c75d6fb79842aeb30740f5146d25">MED_DESCENDING_FACE</a></div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00141">med.h:141</a></div></div>
+<div class="ttc" id="a00577_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25"><div class="ttname"><a href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a></div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00142">med.h:142</a></div></div>
+<div class="ttc" id="a00577_ab7d645843b7016f7f36cb4c5af870683_html_ab7d645843b7016f7f36cb4c5af870683"><div class="ttname"><a href="a00577_ab7d645843b7016f7f36cb4c5af870683.html#ab7d645843b7016f7f36cb4c5af870683">MED_PENTA6</a></div><div class="ttdeci">#define MED_PENTA6</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00209">med.h:209</a></div></div>
+<div class="ttc" id="a00577_a17766b9d3ba4c1c46576a97d24e74236_html_a17766b9d3ba4c1c46576a97d24e74236"><div class="ttname"><a href="a00577_a17766b9d3ba4c1c46576a97d24e74236.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a></div><div class="ttdeci">#define MED_TRIA7</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00203">med.h:203</a></div></div>
+<div class="ttc" id="a00577_abd42d91233c317ca8eb9b592e4502053_html_abd42d91233c317ca8eb9b592e4502053"><div class="ttname"><a href="a00577_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a></div><div class="ttdeci">#define MED_N_CELL_FIXED_GEO</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00236">med.h:236</a></div></div>
+<div class="ttc" id="a00577_a8924ab0dac0ab1a0c090e0d7fe842a8f_html_a8924ab0dac0ab1a0c090e0d7fe842a8f"><div class="ttname"><a href="a00577_a8924ab0dac0ab1a0c090e0d7fe842a8f.html#a8924ab0dac0ab1a0c090e0d7fe842a8f">MED_TETRA4</a></div><div class="ttdeci">#define MED_TETRA4</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00207">med.h:207</a></div></div>
+<div class="ttc" id="a00579_a3ff4abce96e812273fad1110a473e061_html_a3ff4abce96e812273fad1110a473e061"><div class="ttname"><a href="a00579_a3ff4abce96e812273fad1110a473e061.html#a3ff4abce96e812273fad1110a473e061">MED23FIELD_GET_CELL_GEOMETRY_TYPE</a></div><div class="ttdeci">med_geometry_type MED23FIELD_GET_CELL_GEOMETRY_TYPE[MED_N_CELL_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00044">MED23fieldIterators.c:44</a></div></div>
+<div class="ttc" id="a00577_a16443cb756f57ecfa39bcdd58f0edf54_html_a16443cb756f57ecfa39bcdd58f0edf54"><div class="ttname"><a href="a00577_a16443cb756f57ecfa39bcdd58f0edf54.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a></div><div class="ttdeci">#define MED_SEG4</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00199">med.h:199</a></div></div>
+<div class="ttc" id="a00579_a8824b6402348b4c37e83f6dffccd63b8_html_a8824b6402348b4c37e83f6dffccd63b8"><div class="ttname"><a href="a00579_a8824b6402348b4c37e83f6dffccd63b8.html#a8824b6402348b4c37e83f6dffccd63b8">MED23FIELD_GET_FACE_GEOMETRY_TYPENAME</a></div><div class="ttdeci">const char *const MED23FIELD_GET_FACE_GEOMETRY_TYPENAME[MED_N_FACE_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00116">MED23fieldIterators.c:116</a></div></div>
+<div class="ttc" id="a00577_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e"><div class="ttname"><a href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a></div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00142">med.h:142</a></div></div>
+<div class="ttc" id="a00577_a29927daaa1a87f2129295a68264ad526_html_a29927daaa1a87f2129295a68264ad526"><div class="ttname"><a href="a00577_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a></div><div class="ttdeci">#define MED_SEG2</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00197">med.h:197</a></div></div>
+<div class="ttc" id="a00579_a41c6ef2c782709e102bcd601ba7fcec3_html_a41c6ef2c782709e102bcd601ba7fcec3"><div class="ttname"><a href="a00579_a41c6ef2c782709e102bcd601ba7fcec3.html#a41c6ef2c782709e102bcd601ba7fcec3">MED23FIELD_GET_ENTITY_TYPE</a></div><div class="ttdeci">med_entity_type MED23FIELD_GET_ENTITY_TYPE[MED_N_ENTITY_TYPES+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00022">MED23fieldIterators.c:22</a></div></div>
+<div class="ttc" id="a00577_affd84bc502815e1d695a5a1254b1017c_html_affd84bc502815e1d695a5a1254b1017c"><div class="ttname"><a href="a00577_affd84bc502815e1d695a5a1254b1017c.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a></div><div class="ttdeci">#define MED_QUAD9</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00205">med.h:205</a></div></div>
+<div class="ttc" id="a00577_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f"><div class="ttname"><a href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a></div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00141">med.h:141</a></div></div>
+<div class="ttc" id="a00577_a10724d7331cfcd5f4cd066d025ed1469_html_a10724d7331cfcd5f4cd066d025ed1469"><div class="ttname"><a href="a00577_a10724d7331cfcd5f4cd066d025ed1469.html#a10724d7331cfcd5f4cd066d025ed1469">MED_OCTA12</a></div><div class="ttdeci">#define MED_OCTA12</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00212">med.h:212</a></div></div>
+<div class="ttc" id="a00577_ab92b8cb47f5ce38304cf2fe1fccbde98_html_ab92b8cb47f5ce38304cf2fe1fccbde98"><div class="ttname"><a href="a00577_ab92b8cb47f5ce38304cf2fe1fccbde98.html#ab92b8cb47f5ce38304cf2fe1fccbde98">MED_PENTA18</a></div><div class="ttdeci">#define MED_PENTA18</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00215">med.h:215</a></div></div>
+<div class="ttc" id="a00577_afce5ab3f1962b80e2f9791b98d82bf9e_html_afce5ab3f1962b80e2f9791b98d82bf9e"><div class="ttname"><a href="a00577_afce5ab3f1962b80e2f9791b98d82bf9e.html#afce5ab3f1962b80e2f9791b98d82bf9e">MED_PYRA5</a></div><div class="ttdeci">#define MED_PYRA5</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00208">med.h:208</a></div></div>
+<div class="ttc" id="a00577_ae08587b134662b257542c6b64e6a998a_html_ae08587b134662b257542c6b64e6a998a"><div class="ttname"><a href="a00577_ae08587b134662b257542c6b64e6a998a.html#ae08587b134662b257542c6b64e6a998a">MED_POLYHEDRON</a></div><div class="ttdeci">#define MED_POLYHEDRON</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00222">med.h:222</a></div></div>
+<div class="ttc" id="a00577_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470"><div class="ttname"><a href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a></div><div class="ttdeci">med_entity_type</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00141">med.h:141</a></div></div>
+<div class="ttc" id="a00577_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67"><div class="ttname"><a href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a></div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00141">med.h:141</a></div></div>
+<div class="ttc" id="a00577_abc947dde9b1b8982162dde8888a79ab4_html_abc947dde9b1b8982162dde8888a79ab4"><div class="ttname"><a href="a00577_abc947dde9b1b8982162dde8888a79ab4.html#abc947dde9b1b8982162dde8888a79ab4">MED_N_EDGE_FIXED_GEO</a></div><div class="ttdeci">#define MED_N_EDGE_FIXED_GEO</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00244">med.h:244</a></div></div>
+<div class="ttc" id="a00581_html"><div class="ttname"><a href="a00581.html">med_config.h</a></div></div>
+<div class="ttc" id="a00577_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e"><div class="ttname"><a href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e">MED_DESCENDING_EDGE</a></div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00141">med.h:141</a></div></div>
+<div class="ttc" id="a00577_ace855a144ec03695afcaa291b7fc9c3b_html_ace855a144ec03695afcaa291b7fc9c3b"><div class="ttname"><a href="a00577_ace855a144ec03695afcaa291b7fc9c3b.html#ace855a144ec03695afcaa291b7fc9c3b">MED_HEXA20</a></div><div class="ttdeci">#define MED_HEXA20</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00216">med.h:216</a></div></div>
+<div class="ttc" id="a00579_aff72c4fd70c58a38f5ecde25fb0bb16f_html_aff72c4fd70c58a38f5ecde25fb0bb16f"><div class="ttname"><a href="a00579_aff72c4fd70c58a38f5ecde25fb0bb16f.html#aff72c4fd70c58a38f5ecde25fb0bb16f">MED23FIELD_GET_NODE_GEOMETRY_TYPENAME</a></div><div class="ttdeci">const char * MED23FIELD_GET_NODE_GEOMETRY_TYPENAME[MED_N_NODE_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00151">MED23fieldIterators.c:151</a></div></div>
+<div class="ttc" id="a00577_ad210e6eb7da4ae0d169813c2979ed640_html_ad210e6eb7da4ae0d169813c2979ed640"><div class="ttname"><a href="a00577_ad210e6eb7da4ae0d169813c2979ed640.html#ad210e6eb7da4ae0d169813c2979ed640">MED_PYRA13</a></div><div class="ttdeci">#define MED_PYRA13</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00213">med.h:213</a></div></div>
+<div class="ttc" id="a00579_a052cb8d67cd4a6543c69354a3c77c8e6_html_a052cb8d67cd4a6543c69354a3c77c8e6"><div class="ttname"><a href="a00579_a052cb8d67cd4a6543c69354a3c77c8e6.html#a052cb8d67cd4a6543c69354a3c77c8e6">MED23FIELD_GET_ENTITY_TYPENAME</a></div><div class="ttdeci">const char *const MED23FIELD_GET_ENTITY_TYPENAME[MED_N_ENTITY_TYPES+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00033">MED23fieldIterators.c:33</a></div></div>
+<div class="ttc" id="a00577_a775f9f630433766a8ee409075adce171_html_a775f9f630433766a8ee409075adce171"><div class="ttname"><a href="a00577_a775f9f630433766a8ee409075adce171.html#a775f9f630433766a8ee409075adce171">MED_PENTA15</a></div><div class="ttdeci">#define MED_PENTA15</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00214">med.h:214</a></div></div>
+<div class="ttc" id="a00577_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9"><div class="ttname"><a href="a00577_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a></div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00143">med.h:143</a></div></div>
+<div class="ttc" id="a00577_a865361460bec98f2ec3f5bb3237b9264_html_a865361460bec98f2ec3f5bb3237b9264"><div class="ttname"><a href="a00577_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a></div><div class="ttdeci">#define MED_NO_GEOTYPE</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00229">med.h:229</a></div></div>
+<div class="ttc" id="a00579_a84280b3fdcf8f3e4cdd690ba612c36e4_html_a84280b3fdcf8f3e4cdd690ba612c36e4"><div class="ttname"><a href="a00579_a84280b3fdcf8f3e4cdd690ba612c36e4.html#a84280b3fdcf8f3e4cdd690ba612c36e4">MED23FIELD_GET_FACE_GEOMETRY_TYPE</a></div><div class="ttdeci">med_geometry_type MED23FIELD_GET_FACE_GEOMETRY_TYPE[MED_N_FACE_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00103">MED23fieldIterators.c:103</a></div></div>
+<div class="ttc" id="a00577_aae1e86a4a1fce025bdadecb5e3e4a705_html_aae1e86a4a1fce025bdadecb5e3e4a705"><div class="ttname"><a href="a00577_aae1e86a4a1fce025bdadecb5e3e4a705.html#aae1e86a4a1fce025bdadecb5e3e4a705">MED_POINT1</a></div><div class="ttdeci">#define MED_POINT1</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00195">med.h:195</a></div></div>
+<div class="ttc" id="a00577_aebd94e8163062a93f3d013bfc76eab01_html_aebd94e8163062a93f3d013bfc76eab01"><div class="ttname"><a href="a00577_aebd94e8163062a93f3d013bfc76eab01.html#aebd94e8163062a93f3d013bfc76eab01">MED_HEXA27</a></div><div class="ttdeci">#define MED_HEXA27</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00217">med.h:217</a></div></div>
+<div class="ttc" id="a00577_abcdb0eb0e7fc585c10f8986c105135fb_html_abcdb0eb0e7fc585c10f8986c105135fb"><div class="ttname"><a href="a00577_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a></div><div class="ttdeci">#define MED_SEG3</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00198">med.h:198</a></div></div>
+<div class="ttc" id="a00577_a94482e307ec77322dcfd9bde0e8f705f_html_a94482e307ec77322dcfd9bde0e8f705f"><div class="ttname"><a href="a00577_a94482e307ec77322dcfd9bde0e8f705f.html#a94482e307ec77322dcfd9bde0e8f705f">MED_N_NODE_FIXED_GEO</a></div><div class="ttdeci">#define MED_N_NODE_FIXED_GEO</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00248">med.h:248</a></div></div>
+<div class="ttc" id="a00577_ac44f7967364889697b30b672df222578_html_ac44f7967364889697b30b672df222578"><div class="ttname"><a href="a00577_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a></div><div class="ttdeci">#define MED_QUAD8</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00204">med.h:204</a></div></div>
+<div class="ttc" id="a00579_a1ec38560246753b3c67450c43a842f97_html_a1ec38560246753b3c67450c43a842f97"><div class="ttname"><a href="a00579_a1ec38560246753b3c67450c43a842f97.html#a1ec38560246753b3c67450c43a842f97">MED23FIELD_GET_CELL_GEOMETRY_TYPENAME</a></div><div class="ttdeci">const char *const MED23FIELD_GET_CELL_GEOMETRY_TYPENAME[MED_N_CELL_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00073">MED23fieldIterators.c:73</a></div></div>
+<div class="ttc" id="a00577_html"><div class="ttname"><a href="a00577.html">med.h</a></div></div>
+<div class="ttc" id="a00579_afebbe7267b2760c61ddefe71f9e08484_html_afebbe7267b2760c61ddefe71f9e08484"><div class="ttname"><a href="a00579_afebbe7267b2760c61ddefe71f9e08484.html#afebbe7267b2760c61ddefe71f9e08484">MED23FIELD_GET_EDGE_GEOMETRY_TYPENAME</a></div><div class="ttdeci">const char * MED23FIELD_GET_EDGE_GEOMETRY_TYPENAME[MED_N_EDGE_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00137">MED23fieldIterators.c:137</a></div></div>
+<div class="ttc" id="a00577_ab17f50e219313c79659dabf1fe160dca_html_ab17f50e219313c79659dabf1fe160dca"><div class="ttname"><a href="a00577_ab17f50e219313c79659dabf1fe160dca.html#ab17f50e219313c79659dabf1fe160dca">MED_HEXA8</a></div><div class="ttdeci">#define MED_HEXA8</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00210">med.h:210</a></div></div>
+<div class="ttc" id="a00577_a1043613afc3cd2e24785dfc7c0452ab8_html_a1043613afc3cd2e24785dfc7c0452ab8"><div class="ttname"><a href="a00577_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a></div><div class="ttdeci">int med_geometry_type</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00191">med.h:191</a></div></div>
+<div class="ttc" id="a00577_a75d946428ccdd04653de5eae5ecdcd9a_html_a75d946428ccdd04653de5eae5ecdcd9a"><div class="ttname"><a href="a00577_a75d946428ccdd04653de5eae5ecdcd9a.html#a75d946428ccdd04653de5eae5ecdcd9a">MED_TETRA10</a></div><div class="ttdeci">#define MED_TETRA10</div><div class="ttdef"><b>Definition:</b> <a href="a00577_source.html#l00211">med.h:211</a></div></div>
+<div class="ttc" id="a00579_a2e03fd70f0ae71a10f743dd95af45542_html_a2e03fd70f0ae71a10f743dd95af45542"><div class="ttname"><a href="a00579_a2e03fd70f0ae71a10f743dd95af45542.html#a2e03fd70f0ae71a10f743dd95af45542">MED23FIELD_GET_NODE_GEOMETRY_TYPE</a></div><div class="ttdeci">med_geometry_type MED23FIELD_GET_NODE_GEOMETRY_TYPE[MED_N_NODE_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a00579_source.html#l00145">MED23fieldIterators.c:145</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>
