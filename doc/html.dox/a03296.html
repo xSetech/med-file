@@ -54,7 +54,7 @@ $(function() {
 <p>A l'&eacute;criture des champs, l'utilisation des profils est possible pour l'&eacute;criture des valeurs du champ avec les routines <a class="el" href="a02311_gac369c1fc64c95923cadfc39e41ea8f8d.html#gac369c1fc64c95923cadfc39e41ea8f8d">MEDfieldValueWithProfileWr</a> / <a class="el" href="a02326_ga3e49d45076713d2d77de749dd166b9f8.html#ga3e49d45076713d2d77de749dd166b9f8">mfdrpw</a>, <a class="el" href="a02326_ga5078f5a9b967e74da8eff4d25a467d99.html#ga5078f5a9b967e74da8eff4d25a467d99">mfdipw</a>.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -84,7 +84,7 @@ $(function() {
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;2D unstructured mesh&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE_FIELD&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;C&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> tria3values_step1_profile1[3] = {1000.,               4000.,                      8000.};</div>
@@ -93,13 +93,13 @@ $(function() {
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values_step1[4] = {10000., 20000., 30000., 40000.};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values_step2[4] = {15000., 25000., 35000., 45000.};</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> profile1name[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;MED_TRIA3_PROFILE1&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profile1[3] = {1, 4, 8};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profile1size = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profile1[3] = {1, 4, 8};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profile1size = 3;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> profile2name[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;MED_TRIA3_PROFILE2&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profile2[5] = {2, 3, 5, 6, 7};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profile2size = 5;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ntria3 = 8;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nquad4 = 4;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profile2[5] = {2, 3, 5, 6, 7};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profile2size = 5;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ntria3 = 8;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nquad4 = 4;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">/* file creation */</span></div>
@@ -199,7 +199,7 @@ $(function() {
 </div><!-- fragment --><p>A la lecture, la routine <a class="el" href="a02311_gab8ce8c33cfe01cbccbde8474a4c433ba.html#gab8ce8c33cfe01cbccbde8474a4c433ba">MEDfieldnProfile</a> / <a class="el" href="a02326_ga1bfc80fc41bb1c9c11a4a946b199452f.html#ga1bfc80fc41bb1c9c11a4a946b199452f">mfdnpf</a> permet de lire le nombre de profil dans un champ pour une s&eacute;quence de calcul donn&eacute;e. La routine <a class="el" href="a02311_gaa45f3d32332f8410c35c51a77ee20740.html#gaa45f3d32332f8410c35c51a77ee20740">MEDfieldnValueWithProfile</a> / <a class="el" href="a02326_gafe5dacbacc6af9e74473c018e0e70f8a.html#gafe5dacbacc6af9e74473c018e0e70f8a">mfdnvp</a> permet de lire le nombre de valeurs &agrave; lire en tenant compte du profil et mode de stockage des donn&eacute;es en m&eacute;moire (<a class="el" href="a02300_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8da75948cc18980c808e34f1c8177207197">MED_GLOBAL_STMODE</a> ou <a class="el" href="a02300_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a>). Les routines <a class="el" href="a02311_ga85cf40e4f76b7f6e6036445a6c6108b4.html#ga85cf40e4f76b7f6e6036445a6c6108b4">MEDfieldValueWithProfileRd</a> / <a class="el" href="a02326_ga58433c346e2147cfa2724f0b1b15cb80.html#ga58433c346e2147cfa2724f0b1b15cb80">mfdrpr</a>, <a class="el" href="a02326_ga5258c859a394de1bcba468966b74b07d.html#ga5258c859a394de1bcba468966b74b07d">mfdipr</a> permettent de lire les valeurs du champ avec ou sans profil.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -242,15 +242,15 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> *componentunit = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> dtunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> csit, numit, numdt, it;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> csit, numit, numdt, it;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes = <a class="code" href="a02042_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nprofile, pit, profilesize;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nprofile, pit, profilesize;</div>
 <div class="line">  <span class="keywordtype">char</span> profilename[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nintegrationpoint;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nintegrationpoint;</div>
 <div class="line">  <span class="keywordtype">char</span> localizationname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
@@ -375,7 +375,7 @@ $(function() {
 <p>Le cas d'utilisation suivant propose une approche g&eacute;n&eacute;rique pour lire les champs d'un fichier MED, bas&eacute;s sur un ou plusieurs maillages.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -416,8 +416,8 @@ $(function() {
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#define USER_MODE MED_COMPACT_STMODE</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code" href="a02300_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00557_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(<a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> * nomcha, <a class="code" href="a02300_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cd">med_field_type</a> typcha, <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomp,</div>
-<div class="line">                    <a class="code" href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entite, <a class="code" href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> stockage, <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncstp);</div>
+<div class="line"><a class="code" href="a02300_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00557_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(<a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> * nomcha, <a class="code" href="a02300_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cd">med_field_type</a> typcha, <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomp,</div>
+<div class="line">                    <a class="code" href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entite, <a class="code" href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> stockage, <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncstp);</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> <a class="code" href="a03310_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)</div>
 <div class="line"> </div>
@@ -435,8 +435,8 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> * lien = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> *comp= NULL, *unit= NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> nomcha  [<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> mdim=0,sdim=0,ncomp,ncha,npro,nln,pflsize,*pflval,nval;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> _ncstp=0,ngauss=0,nloc=0,locsdim=0,lnsize=0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> mdim=0,sdim=0,ncomp,ncha,npro,nln,pflsize,*pflval,nval;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> _ncstp=0,ngauss=0,nloc=0,locsdim=0,lnsize=0;</div>
 <div class="line">  <span class="keywordtype">int</span> t1,t2,t3;</div>
 <div class="line">  <a class="code" href="a02300_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cd">med_field_type</a>    typcha;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> type_geo;</div>
@@ -451,9 +451,9 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> ipointstructmeshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1">med_mesh_type</a> type;</div>
 <div class="line">  <a class="code" href="a02300_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798">med_sorting_type</a> sort;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep=0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep=0;</div>
 <div class="line">  <a class="code" href="a02300_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204d">med_axis_type</a> rep;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nsectionmeshcell;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nsectionmeshcell;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> sectiongeotype;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">if</span> (argc != 2) {</div>
@@ -589,7 +589,7 @@ $(function() {
 <div class="line">      ret = -1;<span class="keywordflow">continue</span>;</div>
 <div class="line">    }</div>
 <div class="line">    printf(<span class="stringliteral">&quot;\t- Profil n°%i de nom |%s| et de taille &quot;</span><a class="code" href="a02306_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot;\n&quot;</span>,i,pflname,nval);</div>
-<div class="line">    pflval = (<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>)*nval);</div>
+<div class="line">    pflval = (<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*nval);</div>
 <div class="line">    <span class="keywordflow">if</span> ( <a class="code" href="a02320_ga93bec578fad63ceaaae0d7ea511d7a3e.html#ga93bec578fad63ceaaae0d7ea511d7a3e">MEDprofileRd</a>(fid, pflname, pflval) &lt; 0) {</div>
 <div class="line">      <a class="code" href="a02306_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des valeurs du profil : &quot;</span>);</div>
 <div class="line">      <a class="code" href="a02306_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(pflname);</div>
@@ -673,13 +673,13 @@ $(function() {
 <div class="line">  <span class="keywordflow">return</span> ret;</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code" href="a02300_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00557_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(<a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> * nomcha, <a class="code" href="a02300_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cd">med_field_type</a> typcha, <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomp,</div>
-<div class="line">                    <a class="code" href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entite, <a class="code" href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> stockage, <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncstp) {</div>
+<div class="line"><a class="code" href="a02300_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00557_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(<a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> * nomcha, <a class="code" href="a02300_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cd">med_field_type</a> typcha, <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomp,</div>
+<div class="line">                    <a class="code" href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entite, <a class="code" href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> stockage, <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncstp) {</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordtype">int</span> i,j,k,l,m,n,nb_geo=0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nbpdtnor=0,pflsize,*pflval,ngauss=0,ngroup,*vale=NULL,nval;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt=0,numo=0,_nprofile;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> meshnumdt=0,meshnumit=0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nbpdtnor=0,pflsize,*pflval,ngauss=0,ngroup,*vale=NULL,nval;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numdt=0,numo=0,_nprofile;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> meshnumdt=0,meshnumit=0;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *valr=NULL,dt=0.0;</div>
 <div class="line">  <a class="code" href="a02300_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret=0;</div>
 <div class="line">  <span class="keywordtype">char</span> pflname [<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
@@ -688,7 +688,7 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> * lien = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> dt_unit [<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;unknown&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> localmesh;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nmesh=0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmesh=0;</div>
 <div class="line"> </div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> * type_geo;</div>
 <div class="line"> </div>
@@ -780,7 +780,7 @@ $(function() {
 <div class="line">            }</div>
 <div class="line">          } <span class="keywordflow">else</span> {</div>
 <div class="line"> </div>
-<div class="line">            vale = (<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*) calloc(ncomp*nval*ngauss,<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>));</div>
+<div class="line">            vale = (<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) calloc(ncomp*nval*ngauss,<span class="keyword">sizeof</span>(<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>));</div>
 <div class="line">            <a class="code" href="a02306_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(vale == NULL,NULL,NULL);</div>
 <div class="line"> </div>
 <div class="line">            <span class="keywordflow">if</span> (<a class="code" href="a02311_gab65a0b4b722065772868058d8a99b4a9.html#gab65a0b4b722065772868058d8a99b4a9">MEDfield23ValueWithProfileRd</a>(fid, nomcha, numdt,numo, entite,type_geo[k],meshname,</div>
@@ -848,7 +848,7 @@ $(function() {
 <div class="line"> </div>
 <div class="line">            printf(<span class="stringliteral">&quot;\t- Profil : |%s| de taille &quot;</span><a class="code" href="a02306_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot;\n&quot;</span>,pflname,pflsize);</div>
 <div class="line"> </div>
-<div class="line">            pflval = (<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>)*pflsize);</div>
+<div class="line">            pflval = (<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*pflsize);</div>
 <div class="line">            <a class="code" href="a02306_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(pflval == NULL,NULL,NULL);</div>
 <div class="line">            <span class="keywordflow">if</span> ( <a class="code" href="a02320_ga93bec578fad63ceaaae0d7ea511d7a3e.html#ga93bec578fad63ceaaae0d7ea511d7a3e">MEDprofileRd</a>(fid,pflname,pflval) &lt;0) {</div>
 <div class="line">              <a class="code" href="a02306_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des valeurs du profil : &quot;</span>);</div>
@@ -879,7 +879,7 @@ $(function() {
 <p>Le cas d'utilisation suivant montre un exemple d'&eacute;criture des valeurs des champs aux points de Gauss avec d&eacute;finition des &eacute;l&eacute;ments de r&eacute;f&eacute;rence et r&eacute;f&eacute;rence &agrave; une famille d'interpolation. </p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -910,7 +910,7 @@ $(function() {
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;2D unstructured mesh&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE_FIELD&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;C&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> tria3values_step1_profile1[9] = {1000.,1010.,1020.,</div>
@@ -932,16 +932,16 @@ $(function() {
 <div class="line">                                                       6500.,6510.,6520.,6530.,</div>
 <div class="line">                                                       7500.,7510.,7520.,7530.,</div>
 <div class="line">                                                       0.,   0.,   0.,   0. };</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ntria3 = 8;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nquad4 = 4;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ntria3 = 8;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nquad4 = 4;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values_step1[4] = {10000., 20000., 30000., 40000.};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values_step2[4] = {15000., 25000., 35000., 45000.};</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> profile1name[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;MED_TRIA3_PROFILE1&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profile1[3] = {1, 4, 8};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profile1size = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profile1[3] = {1, 4, 8};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profile1size = 3;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> profile2name[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;MED_TRIA3_PROFILE2&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profile2[5] = {2, 3, 5, 6, 7};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profile2size = 5;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profile2[5] = {2, 3, 5, 6, 7};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profile2size = 5;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> localization1name[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TRIA3_INTEGRATION_POINTS_3&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> weight1[3] = {1.0/6, 1.0/6, 1.0/6};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> elementcoordinate[6] = {0.0, 0.0,  1.0, 0.0,  0.0,1.0};</div>
@@ -949,7 +949,7 @@ $(function() {
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> localization2name[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TRIA3_INTEGRATION_POINTS_4&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> weight2[6] = {25.0/(24*4), 25.0/(24*4), 25.0/(24*4), -27.0/(24*4)};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> ipoint2coordinate[8] = {1.0/5, 1.0/5,  3.0/5, 1.0/5,  1.0/5, 3.0/5,  1.0/3, 1.0/3};</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nipoint, spacedim;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nipoint, spacedim;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> interpname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;MED_TRIA3 interpolation family&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
@@ -1087,7 +1087,7 @@ $(function() {
 <p>Le cas d'utilisation suivant propose une approche g&eacute;n&eacute;rique pour lire des champs aux points de Gauss d&eacute;finies sur les mailles d'un maillage.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -1131,18 +1131,18 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> *componentunit = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> dtunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> csit, numit, numdt, it;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> csit, numit, numdt, it;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes = <a class="code" href="a02042_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nprofile, pit, profilesize;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nprofile, pit, profilesize;</div>
 <div class="line">  <span class="keywordtype">char</span> profilename[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nintegrationpoint;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nintegrationpoint;</div>
 <div class="line">  <span class="keywordtype">char</span> localizationname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">int</span> k;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ninterp;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ninterp;</div>
 <div class="line">  <span class="keywordtype">char</span> interpname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1];</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
@@ -1284,7 +1284,7 @@ $(function() {
 </div><!-- fragment --><p>Le cas d'utilisation suivant montre un exemple de cr&eacute;ation d'une famille d'interpolation.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -1314,19 +1314,19 @@ $(function() {
 <div class="line"><span class="keywordtype">int</span> <a class="code" href="a03310_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
 <div class="line">  <span class="keywordtype">char</span> interpname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;MED_TRIA3 interpolation family&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nvariable=2;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> maxdegree=1;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nmaxcoefficient=3;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>         ncoefficient1_1 = 3;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>   <span class="keyword">const</span> power1_1[]         = {0,0,1,0,0,1};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nvariable=2;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> maxdegree=1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmaxcoefficient=3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_1 = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_1[]         = {0,0,1,0,0,1};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_1[]   = {1,-1,-1};</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>         ncoefficient1_2 = 1;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>   <span class="keyword">const</span> power1_2[]         = {1,0};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_2 = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_2[]         = {1,0};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_2[]   = {1};</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>         ncoefficient1_3 = 1;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>   <span class="keyword">const</span> power1_3[]         = {0,1};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_3 = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_3[]         = {0,1};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_3[]   = {1};</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
@@ -1378,7 +1378,7 @@ $(function() {
 </div><!-- fragment --><p>Le cas d'utilisation suivant montre un exemple de lecture de famille d'interpolation dont on conna&icirc;t le nom.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -1410,14 +1410,14 @@ $(function() {
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> interpname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;MED_TRIA3 interpolation family&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype                    =<a class="code" href="a02300_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>;</div>
 <div class="line">  <a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a>          cellnodes                  =<a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           nbasisfunc              =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           nvariable               =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           maxdegree                  =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           nmaxcoefficient            =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nbasisfunc              =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nvariable               =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           maxdegree                  =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nmaxcoefficient            =0;</div>
 <div class="line">  <span class="keywordtype">int</span>               basisfuncit                =0;</div>
 <div class="line">  <span class="keywordtype">int</span>               powerit                    =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           ncoefficient            =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*          power                      =NULL;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           ncoefficient            =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*          power                      =NULL;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*        coefficient                =NULL;</div>
 <div class="line">  <span class="keywordtype">int</span>               coefficientit              =0;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
@@ -1446,7 +1446,7 @@ $(function() {
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    coefficient = (<a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) calloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>),ncoefficient);</div>
-<div class="line">    power       = (<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*)   calloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>),nvariable*ncoefficient);</div>
+<div class="line">    power       = (<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*)   calloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>),nvariable*ncoefficient);</div>
 <div class="line">    </div>
 <div class="line">    <span class="keywordflow">if</span> (<a class="code" href="a02314_ga9bb3fc51617d624614d76cdcb309bff0.html#ga9bb3fc51617d624614d76cdcb309bff0">MEDinterpBaseFunctionRd</a>(fid,interpname,basisfuncit,&amp;ncoefficient,power,coefficient) &lt; 0) {</div>
 <div class="line">      <a class="code" href="a02306_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read base function ...&quot;</span>);</div>
@@ -1473,7 +1473,7 @@ $(function() {
 </div><!-- fragment --><p>Le cas d'utilisation suivant montre un exemple de lecture de famille d'interpolation par une approche it&eacute;rative.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -1503,18 +1503,18 @@ $(function() {
 <div class="line"><span class="keywordtype">int</span> <a class="code" href="a03310_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
 <div class="line">  <span class="keywordtype">char</span>              interpname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           ninterp                    =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           ninterp                    =0;</div>
 <div class="line">  <span class="keywordtype">int</span>               it                         =0;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype                    =<a class="code" href="a02300_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>;</div>
 <div class="line">  <a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a>          cellnodes                  =<a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           nbasisfunc              =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           nvariable               =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           maxdegree                  =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           nmaxcoefficient            =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nbasisfunc              =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nvariable               =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           maxdegree                  =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nmaxcoefficient            =0;</div>
 <div class="line">  <span class="keywordtype">int</span>               basisfuncit                =0;</div>
 <div class="line">  <span class="keywordtype">int</span>               powerit                    =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           ncoefficient            =0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*          power                      =NULL;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           ncoefficient            =0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*          power                      =NULL;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*        coefficient                =NULL;</div>
 <div class="line">  <span class="keywordtype">int</span>               coefficientit              =0;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
@@ -1551,7 +1551,7 @@ $(function() {
 <div class="line">      }</div>
 <div class="line">      </div>
 <div class="line">      coefficient = (<a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) calloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>),ncoefficient);</div>
-<div class="line">      power       = (<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*)   calloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>),nvariable*ncoefficient);</div>
+<div class="line">      power       = (<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*)   calloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>),nvariable*ncoefficient);</div>
 <div class="line">      </div>
 <div class="line">      <span class="keywordflow">if</span> (<a class="code" href="a02314_ga9bb3fc51617d624614d76cdcb309bff0.html#ga9bb3fc51617d624614d76cdcb309bff0">MEDinterpBaseFunctionRd</a>(fid,interpname,basisfuncit,&amp;ncoefficient,power,coefficient) &lt; 0) {</div>
 <div class="line">        <a class="code" href="a02306_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read base function ...&quot;</span>);</div>
@@ -1580,7 +1580,7 @@ $(function() {
 <p>MED permet d'&eacute;crire et lire des champs aux noeuds des &eacute;l&eacute;ments d'un maillage. Pour cela, il suffit d'indiquer le mot cl&eacute; <a class="el" href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a> comme type d'entit&eacute; lors de l'appel des routines d'&eacute;criture / lecture des valeurs des champs comme le montrent les deux cas d'utilisation suivants.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -1610,10 +1610,10 @@ $(function() {
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;2D unstructured mesh&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE_FIELD&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;C&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nquad4 = 4;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nquad4 = 4;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values_step1[4*4] = { 10000.,  20000.,  30000.,  40000.,</div>
 <div class="line">                                             50000.,  60000.,  70000.,  80000.,</div>
 <div class="line">                                             90000., 100000., 110000., 120000.,</div>
@@ -1688,7 +1688,7 @@ $(function() {
 <div class="line"> </div>
 </div><!-- fragment --><div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -1731,15 +1731,15 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> *componentunit = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> dtunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> csit, numit, numdt, it;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> csit, numit, numdt, it;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes = <a class="code" href="a02042_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nprofile, pit, profilesize;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nprofile, pit, profilesize;</div>
 <div class="line">  <span class="keywordtype">char</span> profilename[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nintegrationpoint;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nintegrationpoint;</div>
 <div class="line">  <span class="keywordtype">char</span> localizationname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">int</span> k;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
@@ -1863,7 +1863,7 @@ $(function() {
 <p>Au m&ecirc;me titre que pour types d'&eacute;l&eacute;ments pr&eacute;-d&eacute;finis dans le mod&egrave;le MED, MED permet l'&eacute;criture et la lecture de champs sur les &eacute;l&eacute;ments de structure. Pour cela, il suffit d'indiquer le mot cl&eacute; <a class="el" href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a> comme type d'entit&eacute; lors de l'appel des routines d'&eacute;criture / lecture des valeurs des champs comme le montrent les deux cas d'utilisation suivants.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -1894,12 +1894,12 @@ $(function() {
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid=0,mfid=0;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;COMPUT_MESH&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;SPEED&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 3;</div>
 <div class="line">  <span class="comment">/*                                              123456789012345612345678901234561234567890123456 */</span></div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[3*<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;Vx              Vy              Vz&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[3*<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;m/s             m/s             m/s&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype=<a class="code" href="a02300_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> npart = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> npart = 3;</div>
 <div class="line">  <span class="keywordtype">char</span> structelementname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> part_speed1[3*3] = { 1.1, 2.2, 3.3,</div>
 <div class="line">                                 4.4, 5.5, 6.6,</div>
@@ -1973,7 +1973,7 @@ $(function() {
 <div class="line"> </div>
 </div><!-- fragment --><div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -2017,25 +2017,25 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> *componentunit = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> dtunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> csit, numit, numdt, it;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> csit, numit, numdt, it;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes, geotype;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nmodels;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nprofile, pit, profilesize;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmodels;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nprofile, pit, profilesize;</div>
 <div class="line">  <span class="keywordtype">char</span> profilename[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nintegrationpoint;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nintegrationpoint;</div>
 <div class="line">  <span class="keywordtype">char</span> localizationname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">int</span> k;</div>
 <div class="line">  <span class="keywordtype">char</span> elementname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1];</div>
 <div class="line">  <span class="keywordtype">char</span> supportmeshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1];</div>
 <div class="line">  <a class="code" href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entitype;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> elementdim;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nnode,ncell;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> elementdim;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nnode,ncell;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geocelltype;</div>
 <div class="line">  <a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> anyprofile=0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nconstatt, *nvaratt;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nconstatt, *nvaratt;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">/* open file */</span></div>
@@ -2061,7 +2061,7 @@ $(function() {
 <div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
 <div class="line">  }</div>
 <div class="line">  geotypes = (<a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>)*nmodels);</div>
-<div class="line">  nvaratt = (<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>)*nmodels);</div>
+<div class="line">  nvaratt = (<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*nmodels);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">for</span> (it=0; it&lt;nmodels; it++) {</div>
 <div class="line">    <span class="keywordflow">if</span> (<a class="code" href="a02321_ga6caf4937712d2a1d39ab1fd1482f61a3.html#ga6caf4937712d2a1d39ab1fd1482f61a3">MEDstructElementInfo</a>(mfid, it+1, elementname, geotypes+it, &amp;elementdim,</div>
@@ -2199,7 +2199,7 @@ $(function() {
 </div><!-- fragment --><p>Il est &eacute;galement possible de d&eacute;finir des champs aux points d'int&eacute;gration des &eacute;l&eacute;ments de structure. Dans ce cas l&agrave;, l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence est d&eacute;j&agrave; d&eacute;crit &agrave; la d&eacute;finition de l'&eacute;l&eacute;ment de structure. Les coordonn&eacute;es des points d'int&eacute;gration y sont relatives. Il est possible d'indiquer l'utilisation d'un maillage support d&eacute;finissant une section du mod&egrave;le d'&eacute;l&eacute;ment de structure. Ce maillage support est alors utilis&eacute; comme section de l'&eacute;l&eacute;ment de structure &agrave; chaque point d'int&eacute;gration. Auquel cas un champ utilisant cette localisation d&eacute;finira autant de valeur par &eacute;l&eacute;ment qu'il y a de maille dans le maillage section de chaque point d'int&eacute;gration comme montrent les deux cas d'utilisation suivants.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -2229,15 +2229,15 @@ $(function() {
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> <a class="code" href="a03310_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid=0,mfid=0,sfid=0;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> spacedim = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> spacedim = 3;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;COMPUT_MESH&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
 <div class="line">  <span class="comment">/*                                      1234567890123456123456*/</span>   </div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMP            &quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;CELSIUS         &quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype=<a class="code" href="a02300_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nbeam = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nbeam = 1;</div>
 <div class="line">  <span class="keywordtype">char</span> structelementname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1];</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> tempvalue[3*1*4] = { 1.1, 2.2, 3.3, 4.4, </div>
 <div class="line">                                       5.5, 6.6, 7.7, 8.8, </div>
@@ -2252,19 +2252,19 @@ $(function() {
 <div class="line">                                            0.0,0.0,4.5};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> weight[4] = {1.0/4, 1.0/4, 1.0/4, 1.0/4};</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> beamsectionname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;BEAM_SECTION_MESH&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nipoint = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nipoint = 3;</div>
 <div class="line">  <span class="keywordtype">char</span> interpname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;geometrical transformation&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nvariable=2;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> maxdegree=1;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nmaxcoefficient=3;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>         ncoefficient1_1 = 3;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>   <span class="keyword">const</span> power1_1[]         = {0,0,1,0,0,1};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nvariable=2;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> maxdegree=1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmaxcoefficient=3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_1 = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_1[]         = {0,0,1,0,0,1};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_1[]   = {1,-1,-1};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>         ncoefficient1_2 = 1;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>   <span class="keyword">const</span> power1_2[]         = {1,0};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_2 = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_2[]         = {1,0};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_2[]   = {1};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>         ncoefficient1_3 = 1;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>   <span class="keyword">const</span> power1_3[]         = {0,1};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_3 = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_3[]         = {0,1};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_3[]   = {1};</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
@@ -2397,7 +2397,7 @@ $(function() {
 <div class="line"> </div>
 </div><!-- fragment --><div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -2441,25 +2441,25 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> *componentunit = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> dtunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> csit, numit, numdt, it;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> csit, numit, numdt, it;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes=NULL, geotype;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nmodels;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nprofile, pit, profilesize;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmodels;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nprofile, pit, profilesize;</div>
 <div class="line">  <span class="keywordtype">char</span> profilename[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nintegrationpoint;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nintegrationpoint;</div>
 <div class="line">  <span class="keywordtype">char</span> localizationname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">int</span> k;</div>
 <div class="line">  <span class="keywordtype">char</span> elementname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">char</span> supportmeshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entitype;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> elementdim;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nnode,ncell;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> elementdim;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nnode,ncell;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geocelltype;</div>
 <div class="line">  <a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> anyprofile=0;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nconstatt, *nvaratt=NULL;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nconstatt, *nvaratt=NULL;</div>
 <div class="line">  <a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> coordinatechangement;</div>
 <div class="line">  <a class="code" href="a02300_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> geotransformation;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
@@ -2536,7 +2536,7 @@ $(function() {
 <div class="line">      <span class="keywordflow">return</span> -1;</div>
 <div class="line">    }</div>
 <div class="line">    geotypes = (<a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>)*nmodels);</div>
-<div class="line">    nvaratt = (<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>)*nmodels);</div>
+<div class="line">    nvaratt = (<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*nmodels);</div>
 <div class="line">    </div>
 <div class="line">    <span class="keywordflow">for</span> (it=0; it&lt;nmodels; it++) {</div>
 <div class="line">      <span class="keywordflow">if</span> (<a class="code" href="a02321_ga6caf4937712d2a1d39ab1fd1482f61a3.html#ga6caf4937712d2a1d39ab1fd1482f61a3">MEDstructElementInfo</a>(mfid, it+1, elementname, geotypes+it, &amp;elementdim,</div>
@@ -2651,7 +2651,7 @@ $(function() {
 <p>L'exemple suivant montre un cas d'utilisation en parall&egrave;le en &eacute;criture et lecture de champs de r&eacute;sultats.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -2737,14 +2737,14 @@ $(function() {
 <div class="line">  MPI_Comm comm;</div>
 <div class="line">  <span class="keywordtype">int</span>      mpi_size;</div>
 <div class="line">  <span class="keywordtype">int</span>      mpi_rank;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>  nentitiesfiltered;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *filterarray;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>  nentitiesfiltered;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *filterarray;</div>
 <div class="line">} <a class="code" href="a02931.html">COM_info</a>;</div>
 <div class="line"> </div>
 <div class="line"> </div>
 <div class="line"> </div>
 <div class="line"><a class="code" href="a02300_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a01022_a82ffe860a77620850697b19f9efa6964.html#a82ffe860a77620850697b19f9efa6964">generateFieldFile</a>( <span class="keyword">const</span> <a class="code" href="a02300_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nentities, <span class="keyword">const</span> <a class="code" href="a02300_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nvaluesperentity, <span class="keyword">const</span> <a class="code" href="a02300_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nconstituentpervalue,</div>
-<div class="line">                           <span class="keyword">const</span> <a class="code" href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> constituentmode,<a class="code" href="a01043_a0840a3697d10d765b337ab481cd77c75.html#a0840a3697d10d765b337ab481cd77c75">GetBlocksOfEntitiesType</a> getBlockOfEntities, <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nbblocksperproc,</div>
+<div class="line">                           <span class="keyword">const</span> <a class="code" href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> constituentmode,<a class="code" href="a01043_a0840a3697d10d765b337ab481cd77c75.html#a0840a3697d10d765b337ab481cd77c75">GetBlocksOfEntitiesType</a> getBlockOfEntities, <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nbblocksperproc,</div>
 <div class="line">                           <a class="code" href="a01031_a5b9bda3997e43cc099fcdaaba5d688ac.html#a5b9bda3997e43cc099fcdaaba5d688ac">GenerateDataType</a> generateDatas,</div>
 <div class="line">                           <span class="keyword">const</span> <a class="code" href="a02300_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a> storagemode, <span class="keyword">const</span> <a class="code" href="a02300_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> profilearraysize,  <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> fieldnameprefix,  <a class="code" href="a02931.html">COM_info</a> * <span class="keyword">const</span> cominfo ) {</div>
 <div class="line"> </div>
@@ -2752,13 +2752,13 @@ $(function() {
 <div class="line">    <a class="code" href="a02300_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>      _ret=-1;</div>
 <div class="line">    <span class="keywordtype">char</span>         _filename   [255]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">    <span class="keywordtype">char</span>         _meshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;Empty mesh&quot;</span>;</div>
-<div class="line">    <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>      _meshdim=3;</div>
+<div class="line">    <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>      _meshdim=3;</div>
 <div class="line">    <span class="keywordtype">char</span>         _meshcomponentname[3*<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;x               y               z               &quot;</span>;</div>
 <div class="line">    <span class="keywordtype">char</span>         _meshcomponentunit[3*<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;cm              cm              cm              &quot;</span>;</div>
 <div class="line">    <span class="keywordtype">char</span>         _fieldname  [<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">    <span class="keywordtype">char</span>         *componentname,*componentunit;</div>
 <div class="line">    <span class="keywordtype">char</span>         _profilename[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<a class="code" href="a02300_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>;</div>
-<div class="line">    <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>       *_profilearray=0;</div>
+<div class="line">    <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>       *_profilearray=0;</div>
 <div class="line">    <span class="keywordtype">int</span>          _i=0,_j=0,_k=0, _lastusedrank=0;</div>
 <div class="line">    <a class="code" href="a02300_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>     _blocksize=0,_lastblocksize=0,_count=0,_stride=0,_start=0,_index=0;</div>
 <div class="line">    <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>    *_arrayvalues;</div>
@@ -2776,11 +2776,11 @@ $(function() {
 <div class="line">    <span class="keywordtype">char</span>         *_MED_STORAGE_MODE_MSG[3]={<span class="stringliteral">&quot;MED_NO_STMODE&quot;</span>,<span class="stringliteral">&quot;MED_GLOBAL_STMODE&quot;</span>, <span class="stringliteral">&quot;MED_COMPACT_STMODE&quot;</span>};</div>
 <div class="line"> </div>
 <div class="line">    <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>     _geotype       = <a class="code" href="a02300_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>;</div>
-<div class="line">    <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>               _geodim        = _geotype/100;</div>
-<div class="line">    <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>               _geonnodes     = _geotype%100;</div>
+<div class="line">    <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>               _geodim        = _geotype/100;</div>
+<div class="line">    <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>               _geonnodes     = _geotype%100;</div>
 <div class="line">    <span class="keywordtype">char</span>       _ipointname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1];</div>
 <div class="line">    <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>* _ipointrefcoo = 0;</div>
-<div class="line">    <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>    _ipoint       = nvaluesperentity;</div>
+<div class="line">    <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    _ipoint       = nvaluesperentity;</div>
 <div class="line">    <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>* _ipointcoo    = 0;</div>
 <div class="line">    <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>* _ipointwg     = 0;</div>
 <div class="line"> </div>
@@ -2844,7 +2844,7 @@ $(function() {
 <div class="line"> </div>
 <div class="line">      strcpy(_profilename,_fieldname);strcat(_profilename,<span class="stringliteral">&quot;_profile&quot;</span>);</div>
 <div class="line"> </div>
-<div class="line">      _profilearray = (<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*) calloc(profilearraysize,<span class="keyword">sizeof</span>(<a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>));</div>
+<div class="line">      _profilearray = (<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) calloc(profilearraysize,<span class="keyword">sizeof</span>(<a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>));</div>
 <div class="line"> </div>
 <div class="line">      <span class="keywordflow">for</span> (_i=0; _i &lt; profilearraysize; ++_i) _profilearray[_i]=_i;</div>
 <div class="line">      <span class="keywordflow">if</span> ( <a class="code" href="a02320_gaf7ec6ed01898dcfe98556f399ed044d1.html#gaf7ec6ed01898dcfe98556f399ed044d1">MEDprofileWr</a>(_fid,_profilename,profilearraysize,_profilearray) &lt; 0) {</div>
@@ -2895,7 +2895,7 @@ $(function() {
 <div class="line">      <a class="code" href="a02306_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Reading field...&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line"> </div>
-<div class="line">      <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>    _nentitiesarrayvalues=0;</div>
+<div class="line">      <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    _nentitiesarrayvalues=0;</div>
 <div class="line">      <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>  *_filteredarrayvalues=NULL;</div>
 <div class="line">      <a class="code" href="a02939.html">med_filter</a> filter2=<a class="code" href="a02300_a12fb4e45273e33fdbad01821ca0d3ea8.html#a12fb4e45273e33fdbad01821ca0d3ea8">MED_FILTER_INIT</a>;</div>
 <div class="line">      <span class="keywordtype">int</span>        _ind=0;</div>
@@ -3112,7 +3112,7 @@ $(function() {
 <div class="line">  <a class="code" href="a02300_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a> _storagemode = <a class="code" href="a02300_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8da15a2a29e37e912bca05ed6f60170767c">MED_UNDEF_STMODE</a>;</div>
 <div class="line">  <span class="comment">/*Pour que les 4 fichiers générés soient identiques, on désactive l&#39;utilisation des profils</span></div>
 <div class="line"><span class="comment">    qui n&#39;est pas utilisable en mode GLOBAL+// */</span></div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>          _profilearraysize=0;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>          _profilearraysize=0;</div>
 <div class="line">  <span class="comment">/* med_int       _profilearraysize=_nentities/2; */</span></div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">for</span> (_switchmode = <a class="code" href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a> ; _switchmode &lt;= <a class="code" href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da5c7f85d1c271fe5dbaf9e9f1d3211fea">MED_NO_INTERLACE</a>; ++_switchmode) {</div>
@@ -3221,6 +3221,7 @@ $(function() {
 <div class="ttc" id="aa01313_a2a30a97f3fd5a2961e657aeb19cccfb1_html_a2a30a97f3fd5a2961e657aeb19cccfb1"><div class="ttname"><a href="a01313_a2a30a97f3fd5a2961e657aeb19cccfb1.html#a2a30a97f3fd5a2961e657aeb19cccfb1">MED_ERR_FILTER</a></div><div class="ttdeci">#define MED_ERR_FILTER</div><div class="ttdef"><b>Definition:</b> <a href="a01313_source.html#l00093">med_err.h:93</a></div></div>
 <div class="ttc" id="aa02300_adcd0322de9fec3b5e199ffeda3f44c85_html_adcd0322de9fec3b5e199ffeda3f44c85ab53f10a6b700d1087d7a50710fe29f00"><div class="ttname"><a href="a02300_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85ab53f10a6b700d1087d7a50710fe29f00">MED_ACC_RDWR</a></div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00121">med.h:121</a></div></div>
 <div class="ttc" id="aa02318_ga45758103360dacf7b8a6c53ebfa4d7e5_html_ga45758103360dacf7b8a6c53ebfa4d7e5"><div class="ttname"><a href="a02318_ga45758103360dacf7b8a6c53ebfa4d7e5.html#ga45758103360dacf7b8a6c53ebfa4d7e5">MEDmeshnEntity</a></div><div class="ttdeci">MEDC_EXPORT med_int MEDmeshnEntity(const med_idt fid, const char *const meshname, const med_int numdt, const med_int numit, const med_entity_type entitype, const med_geometry_type geotype, const med_data_type datatype, const med_connectivity_mode cmode, med_bool *const changement, med_bool *const transformation)</div><div class="ttdoc">Cette routine permet de lire le nombre d'entités dans un maillage pour une étape de calcul donnée.</div><div class="ttdef"><b>Definition:</b> <a href="a01769_source.html#l00044">MEDmeshnEntity.c:44</a></div></div>
+<div class="ttc" id="aa02300_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00342">med.h:342</a></div></div>
 <div class="ttc" id="aa02042_a54c2e34174a890046d0a204fa1a918a8_html_a54c2e34174a890046d0a204fa1a918a8"><div class="ttname"><a href="a02042_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a></div><div class="ttdeci">med_geometry_type MED_GET_CELL_GEOMETRY_TYPE[MED_N_CELL_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a02042_source.html#l00055">MEDiterators.c:55</a></div></div>
 <div class="ttc" id="aa02300_a5615eeaf85e0b3f40b74bdd24178f2cd_html_a5615eeaf85e0b3f40b74bdd24178f2cd"><div class="ttname"><a href="a02300_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cd">med_field_type</a></div><div class="ttdeci">med_field_type</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00165">med.h:165</a></div></div>
 <div class="ttc" id="aa02042_a80fceccb749c149ed5226f53596182e2_html_a80fceccb749c149ed5226f53596182e2"><div class="ttname"><a href="a02042_a80fceccb749c149ed5226f53596182e2.html#a80fceccb749c149ed5226f53596182e2">MED_GET_NODE_GEOMETRY_TYPENAME</a></div><div class="ttdeci">const char * MED_GET_NODE_GEOMETRY_TYPENAME[MED_N_NODE_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a02042_source.html#l00162">MEDiterators.c:162</a></div></div>
@@ -3272,7 +3273,6 @@ $(function() {
 <div class="ttc" id="aa02300_abd42d91233c317ca8eb9b592e4502053_html_abd42d91233c317ca8eb9b592e4502053"><div class="ttname"><a href="a02300_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a></div><div class="ttdeci">#define MED_N_CELL_FIXED_GEO</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00239">med.h:239</a></div></div>
 <div class="ttc" id="aa02311_gabe6258ebc74592af81c9b51379b7b7af_html_gabe6258ebc74592af81c9b51379b7b7af"><div class="ttname"><a href="a02311_gabe6258ebc74592af81c9b51379b7b7af.html#gabe6258ebc74592af81c9b51379b7b7af">MEDfieldnComponent</a></div><div class="ttdeci">MEDC_EXPORT med_int MEDfieldnComponent(const med_idt fid, const int ind)</div><div class="ttdoc">Cette fonction lit le nombre de composantes d'un champ.</div><div class="ttdef"><b>Definition:</b> <a href="a01496_source.html#l00034">MEDfieldnComponent.c:34</a></div></div>
 <div class="ttc" id="aa02311_ga0d8be6c1b6b24ff150a5adcb58831d93_html_ga0d8be6c1b6b24ff150a5adcb58831d93"><div class="ttname"><a href="a02311_ga0d8be6c1b6b24ff150a5adcb58831d93.html#ga0d8be6c1b6b24ff150a5adcb58831d93">MEDnField</a></div><div class="ttdeci">MEDC_EXPORT med_int MEDnField(const med_idt fid)</div><div class="ttdoc">Cette fonction permet de lire le nombre de champs dans un fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a01850_source.html#l00035">MEDnField.c:35</a></div></div>
-<div class="ttc" id="aa02300_ab6d6c3b347a7440e306f23a81871c103_html_ab6d6c3b347a7440e306f23a81871c103"><div class="ttname"><a href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a></div><div class="ttdeci">long med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00342">med.h:342</a></div></div>
 <div class="ttc" id="aa02306_a1490910810b7b26086f3df4911027426_html_a1490910810b7b26086f3df4911027426"><div class="ttname"><a href="a02306_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a></div><div class="ttdeci">#define EXIT_IF(expression, message, arg)</div><div class="ttdef"><b>Definition:</b> <a href="a02306_source.html#l00343">med_utils.h:343</a></div></div>
 <div class="ttc" id="aa02300_a0d451e4036adbb12b14cb16d7db0c37d_html_a0d451e4036adbb12b14cb16d7db0c37d"><div class="ttname"><a href="a02300_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a></div><div class="ttdeci">med_switch_mode</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00096">med.h:96</a></div></div>
 <div class="ttc" id="aa01034_a388c7cc13e2d139b5518828c5979b041_html_a388c7cc13e2d139b5518828c5979b041"><div class="ttname"><a href="a01034_a388c7cc13e2d139b5518828c5979b041.html#a388c7cc13e2d139b5518828c5979b041">generateFilterArray</a></div><div class="ttdeci">med_err generateFilterArray(const med_size nentities, const med_size nvaluesperentity, const med_size nconstituentpervalue, const med_size profilearraysize, const med_int *const profilearray, med_int *const nentitiesfiltered, med_int **filterarray)</div><div class="ttdef"><b>Definition:</b> <a href="a01034_source.html#l00030">generateFilterArray.c:30</a></div></div>
@@ -3328,7 +3328,7 @@ $(function() {
 <div class="ttc" id="aa01313_a8767f86ed60bd189b0e714b775846f24_html_a8767f86ed60bd189b0e714b775846f24"><div class="ttname"><a href="a01313_a8767f86ed60bd189b0e714b775846f24.html#a8767f86ed60bd189b0e714b775846f24">MED_ERR_MESH</a></div><div class="ttdeci">#define MED_ERR_MESH</div><div class="ttdef"><b>Definition:</b> <a href="a01313_source.html#l00083">med_err.h:83</a></div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mercredi 7 Mai 2025 12:34:36 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Mardi 13 Mai 2025 09:51:26 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

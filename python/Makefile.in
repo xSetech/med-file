@@ -160,6 +160,11 @@ am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
 	$(top_srcdir)/config/ax_prog_fc_mpi.m4 \
 	$(top_srcdir)/config/ax_python_devel.m4 \
 	$(top_srcdir)/config/ax_swig_python.m4 \
+	$(top_srcdir)/config/libtool.m4 \
+	$(top_srcdir)/config/ltoptions.m4 \
+	$(top_srcdir)/config/ltsugar.m4 \
+	$(top_srcdir)/config/ltversion.m4 \
+	$(top_srcdir)/config/lt~obsolete.m4 \
 	$(top_srcdir)/config/med_check_f77.m4 \
 	$(top_srcdir)/config/med_check_f90.m4 \
 	$(top_srcdir)/config/med_check_hdf5.m4 \
@@ -763,7 +768,7 @@ AM_FFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include @MED_FFLAGS@
 AM_FCFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include @MED_FCFLAGS@
 AM_LDFLAGS = @HDF5_LDFLAGS@
 #-relativeimport -py3
-#-debug-module 4 -debug-tmsearch -debug-tmused
+#AX_SWIG_PYTHON_OPT += -debug-module 4 -debug-tmsearch -debug-tmused
 swigdir = $(includedir)/swig
 BUILT_SOURCES = swig_runtime.h
 pkgpyexec_PYTHON = $(am__append_2)
@@ -791,14 +796,17 @@ DISTCLEANFILES = ./medlink_int.py ./medenumtest_int.py \
 	./medfilter_long_wrap.cc ./medequivalence_long.py \
 	./medfield_long.py ./medprofile_long.py \
 	./medlocalization_long.py ./medlibrary_long_wrap.cc \
-	./medlongerp_long.py ./medlocalization_long_wrap.cc \
+	./medinterp_long.py ./medlocalization_long_wrap.cc \
 	./medequivalence_long_wrap.cc ./medlink_long_wrap.cc \
 	./medenumtest_long_wrap.cc ./medfamily_long_wrap.cc \
 	./medsubdomain_long.py ./medmesh_long_wrap.cc \
-	./medlongerp_long_wrap.cc ./medfield_long_wrap.cc \
+	./medinterp_long_wrap.cc ./medfield_long_wrap.cc \
 	./medparameter_long.py ./medfile_long.py ./medenum_long.py \
 	./medenum_long_wrap.cc ./medprofile_long_wrap.cc \
-	./medfilter_long.py $(local_depfiles)
+	./medfilter_long.py ./medstructelement_int.py \
+	./medstructelement_int_wrap.cc ./medstructelement_long.py \
+	./medstructelement_long_wrap.cc ./swig_runtime.h \
+	$(local_depfiles)
 #DISTCLEANFILES          = $(BUILT_SOURCES) $(pkgpyexec_PYTHON)
 EXTRA_DIST = pyiterators_881.i med_881.i med_common.i \
 	med_array_typemap.i med_bool_typemap.i med_char_typemap.i \

@@ -54,7 +54,7 @@ $(function() {
 <p>Le cas d'utilisation suivant permet de cr&eacute;er un champ Temp&eacute;rature &agrave; une composante. Les r&eacute;sultats de ce champ portent sur les noeuds et les &eacute;l&eacute;ments du maillage. A noter que le maillage se trouvant dans un fichier diff&eacute;rent de celui du champ, il est possible d'indiquer le nom et le chemin d'acc&egrave;s au fichier contenant le maillage en cr&eacute;ant un lien avec la routine <a class="el" href="a02316_ga08d1c8b15fbab77a11c6b59a0c600c4e.html#ga08d1c8b15fbab77a11c6b59a0c600c4e">MEDlinkWr</a> / <a class="el" href="a02331_gae59398cfad0c204510a33b8e31634103.html#gae59398cfad0c204510a33b8e31634103">mlnliw</a>. Le lien porte alors le nom du maillage.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -84,18 +84,18 @@ $(function() {
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;2D unstructured mesh&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE_FIELD&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;C&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> verticesvalues[15] = {  0.,   100., 200.,  300.,  400.,</div>
 <div class="line">                                          500.,   600., 700.,  800.,  900,</div>
 <div class="line">                                          1000., 1100, 1200., 1300., 1500. };</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nnodes = 15;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nnodes = 15;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> tria3values[8] = {1000., 2000., 3000., 4000.,</div>
 <div class="line">                                    5000., 6000., 7000., 8000.};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ntria3 = 8;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ntria3 = 8;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values[4] = {10000., 20000., 30000., 4000.};</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nquad4 = 4;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nquad4 = 4;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">/* file creation */</span></div>
@@ -165,7 +165,7 @@ $(function() {
 <p>Le cas d'utilisation suivant montre comment lire les donn&eacute;es du champ &eacute;crites dans le cas d'utilisation pr&eacute;c&eacute;dent. </p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -203,8 +203,8 @@ $(function() {
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *verticesvalues = NULL;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *tria3values = NULL;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *quad4values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 1;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">/* open MED file with READ ONLY access mode */</span></div>
@@ -302,7 +302,7 @@ $(function() {
 <p>Une fois les informations g&eacute;n&eacute;rales du champ connues, il est n&eacute;cessaire pour chaque type d'entit&eacute; pr&eacute;sent dans le maillage de conna&icirc;tre le nombre de valeurs &agrave; lire avec la routine <a class="el" href="a02311_gad56d2c61cf0a4c55bc9834f5c2d9875e.html#gad56d2c61cf0a4c55bc9834f5c2d9875e">MEDfieldnValue</a> / <a class="el" href="a02326_gae0eb1552519338d85b361ec9986fe251.html#gae0eb1552519338d85b361ec9986fe251">mfdnva</a>. Le nombre de valeurs ainsi obtenu, permet de calculer la z&ocirc;ne m&eacute;moire &agrave; allouer en vue de lire ces donn&eacute;es (&agrave; savoir le nombre de valeurs * nombre de composantes du champ). Enfin la routine <a class="el" href="a02311_ga3222b711fa5f6660f0fb3edff1ac9b29.html#ga3222b711fa5f6660f0fb3edff1ac9b29">MEDfieldValueRd</a> / <a class="el" href="a02326_ga5f2227db9b1ee0243833f8a975a38c69.html#ga5f2227db9b1ee0243833f8a975a38c69">mfdrvr</a> <a class="el" href="a02326_ga168215596ff157c9b2cc0f62c6ed7bef.html#ga168215596ff157c9b2cc0f62c6ed7bef">mfdivr</a> permet de lire les valeurs associ&eacute;es &agrave; un type d'entit&eacute; donn&eacute;. Pour les mailles et le cas &eacute;ch&eacute;ant les faces et les ar&ecirc;tes, il est possible d'it&eacute;rer sur le nombre de type g&eacute;om&eacute;trique pr&eacute;-d&eacute;fini dans le mod&egrave;le. Par exemple pour les mailles, cette valeur est fix&eacute;e par le param&egrave;tre constant <a class="el" href="a02300_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a>.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -345,8 +345,8 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> *componentunit = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> dtunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes = <a class="code" href="a02042_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>;</div>
 <div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
@@ -461,7 +461,7 @@ $(function() {
 <p>Il est possible de r&eacute;f&eacute;rencer l'&eacute;tape d'&eacute;volution d'un maillage &agrave; laquelle l'&eacute;tape de calcul correspond le cas &eacute;ch&eacute;ant avec la routine <a class="el" href="a02311_gaa6b2b7e1c83a26d9cd4efa6f32a3d969.html#gaa6b2b7e1c83a26d9cd4efa6f32a3d969">MEDfieldComputingStepMeshWr</a> / <a class="el" href="a02326_ga8aae13d5501c214872fb2f8b3a9a415d.html#ga8aae13d5501c214872fb2f8b3a9a415d">mfdcmw</a>. Par d&eacute;faut les valeurs du champ se rapportent au maillage initial (MED_NO_DT, MED_NO_IT).</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -492,11 +492,11 @@ $(function() {
 <div class="line">  <a class="code" href="a02300_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;2D unstructured mesh&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE_FIELD&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE&quot;</span>;</div>
 <div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;C&quot;</span>;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ntria3 = 8;</div>
-<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nquad4 = 4;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ntria3 = 8;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nquad4 = 4;</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> tria3values_step1[8] = {1000., 2000., 3000., 4000.,</div>
 <div class="line">                                          5000., 6000., 7000., 8000.};</div>
 <div class="line">  <span class="keyword">const</span> <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values_step1[4] = {10000., 20000., 30000., 4000.};</div>
@@ -585,7 +585,7 @@ $(function() {
 <p>A la lecture, le nombre de s&eacute;quence de calcul du champ peut est r&eacute;cup&eacute;r&eacute; par les routines <a class="el" href="a02311_ga948789fb749c61a9bb7908e7d3b286c7.html#ga948789fb749c61a9bb7908e7d3b286c7">MEDfieldInfoByName</a> / <a class="el" href="a02326_ga11db28928630976b11d0eeb2ef07cd8e.html#ga11db28928630976b11d0eeb2ef07cd8e">mfdfin</a> et <a class="el" href="a02311_gaf2169b6d6505a28d7ee5f8599d2fb25e.html#gaf2169b6d6505a28d7ee5f8599d2fb25e">MEDfieldInfo</a> / <a class="el" href="a02326_ga4bb0475575242cb96e98d79025f5da0a.html#ga4bb0475575242cb96e98d79025f5da0a">mfdfdi</a>. Il s'agit ensuite d'it&eacute;rer sur ce nombre de s&eacute;quence afin de lire les valeurs portant sur les entit&eacute;s du maillage. La routine <a class="el" href="a02311_ga35a5786318fd1b47c163f18813c8cf9b.html#ga35a5786318fd1b47c163f18813c8cf9b">MEDfieldComputingStepMeshInfo</a> / <a class="el" href="a02326_ga0e7d42e97dbd3e0b017971852794ffaf.html#ga0e7d42e97dbd3e0b017971852794ffaf">mfdcmi</a> permet de r&eacute;cup&eacute;rer les informations relatives &agrave; la s&eacute;quence de calcul (pas de temps et num&eacute;ro d'ordre), ainsi que l'&eacute;tape d'&eacute;volution du maillage correspondante. La routine <a class="el" href="a02311_ga5b0031d3002518f1b2e134ff8c03dbc5.html#ga5b0031d3002518f1b2e134ff8c03dbc5">MEDfieldComputingStepInfo</a> / <a class="el" href="a02326_gabce51182563ff7413b33299fad77875b.html#gabce51182563ff7413b33299fad77875b">mfdcsi</a> permet de r&eacute;cup&eacute;rer les informations relatives &agrave; la s&eacute;quence de calcul sans se pr&eacute;occuper du maillage dans le cas d'un maillage non &eacute;volutif. </p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -620,9 +620,9 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> componentunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <span class="keywordtype">char</span> dtunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent = 1;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> csit, numit, numdt, meshnumit, meshnumdt, it;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> csit, numit, numdt, meshnumit, meshnumdt, it;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes = <a class="code" href="a02042_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>;</div>
@@ -702,7 +702,7 @@ $(function() {
 </div><!-- fragment --><p>Le cas d'utilisation suivant fournit une approche g&eacute;n&eacute;rique pour lire les valeurs portant sur les mailles du maillage pour toutes les s&eacute;quences de calcul de tous les champs d'un fichier MED.</p>
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2023  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -744,9 +744,9 @@ $(function() {
 <div class="line">  <span class="keywordtype">char</span> *componentunit = NULL;</div>
 <div class="line">  <span class="keywordtype">char</span> dtunit[<a class="code" href="a02300_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep, nvalues;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomponent;</div>
-<div class="line">  <a class="code" href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> csit, numit, numdt, meshnumit, meshnumdt, it;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent;</div>
+<div class="line">  <a class="code" href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> csit, numit, numdt, meshnumit, meshnumdt, it;</div>
 <div class="line">  <a class="code" href="a02300_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype;</div>
 <div class="line">  <a class="code" href="a02300_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes = <a class="code" href="a02042_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>;</div>
@@ -863,6 +863,7 @@ $(function() {
 <div class="ttc" id="aa02311_ga8f73c6eb1a1b85f5e1e8bc1823c01ab9_html_ga8f73c6eb1a1b85f5e1e8bc1823c01ab9"><div class="ttname"><a href="a02311_ga8f73c6eb1a1b85f5e1e8bc1823c01ab9.html#ga8f73c6eb1a1b85f5e1e8bc1823c01ab9">MEDfieldCr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfieldCr(const med_idt fid, const char *const fieldname, const med_field_type fieldtype, const med_int ncomponent, const char *const componentname, const char *const componentunit, const char *const dtunit, const char *const meshname)</div><div class="ttdoc">Cette fonction crée un champ dans un fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a01475_source.html#l00044">MEDfieldCr.c:44</a></div></div>
 <div class="ttc" id="aa02312_ga9376a1654b7bf099c3f8941074c5fdfb_html_ga9376a1654b7bf099c3f8941074c5fdfb"><div class="ttname"><a href="a02312_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a></div><div class="ttdeci">MEDC_EXPORT med_idt MEDfileOpen(const char *const filename, const med_access_mode accessmode)</div><div class="ttdoc">Ouverture d'un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01574_source.html#l00042">MEDfileOpen.c:42</a></div></div>
 <div class="ttc" id="aa02311_ga3222b711fa5f6660f0fb3edff1ac9b29_html_ga3222b711fa5f6660f0fb3edff1ac9b29"><div class="ttname"><a href="a02311_ga3222b711fa5f6660f0fb3edff1ac9b29.html#ga3222b711fa5f6660f0fb3edff1ac9b29">MEDfieldValueRd</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfieldValueRd(const med_idt fid, const char *const fieldname, const med_int numdt, const med_int numit, const med_entity_type entitype, const med_geometry_type geotype, const med_switch_mode switchmode, const med_int componentselect, unsigned char *const value)</div><div class="ttdoc">Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une ...</div><div class="ttdef"><b>Definition:</b> <a href="a01529_source.html#l00044">MEDfieldValueRd.c:44</a></div></div>
+<div class="ttc" id="aa02300_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02300_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00342">med.h:342</a></div></div>
 <div class="ttc" id="aa02042_a54c2e34174a890046d0a204fa1a918a8_html_a54c2e34174a890046d0a204fa1a918a8"><div class="ttname"><a href="a02042_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a></div><div class="ttdeci">med_geometry_type MED_GET_CELL_GEOMETRY_TYPE[MED_N_CELL_FIXED_GEO+2]</div><div class="ttdef"><b>Definition:</b> <a href="a02042_source.html#l00055">MEDiterators.c:55</a></div></div>
 <div class="ttc" id="aa02300_a5615eeaf85e0b3f40b74bdd24178f2cd_html_a5615eeaf85e0b3f40b74bdd24178f2cd"><div class="ttname"><a href="a02300_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cd">med_field_type</a></div><div class="ttdeci">med_field_type</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00165">med.h:165</a></div></div>
 <div class="ttc" id="aa02300_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67"><div class="ttname"><a href="a02300_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a></div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00143">med.h:143</a></div></div>
@@ -878,7 +879,6 @@ $(function() {
 <div class="ttc" id="aa02300_abd42d91233c317ca8eb9b592e4502053_html_abd42d91233c317ca8eb9b592e4502053"><div class="ttname"><a href="a02300_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a></div><div class="ttdeci">#define MED_N_CELL_FIXED_GEO</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00239">med.h:239</a></div></div>
 <div class="ttc" id="aa02311_gabe6258ebc74592af81c9b51379b7b7af_html_gabe6258ebc74592af81c9b51379b7b7af"><div class="ttname"><a href="a02311_gabe6258ebc74592af81c9b51379b7b7af.html#gabe6258ebc74592af81c9b51379b7b7af">MEDfieldnComponent</a></div><div class="ttdeci">MEDC_EXPORT med_int MEDfieldnComponent(const med_idt fid, const int ind)</div><div class="ttdoc">Cette fonction lit le nombre de composantes d'un champ.</div><div class="ttdef"><b>Definition:</b> <a href="a01496_source.html#l00034">MEDfieldnComponent.c:34</a></div></div>
 <div class="ttc" id="aa02311_ga0d8be6c1b6b24ff150a5adcb58831d93_html_ga0d8be6c1b6b24ff150a5adcb58831d93"><div class="ttname"><a href="a02311_ga0d8be6c1b6b24ff150a5adcb58831d93.html#ga0d8be6c1b6b24ff150a5adcb58831d93">MEDnField</a></div><div class="ttdeci">MEDC_EXPORT med_int MEDnField(const med_idt fid)</div><div class="ttdoc">Cette fonction permet de lire le nombre de champs dans un fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a01850_source.html#l00035">MEDnField.c:35</a></div></div>
-<div class="ttc" id="aa02300_ab6d6c3b347a7440e306f23a81871c103_html_ab6d6c3b347a7440e306f23a81871c103"><div class="ttname"><a href="a02300_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a></div><div class="ttdeci">long med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00342">med.h:342</a></div></div>
 <div class="ttc" id="aa02311_gaa6b2b7e1c83a26d9cd4efa6f32a3d969_html_gaa6b2b7e1c83a26d9cd4efa6f32a3d969"><div class="ttname"><a href="a02311_gaa6b2b7e1c83a26d9cd4efa6f32a3d969.html#gaa6b2b7e1c83a26d9cd4efa6f32a3d969">MEDfieldComputingStepMeshWr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfieldComputingStepMeshWr(const med_idt fid, const char *const fieldname, const med_int numdt, const med_int numit, const med_int meshnumdt, const med_int meshnumit)</div><div class="ttdoc">Cette fonction permet de définir l'étape de calcul ( meshnumdit , meshnumit ) à utiliser pour le mail...</div><div class="ttdef"><b>Definition:</b> <a href="a01472_source.html#l00036">MEDfieldComputingStepMeshWr.c:36</a></div></div>
 <div class="ttc" id="aa02311_gaf525ac6dbe9b3f81a129c0f0866f5313_html_gaf525ac6dbe9b3f81a129c0f0866f5313"><div class="ttname"><a href="a02311_gaf525ac6dbe9b3f81a129c0f0866f5313.html#gaf525ac6dbe9b3f81a129c0f0866f5313">MEDfieldValueWr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfieldValueWr(const med_idt fid, const char *const fieldname, const med_int numdt, const med_int numit, const med_float dt, const med_entity_type entitype, const med_geometry_type geotype, const med_switch_mode switchmode, const med_int componentselect, const med_int nentity, const unsigned char *const value)</div><div class="ttdoc">Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une...</div><div class="ttdef"><b>Definition:</b> <a href="a01538_source.html#l00044">MEDfieldValueWr.c:44</a></div></div>
 <div class="ttc" id="aa02300_a0ae989cbbfeecbb5296b3ceba8dab886_html_a0ae989cbbfeecbb5296b3ceba8dab886"><div class="ttname"><a href="a02300_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a></div><div class="ttdeci">#define MED_NAME_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00081">med.h:81</a></div></div>
@@ -895,7 +895,7 @@ $(function() {
 <div class="ttc" id="aa02300_a5615eeaf85e0b3f40b74bdd24178f2cd_html_a5615eeaf85e0b3f40b74bdd24178f2cdad44e111629f7a5811626b87c8b42b3ea"><div class="ttname"><a href="a02300_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cdad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a></div><div class="ttdef"><b>Definition:</b> <a href="a02300_source.html#l00166">med.h:166</a></div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mercredi 7 Mai 2025 12:34:36 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Mardi 13 Mai 2025 09:51:26 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>
