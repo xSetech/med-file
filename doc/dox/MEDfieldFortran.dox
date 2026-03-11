@@ -12,6 +12,10 @@
    \param cret \error
    \see MEDfieldCr
    \details \MEDfieldCrDetails
+   
+   \remarks
+   \MEDfieldCrRem
+
 */
 
 

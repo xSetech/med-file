@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -110,7 +110,7 @@
      endif
 
      if (cret .eq. 0) then
-        call mfrcre(fid,nnoe,1,sdim,2,MED_FULL_INTERLACE,MED_GLOBAL_PFLMODE, &
+        call mfrcre(fid,nnoe,1,sdim,2,MED_FULL_INTERLACE,MED_GLOBAL_STMODE, &
                     MED_NO_PROFILE,MED_UNDEF_SIZE,flta,flt(1),cret)
      endif
      if (cret.ne.0) then

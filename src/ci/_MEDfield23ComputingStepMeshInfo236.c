@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -36,9 +36,9 @@ _MEDfield23ComputingStepMeshInfo236(int dummy,...)
   med_idt   _datagroup1=0,_meshgid=0,_linkgid=0;
   char      _datagroupname1[2*MED_MAX_PARA+1]         ="";
   char      _ent_geo       [2*MED_TAILLE_NOM_ENTITE+2]="";
-  char      _path          [(MED_TAILLE_CHA+MED_TAILLE_NOM+1)+
-			    (2*MED_TAILLE_NOM_ENTITE+1)+1+(2*MED_MAX_PARA)+1]=MED_CHA;
-  char     _meshpath [MED_TAILLE_MAA+MED_TAILLE_NOM+1]=MED_MAA;
+  char      _path          [(MED_FIELD_GRP_SIZE+MED_TAILLE_NOM+1)+
+			    (2*MED_TAILLE_NOM_ENTITE+1)+1+(2*MED_MAX_PARA)+1]=MED_FIELD_GRP;
+  char     _meshpath [MED_MESH_GRP_SIZE+MED_TAILLE_NOM+1]=MED_MESH_GRP;
   char     _linkpath [MED_TAILLE_LIENS+MED_TAILLE_NOM+1]=MED_LIENS;
   med_size _ncpst=0;
   med_bool _checkmultiplemesh=MED_TRUE, _multiplemesh       =MED_FALSE;

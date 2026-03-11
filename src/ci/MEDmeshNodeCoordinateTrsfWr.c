@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -48,7 +48,7 @@ med_err MEDmeshNodeCoordinateTrsfWr(const med_idt               fid,
   med_err         _ret         = -1;
   med_idt         _meshid      = 0,_datagroup1=0,_dataset_coo=0;
   med_int         _intmeshtype = 0;
-  char            _meshpath   [MED_TAILLE_SUP_MAA+MED_NAME_SIZE+1]="";
+  char            _meshpath   [MED_MESH_SUPPORT_GRP_SIZE+MED_NAME_SIZE+1]="";
   char            _dataset_cooname[MED_TAILLE_NOM_ENTITE+1+3+1]=MED_NOM_NOE"/"MED_NOM_COO;
   med_bool        _isasupportmesh=MED_FALSE,_isasoftlink=MED_FALSE;
 
@@ -77,7 +77,7 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
       MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_PARAMETER,"");
       SSCRUTE(meshname);goto ERROR;
   } else
-    if ( (_datagroup1 =_MEDmeshAssociatedGroupCr(fid, MED_MAA,
+    if ( (_datagroup1 =_MEDmeshAssociatedGroupCr(fid, MED_MESH_GRP,
 						 meshname, numdt, numit, dt, MED_FALSE,
 						 "." ) ) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDmeshAssociatedGroupCr");
@@ -108,7 +108,7 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
 			     MED_NODE,
 			     MED_NONE,
 			     MED_NO_CMODE,
-			     MED_UNDEF_PFLMODE,
+			     MED_UNDEF_STMODE,
 			     MED_NO_PROFILE,
 			     MED_NO_INTERLACE,
 			     MED_ALL_CONSTITUENT,

@@ -2,50 +2,74 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Guide de référence du module fortran MEDfile</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.9.1"/>
+<title>MED fichier: Guide de référence du module fortran MEDfamily</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<!-- Généré par Doxygen 1.6.1 -->
-<div class="navigation" id="top">
-  <div class="tabs">
-    <ul>
-      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
-      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
-      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
-    </ul>
-  </div>
-</div>
-<div class="contents">
-<h1>Guide de référence du module fortran MEDfile</h1><table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a> (fid, name, access, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Ouverture d'un fichier MED.  <a href="#ga68bd28216f39b6aac3f3cdeb58ca0343"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_ga459a0e25f47c45aaac1c76b7f708f6b6.html#ga459a0e25f47c45aaac1c76b7f708f6b6">mfinam</a> (fid, name, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Renvoi le nom de fichier MED à partir d'un med_idt.  <a href="#ga459a0e25f47c45aaac1c76b7f708f6b6"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gaab9e58b6b49150462f67ae10c0d1443a.html#gaab9e58b6b49150462f67ae10c0d1443a">mpfope</a> (fid, name, access, com, info, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Ouverture d'un fichier MED pour une utilisation parallèle.  <a href="#gaab9e58b6b49150462f67ae10c0d1443a"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a> (fid, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Fermeture d'un fichier MED.  <a href="#gabaf92f77da8cad332344587fca32c410"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gab78133f6c93fe7753df1825b03e71a0c.html#gab78133f6c93fe7753df1825b03e71a0c">mficow</a> (fid, cmt, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Ecriture d'un descripteur dans un fichier MED.  <a href="#gab78133f6c93fe7753df1825b03e71a0c"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gab26d974190257fbd793fe0ea03b7efe0.html#gab26d974190257fbd793fe0ea03b7efe0">mficor</a> (fid, cmt, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Lecture d'un descripteur dans un fichier MED.  <a href="#gab26d974190257fbd793fe0ea03b7efe0"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_ga52a5889f86eb89357c467bcf14259cc9.html#ga52a5889f86eb89357c467bcf14259cc9">mfinvr</a> (fid, major, minor, rel, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier.  <a href="#ga52a5889f86eb89357c467bcf14259cc9"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_ga27a2052435f1d113a3b6a12233796f58.html#ga27a2052435f1d113a3b6a12233796f58">mfisvr</a> (fid, version, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier (renvoyé sous la forme d'une chaîne de caractères).  <a href="#ga27a2052435f1d113a3b6a12233796f58"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gafe8966708bfc658ffa1b8b83550624c1.html#gafe8966708bfc658ffa1b8b83550624c1">mficom</a> (fname, hdfok, medok, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Vérification de la compatibilité d'un fichier avec HDF et MED.  <a href="#gafe8966708bfc658ffa1b8b83550624c1"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_ga4110ef3056468b90d52f86c2866d5e0b.html#ga4110ef3056468b90d52f86c2866d5e0b">mfiomn</a> (fid, fname, class, mid, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de monter dans le fichier courant un type de données (exemples les maillages, les champs) d'un autre fichier MED.  <a href="#ga4110ef3056468b90d52f86c2866d5e0b"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_ga19946219dd1ba0c71df93f89b3457084.html#ga19946219dd1ba0c71df93f89b3457084">mfioun</a> (fid, mid, class, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Une fois le démontage effectué, les données précédemment montées ne sont plus accessibles.  <a href="#ga19946219dd1ba0c71df93f89b3457084"></a><br/></td></tr>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:07:07 2016 pour MED fichier par&nbsp;
-<a href="http://www.doxygen.org/index.html">
-<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.9.1 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Documentation&#160;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&#160;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&#160;de&#160;référence</span></a></li>
+    </ul>
+  </div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions</a>  </div>
+  <div class="headertitle">
+<div class="title">Guide de référence du module fortran MEDfamily</div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:gafbaf17c3b2fa18a5ff7ec5fdc1d6ee34"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gafbaf17c3b2fa18a5ff7ec5fdc1d6ee34.html#gafbaf17c3b2fa18a5ff7ec5fdc1d6ee34">mfacre</a> (fid, name, fname, fnum, ngro, gname, cret)</td></tr>
+<tr class="memdesc:gafbaf17c3b2fa18a5ff7ec5fdc1d6ee34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet la création d'une famille portant sur les entités d'un maillage.  <a href="a01058_gafbaf17c3b2fa18a5ff7ec5fdc1d6ee34.html#gafbaf17c3b2fa18a5ff7ec5fdc1d6ee34">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gafbaf17c3b2fa18a5ff7ec5fdc1d6ee34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab8d1b1fc4257ee62083b128ca4df7bd1"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gab8d1b1fc4257ee62083b128ca4df7bd1.html#gab8d1b1fc4257ee62083b128ca4df7bd1">mfanfa</a> (fid, maa, n, cret)</td></tr>
+<tr class="memdesc:gab8d1b1fc4257ee62083b128ca4df7bd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire le nombre de famille dans un maillage.  <a href="a01058_gab8d1b1fc4257ee62083b128ca4df7bd1.html#gab8d1b1fc4257ee62083b128ca4df7bd1">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gab8d1b1fc4257ee62083b128ca4df7bd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga09c4f588738e444b7e6dc9dc87600ba1"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_ga09c4f588738e444b7e6dc9dc87600ba1.html#ga09c4f588738e444b7e6dc9dc87600ba1">mfanfg</a> (fid, maa, it, n, cret)</td></tr>
+<tr class="memdesc:ga09c4f588738e444b7e6dc9dc87600ba1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire le nombre de groupe dans une famille.  <a href="a01058_ga09c4f588738e444b7e6dc9dc87600ba1.html#ga09c4f588738e444b7e6dc9dc87600ba1">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga09c4f588738e444b7e6dc9dc87600ba1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae6d2361bbb451753111f2c67e9cc6816"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gae6d2361bbb451753111f2c67e9cc6816.html#gae6d2361bbb451753111f2c67e9cc6816">mfafai</a> (fid, maa, ind, fam, num, gro, cret)</td></tr>
+<tr class="memdesc:gae6d2361bbb451753111f2c67e9cc6816"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à une famille d'un maillage.  <a href="a01058_gae6d2361bbb451753111f2c67e9cc6816.html#gae6d2361bbb451753111f2c67e9cc6816">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gae6d2361bbb451753111f2c67e9cc6816"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac9a74229ba054a10a40bfe7edc0bdd59"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_gac9a74229ba054a10a40bfe7edc0bdd59.html#gac9a74229ba054a10a40bfe7edc0bdd59">mfaona</a> (fid, maa, it, n, cret)</td></tr>
+<tr class="memdesc:gac9a74229ba054a10a40bfe7edc0bdd59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire le nombre d'attribut dans une famille dans un maillage créé avec MED 2.2 ou 2.3.  <a href="a01058_gac9a74229ba054a10a40bfe7edc0bdd59.html#gac9a74229ba054a10a40bfe7edc0bdd59">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gac9a74229ba054a10a40bfe7edc0bdd59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga410695b8c3f71bba0e227bdbbb3b3e5a"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01058_ga410695b8c3f71bba0e227bdbbb3b3e5a.html#ga410695b8c3f71bba0e227bdbbb3b3e5a">mfaofi</a> (fid, maa, it, fam, attnum, attval, attdes, num, gro, cret)</td></tr>
+<tr class="memdesc:ga410695b8c3f71bba0e227bdbbb3b3e5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à une famille d'un maillage créé avec MED 2.3 ou MED 2.2, -i.e. pouvant comporter une liste d'attributs en plus de la liste de groupes.  <a href="a01058_ga410695b8c3f71bba0e227bdbbb3b3e5a.html#ga410695b8c3f71bba0e227bdbbb3b3e5a">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga410695b8c3f71bba0e227bdbbb3b3e5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Mardi 31 Octobre 2017 17:15:31 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.9.1
+</small></address>
 </body>
 </html>

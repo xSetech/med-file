@@ -1,7 +1,7 @@
 /* -*- mode:C; coding:utf-8 -*- */
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -20,10 +20,20 @@
 #define MED_H
 
 #include <hdf5.h>
+#ifdef HAVE_STDINT_H
+#include <stdint.h>   // Use the C99 official header
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/* This is the minimum hdf version med must have  */
+#define HDF_VERSION_REF @HDF_VERSION_REF@
+#define HDF_VERSION_MAJOR_REF @HDF_VERSION_MAJOR_REF@
+#define HDF_VERSION_MINOR_REF @HDF_VERSION_MINOR_REF@
+#define HDF_VERSION_RELEASE_REF @HDF_VERSION_RELEASE_REF@
+#define HDF_VERSION_NUM_REF (HDF_VERSION_MAJOR_REF * 10000 + HDF_VERSION_MINOR_REF * 100  + HDF_VERSION_RELEASE_REF )
 
 #define HDF5_VERSION (H5_VERS_MAJOR * 10000 + H5_VERS_MINOR * 100  + H5_VERS_RELEASE )
 
@@ -36,17 +46,18 @@ extern "C" {
 
 /*Le symbole H5F_LIBVER_18 n'existe pas dans hdf5-1.8.4 (uniquement à partir de la version 1.8.6)
   Pour rester dans le modèle interne hdf introduit en 1.8 quelque soit les futurs modèles internes hdf
-  on impose le modèle 1.8 et non le LATEST.
+  on impose le modèle 1.8 et non le LATEST (cf _MEDfileCreate).
   La valeur utilisée est celle définie dans les  version >= 1.8.6 (cf H5Fpublic.h) */
 #ifndef H5F_LIBVER_18
 /** \internal*/
 #define H5F_LIBVER_18 1
 #endif
 
+/*En anglais*/
 #define MED_MAJOR_NUM @MED_NUM_MAJEUR@
 #define MED_MINOR_NUM @MED_NUM_MINEUR@
 #define MED_RELEASE_NUM @MED_NUM_RELEASE@
-
+/*En franglais*/
 #define MED_NUM_MAJEUR @MED_NUM_MAJEUR@
 #define MED_NUM_MINEUR @MED_NUM_MINEUR@
 #define MED_NUM_RELEASE @MED_NUM_RELEASE@
@@ -60,8 +71,7 @@ extern "C" {
 #define MED_NULL       (void *) NULL
 #define MED_MAX_PARA        20
 
-/** Longueurs des chaînes de caractères stockées dans
-    les fichier */
+/** Longueurs des chaînes de caractères stockées dans les fichiers */
 #define MED_COMMENT_SIZE 200
 #define MED_IDENT_SIZE 8
 #define MED_NAME_SIZE 64
@@ -104,8 +114,8 @@ typedef enum { MED_UNDEF_STMODE,  /**< Mode de stockage en mémoire non initiali
    \details Permet de choisir le mode d'ouverture d'un fichier MED.
 */
 typedef enum {MED_ACC_RDONLY, /**<Ouverture en lecture seule*/
-              MED_ACC_RDWR,   /**<Ouverture en lecture/ecriture, si un élément existe il est écrasé*/
-              MED_ACC_RDEXT,  /**<Ouverture en lecture/ecriture, si un élément existe une erreur est générée*/
+              MED_ACC_RDWR,   /**<Ouverture en lecture/ecriture. L'écriture d'un élément existant écrase l'élément.*/
+              MED_ACC_RDEXT,  /**<Ouverture en lecture/ecriture. L'écriture d'un élément existant génère une erreur.*/
               MED_ACC_CREAT,  /**<Créer le fichier s'il n'existe pas, l'écrase sinon*/
               MED_ACC_UNDEF   /**<Variable globale interne initialisée au mode d'ouverture*/ 
              } med_access_mode;
@@ -139,14 +149,21 @@ typedef enum {MED_COORDINATE, MED_CONNECTIVITY, MED_NAME, MED_NUMBER,  MED_FAMIL
 
 /* 2.3v3.0 ok*/
 /** \internal*/
-typedef enum {MED_INTERNAL_FLOAT64=6, MED_INTERNAL_INT32=24,MED_INTERNAL_INT64=26,
-	 MED_INTERNAL_INT=28, MED_INTERNAL_NAME=30, MED_INTERNAL_SNAME=32,
-	 MED_INTERNAL_LNAME=34, MED_INTERNAL_IDENT=38, MED_INTERNAL_CHAR=40, MED_INTERNAL_UNDEF=0 } med_internal_type; /**< \internal */
+typedef enum {MED_INTERNAL_FLOAT32=4, MED_INTERNAL_FLOAT64=6,
+	      MED_INTERNAL_INT32=24 , MED_INTERNAL_INT64=26, MED_INTERNAL_INT=28,
+	      MED_INTERNAL_NAME=30  , MED_INTERNAL_SNAME=32,
+	      MED_INTERNAL_LNAME=34 , MED_INTERNAL_IDENT=38,
+	      MED_INTERNAL_CHAR=40  , MED_INTERNAL_UNDEF =0 } med_internal_type; /**< \internal */
 
 /*TODO: Réécrire les routines _MEDatt avec med_internal_type au lieu de med_field_type */
 
-typedef enum {MED_FLOAT64=MED_INTERNAL_FLOAT64, MED_INT32=MED_INTERNAL_INT32, 
-	      MED_INT64=MED_INTERNAL_INT64, MED_INT=MED_INTERNAL_INT }  med_field_type; 
+  typedef enum {MED_DOUBLE=MED_INTERNAL_FLOAT64,  /**<Type réel 64bits */
+		MED_FLOAT64=MED_INTERNAL_FLOAT64, /**<Type réel 64bits */
+		MED_FLOAT32=MED_INTERNAL_FLOAT32, /**<Type réel 32bits */
+		MED_INT32=MED_INTERNAL_INT32,     /**<Type entier 32bits */
+		MED_INT64=MED_INTERNAL_INT64,     /**<Type entier 64bits */
+		MED_INT=MED_INTERNAL_INT          /**<Type entier med_int dépendant de l'option de configuration --med-int */
+                                        }  med_field_type; 
 
 typedef enum {MED_ATT_FLOAT64=MED_INTERNAL_FLOAT64,
 	      MED_ATT_INT=MED_INTERNAL_INT,
@@ -171,6 +188,8 @@ typedef enum {MED_MESH, MED_FIELD, MED_LIBRARY, MED_FILE,
 
 typedef int med_geometry_type;
 
+/* Mailles dont la géométrie à une connectivité fixe*/
+
 #define MED_POINT1 001
 
 #define MED_SEG2 102
@@ -191,13 +210,16 @@ typedef int med_geometry_type;
 #define MED_OCTA12 312
 #define MED_PYRA13 313
 #define MED_PENTA15 315
+#define MED_PENTA18 318
 #define MED_HEXA20 320
 #define MED_HEXA27 327
 
+/* Mailles dont la géométrie à une connectivité variable*/
 #define MED_POLYGON 400
 #define MED_POLYGON2 420
 #define MED_POLYHEDRON 500
 
+/* Mailles dont la géométrie est dynamique (découverte du modèle dans le fichier) */
 #define MED_STRUCT_GEO_INTERNAL 600
 #define MED_STRUCT_GEO_SUP_INTERNAL 700
 
@@ -208,9 +230,9 @@ typedef int med_geometry_type;
 #define MED_ALL_GEOTYPE -1
 #define MED_GEO_ALL MED_ALL_GEOTYPE
 
-#define MED_N_CELL_GEO            24 /**< Nombre de types géométriques de mailles */
-#define MED_N_CELL_FIXED_GEO      23 /**< Nombre de types géométriques statiques de mailles */
-#define MED_N_CELL_GEO_FIXED_CON  20 /**< Nombre de types géométriques statiques de mailles à connectivité fixe */
+#define MED_N_CELL_GEO            25 /**< Nombre de types géométriques de mailles */
+#define MED_N_CELL_FIXED_GEO      24 /**< Nombre de types géométriques statiques de mailles */
+#define MED_N_CELL_GEO_FIXED_CON  21 /**< Nombre de types géométriques statiques de mailles à connectivité fixe */
 
 #define MED_N_FACE_GEO               8
 #define MED_N_FACE_FIXED_GEO         8
@@ -225,7 +247,7 @@ typedef int med_geometry_type;
 #define MED_N_NODE_GEO_FIXED_CON     1
 
 /*2.3v3.0 ok*/
-  typedef enum {MED_NODAL, MED_DESCENDING, MED_UNDEF_CONNECTIVITY_MODE=-1, MED_NO_CMODE=-1} med_connectivity_mode; 
+typedef enum {MED_NODAL, MED_DESCENDING, MED_UNDEF_CONNECTIVITY_MODE=-1, MED_NO_CMODE=-1} med_connectivity_mode; 
 
 /*2.3v3.0 ok*/
 typedef enum {MED_CARTESIAN, MED_CYLINDRICAL, MED_SPHERICAL, MED_UNDEF_AXIS_TYPE=-1} med_axis_type;
@@ -297,10 +319,17 @@ typedef herr_t         med_err;   /**< \internal */
 
 /* types elementaires */
 
-typedef double         med_float;
+typedef double         med_float; 
+typedef double         med_float64; 
+typedef double         med_double;
+typedef float          med_float32;
+
 /*La ligne suivante est déterminée à l'étape de configuration*/
 typedef @LONG_OR_INT@  med_int; /**< La taille du med_int est paramétrable à l'étape de configuration de med fichier. */
+typedef @MED_INT32@  med_int32;     /**< L'entier med de taille fixe 32bits. */
+typedef @MED_INT64@  med_int64; /**< L'entier med  de taille fixe 64bits. */
 
+#define INIT2X( x ) x, x,
 #define INIT4X( x ) x, x, x, x
 #define INIT10X( x ) x, x, x, x, x, x, x, x, x, x
 #define MED_MAX_FILTER_SPACES 4100
@@ -362,6 +391,19 @@ typedef struct {
 } med_memfile ;
 
 #define MED_MEMFILE_INIT {NULL, 0, 1, NULL, 0, 0, NULL, 0, 0, MED_ACC_RDONLY}
+
+/** \internal */
+#define AFF_MEMFILE \
+XSCRUTE(memfile->app_image_ptr);\
+ISCRUTE_long(memfile->app_image_size);\
+ISCRUTE_int(memfile->ref_count);\
+XSCRUTE(memfile->fapl_image_ptr);\
+ISCRUTE_long(memfile->fapl_image_size);\
+ISCRUTE_int(memfile->fapl_ref_count);\
+XSCRUTE(memfile->vfd_image_ptr);\
+ISCRUTE_long(memfile->vfd_image_size);\
+ISCRUTE_int(memfile->vfd_ref_count);\
+ISCRUTE_int(memfile->flags);
 
 
 #include "med_proto.h"

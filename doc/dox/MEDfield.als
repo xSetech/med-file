@@ -7,9 +7,9 @@
 "dt=Date du pas de temps si le numéro de pas de temps est différent de #MED_NO_DT." \
 "fieldtype=Type numérique des composantes du champ." \
 "ncomponent=Nombre de composantes." \
-"componentname=Nom des composantes du champ. Les noms des composantes sont définis dans une chaîne de \a nbcomponent * #MED_SNAME_SIZE caractères." \
+"componentname=Nom des composantes du champ. Les noms des composantes sont définis dans une chaîne de \a ncomponent * #MED_SNAME_SIZE caractères." \
 "ind=Itérateur. L'itérateur commence à 1." \
-"componentunit=Unité des composantes du champ. Les noms des unités des composantes sont définis dans une chaîne de \a nbcomponent * #MED_SNAME_SIZE caractères." \
+"componentunit=Unité des composantes du champ. Les noms des unités des composantes sont définis dans une chaîne de \a ncomponent * #MED_SNAME_SIZE caractères." \
 "dtunit=Unité des dates des séquences de calcul du champ. Elle est définie dans une chaîne de taille #MED_SNAME_SIZE ." \
 "localmesh=Indicateur de localisation du maillage : #MED_TRUE si le maillage est dans le même fichier que le champ, #MED_FALSE si le maillage est dans un autre fichier." \
 "ncstp=Nombre de séquences de calcul dans le champ." \
@@ -49,11 +49,72 @@ associé au champ résultat à l'étape de calcul ( \a numdit , \a numit )." \
 "MEDfieldCrBrief=Cette fonction crée un champ dans un fichier." \
 "MEDfieldCrDetails=\MEDfieldCrBrief  Un champ est composé d'une ou plusieurs composantes scalaires. A chaque composante est associé un nom et une unité. Le type des valeurs des composantes peut être au choix (\ref med_field_type) : \
 \li #MED_FLOAT64 : flottant 64 bits, \
+\li #MED_FLOAT32 : flottant 32 bits, \
 \li #MED_INT32 : entier 32 bits, \
 \li #MED_INT64 : entier 64 bits.\
+\li #MED_INT   : entier #MED_INT32 ou #MED_INT64 selon la configuration du #med_int.\
 \n\
 " \
+"MEDfieldCrRem=\
 \
+     <b>Depuis la 3.3.0</b> en plus des types #MED_FLOAT64, #MED_INT32 et #MED_INT64, les types #MED_FLOAT32 et #MED_INT sont autorisés. \
+     Aux types med_int et #med_float64 utilisés en C sont ajoutés les types #med_float32, #med_int32 et #med_int64 \
+     (si la plateforme possède des entiers 64bits testé à la configuration). \
+<ul>									\
+<li>   A l'écriture :							\
+       <ul>								\
+      <li>si #med_int = int  les champs #MED_INT32 sont toujours  stockés              en 32bits  (utiliser #med_int32 ou #med_int   ) \
+      <li>si #med_int = int  les champs #MED_INT64 sont désormais autorisés et stockés en 64bits  (utiliser #med_int64              ) \
+      <li>si #med_int = int  les champs #MED_INT   sont désormais acceptés  et stockés en 32bits  (utiliser #med_int   ou #med_int32 ) \
+      <li>si #med_int = long les champs #MED_INT32 sont désormais stockés              en 32bits  (utiliser #med_int32) \
+      <li>si #med_int = long les champs #MED_INT64 sont toujours  autorisés et stockés en 64bits  (utiliser #med_int64 ou #med_int ) \
+      <li>si #med_int = long les champs #MED_INT   sont désormais acceptés  et stockés en 64bits  (utiliser #med_int ou #med_int64 ) \
+       </ul>								\
+									\
+<li>   A la lecture :							\
+       <ul>								\
+      <li>si #med_int = int  les champs #MED_INT32 sont toujours    lus                en 32bits                 (utiliser #med_int32 ou #med_int) \
+      <li>si #med_int = int  les champs #MED_INT64 sont acceptés et lus                en 64bits sans conversion (utiliser #med_int64) \
+      <li>si #med_int = int  les champs #MED_INT   sont acceptés et lus                en 32bits avec conversion si necessaire (0 si > maxint32 , utiliser #med_int ou #med_int32) \
+      <li>si #med_int = long les champs #MED_INT32 sont toujours    lus                en 32bits sans conversion (utiliser #med_int32) \
+      <li>si #med_int = long les champs #MED_INT64 sont toujours    lus                en 64bits sans conversion (utiliser #med_int64 ou #med_int) \
+      <li>si #med_int = long les champs #MED_INT   sont acceptés et lus                en 64bits avec conversion  si necessaire (utiliser #med_int ou #med_int64) \
+       </ul>								\
+</ul>									\
+<br>									\
+   Sur un Unix 32 bits sur architecture 64bits, il est possible d'utiliser des #MED_INT64, l'étape de configuration vérifie l'existence ou définie le type C int64_t. \
+   A lecture d'un fichier < 3.3.0 avec une bibliothèque >= 3.3.0 configurée avec #med_int = long : \
+   <ul>									\
+     <li>Si le fichier lu contient un champ #MED_INT32, les bibliothèques < 3.3.0 relisaient en se basant sur la taille 64 bits des med_int. \
+         Les tableaux étaient donc alloués en fonction de la taille du med_int, ceci n'est plus le cas pour les champs #MED_INT32 ou #MED_INT64. \
+   </ul>								\
+   En Fortran pour les champs MED_INT64 utiliser le type integer*8 et pour les champs MED_INT32 utiliser le type integer*4. \
+ <br>									\
+ <br>									\
+  <b>Avant la 3.3.0</b> seuls les types : #MED_FLOAT64, #MED_INT32 et #MED_INT64 étaient autorisés dans MEDfieldCr et seuls les types #med_int et #med_float64 pouvaient être utilisés en C. \
+     La configuration du #med_int était prédominante sur le choix du type de champ pour définir la taille du stockage à utiliser. \
+     Il faut garder à l'esprit que les étapes d'écriture et de lecture ne se font pas forcément avec la même configuration de #med_int.	\
+ <ul>									\
+ <li>  A l'écriture :							\
+      <ul>								\
+      <li>si #med_int = int  les champs #MED_INT32 sont stockés   en 32bits \
+      <li>si #med_int = int  les champs #MED_INT64 sont interdits	\
+      <li>si #med_int = long les champs #MED_INT32 sont stockés   en 64bits \
+      <li>si #med_int = long les champs #MED_INT64 sont stockés   en 64bits \
+      </ul>								\
+									\
+<li>   A la lecture :							\
+       <ul>								\
+      <li>si #med_int = int  les champs #MED_INT32 sont lus       en 32bits avec conversion 64->32 s'il avait été stocké en 64bits (configuration écriture #med_int = long) \
+      <li>si #med_int = int  les champs #MED_INT64 ne pouvaient pas être lu (pour prevenir la perte d'information) \
+      <li>si #med_int = long les champs #MED_INT32 sont lus       en 64bits avec conversion 32->64 s'il avait été stocké en 32bits (configuration écriture #med_int = int) \
+      <li>si #med_int = long les champs #MED_INT64 sont lus       en 64bits \
+       </ul>								\
+</ul>									\
+									\
+									\
+									\
+" 									\
 "MEDfieldInfoBrief=Cette fonction permet de lire les informations concernant le champ d'indice \a ind ." \
 "MEDfieldInfoDetails=\MEDfieldInfoBrief Les informations lues sont : \
 \li Nom du champ, \
@@ -79,15 +140,19 @@ associé au champ résultat à l'étape de calcul ( \a numdit , \a numit )." \
 \
 "MEDfieldValueAdvancedRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et selon un filtre donnés." \
 "MEDfieldValueAdvancedRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et selon un filtre donnés. Cette fonction est une fonction dite avancée car le paramètre correspondant au filtre permet de sélectionner finement les données lues en mode séquentiel ou parallèle : avec ou sans profil, mode d'entrelacement, par blocs, etc. " \
+"MEDfieldValueAdvancedRdRem=\MEDfieldCrRem " \
 \
 "MEDfieldValueAdvancedWrBrief=Cette fonction permet d'écire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et selon un filtre donnés." \
 "MEDfieldValueAdvancedWrDetails=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et selon un filtre donnés. Cette fonction est une fonction dite avancée car le paramètre correspondant au filtre permet de sélectionner finement les données lues en mode séquentiel ou parallèle : avec ou sans profil, mode d'entrelacement, par blocs, etc. " \
+"MEDfieldValueAdvancedWrRem=\MEDfieldCrRem " \
 \
 "MEDfieldValueRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul donnée (pas de gestion de profil)." \
 "MEDfieldValueRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul donnée (pas de gestion de profil)." \
+"MEDfieldValueRdRem=\MEDfieldCrRem " \
 \
 "MEDfieldValueWrBrief=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul donnée (pas de gestion de profil)." \
 "MEDfieldValueWrDetails=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul donnée (pas de gestion de profil)." \
+"MEDfieldValueWrRem=\MEDfieldCrRem " \
 \
 "MEDfieldValueWithProfileRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et un profil donnés." \
 "MEDfieldValueWithProfileRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et un profil donnés. Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global." \

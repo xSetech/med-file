@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -72,7 +72,8 @@ void  _MEDdatasetNumEcrire232(int dummy,...) {
   med_size   stride[1],count[1],pcount[1],pflsize[1];
   med_size   datasetsize[1], countncmp=0;
   med_err    ret=-1;
-  int        i=0,j=0,index=0,type_hdf=0;
+  int        i=0,j=0,index=0;
+  med_idt    type_hdf=0;
   int        dim=0, firstdim=0, dimutil=0, lastdim=0 ;
   int        datasetsizeEqualTosizespace = 0;
   med_mode_acces MED_MODE_ACCES;

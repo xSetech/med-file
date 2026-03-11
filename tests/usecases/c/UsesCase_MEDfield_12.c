@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -157,7 +157,7 @@ int main (int argc, char **argv) {
 	for (pit=0; pit<nprofile; pit++) {
 	  
 	  if ((nvalues = MEDfieldnValueWithProfile(fid, fieldname, numdt, numit, MED_CELL, geotype,
-						   pit+1, MED_COMPACT_PFLMODE, profilename, &profilesize,
+						   pit+1, MED_COMPACT_STMODE, profilename, &profilesize,
 						   localizationname, &nintegrationpoint)) < 0) {
 	    MESSAGE("ERROR : read number of values with a profile ...");
 	    return -1;
@@ -169,7 +169,7 @@ int main (int argc, char **argv) {
 	      return -1;
 	    }
 	    if (MEDfieldValueWithProfileRd(fid, fieldname, numdt, numit, MED_CELL, geotype,
-					   MED_COMPACT_PFLMODE, profilename,
+					   MED_COMPACT_STMODE, profilename,
 					   MED_FULL_INTERLACE, MED_ALL_CONSTITUENT, 
 					   (unsigned char*) values) < 0) {
 	      MESSAGE("ERROR : read fields values for cells ..."); 

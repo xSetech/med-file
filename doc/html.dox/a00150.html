@@ -2,174 +2,247 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: usecases/c/UsesCase_MEDfield_6.c</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.9.1"/>
+<title>MED fichier: usecases/c/UsesCase_MEDfield_17.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<!-- Généré par Doxygen 1.6.1 -->
-<div class="navigation" id="top">
-  <div class="tabs">
-    <ul>
-      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
-      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
-      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.9.1 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Documentation&#160;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&#160;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&#160;de&#160;référence</span></a></li>
     </ul>
   </div>
-</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">usecases/c/UsesCase_MEDfield_17.c</div>  </div>
+</div><!--header-->
 <div class="contents">
-<h1>usecases/c/UsesCase_MEDfield_6.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
-<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
-<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
-<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
-<span class="comment"> *  (at your option) any later version.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
-<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<span class="comment"> *  GNU Lesser General Public License for more details.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
-<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<span class="comment"> */</span>
-
-<span class="comment">/* </span>
-<span class="comment"> * Field use case 6 : read a field (generic approach) with computing steps</span>
-<span class="comment"> */</span>
-
-<span class="preprocessor">#include &lt;med.h&gt;</span>
-<span class="preprocessor">#define MESGERR 1</span>
-<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
-
-<span class="preprocessor">#include &lt;string.h&gt;</span>
-
-<span class="preprocessor">#include &lt;med.h&gt;</span>
-<span class="preprocessor">#define MESGERR 1</span>
-<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
-
-<span class="preprocessor">#include &lt;string.h&gt;</span>
-
-<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00780_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {
-  <a name="a1"></a><a class="code" href="a00331_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
-  <a class="code" href="a00331_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> nfield, i, j;
-  <span class="keywordtype">char</span> meshname[<a name="a2"></a><a class="code" href="a00332_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <a class="code" href="a00332_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> localmesh;
-  <span class="keywordtype">char</span> fieldname[<a class="code" href="a00332_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <a class="code" href="a00332_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cd">med_field_type</a> fieldtype;
-  <span class="keywordtype">char</span> *componentname = NULL;
-  <span class="keywordtype">char</span> *componentunit = NULL;
-  <span class="keywordtype">char</span> dtunit[<a name="a3"></a><a class="code" href="a00332_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <a name="a4"></a><a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *values = NULL;
-  <a name="a5"></a><a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep, nvalues;
-  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent;
-  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> csit, numit, numdt, meshnumit, meshnumdt, it;
-  <a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;
-  <a name="a6"></a><a class="code" href="a00332_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype;
-  <a class="code" href="a00332_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes = <a name="a7"></a><a class="code" href="a00519_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>;
-  <span class="keywordtype">int</span> k;
-  <span class="keywordtype">int</span> ret=-1;
-
-  <span class="comment">/* open file */</span>
-  fid = <a name="a8"></a><a class="code" href="a01043_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;UsesCase_MEDfield_4.med&quot;</span>,<a name="a9"></a><a class="code" href="a00332_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>);
-  <span class="keywordflow">if</span> (fid &lt; 0) {
-    <a name="a10"></a><a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : open file ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-
-  <span class="comment">/*</span>
-<span class="comment">   * generic approach : how many fields in the file and identification</span>
-<span class="comment">   * of each field.</span>
-<span class="comment">   */</span>
-  <span class="keywordflow">if</span> ((nfield = <a name="a11"></a><a class="code" href="a01042_ga0d8be6c1b6b24ff150a5adcb58831d93.html#ga0d8be6c1b6b24ff150a5adcb58831d93" title="Cette fonction permet de lire le nombre de champs dans un fichier.">MEDnField</a>(fid)) &lt; 0) {
-    <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : How many fields in the file ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-
-  <span class="comment">/* </span>
-<span class="comment">   * read values for each field</span>
-<span class="comment">   */</span>
-  <span class="keywordflow">for</span> (i=0; i&lt;nfield; i++) {
-
-    <span class="keywordflow">if</span> ((ncomponent = <a name="a12"></a><a class="code" href="a01042_gabe6258ebc74592af81c9b51379b7b7af.html#gabe6258ebc74592af81c9b51379b7b7af" title="Cette fonction lit le nombre de composantes d&amp;#39;un champ.">MEDfieldnComponent</a>(fid,i+1)) &lt; 0) {
-      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : number of field component ...&quot;</span>);
-      <span class="keywordflow">goto</span> ERROR;
-    }
-
-    <span class="keywordflow">if</span> ((componentname = (<span class="keywordtype">char</span> *) malloc(ncomponent*<a class="code" href="a00332_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1)) == NULL) {
-      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
-      <span class="keywordflow">goto</span> ERROR;
-    }
-
-    <span class="keywordflow">if</span> ((componentunit = (<span class="keywordtype">char</span> *) malloc(ncomponent*<a class="code" href="a00332_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1)) == NULL) {
-      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
-      <span class="keywordflow">goto</span> ERROR;
-    }    
-
-    <span class="keywordflow">if</span> (<a name="a13"></a><a class="code" href="a01042_gaf2169b6d6505a28d7ee5f8599d2fb25e.html#gaf2169b6d6505a28d7ee5f8599d2fb25e" title="Cette fonction permet de lire les informations concernant le champ d&amp;#39;indice ind...">MEDfieldInfo</a>(fid, i+1, fieldname, meshname, &amp;localmesh, &amp;fieldtype,
-                     componentname, componentunit, dtunit, &amp;nstep) &lt; 0) {
-      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : Field info ...&quot;</span>);
-      free(componentname);
-      free(componentunit);
-      <span class="keywordflow">goto</span> ERROR;
-    }
-    free(componentname);
-    free(componentunit);
-
-    <span class="comment">/*</span>
-<span class="comment">     * Read field values for each computing step </span>
-<span class="comment">     */</span> 
-    <span class="keywordflow">for</span> (csit=0; csit&lt;nstep; csit++) {
-
-      <span class="keywordflow">if</span> (<a name="a14"></a><a class="code" href="a01042_ga35a5786318fd1b47c163f18813c8cf9b.html#ga35a5786318fd1b47c163f18813c8cf9b" title="Cette fonction permet de lire les informations caractérisant une séquence de calcul...">MEDfieldComputingStepMeshInfo</a>(fid, fieldname, csit+1, &amp;numdt, &amp;numit, &amp;dt, 
-                                        &amp;meshnumdt, &amp;meshnumit) &lt; 0) {
-        <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : Computing step info ...&quot;</span>);
-        <span class="keywordflow">goto</span> ERROR;
-      }
-
-      <span class="comment">/* </span>
-<span class="comment">       * ... In our case, we suppose that the field values are only defined on cells ... </span>
-<span class="comment">       */</span>
-      <span class="keywordflow">for</span> (it=1; it&lt;=<a name="a15"></a><a class="code" href="a00332_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a>; it++) {
-
-        geotype = geotypes[it];
-        <span class="keywordflow">if</span> ((nvalues = <a name="a16"></a><a class="code" href="a01042_gad56d2c61cf0a4c55bc9834f5c2d9875e.html#gad56d2c61cf0a4c55bc9834f5c2d9875e" title="Cette fonction permet de lire le nombre de valeurs dans un champ pour une séquence...">MEDfieldnValue</a>(fid, fieldname, numdt, numit, <a name="a17"></a><a class="code" href="a00332_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>, geotype)) &lt; 0) {
-          <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read number of values ...&quot;</span>);
-          <span class="keywordflow">goto</span> ERROR;
-        } 
-        <span class="keywordflow">if</span> (nvalues) {
-          <span class="keywordflow">if</span> ((values = (<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*nvalues*ncomponent)) == NULL) {
-            <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
-          <span class="keywordflow">goto</span> ERROR;
-          }
-          <span class="keywordflow">if</span> (<a name="a18"></a><a class="code" href="a01042_ga3222b711fa5f6660f0fb3edff1ac9b29.html#ga3222b711fa5f6660f0fb3edff1ac9b29" title="Cette fonction permet de lire les valeurs d&amp;#39;un champ définies sur des entités...">MEDfieldValueRd</a>(fid, fieldname, numdt, numit, <a class="code" href="a00332_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>, geotype,
-                              <a name="a19"></a><a class="code" href="a00331_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, <a name="a20"></a><a class="code" href="a00332_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>, (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*) values) &lt; 0) {
-            <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read fields values for cells ...&quot;</span>); 
-            free(values);
-            <span class="keywordflow">goto</span> ERROR; 
-          } 
-          free(values);
-        }
-
-      }
-    }
-  }
-
-  ret=0;
- ERROR:
-  
-  <span class="comment">/* close file */</span>
-  <span class="keywordflow">if</span> (<a name="a21"></a><a class="code" href="a01043_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid) &lt; 0) {
-    <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : close file ...&quot;</span>);             
-    ret=-1; 
-  } 
-  
-  <span class="keywordflow">return</span> ret;
-}
-</pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:07 2016 pour MED fichier par&nbsp;
-<a href="http://www.doxygen.org/index.html">
-<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+<div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
+<div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
+<div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
+<div class="line"><span class="comment"> *  (at your option) any later version.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  MED is distributed in the hope that it will be useful,</span></div>
+<div class="line"><span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
+<div class="line"><span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></div>
+<div class="line"><span class="comment"> *  GNU Lesser General Public License for more details.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span></div>
+<div class="line"><span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"></div>
+<div class="line"><span class="comment">/*</span></div>
+<div class="line"><span class="comment"> * Field use case 17 : write a field in a MED file with </span></div>
+<div class="line"><span class="comment"> *                     values defined on integration points</span></div>
+<div class="line"><span class="comment"> *                     on struct elements </span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00575.html">med.h</a>&gt;</span></div>
+<div class="line"><span class="preprocessor">#define MESGERR 1</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00589.html">med_utils.h</a>&gt;</span></div>
+<div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"><span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00850_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
+<div class="line">  <a class="code" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid=0,mfid=0,sfid=0;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> spacedim = 3;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a name="a1"></a><a class="code" href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;COMPUT_MESH&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
+<div class="line">  <span class="comment">/*                                      1234567890123456123456*/</span>   </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[<a name="a2"></a><a class="code" href="a00575_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMP            &quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[<a class="code" href="a00575_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;CELSIUS         &quot;</span>;</div>
+<div class="line">  <a class="code" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype=<a name="a3"></a><a class="code" href="a00575_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nbeam = 1;</div>
+<div class="line">  <span class="keywordtype">char</span> structelementname[<a class="code" href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1];</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> tempvalue[3*1*4] = { 1.1, 2.2, 3.3, 4.4, </div>
+<div class="line">                                       5.5, 6.6, 7.7, 8.8, </div>
+<div class="line">                                       9.9, 10.1,11.11, 12.12};</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> localization[<a class="code" href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;BEAM_INTEGRATION_POINTS&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> localization2[<a class="code" href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;BEAM_INTEGRATION_TRANSF&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> elementcoordinate[3*3] = { 0.0,0.0,0.0,</div>
+<div class="line">                                             0.0,0.0,0.0,</div>
+<div class="line">                                             0.0,0.0,0.0,};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> ipointcoordinate[3*3] = { 0.0,0.0,2.5,</div>
+<div class="line">                                            0.0,0.0,3.5,</div>
+<div class="line">                                            0.0,0.0,4.5};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> weight[4] = {1.0/4, 1.0/4, 1.0/4, 1.0/4};</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> beamsectionname[<a class="code" href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;BEAM_SECTION_MESH&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nipoint = 3;</div>
+<div class="line">  <span class="keywordtype">char</span> interpname[<a class="code" href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;geometrical transformation&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nvariable=2;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> maxdegree=1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmaxcoefficient=3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_1 = 3;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_1[]         = {0,0,1,0,0,1};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_1[]   = {1,-1,-1};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_2 = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_2[]         = {1,0};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_2[]   = {1};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>         ncoefficient1_3 = 1;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   <span class="keyword">const</span> power1_3[]         = {0,1};</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a00575_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> <span class="keyword">const</span> coefficient1_3[]   = {1};</div>
+<div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/* Open file to write the field */</span></div>
+<div class="line">  fid = <a name="a4"></a><a class="code" href="a01045_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a>(<span class="stringliteral">&quot;UsesCase_MEDfield_17.med&quot;</span>,<a name="a5"></a><a class="code" href="a00575_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a>);</div>
+<div class="line">  <span class="keywordflow">if</span> (fid &lt; 0) {</div>
+<div class="line">    <a name="a6"></a><a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file creation ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="keywordflow">if</span> (( mfid=<a name="a7"></a><a class="code" href="a01045_ga48b7eb3761d58928eb0e0b12d481e05a.html#ga48b7eb3761d58928eb0e0b12d481e05a">MEDfileObjectsMount</a>(fid,  <span class="stringliteral">&quot;UsesCase_MEDstructElement_1.med&quot;</span>,<a name="a8"></a><a class="code" href="a00575_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648aacc8c82fc9fded29cf134979f0379a06">MED_MESH_SUPPORT</a>)) &lt; 0 ) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file mounting ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="keywordflow">if</span> (( sfid=<a class="code" href="a01045_ga48b7eb3761d58928eb0e0b12d481e05a.html#ga48b7eb3761d58928eb0e0b12d481e05a">MEDfileObjectsMount</a>(fid,  <span class="stringliteral">&quot;UsesCase_MEDstructElement_1.med&quot;</span>,<a name="a9"></a><a class="code" href="a00575_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648a422c5a461a7ab3dba706091e79863ea1">MED_ELSTRUCT</a>)) &lt; 0 ) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file mounting ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/* Create mesh link */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a10"></a><a class="code" href="a01049_ga08d1c8b15fbab77a11c6b59a0c600c4e.html#ga08d1c8b15fbab77a11c6b59a0c600c4e">MEDlinkWr</a>(fid,meshname,<span class="stringliteral">&quot;./UsesCase_MEDstructElement_1.med&quot;</span>) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : create mesh link ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/*</span></div>
+<div class="line"><span class="comment">   * Read struct element geometric type</span></div>
+<div class="line"><span class="comment">   */</span></div>
+<div class="line">  strcpy(structelementname,<a name="a11"></a><a class="code" href="a00575_a738baa2a243efa4f2e957c2a75b616c1.html#a738baa2a243efa4f2e957c2a75b616c1">MED_BEAM_NAME</a>);</div>
+<div class="line">  geotype = <a name="a12"></a><a class="code" href="a01054_gaf49779dbddeb78a562de0f913d3d087c.html#gaf49779dbddeb78a562de0f913d3d087c">MEDstructElementGeotype</a>(fid,structelementname);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/* create a geometrical transformation fonction */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a13"></a><a class="code" href="a01047_ga0ce117ef792d8e10af325a57158bf58c.html#ga0ce117ef792d8e10af325a57158bf58c">MEDinterpCr</a>(fid, interpname, geotype, <a name="a14"></a><a class="code" href="a00575_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>, nvariable, maxdegree, nmaxcoefficient) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : interpolation family creation ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line">  <span class="comment">/* Basis functions creation */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a15"></a><a class="code" href="a01047_ga092f59b381b4374b4225e947ca64a31d.html#ga092f59b381b4374b4225e947ca64a31d">MEDinterpBaseFunctionWr</a>(fid,interpname,1,ncoefficient1_1,power1_1,coefficient1_1) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : first base function creation ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line">  </div>
+<div class="line">  <span class="keywordflow">if</span> (<a class="code" href="a01047_ga092f59b381b4374b4225e947ca64a31d.html#ga092f59b381b4374b4225e947ca64a31d">MEDinterpBaseFunctionWr</a>(fid,interpname,2,ncoefficient1_2,power1_2,coefficient1_2) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : second base function creation ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="keywordflow">if</span> (<a class="code" href="a01047_ga092f59b381b4374b4225e947ca64a31d.html#ga092f59b381b4374b4225e947ca64a31d">MEDinterpBaseFunctionWr</a>(fid,interpname,3,ncoefficient1_3,power1_3,coefficient1_3) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : third base function creation ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/* create the families of integration points </span></div>
+<div class="line"><span class="comment">     for the struct element */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a16"></a><a class="code" href="a01050_ga77e9d9cfe12058f20762fe61fbf14172.html#ga77e9d9cfe12058f20762fe61fbf14172">MEDlocalizationWr</a>(fid, localization, geotype, spacedim, </div>
+<div class="line">                        elementcoordinate, <a name="a17"></a><a class="code" href="a00575_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, </div>
+<div class="line">                        nipoint, ipointcoordinate, weight, </div>
+<div class="line">                        <a name="a18"></a><a class="code" href="a00575_a3e7915fabbbc5946451ebbb836ca0816.html#a3e7915fabbbc5946451ebbb836ca0816">MED_NO_INTERPOLATION</a>, beamsectionname) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : create famlily of integration points ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR; </div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="keywordflow">if</span> (<a class="code" href="a01050_ga77e9d9cfe12058f20762fe61fbf14172.html#ga77e9d9cfe12058f20762fe61fbf14172">MEDlocalizationWr</a>(fid, localization2, geotype, spacedim, </div>
+<div class="line">                        elementcoordinate, <a class="code" href="a00575_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, </div>
+<div class="line">                        nipoint, ipointcoordinate, weight, </div>
+<div class="line">                        interpname, beamsectionname) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : create famlily of integration points ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR; </div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/*</span></div>
+<div class="line"><span class="comment">   * Temperature  field creation for beam struct element :</span></div>
+<div class="line"><span class="comment">   * - 1 component, 3 integration points, 4 cells in the support mesh for each </span></div>
+<div class="line"><span class="comment">   *   the section of each integration point </span></div>
+<div class="line"><span class="comment">   * - mesh is the 3D computation mesh of UsesCase_MEDstructElement_1 use case.</span></div>
+<div class="line"><span class="comment">   */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a19"></a><a class="code" href="a01044_ga8f73c6eb1a1b85f5e1e8bc1823c01ab9.html#ga8f73c6eb1a1b85f5e1e8bc1823c01ab9">MEDfieldCr</a>(fid, fieldname, <a name="a20"></a><a class="code" href="a00575_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cdad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>,</div>
+<div class="line">                 ncomponent, componentname, componentunit,</div>
+<div class="line">                 <span class="stringliteral">&quot;ms&quot;</span>, meshname) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : create field&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a21"></a><a class="code" href="a01044_gac369c1fc64c95923cadfc39e41ea8f8d.html#gac369c1fc64c95923cadfc39e41ea8f8d">MEDfieldValueWithProfileWr</a>(fid, fieldname, <a name="a22"></a><a class="code" href="a00575_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a name="a23"></a><a class="code" href="a00575_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a name="a24"></a><a class="code" href="a00575_a609885580ce660eb5b7c80074d64f93f.html#a609885580ce660eb5b7c80074d64f93f">MED_UNDEF_DT</a>, </div>
+<div class="line">                                 <a name="a25"></a><a class="code" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a>, geotype, </div>
+<div class="line">                                 <a name="a26"></a><a class="code" href="a00575_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a>, <a name="a27"></a><a class="code" href="a00575_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>, localization,</div>
+<div class="line">                                 <a class="code" href="a00575_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, <a name="a28"></a><a class="code" href="a00575_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,</div>
+<div class="line">                                 nbeam, (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*) tempvalue) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : write field values on MED_BEAM &quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="keywordflow">if</span> (<a class="code" href="a01044_gac369c1fc64c95923cadfc39e41ea8f8d.html#gac369c1fc64c95923cadfc39e41ea8f8d">MEDfieldValueWithProfileWr</a>(fid, fieldname, <a class="code" href="a00575_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, 1, <a class="code" href="a00575_a609885580ce660eb5b7c80074d64f93f.html#a609885580ce660eb5b7c80074d64f93f">MED_UNDEF_DT</a>, </div>
+<div class="line">                                 <a class="code" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a>, geotype, </div>
+<div class="line">                                 <a class="code" href="a00575_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a>, <a class="code" href="a00575_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>, localization2,</div>
+<div class="line">                                 <a class="code" href="a00575_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, <a class="code" href="a00575_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,</div>
+<div class="line">                                 nbeam, (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*) tempvalue) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : write field values on MED_BEAM &quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/* unmount file objects */</span></div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line">  <span class="keywordflow">if</span> ( <a name="a29"></a><a class="code" href="a01045_ga73ad912a369c3da7f22caf482093e47b.html#ga73ad912a369c3da7f22caf482093e47b">MEDfileObjectsUnmount</a>(fid, mfid, <a class="code" href="a00575_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648aacc8c82fc9fded29cf134979f0379a06">MED_MESH_SUPPORT</a>) &lt; 0 ) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file unmounting ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="keywordflow">if</span> ( <a class="code" href="a01045_ga73ad912a369c3da7f22caf482093e47b.html#ga73ad912a369c3da7f22caf482093e47b">MEDfileObjectsUnmount</a>(fid, sfid, <a class="code" href="a00575_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648a422c5a461a7ab3dba706091e79863ea1">MED_ELSTRUCT</a>) &lt; 0 ) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file unmounting ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  ret=0;</div>
+<div class="line"> ERROR:</div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/* close file */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a30"></a><a class="code" href="a01045_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a>(fid) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : close file ...&quot;</span>);</div>
+<div class="line">    ret=-1;</div>
+<div class="line">  }</div>
+<div class="line">  </div>
+<div class="line">  <span class="keywordflow">return</span> ret;</div>
+<div class="line">}</div>
+<div class="line"></div>
+</div><!-- fragment --> </div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Mardi 31 Octobre 2017 17:15:26 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.9.1
+</small></address>
 </body>
 </html>

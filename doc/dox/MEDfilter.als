@@ -42,7 +42,7 @@
  \li Il est possible de sélectionner l'ensemble des constituants par valeur ( #MED_ALL_CONSTITUENT )\
  ou uniquement les constituants numéro \a constituentselect (ex : coordonnées n°i de noeuds, composantes n°i des valeurs d'un champ résultat). \
  Les constituants sont lus/écrits en mode #MED_FULL_INTERLACE|#MED_NO_INTERLACE (\ref med_switch_mode).\
- \li Le rangement des valeurs en mémoire peut être en mode #MED_GLOBAL ou #MED_COMPACT (\ref med_storage_mode).\
+ \li Le rangement des valeurs en mémoire peut être en mode #MED_GLOBAL_STMODE ou #MED_COMPACT_STMODE (\ref med_storage_mode).\
  \li Les index définis dans le tableau de filtre (\a filterarray) sont des index relatifs à un tableau profil\
  (eventuellement le tableau virtuel #MED_ALLENTITIES_PROFILE ou #MED_NO_PROFILE ).\
  La numérotation des index commence à 1, comme la numérotation implicite des éléments.\n\
@@ -82,11 +82,11 @@
  Il est possible de sélectionner l'ensemble des constituants par valeur ( #MED_ALL_CONSTITUENT )\
  ou uniquement les constituants n°\a constituentselect . \
  Les constituants sont lus/écrits en mode #MED_FULL_INTERLACE|#MED_NO_INTERLACE (\ref med_switch_mode).\
- Le mode de stockage peut être #MED_GLOBAL ou #MED_COMPACT (\ref med_storage_mode) :\
- \li En mode #MED_GLOBAL, chacun des processus possède l'espace mémoire des valeurs associés à la totalité des entités d'un même type.\
+ Le mode de stockage peut être #MED_GLOBAL_STMODE ou #MED_COMPACT_STMODE (\ref med_storage_mode) :\
+ \li En mode #MED_GLOBAL_STMODE, chacun des processus possède l'espace mémoire des valeurs associés à la totalité des entités d'un même type.\
  Dans ce mode, il n'est pas possible d'utiliser un profil utilisateur (car la sélection ne serait plus par bloc).\
  Les seuls profils disponibles sont #MED_ALLENTITIES_PROFILE ou #MED_NO_PROFILE .\
- \li En mode #MED_COMPACT, chacun des processus possède un espace mémoire contigü pour lire/écrire\
+ \li En mode #MED_COMPACT_STMODE, chacun des processus possède un espace mémoire contigü pour lire/écrire\
  les valeurs des entités selectionnées par des blocks d'index.\
  Les blocks décrivent les parties du profil à utiliser.\
  Autrement dit, les blocks d'index créés indiquent les numéros d'entités à selectionner dans le tableau \a profil.\
@@ -128,13 +128,13 @@ Il sera alors necessaire d'appeler  \ref MEDfilterClose pour libérer correcteme
 \
 \
 "MEDfilterNoIGNote=Pour cette fonction, la sélection s'opère dans un espace mémoire ou les éléments \
-sont stockés uniquement en mode #MED_NO_INTERLACE et #MED_GLOBAL_PFLMODE." \
+sont stockés uniquement en mode #MED_NO_INTERLACE et #MED_GLOBAL_STMODE." \
 \
 "MEDfilterFullIGNote=Pour cette fonction, la sélection s'opère dans un espace mémoire ou les éléments \
-sont stockés uniquement en mode #MED_FULL_INTERLACE et #MED_GLOBAL_PFLMODE." \
+sont stockés uniquement en mode #MED_FULL_INTERLACE et #MED_GLOBAL_STMODE." \
 \
 "MEDfilterNoICNote=Pour cette fonction, la sélection s'opère dans un espace mémoire ou les éléments \
-sont stockés uniquement en mode #MED_NO_INTERLACE et #MED_COMPACT_PFLMODE." \
+sont stockés uniquement en mode #MED_NO_INTERLACE et #MED_COMPACT_STMODE." \
 \
 "MEDfilterFullIGNote=Pour cette fonction, la sélection s'opère dans un espace mémoire ou les éléments \
-sont stockés uniquement en mode #MED_FULL_INTERLACE et #MED_COMPACT_PFLMODE." \
+sont stockés uniquement en mode #MED_FULL_INTERLACE et #MED_COMPACT_STMODE." \

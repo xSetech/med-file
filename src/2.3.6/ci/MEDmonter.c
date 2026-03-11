@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -21,7 +21,7 @@
 #include <med_outils.h> 
 #include <string.h>
  
-#ifdef PPRO_NT
+#ifdef PPRO_NT_CALL
 #define F_OK 0
 #else
 #include <unistd.h>
@@ -76,8 +76,7 @@ if (MEDcheckVersion(fid) < 0) return -1;
    */
   strncpy(acces_montage,MED_MNT,strlen(MED_MNT)-1);
   acces_montage[strlen(MED_MNT)-1] = '\0';
-  if ((ret = _MEDfichierMonter(fid,acces_montage,id)) < 0)
-    return -1;
+  if ((ret = _MEDfichierMonter(fid,acces_montage,id)) < 0) return -1;
 
   /*
    * On cree un lien vers le point de montage

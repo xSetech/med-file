@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,8 +29,8 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
   med_idt               _meshid=0, _elemid=0;
   med_idt               _datagroup=0,_fdatagroup=0,_dataset=0;
   med_idt               _datagroup1=0,_datagroup2=0,_datagroup3=0,_datagroup4=0;
-  char                  _meshpath         [MED_TAILLE_SUP_MAA+MED_NAME_SIZE+1]="";
-  char                  _strpath          [MED_TAILLE_STRCT+MED_NAME_SIZE+1]=MED_STRCT;
+  char                  _meshpath         [MED_MESH_SUPPORT_GRP_SIZE+MED_NAME_SIZE+1]="";
+  char                  _strpath          [MED_ELSTRUCT_GRP_SIZE+MED_NAME_SIZE+1]=MED_ELSTRUCT_GRP;
   char                  _datagroupname1   [2*MED_MAX_PARA+1]="";
   char                  _datagroupname2   [MED_TAILLE_NOM_ENTITE+1]="";
   char                  _datagroupname3   [MED_TAILLE_NOM_ENTITE+1]="";
@@ -131,7 +131,7 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
   }
 
   /*
-   * Si le DataGroup MED_MAA n'existe pas => erreur
+   * Si le DataGroup MED_MESH_GRP n'existe pas => erreur
    */
   NOFINALBLANK(meshname,ERROR);
 
@@ -323,7 +323,7 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
     if (strlen(_geotypename))
       strncpy(_datagroupname3,_geotypename,MED_NAME_SIZE+1);
     else
-      if ( _MEDgetInternalGeometryTypeName(_datagroupname3,geotype) < 0) {
+      if ( _MEDgetInternalGeometryTypeName(fid,_datagroupname3,geotype) < 0) {
 	MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
 	ISCRUTE_int(geotype);SSCRUTE(meshname);ISCRUTE(numit);ISCRUTE(numdt);
 	SSCRUTE(_datagroupname2);goto ERROR;

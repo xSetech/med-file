@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -40,10 +40,12 @@ dnl ],
 dnl [mpi_wanted_test="yes"],
 dnl [mpi_wanted_test="no"])
 
-
+# This function use H5pubconf.h to detect serial/parallel version of hdf found in ${hdf5include}.
+# No compiling is used within the test
 AC_DEFUN([_MED_BEFORE_CC_MPI], [
-
-if test "x`sed -n '/^#define *H5_HAVE_PARALLEL *1\{0,1\}/{s/.*/MED_CATCH_H5_HAVE_PARALLEL/p;}' ${hdf5home}/include/H5pubconf.h`" = "xMED_CATCH_H5_HAVE_PARALLEL"
+AC_REQUIRE([AC_PROG_SED])
+       
+if test "x`sed -n '/^#define *H5_HAVE_PARALLEL *1\{0,1\}/{s/.*/MED_CATCH_H5_HAVE_PARALLEL/p;}' ${hdf5include}/H5pubconf.h`" = "xMED_CATCH_H5_HAVE_PARALLEL"
 then
  mpi_wanted_test="yes"
 else
@@ -51,26 +53,33 @@ else
 fi
 ])
 
+# If hdf5 is parallel we have to find mpicc frontend
 AC_DEFUN([_MED_CALLING_CC_MPI], [
 AC_REQUIRE([_MED_BEFORE_CC_MPI])
 
 AX_PROG_CC_MPI(test "x$mpi_wanted_test" = "xyes",[],[
   if test x"$mpi_wanted_test" = xyes; then
-    AC_MSG_FAILURE([MPI CC compiler requested, but couldn't use MPI.])
+    AC_MSG_FAILURE([MPI CC compiler requested, but couldn't use it.])
   fi
 ])
 ])
 
+# This macro test if hdf5 is a parallel version, then
+# call for mpi C/F compiler frontend detection, set WITHPMED conditionnal, substitute BUILD_WITH_PMED with yes or no and add a MED_HAVE_MPI define in med_config.h 
 AC_DEFUN([MED_ENABLE_PMED],dnl
 [
 AC_REQUIRE([_MED_CALLING_CC_MPI])
+#We must check if the user want the Fortran interface
+#before testing a mpi fortran frontend
+#On devrait pouvoir le désactiver ici car il a été
+#requis ds le check f90
 AC_REQUIRE([_MED_DEFINE_F77_ENABLE])
 
+#The parallel fortran test must have a f90 compiler if fortran interface is activated
 MED_CHECK_F90
 
 if test "x$mpi_wanted_test" = "xyes"
 then
-
  AM_CONDITIONAL([WITHPMED],[ true ])
 
 #Mécanisme pour exporter le #define MED_HAVE_MPI 
@@ -79,7 +88,7 @@ then
  BUILD_WITH_PMED="yes"
 else
  BUILD_WITH_PMED="no"
- AC_MSG_NOTICE([Can't find a parallel version of HDF.])
+ AC_MSG_NOTICE([HDF version is not a parallel one.])
  AM_CONDITIONAL([WITHPMED],[ false ])
 fi
  AC_SUBST(MED_DEFINE_MED_HAVE_MPI)

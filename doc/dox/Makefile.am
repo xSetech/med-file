@@ -1,6 +1,6 @@
 include $(top_srcdir)/config/automake.common
 
-docdir = $(datadir)/doc/html
+#docdir = $(datadir)/doc/html
 #doc_DATA =
 
 #Oblige la reconstruction pour la règle make (all)

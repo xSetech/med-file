@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@ void _MEDsubdomainComputingStepInfo30(int dummy, ...) {
   med_err  _ret=-1,_err=-1;
   med_idt  _eqid=0,_datagroup1=0;
   int      _num;
-  char     _cstppath[MED_TAILLE_JNT+2*MED_NAME_SIZE+2+2*MED_MAX_PARA+1]=MED_JNT;
+  char     _cstppath[MED_JOINT_GRP_SIZE+2*MED_NAME_SIZE+2+2*MED_MAX_PARA+1]=MED_JOINT_GRP;
   char     _cstpname[2*MED_MAX_PARA+1]="";
   med_size _ncorrespondence=0;
 

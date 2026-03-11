@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -41,7 +41,8 @@ _MEDobjetIdentifier(med_idt fid,char *chemin,int indice,void *nom)
   if ((idx = H5Giterate(fid,chemin,&indice,_MEDindiceInfo,
 			nom)) < 0)
     return -1;
-
+    /* {  H5Eprint1(stderr);return -1;} */
+  ;
   return 0;
 }
 

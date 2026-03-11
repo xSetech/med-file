@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,7 +27,7 @@ med_err _MEDattributeNumRdByName(med_idt pid,const char * const path ,const char
 {
   med_idt _attid=0;
   med_err _ret=-1;
-  int type_hdf;
+  med_idt  type_hdf;
 
   switch(type)
     {

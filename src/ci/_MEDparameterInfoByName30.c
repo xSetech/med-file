@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,7 @@ void _MEDparameterInfoByName30(int dummy, ...) {
   med_err _ret = -1, _err = -1;
   med_int _paramtype = 0;
   med_idt _paramidt = 0;
-  char    _parampath[MED_TAILLE_NUM_DATA+MED_NAME_SIZE+1]=MED_NUM_DATA;
+  char    _parampath[MED_NUMERICAL_DATA_GRP_SIZE+MED_NAME_SIZE+1]=MED_NUMERICAL_DATA_GRP;
   med_size _nstep=0;
   
   MED_VARGS_DECL(const, med_idt              , , fid         );

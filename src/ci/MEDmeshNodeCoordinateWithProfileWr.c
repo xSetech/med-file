@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -59,7 +59,7 @@ med_err MEDmeshNodeCoordinateWithProfileWr(const med_idt               fid,
   med_idt         _meshid      = 0,_datagroup1=0,_datagroup_trsf=0;
   med_idt         _dataset_trsf = 0;
   med_int         _intmeshtype = 0;
-  char            _meshpath   [MED_TAILLE_SUP_MAA+MED_NAME_SIZE+1]="";
+  char            _meshpath   [MED_MESH_SUPPORT_GRP_SIZE+MED_NAME_SIZE+1]="";
   char            _datagroup_trsfname[MED_TAILLE_NOM_ENTITE+MED_TAILLE_COOTRF+1]=MED_NOM_NOE MED_COOTRF;
   med_bool        _isasupportmesh=MED_FALSE,_isasoftlink=MED_FALSE;
 
@@ -84,7 +84,7 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
       SSCRUTE(meshname);ISCRUTE(numdt);ISCRUTE(numit);goto ERROR;
     }
   } else
-    if ( (_datagroup1 =_MEDmeshAssociatedGroupCr(fid, MED_MAA,
+    if ( (_datagroup1 =_MEDmeshAssociatedGroupCr(fid, MED_MESH_GRP,
 						 meshname, numdt, numit, dt, MED_FALSE,
 						 "." ) ) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDmeshAssociatedGroupCr");

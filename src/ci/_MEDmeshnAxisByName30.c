@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@ _MEDmeshnAxisByName30(int dummy, ...)
 
   med_int  _ret=0;
   med_idt _meshid=0;
-  char    _meshpath[MED_TAILLE_SUP_MAA+MED_NAME_SIZE+1]="";
+  char    _meshpath[MED_MESH_SUPPORT_GRP_SIZE+MED_NAME_SIZE+1]="";
   char    _meshname[MED_NAME_SIZE+1]="";
   med_int _spacedim =-1;
 
@@ -56,14 +56,14 @@ _MEDmeshnAxisByName30(int dummy, ...)
    * On regarde si le groupe existe => erreur si non
    */
   if (! isasupportmesh) {
-    strcpy(_meshpath,MED_MAA);
+    strcpy(_meshpath,MED_MESH_GRP);
     strcat(_meshpath,meshname);
     if ((_meshid = _MEDdatagroupOuvrir(fid,_meshpath)) < 0) {
       MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_ERR_MESH_MSG);
       SSCRUTE(meshname);SSCRUTE(_meshpath); goto ERROR;
     }
   } else {
-    strcpy(_meshpath,MED_SUP_MAA);
+    strcpy(_meshpath,MED_MESH_SUPPORT_GRP);
     strcat(_meshpath,meshname);
     if ((_meshid = _MEDdatagroupOuvrir(fid,_meshpath)) < 0) {
       MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_ERR_MESH_MSG);

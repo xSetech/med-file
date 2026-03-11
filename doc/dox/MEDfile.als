@@ -6,7 +6,7 @@
 "filenamesize=Taille du Nom du fichier (avec le chemin d'accès)." \
 "comment=Descripteur du fichier." \
 "accessmode=Mode d'acces au fichier." \
-"hdfok=Indicateur booléen indiquant si le fichier est dans un format HDF compatible." \
+"hdfok=Indicateur booléen indiquant si la bibliothèque HDF est compatible avec cette bibliothèque MED." \
 "medok=Indicateur booléen indiquant si le fichier est un fichier MED compatible avec la bibliothèque." \
 "major=Numéro de version majeur." \
 "minor=Numéro de version mineur." \
@@ -21,9 +21,23 @@
 "error=retour négatif en cas d'erreur, Zéro sinon." \
 "memfile=fichier mémoire." \
 "filesync=synchronise ou non le fichier mémoire avec un fichier disque." \
+"objectname=nom de l'objet a traiter de type medclass." \
+"objectexist=indique l'existence d'un objet de type medclass." \
+"fileexist=indique l'existence d'un fichier." \
+"accessok=indique l'adéquation des droits effectifs avec le mode d'accès demandé ." \
 \
 "MEDfileOpenBrief=Ouverture d'un fichier MED." \
 "MEDfileOpenDetails=\MEDfileOpenBrief" \
+"MEDfileOpenNote= \
+ \li Si aucun fichier de nom \a filename n'existe, il est crée dans les modes #MED_ACC_RDWR et #MED_ACC_RDEXT. \
+ \li En mode #MED_ACC_CREAT un nouveau fichier \a filename est crée qu'il en existe déjà un ou non." \
+"MEDfileVersionOpenBrief=Ouverture d'un fichier MED en indiquant la version du modèle à utiliser en cas de création d'un nouveau fichier." \
+"MEDfileVersionOpenDetails=\MEDfileOpenBrief" \
+"MEDfileVersionOpenNote= \
+ \li Le numéro \a major ne peut être que le numéro majeur utilisé par la bibliothèque. \
+ \li Le numéro \a minor ne peut être que dans la plage des versions mineurs des bibliothèques distribuées avec le numéro majeur égal à celui de la bibliothèque utilisé. \
+ \li Le numéro \a release n'est pas pris en compte. Le numéro release utilisé sera le numéro le plus élévé associé à la version mineure demandée. \
+ \MEDfileOpenNote" \
 "MEDfileNameBrief=Renvoi le nom de fichier MED à partir d'un med_idt." \
 "MEDfileNameDetails=Renvoi le nom de fichier/la taille du nom de fichier MED à partir d'un med_idt. \
 Le nom de fichier contient le chemin d'accès. \
@@ -40,7 +54,7 @@ Le nom de fichier contient le chemin d'accès. \
 "MEDfileCommentWrBrief=Ecriture d'un descripteur dans un fichier MED." \
 "MEDfileCommentRdDetails=Cette routine permet de lire un descripteur dans un fichier MED. Ce descripteur est une chaîne de caratères de MED_COMMENT_SIZE (200) caractères" \
 "MEDfileCommentRdBrief=Lecture d'un descripteur dans un fichier MED." \
-"MEDfileCompatibilityDetails=Cette routine permet de vérifier la compatibilité du fichier passé en argument avec HDF5 (est-ce un fichier HDF5 ?) et MED (est-ce un fichier MED que je peux lire ?)." \
+"MEDfileCompatibilityDetails=Cette routine permet de vérifier la compatibilité du fichier passé en argument avec les bibliothèques HDF et MED utilisées : <ul><li>Le fichier doit être un fichier HDF et dans une version d'HDF utilisable par la bibliothèque MED pour que \a hdfok soit vrai.</li><li>Le fichier doit être dans une version MED utilisable par la bibliothèque MED (Majeur du fichier égal à celui de la bibliothèque et mineur du fichier inférieur ou égal à celui de la bibliothèque quelque soit la valeur release).</li></ul>" \
 "MEDfileCompatibilityBrief=Vérification de la compatibilité d'un fichier avec HDF et MED." \
 "MEDfileNumVersionRdDetails=Cette routine lit le numéro de version de la bibliothèque MED qui a été utilisée pour créer le fichier auquel on accède via le paramètre fid. Le numéro de version est renvoyé sous la forme de trois entiers : numéro de version majeur, numéro de version mineur, numéro de relase" \
 "MEDfileNumVersionRdBrief=Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier." \
@@ -53,6 +67,13 @@ Le nom de fichier contient le chemin d'accès. \
 "MEDfileObjectsMountByIdBrief=Cette routine permet le montage d'une collection d'objets de type \a medclass dans le fichier associé à \a fid." \
 "MEDfileObjectsMountByIdDetails=\MEDfileObjectsMountByIdBrief La collection au format MED est encapsulée dans un fichier HDF associé à \a chfid à partir du chemin \a chpath." \
 \
+"MEDfileObjectExistBrief=Interroge le fichier \a fid pour tester l'existence de l'objet \a objectname de type \a medclass." \
+"MEDfileObjectExistDetails=\MEDfileObjectExistBrief" \
+\
+"MEDfileExistBrief=Interroge l'existence d'un fichier de nom \a filename et la possibilité de l'ouvrir selon le mode d'accès \a accessmode." \
+"MEDfileExistDetails=\MEDfileExistBrief \
+Si le fichier n'existe pas, cette fonction prend en compte les droits du répertoire contenu dans le chemin d'accès \a filename pour savoir s'il est possible de créer le fichier. \
+" \
 \
 \
 \
@@ -61,11 +82,12 @@ Le nom de fichier contient le chemin d'accès. \
 Une fois le fichier mémoire fermé par \ref MEDfileClose, le fichier mémoire reste disponible pour être transmis et de nouveau ouvert/modifié par un nouvel appel à MEDmemFileOpen." \
 \
 "MEDmemFileOpenNote1=\par Gestion de la mémoire:\n\
-\
-\li Si (\a memfile.app_image_ptr == 0) :\
+\li La structure \a memfile doit impérativement être initialisée à #MED_MEMFILE_INIT. \
+\li Une fois \a memfile initialisé à #MED_MEMFILE_INIT, la gestion de l'allocation mémoire peut être laissée à la charge de MED. La désallocation de \a memfile.app_image_ptr reste à la charge de l'utilisateur. \
+\li Si (\a memfile.app_image_ptr == 0 ) :\
 	La place mémoire utilisée par les différents appels medfichier sera allouée par medfichier et accessible par le pointeur \a medfile.image_ptr. L'emprise mémoire utilisée par l'ensemble des appels à medfichier est indiquée dans \a memfile.app_image_size au fil des appels. La désallocation est à la charge de l'utilisateur.\n\
 \li Si (\a memfile.app_image_ptr <> 0) et (\a memfile.app_image_size <> 0) :\
-	Si l'utilisateur a pré-alloué un emplacement d'acceuil au fichier mémoire, cet emplacement sera utilisé par MED dans les différentes fonctions de l'API. Si la taille réservée est insuffisante, MED réallouera la taille nécessaire et mettra à jour le champ \a memfile.app_image_size. Ce mécanisme  suppose que l'utilisateur n'utilise pas d'alias du pointeur \a memfile.app_image_ptr de façon concurrente à MED.\n Il est de la responsabilité de l'utilisateur de prendre connaissance des eventuels changements de taille et de valeur du pointeur.\n\
+	L'utilisateur a pré-alloué un emplacement d'acceuil au fichier mémoire, cet emplacement sera utilisé par MED dans les différentes fonctions de l'API. Si la taille réservée est insuffisante, MED réallouera la taille nécessaire et mettra à jour le champ \a memfile.app_image_size. Ce mécanisme  suppose que l'utilisateur n'utilise pas d'alias du pointeur \a memfile.app_image_ptr de façon concurrente à MED.\n Il est de la responsabilité de l'utilisateur de prendre connaissance des eventuels changements de taille et de valeur du pointeur.\n\
 	Après l'appel à \ref MEDfileClose, MED  n'utilise plus l'image mémoire. Il est possible de vérifier qu'il n'existe plus d'accès à l'image mémoire en s'assurant que \a memfile.fapl_ref_count et \a memfile.vfd_ref_count sont tous les deux nuls." \
 \
 "MEDmemFileOpenNote2=\par Gestion des droits et fichier disque:\n\
@@ -85,7 +107,7 @@ Une fois le fichier mémoire fermé par \ref MEDfileClose, le fichier mémoire r
 \n Si \a filesync == #MED_FALSE : Un nouvel accès \a fid au fichier mémoire \a memfile existant et valide est crée qu'un fichier disque de même nom existe ou non. Les appels MED seront effectués uniquement en mémoire.\
 \
 \n Si \a filesync == #MED_TRUE : Un nouvel accès \a fid au fichier mémoire \a memfile est crée.\
-S'il n'existe pas de fichier disque de même nom, l'image  memfile doit exister et être valide; un fichier disque de même nom est crée et maintenu en cohérence.\
+S'il n'existe pas de fichier disque de même nom, l'image memfile doit exister et être valide; un fichier disque de même nom est crée et maintenu en cohérence (il faut au moins un appel MED en écriture/création pour que la synchronisation du fichier se fasse).\
 S'il existe un fichier disque de même nom, l'image \a memfile est réinitialisée par le contenu du fichier. La cohérence est maintenue entre fichier mémoire et fichier disque.\
 \
 \li Mode #MED_ACC_RDONLY :\

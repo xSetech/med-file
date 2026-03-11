@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -46,9 +46,9 @@ MEDnField(const med_idt fid)
   /*
    *  nombre de champs
    */
-  if ((_err=_MEDnObjects(fid,MED_CHA,&_n)) <0)
+  if ((_err=_MEDnObjects(fid,MED_FIELD_GRP,&_n)) <0)
     if ( _err == (MED_ERR_COUNT + MED_ERR_DATAGROUP) ) {
-      MED_ERR_(_ret,MED_ERR_COUNT,MED_ERR_DATAGROUP,MED_CHA);
+      MED_ERR_(_ret,MED_ERR_COUNT,MED_ERR_DATAGROUP,MED_FIELD_GRP);
       goto ERROR;
     }
 

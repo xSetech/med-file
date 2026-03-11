@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -37,7 +37,7 @@ med_int
 MEDnProfile(const med_idt fid )
 {
   med_int        _ret=-1,_err=-1;
-  char           _path[MED_TAILLE_PROFILS+1]=MED_PROFILS;
+  char           _path[MED_PROFILE_GRP_SIZE+1]=MED_PROFILE_GRP;
   med_size       _tmpn=0;
 
   /*

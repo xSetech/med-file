@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -93,7 +93,7 @@ int main (int argc, char **argv) {
      (X1,Y1, X2,Y2, X3,Y3, ...) 
   */
   if (MEDmeshNodeCoordinateWithProfileWr(fid, meshname, MED_NO_DT, MED_NO_IT, 0.0,
-					 MED_COMPACT_PFLMODE, MED_NO_PROFILE,
+					 MED_COMPACT_STMODE, MED_NO_PROFILE,
 					 MED_FULL_INTERLACE, MED_ALL_CONSTITUENT,
 					 nnodes, initial_coordinates) < 0) {
     MESSAGE("ERROR : nodes coordinates ...");
@@ -103,7 +103,7 @@ int main (int argc, char **argv) {
   /* cells connectiviy is defined in nodal mode */
   if (MEDmeshElementConnectivityWithProfileWr(fid, meshname, MED_NO_DT, MED_NO_IT, 0.0,
 					      MED_CELL, MED_TRIA3, MED_NODAL, 
-					      MED_COMPACT_PFLMODE, MED_NO_PROFILE,
+					      MED_COMPACT_STMODE, MED_NO_PROFILE,
 					      MED_FULL_INTERLACE, MED_ALL_CONSTITUENT, 
 					      ntria3, triaconnectivity) < 0) {
     MESSAGE("ERROR : triangular cells connectivity ...");
@@ -112,7 +112,7 @@ int main (int argc, char **argv) {
 
   if (MEDmeshElementConnectivityWithProfileWr(fid, meshname, MED_NO_DT, MED_NO_IT, 0.0,
 					      MED_CELL, MED_QUAD4, MED_NODAL, 
-					      MED_COMPACT_PFLMODE, MED_NO_PROFILE,
+					      MED_COMPACT_STMODE, MED_NO_PROFILE,
 					      MED_FULL_INTERLACE, MED_ALL_CONSTITUENT,  
 					      nquad4, quadconnectivity) < 0) {
     MESSAGE("ERROR : quadrangular cells connectivity ..."); 
@@ -125,7 +125,7 @@ int main (int argc, char **argv) {
    */ 
   /* STEP 1 : dt1 = 5.5, it = 1*/
   if (MEDmeshNodeCoordinateWithProfileWr(fid, meshname, 1, 1, 5.5,
-					 MED_COMPACT_PFLMODE, profile1name,
+					 MED_COMPACT_STMODE, profile1name,
 					 MED_FULL_INTERLACE, MED_ALL_CONSTITUENT,
 					 nnodes, new_coordinates_step1 ) < 0) {
     MESSAGE("ERROR : nodes coordinates ...");
@@ -133,7 +133,7 @@ int main (int argc, char **argv) {
   }
   /* STEP 2 : dt2 = 8.9, it = 1*/
   if (MEDmeshNodeCoordinateWithProfileWr(fid, meshname, 2, 1, 8.9,
-					 MED_COMPACT_PFLMODE, profile2name,
+					 MED_COMPACT_STMODE, profile2name,
 					 MED_FULL_INTERLACE, MED_ALL_CONSTITUENT,
 					 nnodes, new_coordinates_step2 ) < 0) {
     MESSAGE("ERROR : nodes coordinates ...");

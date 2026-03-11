@@ -340,7 +340,7 @@ L'indicateur \a changement indique un changement dans le maillage par rapport à
 \MEDmeshnEntityDetails2 " \
 "MEDmeshnEntityWithProfileBrief=Cette routine permet de lire le nombre d'entités dans un maillage pour une séquence de calcul et un profil donnés." \
 "MEDmeshnEntityWithProfileDetails=\MEDmeshnEntityWithProfileBrief \
-Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : #MED_COMPACT_PFLMODE ou #MED_GLOBAL_PFLMODE .\
+Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : #MED_COMPACT_STMODE ou #MED_GLOBAL_STMODE .\
  L'indicateur \a changement indique un changement dans le maillage par rapport à la séquence de calcul précédente (exemple : nouvelles coordonnées des noeuds).\
  Si cet indicateur est à #MED_TRUE, l'indicateur \a tranbsformation indique pour la séquence de calcul considérée et le type d'entité concerné un changement\
  géométrique (exemple : modification des connectivités des mailles). \
@@ -397,5 +397,5 @@ Cette routine retourne selon la valeur des paramètres et en tenant compte du mo
 "MEDmeshEntityAttributeAdvancedDetails{1}=Cette routine permet \1 les attributs optionnels (noms,numéros,numéros de famille) d'entités d'un maillage en utilisant un filtre. " \
 "MEDmeshEntityAttributeAdvancedRem=Le type d'attribut optionnel concerné est indiqué par le paramètre datatype qui peut prendre les valeurs suivantes : \n \
 \li #MED_NAME : Noms optionnels \
-\li #MED_NUM : Numéros optionnels \
+\li #MED_NUMBER : Numéros optionnels \
 \li #MED_FAMILY_NUMBER : Numéros de familles " \

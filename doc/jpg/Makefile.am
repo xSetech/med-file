@@ -1,7 +1,7 @@
 include $(top_srcdir)/config/automake.common
 
-docdir = $(datadir)/doc/jpg
-doc_DATA = \
+subdocdir = $(docdir)/jpg
+subdoc_DATA = \
 ./xmdump.jpg\
 ./medconforme.jpg\
 ./medimport.jpg\

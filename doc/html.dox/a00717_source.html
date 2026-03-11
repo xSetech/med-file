@@ -2,456 +2,170 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de medstructelement.f</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.9.1"/>
+<title>MED fichier:  Fichier source de MEDmeshAttributeRd.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<!-- Généré par Doxygen 1.6.1 -->
-<div class="navigation" id="top">
-  <div class="tabs">
-    <ul>
-      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
-      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
-      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.9.1 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Documentation&#160;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&#160;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&#160;de&#160;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_5dd6e84f739ad96c16a708db73465b58.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_b67b6786efc527414dbeeb49e3416ccd.html">fi</a>
-  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_a8c67b6e9339b9a9b1a12489e1241eb8.html">src</a></li><li class="navelem"><a class="el" href="dir_c03f8a3ca21ea30f3de7901c6b0b8bce.html">ci</a></li>  </ul>
 </div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">MEDmeshAttributeRd.c</div>  </div>
+</div><!--header-->
 <div class="contents">
-<h1>medstructelement.f</h1><a href="a00717.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
-<a name="l00002"></a>00002 <span class="comment">C*</span>
-<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
-<a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
-<a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
-<a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
-<a name="l00007"></a>00007 <span class="comment">C*  (at your option) any later version.</span>
-<a name="l00008"></a>00008 <span class="comment">C*</span>
-<a name="l00009"></a>00009 <span class="comment">C*  MED is distributed in the hope that it will be useful,</span>
-<a name="l00010"></a>00010 <span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<a name="l00011"></a>00011 <span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<a name="l00012"></a>00012 <span class="comment">C*  GNU Lesser General Public License for more details.</span>
-<a name="l00013"></a>00013 <span class="comment">C*</span>
-<a name="l00014"></a>00014 <span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span>
-<a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<a name="l00016"></a>00016 <span class="comment">C*</span>
-<a name="l00017"></a>00017 
-<a name="l00018"></a><a class="code" href="a01067_ga80f3a277c487989f3dabcdf442005ba2.html#ga80f3a277c487989f3dabcdf442005ba2">00018</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga80f3a277c487989f3dabcdf442005ba2.html#ga80f3a277c487989f3dabcdf442005ba2">msecre</a>(fid,mname,mdim,smname,setype,
-<a name="l00019"></a>00019      &amp;                  sgtype, etype, cret)
-<a name="l00020"></a>00020 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msecre</span>
-<a name="l00021"></a>00021 <span class="comment">c</span>
-<a name="l00022"></a>00022       <span class="keyword">implicit none</span>
-<a name="l00023"></a>00023       <span class="keywordtype">save</span>
-<a name="l00024"></a>00024       <span class="keywordtype">character*(*)</span> mname,smname
-<a name="l00025"></a>00025       <span class="keywordtype">integer</span> fid,cret,mdim,setype,sgtype,etype
-<a name="l00026"></a>00026       <span class="keywordtype">integer</span> msefcre
-<a name="l00027"></a>00027 <span class="comment">c</span>
-<a name="l00028"></a>00028       etype = msefcre(fid,mname,len(mname),mdim,
-<a name="l00029"></a>00029      &amp;               smname,len(smname),setype,sgtype)
-<a name="l00030"></a>00030 <span class="comment">c      </span>
-<a name="l00031"></a>00031       <span class="keyword">if</span> (etype.lt.0) <span class="keyword">then</span>
-<a name="l00032"></a>00032          cret = -1
-<a name="l00033"></a>00033       <span class="keyword">else</span>
-<a name="l00034"></a>00034          cret = 0
-<a name="l00035"></a>00035       <span class="keyword">endif</span>
-<a name="l00036"></a>00036 <span class="comment">c</span>
-<a name="l00037"></a>00037       return
-<a name="l00038"></a>00038 <span class="keyword">      end</span>
-<a name="l00039"></a>00039 <span class="comment">c</span>
-<a name="l00040"></a>00040 <span class="comment">c</span>
-<a name="l00041"></a>00041 <span class="comment">c</span>
-<a name="l00042"></a><a class="code" href="a01067_gae14abb17891b6f1f480ebc88c6e080a6.html#gae14abb17891b6f1f480ebc88c6e080a6">00042</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gae14abb17891b6f1f480ebc88c6e080a6.html#gae14abb17891b6f1f480ebc88c6e080a6">msense</a>(fid,n,cret)
-<a name="l00043"></a>00043 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msense</span>
-<a name="l00044"></a>00044 <span class="comment">c</span>
-<a name="l00045"></a>00045       <span class="keyword">implicit none</span>
-<a name="l00046"></a>00046       <span class="keywordtype">save</span>
-<a name="l00047"></a>00047       <span class="keywordtype">integer</span> fid,n,cret
-<a name="l00048"></a>00048       <span class="keywordtype">integer</span> msefnse
-<a name="l00049"></a>00049 <span class="comment">c</span>
-<a name="l00050"></a>00050       n = msefnse(fid)
-<a name="l00051"></a>00051 <span class="comment">c</span>
-<a name="l00052"></a>00052       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
-<a name="l00053"></a>00053          cret = -1
-<a name="l00054"></a>00054       <span class="keyword">else</span>
-<a name="l00055"></a>00055          cret = 0
-<a name="l00056"></a>00056       <span class="keyword">endif</span>
-<a name="l00057"></a>00057 <span class="comment">c      </span>
-<a name="l00058"></a>00058       return
-<a name="l00059"></a>00059 <span class="keyword">      end</span>
-<a name="l00060"></a>00060 <span class="comment">c</span>
-<a name="l00061"></a>00061 <span class="comment">c</span>
-<a name="l00062"></a>00062 <span class="comment">c</span>
-<a name="l00063"></a><a class="code" href="a01067_gade1dab05fe45f14eb5bac31d4fd6cad5.html#gade1dab05fe45f14eb5bac31d4fd6cad5">00063</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gade1dab05fe45f14eb5bac31d4fd6cad5.html#gade1dab05fe45f14eb5bac31d4fd6cad5">msesei</a>(fid,it,mname,mgtype,mdim,smname,
-<a name="l00064"></a>00064      &amp;                  setype,snnode,sncell,sgtype,
-<a name="l00065"></a>00065      &amp;                  ncatt,ap,nvatt,cret)
-<a name="l00066"></a>00066 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msesei</span>
-<a name="l00067"></a>00067 <span class="comment">c</span>
-<a name="l00068"></a>00068       <span class="keyword">implicit none</span>
-<a name="l00069"></a>00069       <span class="keywordtype">save</span>
-<a name="l00070"></a>00070       <span class="keywordtype">character*(*)</span> mname,smname
-<a name="l00071"></a>00071       <span class="keywordtype">integer</span> fid,cret,mdim,setype,sgtype,it
-<a name="l00072"></a>00072       <span class="keywordtype">integer</span> snnode,sncell,ncatt,ap,nvatt,mgtype
-<a name="l00073"></a>00073       <span class="keywordtype">integer</span> msefsei
-<a name="l00074"></a>00074 <span class="comment">c</span>
-<a name="l00075"></a>00075       cret = msefsei(fid,it,mname,mgtype,mdim,smname,
-<a name="l00076"></a>00076      &amp;               setype,snnode,sncell,sgtype,
-<a name="l00077"></a>00077      &amp;               ncatt,ap,nvatt)
-<a name="l00078"></a>00078 <span class="comment">c      </span>
-<a name="l00079"></a>00079       return
-<a name="l00080"></a>00080 <span class="keyword">      end</span>
-<a name="l00081"></a>00081 <span class="comment">c</span>
-<a name="l00082"></a>00082 <span class="comment">c</span>
-<a name="l00083"></a>00083 <span class="comment">c</span>
-<a name="l00084"></a><a class="code" href="a01067_ga828b9c113fbc1ebee646a89fadfd5704.html#ga828b9c113fbc1ebee646a89fadfd5704">00084</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga828b9c113fbc1ebee646a89fadfd5704.html#ga828b9c113fbc1ebee646a89fadfd5704">msesin</a>(fid,mname,mgtype,mdim,smname,
-<a name="l00085"></a>00085      &amp;                  setype,snnode,sncell,sgtype,
-<a name="l00086"></a>00086      &amp;                  ncatt,ap,nvatt,cret)
-<a name="l00087"></a>00087 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msesin</span>
-<a name="l00088"></a>00088 <span class="comment">c</span>
-<a name="l00089"></a>00089       <span class="keyword">implicit none</span>
-<a name="l00090"></a>00090       <span class="keywordtype">save</span>
-<a name="l00091"></a>00091       <span class="keywordtype">character*(*)</span> mname,smname
-<a name="l00092"></a>00092       <span class="keywordtype">integer</span> fid,cret,mdim,setype,sgtype
-<a name="l00093"></a>00093       <span class="keywordtype">integer</span> snnode,sncell,ncatt,ap,nvatt,mgtype
-<a name="l00094"></a>00094       <span class="keywordtype">integer</span> msefsin
-<a name="l00095"></a>00095 <span class="comment">c</span>
-<a name="l00096"></a>00096       cret = msefsin(fid,mname,len(mname),mgtype,
-<a name="l00097"></a>00097      &amp;               mdim,smname,setype,snnode,
-<a name="l00098"></a>00098      &amp;               sncell,sgtype,ncatt,ap,nvatt)
-<a name="l00099"></a>00099 <span class="comment">c      </span>
-<a name="l00100"></a>00100       return
-<a name="l00101"></a>00101 <span class="keyword">      end</span>
-<a name="l00102"></a>00102 <span class="comment">c</span>
-<a name="l00103"></a>00103 <span class="comment">c</span>
-<a name="l00104"></a>00104 <span class="comment">c</span>
-<a name="l00105"></a><a class="code" href="a01067_ga43e688e823d3ddd0c1c559451a3894ae.html#ga43e688e823d3ddd0c1c559451a3894ae">00105</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga43e688e823d3ddd0c1c559451a3894ae.html#ga43e688e823d3ddd0c1c559451a3894ae">msesen</a>(fid,mgtype,mname,cret)
-<a name="l00106"></a>00106 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msesen</span>
-<a name="l00107"></a>00107 <span class="comment">c</span>
-<a name="l00108"></a>00108       <span class="keyword">implicit none</span>
-<a name="l00109"></a>00109       <span class="keywordtype">save</span>
-<a name="l00110"></a>00110       <span class="keywordtype">character*(*)</span> mname
-<a name="l00111"></a>00111       <span class="keywordtype">integer</span> fid,cret,mgtype
-<a name="l00112"></a>00112       <span class="keywordtype">integer</span> msefsen
-<a name="l00113"></a>00113 <span class="comment">c</span>
-<a name="l00114"></a>00114       cret = msefsen(fid,mgtype,mname)
-<a name="l00115"></a>00115 <span class="comment">c      </span>
-<a name="l00116"></a>00116       return
-<a name="l00117"></a>00117 <span class="keyword">      end</span>
-<a name="l00118"></a>00118 <span class="comment">c</span>
-<a name="l00119"></a>00119 <span class="comment">c</span>
-<a name="l00120"></a>00120 <span class="comment">c</span>
-<a name="l00121"></a><a class="code" href="a01067_ga83627d3323d4af0d0546f5585fdd7fcb.html#ga83627d3323d4af0d0546f5585fdd7fcb">00121</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga83627d3323d4af0d0546f5585fdd7fcb.html#ga83627d3323d4af0d0546f5585fdd7fcb">msesgt</a>(fid,mname,gtype,cret)
-<a name="l00122"></a>00122 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msesgt</span>
-<a name="l00123"></a>00123 <span class="comment">c</span>
-<a name="l00124"></a>00124       <span class="keyword">implicit none</span>
-<a name="l00125"></a>00125       <span class="keywordtype">save</span>
-<a name="l00126"></a>00126       <span class="keywordtype">character*(*)</span> mname
-<a name="l00127"></a>00127       <span class="keywordtype">integer</span> fid,gtype,cret
-<a name="l00128"></a>00128       <span class="keywordtype">integer</span> msefsgt
-<a name="l00129"></a>00129 <span class="comment">c</span>
-<a name="l00130"></a>00130       gtype = msefsgt(fid,mname,len(mname))
-<a name="l00131"></a>00131 <span class="comment">c</span>
-<a name="l00132"></a>00132       <span class="keyword">if</span> (gtype.lt.0) <span class="keyword">then</span>
-<a name="l00133"></a>00133          cret = -1
-<a name="l00134"></a>00134       <span class="keyword">else</span>
-<a name="l00135"></a>00135          cret = 0
-<a name="l00136"></a>00136       <span class="keyword">endif</span>
-<a name="l00137"></a>00137 <span class="comment">c      </span>
-<a name="l00138"></a>00138       return
-<a name="l00139"></a>00139 <span class="keyword">      end</span>
-<a name="l00140"></a>00140 <span class="comment">c</span>
-<a name="l00141"></a>00141 <span class="comment">c</span>
-<a name="l00142"></a>00142 <span class="comment">c</span>
-<a name="l00143"></a><a class="code" href="a01067_ga5f7862f73c77451fda10a80f4c18f35f.html#ga5f7862f73c77451fda10a80f4c18f35f">00143</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga5f7862f73c77451fda10a80f4c18f35f.html#ga5f7862f73c77451fda10a80f4c18f35f">msevac</a>(fid,mname,aname,atype,anc,cret)
-<a name="l00144"></a>00144 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msevac</span>
-<a name="l00145"></a>00145 <span class="comment">c</span>
-<a name="l00146"></a>00146       <span class="keyword">implicit none</span>
-<a name="l00147"></a>00147       <span class="keywordtype">save</span>
-<a name="l00148"></a>00148       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00149"></a>00149       <span class="keywordtype">integer</span> fid,cret,atype,anc
-<a name="l00150"></a>00150       <span class="keywordtype">integer</span> msefvac
-<a name="l00151"></a>00151 <span class="comment">c</span>
-<a name="l00152"></a>00152       cret = msefvac(fid,mname,len(mname),
-<a name="l00153"></a>00153      &amp;               aname,len(aname),atype,
-<a name="l00154"></a>00154      &amp;               anc)
-<a name="l00155"></a>00155 <span class="comment">c      </span>
-<a name="l00156"></a>00156       return
-<a name="l00157"></a>00157 <span class="keyword">      end</span>
-<a name="l00158"></a>00158 <span class="comment">c</span>
-<a name="l00159"></a>00159 <span class="comment">c</span>
-<a name="l00160"></a>00160 <span class="comment">c</span>
-<a name="l00161"></a><a class="code" href="a01067_gad486929c2cd06de83990ad45823fc3cf.html#gad486929c2cd06de83990ad45823fc3cf">00161</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gad486929c2cd06de83990ad45823fc3cf.html#gad486929c2cd06de83990ad45823fc3cf">msevni</a>(fid,mname,aname,atype,anc,cret)
-<a name="l00162"></a>00162 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msevni</span>
-<a name="l00163"></a>00163 <span class="comment">c</span>
-<a name="l00164"></a>00164       <span class="keyword">implicit none</span>
-<a name="l00165"></a>00165       <span class="keywordtype">save</span>
-<a name="l00166"></a>00166       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00167"></a>00167       <span class="keywordtype">integer</span> fid,cret,atype,anc
-<a name="l00168"></a>00168       <span class="keywordtype">integer</span> msefvni
-<a name="l00169"></a>00169 <span class="comment">c</span>
-<a name="l00170"></a>00170       cret = msefvni(fid,mname,len(mname),
-<a name="l00171"></a>00171      &amp;               aname,len(aname),
-<a name="l00172"></a>00172      &amp;               atype,anc)
-<a name="l00173"></a>00173 <span class="comment">c      </span>
-<a name="l00174"></a>00174       return
-<a name="l00175"></a>00175 <span class="keyword">      end</span>
-<a name="l00176"></a>00176 <span class="comment">c</span>
-<a name="l00177"></a>00177 <span class="comment">c</span>
-<a name="l00178"></a>00178 <span class="comment">c</span>
-<a name="l00179"></a><a class="code" href="a01067_gae7890c940eaa1f8c6d53f6893d0543ba.html#gae7890c940eaa1f8c6d53f6893d0543ba">00179</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gae7890c940eaa1f8c6d53f6893d0543ba.html#gae7890c940eaa1f8c6d53f6893d0543ba">msevai</a>(fid,mname,it,aname,atype,anc,cret)
-<a name="l00180"></a>00180 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msevai</span>
-<a name="l00181"></a>00181 <span class="comment">c</span>
-<a name="l00182"></a>00182       <span class="keyword">implicit none</span>
-<a name="l00183"></a>00183       <span class="keywordtype">save</span>
-<a name="l00184"></a>00184       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00185"></a>00185       <span class="keywordtype">integer</span> fid,cret,atype,anc,it
-<a name="l00186"></a>00186       <span class="keywordtype">integer</span> msefvai
-<a name="l00187"></a>00187 <span class="comment">c</span>
-<a name="l00188"></a>00188       cret = msefvai(fid,mname,len(mname),it,
-<a name="l00189"></a>00189      &amp;               aname,atype,anc)
-<a name="l00190"></a>00190 <span class="comment">c      </span>
-<a name="l00191"></a>00191       return
-<a name="l00192"></a>00192 <span class="keyword">      end</span>
-<a name="l00193"></a>00193 <span class="comment">c</span>
-<a name="l00194"></a>00194 <span class="comment">c</span>
-<a name="l00195"></a>00195 <span class="comment">c</span>
-<a name="l00196"></a><a class="code" href="a01067_gab1cd10c94f2ebafc51805c5490597253.html#gab1cd10c94f2ebafc51805c5490597253">00196</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gab1cd10c94f2ebafc51805c5490597253.html#gab1cd10c94f2ebafc51805c5490597253">mseasz</a>(atype,size,cret)
-<a name="l00197"></a>00197 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mseasz</span>
-<a name="l00198"></a>00198 <span class="comment">c</span>
-<a name="l00199"></a>00199       <span class="keyword">implicit none</span>
-<a name="l00200"></a>00200       <span class="keywordtype">save</span>
-<a name="l00201"></a>00201       <span class="keywordtype">integer</span> size,atype,cret
-<a name="l00202"></a>00202       <span class="keywordtype">integer</span> msefasz
-<a name="l00203"></a>00203 <span class="comment">c</span>
-<a name="l00204"></a>00204       <span class="keyword">size</span> = msefasz(atype)
-<a name="l00205"></a>00205 <span class="comment">c</span>
-<a name="l00206"></a>00206       <span class="keyword">if</span> (size.lt.0) <span class="keyword">then</span>
-<a name="l00207"></a>00207          cret = -1
-<a name="l00208"></a>00208       <span class="keyword">else</span>
-<a name="l00209"></a>00209          cret = 0
-<a name="l00210"></a>00210       <span class="keyword">endif</span>
-<a name="l00211"></a>00211 <span class="comment">c      </span>
-<a name="l00212"></a>00212       return
-<a name="l00213"></a>00213 <span class="keyword">      end</span>
-<a name="l00214"></a>00214 <span class="comment">c</span>
-<a name="l00215"></a>00215 <span class="comment">c</span>
-<a name="l00216"></a>00216 <span class="comment">c</span>
-<a name="l00217"></a><a class="code" href="a01067_ga60f2d448a1b86749c7049e0ed3cea3bd.html#ga60f2d448a1b86749c7049e0ed3cea3bd">00217</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga60f2d448a1b86749c7049e0ed3cea3bd.html#ga60f2d448a1b86749c7049e0ed3cea3bd">mseraw</a>(fid,mname,aname,atype,anc,
-<a name="l00218"></a>00218      &amp;                  setype,val,cret)
-<a name="l00219"></a>00219 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mseraw</span>
-<a name="l00220"></a>00220 <span class="comment">c</span>
-<a name="l00221"></a>00221       <span class="keyword">implicit none</span>
-<a name="l00222"></a>00222       <span class="keywordtype">save</span>
-<a name="l00223"></a>00223       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00224"></a>00224       <span class="keywordtype">integer</span> fid,cret,atype,anc,setype
-<a name="l00225"></a>00225       <span class="keywordtype">real*8</span> val(*)
-<a name="l00226"></a>00226       <span class="keywordtype">integer</span> msefraw
-<a name="l00227"></a>00227 <span class="comment">c</span>
-<a name="l00228"></a>00228       cret = msefraw(fid,mname,len(mname),
-<a name="l00229"></a>00229      &amp;               aname,len(aname),atype,
-<a name="l00230"></a>00230      &amp;               anc,setype,val)
-<a name="l00231"></a>00231 <span class="comment">c      </span>
-<a name="l00232"></a>00232       return
-<a name="l00233"></a>00233 <span class="keyword">      end</span>
-<a name="l00234"></a>00234 <span class="comment">c</span>
-<a name="l00235"></a>00235 <span class="comment">c</span>
-<a name="l00236"></a>00236 <span class="comment">c</span>
-<a name="l00237"></a><a class="code" href="a01067_ga37c2870b9d3ae0a4f240dc8f2d6547db.html#ga37c2870b9d3ae0a4f240dc8f2d6547db">00237</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga37c2870b9d3ae0a4f240dc8f2d6547db.html#ga37c2870b9d3ae0a4f240dc8f2d6547db">mseiaw</a>(fid,mname,aname,atype,anc,
-<a name="l00238"></a>00238      &amp;                  setype,val,cret)
-<a name="l00239"></a>00239 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mseiaw</span>
-<a name="l00240"></a>00240 <span class="comment">c</span>
-<a name="l00241"></a>00241       <span class="keyword">implicit none</span>
-<a name="l00242"></a>00242       <span class="keywordtype">save</span>
-<a name="l00243"></a>00243       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00244"></a>00244       <span class="keywordtype">integer</span> fid,cret,atype,anc,setype
-<a name="l00245"></a>00245       <span class="keywordtype">integer</span> val(*)
-<a name="l00246"></a>00246       <span class="keywordtype">integer</span> msefiaw
-<a name="l00247"></a>00247 <span class="comment">c</span>
-<a name="l00248"></a>00248       cret = msefiaw(fid,mname,len(mname),
-<a name="l00249"></a>00249      &amp;               aname,len(aname),atype,
-<a name="l00250"></a>00250      &amp;               anc,setype,val)
-<a name="l00251"></a>00251 <span class="comment">c      </span>
-<a name="l00252"></a>00252       return
-<a name="l00253"></a>00253 <span class="keyword">      end</span>
-<a name="l00254"></a>00254 <span class="comment">c</span>
-<a name="l00255"></a>00255 <span class="comment">c</span>
-<a name="l00256"></a>00256 <span class="comment">c</span>
-<a name="l00257"></a><a class="code" href="a01067_ga4e1629648a6de4834329c3bd5dc3d92c.html#ga4e1629648a6de4834329c3bd5dc3d92c">00257</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga4e1629648a6de4834329c3bd5dc3d92c.html#ga4e1629648a6de4834329c3bd5dc3d92c">msesaw</a>(fid,mname,aname,atype,anc,
-<a name="l00258"></a>00258      &amp;                  setype,val,cret)
-<a name="l00259"></a>00259 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msesaw</span>
-<a name="l00260"></a>00260 <span class="comment">c</span>
-<a name="l00261"></a>00261       <span class="keyword">implicit none</span>
-<a name="l00262"></a>00262       <span class="keywordtype">save</span>
-<a name="l00263"></a>00263       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00264"></a>00264       <span class="keywordtype">integer</span> fid,cret,atype,anc,setype
-<a name="l00265"></a>00265       <span class="keywordtype">character *(*)</span> val
-<a name="l00266"></a>00266       <span class="keywordtype">integer</span> msefsaw
-<a name="l00267"></a>00267 <span class="comment">c</span>
-<a name="l00268"></a>00268       cret = msefsaw(fid,mname,len(mname),
-<a name="l00269"></a>00269      &amp;               aname,len(aname),atype,
-<a name="l00270"></a>00270      &amp;               anc,setype,val,anc*64)
-<a name="l00271"></a>00271 <span class="comment">c      </span>
-<a name="l00272"></a>00272       return
-<a name="l00273"></a>00273 <span class="keyword">      end</span>
-<a name="l00274"></a>00274 <span class="comment">c</span>
-<a name="l00275"></a>00275 <span class="comment">c</span>
-<a name="l00276"></a>00276 <span class="comment">c</span>
-<a name="l00277"></a><a class="code" href="a01067_gafb90ddf463c56822261e1e0a3f49340e.html#gafb90ddf463c56822261e1e0a3f49340e">00277</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gafb90ddf463c56822261e1e0a3f49340e.html#gafb90ddf463c56822261e1e0a3f49340e">mserpw</a>(fid,mname,aname,atype,anc,
-<a name="l00278"></a>00278      &amp;                  setype,pname,val,cret)
-<a name="l00279"></a>00279 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mserpw</span>
-<a name="l00280"></a>00280 <span class="comment">c</span>
-<a name="l00281"></a>00281       <span class="keyword">implicit none</span>
-<a name="l00282"></a>00282       <span class="keywordtype">save</span>
-<a name="l00283"></a>00283       <span class="keywordtype">character*(*)</span> mname,aname,pname
-<a name="l00284"></a>00284       <span class="keywordtype">integer</span> fid,cret,atype,anc,setype
-<a name="l00285"></a>00285       <span class="keywordtype">real*8</span> val(*)
-<a name="l00286"></a>00286       <span class="keywordtype">integer</span> msefrpw
-<a name="l00287"></a>00287 <span class="comment">c</span>
-<a name="l00288"></a>00288       cret = msefrpw(fid,mname,len(mname),
-<a name="l00289"></a>00289      &amp;               aname,len(aname),atype,
-<a name="l00290"></a>00290      &amp;               anc,setype,pname,len(pname),
-<a name="l00291"></a>00291      &amp;               val)
-<a name="l00292"></a>00292 <span class="comment">c      </span>
-<a name="l00293"></a>00293       return
-<a name="l00294"></a>00294 <span class="keyword">      end</span>
-<a name="l00295"></a>00295 <span class="comment">c</span>
-<a name="l00296"></a>00296 <span class="comment">c</span>
-<a name="l00297"></a>00297 <span class="comment">c</span>
-<a name="l00298"></a><a class="code" href="a01067_ga9bdd31f4d8ed07c9f0fc96f340d9234d.html#ga9bdd31f4d8ed07c9f0fc96f340d9234d">00298</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga9bdd31f4d8ed07c9f0fc96f340d9234d.html#ga9bdd31f4d8ed07c9f0fc96f340d9234d">mseipw</a>(fid,mname,aname,atype,anc,
-<a name="l00299"></a>00299      &amp;                  setype,pname,val,cret)
-<a name="l00300"></a>00300 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mseipw</span>
-<a name="l00301"></a>00301 <span class="comment">c</span>
-<a name="l00302"></a>00302       <span class="keyword">implicit none</span>
-<a name="l00303"></a>00303       <span class="keywordtype">save</span>
-<a name="l00304"></a>00304       <span class="keywordtype">character*(*)</span> mname,aname,pname
-<a name="l00305"></a>00305       <span class="keywordtype">integer</span> fid,cret,atype,anc,setype
-<a name="l00306"></a>00306       <span class="keywordtype">integer</span> val(*)
-<a name="l00307"></a>00307       <span class="keywordtype">integer</span> msefipw
-<a name="l00308"></a>00308 <span class="comment">c</span>
-<a name="l00309"></a>00309       cret = msefipw(fid,mname,len(mname),
-<a name="l00310"></a>00310      &amp;               aname,len(aname),atype,
-<a name="l00311"></a>00311      &amp;               anc,setype,pname,len(pname),
-<a name="l00312"></a>00312      &amp;               val)
-<a name="l00313"></a>00313 <span class="comment">c      </span>
-<a name="l00314"></a>00314       return
-<a name="l00315"></a>00315 <span class="keyword">      end</span>
-<a name="l00316"></a>00316 <span class="comment">c</span>
-<a name="l00317"></a>00317 <span class="comment">c</span>
-<a name="l00318"></a>00318 <span class="comment">c</span>
-<a name="l00319"></a><a class="code" href="a01067_ga802fc8379d73d146d0771518f8da150a.html#ga802fc8379d73d146d0771518f8da150a">00319</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga802fc8379d73d146d0771518f8da150a.html#ga802fc8379d73d146d0771518f8da150a">msespw</a>(fid,mname,aname,atype,anc,
-<a name="l00320"></a>00320      &amp;                  setype,pname,val,cret)
-<a name="l00321"></a>00321 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msespw</span>
-<a name="l00322"></a>00322 <span class="comment">c</span>
-<a name="l00323"></a>00323       <span class="keyword">implicit none</span>
-<a name="l00324"></a>00324       <span class="keywordtype">save</span>
-<a name="l00325"></a>00325       <span class="keywordtype">character*(*)</span> mname,aname,pname
-<a name="l00326"></a>00326       <span class="keywordtype">integer</span> fid,cret,atype,anc,setype
-<a name="l00327"></a>00327       <span class="keywordtype">character *(*)</span> val
-<a name="l00328"></a>00328       <span class="keywordtype">integer</span> msefspw
-<a name="l00329"></a>00329 <span class="comment">c</span>
-<a name="l00330"></a>00330       cret = msefspw(fid,mname,len(mname),
-<a name="l00331"></a>00331      &amp;               aname,len(aname),atype,
-<a name="l00332"></a>00332      &amp;               anc,setype,pname,len(pname),
-<a name="l00333"></a>00333      &amp;               val,64*anc)
-<a name="l00334"></a>00334 <span class="comment">c      </span>
-<a name="l00335"></a>00335       return
-<a name="l00336"></a>00336 <span class="keyword">      end</span>
-<a name="l00337"></a>00337 <span class="comment">c</span>
-<a name="l00338"></a>00338 <span class="comment">c</span>
-<a name="l00339"></a>00339 <span class="comment">c</span>
-<a name="l00340"></a><a class="code" href="a01067_gad53403a1961254a1356c70c375c12cf6.html#gad53403a1961254a1356c70c375c12cf6">00340</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gad53403a1961254a1356c70c375c12cf6.html#gad53403a1961254a1356c70c375c12cf6">msecni</a>(fid,mname,aname,atype,anc,
-<a name="l00341"></a>00341      &amp;                  setype,pname,psize,cret)
-<a name="l00342"></a>00342 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msecni</span>
-<a name="l00343"></a>00343 <span class="comment">c</span>
-<a name="l00344"></a>00344       <span class="keyword">implicit none</span>
-<a name="l00345"></a>00345       <span class="keywordtype">save</span>
-<a name="l00346"></a>00346       <span class="keywordtype">character*(*)</span> mname,aname,pname
-<a name="l00347"></a>00347       <span class="keywordtype">integer</span> fid,cret,atype,anc,setype,psize
-<a name="l00348"></a>00348       <span class="keywordtype">integer</span> msefcni
-<a name="l00349"></a>00349 <span class="comment">c</span>
-<a name="l00350"></a>00350       cret = msefcni(fid,mname,len(mname),
-<a name="l00351"></a>00351      &amp;               aname,len(aname),atype,
-<a name="l00352"></a>00352      &amp;               anc,setype,pname,psize)
-<a name="l00353"></a>00353 <span class="comment">c      </span>
-<a name="l00354"></a>00354       return
-<a name="l00355"></a>00355 <span class="keyword">      end</span>
-<a name="l00356"></a>00356 <span class="comment">c</span>
-<a name="l00357"></a>00357 <span class="comment">c</span>
-<a name="l00358"></a>00358 <span class="comment">c</span>
-<a name="l00359"></a><a class="code" href="a01067_gad8857ccbcfc7ff55deb000b9b19d5d63.html#gad8857ccbcfc7ff55deb000b9b19d5d63">00359</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gad8857ccbcfc7ff55deb000b9b19d5d63.html#gad8857ccbcfc7ff55deb000b9b19d5d63">msecai</a>(fid,mname,it,aname,atype,anc,
-<a name="l00360"></a>00360      &amp;                  setype,pname,psize,cret)
-<a name="l00361"></a>00361 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msecai</span>
-<a name="l00362"></a>00362 <span class="comment">c</span>
-<a name="l00363"></a>00363       <span class="keyword">implicit none</span>
-<a name="l00364"></a>00364       <span class="keywordtype">save</span>
-<a name="l00365"></a>00365       <span class="keywordtype">character*(*)</span> mname,aname,pname
-<a name="l00366"></a>00366       <span class="keywordtype">integer</span> fid,cret,atype,anc,setype,psize,it
-<a name="l00367"></a>00367       <span class="keywordtype">integer</span> msefcai
-<a name="l00368"></a>00368 <span class="comment">c</span>
-<a name="l00369"></a>00369       cret = msefcai(fid,mname,len(mname),it,
-<a name="l00370"></a>00370      &amp;               aname,atype,
-<a name="l00371"></a>00371      &amp;               anc,setype,pname,psize)
-<a name="l00372"></a>00372 <span class="comment">c      </span>
-<a name="l00373"></a>00373       return
-<a name="l00374"></a>00374 <span class="keyword">      end</span>
-<a name="l00375"></a>00375 <span class="comment">c</span>
-<a name="l00376"></a>00376 <span class="comment">c</span>
-<a name="l00377"></a>00377 <span class="comment">c</span>
-<a name="l00378"></a><a class="code" href="a01067_ga51727887d739a3b3732ba470e596ce3f.html#ga51727887d739a3b3732ba470e596ce3f">00378</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga51727887d739a3b3732ba470e596ce3f.html#ga51727887d739a3b3732ba470e596ce3f">mserar</a>(fid,mname,aname,val,cret)
-<a name="l00379"></a>00379 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mserar</span>
-<a name="l00380"></a>00380 <span class="comment">c</span>
-<a name="l00381"></a>00381       <span class="keyword">implicit none</span>
-<a name="l00382"></a>00382       <span class="keywordtype">save</span>
-<a name="l00383"></a>00383       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00384"></a>00384       <span class="keywordtype">integer</span> fid,cret
-<a name="l00385"></a>00385       <span class="keywordtype">real*8</span> val(*)
-<a name="l00386"></a>00386       <span class="keywordtype">integer</span> msefrar
-<a name="l00387"></a>00387 <span class="comment">c</span>
-<a name="l00388"></a>00388       cret = msefrar(fid,mname,len(mname),
-<a name="l00389"></a>00389      &amp;               aname,len(aname),val)
-<a name="l00390"></a>00390 <span class="comment">c      </span>
-<a name="l00391"></a>00391       return
-<a name="l00392"></a>00392 <span class="keyword">      end</span>
-<a name="l00393"></a>00393 <span class="comment">c</span>
-<a name="l00394"></a>00394 <span class="comment">c</span>
-<a name="l00395"></a>00395 <span class="comment">c</span>
-<a name="l00396"></a><a class="code" href="a01067_ga3d106f2ce183a5d1bab0bceddf5ca8fd.html#ga3d106f2ce183a5d1bab0bceddf5ca8fd">00396</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_ga3d106f2ce183a5d1bab0bceddf5ca8fd.html#ga3d106f2ce183a5d1bab0bceddf5ca8fd">mseiar</a>(fid,mname,aname,val,cret)
-<a name="l00397"></a>00397 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mseiar</span>
-<a name="l00398"></a>00398 <span class="comment">c</span>
-<a name="l00399"></a>00399       <span class="keyword">implicit none</span>
-<a name="l00400"></a>00400       <span class="keywordtype">save</span>
-<a name="l00401"></a>00401       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00402"></a>00402       <span class="keywordtype">integer</span> fid,cret
-<a name="l00403"></a>00403       <span class="keywordtype">integer</span> val(*)
-<a name="l00404"></a>00404       <span class="keywordtype">integer</span> msefiar
-<a name="l00405"></a>00405 <span class="comment">c</span>
-<a name="l00406"></a>00406       cret = msefiar(fid,mname,len(mname),
-<a name="l00407"></a>00407      &amp;               aname,len(aname),val)
-<a name="l00408"></a>00408 <span class="comment">c      </span>
-<a name="l00409"></a>00409       return
-<a name="l00410"></a>00410 <span class="keyword">      end</span>
-<a name="l00411"></a>00411 <span class="comment">c</span>
-<a name="l00412"></a>00412 <span class="comment">c</span>
-<a name="l00413"></a>00413 <span class="comment">c</span>
-<a name="l00414"></a><a class="code" href="a01067_gaae3d520c36392441c49f4ae22aa06285.html#gaae3d520c36392441c49f4ae22aa06285">00414</a>       <span class="keyword">subroutine </span><a class="code" href="a01067_gaae3d520c36392441c49f4ae22aa06285.html#gaae3d520c36392441c49f4ae22aa06285">msesar</a>(fid,mname,aname,val,cret)
-<a name="l00415"></a>00415 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: msesar</span>
-<a name="l00416"></a>00416 <span class="comment">c</span>
-<a name="l00417"></a>00417       <span class="keyword">implicit none</span>
-<a name="l00418"></a>00418       <span class="keywordtype">save</span>
-<a name="l00419"></a>00419       <span class="keywordtype">character*(*)</span> mname,aname
-<a name="l00420"></a>00420       <span class="keywordtype">integer</span> fid,cret
-<a name="l00421"></a>00421       <span class="keywordtype">character *(*)</span> val
-<a name="l00422"></a>00422       <span class="keywordtype">integer</span> msefsar
-<a name="l00423"></a>00423 <span class="comment">c</span>
-<a name="l00424"></a>00424       cret = msefsar(fid,mname,len(mname),
-<a name="l00425"></a>00425      &amp;               aname,len(aname),
-<a name="l00426"></a>00426      &amp;               val)
-<a name="l00427"></a>00427 <span class="comment">c      </span>
-<a name="l00428"></a>00428       return
-<a name="l00429"></a>00429 <span class="keyword">      end</span>
-</pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:08 2016 pour MED fichier par&nbsp;
-<a href="http://www.doxygen.org/index.html">
-<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+<a href="a00717.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
+<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment"> *</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="comment"> *  (at your option) any later version.</span></div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;<span class="comment"> *</span></div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="comment"> *  MED is distributed in the hope that it will be useful,</span></div>
+<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
+<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="comment"> *  GNU Lesser General Public License for more details.</span></div>
+<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;<span class="comment"> *</span></div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span></div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
+<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;</div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;</div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00575.html">med.h</a>&gt;</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00579.html">med_config.h</a>&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a00587.html">med_outils.h</a>&gt;</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<a class="code" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div>
+<div class="line"><a name="l00036"></a><span class="lineno"><a class="line" href="a01051_gad035aff280ecddf85a8e9899607c385c.html#gad035aff280ecddf85a8e9899607c385c">   36</a></span>&#160;<a class="code" href="a01051_gad035aff280ecddf85a8e9899607c385c.html#gad035aff280ecddf85a8e9899607c385c">MEDmeshAttributeRd</a>(<span class="keyword">const</span> <a class="code" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid,</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;                   <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> meshname,</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;                   <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    * <span class="keyword">const</span> isolatednodes,</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;                   <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    * <span class="keyword">const</span> verticesnodes,</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;                   <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    * <span class="keyword">const</span> cellmaxnodes)</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;{</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;  <a class="code" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _ret=-1;</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;  <a class="code" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> _meshid;</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;  <span class="keywordtype">char</span>    _path [<a class="code" href="a00587_a634972806c339a5f3bdbd7b87c6d6a88.html#a634972806c339a5f3bdbd7b87c6d6a88">MED_MESH_GRP_SIZE</a>+<a class="code" href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<a class="code" href="a00587_a6c1d30a573c83bcfdd03b8c5a72cf5c7.html#a6c1d30a573c83bcfdd03b8c5a72cf5c7">MED_MESH_GRP</a>;</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;  *isolatednodes=0;</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;  *verticesnodes=0;</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;  *cellmaxnodes =0;</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;  <span class="comment">/*</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">   * On inhibe le gestionnaire d&#39;erreur</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="comment">   */</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;  <a class="code" href="a00582_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;  <span class="comment">/*</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">   * Si le maillage n&#39;existe pas =&gt; erreur</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="comment">   */</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;  strcat(_path,meshname);</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;  <span class="keywordflow">if</span> ((_meshid = <a class="code" href="a00582_af775dd376732be53213f8fc007e58bba.html#af775dd376732be53213f8fc007e58bba">_MEDdatagroupOuvrir</a>(fid,_path)) &lt; 0) {</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <a class="code" href="a00589_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00580_a0bbda4699e6c5e9a9c3189b702e6f6e6.html#a0bbda4699e6c5e9a9c3189b702e6f6e6">MED_ERR_OPEN</a>,<a class="code" href="a00580_a3e3ac48003b7eac5a1aecac139bcc201.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,_path);</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <a class="code" href="a00589_a842c3eacac6f6ea4c36848cd7cd955c2.html#a842c3eacac6f6ea4c36848cd7cd955c2">ISCRUTE_id</a>(_meshid);<span class="keywordflow">goto</span> ERROR;</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;  }</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;  <span class="comment">/*</span></div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="comment">   * Lecture de l&#39;attribut &quot;Nombre de Noeuds Isoles&quot;</span></div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="comment">   */</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;  <span class="keywordflow">if</span> ( <a class="code" href="a00582_a652ae7052a4ac03bc148797be71d789d.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(_meshid,<a class="code" href="a00587_ac3779d152e9cc7fc4e196f86e2f3e86a.html#ac3779d152e9cc7fc4e196f86e2f3e86a">MED_NOM_NNI</a>,isolatednodes) &lt; 0 ) {</div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    _ret = <a class="code" href="a00580_ac3d72eee2022402ffdc5851d2dc98584.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>+<a class="code" href="a00580_a839396052811187e23547f71d50ab39b.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>;</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;  } <span class="keywordflow">else</span> {</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    _ret =0;</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;  }</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;  <span class="comment">/*</span></div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;<span class="comment">   * Lecture de l&#39;attribut &quot;Nombre de Noeuds Sommets&quot;</span></div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;<span class="comment">   */</span></div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;  <span class="keywordflow">if</span> ( <a class="code" href="a00582_a652ae7052a4ac03bc148797be71d789d.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(_meshid,<a class="code" href="a00587_a3e754bbdcaab0650dbb95638756d7337.html#a3e754bbdcaab0650dbb95638756d7337">MED_NOM_NNS</a>,verticesnodes) &lt; 0 ) {</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="keywordflow">if</span> (_ret &gt;= 0 ) <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;  } <span class="keywordflow">else</span> {</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="keywordflow">if</span> (_ret &lt; 0 ) <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;  }</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;</div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;</div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;  <span class="comment">/*</span></div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;<span class="comment">   * Lecture de l&#39;attribut &quot;Nombre de Noeuds Max par maille&quot;</span></div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;<span class="comment">   */</span></div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;  <span class="keywordflow">if</span> ( <a class="code" href="a00582_a652ae7052a4ac03bc148797be71d789d.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(_meshid,<a class="code" href="a00587_a6eda90fc8aa56ccaaf51d7d1fcfc59f3.html#a6eda90fc8aa56ccaaf51d7d1fcfc59f3">MED_NOM_NNM</a>,cellmaxnodes) &lt; 0 ) {</div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="keywordflow">if</span> (_ret &gt;= 0 ) <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;  } <span class="keywordflow">else</span> {</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    <span class="keywordflow">if</span> (_ret &lt; 0 ) <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;  }</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;</div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;  _ret = 0;</div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160; ERROR:</div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;</div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;  <span class="keywordflow">if</span> (_meshid&gt;0)            <span class="keywordflow">if</span> (<a class="code" href="a00582_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(_meshid) &lt; 0) {</div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <a class="code" href="a00589_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00580_a444c5e2cb5b9f60b769909297300ac14.html#a444c5e2cb5b9f60b769909297300ac14">MED_ERR_CLOSE</a>,<a class="code" href="a00580_a3e3ac48003b7eac5a1aecac139bcc201.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,_path);</div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;    <a class="code" href="a00589_a842c3eacac6f6ea4c36848cd7cd955c2.html#a842c3eacac6f6ea4c36848cd7cd955c2">ISCRUTE_id</a>(_meshid);</div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;  }</div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;</div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;  <span class="keywordflow">return</span> _ret;</div>
+<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;}</div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;</div>
+<div class="ttc" id="a00580_a839396052811187e23547f71d50ab39b_html_a839396052811187e23547f71d50ab39b"><div class="ttname"><a href="a00580_a839396052811187e23547f71d50ab39b.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a></div><div class="ttdeci">#define MED_ERR_ATTRIBUTE</div><div class="ttdef"><b>Definition:</b> <a href="a00580_source.html#l00099">med_err.h:99</a></div></div>
+<div class="ttc" id="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba_html_abd29d7c6abaef5da2a5ed1b73464f0ba"><div class="ttname"><a href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div><div class="ttdeci">herr_t med_err</div><div class="ttdef"><b>Definition:</b> <a href="a00575_source.html#l00325">med.h:325</a></div></div>
+<div class="ttc" id="a00580_ac3d72eee2022402ffdc5851d2dc98584_html_ac3d72eee2022402ffdc5851d2dc98584"><div class="ttname"><a href="a00580_ac3d72eee2022402ffdc5851d2dc98584.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a></div><div class="ttdeci">#define MED_ERR_READ</div><div class="ttdef"><b>Definition:</b> <a href="a00580_source.html#l00025">med_err.h:25</a></div></div>
+<div class="ttc" id="a00579_html"><div class="ttname"><a href="a00579.html">med_config.h</a></div></div>
+<div class="ttc" id="a00587_html"><div class="ttname"><a href="a00587.html">med_outils.h</a></div></div>
+<div class="ttc" id="a00575_html"><div class="ttname"><a href="a00575.html">med.h</a></div></div>
+<div class="ttc" id="a00587_a6c1d30a573c83bcfdd03b8c5a72cf5c7_html_a6c1d30a573c83bcfdd03b8c5a72cf5c7"><div class="ttname"><a href="a00587_a6c1d30a573c83bcfdd03b8c5a72cf5c7.html#a6c1d30a573c83bcfdd03b8c5a72cf5c7">MED_MESH_GRP</a></div><div class="ttdeci">#define MED_MESH_GRP</div><div class="ttdef"><b>Definition:</b> <a href="a00587_source.html#l00157">med_outils.h:157</a></div></div>
+<div class="ttc" id="a00575_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a00575_source.html#l00335">med.h:335</a></div></div>
+<div class="ttc" id="a00587_a3e754bbdcaab0650dbb95638756d7337_html_a3e754bbdcaab0650dbb95638756d7337"><div class="ttname"><a href="a00587_a3e754bbdcaab0650dbb95638756d7337.html#a3e754bbdcaab0650dbb95638756d7337">MED_NOM_NNS</a></div><div class="ttdeci">#define MED_NOM_NNS</div><div class="ttdef"><b>Definition:</b> <a href="a00587_source.html#l00042">med_outils.h:42</a></div></div>
+<div class="ttc" id="a00580_a444c5e2cb5b9f60b769909297300ac14_html_a444c5e2cb5b9f60b769909297300ac14"><div class="ttname"><a href="a00580_a444c5e2cb5b9f60b769909297300ac14.html#a444c5e2cb5b9f60b769909297300ac14">MED_ERR_CLOSE</a></div><div class="ttdeci">#define MED_ERR_CLOSE</div><div class="ttdef"><b>Definition:</b> <a href="a00580_source.html#l00027">med_err.h:27</a></div></div>
+<div class="ttc" id="a00582_ae3ba55fd16381090e93f0ee8e3f9e6c6_html_ae3ba55fd16381090e93f0ee8e3f9e6c6"><div class="ttname"><a href="a00582_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a></div><div class="ttdeci">MEDC_EXPORT med_err _MEDdatagroupFermer(med_idt id)</div></div>
+<div class="ttc" id="a00589_a842c3eacac6f6ea4c36848cd7cd955c2_html_a842c3eacac6f6ea4c36848cd7cd955c2"><div class="ttname"><a href="a00589_a842c3eacac6f6ea4c36848cd7cd955c2.html#a842c3eacac6f6ea4c36848cd7cd955c2">ISCRUTE_id</a></div><div class="ttdeci">#define ISCRUTE_id(entier)</div><div class="ttdef"><b>Definition:</b> <a href="a00589_source.html#l00311">med_utils.h:311</a></div></div>
+<div class="ttc" id="a00582_aa645db37de32784a120a8deb350095e1_html_aa645db37de32784a120a8deb350095e1"><div class="ttname"><a href="a00582_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a></div><div class="ttdeci">MEDC_EXPORT void _MEDmodeErreurVerrouiller(void)</div></div>
+<div class="ttc" id="a00580_a3e3ac48003b7eac5a1aecac139bcc201_html_a3e3ac48003b7eac5a1aecac139bcc201"><div class="ttname"><a href="a00580_a3e3ac48003b7eac5a1aecac139bcc201.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a></div><div class="ttdeci">#define MED_ERR_DATAGROUP</div><div class="ttdef"><b>Definition:</b> <a href="a00580_source.html#l00098">med_err.h:98</a></div></div>
+<div class="ttc" id="a00575_afa4ec8284026c8c5545e5333475fb65a_html_afa4ec8284026c8c5545e5333475fb65a"><div class="ttname"><a href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a></div><div class="ttdeci">hid_t med_idt</div><div class="ttdef"><b>Definition:</b> <a href="a00575_source.html#l00324">med.h:324</a></div></div>
+<div class="ttc" id="a00582_af775dd376732be53213f8fc007e58bba_html_af775dd376732be53213f8fc007e58bba"><div class="ttname"><a href="a00582_af775dd376732be53213f8fc007e58bba.html#af775dd376732be53213f8fc007e58bba">_MEDdatagroupOuvrir</a></div><div class="ttdeci">MEDC_EXPORT med_idt _MEDdatagroupOuvrir(med_idt pid, const char *const nom)</div></div>
+<div class="ttc" id="a00587_a634972806c339a5f3bdbd7b87c6d6a88_html_a634972806c339a5f3bdbd7b87c6d6a88"><div class="ttname"><a href="a00587_a634972806c339a5f3bdbd7b87c6d6a88.html#a634972806c339a5f3bdbd7b87c6d6a88">MED_MESH_GRP_SIZE</a></div><div class="ttdeci">#define MED_MESH_GRP_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a00587_source.html#l00158">med_outils.h:158</a></div></div>
+<div class="ttc" id="a01051_gad035aff280ecddf85a8e9899607c385c_html_gad035aff280ecddf85a8e9899607c385c"><div class="ttname"><a href="a01051_gad035aff280ecddf85a8e9899607c385c.html#gad035aff280ecddf85a8e9899607c385c">MEDmeshAttributeRd</a></div><div class="ttdeci">med_err MEDmeshAttributeRd(const med_idt fid, const char *const meshname, med_int *const isolatednodes, med_int *const verticesnodes, med_int *const cellmaxnodes)</div><div class="ttdoc">Cette routine permet la lecture des attributs optionnels d&#39;un maillage. </div><div class="ttdef"><b>Definition:</b> <a href="a00717_source.html#l00036">MEDmeshAttributeRd.c:36</a></div></div>
+<div class="ttc" id="a00587_ac3779d152e9cc7fc4e196f86e2f3e86a_html_ac3779d152e9cc7fc4e196f86e2f3e86a"><div class="ttname"><a href="a00587_ac3779d152e9cc7fc4e196f86e2f3e86a.html#ac3779d152e9cc7fc4e196f86e2f3e86a">MED_NOM_NNI</a></div><div class="ttdeci">#define MED_NOM_NNI</div><div class="ttdef"><b>Definition:</b> <a href="a00587_source.html#l00044">med_outils.h:44</a></div></div>
+<div class="ttc" id="a00580_a0bbda4699e6c5e9a9c3189b702e6f6e6_html_a0bbda4699e6c5e9a9c3189b702e6f6e6"><div class="ttname"><a href="a00580_a0bbda4699e6c5e9a9c3189b702e6f6e6.html#a0bbda4699e6c5e9a9c3189b702e6f6e6">MED_ERR_OPEN</a></div><div class="ttdeci">#define MED_ERR_OPEN</div><div class="ttdef"><b>Definition:</b> <a href="a00580_source.html#l00034">med_err.h:34</a></div></div>
+<div class="ttc" id="a00575_a0ae989cbbfeecbb5296b3ceba8dab886_html_a0ae989cbbfeecbb5296b3ceba8dab886"><div class="ttname"><a href="a00575_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a></div><div class="ttdeci">#define MED_NAME_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a00575_source.html#l00077">med.h:77</a></div></div>
+<div class="ttc" id="a00582_a652ae7052a4ac03bc148797be71d789d_html_a652ae7052a4ac03bc148797be71d789d"><div class="ttname"><a href="a00582_a652ae7052a4ac03bc148797be71d789d.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a></div><div class="ttdeci">#define _MEDattrEntierLire(x, y, z)</div><div class="ttdef"><b>Definition:</b> <a href="a00582_source.html#l00064">med_hdfi.h:64</a></div></div>
+<div class="ttc" id="a00587_a6eda90fc8aa56ccaaf51d7d1fcfc59f3_html_a6eda90fc8aa56ccaaf51d7d1fcfc59f3"><div class="ttname"><a href="a00587_a6eda90fc8aa56ccaaf51d7d1fcfc59f3.html#a6eda90fc8aa56ccaaf51d7d1fcfc59f3">MED_NOM_NNM</a></div><div class="ttdeci">#define MED_NOM_NNM</div><div class="ttdef"><b>Definition:</b> <a href="a00587_source.html#l00043">med_outils.h:43</a></div></div>
+<div class="ttc" id="a00589_a07852156956867e0134fc219d370b8d4_html_a07852156956867e0134fc219d370b8d4"><div class="ttname"><a href="a00589_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a></div><div class="ttdeci">#define MED_ERR_(rt, r1, r2, r3)</div><div class="ttdef"><b>Definition:</b> <a href="a00589_source.html#l00158">med_utils.h:158</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Mardi 31 Octobre 2017 17:15:27 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.9.1
+</small></address>
 </body>
 </html>

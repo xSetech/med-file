@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -45,7 +45,7 @@ _MEDfieldnValue236(int dummy, ...)
   int                   _dummy                     =0;
   char     _localizationname  [MED_TAILLE_NOM+1]                 = "";
   char     _tmpprofilename    [MED_NAME_SIZE+1]                  = "", *_profilename=0;
-  char     _path              [MED_TAILLE_GAUSS+MED_TAILLE_NOM+1]= MED_GAUSS;
+  char     _path              [MED_LOCALIZATION_GRP_SIZE+MED_TAILLE_NOM+1]= MED_LOCALIZATION_GRP;
   char     _geotype           [MED_TAILLE_NOM_ENTITE+1]          = "";
 
 

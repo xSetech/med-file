@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -31,7 +31,7 @@ void _MEDsubdomainComputingStepInfo236(int dummy, ...) {
 
   med_idt  _jntid=0;
   med_err  _ret=-1,_err=-1;
-  char     _path[MED_TAILLE_MAA+MED_TAILLE_NOM+MED_TAILLE_JNT+MED_TAILLE_NOM+1]=MED_MAA;
+  char     _path[MED_MESH_GRP_SIZE+MED_TAILLE_NOM+MED_JOINT_GRP_SIZE+MED_TAILLE_NOM+1]=MED_MESH_GRP;
   int      _num;
   med_size _nocstpncorrespondence=0;
 
@@ -73,7 +73,7 @@ void _MEDsubdomainComputingStepInfo236(int dummy, ...) {
    * On recupere le nom du joint
    */
   strcat(_path,meshname);
-  strcat(_path,MED_JNT);
+  strcat(_path,MED_JOINT_GRP);
   strcat(_path,jointname);
 
   if ((_jntid = _MEDdatagroupOuvrir(fid,_path)) < 0) {

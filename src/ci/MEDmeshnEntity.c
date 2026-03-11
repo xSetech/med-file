@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -59,7 +59,7 @@ MEDmeshnEntity(const med_idt fid,
 
 
   _ret = _MEDmeshnEntity(fid,  meshname, numdt, numit,entitype,  geotype,
-		       datatype, cmode, MED_GLOBAL_PFLMODE,_profilename, &_profilesize,
+		       datatype, cmode, MED_GLOBAL_STMODE,_profilename, &_profilesize,
 		       changement, transformation );
 
   if ( strlen(_profilename) || (_profilesize > 0) ) {

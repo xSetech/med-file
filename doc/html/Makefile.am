@@ -19,7 +19,7 @@ root.dox: root.html
 	cat $< | sed '/<!DOCTYPE/,/\/HEAD>/d' | sed 's/<BODY LANG="fr-FR" DIR="LTR">//g' | sed 's,</BODY>,,g' | sed 's,</HTML>,,g' >> $@
 	echo "*/" >> $@
 
-docdir = $(datadir)/doc/html
+#docdir = $(datadir)/doc/html
 
 BUILT_SOURCES = \
 ./faq.dox\
@@ -100,6 +100,7 @@ EXTRA_DIST = \
 
 #Doxygen regénère ses propres pages .html (1.7.1)
 #ou recopie lui-même les pages .html (1.6.1)
+#La ligne suivante n'est donc pas necessaire.
 #doc_DATA = $(EXTRA_DIST)
 
 CLEANFILES = \

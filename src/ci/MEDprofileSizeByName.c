@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -38,7 +38,7 @@ MEDprofileSizeByName(const med_idt fid, const char * const profilename)
 {
   med_idt _pflid=0;
   med_err _ret=-1;
-  char _path[MED_TAILLE_PROFILS+MED_NAME_SIZE+1]=MED_PROFILS;
+  char _path[MED_PROFILE_GRP_SIZE+MED_NAME_SIZE+1]=MED_PROFILE_GRP;
   med_int _n=0;
 
   /*
@@ -57,7 +57,7 @@ MEDprofileSizeByName(const med_idt fid, const char * const profilename)
    */
   strcat(_path,profilename);
   if ((_pflid = _MEDdatagroupOuvrir(fid,_path)) < 0) {
-    MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_PROFILS);
+    MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_PROFILE_GRP);
     SSCRUTE(_path); goto ERROR;
   }
 

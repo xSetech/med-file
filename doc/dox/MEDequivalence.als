@@ -1,7 +1,7 @@
 "equivname=Nom de l'équivalence de longueur maximum #MED_NAME_SIZE ." \
 "equivit=Itérateur sur les équivalences du maillage." \
-"nocstpncorrespondence=Nombre de tableau de correspondances sur la séquence de calcul." \
-"nentityMEDequiv=Nombre de correspondance." \
+"nocstpncorrespondence=Nombre de tableaux de correspondances sur la séquence de calcul." \
+"nentityMEDequiv=Nombre de correspondances." \
 "corit=Itérateur sur les tableaux de correspondances. L'itérateur commence à 1." \
 "correspondence=Tableau de correspondances sur les entités." \
 "ncorrespondence=Nombre de correspondance." \

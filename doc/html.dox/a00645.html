@@ -2,46 +2,100 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MEDnFamilyGroup.c</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.9.1"/>
+<title>MED fichier: Référence du fichier medfile.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<!-- Généré par Doxygen 1.6.1 -->
-<div class="navigation" id="top">
-  <div class="tabs">
-    <ul>
-      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
-      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
-      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
-    </ul>
-  </div>
-  <div class="navpath"><a class="el" href="dir_5dd6e84f739ad96c16a708db73465b58.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_ccd81287dac8cfafce02b8082a8657c3.html">ci</a>
-  </div>
-</div>
-<div class="contents">
-<h1>Référence du fichier MEDnFamilyGroup.c</h1><code>#include &lt;<a class="el" href="a00332_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00345_source.html">med_config.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00357_source.html">med_outils.h</a>&gt;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<code>#include &lt;stdlib.h&gt;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de MEDnFamilyGroup.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a01622.jpg" border="0" usemap="#MEDnFamilyGroup_8c_map" alt=""/></div>
-<map name="MEDnFamilyGroup_8c_map" id="MEDnFamilyGroup_8c">
-<area shape="rect" id="node3" href="a00332.html" title="med.h" alt="" coords="1169,246,1228,277"/><area shape="rect" id="node50" href="a00345.html" title="med_config.h" alt="" coords="967,246,1065,277"/><area shape="rect" id="node52" href="a00357.html" title="med_outils.h" alt="" coords="1272,86,1368,117"/><area shape="rect" id="node7" href="a00359.html" title="med_proto.h" alt="" coords="853,326,947,357"/><area shape="rect" id="node9" href="a00376.html" title="medC_win_dll.h" alt="" coords="844,486,956,517"/><area shape="rect" id="node11" href="a00532.html" title="medlibrary.h" alt="" coords="5,406,99,437"/><area shape="rect" id="node14" href="a00468.html" title="medfile.h" alt="" coords="123,406,197,437"/><area shape="rect" id="node17" href="a00560.html" title="medmesh.h" alt="" coords="221,406,312,437"/><area shape="rect" id="node20" href="a00439.html" title="medfield.h" alt="" coords="336,406,419,437"/><area shape="rect" id="node23" href="a00426.html" title="medfamily.h" alt="" coords="443,406,536,437"/><area shape="rect" id="node26" href="a00406.html" title="medequivalence.h" alt="" coords="560,406,685,437"/><area shape="rect" id="node29" href="a00736.html" title="medsubdomain.h" alt="" coords="709,406,829,437"/><area shape="rect" id="node32" href="a00701.html" title="medprofile.h" alt="" coords="853,406,947,437"/><area shape="rect" id="node35" href="a00483.html" title="medfilter.h" alt="" coords="971,406,1053,437"/><area shape="rect" id="node38" href="a00550.html" title="medlocalization.h" alt="" coords="1077,406,1200,437"/><area shape="rect" id="node41" href="a00543.html" title="medlink.h" alt="" coords="1224,406,1301,437"/><area shape="rect" id="node44" href="a00682.html" title="medparameter.h" alt="" coords="1325,406,1440,437"/><area shape="rect" id="node47" href="a00511.html" title="medinterp.h" alt="" coords="1464,406,1555,437"/><area shape="rect" id="node55" href="a00362.html" title="med_vargs.h" alt="" coords="1036,166,1132,197"/><area shape="rect" id="node60" href="a00355.html" title="med_misc.h" alt="" coords="1316,166,1409,197"/><area shape="rect" id="node68" href="a00350.html" title="med_hdfi.h" alt="" coords="1156,166,1241,197"/><area shape="rect" id="node71" href="a00361.html" title="med_utils.h" alt="" coords="1433,166,1521,197"/><area shape="rect" id="node65" href="a00348.html" title="med_exit_if.h" alt="" coords="1393,246,1492,277"/><area shape="rect" id="node76" href="a00346.html" title="med_err.h" alt="" coords="1516,246,1596,277"/></map>
-</div>
-
-<p><a href="a00645_source.html">Aller au code source de ce fichier.</a></p>
-<table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00332_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01041_gada394e14b0a6d90bdd7d31b7547c9d0f.html#gada394e14b0a6d90bdd7d31b7547c9d0f">MEDnFamilyGroup</a> (const <a class="el" href="a00332_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const int famit)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire le nombre de groupe dans une famille.  <a href="a01041_gada394e14b0a6d90bdd7d31b7547c9d0f.html#gada394e14b0a6d90bdd7d31b7547c9d0f"></a><br/></td></tr>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:43 2016 pour MED fichier par&nbsp;
-<a href="http://www.doxygen.org/index.html">
-<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.9.1 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Documentation&#160;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&#160;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&#160;de&#160;référence</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_a8c67b6e9339b9a9b1a12489e1241eb8.html">src</a></li><li class="navelem"><a class="el" href="dir_e53f66fc1a1ec87098b6f2f12a8f2f20.html">fi</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions/Subroutines</a>  </div>
+  <div class="headertitle">
+<div class="title">Référence du fichier medfile.f</div>  </div>
+</div><!--header-->
+<div class="contents">
+
+<p><a href="a00645_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Fonctions/Subroutines</h2></td></tr>
+<tr class="memitem:gadde61a2d3f69031bebee02d2ddd7cfcf"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_gadde61a2d3f69031bebee02d2ddd7cfcf.html#gadde61a2d3f69031bebee02d2ddd7cfcf">mfivop</a> (fid, name, access, major, minor, rel, cret)</td></tr>
+<tr class="memdesc:gadde61a2d3f69031bebee02d2ddd7cfcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ouverture d'un fichier MED en indiquant la version du modèle à utiliser en cas de création d'un nouveau fichier.  <a href="a01060_gadde61a2d3f69031bebee02d2ddd7cfcf.html#gadde61a2d3f69031bebee02d2ddd7cfcf">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gadde61a2d3f69031bebee02d2ddd7cfcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga68bd28216f39b6aac3f3cdeb58ca0343"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a> (fid, name, access, cret)</td></tr>
+<tr class="memdesc:ga68bd28216f39b6aac3f3cdeb58ca0343"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ouverture d'un fichier MED.  <a href="a01060_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga68bd28216f39b6aac3f3cdeb58ca0343"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga459a0e25f47c45aaac1c76b7f708f6b6"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_ga459a0e25f47c45aaac1c76b7f708f6b6.html#ga459a0e25f47c45aaac1c76b7f708f6b6">mfinam</a> (fid, name, cret)</td></tr>
+<tr class="memdesc:ga459a0e25f47c45aaac1c76b7f708f6b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renvoi le nom de fichier MED à partir d'un med_idt.  <a href="a01060_ga459a0e25f47c45aaac1c76b7f708f6b6.html#ga459a0e25f47c45aaac1c76b7f708f6b6">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga459a0e25f47c45aaac1c76b7f708f6b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabaf92f77da8cad332344587fca32c410"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a> (fid, cret)</td></tr>
+<tr class="memdesc:gabaf92f77da8cad332344587fca32c410"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fermeture d'un fichier MED.  <a href="a01060_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gabaf92f77da8cad332344587fca32c410"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab78133f6c93fe7753df1825b03e71a0c"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_gab78133f6c93fe7753df1825b03e71a0c.html#gab78133f6c93fe7753df1825b03e71a0c">mficow</a> (fid, cmt, cret)</td></tr>
+<tr class="memdesc:gab78133f6c93fe7753df1825b03e71a0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ecriture d'un descripteur dans un fichier MED.  <a href="a01060_gab78133f6c93fe7753df1825b03e71a0c.html#gab78133f6c93fe7753df1825b03e71a0c">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gab78133f6c93fe7753df1825b03e71a0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab26d974190257fbd793fe0ea03b7efe0"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_gab26d974190257fbd793fe0ea03b7efe0.html#gab26d974190257fbd793fe0ea03b7efe0">mficor</a> (fid, cmt, cret)</td></tr>
+<tr class="memdesc:gab26d974190257fbd793fe0ea03b7efe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lecture d'un descripteur dans un fichier MED.  <a href="a01060_gab26d974190257fbd793fe0ea03b7efe0.html#gab26d974190257fbd793fe0ea03b7efe0">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gab26d974190257fbd793fe0ea03b7efe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga52a5889f86eb89357c467bcf14259cc9"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_ga52a5889f86eb89357c467bcf14259cc9.html#ga52a5889f86eb89357c467bcf14259cc9">mfinvr</a> (fid, major, minor, rel, cret)</td></tr>
+<tr class="memdesc:ga52a5889f86eb89357c467bcf14259cc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier.  <a href="a01060_ga52a5889f86eb89357c467bcf14259cc9.html#ga52a5889f86eb89357c467bcf14259cc9">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga52a5889f86eb89357c467bcf14259cc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga27a2052435f1d113a3b6a12233796f58"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_ga27a2052435f1d113a3b6a12233796f58.html#ga27a2052435f1d113a3b6a12233796f58">mfisvr</a> (fid, version, cret)</td></tr>
+<tr class="memdesc:ga27a2052435f1d113a3b6a12233796f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier (renvoyé sous la forme d'une chaîne de caractères).  <a href="a01060_ga27a2052435f1d113a3b6a12233796f58.html#ga27a2052435f1d113a3b6a12233796f58">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga27a2052435f1d113a3b6a12233796f58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafe8966708bfc658ffa1b8b83550624c1"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_gafe8966708bfc658ffa1b8b83550624c1.html#gafe8966708bfc658ffa1b8b83550624c1">mficom</a> (fname, hdfok, medok, cret)</td></tr>
+<tr class="memdesc:gafe8966708bfc658ffa1b8b83550624c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vérification de la compatibilité d'un fichier avec HDF et MED.  <a href="a01060_gafe8966708bfc658ffa1b8b83550624c1.html#gafe8966708bfc658ffa1b8b83550624c1">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gafe8966708bfc658ffa1b8b83550624c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4110ef3056468b90d52f86c2866d5e0b"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_ga4110ef3056468b90d52f86c2866d5e0b.html#ga4110ef3056468b90d52f86c2866d5e0b">mfiomn</a> (fid, fname, class, mid, cret)</td></tr>
+<tr class="memdesc:ga4110ef3056468b90d52f86c2866d5e0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de monter dans le fichier courant un type de données (exemples les maillages, les champs) d'un autre fichier MED.  <a href="a01060_ga4110ef3056468b90d52f86c2866d5e0b.html#ga4110ef3056468b90d52f86c2866d5e0b">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga4110ef3056468b90d52f86c2866d5e0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga19946219dd1ba0c71df93f89b3457084"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_ga19946219dd1ba0c71df93f89b3457084.html#ga19946219dd1ba0c71df93f89b3457084">mfioun</a> (fid, mid, class, cret)</td></tr>
+<tr class="memdesc:ga19946219dd1ba0c71df93f89b3457084"><td class="mdescLeft">&#160;</td><td class="mdescRight">Une fois le démontage effectué, les données précédemment montées ne sont plus accessibles.  <a href="a01060_ga19946219dd1ba0c71df93f89b3457084.html#ga19946219dd1ba0c71df93f89b3457084">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga19946219dd1ba0c71df93f89b3457084"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1ac5de3dd126859d6364491c94d2af04"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_ga1ac5de3dd126859d6364491c94d2af04.html#ga1ac5de3dd126859d6364491c94d2af04">mfioex</a> (fid, class, oname, oexist, cret)</td></tr>
+<tr class="memdesc:ga1ac5de3dd126859d6364491c94d2af04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interroge le fichier <em>fid</em> pour tester l'existence de l'objet <em>objectname</em> de type <em>medclass</em>.  <a href="a01060_ga1ac5de3dd126859d6364491c94d2af04.html#ga1ac5de3dd126859d6364491c94d2af04">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga1ac5de3dd126859d6364491c94d2af04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga25a050e72faf164453471cdd0e2d1ffc"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01060_ga25a050e72faf164453471cdd0e2d1ffc.html#ga25a050e72faf164453471cdd0e2d1ffc">mfiexi</a> (fname, access, fexist, accok, cret)</td></tr>
+<tr class="memdesc:ga25a050e72faf164453471cdd0e2d1ffc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interroge l'existence d'un fichier de nom <em>filename</em> et la possibilité de l'ouvrir selon le mode d'accès <em>accessmode</em>.  <a href="a01060_ga25a050e72faf164453471cdd0e2d1ffc.html#ga25a050e72faf164453471cdd0e2d1ffc">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga25a050e72faf164453471cdd0e2d1ffc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Mardi 31 Octobre 2017 17:15:28 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.9.1
+</small></address>
 </body>
 </html>

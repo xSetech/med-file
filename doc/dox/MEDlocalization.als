@@ -58,7 +58,8 @@
 Dans le cadre des échanges de champs de résultats exprimés sur des points d'intégration,\
  MED permet la localisation de ces points dans des éléments de référence en des lieux définis par la modélisation numérique choisie.\
  Pour chaque type de modélisation, il est possible de spécifier nominativement cette localisation sur des éléments de référence.\
- Chaque point d'intégration est localisé au sein d'un élément de référence par ses coordonnées et se voit associer un poids." \
+ Chaque point d'intégration est localisé au sein d'un élément de référence par ses coordonnées et se voit associer un poids.\
+" \
 \
 "MEDlocalizationRem=\
 \li Si les points d'intégration se confondent avec les noeuds de l'élément, il est inutile de créer une localisation factice avec des poids qui ne signifient rien\
@@ -70,7 +71,8 @@ Dans le cadre des échanges de champs de résultats exprimés sur des points d'i
  d'un maillage support définissant une section du modèle d'élément de structure. Ce maillage support est alors utilisé comme\
  section de l'élément de structure à chaque point d'intégration.\
  Auquel cas un champ utilisant cette localisation définira autant de valeur par élément qu'il y a de mailles dans le maillage section\
- de chaque point d'intégration." \
+ de chaque point d'intégration.\
+" \
 \
 \
 \

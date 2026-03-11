@@ -7,6 +7,24 @@
    \param cret \error
    \see MEDfileOpen
    \details \MEDfileOpenDetails
+   \par Remarques
+   \MEDfileOpenNote
+*/
+
+/**\ingroup MEDfileFortran
+   \fn subroutine mfivop (integer   fid,  character *(*)   name,  integer   access, integer major, integer minor, integer rel, integer   cret)
+   \brief \MEDfileVersionOpenBrief
+   \param fid \fid
+   \param name \filename
+   \param access \accessmode
+   \param major \major	
+   \param minor \minor
+   \param rel \release
+   \param cret \error
+   \see MEDfileVersionOpen
+   \details \MEDfileVersionOpenDetails
+   \par Remarques
+   \MEDfileVersionOpenNote
 */
 
 /**\ingroup MEDfileFortran
@@ -125,4 +143,29 @@
    \details \MEDfileObjectsUnmountDetails
 */
 
+/**\ingroup MEDfileFortran
+   \fn subroutine  mfioex(integer fid, integer class, character*(*) oname, integer oexist, integer cret)
+   \brief \MEDfileObjectExistBrief
+   \param fid \fid
+   \param class \medclass
+   \param oname \objectname
+   \param oexist \objectexist
+   \param cret \error
+   \see MEDfileObjectExist
+   \details \MEDfileObjectExistDetails
+*/
 
+/**\ingroup MEDfileFortran
+   \fn subroutine  mfiexi(character*(*) fname, integer access, integer fexist, integer accok, integer cret)
+
+  \brief \MEDfileExistBrief
+  \param fname \filename
+  \param access \accessmode
+  \param fexist \fileexist
+  \param accok \accessok
+  \param cret  \error
+  \see MEDfileExist
+  \details \MEDfileExistDetails
+  \par Remarques
+  
+*/

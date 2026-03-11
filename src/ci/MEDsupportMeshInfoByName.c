@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -57,7 +57,7 @@ MEDsupportMeshInfoByName(const med_idt         fid,
   _MEDmodeErreurVerrouiller();
 
 
-  if ( _MEDmeshInfoByName(fid, MED_SUP_MAA, supportmeshname, spacedim, meshdim, &_meshtype,
+  if ( _MEDmeshInfoByName(fid, MED_MESH_SUPPORT_GRP, supportmeshname, spacedim, meshdim, &_meshtype,
 			  description, _dtunit, &_sortingtype, &_nstep,
 			  axistype,  axisname, axisunit)  < 0) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,MED_ERR_MESH_MSG);

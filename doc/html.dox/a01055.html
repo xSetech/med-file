@@ -2,44 +2,80 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Guide de référence du module fortran MEDequivalence</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.9.1"/>
+<title>MED fichier: Guide de référence du module MEDsubdomainJoint</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<!-- Généré par Doxygen 1.6.1 -->
-<div class="navigation" id="top">
-  <div class="tabs">
-    <ul>
-      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
-      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
-      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
-    </ul>
-  </div>
-</div>
-<div class="contents">
-<h1>Guide de référence du module fortran MEDequivalence</h1><table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga714cd2d9b5e681645022e227a0eee1aa.html#ga714cd2d9b5e681645022e227a0eee1aa">meqcre</a> (fid, maa, eq, des, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la création d'une équivalence portant sur les entités d'un maillage.  <a href="#ga714cd2d9b5e681645022e227a0eee1aa"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga71cde7e41d1b7f5b26b2d38b6cacf40a.html#ga71cde7e41d1b7f5b26b2d38b6cacf40a">meqcow</a> (fid, maa, eq, numdt, numit, typent, typgeo, n, corr, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet d'écrire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une séquence de calcul et un type d'entité donnés.  <a href="#ga71cde7e41d1b7f5b26b2d38b6cacf40a"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga0d0e9aa2b68a9fa2eba636d811021fbc.html#ga0d0e9aa2b68a9fa2eba636d811021fbc">meqneq</a> (fid, maa, n, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire le nombre d'équivalence dans un fichier.  <a href="#ga0d0e9aa2b68a9fa2eba636d811021fbc"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga8c9298d26896331de56706dddfbeedf3.html#ga8c9298d26896331de56706dddfbeedf3">meqeqi</a> (fid, maa, ind, eq, des, nstep, nctcor, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet lire les informations d'une équivalence portant sur les entités d'un maillage.  <a href="#ga8c9298d26896331de56706dddfbeedf3"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_gab361acdc44d8ab629d6c0a73972698c0.html#gab361acdc44d8ab629d6c0a73972698c0">meqcsz</a> (fid, maa, eq, numdt, numit, typent, typgeo, n, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire le nombre de correspondances dans une équivalence pour une séquence de calcul et un type d'entité donnés.  <a href="#gab361acdc44d8ab629d6c0a73972698c0"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_gae1c637e5158d5d3ae8fc064586e4a155.html#gae1c637e5158d5d3ae8fc064586e4a155">meqszi</a> (fid, maa, eq, numdt, numit, corit, typent, typgeo, n, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à un tableau de correspondances dans une équivalence pour une séquence de calcul donnée.  <a href="#gae1c637e5158d5d3ae8fc064586e4a155"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga8168ef8d17b74cf728642f9036c555c5.html#ga8168ef8d17b74cf728642f9036c555c5">meqcor</a> (fid, maa, eq, numdt, mumit, typent, typgeo, corr, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une séquence de calcul et un type d'entité donnés.  <a href="#ga8168ef8d17b74cf728642f9036c555c5"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga24c25697bae26305400669efae7e121c.html#ga24c25697bae26305400669efae7e121c">meqcsi</a> (fid, maa, eq, ind, numdt, numit, ncor, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à une équivalence pour une séquence de calcul donnée.  <a href="#ga24c25697bae26305400669efae7e121c"></a><br/></td></tr>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:07:07 2016 pour MED fichier par&nbsp;
-<a href="http://www.doxygen.org/index.html">
-<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.9.1 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Documentation&#160;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&#160;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&#160;de&#160;référence</span></a></li>
+    </ul>
+  </div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions</a>  </div>
+  <div class="headertitle">
+<div class="title">Guide de référence du module MEDsubdomainJoint</div>  </div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:ga90067f55ea12412a0688c6c304204e65"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga90067f55ea12412a0688c6c304204e65.html#ga90067f55ea12412a0688c6c304204e65">MEDnSubdomainJoint</a> (const <a class="el" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname)</td></tr>
+<tr class="memdesc:ga90067f55ea12412a0688c6c304204e65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet la lecture du nombre de joint dans un maillage.  <a href="a01055_ga90067f55ea12412a0688c6c304204e65.html#ga90067f55ea12412a0688c6c304204e65">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga90067f55ea12412a0688c6c304204e65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafcee5c816538dcc38fabe842ee00c1c7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_gafcee5c816538dcc38fabe842ee00c1c7.html#gafcee5c816538dcc38fabe842ee00c1c7">MEDsubdomainComputingStepInfo</a> (const <a class="el" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const char *const jointname, const int csit, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const numdt, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const numit, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const ncorrespondence)</td></tr>
+<tr class="memdesc:gafcee5c816538dcc38fabe842ee00c1c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire les informations sur les correspondances entre types d'entités dans un maillage pour chaque séquence de calcul.  <a href="a01055_gafcee5c816538dcc38fabe842ee00c1c7.html#gafcee5c816538dcc38fabe842ee00c1c7">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gafcee5c816538dcc38fabe842ee00c1c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5170722fcd38ed65987bea79c4ac9d3b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga5170722fcd38ed65987bea79c4ac9d3b.html#ga5170722fcd38ed65987bea79c4ac9d3b">MEDsubdomainCorrespondenceRd</a> (const <a class="el" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const localmeshname, const char *const jointname, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numdt, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numit, const <a class="el" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> localentitype, const <a class="el" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> localgeotype, const <a class="el" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> remoteentitype, const <a class="el" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> remotegeotype, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const correspondence)</td></tr>
+<tr class="memdesc:ga5170722fcd38ed65987bea79c4ac9d3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet la lecture d'une correspondance dans un joint pour un type de couple d'entité en regard et une séquence de calcul donnés.  <a href="a01055_ga5170722fcd38ed65987bea79c4ac9d3b.html#ga5170722fcd38ed65987bea79c4ac9d3b">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga5170722fcd38ed65987bea79c4ac9d3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga47aeb9b5072799cc4a3a0e672ad5d29f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga47aeb9b5072799cc4a3a0e672ad5d29f.html#ga47aeb9b5072799cc4a3a0e672ad5d29f">MEDsubdomainCorrespondenceSize</a> (const <a class="el" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const char *const jointname, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numdt, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numit, const <a class="el" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> localentitype, const <a class="el" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> localgeotype, const <a class="el" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> remoteentitype, const <a class="el" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> remotegeotype, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const nentitycor)</td></tr>
+<tr class="memdesc:ga47aeb9b5072799cc4a3a0e672ad5d29f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet la lecture du nombre d'entités en correspondance dans un joint pour un couple d'entités et une séquence de calcul donnés.  <a href="a01055_ga47aeb9b5072799cc4a3a0e672ad5d29f.html#ga47aeb9b5072799cc4a3a0e672ad5d29f">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga47aeb9b5072799cc4a3a0e672ad5d29f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae6262eba284cc7118a1c6b2617d471b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_gae6262eba284cc7118a1c6b2617d471b4.html#gae6262eba284cc7118a1c6b2617d471b4">MEDsubdomainCorrespondenceSizeInfo</a> (const <a class="el" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const char *const jointname, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numdt, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numit, const int corit, <a class="el" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const localentitype, <a class="el" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const localgeotype, <a class="el" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const remoteentitype, <a class="el" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const remotegeotype, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const nentitycor)</td></tr>
+<tr class="memdesc:gae6262eba284cc7118a1c6b2617d471b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire les informations sur les couples d'entités en correspondance dans un joint pour une séquence de calcul donnée.  <a href="a01055_gae6262eba284cc7118a1c6b2617d471b4.html#gae6262eba284cc7118a1c6b2617d471b4">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gae6262eba284cc7118a1c6b2617d471b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga78dd95846735f895e33876bf69e1d5a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga78dd95846735f895e33876bf69e1d5a4.html#ga78dd95846735f895e33876bf69e1d5a4">MEDsubdomainCorrespondenceWr</a> (const <a class="el" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const localmeshname, const char *const jointname, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numdt, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numit, const <a class="el" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> localentitype, const <a class="el" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> localgeotype, const <a class="el" href="a00575_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> remoteentitype, const <a class="el" href="a00575_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> remotegeotype, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nentity, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const correspondence)</td></tr>
+<tr class="memdesc:ga78dd95846735f895e33876bf69e1d5a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet l'écriture d'une correspondance dans un joint pour un type de couple d'entité en regard et une séquence de calcul donnés.  <a href="a01055_ga78dd95846735f895e33876bf69e1d5a4.html#ga78dd95846735f895e33876bf69e1d5a4">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga78dd95846735f895e33876bf69e1d5a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab139ed60d40b7a61416f46eb5ff2dac2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_gab139ed60d40b7a61416f46eb5ff2dac2.html#gab139ed60d40b7a61416f46eb5ff2dac2">MEDsubdomainJointCr</a> (const <a class="el" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const localmeshname, const char *const jointname, const char *const description, const <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> domainnumber, const char *const remotemeshname)</td></tr>
+<tr class="memdesc:gab139ed60d40b7a61416f46eb5ff2dac2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de créer un joint dans un maillage.  <a href="a01055_gab139ed60d40b7a61416f46eb5ff2dac2.html#gab139ed60d40b7a61416f46eb5ff2dac2">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gab139ed60d40b7a61416f46eb5ff2dac2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga25a6e4dff83d09a8f46ed161136bf44c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01055_ga25a6e4dff83d09a8f46ed161136bf44c.html#ga25a6e4dff83d09a8f46ed161136bf44c">MEDsubdomainJointInfo</a> (const <a class="el" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const localmeshname, const int jointit, char *const jointname, char *const description, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const domainnumber, char *const remotemeshname, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const nstep, <a class="el" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const nocstpncorrespondence)</td></tr>
+<tr class="memdesc:ga25a6e4dff83d09a8f46ed161136bf44c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire les informations sur un joint dans un maillage.  <a href="a01055_ga25a6e4dff83d09a8f46ed161136bf44c.html#ga25a6e4dff83d09a8f46ed161136bf44c">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga25a6e4dff83d09a8f46ed161136bf44c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Mardi 31 Octobre 2017 17:15:31 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.9.1
+</small></address>
 </body>
 </html>

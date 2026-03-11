@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,7 @@ void
 _MEDfield23nValue30(int dummy, ...)
 {
   char     _meshname          [MED_NAME_SIZE+1]="";
-  char     _path[MED_TAILLE_CHA+MED_NAME_SIZE+1]=MED_CHA;
+  char     _path[MED_FIELD_GRP_SIZE+MED_NAME_SIZE+1]=MED_FIELD_GRP;
   med_int  _ret=-1;
 
   MED_VARGS_DECL(const, med_idt           , , fid                        );

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -42,7 +42,7 @@ med_int _MEDfileName(med_idt id, char * const filename, const med_int filenamesi
 
   if ( (_size = H5Fget_name(id, filename,  filenamesize+1 ) ) < 0) {
     MED_ERR_(_size,MED_ERR_READ,MED_ERR_FILE,MED_ERR_NAME_MSG);
-    SSCRUTE(filename);ISCRUTE_id(id);ISCRUTE_size(_size);
+    SSCRUTE(filename);ISCRUTE_id(id);ISCRUTE_long(_size);
     goto ERROR;
   }
 

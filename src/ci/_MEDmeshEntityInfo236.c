@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -35,7 +35,7 @@ _MEDmeshEntityInfo236(int dummy, ...) {
   med_access_mode       _MED_ACCESS_MODE;
   med_int               _ret=-1;
   med_idt               _meshid=0, _datagroup2=0,_datagroup3=0;
-  char                  _meshpath         [MED_TAILLE_SUP_MAA+MED_NAME_SIZE+1]=MED_MAA;
+  char                  _meshpath         [MED_MESH_SUPPORT_GRP_SIZE+MED_NAME_SIZE+1]=MED_MESH_GRP;
   char                  _datagroupname2   [MED_TAILLE_NOM_ENTITE+1]="";
   char                  _datagroupname3   [MED_TAILLE_NOM_ENTITE+1]="";
   int                   _num;

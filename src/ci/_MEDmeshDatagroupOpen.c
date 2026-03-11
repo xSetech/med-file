@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,8 +32,8 @@ med_idt _MEDmeshDatagroupOpen(const med_idt               fid,
 
   med_idt  _ret=-1;
   med_idt  _meshid=0;
-  char     __meshpath        [MED_TAILLE_MAA+MED_NAME_SIZE+1]=MED_MAA;
-  char     __supmeshpath     [MED_TAILLE_SUP_MAA+MED_NAME_SIZE+1]=MED_SUP_MAA;
+  char     __meshpath        [MED_MESH_GRP_SIZE+MED_NAME_SIZE+1]=MED_MESH_GRP;
+  char     __supmeshpath     [MED_MESH_SUPPORT_GRP_SIZE+MED_NAME_SIZE+1]=MED_MESH_SUPPORT_GRP;
   char*   _meshpath         =__meshpath;
 
   *isasupportmesh = MED_FALSE;

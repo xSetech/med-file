@@ -1,7 +1,7 @@
 include $(top_srcdir)/config/automake.common
 
-docdir = $(datadir)/doc/gif
-doc_DATA = \
+subdocdir = $(docdir)/gif
+subdoc_DATA = \
 ./aggregation.gif\
 ./architecture.gif\
 ./association.gif\
@@ -20,6 +20,7 @@ doc_DATA = \
 ./maille.gif\
 ./noeud.gif\
 ./pentaedres.gif\
+./penta18.svg\
 ./profil.gif\
 ./pyramides.gif\
 ./quadrangles.gif\
@@ -60,6 +61,7 @@ EXTRA_DIST = \
 ./maille.gif\
 ./noeud.gif\
 ./pentaedres.gif\
+./penta18.svg\
 ./profil.gif\
 ./pyramides.gif\
 ./quadrangles.gif\

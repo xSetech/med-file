@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,7 +39,7 @@ MEDmeshGridTypeRd(const med_idt fid,
 {
   med_err       _ret=-1;
   med_idt       _meshid=0;
-  char          _path[MED_TAILLE_MAA+MED_NAME_SIZE+1]=MED_MAA;
+  char          _path[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1]=MED_MESH_GRP;
   med_mesh_type _meshtype;
   med_int       _intmeshtype=MED_UNDEF_MESH_TYPE;
   med_int       _intgridtype=MED_UNDEF_GRID_TYPE;

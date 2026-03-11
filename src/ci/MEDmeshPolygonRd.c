@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -85,7 +85,7 @@ MEDmeshPolygonRd(const med_idt               fid,
 			 _entitytype,
 			 MED_POLYGON,
 			 cmode,
-			 MED_UNDEF_PFLMODE,
+			 MED_UNDEF_STMODE,
 			 MED_NO_PROFILE,
 			 MED_FULL_INTERLACE,
 			 MED_ALL_CONSTITUENT,
@@ -105,7 +105,7 @@ MEDmeshPolygonRd(const med_idt               fid,
 			 _entitytype,
 			 MED_POLYGON,
 			 cmode,
-			 MED_UNDEF_PFLMODE,
+			 MED_UNDEF_STMODE,
 			 MED_NO_PROFILE,
 			 MED_FULL_INTERLACE,
 			 MED_ALL_CONSTITUENT,

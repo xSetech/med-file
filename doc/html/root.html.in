@@ -17,15 +17,18 @@
 			générales</B> : 
 			</P>
 			<UL>
-				<LI><P ALIGN=CENTER STYLE="margin-bottom: 0cm; border: none; padding: 0cm">
-				<A HREF="introduction.html">Qu'est-ce que MED ?</A><BR>Une
-				rapide présentation de la bibliothèque MED.</P>
-				<LI><P ALIGN=CENTER STYLE="margin-bottom: 0cm; border: none; padding: 0cm">
-				<A HREF="dictionnaire.html">Dictionnaire</A><BR>Les définitions des
-				termes employés dans MED.</P>
-				<LI><P ALIGN=CENTER STYLE="border: none; padding: 0cm"><A HREF="faq.html">Foire
-				aux questions</A>. <BR>Les réponses aux questions les plus
-				fréquentes. 
+			        <LI> \ref introduction "Qu'est-ce que MED ?"
+				<!-- <LI><P ALIGN=CENTER STYLE="margin-bottom: 0cm; border: none; padding: 0cm"> -->
+				<!-- <A HREF="introduction.html">Qu'est-ce que MED ?</A><BR>Une -->
+				<!-- rapide présentation de la bibliothèque MED.</P> -->
+				<LI> \ref dictionnaire "Dictionnaire"
+				<!-- <LI><P ALIGN=CENTER STYLE="margin-bottom: 0cm; border: none; padding: 0cm"> -->
+				<!-- <A HREF="dictionnaire.html">Dictionnaire</A><BR>Les définitions des -->
+				<!-- termes employés dans MED.</P> -->
+				<LI>\ref faq "Les réponses aux questions les plus fréquentes."
+				<!-- <LI><P ALIGN=CENTER STYLE="border: none; padding: 0cm"><A HREF="faq.html">Foire -->
+				<!-- aux questions</A>. <BR>Les réponses aux questions les plus -->
+				<!-- fréquentes.  -->
 				</P>
 			</UL>
 		</TD>
@@ -39,9 +42,10 @@
 				référence des routines de l'API de la
 				V@MED_NUM_MAJEUR@.@MED_NUM_MINEUR@. 
 				</P>
-				<LI><P ALIGN=CENTER STYLE="border: none; padding: 0cm"><A HREF="user_guide.html">Guide
-				d'utilisation</A>. <BR>Le guide d'utilisation (modèles de
-				programmation) de l'API de la V@MED_NUM_MAJEUR@.@MED_NUM_MINEUR@.
+				<LI>\ref user_guide "Le guide d'utilisation (modèles de programmation) de l'API de la V@MED_NUM_MAJEUR@.@MED_NUM_MINEUR@."
+				<!-- <LI><P ALIGN=CENTER STYLE="border: none; padding: 0cm"><A HREF="user_guide.html">Guide -->
+				<!-- d'utilisation</A>. <BR>Le guide d'utilisation (modèles de -->
+				<!-- programmation) de l'API de la V@MED_NUM_MAJEUR@.@MED_NUM_MINEUR@. -->
 				</P>
 			</UL>
 		</TD>

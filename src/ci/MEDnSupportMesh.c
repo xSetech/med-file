@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -45,9 +45,9 @@ MEDnSupportMesh(const med_idt fid)
   /*
    *  nombre de champs
    */
-  if ((_err=_MEDnObjects(fid,MED_SUP_MAA,&_n)) <0)
+  if ((_err=_MEDnObjects(fid,MED_MESH_SUPPORT_GRP,&_n)) <0)
     if ( _err == (MED_ERR_COUNT + MED_ERR_DATAGROUP) ) {
-      MED_ERR_(_ret,MED_ERR_COUNT,MED_ERR_MESH,MED_MAA);
+      MED_ERR_(_ret,MED_ERR_COUNT,MED_ERR_MESH,MED_MESH_GRP);
       goto ERROR;
     }
 

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -55,7 +55,7 @@ MEDmeshCr(const med_idt fid,
 	  const char * const axisunit)
 {
 
-  return  _MEDmeshCr(fid, MED_MAA , meshname, spacedim, meshdim,  meshtype,
+  return  _MEDmeshCr(fid, MED_MESH_GRP , meshname, spacedim, meshdim,  meshtype,
 		     description, dtunit, sortingtype, axistype, axisname, axisunit);
 
 }

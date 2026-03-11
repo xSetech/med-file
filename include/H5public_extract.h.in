@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -22,15 +22,11 @@
 extern "C" {
 #endif
 
-//Extraction depuis H5public.h.
+/* Extraction depuis H5public.h. */
 
 @HDF5_TYPEDEF_HERR_T@
 @HDF5_TYPEDEF_HID_T@
 @HDF5_TYPEDEF_HSIZE_T@
-
-#typedef int herr_t;
-#typedef int hid_t;
-#typedef unsigned long long   hsize_t;
 
 #ifdef __cplusplus
 }

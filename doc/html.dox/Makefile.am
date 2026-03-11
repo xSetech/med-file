@@ -6,16 +6,16 @@ include $(srcdir)/htmllistfile1.am
 include $(srcdir)/htmllistfile2.am
 include $(srcdir)/htmllistfile3.am
 
-docdir = $(datadir)/doc/html
+#docdir = $(datadir)/doc/html
 
 #doc_DATA = 
-EXTRA_DIST = htmllistfile1.am htmllistfile2.am htmllistfile3.am
+EXTRA_DIST = $(srcdir)/htmllistfile1.am $(srcdir)/htmllistfile2.am $(srcdir)/htmllistfile3.am
 
 #La règle suivante permet de générer la doc à inclure dans la distribution
 #La documentation générée n'est pas versionnée.
 #Le fichier $(srcdir)/htmllistfile.am est également généré,
-#il contient la liste les fichier à installer et est inclus dans ce Makefile.am
-#Seul le distributeur et les developpeurs ont besoin de l'outil doxygen
+#il contient la liste des fichiers à installer et est inclus dans ce Makefile.am
+#Seuls le distributeur et les developpeurs ont besoin de l'outil doxygen
 #La commande find crée une liste des fichiers de documentation sous forme
 #d'une colomne où chaque fin de ligne est constituée du caractère de continuation  '\'
 #La commande sed supprime le caractère '\' de la dernière ligne
@@ -29,7 +29,7 @@ html-local: $(builddir)/../dox/Doxyfile.cfg
 	echo "htmllistfile3= \\" > $(builddir)/htmllistfile3.am.tmp ; \
 	find . \( -name "*[0-5].html" \) -exec echo {}\\ \;  | @SED@ '$$s,^\(.*\)\\$$,\1,g' >> $(builddir)/htmllistfile1.am.tmp ; \
 	find . \( -name "*[^0-9].html" \) -exec echo {}\\ \;  | @SED@ '$$s,^\(.*\)\\$$,\1,g' >> $(builddir)/htmllistfile2.am.tmp ; \
-	find . \( -name "*[6-9].html" -o -name "*.jpg"  -o -name "*.gif" -o -name "*.png"  -o -name "*.svg" -o -name "*.map" -o -name "*.css" -o -name "*.dot" \) -exec echo {}\\ \; | @SED@ '$$s,^\(.*\)\\$$,\1,g' >> $(builddir)/htmllistfile3.am.tmp ; \
+	find . \( -name "*[6-9].html" -o -name "*.jpg"  -o -name "*.gif" -o -name "*.png"  -o -name "*.svg" -o -name "*.map" -o -name "*.css" -o -name "*.js" -o -name "*.dot" \) -exec echo {}\\ \; | @SED@ '$$s,^\(.*\)\\$$,\1,g' >> $(builddir)/htmllistfile3.am.tmp ; \
 	diff $(builddir)/htmllistfile1.am.tmp $(srcdir)/htmllistfile1.am || @CP@ $(builddir)/htmllistfile1.am.tmp $(srcdir)/htmllistfile1.am ; \
 	diff $(builddir)/htmllistfile3.am.tmp $(srcdir)/htmllistfile3.am || @CP@ $(builddir)/htmllistfile3.am.tmp $(srcdir)/htmllistfile3.am ; \
 	diff $(builddir)/htmllistfile2.am.tmp $(srcdir)/htmllistfile2.am || @CP@ $(builddir)/htmllistfile2.am.tmp $(srcdir)/htmllistfile2.am
@@ -58,10 +58,10 @@ uninstall-local: $(htmllistfile1) $(htmllistfile2) $(htmllistfile3)
 .PHONY: htmlclean
 
 htmlclean:
-	rm -f *.html *.jpg *.gif *.png *.map *.css *.md5 *.dot htmllistfile1.am.tmp htmllistfile2.am.tmp htmllistfile3.am.tmp
+	rm -f *.html *.jpg *.gif *.png *.map *.css *.md5 *.dot *.svg *.js htmllistfile1.am.tmp htmllistfile2.am.tmp htmllistfile3.am.tmp med.tag
 
 maintainer-clean-local: htmlclean
-	rm $(srcdir)/htmllistfile1.am && touch $(srcdir)/htmllistfile1.am ; \
+	rm $(srcdir)/htmllistfile1.am && touch $(srcdir)/htmllistfile1.am ; \
 	rm $(srcdir)/htmllistfile2.am && touch $(srcdir)/htmllistfile2.am ; \
 	rm $(srcdir)/htmllistfile3.am && touch $(srcdir)/htmllistfile3.am 
 

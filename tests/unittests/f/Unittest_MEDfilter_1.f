@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -55,7 +55,7 @@ C     filter creation
       endif
 c
       call mfrcre(fid,nent,nvale,scent,MED_ALL_CONSTITUENT,
-     &            MED_FULL_INTERLACE,MED_GLOBAL_PFLMODE, 
+     &            MED_FULL_INTERLACE,MED_GLOBAL_STMODE, 
      &            MED_NO_PROFILE,MED_UNDEF_SIZE,flta,flt(1),
      &            cret)
       print *,'Filter creation',cret

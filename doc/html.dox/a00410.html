@@ -2,46 +2,153 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MEDequivalenceCorrespondenceSizeInfo.c</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.9.1"/>
+<title>MED fichier: c/2.3.6/test14.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<!-- Généré par Doxygen 1.6.1 -->
-<div class="navigation" id="top">
-  <div class="tabs">
-    <ul>
-      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
-      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
-      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
-    </ul>
-  </div>
-  <div class="navpath"><a class="el" href="dir_5dd6e84f739ad96c16a708db73465b58.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_ccd81287dac8cfafce02b8082a8657c3.html">ci</a>
-  </div>
-</div>
-<div class="contents">
-<h1>Référence du fichier MEDequivalenceCorrespondenceSizeInfo.c</h1><code>#include &lt;<a class="el" href="a00332_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00345_source.html">med_config.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00357_source.html">med_outils.h</a>&gt;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<code>#include &lt;stdlib.h&gt;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de MEDequivalenceCorrespondenceSizeInfo.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a01398.jpg" border="0" usemap="#MEDequivalenceCorrespondenceSizeInfo_8c_map" alt=""/></div>
-<map name="MEDequivalenceCorrespondenceSizeInfo_8c_map" id="MEDequivalenceCorrespondenceSizeInfo_8c">
-<area shape="rect" id="node3" href="a00332.html" title="med.h" alt="" coords="1169,246,1228,277"/><area shape="rect" id="node50" href="a00345.html" title="med_config.h" alt="" coords="967,246,1065,277"/><area shape="rect" id="node52" href="a00357.html" title="med_outils.h" alt="" coords="1272,86,1368,117"/><area shape="rect" id="node7" href="a00359.html" title="med_proto.h" alt="" coords="853,326,947,357"/><area shape="rect" id="node9" href="a00376.html" title="medC_win_dll.h" alt="" coords="844,486,956,517"/><area shape="rect" id="node11" href="a00532.html" title="medlibrary.h" alt="" coords="5,406,99,437"/><area shape="rect" id="node14" href="a00468.html" title="medfile.h" alt="" coords="123,406,197,437"/><area shape="rect" id="node17" href="a00560.html" title="medmesh.h" alt="" coords="221,406,312,437"/><area shape="rect" id="node20" href="a00439.html" title="medfield.h" alt="" coords="336,406,419,437"/><area shape="rect" id="node23" href="a00426.html" title="medfamily.h" alt="" coords="443,406,536,437"/><area shape="rect" id="node26" href="a00406.html" title="medequivalence.h" alt="" coords="560,406,685,437"/><area shape="rect" id="node29" href="a00736.html" title="medsubdomain.h" alt="" coords="709,406,829,437"/><area shape="rect" id="node32" href="a00701.html" title="medprofile.h" alt="" coords="853,406,947,437"/><area shape="rect" id="node35" href="a00483.html" title="medfilter.h" alt="" coords="971,406,1053,437"/><area shape="rect" id="node38" href="a00550.html" title="medlocalization.h" alt="" coords="1077,406,1200,437"/><area shape="rect" id="node41" href="a00543.html" title="medlink.h" alt="" coords="1224,406,1301,437"/><area shape="rect" id="node44" href="a00682.html" title="medparameter.h" alt="" coords="1325,406,1440,437"/><area shape="rect" id="node47" href="a00511.html" title="medinterp.h" alt="" coords="1464,406,1555,437"/><area shape="rect" id="node55" href="a00362.html" title="med_vargs.h" alt="" coords="1036,166,1132,197"/><area shape="rect" id="node60" href="a00355.html" title="med_misc.h" alt="" coords="1316,166,1409,197"/><area shape="rect" id="node68" href="a00350.html" title="med_hdfi.h" alt="" coords="1156,166,1241,197"/><area shape="rect" id="node71" href="a00361.html" title="med_utils.h" alt="" coords="1433,166,1521,197"/><area shape="rect" id="node65" href="a00348.html" title="med_exit_if.h" alt="" coords="1393,246,1492,277"/><area shape="rect" id="node76" href="a00346.html" title="med_err.h" alt="" coords="1516,246,1596,277"/></map>
-</div>
-
-<p><a href="a00410_source.html">Aller au code source de ce fichier.</a></p>
-<table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00332_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01040_ga240e7c37a80adce7eeab9d66729dda48.html#ga240e7c37a80adce7eeab9d66729dda48">MEDequivalenceCorrespondenceSizeInfo</a> (const <a class="el" href="a00332_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const char *const equivname, const <a class="el" href="a00332_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numdt, const <a class="el" href="a00332_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numit, const int corit, <a class="el" href="a00332_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const entitype, <a class="el" href="a00332_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const geotype, <a class="el" href="a00332_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const nentity)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à un tableau de correspondances dans une équivalence pour une séquence de calcul donnée.  <a href="a01040_ga240e7c37a80adce7eeab9d66729dda48.html#ga240e7c37a80adce7eeab9d66729dda48"></a><br/></td></tr>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:21 2016 pour MED fichier par&nbsp;
-<a href="http://www.doxygen.org/index.html">
-<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.9.1 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Documentation&#160;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&#160;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&#160;de&#160;référence</span></a></li>
+    </ul>
+  </div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">c/2.3.6/test14.c</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
+<div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
+<div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
+<div class="line"><span class="comment"> *  (at your option) any later version.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  MED is distributed in the hope that it will be useful,</span></div>
+<div class="line"><span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
+<div class="line"><span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></div>
+<div class="line"><span class="comment"> *  GNU Lesser General Public License for more details.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span></div>
+<div class="line"><span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"></div>
+<div class="line"><span class="comment">/******************************************************************************</span></div>
+<div class="line"><span class="comment"> * - Nom du fichier : test14.c</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> * - Description : ecriture des noeuds d&#39;un maillage MED</span></div>
+<div class="line"><span class="comment"> *                 a l&#39;aide des routines de niveau 2</span></div>
+<div class="line"><span class="comment"> *                 equivalent a test4.c</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *****************************************************************************/</span></div>
+<div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00575.html">med.h</a>&gt;</span></div>
+<div class="line"><span class="preprocessor">#define MESGERR 1</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00589.html">med_utils.h</a>&gt;</span></div>
+<div class="line"></div>
+<div class="line"><span class="preprocessor">#ifdef DEF_LECT_ECR</span></div>
+<div class="line"><span class="preprocessor">#define MODE_ACCES MED_LECTURE_ECRITURE</span></div>
+<div class="line"><span class="preprocessor">#elif DEF_LECT_AJOUT</span></div>
+<div class="line"><span class="preprocessor">#define MODE_ACCES MED_LECTURE_AJOUT</span></div>
+<div class="line"><span class="preprocessor">#else</span></div>
+<div class="line"><span class="preprocessor">#define MODE_ACCES MED_CREATION</span></div>
+<div class="line"><span class="preprocessor">#endif</span></div>
+<div class="line"></div>
+<div class="line"><span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00850_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line">{</div>
+<div class="line">  <a class="code" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
+<div class="line">  <span class="comment">/* la dimension du maillage */</span></div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> mdim = 2;</div>
+<div class="line">  <span class="comment">/* nom du maillage de longueur maxi MED_TAILLE_NOM */</span></div>
+<div class="line">  <span class="keywordtype">char</span> maa[MED_TAILLE_NOM+1] = <span class="stringliteral">&quot;maa1&quot;</span>;</div>
+<div class="line">  <span class="comment">/* le nombre de noeuds */</span></div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nnoe = 4;</div>
+<div class="line">  <span class="comment">/* table des coordonnees  </span></div>
+<div class="line"><span class="comment">     profil : (dimension * nombre de noeuds) */</span></div>
+<div class="line">  <a class="code" href="a00575_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> coo[8] = {0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0};</div>
+<div class="line">  <span class="comment">/* tables des noms et des unites des coordonnees </span></div>
+<div class="line"><span class="comment">     profil : (dimension*MED_TAILLE_PNOM+1) */</span></div>
+<div class="line">  <span class="comment">/*                                  12345678901234561234567890123456 */</span></div>
+<div class="line">  <span class="keywordtype">char</span> nomcoo[2*MED_TAILLE_PNOM+1] = <span class="stringliteral">&quot;x               y               &quot;</span>;</div>
+<div class="line">  <span class="keywordtype">char</span> unicoo[2*MED_TAILLE_PNOM+1] = <span class="stringliteral">&quot;cm              cm              &quot;</span>;</div>
+<div class="line">  <span class="comment">/* tables des noms, numeros, numeros de familles des noeuds</span></div>
+<div class="line"><span class="comment">     autant d&#39;elements que de noeuds - les noms ont pout longueur</span></div>
+<div class="line"><span class="comment">     MED_TAILLE_PNOM */</span></div>
+<div class="line">  <span class="comment">/*                                  1234567890123456123456789012345612345678901234561234567890123456 */</span></div>
+<div class="line">  <span class="comment">/* Erreur sur la taille du dernier nom : nom4&quot; */</span></div>
+<div class="line">  <span class="keywordtype">char</span> nomnoe[4*MED_TAILLE_PNOM+1] = <span class="stringliteral">&quot;nom1            nom2            nom3            nom4&quot;</span>;</div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numnoe[4] = {1,2,3,4};</div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nufano[4] = {0,1,2,2};; </div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/* Creation du fichier test14.med */</span></div>
+<div class="line">  <span class="keywordflow">if</span> ((fid = MEDouvrir(<span class="stringliteral">&quot;test14.med&quot;</span>,<a name="a1"></a><a class="code" href="a00850_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>)) &lt; 0) {</div>
+<div class="line">    <a name="a2"></a><a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du fichier test14.med&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> -1;</div>
+<div class="line">  }</div>
+<div class="line">  </div>
+<div class="line">  <span class="comment">/* Creation du maillage */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (MEDmaaCr(fid,maa,mdim,MED_NON_STRUCTURE,<span class="stringliteral">&quot;Un maillage pour test14&quot;</span>) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du maillage&quot;</span>);</div>
+<div class="line">    <a name="a3"></a><a class="code" href="a00589_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa)</div>
+<div class="line">    <span class="keywordflow">return</span> -1;</div>
+<div class="line">  }</div>
+<div class="line">  </div>
+<div class="line">  <span class="comment">/* Ecriture des noeuds d&#39;un maillage MED : </span></div>
+<div class="line"><span class="comment">     - Des cooordonnees en mode MED_FULL_INTERLACE : (X1,Y1,X2,Y2,X3,Y3,...) </span></div>
+<div class="line"><span class="comment">     dans un repere cartesien </span></div>
+<div class="line"><span class="comment">     - Des noms (optionnel dans un fichier MED) </span></div>
+<div class="line"><span class="comment">     - Des numeros (optionnel dans un fichier MED) </span></div>
+<div class="line"><span class="comment">     - Des numeros de familles des noeuds */</span>          </div>
+<div class="line">  <span class="keywordflow">if</span> (MEDnoeudsEcr(fid,maa,mdim,coo,<a name="a4"></a><a class="code" href="a00575_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,MED_CART,</div>
+<div class="line">                   nomcoo,unicoo,nomnoe,MED_VRAI,numnoe,MED_VRAI,</div>
+<div class="line">                   nufano,nnoe) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&#39;ecriture des noeuds du maillage&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> -1;</div>
+<div class="line">  }</div>
+<div class="line"></div>
+<div class="line">  <span class="comment">/* Fermeture du fichier */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (MEDfermer(fid) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> -1;</div>
+<div class="line">  }</div>
+<div class="line">  </div>
+<div class="line">  <span class="keywordflow">return</span> 0;</div>
+<div class="line">}</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+</div><!-- fragment --> </div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Mardi 31 Octobre 2017 17:15:26 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.9.1
+</small></address>
 </body>
 </html>

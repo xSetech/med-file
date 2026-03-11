@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -49,7 +49,7 @@ MEDfieldnValue(const med_idt fid,
   if ( (_ret = _MEDfieldnValue(fid,  fieldname, numdt, numit,
 			       entitype,  geotype,
 			       "",-1,
-			       MED_GLOBAL_PFLMODE,
+			       MED_GLOBAL_STMODE,
 			       &_profilesize, _localizationname, &_nintegrationpoint)) < 0) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);ISCRUTE(numdt);ISCRUTE(numit);

@@ -2,138 +2,169 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de MEDpolygoneInfo.c</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.9.1"/>
+<title>MED fichier:  Fichier source de medlink.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<!-- Généré par Doxygen 1.6.1 -->
-<div class="navigation" id="top">
-  <div class="tabs">
-    <ul>
-      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
-      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
-      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.9.1 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Documentation&#160;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&#160;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&#160;de&#160;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_5dd6e84f739ad96c16a708db73465b58.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_766283d6fbadfdb96581688ff1159108.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_5559656a5998af3c7856d3fa5485a439.html">ci</a>
-  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_a8c67b6e9339b9a9b1a12489e1241eb8.html">src</a></li><li class="navelem"><a class="el" href="dir_e53f66fc1a1ec87098b6f2f12a8f2f20.html">fi</a></li>  </ul>
 </div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">medlink.f</div>  </div>
+</div><!--header-->
 <div class="contents">
-<h1>MEDpolygoneInfo.c</h1><a href="a00699.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
-<a name="l00002"></a>00002 <span class="comment"> *</span>
-<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
-<a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
-<a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
-<a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
-<a name="l00007"></a>00007 <span class="comment"> *  (at your option) any later version.</span>
-<a name="l00008"></a>00008 <span class="comment"> *</span>
-<a name="l00009"></a>00009 <span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
-<a name="l00010"></a>00010 <span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<a name="l00011"></a>00011 <span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<a name="l00012"></a>00012 <span class="comment"> *  GNU Lesser General Public License for more details.</span>
-<a name="l00013"></a>00013 <span class="comment"> *</span>
-<a name="l00014"></a>00014 <span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
-<a name="l00015"></a>00015 <span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<a name="l00016"></a>00016 <span class="comment"> */</span>
-<a name="l00017"></a>00017 
-<a name="l00018"></a>00018 
-<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00332.html">med.h</a>&gt;</span>
-<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00345.html">med_config.h</a>&gt;</span>
-<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00357.html">med_outils.h</a>&gt;</span>
-<a name="l00022"></a>00022 
-<a name="l00023"></a>00023 <span class="preprocessor">#include &lt;string.h&gt;</span>
-<a name="l00024"></a>00024 <span class="preprocessor">#include &lt;stdlib.h&gt;</span>
-<a name="l00025"></a>00025 
-<a name="l00026"></a>00026 <a class="code" href="a00331_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
-<a name="l00027"></a><a class="code" href="a00699_a8299c2d902340ecd2fcd71baff2f9a93.html#a8299c2d902340ecd2fcd71baff2f9a93">00027</a> <a class="code" href="a00358_a284eabef6e3642fa3d73f0b799e46be0.html#a284eabef6e3642fa3d73f0b799e46be0">MEDpolygoneInfo</a>(<a class="code" href="a00331_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> *maa, <a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> type_ent, <a class="code" href="a00331_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8">med_connectivite</a> type_conn, 
-<a name="l00028"></a>00028                 <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *consize)
-<a name="l00029"></a>00029 {
-<a name="l00030"></a>00030   <a class="code" href="a00331_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> root=0, maaid=0, entid=0,geoid=0, dataset=0;
-<a name="l00031"></a>00031   <a class="code" href="a00331_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret = -1;
-<a name="l00032"></a>00032   <span class="keywordtype">char</span> chemin[<a class="code" href="a00356_ae7cf7e9299436565bcc7ebfe4820da01.html#ae7cf7e9299436565bcc7ebfe4820da01">MED_TAILLE_MAA</a>+<a class="code" href="a00331_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
-<a name="l00033"></a>00033   <span class="keywordtype">char</span> nom_ent[<a class="code" href="a00356_a297272b5640494706d977f1a9f8ed27d.html#a297272b5640494706d977f1a9f8ed27d">MED_TAILLE_NOM_ENTITE</a>+1];
-<a name="l00034"></a>00034   <span class="keywordtype">char</span> nom_geo[<a class="code" href="a00356_a297272b5640494706d977f1a9f8ed27d.html#a297272b5640494706d977f1a9f8ed27d">MED_TAILLE_NOM_ENTITE</a>+1];
-<a name="l00035"></a>00035   <span class="keywordtype">char</span> nom_dataset[<a class="code" href="a00356_a297272b5640494706d977f1a9f8ed27d.html#a297272b5640494706d977f1a9f8ed27d">MED_TAILLE_NOM_ENTITE</a>+1];
-<a name="l00036"></a>00036   <a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> _type_ent=type_ent;
-<a name="l00037"></a>00037 
-<a name="l00038"></a>00038   <span class="keywordflow">if</span> ( type_ent == <a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a6258960b59d38b0cae7d3abb9659737a">MED_NOEUD_MAILLE</a> ) _type_ent=<a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a> ;
-<a name="l00039"></a>00039   <span class="comment">/*</span>
-<a name="l00040"></a>00040 <span class="comment">   * On inhibe le gestionnaire d&apos;erreur HDF 5</span>
-<a name="l00041"></a>00041 <span class="comment">   */</span>
-<a name="l00042"></a>00042   <a class="code" href="a00349_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();
-<a name="l00043"></a>00043 <span class="keywordflow">if</span> (<a class="code" href="a00354_abd440542a0ffed874ed0d25bfb18f914.html#abd440542a0ffed874ed0d25bfb18f914">MEDcheckVersion</a>(fid) &lt; 0) <span class="keywordflow">return</span> -1;
-<a name="l00044"></a>00044 
-<a name="l00045"></a>00045 
-<a name="l00046"></a>00046   <span class="comment">/*</span>
-<a name="l00047"></a>00047 <span class="comment">   * Si le maillage n&apos;existe pas =&gt; erreur</span>
-<a name="l00048"></a>00048 <span class="comment">   */</span>
-<a name="l00049"></a>00049   strcpy(chemin,<a class="code" href="a00356_af9de1807c569f067769f17249fc35c8b.html#af9de1807c569f067769f17249fc35c8b">MED_MAA</a>);
-<a name="l00050"></a>00050   strcat(chemin,maa);
-<a name="l00051"></a>00051   <span class="keywordflow">if</span> ((maaid = <a class="code" href="a00349_a0d7b9bf5192f404a570f775351a8a536.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(fid,chemin)) &lt; 0)
-<a name="l00052"></a>00052     <span class="keywordflow">goto</span> ERROR;
-<a name="l00053"></a>00053 
-<a name="l00054"></a>00054   <span class="comment">/*</span>
-<a name="l00055"></a>00055 <span class="comment">   * Acces au groupe HDF des entites (MAILLE | FACE)</span>
-<a name="l00056"></a>00056 <span class="comment">   */</span>
-<a name="l00057"></a>00057   <span class="keywordflow">if</span> ( <a class="code" href="a00340_aecea9ce7979ccc45fb2c56896993511a.html#aecea9ce7979ccc45fb2c56896993511a">_MEDnomEntite</a>(nom_ent,_type_ent) &lt; 0)
-<a name="l00058"></a>00058     <span class="keywordflow">goto</span> ERROR;
-<a name="l00059"></a>00059   <span class="keywordflow">if</span> ((entid = <a class="code" href="a00349_a0d7b9bf5192f404a570f775351a8a536.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(maaid,nom_ent)) &lt; 0)
-<a name="l00060"></a>00060     <span class="keywordflow">goto</span> ERROR;
-<a name="l00061"></a>00061 
-<a name="l00062"></a>00062   <span class="comment">/*</span>
-<a name="l00063"></a>00063 <span class="comment">   * Acces au groupe HDF du type geometrique MED_POLYGONE</span>
-<a name="l00064"></a>00064 <span class="comment">   */</span>
-<a name="l00065"></a>00065   <span class="keywordflow">if</span> ( <a class="code" href="a00340_a314319efe602621ddcc72b43feb644e0.html#a314319efe602621ddcc72b43feb644e0">_MEDnomGeometrie30</a>(nom_geo,<a class="code" href="a00331_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9a0a59b78b1b3a39aa0ec344fbfe060d3d">MED_POLYGONE</a>) &lt; 0)
-<a name="l00066"></a>00066     <span class="keywordflow">goto</span> ERROR;
-<a name="l00067"></a>00067   <span class="keywordflow">if</span> ((geoid = <a class="code" href="a00349_a0d7b9bf5192f404a570f775351a8a536.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(entid,nom_geo)) &lt; 0)
-<a name="l00068"></a>00068     <span class="keywordflow">goto</span> ERROR;
-<a name="l00069"></a>00069   
-<a name="l00070"></a>00070    <span class="comment">/*</span>
-<a name="l00071"></a>00071 <span class="comment">    * Ouverture du dataset HDF correspondant au mode de connectivite </span>
-<a name="l00072"></a>00072 <span class="comment">    * S&apos;il n&apos;existe pas =&gt; erreur</span>
-<a name="l00073"></a>00073 <span class="comment">    * Sinon lecture de l&apos;attribut HDF &quot;TAI&quot; qui designe la taille</span>
-<a name="l00074"></a>00074 <span class="comment">    * du tableau des connectivites</span>
-<a name="l00075"></a>00075 <span class="comment">    */</span> 
-<a name="l00076"></a>00076    <span class="keywordflow">switch</span>(type_conn)
-<a name="l00077"></a>00077      {
-<a name="l00078"></a>00078      <span class="keywordflow">case</span> <a class="code" href="a00331_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8a449a0f7250ce28c300f1a580047a6bd7">MED_NOD</a> :
-<a name="l00079"></a>00079        strcpy(nom_dataset,<a class="code" href="a00356_a3fe347f641684d1e70232502bf4ea613.html#a3fe347f641684d1e70232502bf4ea613">MED_NOM_NOD</a>);
-<a name="l00080"></a>00080        <span class="keywordflow">break</span>;
-<a name="l00081"></a>00081 
-<a name="l00082"></a>00082      <span class="keywordflow">case</span> <a class="code" href="a00331_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8aee0e5af9374ad7ec7ef8e556242a42cc">MED_DESC</a> :
-<a name="l00083"></a>00083        strcpy(nom_dataset,<a class="code" href="a00356_a189acf72a03ccd9f2f2924b91e65c93e.html#a189acf72a03ccd9f2f2924b91e65c93e">MED_NOM_DES</a>);
-<a name="l00084"></a>00084        <span class="keywordflow">break</span>;
-<a name="l00085"></a>00085        
-<a name="l00086"></a>00086      <span class="keywordflow">default</span> :
-<a name="l00087"></a>00087        <span class="keywordflow">goto</span> ERROR;
-<a name="l00088"></a>00088      }
-<a name="l00089"></a>00089    <span class="keywordflow">if</span> ((dataset = <a class="code" href="a00349_ae51c738b7cd88c8caa21d8e4f2a9f1b0.html#ae51c738b7cd88c8caa21d8e4f2a9f1b0">_MEDdatasetOuvrir</a>(geoid,nom_dataset)) &lt; 0)
-<a name="l00090"></a>00090      <span class="keywordflow">goto</span> ERROR;
-<a name="l00091"></a>00091    <span class="keywordflow">if</span> ( <a class="code" href="a00349_a652ae7052a4ac03bc148797be71d789d.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(dataset,<a class="code" href="a00356_a24aab065e1b7207cbccb9c63c733592f.html#a24aab065e1b7207cbccb9c63c733592f">MED_NOM_TAI</a>,consize) &lt; 0)
-<a name="l00092"></a>00092      <span class="keywordflow">goto</span> ERROR;
-<a name="l00093"></a>00093    <span class="keywordflow">if</span> ( <a class="code" href="a00349_a80045cece261986ef1aafc898da2b7f6.html#a80045cece261986ef1aafc898da2b7f6">_MEDdatasetFermer</a>(dataset) &lt; 0)
-<a name="l00094"></a>00094      <span class="keywordflow">goto</span> ERROR;
-<a name="l00095"></a>00095 
-<a name="l00096"></a>00096    <span class="comment">/*</span>
-<a name="l00097"></a>00097 <span class="comment">    * On ferme tout</span>
-<a name="l00098"></a>00098 <span class="comment">    */</span>
-<a name="l00099"></a>00099    ret=0;
-<a name="l00100"></a>00100    ERROR:
-<a name="l00101"></a>00101    <span class="keywordflow">if</span> (geoid &gt; 0)
-<a name="l00102"></a>00102      <span class="keywordflow">if</span> ( <a class="code" href="a00349_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(geoid) &lt; 0)
-<a name="l00103"></a>00103         ret=-1;
-<a name="l00104"></a>00104    <span class="keywordflow">if</span> (entid &gt; 0)
-<a name="l00105"></a>00105      <span class="keywordflow">if</span> ( <a class="code" href="a00349_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(entid) &lt; 0)
-<a name="l00106"></a>00106         ret=-1;
-<a name="l00107"></a>00107    <span class="keywordflow">if</span> ( <a class="code" href="a00349_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(maaid) &lt; 0)
-<a name="l00108"></a>00108       ret=-1;
-<a name="l00109"></a>00109 
-<a name="l00110"></a>00110   <span class="keywordflow">return</span> ret;
-<a name="l00111"></a>00111 }
-</pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:08 2016 pour MED fichier par&nbsp;
-<a href="http://www.doxygen.org/index.html">
-<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+<a href="a00699.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">C*  This file is part of MED.</span></div>
+<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment">C*</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment">C*  COPYRIGHT (C) 1999 - 2017  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment">C*  MED is free software: you can redistribute it and/or modify</span></div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span></div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span></div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="comment">C*  (at your option) any later version.</span></div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;<span class="comment">C*</span></div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="comment">C*  MED is distributed in the hope that it will be useful,</span></div>
+<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
+<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="comment">C*  GNU Lesser General Public License for more details.</span></div>
+<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;<span class="comment">C*</span></div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span></div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
+<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment">C*</span></div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="keyword">      subroutine </span><a class="code" href="a01064_gae59398cfad0c204510a33b8e31634103.html#gae59398cfad0c204510a33b8e31634103">mlnliw</a>(fid,mname,lname,cret)</div>
+<div class="line"><a name="l00021"></a><span class="lineno"><a class="line" href="a01064_gae59398cfad0c204510a33b8e31634103.html#gae59398cfad0c204510a33b8e31634103">   21</a></span>&#160;<span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mlnliw</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;      <span class="keywordtype">implicit none</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;      <span class="keywordtype">save</span></div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;      <span class="keywordtype">character*(*)</span> mname,lname</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;      <span class="keywordtype">integer</span> fid,cret</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;      <span class="keywordtype">integer</span> mlnfliw</div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;      cret = mlnfliw(fid,mname,len(mname),lname,len(lname))</div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">c      </span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;      <span class="keywordflow">return</span></div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="keyword">      end</span></div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="keyword">      subroutine </span><a class="code" href="a01064_ga8b7fce3197fcbd54c04007e5dfca7c42.html#ga8b7fce3197fcbd54c04007e5dfca7c42">mlnnln</a>(fid,n,cret)</div>
+<div class="line"><a name="l00037"></a><span class="lineno"><a class="line" href="a01064_ga8b7fce3197fcbd54c04007e5dfca7c42.html#ga8b7fce3197fcbd54c04007e5dfca7c42">   37</a></span>&#160;<span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mlnnln</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;      <span class="keywordtype">implicit none</span></div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;      <span class="keywordtype">save</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;      <span class="keywordtype">integer</span> fid,n,cret</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;      <span class="keywordtype">integer</span> mlnfnln</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;      n = mlnfnln(fid)</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;      <span class="keywordflow">if</span> (n.lt.0) <span class="keywordflow">then</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;         cret = -1</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;      <span class="keywordflow">else</span></div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;         cret = 0</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="keywordflow">      endif</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">c      </span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;      <span class="keywordflow">return</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="keyword">      end</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="keyword">      subroutine </span><a class="code" href="a01064_gaad1ab9eb624b46ca527bf150e37cd3b1.html#gaad1ab9eb624b46ca527bf150e37cd3b1">mlnlni</a>(fid, it, mname, lsize, cret)</div>
+<div class="line"><a name="l00058"></a><span class="lineno"><a class="line" href="a01064_gaad1ab9eb624b46ca527bf150e37cd3b1.html#gaad1ab9eb624b46ca527bf150e37cd3b1">   58</a></span>&#160;<span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mlnlni</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;      <span class="keywordtype">implicit none</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;      <span class="keywordtype">save</span></div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;      <span class="keywordtype">character *(*)</span> mname</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;      <span class="keywordtype">integer</span> fid, lsize, it, cret</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;      <span class="keywordtype">integer</span> mlnflni</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;      cret = mlnflni(fid, it, mname, lsize)</div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="comment">c     </span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;      <span class="keywordflow">return</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="keyword">      end</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;<span class="keyword">      subroutine </span><a class="code" href="a01064_gae86645967f38190e235f5571fd2ac197.html#gae86645967f38190e235f5571fd2ac197">mlnlai</a>(fid, mname, lsize, cret)</div>
+<div class="line"><a name="l00075"></a><span class="lineno"><a class="line" href="a01064_gae86645967f38190e235f5571fd2ac197.html#gae86645967f38190e235f5571fd2ac197">   75</a></span>&#160;<span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mlnlai</span></div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;      <span class="keywordtype">implicit none</span></div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;      <span class="keywordtype">save</span></div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;      <span class="keywordtype">character *(*)</span> mname</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;      <span class="keywordtype">integer</span> fid, lsize, cret,n</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;      <span class="keywordtype">integer</span> mlnflai</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;      n = mlnflai(fid, mname, len(mname), lsize)</div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;      <span class="keywordflow">if</span> (n.lt.0) <span class="keywordflow">then</span></div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;         cret = -1</div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;      <span class="keywordflow">else</span></div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;         cret = 0</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;<span class="keywordflow">      endif</span></div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;<span class="comment">c     </span></div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;      <span class="keywordflow">return</span></div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;<span class="keyword">      end</span></div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;<span class="keyword">      subroutine </span><a class="code" href="a01064_ga2c32c91bae793f8c6ba793917581d923.html#ga2c32c91bae793f8c6ba793917581d923">mlnlir</a>(fid,mname,lname,cret)</div>
+<div class="line"><a name="l00098"></a><span class="lineno"><a class="line" href="a01064_ga2c32c91bae793f8c6ba793917581d923.html#ga2c32c91bae793f8c6ba793917581d923">   98</a></span>&#160;<span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: mlnlir</span></div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;      <span class="keywordtype">implicit none</span></div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;      <span class="keywordtype">save</span></div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;      <span class="keywordtype">character*(*)</span> mname,lname</div>
+<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;      <span class="keywordtype">integer</span> fid,cret</div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;      <span class="keywordtype">integer</span> mlnflir</div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;<span class="comment">c</span></div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;      cret = mlnflir(fid,mname,len(mname),lname,len(lname))</div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;<span class="comment">c      </span></div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;      <span class="keywordflow">return</span></div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;<span class="keyword">      end</span></div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;</div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;</div>
+<div class="ttc" id="a01064_gae59398cfad0c204510a33b8e31634103_html_gae59398cfad0c204510a33b8e31634103"><div class="ttname"><a href="a01064_gae59398cfad0c204510a33b8e31634103.html#gae59398cfad0c204510a33b8e31634103">mlnliw</a></div><div class="ttdeci">subroutine mlnliw(fid, mname, lname, cret)</div><div class="ttdoc">Cette routine permet d&#39;écrire un lien dans un fichier MED. </div><div class="ttdef"><b>Definition:</b> <a href="a00699_source.html#l00021">medlink.f:21</a></div></div>
+<div class="ttc" id="a01064_gaad1ab9eb624b46ca527bf150e37cd3b1_html_gaad1ab9eb624b46ca527bf150e37cd3b1"><div class="ttname"><a href="a01064_gaad1ab9eb624b46ca527bf150e37cd3b1.html#gaad1ab9eb624b46ca527bf150e37cd3b1">mlnlni</a></div><div class="ttdeci">subroutine mlnlni(fid, it, mname, lsize, cret)</div><div class="ttdoc">Cette routine permet de lire les informations sur un lien dans un fichier MED. </div><div class="ttdef"><b>Definition:</b> <a href="a00699_source.html#l00058">medlink.f:58</a></div></div>
+<div class="ttc" id="a01064_ga2c32c91bae793f8c6ba793917581d923_html_ga2c32c91bae793f8c6ba793917581d923"><div class="ttname"><a href="a01064_ga2c32c91bae793f8c6ba793917581d923.html#ga2c32c91bae793f8c6ba793917581d923">mlnlir</a></div><div class="ttdeci">subroutine mlnlir(fid, mname, lname, cret)</div><div class="ttdoc">Cette routine permet de lire un lien dans un fichier MED. </div><div class="ttdef"><b>Definition:</b> <a href="a00699_source.html#l00098">medlink.f:98</a></div></div>
+<div class="ttc" id="a01064_ga8b7fce3197fcbd54c04007e5dfca7c42_html_ga8b7fce3197fcbd54c04007e5dfca7c42"><div class="ttname"><a href="a01064_ga8b7fce3197fcbd54c04007e5dfca7c42.html#ga8b7fce3197fcbd54c04007e5dfca7c42">mlnnln</a></div><div class="ttdeci">subroutine mlnnln(fid, n, cret)</div><div class="ttdoc">Cette routine permet la lecture du nombre de lien dans un fichier MED. </div><div class="ttdef"><b>Definition:</b> <a href="a00699_source.html#l00037">medlink.f:37</a></div></div>
+<div class="ttc" id="a01064_gae86645967f38190e235f5571fd2ac197_html_gae86645967f38190e235f5571fd2ac197"><div class="ttname"><a href="a01064_gae86645967f38190e235f5571fd2ac197.html#gae86645967f38190e235f5571fd2ac197">mlnlai</a></div><div class="ttdeci">subroutine mlnlai(fid, mname, lsize, cret)</div><div class="ttdoc">Cette routine permet de lire les informations sur un lien dans un fichier MED. </div><div class="ttdef"><b>Definition:</b> <a href="a00699_source.html#l00075">medlink.f:75</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Mardi 31 Octobre 2017 17:15:27 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.9.1
+</small></address>
 </body>
 </html>

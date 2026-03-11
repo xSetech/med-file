@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -205,7 +205,7 @@ program UsesCase_MEDmesh_8
 
      ! test for nodes coordinates change
      call mmhnep(fid, mname, numdt, numit, MED_NODE, MED_NO_GEOTYPE, &
-                 MED_COORDINATE, MED_NO_CMODE, MED_GLOBAL_PFLMODE, &
+                 MED_COORDINATE, MED_NO_CMODE, MED_GLOBAL_STMODE, &
                  profna, profsz, coocha, geotra, nnodes, cret)
      if (cret .ne. 0 ) then
         print *,"ERROR : nodes coordinates"
@@ -225,7 +225,7 @@ program UsesCase_MEDmesh_8
            call efexit(-1)
         endif
 
-        call mmhcpr(fid, mname, numdt, numit,MED_GLOBAL_PFLMODE,profna,  &
+        call mmhcpr(fid, mname, numdt, numit,MED_GLOBAL_STMODE,profna,  &
                     MED_FULL_INTERLACE,MED_ALL_CONSTITUENT, coords, cret)
         if (cret .ne. 0 ) then
            print *,"ERROR : nodes coordinates"

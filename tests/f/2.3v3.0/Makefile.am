@@ -10,16 +10,16 @@ LIBS += $(FTLIBS)
 AM_LIBTOOLFLAGS = --tag=F77
 
 test2_SOURCES= test2.f
-noinst_PROGRAMS = test2
+check_PROGRAMS = test2
 
 if WITHF90
 
 mycheckPROGRAMS = test5 test7 test9 test11 test11b test13 test15 test17 test30
 
-myTESTS_LEC = ../test5.sh ../test7.sh ../test9.sh ./test11.sh ../test11b.sh ../test13.sh ../test15.sh ../test17.sh ../test30.sh
+myTESTS_LEC = ../test5_Rd.sh ../test7_Rd.sh ../test9_Rd.sh ./test11.sh ../test11b_Rd.sh ../test13_Rd.sh ../test15_Rd.sh ../test17_Rd.sh ../test30_Rd.sh
 
 test11_SOURCES= test11.f90
-noinst_PROGRAMS += test11
+check_PROGRAMS += test11
 
 endif
 
@@ -27,7 +27,7 @@ endif
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)/../" CP=${CP} CPYMED="no" AWK=${AWK}
 
-TESTS_LEC = ./test2.sh ../test3.sh  ../test20.sh ../test22.sh ../test24.sh ../test26.sh ../test28.sh ../test32.sh ../test33.sh $(myTESTS_LEC)
+TESTS_LEC = ./test2.sh ../test3_Rd.sh  ../test20_Wr.sh ../test22_Rd.sh ../test24_Rd.sh ../test26_Rd.sh ../test28_Rd.sh ../test32_Rd.sh ../test33_Rd.sh $(myTESTS_LEC)
 
 TESTS = $(TESTS_LEC)
 
@@ -71,7 +71,9 @@ CLEANFILES = \
 ./test31.med\
 ./test4.med\
 ./test6.med\
-./test8.med
+./test8.med\
+./test10-0.med\
+./test20-0.med
 
 
 

@@ -1,7 +1,7 @@
 include $(top_srcdir)/config/automake.common
 
-docdir = $(datadir)/doc/png
-doc_DATA = \
+subdocdir = $(docdir)/png
+subdoc_DATA = \
 ./med.png\
 ./types_de_base.png\
 ./etude.png\

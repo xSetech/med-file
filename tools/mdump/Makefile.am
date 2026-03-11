@@ -19,6 +19,5 @@ mdump3_LDADD  = $(top_builddir)/src/libmed.la
 EXTRA_DIST += xmdump3.in
 bin_SCRIPTS += xmdump3
 
-install-exec-local:
-	${LN_S} -f $(DESTDIR)$(bindir)/mdump3 $(DESTDIR)$(bindir)/mdump && ${LN_S} -f $(DESTDIR)$(bindir)/xmdump3 $(DESTDIR)$(bindir)/xmdump 
-
+install-exec-hook:
+	(cd $(DESTDIR)$(bindir) && $(LN_S) -f mdump3 mdump && $(LN_S) -f xmdump3 xmdump)

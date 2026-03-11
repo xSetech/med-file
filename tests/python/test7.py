@@ -2,7 +2,7 @@
 # -*- coding:utf-8 -*-
 # /*  This file is part of MED.
 #  *
-#  *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+#  *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
 #  *  MED is free software: you can redistribute it and/or modify
 #  *  it under the terms of the GNU Lesser General Public License as published by
 #  *  the Free Software Foundation, either version 3 of the License, or
@@ -77,7 +77,7 @@ nomtr3  = MEDCHAR(MED_SNAME_SIZE*ntr3+1)
 
 filter=med_filter()
 MEDfilterEntityCr( fid, nse2, 1, sdim, 2,
-                   MED_FULL_INTERLACE, MED_GLOBAL_PFLMODE,
+                   MED_FULL_INTERLACE, MED_GLOBAL_STMODE,
                    MED_NO_PROFILE, fltsize,
                    flt, filter)
 #/* Lecture des connectivites des segments avec flt */

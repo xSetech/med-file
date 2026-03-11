@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,6 +28,17 @@ extern "C" {
 MEDC_EXPORT med_idt
 MEDfileOpen(const char* const filename,
 	    const med_access_mode accessmode);
+
+extern MEDC_EXPORT med_idt
+MEDfileVersionOpen(const char* const filename,
+		   const med_access_mode accessmode,
+		   const med_int major, const med_int minor, const med_int release);
+
+MEDC_EXPORT med_err
+MEDfileExist(const char* const     filename,
+	     const med_access_mode accessmode,
+	     med_bool * const      fileexist,
+	     med_bool * const      accessok );
 
 MEDC_EXPORT med_idt
 MEDmemFileOpen(const char* const filename, med_memfile * const memfile, const med_bool filesync,
@@ -79,6 +90,11 @@ MEDC_EXPORT med_err
 MEDfileObjectsUnmount(const med_idt fid,
 		      const med_idt mid,
 		      const med_class medclass);
+MEDC_EXPORT med_err
+MEDfileObjectExist(const med_idt           fid,
+		   const med_class         medclass,
+		   const char * const      objectname,
+		   med_bool   * const      objectexist );
 
 #ifdef __cplusplus
 }

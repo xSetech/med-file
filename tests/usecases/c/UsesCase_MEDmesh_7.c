@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -157,7 +157,7 @@ int main (int argc, char **argv) {
     if ((nnodes = MEDmeshnEntityWithProfile(fid, meshname, numdt, numit, 
 					    MED_NODE,  MED_NO_GEOTYPE,
 					    MED_COORDINATE, MED_NO_CMODE,
-					    MED_GLOBAL_PFLMODE, profilename, &profilesize,
+					    MED_GLOBAL_STMODE, profilename, &profilesize,
 					    &coordinatechangement, &geotransformation)) < 0) {
       MESSAGE("ERROR : number of nodes ...");
       goto ERROR;
@@ -166,7 +166,7 @@ int main (int argc, char **argv) {
     /* if coordinates have changed, then read the new coordinates */
     if (coordinatechangement) {
       if (MEDmeshNodeCoordinateWithProfileRd(fid, meshname, numdt, numit, 
-					     MED_GLOBAL_PFLMODE,profilename,
+					     MED_GLOBAL_STMODE,profilename,
 					     MED_FULL_INTERLACE,MED_ALL_CONSTITUENT,
 					     coordinates) < 0) {
 	MESSAGE("ERROR : nodes coordinates ...");

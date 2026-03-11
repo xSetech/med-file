@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,7 +32,7 @@
  *     - val  (OUT) : la valeur de l'attribut
  * - Resultat : 0 en cas de succes, -1 sinon
  */ 
-med_err _MEDattrNumLire(med_idt pere,med_field_type type,char *nom,unsigned char *val)
+med_err _MEDattrNumLire(med_idt pere,med_field_type type,const char * const nom,unsigned char *val)
 {
   med_idt attid;
   med_err ret;

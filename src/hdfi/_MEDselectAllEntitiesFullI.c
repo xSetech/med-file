@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -129,7 +129,7 @@ med_err _MEDselectAllEntitiesFullI(const med_idt          fid,
 		     nvaluesperentity, nconstituentpervalue,
 		     constituentselect, MED_FULL_INTERLACE,
 		     MED_NO_FILTER_SIZE, MED_NO_PROFILE_SIZE,
-		     MED_UNDEF_PFLMODE, MED_NO_PROFILE, filter ) <0) {
+		     MED_UNDEF_STMODE, MED_NO_PROFILE, filter ) <0) {
     MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_FILTER,"");
     goto ERROR;
   }

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@ _MEDlocalizationInfoByName30(int dummy, ...) {
 
   med_idt           _lzid =  0;
   med_err           _ret  = -1;
-  char              _path[MED_TAILLE_GAUSS+MED_NAME_SIZE+1]=MED_GAUSS;
+  char              _path[MED_LOCALIZATION_GRP_SIZE+MED_NAME_SIZE+1]=MED_LOCALIZATION_GRP;
   char              _sectiongeotypename[MED_TAILLE_NOM_ENTITE+1]="";
   med_int           _intgeotype      = -1,_nsectiongeotype=0, _nsectionmeshcell=0;
   med_entity_type   _sectionentitype = MED_CELL;
@@ -145,7 +145,7 @@ _MEDlocalizationInfoByName30(int dummy, ...) {
  ERROR:
 
   if ( _lzid > 0 ) if ( _MEDdatagroupFermer(_lzid) < 0) {
-    MED_ERR_(_ret,MED_ERR_CLOSE,MED_ERR_DATAGROUP,MED_GAUSS);
+    MED_ERR_(_ret,MED_ERR_CLOSE,MED_ERR_DATAGROUP,MED_LOCALIZATION_GRP);
     ISCRUTE_id(_lzid);
   }
 

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -46,7 +46,7 @@ med_filter* MEDfilterAllocate(const int nfilter) {
     if ( _MEDsetFilter(MED_MAX_FILTER_SPACES,_memspace, _diskspace,
 		       0, 0, 0, 0, MED_UNDEF_INTERLACE,
 		       MED_NO_FILTER_SIZE, MED_NO_PROFILE_SIZE,
-		       MED_UNDEF_PFLMODE, MED_NO_PROFILE, &_filter[_i] ) <0) {
+		       MED_UNDEF_STMODE, MED_NO_PROFILE, &_filter[_i] ) <0) {
       MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_FILTER,"");
     }
     _filter[_i].nspaces=0;

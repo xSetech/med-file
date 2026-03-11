@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2017  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -41,7 +41,7 @@ int MAJ_236_300_string_datasets(med_idt fid,
   char *      _ftmpbuff  = NULL;
   med_idt     _datagroup = 0;
   med_filter  _filter    = MED_FILTER_INIT;
-  char        _pathi[MED_TAILLE_MAA+MED_NAME_SIZE+1+2*MED_TAILLE_NOM_ENTITE+1+3+1]="";
+  char        _pathi[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1+2*MED_TAILLE_NOM_ENTITE+1+3+1]="";
   int         _itmplen   = 0;
   med_internal_type _medinternaltype=MED_INTERNAL_UNDEF;
 
