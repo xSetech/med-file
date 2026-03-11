@@ -1,3 +1,7 @@
+Modifications dans la version 4.2.1 :
+
+- Corrections python > 3.9
+
 Modifications dans la version 4.2.0 :
 
 - Nouvelles fonctions pour gérer les descriptions des objets medfichier :

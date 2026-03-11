@@ -9,7 +9,8 @@ TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
 #Une fois les différences du make check validées
 #L'update doit se faire pour les différentes configuration du med_int
 #pour mettre à jour les fichiers de référence.
-#TESTS_ENVIRONMENT += UPDATE="yes"
+#TESTS_ENVIRONMENT += UPDATE="yes" ou
+#lancer UPDATE="yes" make check; make check ds le répertoire de construction testé 
 #A lancer avant livraison
 #TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="../../libtool\ --mode=execute\ valgrind"
 

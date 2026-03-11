@@ -3,7 +3,7 @@
 ## Initialize Autoconf & defined package name...
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],[4.2.0],[eric.fayolle@edf.fr],[med])
+AC_INIT([MED Fichier],[4.2.1],[eric.fayolle@edf.fr],[med])
 
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am 
@@ -15,16 +15,19 @@ AC_INIT([MED Fichier],[4.2.0],[eric.fayolle@edf.fr],[med])
 ##Mettre à jour les tests de compatibilité dans MEDfileCompatibility (chgt de majeur/mineur)
 MED_NUM_MAJEUR=4
 MED_NUM_MINEUR=2
-MED_NUM_RELEASE=0
+MED_NUM_RELEASE=1
 #Mettre à jour à chaque nouvelle release de version 4 pour prendre en compte les dernières évolutions des versions med-3 (après intégration des developpements de la version 3 dans la version 4)
 #Mettre à jour CMakeLists.txt.in également
 MED_3_LATEST_MINOR=3
 MED_40_LATEST_RELEASE=1
 MED_41_LATEST_RELEASE=2
 
+MED_VERSION="${MED_NUM_MAJEUR}.${MED_NUM_MINEUR}.${MED_NUM_RELEASE}"
+
 AC_SUBST(MED_NUM_MAJEUR)
 AC_SUBST(MED_NUM_MINEUR)
 AC_SUBST(MED_NUM_RELEASE)
+AC_SUBST(MED_VERSION)
 AC_SUBST(MED_3_LATEST_MINOR)
 AC_SUBST(MED_40_LATEST_RELEASE)
 AC_SUBST(MED_41_LATEST_RELEASE)
@@ -48,7 +51,7 @@ AC_SUBST(MED_41_LATEST_RELEASE)
 #
 #MAJ : Changer le versionement libtool et mettre à jour celui de cmake
 MED_LIBTOOL_MAJ=12
-MED_LIBTOOL_MIN=3
+MED_LIBTOOL_MIN=4
 MED_LIBTOOL_REL=1
 AC_SUBST(MED_LIBTOOL_MAJ)
 AC_SUBST(MED_LIBTOOL_MIN)
@@ -60,8 +63,8 @@ AC_SUBST(MED_LIBTOOL_REL)
 #The .so numbers defined for CMake are for Unixes
 MED_CMAKE_SO_MAJ=11
 MED_CMAKE_SO_MIN=1
-MED_CMAKE_SO_REL=3
-dnl MED_CMAKE_SO_VERSION="11.1.3"
+MED_CMAKE_SO_REL=4
+dnl MED_CMAKE_SO_VERSION="11.1.4"
 AC_SUBST(MED_CMAKE_SO_MAJ)
 AC_SUBST(MED_CMAKE_SO_MIN)
 AC_SUBST(MED_CMAKE_SO_REL)
@@ -458,7 +461,9 @@ AC_CONFIG_FILES([Makefile
 	   doc/jpg/Makefile
 	   doc/png/Makefile
 	   doc/odt/Makefile
+	   python/__init__.py
 	   python/Makefile
+           python/METADATA
 	   src/CMakeLists.txt
 	   tools/medimport/CMakeLists.txt
            CMakeLists.txt])

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier:  Fichier source de MEDfileCommentWr.c</title>
+<title>MED fichier:  Fichier source de MEDfileCommentRd.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -43,7 +43,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">MEDfileCommentWr.c</div>  </div>
+<div class="title">MEDfileCommentRd.c</div>  </div>
 </div><!--header-->
 <div class="contents">
 <a href="a01562.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
@@ -63,31 +63,29 @@ $(function() {
 <div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
 <div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160; </div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160; </div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02339.html">med.h</a>&gt;</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02342.html">med_config.h</a>&gt;</span></div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a01346.html">med_outils.h</a>&gt;</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160; </div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#include &lt;string.h&gt;</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160; </div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<a class="code" href="a02339_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div>
-<div class="line"><a name="l00037"></a><span class="lineno"><a class="line" href="a02351_ga431a4a1d1f95d4b2b6786db002c6c1be.html#ga431a4a1d1f95d4b2b6786db002c6c1be">   37</a></span>&#160;<a class="code" href="a02351_ga431a4a1d1f95d4b2b6786db002c6c1be.html#ga431a4a1d1f95d4b2b6786db002c6c1be">MEDfileCommentWr</a>(<span class="keyword">const</span> <a class="code" href="a02339_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid,</div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;                     <span class="keyword">const</span> <span class="keywordtype">char</span>* <span class="keyword">const</span> <a class="code" href="a01391_a983b441e1238aaad5e971f903d900687.html#a983b441e1238aaad5e971f903d900687">description</a>)</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;{</div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="keywordflow">return</span> <a class="code" href="a02351_gacd4a924a762bef886f41c3cfae407f9f.html#gacd4a924a762bef886f41c3cfae407f9f">MEDfileDescriptionWr</a>(fid, <a class="code" href="a01391_a983b441e1238aaad5e971f903d900687.html#a983b441e1238aaad5e971f903d900687">description</a>);</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;}</div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02345.html">med_config.h</a>&gt;</span></div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02342.html">med.h</a>&gt;</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a01349.html">med_outils.h</a>&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160; </div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160; </div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<a class="code" href="a02342_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div>
+<div class="line"><a name="l00035"></a><span class="lineno"><a class="line" href="a02354_gab910dc00d8363d511671e464777703ab.html#gab910dc00d8363d511671e464777703ab">   35</a></span>&#160;<a class="code" href="a02354_gab910dc00d8363d511671e464777703ab.html#gab910dc00d8363d511671e464777703ab">MEDfileCommentRd</a>(<span class="keyword">const</span> <a class="code" href="a02342_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span>* <span class="keyword">const</span> <a class="code" href="a01394_a983b441e1238aaad5e971f903d900687.html#a983b441e1238aaad5e971f903d900687">description</a>)</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;{</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;  <span class="keywordflow">return</span> <a class="code" href="a02354_gaf08a045bf42a1227421c781d9121b2ab.html#gaf08a045bf42a1227421c781d9121b2ab">MEDfileDescriptionRd</a>(fid, <a class="code" href="a01394_a983b441e1238aaad5e971f903d900687.html#a983b441e1238aaad5e971f903d900687">description</a>);</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;}</div>
 </div><!-- fragment --></div><!-- contents -->
-<div class="ttc" id="aa02339_abd29d7c6abaef5da2a5ed1b73464f0ba_html_abd29d7c6abaef5da2a5ed1b73464f0ba"><div class="ttname"><a href="a02339_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div><div class="ttdeci">herr_t med_err</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00336">med.h:336</a></div></div>
-<div class="ttc" id="aa01391_a983b441e1238aaad5e971f903d900687_html_a983b441e1238aaad5e971f903d900687"><div class="ttname"><a href="a01391_a983b441e1238aaad5e971f903d900687.html#a983b441e1238aaad5e971f903d900687">description</a></div><div class="ttdeci">const char *const description</div><div class="ttdef"><b>Definition:</b> <a href="a01391_source.html#l00065">medfile.h:65</a></div></div>
-<div class="ttc" id="aa02342_html"><div class="ttname"><a href="a02342.html">med_config.h</a></div></div>
-<div class="ttc" id="aa02351_gacd4a924a762bef886f41c3cfae407f9f_html_gacd4a924a762bef886f41c3cfae407f9f"><div class="ttname"><a href="a02351_gacd4a924a762bef886f41c3cfae407f9f.html#gacd4a924a762bef886f41c3cfae407f9f">MEDfileDescriptionWr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfileDescriptionWr(const med_idt fid, const char *const description)</div><div class="ttdoc">Ecriture d'un descripteur dans un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01571_source.html#l00034">MEDfileDescriptionWr.c:34</a></div></div>
-<div class="ttc" id="aa02339_afa4ec8284026c8c5545e5333475fb65a_html_afa4ec8284026c8c5545e5333475fb65a"><div class="ttname"><a href="a02339_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a></div><div class="ttdeci">hid_t med_idt</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00335">med.h:335</a></div></div>
-<div class="ttc" id="aa02351_ga431a4a1d1f95d4b2b6786db002c6c1be_html_ga431a4a1d1f95d4b2b6786db002c6c1be"><div class="ttname"><a href="a02351_ga431a4a1d1f95d4b2b6786db002c6c1be.html#ga431a4a1d1f95d4b2b6786db002c6c1be">MEDfileCommentWr</a></div><div class="ttdeci">med_err MEDfileCommentWr(const med_idt fid, const char *const description)</div><div class="ttdoc">\MEDfileCommentWrBrief</div><div class="ttdef"><b>Definition:</b> <a href="a01562_source.html#l00037">MEDfileCommentWr.c:37</a></div></div>
-<div class="ttc" id="aa01346_html"><div class="ttname"><a href="a01346.html">med_outils.h</a></div></div>
-<div class="ttc" id="aa02339_html"><div class="ttname"><a href="a02339.html">med.h</a></div></div>
+<div class="ttc" id="aa02342_abd29d7c6abaef5da2a5ed1b73464f0ba_html_abd29d7c6abaef5da2a5ed1b73464f0ba"><div class="ttname"><a href="a02342_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div><div class="ttdeci">herr_t med_err</div><div class="ttdef"><b>Definition:</b> <a href="a02342_source.html#l00336">med.h:336</a></div></div>
+<div class="ttc" id="aa01394_a983b441e1238aaad5e971f903d900687_html_a983b441e1238aaad5e971f903d900687"><div class="ttname"><a href="a01394_a983b441e1238aaad5e971f903d900687.html#a983b441e1238aaad5e971f903d900687">description</a></div><div class="ttdeci">const char *const description</div><div class="ttdef"><b>Definition:</b> <a href="a01394_source.html#l00065">medfile.h:65</a></div></div>
+<div class="ttc" id="aa02354_gaf08a045bf42a1227421c781d9121b2ab_html_gaf08a045bf42a1227421c781d9121b2ab"><div class="ttname"><a href="a02354_gaf08a045bf42a1227421c781d9121b2ab.html#gaf08a045bf42a1227421c781d9121b2ab">MEDfileDescriptionRd</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfileDescriptionRd(const med_idt fid, char *const description)</div><div class="ttdoc">Lecture d'un descripteur dans un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01571_source.html#l00033">MEDfileDescriptionRd.c:33</a></div></div>
+<div class="ttc" id="aa02354_gab910dc00d8363d511671e464777703ab_html_gab910dc00d8363d511671e464777703ab"><div class="ttname"><a href="a02354_gab910dc00d8363d511671e464777703ab.html#gab910dc00d8363d511671e464777703ab">MEDfileCommentRd</a></div><div class="ttdeci">med_err MEDfileCommentRd(const med_idt fid, char *const description)</div><div class="ttdoc">\MEDfileCommentRdBrief</div><div class="ttdef"><b>Definition:</b> <a href="a01562_source.html#l00035">MEDfileCommentRd.c:35</a></div></div>
+<div class="ttc" id="aa02342_html"><div class="ttname"><a href="a02342.html">med.h</a></div></div>
+<div class="ttc" id="aa01349_html"><div class="ttname"><a href="a01349.html">med_outils.h</a></div></div>
+<div class="ttc" id="aa02342_afa4ec8284026c8c5545e5333475fb65a_html_afa4ec8284026c8c5545e5333475fb65a"><div class="ttname"><a href="a02342_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a></div><div class="ttdeci">hid_t med_idt</div><div class="ttdef"><b>Definition:</b> <a href="a02342_source.html#l00335">med.h:335</a></div></div>
+<div class="ttc" id="aa02345_html"><div class="ttname"><a href="a02345.html">med_config.h</a></div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mercredi 21 Mai 2025 19:18:31 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Vendredi 21 Novembre 2025 19:29:08 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

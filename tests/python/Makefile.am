@@ -221,6 +221,7 @@ CLEANFILES+= UsesCase_MEDinterp_1.med \
 ./test27.med\
 ./test29.med\
 ./test31.med\
+./test34.med\
 ./test10.dump\
 ./test12.dump\
 ./test14.dump\
@@ -240,6 +241,7 @@ CLEANFILES+= UsesCase_MEDinterp_1.med \
 ./test28.dump\
 ./test29.dump\
 ./test31.dump\
+./test34.dump\
 ./test10_f32_i32.med \
 ./test10_f32_i64.med \
 ./test10_f64_i32.med \

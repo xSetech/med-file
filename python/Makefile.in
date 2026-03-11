@@ -187,7 +187,7 @@ DIST_COMMON = $(srcdir)/Makefile.am $(am__pkgpyexec_PYTHON_DIST) \
 	$(am__DIST_COMMON)
 mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = $(top_builddir)/include/med_config.h
-CONFIG_CLEAN_FILES =
+CONFIG_CLEAN_FILES = __init__.py METADATA
 CONFIG_CLEAN_VPATH_FILES =
 am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
 am__vpath_adj = case $$p in \
@@ -217,7 +217,8 @@ am__uninstall_files_from_dir = { \
   }
 am__installdirs = "$(DESTDIR)$(pkgpyexecdir)" "$(DESTDIR)$(pyexecdir)" \
 	"$(DESTDIR)$(pkgpyexecdir)" "$(DESTDIR)$(pkgpyexecdir)" \
-	"$(DESTDIR)$(pyexecdir)" "$(DESTDIR)$(swigdir)"
+	"$(DESTDIR)$(medinfodir)" "$(DESTDIR)$(pyexecdir)" \
+	"$(DESTDIR)$(swigdir)"
 LTLIBRARIES = $(pkgpyexec_LTLIBRARIES) $(pyexec_LTLIBRARIES)
 @WITH_PYTHON_TRUE@_medenum_la_DEPENDENCIES =  \
 @WITH_PYTHON_TRUE@	$(top_builddir)/src/libmed.la
@@ -509,7 +510,7 @@ am__pep3147_tweak = \
   sed -e 's|\.py$$||' -e 's|[^/]*$$|__pycache__/&.*.pyc __pycache__/&.*.pyo|'
 am__pkgpyexec_PYTHON_DIST = __init__.py
 py_compile = $(top_srcdir)/config/py-compile
-DATA = $(pyexec_DATA) $(swig_DATA)
+DATA = $(medinfo_DATA) $(pyexec_DATA) $(swig_DATA)
 am__tagged_files = $(HEADERS) $(SOURCES) $(TAGS_FILES) $(LISP)
 # Read a list of newline-separated strings from the standard input,
 # and print each of them once, without duplicates.  Input order is
@@ -527,8 +528,8 @@ am__define_uniq_tagged_files = \
   unique=`for i in $$list; do \
     if test -f "$$i"; then echo $$i; else echo $(srcdir)/$$i; fi; \
   done | $(am__uniquify_input)`
-am__DIST_COMMON = $(srcdir)/Makefile.in \
-	$(top_srcdir)/config/automake.common \
+am__DIST_COMMON = $(srcdir)/METADATA.in $(srcdir)/Makefile.in \
+	$(srcdir)/__init__.py.in $(top_srcdir)/config/automake.common \
 	$(top_srcdir)/config/depcomp $(top_srcdir)/config/py-compile
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 ACLOCAL = @ACLOCAL@
@@ -655,6 +656,7 @@ MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
 MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
+MED_VERSION = @MED_VERSION@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -840,7 +842,7 @@ EXTRA_DIST = pyiterators_881.i med_881.i med_common.i \
 	medlocalization_long.py medprofile_long.py \
 	medequivalence_long.py medfile_long.py medlibrary_long.py \
 	medmesh_long.py medsubdomain_long.py medstructelement_long.py \
-	CMakeLists.txt
+	CMakeLists.txt METADATA
 @WITH_PYTHON_TRUE@swig_DATA = pyiterators_881.i med_881.i med_common.i \
 @WITH_PYTHON_TRUE@	med_array_typemap.i med_bool_typemap.i \
 @WITH_PYTHON_TRUE@	med_char_typemap.i med_enumtest_typemap.i \
@@ -1022,6 +1024,8 @@ SUFFIXES = _int_wrap.cc _long_wrap.cc _module.i _module.i.dep .py _int.py _long.
 @WITH_PYTHON_TRUE@_medstructelement_la_SOURCES =  \
 @WITH_PYTHON_TRUE@	medstructelement_@LONG_OR_INT@_wrap.cc \
 @WITH_PYTHON_TRUE@	swig_runtime.h medstructelement_module.i
+@WITH_PYTHON_TRUE@medinfodir = $(pkgpyexecdir)/../med-$(MED_VERSION)-dist.info
+@WITH_PYTHON_TRUE@medinfo_DATA = METADATA
 all: $(BUILT_SOURCES)
 	$(MAKE) $(AM_MAKEFLAGS) all-am
 
@@ -1057,6 +1061,10 @@ $(top_srcdir)/configure:  $(am__configure_deps)
 $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
+__init__.py: $(top_builddir)/config.status $(srcdir)/__init__.py.in
+	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
+METADATA: $(top_builddir)/config.status $(srcdir)/METADATA.in
+	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
 
 install-pkgpyexecLTLIBRARIES: $(pkgpyexec_LTLIBRARIES)
 	@$(NORMAL_INSTALL)
@@ -1421,6 +1429,27 @@ uninstall-pkgpyexecPYTHON:
 	files=`echo "$$py_files" | $(am__pep3147_tweak)`; \
 	$(am__uninstall_files_from_dir) || st=$$?; \
 	exit $$st
+install-medinfoDATA: $(medinfo_DATA)
+	@$(NORMAL_INSTALL)
+	@list='$(medinfo_DATA)'; test -n "$(medinfodir)" || list=; \
+	if test -n "$$list"; then \
+	  echo " $(MKDIR_P) '$(DESTDIR)$(medinfodir)'"; \
+	  $(MKDIR_P) "$(DESTDIR)$(medinfodir)" || exit 1; \
+	fi; \
+	for p in $$list; do \
+	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+	  echo "$$d$$p"; \
+	done | $(am__base_list) | \
+	while read files; do \
+	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(medinfodir)'"; \
+	  $(INSTALL_DATA) $$files "$(DESTDIR)$(medinfodir)" || exit $$?; \
+	done
+
+uninstall-medinfoDATA:
+	@$(NORMAL_UNINSTALL)
+	@list='$(medinfo_DATA)'; test -n "$(medinfodir)" || list=; \
+	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
+	dir='$(DESTDIR)$(medinfodir)'; $(am__uninstall_files_from_dir)
 install-pyexecDATA: $(pyexec_DATA)
 	@$(NORMAL_INSTALL)
 	@list='$(pyexec_DATA)'; test -n "$(pyexecdir)" || list=; \
@@ -1553,7 +1582,7 @@ check: $(BUILT_SOURCES)
 	$(MAKE) $(AM_MAKEFLAGS) check-am
 all-am: Makefile $(LTLIBRARIES) $(DATA)
 installdirs:
-	for dir in "$(DESTDIR)$(pkgpyexecdir)" "$(DESTDIR)$(pyexecdir)" "$(DESTDIR)$(pkgpyexecdir)" "$(DESTDIR)$(pkgpyexecdir)" "$(DESTDIR)$(pyexecdir)" "$(DESTDIR)$(swigdir)"; do \
+	for dir in "$(DESTDIR)$(pkgpyexecdir)" "$(DESTDIR)$(pyexecdir)" "$(DESTDIR)$(pkgpyexecdir)" "$(DESTDIR)$(pkgpyexecdir)" "$(DESTDIR)$(medinfodir)" "$(DESTDIR)$(pyexecdir)" "$(DESTDIR)$(swigdir)"; do \
 	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
 	done
 install: $(BUILT_SOURCES)
@@ -1630,7 +1659,7 @@ info: info-am
 
 info-am:
 
-install-data-am: install-swigDATA
+install-data-am: install-medinfoDATA install-swigDATA
 
 install-dvi: install-dvi-am
 
@@ -1693,7 +1722,7 @@ ps: ps-am
 
 ps-am:
 
-uninstall-am: uninstall-nodist_pkgpyexecPYTHON \
+uninstall-am: uninstall-medinfoDATA uninstall-nodist_pkgpyexecPYTHON \
 	uninstall-pkgpyexecLTLIBRARIES uninstall-pkgpyexecPYTHON \
 	uninstall-pyexecDATA uninstall-pyexecLTLIBRARIES \
 	uninstall-swigDATA
@@ -1708,15 +1737,15 @@ uninstall-am: uninstall-nodist_pkgpyexecPYTHON \
 	install install-am install-data install-data-am install-dvi \
 	install-dvi-am install-exec install-exec-am install-html \
 	install-html-am install-info install-info-am install-man \
-	install-nodist_pkgpyexecPYTHON install-pdf install-pdf-am \
-	install-pkgpyexecLTLIBRARIES install-pkgpyexecPYTHON \
-	install-ps install-ps-am install-pyexecDATA \
-	install-pyexecLTLIBRARIES install-strip install-swigDATA \
-	installcheck installcheck-am installdirs maintainer-clean \
-	maintainer-clean-generic mostlyclean mostlyclean-compile \
-	mostlyclean-generic mostlyclean-libtool pdf pdf-am ps ps-am \
-	tags tags-am uninstall uninstall-am \
-	uninstall-nodist_pkgpyexecPYTHON \
+	install-medinfoDATA install-nodist_pkgpyexecPYTHON install-pdf \
+	install-pdf-am install-pkgpyexecLTLIBRARIES \
+	install-pkgpyexecPYTHON install-ps install-ps-am \
+	install-pyexecDATA install-pyexecLTLIBRARIES install-strip \
+	install-swigDATA installcheck installcheck-am installdirs \
+	maintainer-clean maintainer-clean-generic mostlyclean \
+	mostlyclean-compile mostlyclean-generic mostlyclean-libtool \
+	pdf pdf-am ps ps-am tags tags-am uninstall uninstall-am \
+	uninstall-medinfoDATA uninstall-nodist_pkgpyexecPYTHON \
 	uninstall-pkgpyexecLTLIBRARIES uninstall-pkgpyexecPYTHON \
 	uninstall-pyexecDATA uninstall-pyexecLTLIBRARIES \
 	uninstall-swigDATA

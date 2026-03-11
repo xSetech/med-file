@@ -85,3 +85,5 @@ from .medsubdomain import *
 
 # define the version
 #__version__ = PlatformInfo.GetVersion()
+__version__ = "4.2.1"
+
