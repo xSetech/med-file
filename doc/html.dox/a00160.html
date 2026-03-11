@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: c/2.3.6/test27.c</title>
+<title>MED fichier: usecases/c/UsesCase_MEDinterp_3.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,9 +18,9 @@
   </div>
 </div>
 <div class="contents">
-<h1>c/2.3.6/test27.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<h1>usecases/c/UsesCase_MEDinterp_3.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
 <span class="comment"> *</span>
-<span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
@@ -35,159 +35,96 @@
 <span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="comment"> */</span>
 
-
-<span class="comment">/******************************************************************************</span>
-<span class="comment"> * - Nom du fichier : test27.c</span>
-<span class="comment"> *</span>
-<span class="comment"> * - Description : creation de maillages structures (grille cartesienne |</span>
-<span class="comment"> *                 grille standard ) dans le fichier test27.med</span>
-<span class="comment"> *</span>
-<span class="comment"> *****************************************************************************/</span>
+<span class="comment">/*</span>
+<span class="comment"> * Interp use case 1 : read an interpolation family with a generic access by an iterator.</span>
+<span class="comment"> * In this example, the interpolation family can be used with</span>
+<span class="comment"> * the TEMPERATURE field of UsesCase_MEDfield_10 use case</span>
+<span class="comment"> */</span>
 
 <span class="preprocessor">#include &lt;med.h&gt;</span>
 <span class="preprocessor">#define MESGERR 1</span>
-<span class="preprocessor"></span><span class="preprocessor">#include &quot;med_utils.h&quot;</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
+
 <span class="preprocessor">#include &lt;string.h&gt;</span>
 
-<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
-<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_ECRITURE</span>
-<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
-<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_AJOUT</span>
-<span class="preprocessor"></span><span class="preprocessor">#else</span>
-<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_CREATION</span>
-<span class="preprocessor"></span><span class="preprocessor">#endif</span>
-<span class="preprocessor"></span>
-<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00771_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00780_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {
+  <a name="a1"></a><a class="code" href="a00331_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
+  <span class="keywordtype">char</span>              interpname[<a name="a2"></a><a class="code" href="a00332_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
+  <a name="a3"></a><a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           ninterp                    =0;
+  <span class="keywordtype">int</span>               it                         =0;
+  <a name="a4"></a><a class="code" href="a00332_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype                    =<a name="a5"></a><a class="code" href="a00332_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>;
+  <a class="code" href="a00332_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a>          cellnodes                  =<a name="a6"></a><a class="code" href="a00332_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nbasisfunc              =0;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nvariable               =0;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           maxdegree                  =0;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           nmaxcoefficient            =0;
+  <span class="keywordtype">int</span>               basisfuncit                =0;
+  <span class="keywordtype">int</span>               powerit                    =0;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>           ncoefficient            =0;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*          power                      =NULL;
+  <a name="a7"></a><a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*        coefficient                =NULL;
+  <span class="keywordtype">int</span>               coefficientit              =0;
+  <span class="keywordtype">int</span> ret=-1;
 
 
-{
-  <a name="a1"></a><a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
-  <span class="comment">/* la dimension du maillage */</span>
-  <a name="a2"></a><a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> mdim,axe;
-  <a name="a3"></a><a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> indice[4];
-  <a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> coo[8] = {0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0};
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nnoeuds = 4;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> structure_grille[2] = {2,2};
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nind;
-  <span class="comment">/* nom du maillage de longueur maxi MED_TAILLE_NOM */</span>
-  <span class="keywordtype">char</span> maa[<a name="a4"></a><a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
-  <span class="comment">/* composantes et unites */</span>
-  <span class="keywordtype">char</span> comp[<a name="a5"></a><a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1];
-  <span class="keywordtype">char</span> unit[<a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1];
-  <span class="comment">/*                               12345678901234561234567890123456 */</span>
-  <span class="keywordtype">char</span> comp2[2*<a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1] = <span class="stringliteral">&quot;X               Y               &quot;</span>;
-  <span class="keywordtype">char</span> unit2[2*<a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1] = <span class="stringliteral">&quot;cm              cm              &quot;</span>;
-
-  <span class="comment">/* Creation du fichier test27.med */</span>
-  fid = <a name="a6"></a><a class="code" href="a00351_ae0cab324e1ab23d9cf780427f0ad561b.html#ae0cab324e1ab23d9cf780427f0ad561b">MEDouvrir</a>(<span class="stringliteral">&quot;test27.med&quot;</span>,<a name="a7"></a><a class="code" href="a00771_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>);
+  <span class="comment">/* file creation */</span>
+  fid = <a name="a8"></a><a class="code" href="a01043_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;UsesCase_MEDinterp_1.med&quot;</span>,<a name="a9"></a><a class="code" href="a00332_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>);
   <span class="keywordflow">if</span> (fid &lt; 0) {
-    <a name="a8"></a><a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du fichier test27.med&quot;</span>);
-    <span class="keywordflow">return</span> -1;
+    <a name="a10"></a><a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file creation ...&quot;</span>);
+    <span class="keywordflow">goto</span> ERROR;
   }
-  printf(<span class="stringliteral">&quot;Creation du fichier test27.med \n&quot;</span>);
+ 
+  <span class="comment">/* how many interpolation family in the file ? */</span>
+  <span class="keywordflow">if</span> ((ninterp = <a name="a11"></a><a class="code" href="a01045_ga926e9c439534535a36ab17ed0d531f4c.html#ga926e9c439534535a36ab17ed0d531f4c" title="Cette routine renvoie le nombre d&amp;#39;interpolations disponibles dans le fichier...">MEDnInterp</a>(fid)) &lt; 0) {
+    <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read number of interpolation ...&quot;</span>);
+    <span class="keywordflow">goto</span> ERROR;
+  }
 
-  <span class="comment">/* Creation d&apos;un maillage MED_NON_STRUCTURE */</span>
-  <span class="keywordflow">if</span> (<a name="a9"></a><a class="code" href="a00351_a213e35ef8bd6594c0a006caf44e95207.html#a213e35ef8bd6594c0a006caf44e95207">MEDmaaCr</a>(fid,<span class="stringliteral">&quot;maillage vide&quot;</span>,3,<a name="a10"></a><a class="code" href="a00325_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aab7d4f368e2ca5acd022e6e16fefafcb7">MED_NON_STRUCTURE</a>,<span class="stringliteral">&quot;un maillage vide&quot;</span>) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du maillage MED_NON_STRUCTURE&quot;</span>);
-    <span class="keywordflow">return</span> -1;
+  <span class="comment">/* read each interpolation family */</span>
+  <span class="comment">/* with an access by an iterator */</span>
+  <span class="keywordflow">for</span> (it=1; it&lt;= ninterp; it++) {
+
+    <span class="keywordflow">if</span> (<a name="a12"></a><a class="code" href="a01045_ga9627e71ada4bcf04274dce8b0c0d0c7a.html#ga9627e71ada4bcf04274dce8b0c0d0c7a" title="Cette fonction informe des caractéristiques de la fonction d&amp;#39;interpolation n°...">MEDinterpInfo</a>(fid,it,interpname,&amp;geotype,&amp;cellnodes,&amp;nbasisfunc,
+                      &amp;nvariable,&amp;maxdegree,&amp;nmaxcoefficient) &lt; 0) {
+      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : interpolation function information ...&quot;</span>);
+      <span class="keywordflow">goto</span> ERROR;
+    }
+
+    <span class="comment">/* read each basis function */</span>
+    <span class="keywordflow">for</span> ( basisfuncit=1; basisfuncit&lt;= nbasisfunc; ++basisfuncit) {
+      <span class="keywordflow">if</span> ((ncoefficient = <a name="a13"></a><a class="code" href="a01045_ga39b5f9f4822173655561a8e558bc9745.html#ga39b5f9f4822173655561a8e558bc9745" title="Cette routine retourne ne nombre de coefficients/monômes de la fonction de base/forme...">MEDinterpBaseFunctionCoefSize</a>(fid,interpname,basisfuncit) ) &lt;0 ) {
+        <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read number of coefficient in the base function ...&quot;</span>);
+        <span class="keywordflow">goto</span> ERROR;
+      }
+      
+      coefficient = (<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) calloc(<span class="keyword">sizeof</span>(<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>),ncoefficient);
+      power       = (<a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*)   calloc(<span class="keyword">sizeof</span>(<a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>),nvariable*ncoefficient);
+      
+      <span class="keywordflow">if</span> (<a name="a14"></a><a class="code" href="a01045_ga9bb3fc51617d624614d76cdcb309bff0.html#ga9bb3fc51617d624614d76cdcb309bff0" title="Cette routine permet la lecture d&amp;#39;une fonction de base/forme de l&amp;#39;interpolation...">MEDinterpBaseFunctionRd</a>(fid,interpname,basisfuncit,&amp;ncoefficient,power,coefficient) &lt; 0) {
+        <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read base function ...&quot;</span>);
+        free(coefficient); free(power);
+        <span class="keywordflow">goto</span> ERROR;
+      }
+
+      free(coefficient);
+      free(power);
+    }
+
   }
 
-  <span class="comment">/* creation d&apos;une grille cartesienne de dimension 2 */</span>
-  strcpy(maa,<span class="stringliteral">&quot;grille_cartesienne&quot;</span>);
-  mdim = 2;
-  <span class="comment">/* on commence par definir un maillage MED_STRUCTURE </span>
-<span class="comment">     de dimension 2 */</span>
-  <span class="keywordflow">if</span> (<a class="code" href="a00351_a213e35ef8bd6594c0a006caf44e95207.html#a213e35ef8bd6594c0a006caf44e95207">MEDmaaCr</a>(fid,maa,mdim,<a name="a11"></a><a class="code" href="a00325_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aae2e520044d9b571a6c5081e7493e2794">MED_STRUCTURE</a>,
-                   <span class="stringliteral">&quot;un exemple de grille cartesienne&quot;</span>) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation de la grille&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;Creation d&apos;un maillage structure MED_STRUCTURE \n&quot;</span>);
-
-  <span class="comment">/* On specifie la nature du maillage structure : MED_GRILLE_CARTESIENNE */</span>
-  <span class="keywordflow">if</span> (<a name="a12"></a><a class="code" href="a00351_a01df92f9e8e4134b4d8a15c1cb2fda4d.html#a01df92f9e8e4134b4d8a15c1cb2fda4d">MEDnatureGrilleEcr</a>(fid,maa,<a name="a13"></a><a class="code" href="a00325_a2ffa035f48fcbb83e25edab5f19cbaf9.html#a2ffa035f48fcbb83e25edab5f19cbaf9a11fee42768142b17590936a0819b370c">MED_GRILLE_CARTESIENNE</a>) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ecriture de la nature de la grille&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;On definit la nature du maillage structure : MED_GRILLE_CARTESIENNE \n&quot;</span>);
-
-  <span class="comment">/* on definit les indices des coordonnees de la grille selon chaque dimension  */</span>
-  <span class="comment">/* axe des &quot;X&quot; */</span>
-  indice[0] = 1.1;
-  indice[1] = 1.2;
-  indice[2] = 1.3;
-  indice[3] = 1.4;
-  nind = 4;
-  axe = 1;
-  <span class="comment">/* Les deux chaines suivantes ont une longueur incorrecte*/</span>
-  strcpy(comp,<span class="stringliteral">&quot;X&quot;</span>);
-  strcpy(unit,<span class="stringliteral">&quot;cm&quot;</span>);
-  <span class="keywordflow">if</span> (<a name="a14"></a><a class="code" href="a00351_a1cfdf8d8db178788497eeb7fcc6eb2ee.html#a1cfdf8d8db178788497eeb7fcc6eb2ee">MEDindicesCoordEcr</a>(fid,maa,mdim,indice,nind,axe,comp,unit) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ecriture de l&apos;axe X&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;Ecriture des indices des coordonnees selon l&apos;axe des X \n&quot;</span>);
-
-  <span class="comment">/* axe des &quot;Y&quot; */</span>
-  indice[0] = 2.1;
-  indice[1] = 2.2;
-  indice[2] = 2.3;
-  indice[3] = 2.4;
-  nind = 4;
-  <span class="comment">/* Les deux chaines suivantes ont une longueur incorrecte*/</span>
-  strcpy(comp,<span class="stringliteral">&quot;Y&quot;</span>);
-  strcpy(unit,<span class="stringliteral">&quot;cm&quot;</span>);
-  axe = 2;
-  <span class="keywordflow">if</span> (<a class="code" href="a00351_a1cfdf8d8db178788497eeb7fcc6eb2ee.html#a1cfdf8d8db178788497eeb7fcc6eb2ee">MEDindicesCoordEcr</a>(fid,maa,mdim,indice,nind,axe,comp,unit) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ecriture de l&apos;axe Y&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;Ecriture des indices des coordonnees selon l&apos;axe des Y \n&quot;</span>);
-
-  <span class="comment">/* Creation d&apos;une grille MED_STANDARD de dimension 2 */</span>
-  strcpy(maa,<span class="stringliteral">&quot;grille_standard&quot;</span>);
-  mdim = 2;
-  <span class="comment">/* on commence par definir un maillage MED_STRUCTURE </span>
-<span class="comment">     de dimension 2 */</span>
-  <span class="keywordflow">if</span> (<a class="code" href="a00351_a213e35ef8bd6594c0a006caf44e95207.html#a213e35ef8bd6594c0a006caf44e95207">MEDmaaCr</a>(fid,maa,mdim,<a class="code" href="a00325_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aae2e520044d9b571a6c5081e7493e2794">MED_STRUCTURE</a>,
-                   <span class="stringliteral">&quot;un exemple de grille standard&quot;</span>) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation de la 2e grille&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;Creation d&apos;un maillage structure MED_STRUCTURE \n&quot;</span>);
-
-  <span class="comment">/* On specifie la nature du maillage structure : MED_GRILLE_STANDARD */</span>
-  <span class="keywordflow">if</span> (<a class="code" href="a00351_a01df92f9e8e4134b4d8a15c1cb2fda4d.html#a01df92f9e8e4134b4d8a15c1cb2fda4d">MEDnatureGrilleEcr</a>(fid,maa,<a name="a15"></a><a class="code" href="a00325_a2ffa035f48fcbb83e25edab5f19cbaf9.html#a2ffa035f48fcbb83e25edab5f19cbaf9a9acbd3706c73ceab69499fc1e8c6bd78">MED_GRILLE_STANDARD</a>) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ecriture du type de la grille&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;On definit la nature du maillage structure : MED_GRILLE_STANDARD \n&quot;</span>);
-
-  <span class="comment">/* On ecrit les coordonnees de la grille */</span>
-  <span class="keywordflow">if</span> (<a name="a16"></a><a class="code" href="a00351_a7073a0a4c41d3ca24821ef8ae3411c2d.html#a7073a0a4c41d3ca24821ef8ae3411c2d">MEDcoordEcr</a>(fid,maa,mdim,coo,<a name="a17"></a><a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,nnoeuds,<a name="a18"></a><a class="code" href="a00325_a5bae89719f710abae216ad1e820fc447.html#a5bae89719f710abae216ad1e820fc447ac14d64093b092451078f119fdc56fb22">MED_CART</a>,comp2,unit2) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ecriture des noeuds de la grille MED_GRILLE_STANDARD&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;Ecriture des coordonnees des noeuds \n&quot;</span>);
-
-  <span class="comment">/* On definit la structure de la grille */</span>
-  <span class="keywordflow">if</span> (<a name="a19"></a><a class="code" href="a00351_aa1b44ef391def5a50db352da70370ec9.html#aa1b44ef391def5a50db352da70370ec9">MEDstructureCoordEcr</a>(fid,maa,mdim,structure_grille) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ecriture de la structure de la grille&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;Ecriture de la structure de la grille : / 2,2 / \n&quot;</span>);
+  ret=0;
+ ERROR:
   
-  <span class="comment">/* On ferme le fichier */</span>
-  <span class="keywordflow">if</span> (<a name="a20"></a><a class="code" href="a00351_ac4f893f1942397b74f4fb57f5ff99ca6.html#ac4f893f1942397b74f4fb57f5ff99ca6">MEDfermer</a>(fid) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  printf(<span class="stringliteral">&quot;Fermeture du fichier \n&quot;</span>);
+  <span class="comment">/* close file */</span>
+  <span class="keywordflow">if</span> (<a name="a15"></a><a class="code" href="a01043_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid) &lt; 0) {
+    <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : close file ...&quot;</span>);             
+    ret=-1; 
+  } 
   
-  <span class="keywordflow">return</span> 0;
+  <span class="keywordflow">return</span> ret;
 }
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:07 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

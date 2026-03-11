@@ -364,8 +364,8 @@ AM_CPPFLAGS = -I$(top_srcdir)/include -I$(top_builddir)/include \
 AM_FFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
 AM_FCFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
 AM_LDFLAGS = @HDF5_LDFLAGS@
-#doc_DATA = index.html  med.css  
-#EXTRA_DIST = index.html  med.css  
+#doc_DATA = index.html  med.css
+#EXTRA_DIST = index.html  med.css
 SUBDIRS = dox gif html jpg png html.dox
 all: all-recursive
 

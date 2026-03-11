@@ -921,7 +921,7 @@
 
 /** \ingroup MEDmeshFortran
    \fn subroutine  mmhaaw(integer fid , character*(*) mname, integer dtype, integer numdt, integer numit,  integer entype, integer geotype, integer*8:dimension(*) flt, integer:dimension(*) val, integer cret)
-  \brief \MEDmeshEntityAttributeAdvancedWrBrief
+  \brief \MEDmeshEntityAttributeAdvancedBrief{d'écrire}
   \param fid \fid
   \param mname \meshname
   \param dtype \datatype
@@ -932,15 +932,15 @@
   \param flt \filter
   \param val \attributevalue
   \param cret  \error
-  \details \MEDmeshEntityAttributeAdvancedWrDetails
+  \details \MEDmeshEntityAttributeAdvancedDetails{d'écrire}
   \remarks
-  \MEDmeshEntityAttributeAdvancedWrRem
+  \MEDmeshEntityAttributeAdvancedRem
 */
 
 
 /** \ingroup MEDmeshFortran
    \fn subroutine  mmhaar(integer fid , character*(*) mname, integer dtype, integer numdt, integer numit,  integer entype, integer geotype, integer*8:dimension(*) flt, integer:dimension(*) val, integer cret)
-  \brief \MEDmeshEntityAttributeAdvancedRdBrief
+  \brief \MEDmeshEntityAttributeAdvancedBrief{de lire}
   \param fid \fid
   \param mname \meshname
   \param dtype \datatype
@@ -951,9 +951,9 @@
   \param flt \filter
   \param val \attributevalue
   \param cret  \error
-  \details \MEDmeshEntityAttributeAdvancedRdDetails
+  \details \MEDmeshEntityAttributeAdvancedDetails{de lire}
   \remarks
-  \MEDmeshEntityAttributeAdvancedRdRem
+  \MEDmeshEntityAttributeAdvancedRem
 */
 
 

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de MAJ_21_22_noeuds_maillage.c</title>
+<title>MED fichier:  Fichier source de MAJ_21_22_localisation_Gauss.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,13 +16,13 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_a46d7e16343b264a6f70ad9d6544d474.html">medimport</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_6cd109759b619ae6907274d629cffda6.html">2.1.x</a>
+  <div class="navpath"><a class="el" href="dir_a0aa163f1191afd35e07e4162b62c072.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_1c2e039cab605be7c1ddddc381601aab.html">medimport</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_b65d65af09af578e7997d1d53762e1fd.html">2.1.x</a>
   </div>
 </div>
 <div class="contents">
-<h1>MAJ_21_22_noeuds_maillage.c</h1><a href="a00308.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
+<h1>MAJ_21_22_localisation_Gauss.c</h1><a href="a00308.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
 <a name="l00002"></a>00002 <span class="comment"> *</span>
-<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
+<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
 <a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
 <a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
 <a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
@@ -39,144 +39,95 @@
 <a name="l00017"></a>00017 
 <a name="l00018"></a>00018 
 <a name="l00019"></a>00019 
-<a name="l00020"></a>00020 <span class="preprocessor">#include &quot;<a class="code" href="a00339.html">med_config.h</a>&quot;</span>
-<a name="l00021"></a>00021 <span class="preprocessor">#include &quot;<a class="code" href="a00350.html">med_outils.h</a>&quot;</span>
-<a name="l00022"></a>00022 
-<a name="l00023"></a>00023 <span class="comment">/* #ifdef __cplusplus */</span>
-<a name="l00024"></a>00024 <span class="comment">/* } */</span>
-<a name="l00025"></a>00025 <span class="comment">/* #endif */</span>
-<a name="l00026"></a>00026 
-<a name="l00027"></a>00027 <span class="preprocessor">#include &quot;<a class="code" href="a00345.html">med_hdfi21.h</a>&quot;</span>
-<a name="l00028"></a>00028 <span class="preprocessor">#include &quot;<a class="code" href="a00327.html">med21.h</a>&quot;</span>
-<a name="l00029"></a>00029 <span class="preprocessor">#include &quot;<a class="code" href="a00346.html">med_hdfi231.h</a>&quot;</span>
-<a name="l00030"></a>00030 <span class="preprocessor">#include &quot;<a class="code" href="a00301.html">MAJ_21_22.h</a>&quot;</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include &quot;<a class="code" href="a00345.html">med_config.h</a>&quot;</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &quot;<a class="code" href="a00357.html">med_outils.h</a>&quot;</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;string.h&gt;</span>
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024 <span class="comment">/* #ifdef __cplusplus */</span>
+<a name="l00025"></a>00025 <span class="comment">/* } */</span>
+<a name="l00026"></a>00026 <span class="comment">/* #endif */</span>
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028 <span class="preprocessor">#include &quot;<a class="code" href="a00333.html">med21.h</a>&quot;</span>
+<a name="l00029"></a>00029 <span class="preprocessor">#include &quot;<a class="code" href="a00351.html">med_hdfi21.h</a>&quot;</span>
+<a name="l00030"></a>00030 <span class="preprocessor">#include &quot;<a class="code" href="a00303.html">MAJ_21_22.h</a>&quot;</span>
 <a name="l00031"></a>00031 
-<a name="l00032"></a><a class="code" href="a00301_ac473ac3044edd3d5052b5446ad1efc3c.html#ac473ac3044edd3d5052b5446ad1efc3c">00032</a> <span class="keywordtype">void</span> <a class="code" href="a00308_ac473ac3044edd3d5052b5446ad1efc3c.html#ac473ac3044edd3d5052b5446ad1efc3c">MAJ_21_22_noeuds_maillage</a>(<a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> mid, <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> dimension)
+<a name="l00032"></a><a class="code" href="a00303_aae6107096bd7aeea6764c0f0d0c5fafe.html#aae6107096bd7aeea6764c0f0d0c5fafe">00032</a> <span class="keywordtype">void</span> <a class="code" href="a00308_aae6107096bd7aeea6764c0f0d0c5fafe.html#aae6107096bd7aeea6764c0f0d0c5fafe">MAJ_21_22_localisation_Gauss</a>(<a class="code" href="a00331_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid,<span class="keywordtype">char</span> *nom_modele,<a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ngauss)
 <a name="l00033"></a>00033 {
-<a name="l00034"></a>00034   <a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> nid, gid, tid;
-<a name="l00035"></a>00035   <a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *coo;
-<a name="l00036"></a>00036   <span class="keywordtype">char</span> *nom, *unit;
-<a name="l00037"></a>00037   <span class="keywordtype">char</span> tmp[<a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1];
-<a name="l00038"></a>00038   <span class="keywordtype">char</span> *nouvelle_chaine;
-<a name="l00039"></a>00039   <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> n;
-<a name="l00040"></a>00040   <a class="code" href="a00325_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> dimd[1];
-<a name="l00041"></a>00041   <a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret;
-<a name="l00042"></a>00042   <span class="keywordtype">int</span> i;
-<a name="l00043"></a>00043   <a class="code" href="a00290_a96df66c0d11ed2a58049c29f6fa510ce.html#a96df66c0d11ed2a58049c29f6fa510ce">hid_t</a> hdf_type;
-<a name="l00044"></a>00044   <a class="code" href="a00325_a5bae89719f710abae216ad1e820fc447.html#a5bae89719f710abae216ad1e820fc447">med_repere</a> repere;
-<a name="l00045"></a>00045 
-<a name="l00046"></a>00046   <span class="comment">/* Accès aux noeuds du maillage */</span>
-<a name="l00047"></a>00047   nid = <a class="code" href="a00343_a0d7b9bf5192f404a570f775351a8a536.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(mid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_af8d5521e51d637f9e5fca248a8eb4ae4.html#af8d5521e51d637f9e5fca248a8eb4ae4">MED_NOM_NOE</a>));
-<a name="l00048"></a>00048   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(nid &lt; 0,<span class="stringliteral">&quot;Ouverture du groupe HDF MED_NOM_NOE&quot;</span>,NULL);
-<a name="l00049"></a>00049 
-<a name="l00050"></a>00050   <span class="comment">/* Lecture du nombre de noeuds */</span>
-<a name="l00051"></a>00051   <span class="comment">/* Attention sur les grilles en version 2.1.6-OCC, cet attribut n&apos;existait pas ! */</span>
-<a name="l00052"></a>00052   <span class="comment">/* Ces fichiers n&apos;ont jamais été officiellement supportés par MED */</span>
-<a name="l00053"></a>00053   gid = <a class="code" href="a00343_ae51c738b7cd88c8caa21d8e4f2a9f1b0.html#ae51c738b7cd88c8caa21d8e4f2a9f1b0">_MEDdatasetOuvrir</a>(nid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a57c0261a60b02e092702a75de824f39f.html#a57c0261a60b02e092702a75de824f39f">MED_NOM_COO</a>));
-<a name="l00054"></a>00054   <span class="keywordflow">if</span> (gid &gt; 0) 
-<a name="l00055"></a>00055      ret = <a class="code" href="a00343_a652ae7052a4ac03bc148797be71d789d.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(gid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_ae7f8e1e608e0720d32f83e43d77c2037.html#ae7f8e1e608e0720d32f83e43d77c2037">MED_NOM_NBR</a>),&amp;n);
-<a name="l00056"></a>00056   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(gid &lt; 0,<span class="stringliteral">&quot;Lecture du nombre de noeuds&quot;</span>,NULL);
-<a name="l00057"></a>00057   
-<a name="l00058"></a>00058   <span class="comment">/* Mise a jour des coordonnees */</span>
-<a name="l00059"></a>00059   <span class="comment">/* On cree un groupe HDF tampon */</span>
-<a name="l00060"></a>00060   <span class="comment">/* Lecture des coordonnées */</span>
-<a name="l00061"></a>00061   hdf_type = H5Dget_type(gid);
-<a name="l00062"></a>00062   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(hdf_type &lt; 0,<span class="stringliteral">&quot;Lecture du type HDF de stockage des coordonnées&quot;</span>,NULL);
-<a name="l00063"></a>00063   coo = (<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*n*dimension);
-<a name="l00064"></a>00064   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(coo == NULL,NULL,NULL);
-<a name="l00065"></a>00065   ret = <a class="code" href="a00329_ae2b1efc679b05b6a7e210495e2f757e2.html#ae2b1efc679b05b6a7e210495e2f757e2">_MED21datasetNumLire</a>(nid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a57c0261a60b02e092702a75de824f39f.html#a57c0261a60b02e092702a75de824f39f">MED_NOM_COO</a>),<a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>, 
-<a name="l00066"></a>00066                               <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,dimension,<a class="code" href="a00325_a35be9cde013c9b7c347dfd0e821a1bcb.html#a35be9cde013c9b7c347dfd0e821a1bcb">MED_ALL</a>, 
-<a name="l00067"></a>00067                               0,NULL,<a class="code" href="a00325_a5cc33ac324dc7c7d4b6b3cc8225cbb84.html#a5cc33ac324dc7c7d4b6b3cc8225cbb84">MED_NOPG</a>, 
-<a name="l00068"></a>00068                               (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*) coo,hdf_type); 
-<a name="l00069"></a>00069   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Lecture des coordonnées des noeuds&quot;</span>,NULL);
-<a name="l00070"></a>00070   dimd[0] = n*dimension;
-<a name="l00071"></a>00071   <span class="comment">/*   printf(&quot;EGALITE des types : %d \n&quot;,H5Tequal(hdf_type,H5T_NATIVE_DOUBLE)); */</span>
-<a name="l00072"></a>00072   <span class="comment">/*   printf(&quot;Avant conversion : [%f] [%f] [%f] \n&quot;,*(coo),*(coo+1),*(coo+2)); */</span>
-<a name="l00073"></a>00073   <span class="keywordflow">if</span> (! H5Tequal(hdf_type,H5T_NATIVE_DOUBLE)) {
-<a name="l00074"></a>00074     ret = H5Tconvert(hdf_type,H5T_NATIVE_DOUBLE,(<a class="code" href="a00290_aa6681e968a761021d06d3d5942ba05ed.html#aa6681e968a761021d06d3d5942ba05ed">hsize_t</a>)*dimd,(<span class="keywordtype">void</span> *)coo,NULL,0);
-<a name="l00075"></a>00075     <span class="comment">/*   printf(&quot;Après conversion éventuelle : [%f] [%f] [%f] \n&quot;,*(coo),*(coo+1),*(coo+2)); */</span>
-<a name="l00076"></a>00076     <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Conversion des coordonnées des noeuds&quot;</span>,NULL);
-<a name="l00077"></a>00077   }
-<a name="l00078"></a>00078   ret = H5Tclose(hdf_type);
-<a name="l00079"></a>00079   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Fermeture du data type HDF&quot;</span>,NULL);
-<a name="l00080"></a>00080   <span class="comment">/* On reporte les coordonnées dans le groupe HDF TMP */</span>
-<a name="l00081"></a>00081   ret = <a class="code" href="a00346_a847e82fea78b455c3663c135bbecf3f0.html#a847e82fea78b455c3663c135bbecf3f0">_MED231datasetNumEcrire</a>(nid,<span class="stringliteral">&quot;TMP&quot;</span>,<a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>,<a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,
-<a name="l00082"></a>00082                                 dimension,<a class="code" href="a00325_a35be9cde013c9b7c347dfd0e821a1bcb.html#a35be9cde013c9b7c347dfd0e821a1bcb">MED_ALL</a>,<a class="code" href="a00325_ab82d1519c79facaa7859fe36b0f774b8.html#ab82d1519c79facaa7859fe36b0f774b8">MED_NOPF</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,0,<a class="code" href="a00325_a5cc33ac324dc7c7d4b6b3cc8225cbb84.html#a5cc33ac324dc7c7d4b6b3cc8225cbb84">MED_NOPG</a>,dimd,
-<a name="l00083"></a>00083                                 (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*) coo);
-<a name="l00084"></a>00084   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Ecriture des coordonnées des noeuds après conversion&quot;</span>,NULL);
-<a name="l00085"></a>00085   free(coo);
+<a name="l00034"></a>00034   <a class="code" href="a00331_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret;
+<a name="l00035"></a>00035   <a class="code" href="a00331_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> type;
+<a name="l00036"></a>00036   <a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *refcoo, *gaucoo, *poids;
+<a name="l00037"></a>00037   <span class="keywordtype">char</span> nom_type[4];
+<a name="l00038"></a>00038   <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> edim, nsom,n,nlu;
+<a name="l00039"></a>00039   <span class="keywordtype">int</span> i;
+<a name="l00040"></a>00040   <span class="keywordtype">char</span> nom[<a class="code" href="a00331_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
+<a name="l00041"></a>00041 
+<a name="l00042"></a>00042   <span class="comment">/* On regarde si la localisation bidon existe deja </span>
+<a name="l00043"></a>00043 <span class="comment">     Si oui on s&apos;en va */</span>
+<a name="l00044"></a>00044   n = <a class="code" href="a00358_a9f65a36001d5954768439bbac7786edc.html#a9f65a36001d5954768439bbac7786edc">MEDnGauss</a>(fid);
+<a name="l00045"></a>00045   <span class="keywordflow">if</span> (n &gt; 0)
+<a name="l00046"></a>00046     <span class="keywordflow">for</span> (i=1;i&lt;=n;i++) {
+<a name="l00047"></a>00047       ret = <a class="code" href="a00358_a7aa74e3ec9788eaa53f236223501f10c.html#a7aa74e3ec9788eaa53f236223501f10c">MEDgaussInfo</a>(fid,i,nom,&amp;type,&amp;nlu);
+<a name="l00048"></a>00048       <span class="keywordflow">if</span> (! strcmp(nom,nom_modele)) <span class="keywordflow">return</span>;
+<a name="l00049"></a>00049     }
+<a name="l00050"></a>00050   
+<a name="l00051"></a>00051   <span class="comment">/* On deduit le type en fonction de nom_modele */</span>
+<a name="l00052"></a>00052   strncpy(nom_type,nom_modele,3);
+<a name="l00053"></a>00053   nom_type[3] = <span class="charliteral">&apos;\0&apos;</span>;
+<a name="l00054"></a>00054   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_a757c8af24001948126e426745f0db3a9.html#a757c8af24001948126e426745f0db3a9">MED_NOM_SE2</a>)))
+<a name="l00055"></a>00055     type = <a class="code" href="a00332_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>;
+<a name="l00056"></a>00056   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_afd69626fe6a8bc80cab4d88ca8f1d848.html#afd69626fe6a8bc80cab4d88ca8f1d848">MED_NOM_SE3</a>)))
+<a name="l00057"></a>00057     type = <a class="code" href="a00332_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>; 
+<a name="l00058"></a>00058   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_a019b4e26a54862b80b78a8a655cedd4b.html#a019b4e26a54862b80b78a8a655cedd4b">MED_NOM_TR3</a>)))
+<a name="l00059"></a>00059     type = <a class="code" href="a00332_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>; 
+<a name="l00060"></a>00060   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_a3d9b0787f46452ddc137e095b43c9361.html#a3d9b0787f46452ddc137e095b43c9361">MED_NOM_TR6</a>)))
+<a name="l00061"></a>00061     type = <a class="code" href="a00332_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>;
+<a name="l00062"></a>00062   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_a258e29e0681eb86091f054875e69f8fb.html#a258e29e0681eb86091f054875e69f8fb">MED_NOM_QU4</a>)))
+<a name="l00063"></a>00063     type = <a class="code" href="a00332_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>; 
+<a name="l00064"></a>00064   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_a52a6b22a10b107a9a1bfefd8c35cada6.html#a52a6b22a10b107a9a1bfefd8c35cada6">MED_NOM_QU8</a>)))
+<a name="l00065"></a>00065     type = <a class="code" href="a00332_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>;
+<a name="l00066"></a>00066   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_aacd24e6926cba9e323491143a1d78076.html#aacd24e6926cba9e323491143a1d78076">MED_NOM_TE4</a>)))
+<a name="l00067"></a>00067     type = <a class="code" href="a00332_a8924ab0dac0ab1a0c090e0d7fe842a8f.html#a8924ab0dac0ab1a0c090e0d7fe842a8f">MED_TETRA4</a>; 
+<a name="l00068"></a>00068   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_abaae30f0d6369bac8ad4e0d73ad68384.html#abaae30f0d6369bac8ad4e0d73ad68384">MED_NOM_T10</a>)))
+<a name="l00069"></a>00069     type = <a class="code" href="a00332_a75d946428ccdd04653de5eae5ecdcd9a.html#a75d946428ccdd04653de5eae5ecdcd9a">MED_TETRA10</a>; 
+<a name="l00070"></a>00070     <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_aa9e192560cfe93ee075b1b092c095169.html#aa9e192560cfe93ee075b1b092c095169">MED_NOM_HE8</a>)))
+<a name="l00071"></a>00071     type = <a class="code" href="a00332_ab17f50e219313c79659dabf1fe160dca.html#ab17f50e219313c79659dabf1fe160dca">MED_HEXA8</a>; 
+<a name="l00072"></a>00072   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_af6551c196ef13423a828b8c8285d37cd.html#af6551c196ef13423a828b8c8285d37cd">MED_NOM_H20</a>)))
+<a name="l00073"></a>00073     type = <a class="code" href="a00332_ace855a144ec03695afcaa291b7fc9c3b.html#ace855a144ec03695afcaa291b7fc9c3b">MED_HEXA20</a>;
+<a name="l00074"></a>00074   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_a382769f5ccb0e5e7f6a7801e7783f128.html#a382769f5ccb0e5e7f6a7801e7783f128">MED_NOM_PE6</a>)))
+<a name="l00075"></a>00075     type = <a class="code" href="a00332_ab7d645843b7016f7f36cb4c5af870683.html#ab7d645843b7016f7f36cb4c5af870683">MED_PENTA6</a>; 
+<a name="l00076"></a>00076   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_a3231f9bb1f773a1d26fb6ff9c364406a.html#a3231f9bb1f773a1d26fb6ff9c364406a">MED_NOM_P15</a>)))
+<a name="l00077"></a>00077     type = <a class="code" href="a00332_a775f9f630433766a8ee409075adce171.html#a775f9f630433766a8ee409075adce171">MED_PENTA15</a>;
+<a name="l00078"></a>00078   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_a11dfb51dc7f343f7d8ab5601bd66324a.html#a11dfb51dc7f343f7d8ab5601bd66324a">MED_NOM_PY5</a>)))
+<a name="l00079"></a>00079     type = <a class="code" href="a00332_afce5ab3f1962b80e2f9791b98d82bf9e.html#afce5ab3f1962b80e2f9791b98d82bf9e">MED_PYRA5</a>; 
+<a name="l00080"></a>00080   <span class="keywordflow">if</span> (! strcmp(nom_type,(<span class="keywordtype">char</span> *)(<a class="code" href="a00356_aafb8720fd9a8de68bf742d78ca5602f8.html#aafb8720fd9a8de68bf742d78ca5602f8">MED_NOM_P13</a>)))
+<a name="l00081"></a>00081     type = <a class="code" href="a00332_ad210e6eb7da4ae0d169813c2979ed640.html#ad210e6eb7da4ae0d169813c2979ed640">MED_PYRA13</a>;
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083   <span class="comment">/* Dimension de la maille */</span>
+<a name="l00084"></a>00084   edim = type / 100;
+<a name="l00085"></a>00085   nsom = type % 100;
 <a name="l00086"></a>00086 
-<a name="l00087"></a>00087   <span class="comment">/* Ecriture du nombre de noeuds et du type du repertoire dans le dataset TMP */</span>
-<a name="l00088"></a>00088   tid = <a class="code" href="a00343_ae51c738b7cd88c8caa21d8e4f2a9f1b0.html#ae51c738b7cd88c8caa21d8e4f2a9f1b0">_MEDdatasetOuvrir</a>(nid,<span class="stringliteral">&quot;TMP&quot;</span>);
-<a name="l00089"></a>00089   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(tid &lt; 0,<span class="stringliteral">&quot;Ouverture du dataset HDF TMP&quot;</span>,NULL);
-<a name="l00090"></a>00090   ret = <a class="code" href="a00343_a99537f106bc622b016c85f7f4d7f387f.html#a99537f106bc622b016c85f7f4d7f387f">_MEDattrEntierEcrire</a>(tid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_ae7f8e1e608e0720d32f83e43d77c2037.html#ae7f8e1e608e0720d32f83e43d77c2037">MED_NOM_NBR</a>),&amp;n);
-<a name="l00091"></a>00091   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Ecriture du nombre de noeuds dans le dataset HDF TMP&quot;</span>,NULL);
-<a name="l00092"></a>00092   ret = <a class="code" href="a00343_a652ae7052a4ac03bc148797be71d789d.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(gid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a862b687b8439610112da0babadf47b2f.html#a862b687b8439610112da0babadf47b2f">MED_NOM_REP</a>),&amp;repere);
-<a name="l00093"></a>00093   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Lecture du type de repere des coordonnées&quot;</span>, NULL);
-<a name="l00094"></a>00094   ret = <a class="code" href="a00343_a99537f106bc622b016c85f7f4d7f387f.html#a99537f106bc622b016c85f7f4d7f387f">_MEDattrEntierEcrire</a>(tid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a862b687b8439610112da0babadf47b2f.html#a862b687b8439610112da0babadf47b2f">MED_NOM_REP</a>),&amp;repere);
-<a name="l00095"></a>00095   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Ecriture du type de répertoire dans le dataset HDF TMP&quot;</span>,NULL);
-<a name="l00096"></a>00096 
-<a name="l00097"></a>00097   <span class="comment">/* Mise a jour des noms et types des unités des coordonnees */</span>
-<a name="l00098"></a>00098   nom = (<span class="keywordtype">char</span> *) malloc(dimension*<a class="code" href="a00327_a7352829e098e8d56d7428c076075d129.html#a7352829e098e8d56d7428c076075d129">ANCIEN_MED_TAILLE_PNOM</a>+1);
-<a name="l00099"></a>00099   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(nom == NULL,NULL,NULL);
-<a name="l00100"></a>00100   unit = (<span class="keywordtype">char</span> *) malloc(dimension*<a class="code" href="a00327_a7352829e098e8d56d7428c076075d129.html#a7352829e098e8d56d7428c076075d129">ANCIEN_MED_TAILLE_PNOM</a>+1);
-<a name="l00101"></a>00101   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(unit == NULL,NULL,NULL);
-<a name="l00102"></a>00102   nouvelle_chaine = (<span class="keywordtype">char</span> *) malloc(dimension*<a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1);
-<a name="l00103"></a>00103   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(nouvelle_chaine == NULL,NULL,NULL);
-<a name="l00104"></a>00104   ret = <a class="code" href="a00343_af486580481f12d4792b3872780f5fb99.html#af486580481f12d4792b3872780f5fb99">_MEDattrStringLire</a>(gid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a4508ac800b43e951688ab10dfefb2fca.html#a4508ac800b43e951688ab10dfefb2fca">MED_NOM_NOM</a>),dimension*<a class="code" href="a00327_a7352829e098e8d56d7428c076075d129.html#a7352829e098e8d56d7428c076075d129">ANCIEN_MED_TAILLE_PNOM</a>,nom);
-<a name="l00105"></a>00105   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Lecture des noms des coordonnées des noeuds&quot;</span>,NULL);
-<a name="l00106"></a>00106   ret = <a class="code" href="a00343_af486580481f12d4792b3872780f5fb99.html#af486580481f12d4792b3872780f5fb99">_MEDattrStringLire</a>(gid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a7f355209cf332de5221058705ca36fe0.html#a7f355209cf332de5221058705ca36fe0">MED_NOM_UNI</a>),dimension*ANCIEN_MED_TAILLE_PNOM,unit);
-<a name="l00107"></a>00107   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Lecture des unités des coordonnées des noeuds&quot;</span>,NULL);
-<a name="l00108"></a>00108 
-<a name="l00109"></a>00109 <span class="comment">/*   MAJ_21_22_chaine(nom,nouvelle_chaine,dimension); */</span>
-<a name="l00110"></a>00110   <a class="code" href="a00334_aac151527c24505197158190ccf0f3572.html#aac151527c24505197158190ccf0f3572">_MED23v30stringConvert</a>(nouvelle_chaine, <a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>,
-<a name="l00111"></a>00111                          nom, ANCIEN_MED_TAILLE_PNOM, dimension );
-<a name="l00112"></a>00112   ret = <a class="code" href="a00343_acffc809464d36ddd799e78069be4ad40.html#acffc809464d36ddd799e78069be4ad40">_MEDattrStringEcrire</a>(tid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a4508ac800b43e951688ab10dfefb2fca.html#a4508ac800b43e951688ab10dfefb2fca">MED_NOM_NOM</a>),dimension*<a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>,nouvelle_chaine);
-<a name="l00113"></a>00113   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Ecriture des nouveaux noms des coordonnées des noeuds&quot;</span>,NULL);
-<a name="l00114"></a>00114   <a class="code" href="a00334_aac151527c24505197158190ccf0f3572.html#aac151527c24505197158190ccf0f3572">_MED23v30stringConvert</a>(nouvelle_chaine, MED_TAILLE_PNOM,
-<a name="l00115"></a>00115                          unit, ANCIEN_MED_TAILLE_PNOM, dimension );
-<a name="l00116"></a>00116 <span class="comment">/*   MAJ_21_22_chaine(unit,nouvelle_chaine,dimension); */</span>
-<a name="l00117"></a>00117   ret = <a class="code" href="a00343_acffc809464d36ddd799e78069be4ad40.html#acffc809464d36ddd799e78069be4ad40">_MEDattrStringEcrire</a>(tid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a7f355209cf332de5221058705ca36fe0.html#a7f355209cf332de5221058705ca36fe0">MED_NOM_UNI</a>),dimension*MED_TAILLE_PNOM,nouvelle_chaine);
-<a name="l00118"></a>00118   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Ecriture des nouvelles unités des coordonnées des noeuds&quot;</span>,NULL);
-<a name="l00119"></a>00119   free(nom);
-<a name="l00120"></a>00120   free(unit);
-<a name="l00121"></a>00121   free(nouvelle_chaine);
-<a name="l00122"></a>00122 
-<a name="l00123"></a>00123   <span class="comment">/* Fermeture de l&apos;accès aux coordonnées */</span>
-<a name="l00124"></a>00124   ret = <a class="code" href="a00343_a80045cece261986ef1aafc898da2b7f6.html#a80045cece261986ef1aafc898da2b7f6">_MEDdatasetFermer</a>(gid);
-<a name="l00125"></a>00125   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Fermeture du dataset HDF MED_NOM_COO&quot;</span>,NULL);
-<a name="l00126"></a>00126   ret = H5Gunlink(nid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a57c0261a60b02e092702a75de824f39f.html#a57c0261a60b02e092702a75de824f39f">MED_NOM_COO</a>));
-<a name="l00127"></a>00127   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Suppression des anciennes coordonnées&quot;</span>,NULL);
-<a name="l00128"></a>00128   ret = <a class="code" href="a00343_a80045cece261986ef1aafc898da2b7f6.html#a80045cece261986ef1aafc898da2b7f6">_MEDdatasetFermer</a>(tid);
-<a name="l00129"></a>00129   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Fermeture du dataset HDF TMP&quot;</span>,NULL);
-<a name="l00130"></a>00130   ret = H5Gmove(nid,<span class="stringliteral">&quot;TMP&quot;</span>,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a57c0261a60b02e092702a75de824f39f.html#a57c0261a60b02e092702a75de824f39f">MED_NOM_COO</a>));
-<a name="l00131"></a>00131   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Mise en place des nouvelles coordonnées&quot;</span>,NULL);
-<a name="l00132"></a>00132 
-<a name="l00133"></a>00133   <span class="comment">/* Mise a jour des noms des noeuds */</span>
-<a name="l00134"></a>00134   nom = (<span class="keywordtype">char</span> *) malloc(n*ANCIEN_MED_TAILLE_PNOM+1);
-<a name="l00135"></a>00135   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(nom == NULL,NULL,NULL);
-<a name="l00136"></a>00136   nouvelle_chaine = (<span class="keywordtype">char</span> *) malloc(n*MED_TAILLE_PNOM+1);
-<a name="l00137"></a>00137   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(nouvelle_chaine == NULL,NULL,NULL);
-<a name="l00138"></a>00138   ret = <a class="code" href="a00333_a2e19cdcf1c8d85e644434affeb598693.html#a2e19cdcf1c8d85e644434affeb598693">_MEDdatasetStringLire</a>(nid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a4508ac800b43e951688ab10dfefb2fca.html#a4508ac800b43e951688ab10dfefb2fca">MED_NOM_NOM</a>),nom);
-<a name="l00139"></a>00139   <span class="keywordflow">if</span> (ret == 0) {
-<a name="l00140"></a>00140     <a class="code" href="a00302_ac61ef8c53ccb106385577580b3c91370.html#ac61ef8c53ccb106385577580b3c91370">MAJ_21_22_chaine</a>(nom,nouvelle_chaine,n);
-<a name="l00141"></a>00141     H5Gunlink(nid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a4508ac800b43e951688ab10dfefb2fca.html#a4508ac800b43e951688ab10dfefb2fca">MED_NOM_NOM</a>));
-<a name="l00142"></a>00142     dimd[0] = n*MED_TAILLE_PNOM+1;
-<a name="l00143"></a>00143     ret = <a class="code" href="a00343_a0c1e8ad466da19225665bf58eb48255b.html#a0c1e8ad466da19225665bf58eb48255b">_MEDdatasetStringEcrire</a>(nid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a4508ac800b43e951688ab10dfefb2fca.html#a4508ac800b43e951688ab10dfefb2fca">MED_NOM_NOM</a>),dimd,nouvelle_chaine);  
-<a name="l00144"></a>00144     <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Ecriture des nouveaux noms des noeuds&quot;</span>,NULL);  
-<a name="l00145"></a>00145     gid = <a class="code" href="a00343_ae51c738b7cd88c8caa21d8e4f2a9f1b0.html#ae51c738b7cd88c8caa21d8e4f2a9f1b0">_MEDdatasetOuvrir</a>(nid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_a4508ac800b43e951688ab10dfefb2fca.html#a4508ac800b43e951688ab10dfefb2fca">MED_NOM_NOM</a>));
-<a name="l00146"></a>00146     ret = <a class="code" href="a00343_a99537f106bc622b016c85f7f4d7f387f.html#a99537f106bc622b016c85f7f4d7f387f">_MEDattrEntierEcrire</a>(gid,(<span class="keywordtype">char</span> *)(<a class="code" href="a00349_ae7f8e1e608e0720d32f83e43d77c2037.html#ae7f8e1e608e0720d32f83e43d77c2037">MED_NOM_NBR</a>),&amp;n);
-<a name="l00147"></a>00147     ret = <a class="code" href="a00343_a80045cece261986ef1aafc898da2b7f6.html#a80045cece261986ef1aafc898da2b7f6">_MEDdatasetFermer</a>(gid);
-<a name="l00148"></a>00148   }
-<a name="l00149"></a>00149   free(nom);
-<a name="l00150"></a>00150   free(nouvelle_chaine);
-<a name="l00151"></a>00151 
-<a name="l00152"></a>00152   <span class="comment">/* on ferme tout */</span>
-<a name="l00153"></a>00153   ret = <a class="code" href="a00343_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(nid);
-<a name="l00154"></a>00154   <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Fermeture de l&apos;accès aux noeuds&quot;</span>,NULL);
-<a name="l00155"></a>00155 }
+<a name="l00087"></a>00087   <span class="comment">/* On definit des coordonnées et des poids bidon */</span>
+<a name="l00088"></a>00088   refcoo = (<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*edim*nsom);
+<a name="l00089"></a>00089   <a class="code" href="a00360_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(refcoo == NULL,NULL,NULL);
+<a name="l00090"></a>00090   <span class="keywordflow">for</span> (i=0;i&lt;edim*nsom;i++) *(refcoo+i) = 0.;
+<a name="l00091"></a>00091   gaucoo = (<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*edim*ngauss);
+<a name="l00092"></a>00092   <a class="code" href="a00360_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(gaucoo == NULL,NULL,NULL);
+<a name="l00093"></a>00093   <span class="keywordflow">for</span> (i=0;i&lt;edim*ngauss;i++) *(gaucoo+i) = 0.;
+<a name="l00094"></a>00094   poids  = (<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*ngauss);
+<a name="l00095"></a>00095   <a class="code" href="a00360_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(poids == NULL,NULL,NULL);
+<a name="l00096"></a>00096   <span class="keywordflow">for</span> (i=0;i&lt;ngauss;i++) *(poids+i) = 0.;
+<a name="l00097"></a>00097 
+<a name="l00098"></a>00098   <span class="comment">/* On ecrit la localisation bidon */</span>
+<a name="l00099"></a>00099   ret = <a class="code" href="a00358_a05cdc58dbc8933599facaf1a38ca21ff.html#a05cdc58dbc8933599facaf1a38ca21ff">MEDgaussEcr</a>(fid,type,refcoo,<a class="code" href="a00331_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,ngauss,gaucoo,poids,nom_modele);
+<a name="l00100"></a>00100   <a class="code" href="a00360_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(ret &lt; 0,<span class="stringliteral">&quot;Ecriture de la localisation des points de Gauss&quot;</span>,nom_modele);
+<a name="l00101"></a>00101 
+<a name="l00102"></a>00102   <span class="comment">/* On libere la memoire */</span>
+<a name="l00103"></a>00103   free(refcoo);
+<a name="l00104"></a>00104   free(gaucoo);
+<a name="l00105"></a>00105   free(poids);
+<a name="l00106"></a>00106 }
 </pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:07 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

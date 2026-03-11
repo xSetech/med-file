@@ -10,6 +10,16 @@
 */
 
 /**\ingroup MEDfileFortran
+   \fn subroutine mfinam (integer   fid,  character *(*)   name,  integer   cret)
+   \brief \MEDfileNameBrief
+   \param fid \fid
+   \param name \filename
+   \param cret \filenamesize \n \error 
+   \see MEDfileName
+   \details \MEDfileNameDetails
+*/
+
+/**\ingroup MEDfileFortran
    \fn subroutine mpfope (integer   fid,  character *(*)   name,  integer   access, integer com, integer info,   integer   cret)
    \brief \MEDparfileOpenBrief
    \param fid \fid

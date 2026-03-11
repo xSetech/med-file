@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: usecases/c/UsesCase_MEDmesh_5.c</title>
+<title>MED fichier: f/2.3.6/test24.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,152 +18,169 @@
   </div>
 </div>
 <div class="contents">
-<h1>usecases/c/UsesCase_MEDmesh_5.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
-<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
-<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
-<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
-<span class="comment"> *  (at your option) any later version.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
-<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<span class="comment"> *  GNU Lesser General Public License for more details.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
-<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<span class="comment"> */</span>
-
-<span class="comment">/*</span>
-<span class="comment"> * Mesh Use case 5 : read a 2D structured mesh</span>
-<span class="comment"> *                   5x3 cartesian grid</span>
-<span class="comment"> * </span>
-<span class="comment"> */</span>
-
-<span class="preprocessor">#include &lt;med.h&gt;</span>
-<span class="preprocessor">#define MESGERR 1</span>
-<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
-
-<span class="preprocessor">#include &lt;string.h&gt;</span>
-
-<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00771_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {
-  <a name="a1"></a><a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
-  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a name="a2"></a><a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;2D structured mesh&quot;</span>;
-  <a name="a3"></a><a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> spacedim;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> meshdim;
-  <span class="keywordtype">char</span> meshdescription[<a name="a4"></a><a class="code" href="a00326_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a>+1];
-  <span class="keywordtype">char</span> axisname[2*<a name="a5"></a><a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1];
-  <span class="keywordtype">char</span> unitname[2*<a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1];
-  <span class="keywordtype">char</span> dtunit[<a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1];
-  <a class="code" href="a00326_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1">med_mesh_type</a> meshtype;
-  <a class="code" href="a00326_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204d">med_axis_type</a> axistype;
-  <a class="code" href="a00326_a517833b8b925b9187607241f1c6ddbb9.html#a517833b8b925b9187607241f1c6ddbb9">med_grid_type</a> gridtype;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> axis, size ;
-  <a name="a6"></a><a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *cooXaxis = NULL;
-  <a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *cooYaxis = NULL;
-  <a class="code" href="a00326_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> coordinatechangement;
-  <a class="code" href="a00326_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> geotransformation;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep;
-  <a class="code" href="a00326_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798">med_sorting_type</a> sortingtype;
-  <span class="keywordtype">int</span> j;
-  <span class="keywordtype">int</span> ret=-1;
-  <span class="keywordtype">int</span> ncell=0;
-  <span class="keywordtype">char</span> *cellsname=NULL;
-
-  <span class="comment">/* open MED file */</span>
-  fid = <a name="a7"></a><a class="code" href="a01034_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;UsesCase_MEDmesh_4.med&quot;</span>,<a name="a8"></a><a class="code" href="a00326_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>);
-  <span class="keywordflow">if</span> (fid &lt; 0) {
-    <a name="a9"></a><a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : open file ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-
-  <span class="comment">/* read mesh informations : meshname, mesh dimension, space dimension ... */</span>
-  <span class="keywordflow">if</span> (<a name="a10"></a><a class="code" href="a01040_gaf5e84a05155579ded1ba18a672385f97.html#gaf5e84a05155579ded1ba18a672385f97" title="Cette routine permet de lire les informations relatives à un maillage en précisant...">MEDmeshInfoByName</a>(fid, meshname, &amp;spacedim, &amp;meshdim, &amp;meshtype, meshdescription, 
-                        dtunit, &amp;sortingtype, &amp;nstep, &amp;axistype, axisname, unitname) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : mesh info ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-  
-  <span class="comment">/* read the grid type : MED_CARTESIAN_GRID or MED_CURVILINEAR_GRID */</span>
-  <span class="keywordflow">if</span> (<a name="a11"></a><a class="code" href="a01040_gab54860c0382df0945049455ab0f96f3b.html#gab54860c0382df0945049455ab0f96f3b" title="Cette routine permet de lire le type d&amp;#39;un maillage structuré (MED_STRUCTURED_MESH)...">MEDmeshGridTypeRd</a>(fid, meshname, &amp;gridtype) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read grid type ...&quot;</span>);
-  }
-
-  <span class="comment">/* </span>
-<span class="comment">   * ... we know that we the mesh is a cartesian grid, </span>
-<span class="comment">   * a real code working would check  ... </span>
-<span class="comment">   */</span>
-
-  <span class="comment">/* read the axis coordinates (MED_CARTESIAN coordinates system */</span>
-  <span class="comment">/* X */</span>
-  axis = 1;
-  <span class="keywordflow">if</span> ((size = <a name="a12"></a><a class="code" href="a01040_ga45758103360dacf7b8a6c53ebfa4d7e5.html#ga45758103360dacf7b8a6c53ebfa4d7e5" title="Cette routine permet de lire le nombre d&amp;#39;entités dans un maillage pour une séquence...">MEDmeshnEntity</a>(fid, meshname, <a name="a13"></a><a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a name="a14"></a><a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, 
-                             <a name="a15"></a><a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>, <a name="a16"></a><a class="code" href="a00326_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>, <a name="a17"></a><a class="code" href="a00326_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61ba79668597c50e29e46f722fb1d88e2fb4">MED_COORDINATE_AXIS1</a>, <a name="a18"></a><a class="code" href="a00326_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a2b1e772016688b78b808e96a44d1ee02">MED_NO_CMODE</a>,
-                             &amp;coordinatechangement, &amp;geotransformation)) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : number of coordinates on X axis ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-  ncell = size-1;
-
-  <span class="keywordflow">if</span> ((cooXaxis = (<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*size)) == NULL) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-  <span class="keywordflow">if</span> (<a name="a19"></a><a class="code" href="a01040_gaa8a8f3715e119f30a78766c851774d75.html#gaa8a8f3715e119f30a78766c851774d75" title="Cette routine permet la lecture des coordonnées des noeuds d&amp;#39;un maillage structuré...">MEDmeshGridIndexCoordinateRd</a>(fid, meshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, 
-                                   axis, cooXaxis) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read axis X coordinates ...&quot;</span>);
-    free(cooXaxis);
-    <span class="keywordflow">goto</span> ERROR;
-  }  
-  
-  free(cooXaxis);
-
-  <span class="comment">/* Y */</span>
-  axis = 2; 
-  <span class="keywordflow">if</span> ((size = <a class="code" href="a01040_ga45758103360dacf7b8a6c53ebfa4d7e5.html#ga45758103360dacf7b8a6c53ebfa4d7e5" title="Cette routine permet de lire le nombre d&amp;#39;entités dans un maillage pour une séquence...">MEDmeshnEntity</a>(fid, meshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, 
-                             <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>, <a class="code" href="a00326_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>, <a name="a20"></a><a class="code" href="a00326_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61ba7d7a0caeff458115841339469b8cc164">MED_COORDINATE_AXIS2</a>, <a class="code" href="a00326_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a2b1e772016688b78b808e96a44d1ee02">MED_NO_CMODE</a>,
-                             &amp;coordinatechangement, &amp;geotransformation)) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : number of coordinates on Y axis ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-  ncell = ncell * (size-1);
-
-  <span class="keywordflow">if</span> ((cooYaxis = (<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*size)) == NULL) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-  <span class="keywordflow">if</span> (<a class="code" href="a01040_gaa8a8f3715e119f30a78766c851774d75.html#gaa8a8f3715e119f30a78766c851774d75" title="Cette routine permet la lecture des coordonnées des noeuds d&amp;#39;un maillage structuré...">MEDmeshGridIndexCoordinateRd</a>(fid, meshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, 
-                                   axis, cooYaxis) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read axis Y coordinates ...&quot;</span>);
-    free(cooYaxis); 
-    <span class="keywordflow">goto</span> ERROR;
-  }
-
-  free(cooYaxis);   
-
-  cellsname = (<span class="keywordtype">char</span> *) malloc((<span class="keyword">sizeof</span>(<span class="keywordtype">char</span>))*ncell*<a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1);
-  <span class="keywordflow">if</span> (<a name="a21"></a><a class="code" href="a01040_ga54413edd055b4c606938c15f06f7cd64.html#ga54413edd055b4c606938c15f06f7cd64" title="Cette routine permet de lire les noms d&amp;#39;un type d&amp;#39;entité d&amp;#39;un maillage...">MEDmeshEntityNameRd</a>(fid, meshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, 
-                          <a name="a22"></a><a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>, <a name="a23"></a><a class="code" href="a00326_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>, cellsname) &lt; 0)  {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read cells name ...&quot;</span>);
-    free(cellsname); 
-    <span class="keywordflow">goto</span> ERROR;
-  } 
-  free(cellsname);
-
-  ret=0;
- ERROR:
- 
-  <span class="comment">/* close MED file */</span>
-  <span class="keywordflow">if</span> (<a name="a24"></a><a class="code" href="a01034_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : close file ...&quot;</span>);             
-    ret = -1; 
-  }
-
-  <span class="keywordflow">return</span> ret;
-}
+<h1>f/2.3.6/test24.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
+<a name="l00002"></a>00002 <span class="comment">C*</span>
+<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
+<a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
+<a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
+<a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
+<a name="l00007"></a>00007 <span class="comment">C*  (at your option) any later version.</span>
+<a name="l00008"></a>00008 <span class="comment">C*</span>
+<a name="l00009"></a>00009 <span class="comment">C*  MED is distributed in the hope that it will be useful,</span>
+<a name="l00010"></a>00010 <span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<a name="l00011"></a>00011 <span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<a name="l00012"></a>00012 <span class="comment">C*  GNU Lesser General Public License for more details.</span>
+<a name="l00013"></a>00013 <span class="comment">C*</span>
+<a name="l00014"></a>00014 <span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span>
+<a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<a name="l00016"></a>00016 <span class="comment">C*</span>
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 <span class="comment">C       *******************************************************************************</span>
+<a name="l00019"></a>00019 <span class="comment">C       * - Nom du fichier : test24.f</span>
+<a name="l00020"></a>00020 <span class="comment">C       *</span>
+<a name="l00021"></a>00021 <span class="comment">C       * - Description : lecture de mailles MED_POLYGONE dans le maillage MED</span>
+<a name="l00022"></a>00022 <span class="comment">C       *                 du fichier test23.med   </span>
+<a name="l00023"></a>00023 <span class="comment">C       *</span>
+<a name="l00024"></a>00024 <span class="comment">C       ******************************************************************************</span>
+<a name="l00025"></a>00025         <span class="keyword">program</span> <a class="code" href="a00848_a69465f7d6de9e5017cf0d872738adf5c.html#a69465f7d6de9e5017cf0d872738adf5c">test23</a>
+<a name="l00026"></a>00026 <span class="comment">C       </span>
+<a name="l00027"></a>00027         <span class="keyword">implicit none</span>
+<a name="l00028"></a>00028         include <span class="stringliteral">&apos;med.hf&apos;</span>
+<a name="l00029"></a>00029 <span class="comment">C       </span>
+<a name="l00030"></a>00030         <span class="keywordtype">integer</span> cret, fid,mdim,nmaa,npoly,i,j,k,taille
+<a name="l00031"></a>00031         <span class="keywordtype">character*32</span> maa
+<a name="l00032"></a>00032         <span class="keywordtype">character*200</span> desc
+<a name="l00033"></a>00033         <span class="keywordtype">integer</span> ni, n
+<a name="l00034"></a>00034         parameter (ni=4, n=3)
+<a name="l00035"></a>00035         <span class="keywordtype">integer</span> index(ni),ind1,ind2
+<a name="l00036"></a>00036         <span class="keywordtype">character*16</span> nom(n)
+<a name="l00037"></a>00037         <span class="keywordtype">integer</span> num(n),fam(n)
+<a name="l00038"></a>00038         <span class="keywordtype">integer</span> con(16)
+<a name="l00039"></a>00039         <span class="keywordtype">integer</span> type
+<a name="l00040"></a>00040 <span class="comment">C</span>
+<a name="l00041"></a>00041 <span class="comment">C       Ouverture du fichier test23.med en lecture seule</span>
+<a name="l00042"></a>00042         call <a class="code" href="a00278_a52258574889f45fa4f8ddafa9f1a4889.html#a52258574889f45fa4f8ddafa9f1a4889">efouvr</a>(fid,<span class="stringliteral">&apos;test23.med&apos;</span>,<a class="code" href="a00331_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a1e1c70755b1014521efa67ec9e0eff9b">MED_LECTURE</a>, cret)
+<a name="l00043"></a>00043         print *,cret
+<a name="l00044"></a>00044         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00045"></a>00045            print *,<span class="stringliteral">&apos;Erreur ouverture du fichier&apos;</span>
+<a name="l00046"></a>00046            call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00047"></a>00047         <span class="keyword">endif</span>      
+<a name="l00048"></a>00048         print *,<span class="stringliteral">&apos;Ouverture du fichier test23.med&apos;</span>
+<a name="l00049"></a>00049 <span class="comment">C</span>
+<a name="l00050"></a>00050 <span class="comment">C       Lecture du nombre de maillages</span>
+<a name="l00051"></a>00051         call <a class="code" href="a00300_ab1d6fdc15d84bace4851790e0b646439.html#ab1d6fdc15d84bace4851790e0b646439">efnmaa</a>(fid,nmaa,cret)
+<a name="l00052"></a>00052         print *,cret
+<a name="l00053"></a>00053         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00054"></a>00054            print *,<span class="stringliteral">&apos;Erreur lecture nombre de maillage&apos;</span>
+<a name="l00055"></a>00055            call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00056"></a>00056         <span class="keyword">endif</span>      
+<a name="l00057"></a>00057         print *,<span class="stringliteral">&apos;Nombre de maillages : &apos;</span>,nmaa
+<a name="l00058"></a>00058 <span class="comment">C   </span>
+<a name="l00059"></a>00059 <span class="comment">C       Lecture de toutes les mailles MED_POLYGONE</span>
+<a name="l00060"></a>00060 <span class="comment">C       dans chaque maillage</span>
+<a name="l00061"></a>00061         <span class="keyword">do</span> 10 i=1,nmaa
+<a name="l00062"></a>00062 <span class="comment">C</span>
+<a name="l00063"></a>00063 <span class="comment">C          Info sur chaque maillage</span>
+<a name="l00064"></a>00064            call <a class="code" href="a00300_a9eb9728b20513a57e6670abbfe937d38.html#a9eb9728b20513a57e6670abbfe937d38">efmaai</a>(fid,i,maa,mdim,type,desc,cret)
+<a name="l00065"></a>00065            <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00066"></a>00066               print *,<span class="stringliteral">&apos;Erreur lecture infos maillage&apos;</span>
+<a name="l00067"></a>00067               call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00068"></a>00068            <span class="keyword">endif</span>      
+<a name="l00069"></a>00069            print *,cret
+<a name="l00070"></a>00070            print *,<span class="stringliteral">&apos;Maillage : &apos;</span>,maa
+<a name="l00071"></a>00071            print *,<span class="stringliteral">&apos;Dimension : &apos;</span>,mdim
+<a name="l00072"></a>00072 <span class="comment">C     </span>
+<a name="l00073"></a>00073 <span class="comment">C          Combien de mailles polygones</span>
+<a name="l00074"></a>00074            call <a class="code" href="a00266_a1560aa9015c4044287767679781c6eff.html#a1560aa9015c4044287767679781c6eff">efnema</a>(fid,maa,<a class="code" href="a00331_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090dda751a7422f01f8e54ff3bf92efa72b41e">MED_CONN</a>,<a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00331_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9a0a59b78b1b3a39aa0ec344fbfe060d3d">MED_POLYGONE</a>,
+<a name="l00075"></a>00075      &amp;                       <a class="code" href="a00331_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8a449a0f7250ce28c300f1a580047a6bd7">MED_NOD</a>,npoly,cret)
+<a name="l00076"></a>00076            print *,cret
+<a name="l00077"></a>00077            <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00078"></a>00078               print *,<span class="stringliteral">&apos;Erreur lecture du nombre de polygone&apos;</span>
+<a name="l00079"></a>00079               call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00080"></a>00080            <span class="keyword">endif</span>      
+<a name="l00081"></a>00081            print *,<span class="stringliteral">&apos;Nombre de mailles MED_POLYGONE : &apos;</span>,npoly
+<a name="l00082"></a>00082 <span class="comment">C</span>
+<a name="l00083"></a>00083 <span class="comment">C          Taille des connectivites</span>
+<a name="l00084"></a>00084            call <a class="code" href="a00266_a6487a809e13c2751f4acbaa2c02cdb84.html#a6487a809e13c2751f4acbaa2c02cdb84">efpygi</a>(fid,maa,<a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00331_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8a449a0f7250ce28c300f1a580047a6bd7">MED_NOD</a>,taille,cret)
+<a name="l00085"></a>00085            print *,cret
+<a name="l00086"></a>00086            <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00087"></a>00087               print *,<span class="stringliteral">&apos;Erreur lecture infos polygones&apos;</span>
+<a name="l00088"></a>00088               call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00089"></a>00089            <span class="keyword">endif</span>      
+<a name="l00090"></a>00090            print *,<span class="stringliteral">&apos;Taille de la connectivite : &apos;</span>,taille
+<a name="l00091"></a>00091 <span class="comment">C</span>
+<a name="l00092"></a>00092 <span class="comment">C          Lecture de la connectivite</span>
+<a name="l00093"></a>00093            call <a class="code" href="a00266_ae408370f61551747f2bd05a715cb3788.html#ae408370f61551747f2bd05a715cb3788">efpgcl</a>(fid,maa,index,npoly+1,con,<a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,
+<a name="l00094"></a>00094      &amp;                       <a class="code" href="a00331_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8a449a0f7250ce28c300f1a580047a6bd7">MED_NOD</a>,cret)
+<a name="l00095"></a>00095            print *,cret
+<a name="l00096"></a>00096            <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00097"></a>00097               print *,<span class="stringliteral">&apos;Erreur lecture des connectivites polygones&apos;</span>
+<a name="l00098"></a>00098               call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00099"></a>00099            <span class="keyword">endif</span>      
+<a name="l00100"></a>00100            print *,<span class="stringliteral">&apos;Lecture de la connectivite des polygones&apos;</span>
+<a name="l00101"></a>00101 <span class="comment">C</span>
+<a name="l00102"></a>00102 <span class="comment">C          Lecture des noms</span>
+<a name="l00103"></a>00103            call <a class="code" href="a00266_a8271a0384b7d280935f06f300f95c2d2.html#a8271a0384b7d280935f06f300f95c2d2">efnoml</a>(fid,maa,nom,npoly,<a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00331_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9a0a59b78b1b3a39aa0ec344fbfe060d3d">MED_POLYGONE</a>,
+<a name="l00104"></a>00104      &amp;                       cret)
+<a name="l00105"></a>00105            print *,cret
+<a name="l00106"></a>00106            <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00107"></a>00107               print *,<span class="stringliteral">&apos;Erreur lecture des noms des polygones&apos;</span>
+<a name="l00108"></a>00108               call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00109"></a>00109            <span class="keyword">endif</span>      
+<a name="l00110"></a>00110            print *,<span class="stringliteral">&apos;Lecture des noms&apos;</span>
+<a name="l00111"></a>00111 <span class="comment">C</span>
+<a name="l00112"></a>00112 <span class="comment">C          Lecture des numeros</span>
+<a name="l00113"></a>00113            call <a class="code" href="a00266_aa3897dad24be78785db7fc33e34d7978.html#aa3897dad24be78785db7fc33e34d7978">efnuml</a>(fid,maa,num,npoly,<a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00331_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9a0a59b78b1b3a39aa0ec344fbfe060d3d">MED_POLYGONE</a>,
+<a name="l00114"></a>00114      &amp;                       cret)
+<a name="l00115"></a>00115            print *,cret
+<a name="l00116"></a>00116            <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00117"></a>00117               print *,<span class="stringliteral">&apos;Erreur lecture des numeros des polygones&apos;</span>
+<a name="l00118"></a>00118               call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00119"></a>00119            <span class="keyword">endif</span>      
+<a name="l00120"></a>00120            print *,<span class="stringliteral">&apos;Lecture des numeros&apos;</span>
+<a name="l00121"></a>00121 <span class="comment">C</span>
+<a name="l00122"></a>00122 <span class="comment">C          Lecture des numeros de familles</span>
+<a name="l00123"></a>00123            call <a class="code" href="a00275_abb31c7068dca11d91058a1d25d113108.html#abb31c7068dca11d91058a1d25d113108">effaml</a>(fid,maa,fam,npoly,<a class="code" href="a00331_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00331_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9a0a59b78b1b3a39aa0ec344fbfe060d3d">MED_POLYGONE</a>,
+<a name="l00124"></a>00124      &amp;                       cret)
+<a name="l00125"></a>00125            print *,cret
+<a name="l00126"></a>00126            <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00127"></a>00127               print *,
+<a name="l00128"></a>00128 <span class="stringliteral">&apos;Erreur lecture des numeros de famille des     &amp; polygones&apos;</span>
+<a name="l00129"></a>00129               call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00130"></a>00130            <span class="keyword">endif</span>      
+<a name="l00131"></a>00131            print *,<span class="stringliteral">&apos;Lecture des numeros de famille&apos;</span>
+<a name="l00132"></a>00132 <span class="comment">C</span>
+<a name="l00133"></a>00133 <span class="comment">C          Affichage des resultats</span>
+<a name="l00134"></a>00134            print *,<span class="stringliteral">&apos;Affichage des resultats&apos;</span>
+<a name="l00135"></a>00135            <span class="keyword">do</span> 20 j=1,npoly
+<a name="l00136"></a>00136 <span class="comment">C       </span>
+<a name="l00137"></a>00137               print *,<span class="stringliteral">&apos;&gt;&gt; Maille polygone &apos;</span>,j
+<a name="l00138"></a>00138               print *,<span class="stringliteral">&apos;---- Connectivite      ---- : &apos;</span>
+<a name="l00139"></a>00139               ind1 = index(j)
+<a name="l00140"></a>00140               ind2 = index(j+1)
+<a name="l00141"></a>00141               <span class="keyword">do</span> 30 k=ind1,ind2-1
+<a name="l00142"></a>00142                  print *,con(k)
+<a name="l00143"></a>00143  30           continue
+<a name="l00144"></a>00144               print *,<span class="stringliteral">&apos;---- Nom               ---- : &apos;</span>,nom(j)
+<a name="l00145"></a>00145               print *,<span class="stringliteral">&apos;---- Numero            ----:  &apos;</span>,num(j)
+<a name="l00146"></a>00146               print *,<span class="stringliteral">&apos;---- Numero de famille ---- : &apos;</span>,fam(j)
+<a name="l00147"></a>00147 <span class="comment">C</span>
+<a name="l00148"></a>00148  20        continue
+<a name="l00149"></a>00149 <span class="comment">C</span>
+<a name="l00150"></a>00150  10     continue
+<a name="l00151"></a>00151 <span class="comment">C</span>
+<a name="l00152"></a>00152 <span class="comment">C       Fermeture du fichier</span>
+<a name="l00153"></a>00153         call <a class="code" href="a00278_ae1883f4493e1cbf51239c485ce88937d.html#ae1883f4493e1cbf51239c485ce88937d">efferm </a>(fid,cret)
+<a name="l00154"></a>00154         print *,cret
+<a name="l00155"></a>00155         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00156"></a>00156            print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
+<a name="l00157"></a>00157            call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00158"></a>00158         <span class="keyword">endif</span>      
+<a name="l00159"></a>00159         print *,<span class="stringliteral">&apos;Fermeture du fichier&apos;</span>
+<a name="l00160"></a>00160 <span class="comment">C</span>
+<a name="l00161"></a>00161 <span class="keyword">        end</span>
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:07 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

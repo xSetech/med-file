@@ -1,20 +1,22 @@
 include $(top_srcdir)/config/automake.common
 
 docdir = $(datadir)/doc/html
-#doc_DATA = 
+#doc_DATA =
 
 #Oblige la reconstruction pour la règle make (all)
-#du fichier Doxyfile.cfg en cas de modification d'une de ses dépendences
+#du fichier Doxyfile.cfg en cas de modification d'une de ses dépendances
 all-am: Doxyfile.cfg aliases.als
 
 html-local: all-am
+#MEDfileC2Fref.dox
 
 aliases.als: $(srcdir)/MEDlibrary.als $(srcdir)/MEDfile.als  \
 $(srcdir)/MEDmesh.als  $(srcdir)/MEDsupportMesh.als $(srcdir)/MEDfield.als  $(srcdir)/MEDfamily.als $(srcdir)/MEDequivalence.als \
 $(srcdir)/MEDlink.als $(srcdir)/MEDjoint.als $(srcdir)/MEDlocalization.als $(srcdir)/MEDinterp.als $(srcdir)/MEDfilter.als $(srcdir)/MEDparameter.als $(srcdir)/MEDstructElement.als $(srcdir)/MEDprofile.als
 
-Doxyfile.cfg: $(srcdir)/customDoxygenLayout.xml $(builddir)/aliases.als $(srcdir)/toc_reference.dox 
+Doxyfile.cfg: $(srcdir)/customDoxygenLayout.xml $(builddir)/aliases.als $(srcdir)/toc_reference.dox
 
+# Construit la liste des exemples à documenter (cf EXAMPLE_PATH du doxyconfig)
 examples_dox.tmp:
 	find $(srcdir)/../../tests -name '*.c' -o -name '*.f' > $(builddir)/examples.tmp; \
 	echo "/*!" > $(builddir)/examples_dox.tmp && sed 's,^.*/tests/,\\example ,g' $(builddir)/examples.tmp >> $(builddir)/examples_dox.tmp && echo "*/" >> $(builddir)/examples_dox.tmp; \

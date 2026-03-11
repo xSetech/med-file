@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Guide de référence du module fortran MEDsubdomainJoint</title>
+<title>MED fichier: Guide de référence du module fortran MEDfilter</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,27 +18,19 @@
   </div>
 </div>
 <div class="contents">
-<h1>Guide de référence du module fortran MEDsubdomainJoint</h1><table border="0" cellpadding="0" cellspacing="0">
+<h1>Guide de référence du module fortran MEDfilter</h1><table border="0" cellpadding="0" cellspacing="0">
 <tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_ga967b0b3fe45b38a26ef8bee3083c9703.html#ga967b0b3fe45b38a26ef8bee3083c9703">msdjcr</a> (fid, lmname, jname, des, dom, rmname, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de créer un joint dans un maillage.  <a href="#ga967b0b3fe45b38a26ef8bee3083c9703"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_ga1bfa5efab2c4edb54e5046707251c8ac.html#ga1bfa5efab2c4edb54e5046707251c8ac">msdcrw</a> (fid, lmname, jname, numdt, numit, entlcl, geolcl, entdst, geodst, n, corrtab, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet l'écriture d'une correspondance dans un joint pour un type de couple d'entité en regard et une séquence de calcul donnés.  <a href="#ga1bfa5efab2c4edb54e5046707251c8ac"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_gae2cb7634189a49d02c34a8a73355b50e.html#gae2cb7634189a49d02c34a8a73355b50e">msdcrr</a> (fid, lmname, jname, numdt, numit, entlcl, geolcl, entdst, geodst, corrtab, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture d'une correspondance dans un joint pour un type de couple d'entité en regard et une séquence de calcul donnés.  <a href="#gae2cb7634189a49d02c34a8a73355b50e"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_gad174a460873cbe35cc3d93daec020bd1.html#gad174a460873cbe35cc3d93daec020bd1">msdnjn</a> (fid, maa, n, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture du nombre de joint dans un maillage.  <a href="#gad174a460873cbe35cc3d93daec020bd1"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_ga30cf9dfc3d3d65234d16933deae2a5bf.html#ga30cf9dfc3d3d65234d16933deae2a5bf">msdjni</a> (fid, lmname, ind, jname, des, dom, rmname, nstep, ncor, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur un joint dans un maillage.  <a href="#ga30cf9dfc3d3d65234d16933deae2a5bf"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_gaf2b0e91ece651744f10dc5cac8c25b2a.html#gaf2b0e91ece651744f10dc5cac8c25b2a">msdszi</a> (fid, mname, jname, numdt, numit, it, letype, lgtype, retype, rgtype, ncor, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur les couples d'entités en correspondance dans un joint pour une séquence de calcul donnée.  <a href="#gaf2b0e91ece651744f10dc5cac8c25b2a"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_gab1d6e6d9186fbce2111e7031cb416745.html#gab1d6e6d9186fbce2111e7031cb416745">msdcsz</a> (fid, mname, jname, numdt, numit, letype, lgtype, retype, rgtype, ncor, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture du nombre d'entités en correspondance dans un joint pour un couple d'entités et une séquence de calcul donnés.  <a href="#gab1d6e6d9186fbce2111e7031cb416745"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_gabdc2af50a919ae0ec50ec37f15ec6c2a.html#gabdc2af50a919ae0ec50ec37f15ec6c2a">msdcsi</a> (fid, mname, jname, ind, numdt, numit, ncor, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur les correspondances entre types d'entités dans un maillage pour chaque séquence de calcul.  <a href="#gabdc2af50a919ae0ec50ec37f15ec6c2a"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_gaa66afba0490f4d46eb35bdca621a7a8c.html#gaa66afba0490f4d46eb35bdca621a7a8c">mfrcre</a> (fid, nent, nvent, ncent, cs, swm, stm, pname, fltas, flta, flt, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Crée une selection d'entités grâce a un tableau d'index <em>filterarray</em> de taille <em>filterarraysize</em>. Initialisé en sortie de fonction, le filtre <em>filter</em> sera utilisé pour lire/écrire des valeurs associées à ces entités. Ces valeurs peuvent être des coordonnées, des connectivités des valeurs de champs résultats mais aussi des numéros de familles, des noms ou numéros optionnels.  <a href="#gaa66afba0490f4d46eb35bdca621a7a8c"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_gabc69b90f5af8c5aca1dbd4b685b5a953.html#gabc69b90f5af8c5aca1dbd4b685b5a953">mfrall</a> (nflt, flt, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Alloue un tableau de filtres de taille <em>nfilter</em>.  <a href="#gabc69b90f5af8c5aca1dbd4b685b5a953"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_gad95791e5fe16d7d6c7b99ef5f39923e2.html#gad95791e5fe16d7d6c7b99ef5f39923e2">mfrdea</a> (nflt, flt, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Desalloue un tableau de filtre de taille <em>nfilter</em>.  <a href="#gad95791e5fe16d7d6c7b99ef5f39923e2"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01059_ga160e0f69194873d2265bc7eed58cf74c.html#ga160e0f69194873d2265bc7eed58cf74c">mfrblc</a> (fid, nent, nvent, ncent, cs, swm, stm, pname, start, stride, count, bsize, lbsize, flt, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Crée un filtre en selectionnant par blocs les entités pour lesquelles on veut lire/écrire des valeurs. Cette sélection permet une lecture/écriture avancée vers/depuis les emplacements mémoire sélectionnés. Elle s'utilise aussi bien en mode séquentiel qu'en mode parallèle (un ou plusieurs processus).  <a href="#ga160e0f69194873d2265bc7eed58cf74c"></a><br/></td></tr>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:40 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:07:07 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

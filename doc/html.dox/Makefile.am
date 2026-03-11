@@ -29,7 +29,7 @@ html-local: $(builddir)/../dox/Doxyfile.cfg
 	echo "htmllistfile3= \\" > $(builddir)/htmllistfile3.am.tmp ; \
 	find . \( -name "*[0-5].html" \) -exec echo {}\\ \;  | @SED@ '$$s,^\(.*\)\\$$,\1,g' >> $(builddir)/htmllistfile1.am.tmp ; \
 	find . \( -name "*[^0-9].html" \) -exec echo {}\\ \;  | @SED@ '$$s,^\(.*\)\\$$,\1,g' >> $(builddir)/htmllistfile2.am.tmp ; \
-	find . \( -name "*[6-9].html" -o -name "*.jpg"  -o -name "*.gif" -o -name "*.png" -o -name "*.map" -o -name "*.css" -o -name "*.dot" \) -exec echo {}\\ \; | @SED@ '$$s,^\(.*\)\\$$,\1,g' >> $(builddir)/htmllistfile3.am.tmp ; \
+	find . \( -name "*[6-9].html" -o -name "*.jpg"  -o -name "*.gif" -o -name "*.png"  -o -name "*.svg" -o -name "*.map" -o -name "*.css" -o -name "*.dot" \) -exec echo {}\\ \; | @SED@ '$$s,^\(.*\)\\$$,\1,g' >> $(builddir)/htmllistfile3.am.tmp ; \
 	diff $(builddir)/htmllistfile1.am.tmp $(srcdir)/htmllistfile1.am || @CP@ $(builddir)/htmllistfile1.am.tmp $(srcdir)/htmllistfile1.am ; \
 	diff $(builddir)/htmllistfile3.am.tmp $(srcdir)/htmllistfile3.am || @CP@ $(builddir)/htmllistfile3.am.tmp $(srcdir)/htmllistfile3.am ; \
 	diff $(builddir)/htmllistfile2.am.tmp $(srcdir)/htmllistfile2.am || @CP@ $(builddir)/htmllistfile2.am.tmp $(srcdir)/htmllistfile2.am

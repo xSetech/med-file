@@ -40,12 +40,14 @@ doc_DATA = \
 ./chainage.png\
 ./exemple_connectivite_polygones.png\
 ./exemple_gro2fam.png\
-./exemple_connectivite_descendante_polyedres.png\
-./exemple_connectivite_nodale_polyedres.png\
+./exemple_connectivite_descendante_polyedres.svg\
+./exemple_connectivite_nodale_polyedres.svg\
 ./joint.png\
 ./description-joint.png\
 ./sous-domaines.png\
-./temp-vitesse.png
+./temp-vitesse.png\
+./UsesCase_MEDmesh_15_doc.png\
+./UsesCase_MEDmesh_13_doc.png
 
 EXTRA_DIST = \
 ./med.png\
@@ -86,11 +88,13 @@ EXTRA_DIST = \
 ./chainage.png\
 ./exemple_connectivite_polygones.png\
 ./exemple_gro2fam.png\
-./exemple_connectivite_descendante_polyedres.png\
-./exemple_connectivite_nodale_polyedres.png\
+./exemple_connectivite_descendante_polyedres.svg\
+./exemple_connectivite_nodale_polyedres.svg\
 ./joint.png\
 ./description-joint.png\
 ./sous-domaines.png\
-./temp-vitesse.png
+./temp-vitesse.png\
+./UsesCase_MEDmesh_15_doc.png\
+./UsesCase_MEDmesh_13_doc.png
 
 

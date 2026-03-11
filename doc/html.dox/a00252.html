@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence de la structure med_string_itdatas</title>
+<title>MED fichier: Référence de la structure med_memfile</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -25,20 +25,30 @@
   </div>
 </div>
 <div class="contents">
-<h1>Référence de la structure med_string_itdatas</h1><!-- doxytag: class="med_string_itdatas" -->
-<p><code>#include &lt;<a class="el" href="a00344_source.html">med_hdfi.h</a>&gt;</code></p>
+<h1>Référence de la structure med_memfile</h1><!-- doxytag: class="med_memfile" -->
+<p>Structure d'acceuil du buffer d'un fichier MED en mémoire.  
+<a href="#_details">Plus de détails...</a></p>
+
+<p><code>#include &lt;<a class="el" href="a00332_source.html">med.h</a>&gt;</code></p>
 <table border="0" cellpadding="0" cellspacing="0">
 <tr><td colspan="2"><h2>Champs de données</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a7db156159bc41841b80ce94b2f1625e0.html#a7db156159bc41841b80ce94b2f1625e0">attname</a></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a3f8485adb3b92cc74e5467f0fbad2a2b.html#a3f8485adb3b92cc74e5467f0fbad2a2b">attval</a></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_ae079aafd7efb57d61f3d93c915ac95d2.html#ae079aafd7efb57d61f3d93c915ac95d2">attvalprec</a></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00326_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a2b7463511ae9c5a7761af4d7bc03482d.html#a2b7463511ae9c5a7761af4d7bc03482d">attsize</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_af79566cffa9033f9463407b5ea896c73.html#af79566cffa9033f9463407b5ea896c73">app_image_ptr</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_afe55eec8a152c1da9e9dac36941bcc5b.html#afe55eec8a152c1da9e9dac36941bcc5b">app_image_size</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a223a278e0bf3b42ae887efe07bfbeac0.html#a223a278e0bf3b42ae887efe07bfbeac0">ref_count</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a7ca0a12f85a6a494fbc7ddb624e6f01a.html#a7ca0a12f85a6a494fbc7ddb624e6f01a">fapl_image_ptr</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a46a9460de1d8ccbb26ff914ee19b94fd.html#a46a9460de1d8ccbb26ff914ee19b94fd">fapl_image_size</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a96183cb1f329db4adee8e52fb63ef570.html#a96183cb1f329db4adee8e52fb63ef570">fapl_ref_count</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a0dd51dbfbb4c30a81c786dacd590e444.html#a0dd51dbfbb4c30a81c786dacd590e444">vfd_image_ptr</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a82850ee6d3d9a8961e9abb1681d43aa5.html#a82850ee6d3d9a8961e9abb1681d43aa5">vfd_image_size</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_ae687a097eccf8bcd759f905654e284db.html#ae687a097eccf8bcd759f905654e284db">vfd_ref_count</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00332_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85">med_access_mode</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00252_a1ebdc51c28b276c64058104fcb928e8d.html#a1ebdc51c28b276c64058104fcb928e8d">flags</a></td></tr>
 </table>
 <hr/><a name="_details"></a><h2>Description détaillée</h2>
+<p>Structure d'acceuil du buffer d'un fichier MED en mémoire. </p>
 
-<p>Définition à la ligne <a class="el" href="a00344_source.html#l00330">330</a> du fichier <a class="el" href="a00344_source.html">med_hdfi.h</a>.</p>
+<p>Définition à la ligne <a class="el" href="a00332_source.html#l00350">350</a> du fichier <a class="el" href="a00332_source.html">med.h</a>.</p>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:41 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:07:08 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

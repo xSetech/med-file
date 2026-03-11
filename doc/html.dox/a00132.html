@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: c/2.3.2/test11.c</title>
+<title>MED fichier: usecases/c/UsesCase_MEDmesh_8.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,9 +18,9 @@
   </div>
 </div>
 <div class="contents">
-<h1>c/2.3.2/test11.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<h1>usecases/c/UsesCase_MEDmesh_8.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
 <span class="comment"> *</span>
-<span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
@@ -35,478 +35,201 @@
 <span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="comment"> */</span>
 
-<span class="comment">/******************************************************************************</span>
-<span class="comment"> * - Nom du fichier : test11.c</span>
-<span class="comment"> *</span>
-<span class="comment"> * - Description : lecture de champs de resultats MED </span>
-<span class="comment"> *</span>
-<span class="comment"> *****************************************************************************/</span>
+<span class="comment">/*</span>
+<span class="comment"> *  Use case 8 : read a 2D unstructured mesh with coordinates nodes </span>
+<span class="comment"> *  modifications (generic approach)</span>
+<span class="comment"> */</span>
 
 <span class="preprocessor">#include &lt;med.h&gt;</span>
 <span class="preprocessor">#define MESGERR 1</span>
-<span class="preprocessor"></span><span class="preprocessor">#include &quot;med_utils.h&quot;</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
+
 <span class="preprocessor">#include &lt;string.h&gt;</span>
 
-<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
-<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_ECRITURE</span>
-<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
-<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_AJOUT</span>
-<span class="preprocessor"></span><span class="preprocessor">#else</span>
-<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_CREATION</span>
-<span class="preprocessor"></span><span class="preprocessor">#endif</span>
-<span class="preprocessor"></span>
-<span class="preprocessor">#define USER_INTERLACE MED_FULL_INTERLACE</span>
-<span class="preprocessor"></span><span class="preprocessor">#define USER_MODE MED_COMPACT</span>
-<span class="preprocessor"></span>
-<a name="a0"></a><a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a name="a1"></a><a class="code" href="a00771_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(<a name="a2"></a><a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> * nomcha, <a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27">med_type_champ</a> typcha, <a name="a3"></a><a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomp,
-                    <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> entite, <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6a">med_mode_switch</a> stockage);
+<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00780_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {
+  <a name="a1"></a><a class="code" href="a00331_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
+  <a name="a2"></a><a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmesh;
+  <span class="keywordtype">char</span> meshname[<a name="a3"></a><a class="code" href="a00332_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
+  <span class="keywordtype">char</span> meshdescription[<a name="a4"></a><a class="code" href="a00332_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> meshdim;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> spacedim;
+  <a class="code" href="a00332_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798">med_sorting_type</a> sortingtype;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nstep;
+  <a class="code" href="a00332_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1">med_mesh_type</a> meshtype;
+  <a class="code" href="a00332_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204d">med_axis_type</a> axistype;
+  <span class="keywordtype">char</span> *axisname;
+  <span class="keywordtype">char</span> *unitname;
+  <span class="keywordtype">char</span> dtunit[<a name="a5"></a><a class="code" href="a00332_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
+  <a name="a6"></a><a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *coordinates = NULL;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ngeo = 0;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nnodes = 0;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *connectivity = NULL;
+  <a class="code" href="a00332_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> coordinatechangement;
+  <a class="code" href="a00332_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> geotransformation;
+  <span class="keywordtype">int</span> i, it, j;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profilesize;
+  <span class="keywordtype">char</span> profilename[<a class="code" href="a00332_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
+  <a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numdt, numit;
+  <a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;
+  <a name="a7"></a><a class="code" href="a00332_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype;
+  <a class="code" href="a00332_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotypes = <a name="a8"></a><a class="code" href="a00519_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>;
+  <span class="keywordtype">int</span> ret=-1;
 
-<span class="keywordtype">int</span> <a name="a4"></a><a class="code" href="a00771_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
-
-
-{
-  <a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret,lret;
-  <a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
-  <span class="keywordtype">char</span> * fichier = NULL;
-  <span class="keywordtype">char</span> maa[<a name="a5"></a><a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> desc[<a name="a6"></a><a class="code" href="a00325_aecfdcbb63702f8a9b97643d05cc63888.html#aecfdcbb63702f8a9b97643d05cc63888">MED_TAILLE_DESC</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> pflname[<a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>,nomlien[<a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> locname[<a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> * lien = NULL;
-  <span class="keywordtype">char</span> *comp= NULL, *unit= NULL;
-  <span class="keywordtype">char</span> nomcha  [<a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> mdim,ncomp,ncha,npro,nln,pflsize,*pflval,nval;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ngauss,nloc;
-  <span class="keywordtype">int</span> t1,t2,t3;
-  <a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27">med_type_champ</a> typcha;
-  <a class="code" href="a00325_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005a">med_maillage</a> type;
-  <a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> type_geo;
-  <a name="a7"></a><a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *refcoo, *gscoo, *wg;
-  <span class="keywordtype">int</span> i,j;
-  
-  <span class="keywordflow">if</span> (argc != 2) {
-    <a name="a8"></a><a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Aucun nom de fichier precise, fichier test10.med utilise &quot;</span>);
-    fichier = <span class="stringliteral">&quot;test10.med&quot;</span>;
-  } <span class="keywordflow">else</span> {
-    fichier = argv[1];
-  };
-
-
-  <span class="comment">/* Ouverture du fichier med */</span>
-  <span class="keywordflow">if</span> ((fid = <a name="a9"></a><a class="code" href="a00351_ae0cab324e1ab23d9cf780427f0ad561b.html#ae0cab324e1ab23d9cf780427f0ad561b">MEDouvrir</a>(fichier,<a name="a10"></a><a class="code" href="a00325_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a1e1c70755b1014521efa67ec9e0eff9b">MED_LECTURE</a>)) &lt; 0){
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ouverture du fichier : &quot;</span>);<a name="a11"></a><a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(fichier);
-    <span class="keywordflow">return</span> -1;
+  <span class="comment">/* open MED file with READ ONLY access mode */</span>
+  fid = <a name="a9"></a><a class="code" href="a01043_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;UsesCase_MEDmesh_6.med&quot;</span>,<a name="a10"></a><a class="code" href="a00332_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>);
+  <span class="keywordflow">if</span> (fid &lt; 0) {
+    <a name="a11"></a><a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : open file in READ ONLY ACCESS mode ...&quot;</span>);
+    <span class="keywordflow">goto</span> ERROR;
   }
-   
-  ret = 0;
-  
-  <span class="comment">/* infos sur le premier maillage */</span>
-  <span class="keywordflow">if</span> (  <a name="a12"></a><a class="code" href="a00351_ae3f79506613f66c077578ff43d3ea4d5.html#ae3f79506613f66c077578ff43d3ea4d5">MEDmaaInfo</a>(fid,1,maa,&amp;mdim,&amp;type,desc) &lt; 0 ) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des informations sur le maillage : &quot;</span>);
-    <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa);<a name="a13"></a><a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(mdim);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(type);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(desc);
-    <span class="keywordflow">return</span> -1;
-  }
-  
-  printf(<span class="stringliteral">&quot;Maillage de nom |%s| et de dimension %d \n&quot;</span>,maa,mdim);
 
-  <span class="comment">/* combien de champs dans le fichier */</span>
-  <span class="keywordflow">if</span> ((ncha = <a name="a14"></a><a class="code" href="a00351_ad8bd0d14dd643c9d2bd90fc0636a860b.html#ad8bd0d14dd643c9d2bd90fc0636a860b">MEDnChamp</a>(fid,0)) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Impossible de lire le nombre de champs : &quot;</span>);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(ncha);
-    <span class="keywordflow">return</span> ncha;
+
+  <span class="comment">/* read how many mesh in the file */</span>
+  <span class="keywordflow">if</span> ((nmesh = <a name="a12"></a><a class="code" href="a01049_ga28ebd8a34278e9f6c526bc0ebad83399.html#ga28ebd8a34278e9f6c526bc0ebad83399" title="Cette routine permet de lire le nombre de maillages dans un fichier.">MEDnMesh</a>(fid)) &lt; 0) {
+    <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read how many mesh ...&quot;</span>);
+    <span class="keywordflow">goto</span> ERROR;
   }
-  
-  printf(<span class="stringliteral">&quot;Nombre de champs : %d \n&quot;</span>,ncha);
-  
-  <span class="comment">/* lecture de tous les champs  */</span>
-  <span class="keywordflow">for</span> (i =0;i&lt;ncha;i++) {
-    lret = 0;
-    printf(<span class="stringliteral">&quot;\nChamp numero : %d \n&quot;</span>,i+1);
-    
-    <span class="comment">/* Lecture du nombre de composantes */</span>
-    <span class="keywordflow">if</span> ((ncomp = <a class="code" href="a00351_ad8bd0d14dd643c9d2bd90fc0636a860b.html#ad8bd0d14dd643c9d2bd90fc0636a860b">MEDnChamp</a>(fid,i+1)) &lt; 0) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de composantes : &quot;</span>); <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(ncomp); 
-      ret = -1; <span class="keywordflow">continue</span>;
+
+  <span class="keywordflow">for</span> (i=0;i&lt;nmesh;i++) {
+
+    <span class="comment">/* read computation space dimension */</span>
+    <span class="keywordflow">if</span> ((spacedim = <a name="a13"></a><a class="code" href="a01049_gad36ab4651405ed8542fb2a63e2fc44da.html#gad36ab4651405ed8542fb2a63e2fc44da" title="Cette routine permet de lire dans un maillage le nombre d&amp;#39;axes du repère des...">MEDmeshnAxis</a>(fid, i+1)) &lt; 0) {
+      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read computation space dimension ...&quot;</span>);
+      <span class="keywordflow">goto</span> ERROR;
     }
     
-    <span class="comment">/* Lecture du type du champ, des noms des composantes et du nom de l&apos;unite*/</span>
-    comp = (<span class="keywordtype">char</span>*) malloc(ncomp*<a name="a15"></a><a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1);
-    <a name="a16"></a><a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(comp == NULL,NULL,NULL);
-    unit = (<span class="keywordtype">char</span>*) malloc(ncomp*<a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1);
-    <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(unit == NULL,NULL,NULL);
-      
-    <span class="keywordflow">if</span> ( <a name="a17"></a><a class="code" href="a00351_a8fddce1c596328c756244ed714340e10.html#a8fddce1c596328c756244ed714340e10">MEDchampInfo</a>(fid,i+1,nomcha,&amp;typcha,comp,unit,ncomp) &lt; 0 ) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la demande d&apos;information sur les champs : &quot;</span>); 
-      <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(i+1);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nomcha);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(typcha);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(comp);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(unit);
-      <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(ncomp);
-      ret = -1; <span class="keywordflow">continue</span>;
+    <span class="comment">/* memory allocation */</span>
+    <span class="keywordflow">if</span> ((axisname  = (<span class="keywordtype">char</span>*) malloc(<a class="code" href="a00332_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*spacedim+1)) == NULL) {
+      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
+      <span class="keywordflow">goto</span> ERROR;
     }
+    <span class="keywordflow">if</span> ((unitname  = (<span class="keywordtype">char</span>*) malloc(<a class="code" href="a00332_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*spacedim+1)) == NULL) {
+      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
+      <span class="keywordflow">goto</span> ERROR;
+    }
+
+    <span class="comment">/* read mesh informations : meshname, mesh dimension, mesh type ... */</span>
+    <span class="keywordflow">if</span> (<a name="a14"></a><a class="code" href="a01049_ga71e0d79fbb40abdc9c20bc5be01441ac.html#ga71e0d79fbb40abdc9c20bc5be01441ac" title="Cette routine permet de lire les informations relatives à un maillage dans un fichier...">MEDmeshInfo</a>(fid, i+1, meshname, &amp;spacedim, &amp;meshdim, &amp;meshtype, meshdescription, 
+                    dtunit, &amp;sortingtype, &amp;nstep,  
+                    &amp;axistype, axisname, unitname) &lt; 0) {
+      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : mesh info ...&quot;</span>)
+        free(axisname);
+      free(unitname);
+      <span class="keywordflow">goto</span> ERROR;
+    }
+    free(axisname);
+    free(unitname);
+
+
+    <span class="comment">/* read how many nodes in the mesh */</span>
+    <span class="keywordflow">if</span> ((nnodes = <a name="a15"></a><a class="code" href="a01049_ga45758103360dacf7b8a6c53ebfa4d7e5.html#ga45758103360dacf7b8a6c53ebfa4d7e5" title="Cette routine permet de lire le nombre d&amp;#39;entités dans un maillage pour une séquence...">MEDmeshnEntity</a>(fid, meshname, <a name="a16"></a><a class="code" href="a00332_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a name="a17"></a><a class="code" href="a00332_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a name="a18"></a><a class="code" href="a00332_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>, <a name="a19"></a><a class="code" href="a00332_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>,
+                                 <a name="a20"></a><a class="code" href="a00332_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bad78949eab3c743083dfbf687c92bbdcb">MED_COORDINATE</a>, <a name="a21"></a><a class="code" href="a00332_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a2b1e772016688b78b808e96a44d1ee02">MED_NO_CMODE</a>,&amp;coordinatechangement,
+                                 &amp;geotransformation)) &lt; 0) {
+      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : number of nodes ...&quot;</span>);
+      <span class="keywordflow">goto</span> ERROR;
+    }
+  
+    <span class="comment">/* read mesh nodes coordinates */</span>
+    <span class="keywordflow">if</span> ((coordinates = (<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00331_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*nnodes*spacedim)) == NULL) {
+      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
+      <span class="keywordflow">goto</span> ERROR;
+    }
+    
+    <span class="keywordflow">if</span> (<a name="a22"></a><a class="code" href="a01049_ga392a4bd4e6d340020755de7353f8a528.html#ga392a4bd4e6d340020755de7353f8a528" title="Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds...">MEDmeshNodeCoordinateRd</a>(fid, meshname, <a class="code" href="a00332_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00332_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a name="a23"></a><a class="code" href="a00331_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,
+                                coordinates) &lt; 0) {
+      <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : nodes coordinates ...&quot;</span>);
+      free(coordinates);
+      <span class="keywordflow">goto</span> ERROR;
+    }
+    
+
+    <span class="comment">/* read all MED geometry cell types */</span>
+    <span class="keywordflow">for</span> (it=1; it&lt;=<a name="a24"></a><a class="code" href="a00332_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a>; it++) {   
+
+      geotype = geotypes[it];   
+
+      <span class="keywordflow">if</span> ((ngeo = <a class="code" href="a01049_ga45758103360dacf7b8a6c53ebfa4d7e5.html#ga45758103360dacf7b8a6c53ebfa4d7e5" title="Cette routine permet de lire le nombre d&amp;#39;entités dans un maillage pour une séquence...">MEDmeshnEntity</a>(fid, meshname, <a class="code" href="a00332_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00332_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a name="a25"></a><a class="code" href="a00332_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,geotype,
+                                 <a name="a26"></a><a class="code" href="a00332_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bac845229e0179819897411d7cb9186824">MED_CONNECTIVITY</a>, <a name="a27"></a><a class="code" href="a00332_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a>, &amp;coordinatechangement,
+                                 &amp;geotransformation)) &lt; 0) {
+        <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : number of cell ...&quot;</span>);
+        <a name="a28"></a><a class="code" href="a00360_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(geotype);
+        <span class="keywordflow">goto</span> ERROR;
+      }
+    
+      <span class="keywordflow">if</span> (ngeo) {
+        <span class="comment">/* read cells connectivity in the mesh */</span>
+        <span class="keywordflow">if</span> ((connectivity = (<a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00331_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*ngeo*(geotype%100))) == NULL) {
+          <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : memory allocation ...&quot;</span>);
+          <span class="keywordflow">goto</span> ERROR;
+        }
+        
+        <span class="keywordflow">if</span> (<a name="a29"></a><a class="code" href="a01049_ga014f716ad13c72466b4aa94237876bf5.html#ga014f716ad13c72466b4aa94237876bf5" title="Cette routine permet de lire dans un maillage le tableau des connectivités pour...">MEDmeshElementConnectivityRd</a>(fid, meshname, <a class="code" href="a00332_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00332_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a class="code" href="a00332_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,
+                                         geotype, <a class="code" href="a00332_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a>, <a class="code" href="a00331_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, connectivity) &lt; 0) {
+          <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : cellconnectivity ...&quot;</span>);
+          <a class="code" href="a00360_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(geotype);
+          free(connectivity);
+          <span class="keywordflow">goto</span> ERROR;
+        }
+
+        <span class="comment">/* memory deallocation */</span>
+        free(connectivity);
+        connectivity = NULL;
+      }
+    }
+    
+
+    <span class="comment">/* read nodes coordinates changements step by step */</span>
+    <span class="keywordflow">for</span> (it=1;it&lt;nstep;it++) {
       
-    printf(<span class="stringliteral">&quot;Nom du champ : |%s| de type %d\n&quot;</span>,nomcha,typcha);
-    printf(<span class="stringliteral">&quot;Nom des composantes : |%s|\n&quot;</span>,comp);
-    printf(<span class="stringliteral">&quot;Unites des composantes : |%s| \n&quot;</span>,unit);
-    
-    free(comp);
-    free(unit);
-    
+      <span class="keywordflow">if</span> (<a name="a30"></a><a class="code" href="a01049_ga3faa1e7f284f59b74778ad5db9c00c95.html#ga3faa1e7f284f59b74778ad5db9c00c95" title="Cette routine permet de lire les informations relatives à une séquence de calcul...">MEDmeshComputationStepInfo</a>(fid, meshname, it+1, 
+                                     &amp;numdt, &amp;numit, &amp;dt) &lt; 0) {
+        <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : Computing step info ...&quot;</span>);
+        <a name="a31"></a><a class="code" href="a00360_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(meshname);
+        <span class="keywordflow">goto</span> ERROR;
+      }
       
-    lret = <a class="code" href="a00771_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(fid, nomcha, typcha, ncomp, <a name="a18"></a><a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a>, <a name="a19"></a><a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a> );
-    
-    <span class="keywordflow">if</span> (lret == 0) lret = <a class="code" href="a00771_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(fid, nomcha, typcha, ncomp, <a name="a20"></a><a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>, <a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a> );
-    <span class="keywordflow">else</span> { <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des champs aux noeuds &quot;</span>); ret = -1; <span class="keywordflow">continue</span>;}
-   
-    <span class="keywordflow">if</span> (lret == 0) lret = <a class="code" href="a00771_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(fid, nomcha, typcha, ncomp, <a name="a21"></a><a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08ab0641799ff99918e8e95edca23114f83">MED_FACE</a>,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>);
-    <span class="keywordflow">else</span> { <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des champs aux mailles &quot;</span>); ret = -1; <span class="keywordflow">continue</span>;}
-   
-    <span class="keywordflow">if</span> (lret == 0) lret = <a class="code" href="a00771_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(fid, nomcha, typcha, ncomp, <a name="a22"></a><a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08ace31cb42b6f0ecacdafc847f04f89cce">MED_ARETE</a>,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>);
-    <span class="keywordflow">else</span> {<a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des champs aux faces &quot;</span>); ret = -1; <span class="keywordflow">continue</span>;}
-    
-    <span class="keywordflow">if</span>  (lret != 0) {<a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des champs aux aretes &quot;</span>); ret = -1;};
+      <span class="comment">/* test changement : for nodes coordinates */</span>
+      <span class="keywordflow">if</span> ((nnodes = <a name="a32"></a><a class="code" href="a01049_ga2b875dddcf5922d6143c72cb1e0924cf.html#ga2b875dddcf5922d6143c72cb1e0924cf" title="Cette routine permet de lire le nombre d&amp;#39;entités dans un maillage pour une séquence...">MEDmeshnEntityWithProfile</a>(fid, meshname, numdt, numit, 
+                                              <a class="code" href="a00332_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>, <a class="code" href="a00332_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>,
+                                              <a class="code" href="a00332_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bad78949eab3c743083dfbf687c92bbdcb">MED_COORDINATE</a>, <a class="code" href="a00332_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a2b1e772016688b78b808e96a44d1ee02">MED_NO_CMODE</a>,
+                                              <a name="a33"></a><a class="code" href="a00332_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8da56cfcdcbbab7ddfc577de288697cd291">MED_GLOBAL_PFLMODE</a>, profilename, &amp;profilesize,
+                                              &amp;coordinatechangement, &amp;geotransformation)) &lt; 0) {
+        <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : number of nodes ...&quot;</span>); 
+        <span class="keywordflow">goto</span> ERROR;
+      }
+      
+      <span class="comment">/* if only coordinates have changed, then read the new coordinates */</span>
+      <span class="comment">/* to verify if there is a matrix transformation =&gt; UsesCase_MEDmesh12. */</span>
+      <span class="keywordflow">if</span> (coordinatechangement &amp;&amp; geotransformation) {
+        <span class="keywordflow">if</span> (<a name="a34"></a><a class="code" href="a01049_ga069faade0b33a1d245a20160e7f33ce5.html#ga069faade0b33a1d245a20160e7f33ce5" title="Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds...">MEDmeshNodeCoordinateWithProfileRd</a>(fid, meshname, numdt, numit, 
+                                               <a class="code" href="a00332_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8da56cfcdcbbab7ddfc577de288697cd291">MED_GLOBAL_PFLMODE</a>,profilename,
+                                               <a class="code" href="a00331_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,<a name="a35"></a><a class="code" href="a00332_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,
+                                               coordinates) &lt; 0) {
+          <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : nodes coordinates ...&quot;</span>);
+          free(coordinates);
+          <span class="keywordflow">goto</span> ERROR;
+        }
+      }
+      
+    }
+  }
+
+  free(coordinates);
+
+  ret=0;
+ ERROR:
+
+  <span class="comment">/* close MED file */</span>
+  <span class="keywordflow">if</span> (<a name="a36"></a><a class="code" href="a01043_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid) &lt; 0) {
+    <a class="code" href="a00360_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : close file&quot;</span>);             
+    ret=-1; 
   } 
-  
 
-  <span class="comment">/* Interrogation des profils */</span>
-  npro = <a name="a23"></a><a class="code" href="a00351_a4c4e43f1a93cfb3fac0575132e1cda43.html#a4c4e43f1a93cfb3fac0575132e1cda43">MEDnProfil</a>(fid);
-  
-  printf(<span class="stringliteral">&quot;\nNombre de profils stockes : %i\n\n&quot;</span>,npro);
-  <span class="keywordflow">for</span> (i=1 ; i &lt;= npro ; i++ ) {
-    <span class="keywordflow">if</span> ( <a name="a24"></a><a class="code" href="a00351_ad8d8ce8897288d666e6e6518ab74186b.html#ad8d8ce8897288d666e6e6518ab74186b">MEDprofilInfo</a>(fid, i, pflname, &amp;nval) &lt; 0)  {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la demande d&apos;information sur le profil n° : &quot;</span>); <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(i);
-      ret = -1;<span class="keywordflow">continue</span>;
-    }
-    printf(<span class="stringliteral">&quot;\t- Profil n°%i de nom |%s| et de taille %i\n&quot;</span>,i,pflname,nval);
-    pflval = (<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>)*nval);
-    <span class="keywordflow">if</span> ( <a name="a25"></a><a class="code" href="a00351_aba95bfbc3669bb30fc08e0ab553c3715.html#aba95bfbc3669bb30fc08e0ab553c3715">MEDprofilLire</a>(fid, pflval, pflname) &lt; 0) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des valeurs du profil : &quot;</span>); 
-      <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(pflname);
-      ret = -1;
-    } <span class="keywordflow">else</span> {
-      printf(<span class="stringliteral">&quot;\t&quot;</span>);
-      <span class="keywordflow">for</span> (j=0;j&lt;nval;j++) printf(<span class="stringliteral">&quot; %i &quot;</span>,*(pflval+j));
-      printf(<span class="stringliteral">&quot;\n\n&quot;</span>);
-    }
-    free(pflval);
-  }
-  
-  <span class="comment">/* Interrogation des liens */</span>
-  nln = <a name="a26"></a><a class="code" href="a00351_ac3cddc53a48826220f8dd8cdd8adf297.html#ac3cddc53a48826220f8dd8cdd8adf297">MEDnLien</a>(fid);
-  
-  printf(<span class="stringliteral">&quot;\nNombre de liens stockes : %i\n\n&quot;</span>,nln);
-  <span class="keywordflow">for</span> (i=1 ; i &lt;= nln ; i++ ) {
-    <span class="keywordflow">if</span> ( <a name="a27"></a><a class="code" href="a00351_a2551bceabd6441d9ead72fbe7456cd24.html#a2551bceabd6441d9ead72fbe7456cd24">MEDlienInfo</a>(fid, i, nomlien, &amp;nval) &lt; 0)  {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la demande d&apos;information sur le lien n° : &quot;</span>); <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(i);
-      ret = -1;<span class="keywordflow">continue</span>;
-    }
-    printf(<span class="stringliteral">&quot;\t- Lien n°%i de nom |%s| et de taille %i\n&quot;</span>,i,nomlien,nval);
-
-    lien = malloc((nval+1)*<span class="keyword">sizeof</span>(<span class="keywordtype">char</span>));
-    <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(lien == NULL,NULL,NULL);
-
-    <span class="keywordflow">if</span> ( <a name="a28"></a><a class="code" href="a00351_a96e18875a998d79ea8a20608049dd56d.html#a96e18875a998d79ea8a20608049dd56d">MEDlienLire</a>(fid, lien, nomlien) &lt; 0 )  {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du lien : &quot;</span>); 
-      <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nomlien);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(lien);
-      ret = -1; 
-    } <span class="keywordflow">else</span>
-      printf(<span class="stringliteral">&quot;\t\t|%s|\n\n&quot;</span>,lien);
-    free(lien);
-  }
-  
-  <span class="comment">/* Interrogation des localisations des points de GAUSS */</span>
-  nloc = <a name="a29"></a><a class="code" href="a00351_a9f65a36001d5954768439bbac7786edc.html#a9f65a36001d5954768439bbac7786edc">MEDnGauss</a>(fid);
-  
-  printf(<span class="stringliteral">&quot;\nNombre de localisations stockees : %i\n\n&quot;</span>,nloc);
-  <span class="keywordflow">for</span> (i=1 ; i &lt;= nloc ; i++ ) {
-    <span class="keywordflow">if</span> ( <a name="a30"></a><a class="code" href="a00351_a7aa74e3ec9788eaa53f236223501f10c.html#a7aa74e3ec9788eaa53f236223501f10c">MEDgaussInfo</a>(fid, i, locname, &amp;type_geo, &amp;ngauss) &lt; 0)  {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la demande d&apos;information sur la localisation n° : &quot;</span>); <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(i);
-      ret = -1;<span class="keywordflow">continue</span>;
-    }
-    printf(<span class="stringliteral">&quot;\t- Loc. n°%i de nom |%s| et nbr. de pts de GAUSS %i\n&quot;</span>,i,locname,ngauss);
-    t1 = (type_geo%100)*(type_geo/100);
-    t2 = ngauss*(type_geo/100);
-    t3 = ngauss;
-    refcoo = (<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*t1 );
-    gscoo  = (<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*t2 );
-    wg     = (<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*t3 );
-    
-    <span class="keywordflow">if</span> ( <a name="a31"></a><a class="code" href="a00351_a3769ce3acdad81b6a2e9b56790d39e85.html#a3769ce3acdad81b6a2e9b56790d39e85">MEDgaussLire</a>(fid, refcoo, gscoo, wg, <a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>, locname ) &lt; 0) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des valeurs de la localisation : &quot;</span>); 
-      <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(locname);
-      ret = -1;
-    } <span class="keywordflow">else</span> {
-      printf(<span class="stringliteral">&quot;\t  Coordonnees de l&apos;element de reference de type %i :\n\t\t&quot;</span>,type_geo);
-      <span class="keywordflow">for</span> (j=0;j&lt;t1;j++) printf(<span class="stringliteral">&quot; %f &quot;</span>,*(refcoo+j));
-      printf(<span class="stringliteral">&quot;\n&quot;</span>);
-      printf(<span class="stringliteral">&quot;\t  Localisation des points de GAUSS : \n\t\t&quot;</span>);
-      <span class="keywordflow">for</span> (j=0;j&lt;t2;j++) printf(<span class="stringliteral">&quot; %f &quot;</span>,*(gscoo+j)); 
-      printf(<span class="stringliteral">&quot;\n&quot;</span>);
-      printf(<span class="stringliteral">&quot;\t  Poids associes aux points de GAUSS :\n\t\t&quot;</span>);
-      <span class="keywordflow">for</span> (j=0;j&lt;t3;j++) printf(<span class="stringliteral">&quot; %f &quot;</span>,*(wg+j));    
-      printf(<span class="stringliteral">&quot;\n\n&quot;</span>);
-    }
-    free(refcoo);
-    free(gscoo);
-    free(wg);
-  }
-
-
-  <span class="comment">/* fermeture du fichier */</span>
-  <span class="keywordflow">if</span> ( <a name="a32"></a><a class="code" href="a00351_ac4f893f1942397b74f4fb57f5ff99ca6.html#ac4f893f1942397b74f4fb57f5ff99ca6">MEDfermer</a>(fid) &lt; 0) <span class="keywordflow">return</span> -1;
-  
-  <span class="keywordflow">return</span> ret;
-}
-        
-<a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00771_a04f094649b2e322a80036f52a4e866a1.html#a04f094649b2e322a80036f52a4e866a1">getFieldsOn</a>(<a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> * nomcha, <a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27">med_type_champ</a> typcha, <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ncomp,
-                    <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> entite, <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6a">med_mode_switch</a> stockage) {
-              
-  <span class="keywordtype">int</span> j,k,l,m,n,nb_geo;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nbpdtnor=0,pflsize,*pflval,ngauss=0,*vale=NULL,nval;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt=0,numo=0,lnsize,nbrefmaa;
-  <a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *valr=NULL,dt=0.0;
-  <a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret=0;
-  <a class="code" href="a00325_a48edc2e2691fff06637b6206deff390f.html#a48edc2e2691fff06637b6206deff390f">med_booleen</a> local;
-  <span class="keywordtype">char</span> pflname [<a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> locname [<a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> * lien = NULL;
-  <span class="keywordtype">char</span> maa_ass [<a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> dt_unit [<a class="code" href="a00325_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-
-
-  <a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> * type_geo;
-  <a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> typ_noeud[1] = { <a name="a33"></a><a class="code" href="a00326_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a> };
-  <a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> <a name="a34"></a><a class="code" href="a00323_a23177e52deed15ecdc7cd7642dbc7ba6.html#a23177e52deed15ecdc7cd7642dbc7ba6">typmai</a>[<a name="a35"></a><a class="code" href="a00325_a8add57f7491ab37c07fca17b1b81ed93.html#a8add57f7491ab37c07fca17b1b81ed93">MED_NBR_GEOMETRIE_MAILLE</a>+2] = {<a name="a36"></a><a class="code" href="a00326_aae1e86a4a1fce025bdadecb5e3e4a705.html#aae1e86a4a1fce025bdadecb5e3e4a705">MED_POINT1</a>, <a name="a37"></a><a class="code" href="a00326_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>, <a name="a38"></a><a class="code" href="a00326_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>, <a name="a39"></a><a class="code" href="a00326_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
-                                                              <a name="a40"></a><a class="code" href="a00326_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>, <a name="a41"></a><a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,<a name="a42"></a><a class="code" href="a00326_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>, <a name="a43"></a><a class="code" href="a00326_a8924ab0dac0ab1a0c090e0d7fe842a8f.html#a8924ab0dac0ab1a0c090e0d7fe842a8f">MED_TETRA4</a>,
-                                                              <a name="a44"></a><a class="code" href="a00326_afce5ab3f1962b80e2f9791b98d82bf9e.html#afce5ab3f1962b80e2f9791b98d82bf9e">MED_PYRA5</a>, <a name="a45"></a><a class="code" href="a00326_ab7d645843b7016f7f36cb4c5af870683.html#ab7d645843b7016f7f36cb4c5af870683">MED_PENTA6</a>, <a name="a46"></a><a class="code" href="a00326_ab17f50e219313c79659dabf1fe160dca.html#ab17f50e219313c79659dabf1fe160dca">MED_HEXA8</a>, <a name="a47"></a><a class="code" href="a00326_a75d946428ccdd04653de5eae5ecdcd9a.html#a75d946428ccdd04653de5eae5ecdcd9a">MED_TETRA10</a>, 
-                                                              <a name="a48"></a><a class="code" href="a00326_ad210e6eb7da4ae0d169813c2979ed640.html#ad210e6eb7da4ae0d169813c2979ed640">MED_PYRA13</a>, <a name="a49"></a><a class="code" href="a00326_a775f9f630433766a8ee409075adce171.html#a775f9f630433766a8ee409075adce171">MED_PENTA15</a>, <a name="a50"></a><a class="code" href="a00326_ace855a144ec03695afcaa291b7fc9c3b.html#ace855a144ec03695afcaa291b7fc9c3b">MED_HEXA20</a>, 
-                                                              <a name="a51"></a><a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9a0a59b78b1b3a39aa0ec344fbfe060d3d">MED_POLYGONE</a>, <a name="a52"></a><a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9a8523e1613aa2f6e61c8b87bd2653982e">MED_POLYEDRE</a>};
-  <a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> <a name="a53"></a><a class="code" href="a00323_a4447d14196935d212b710dc4107d24fc.html#a4447d14196935d212b710dc4107d24fc">typfac</a>[<a name="a54"></a><a class="code" href="a00325_aa2235671226a8b72bcb7beefa5615f53.html#aa2235671226a8b72bcb7beefa5615f53">MED_NBR_GEOMETRIE_FACE</a>+1] = {<a class="code" href="a00326_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
-                                                            <a class="code" href="a00326_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,<a class="code" href="a00326_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,
-                                                            <a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9a0a59b78b1b3a39aa0ec344fbfe060d3d">MED_POLYGONE</a>};
-  <a class="code" href="a00325_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> <a name="a55"></a><a class="code" href="a00323_a53ebfab5f817eb092b89fc5883d08906.html#a53ebfab5f817eb092b89fc5883d08906">typare</a>[<a name="a56"></a><a class="code" href="a00325_ae3e9addb935923b7fefe16e91cadc8b0.html#ae3e9addb935923b7fefe16e91cadc8b0">MED_NBR_GEOMETRIE_ARETE</a>] = {<a class="code" href="a00326_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,<a class="code" href="a00326_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>};  
-  
-  <span class="keywordtype">char</span> ** AFF; 
-
-  <span class="keywordflow">switch</span> (entite) {
-  <span class="keywordflow">case</span> <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a> : 
-    type_geo = typ_noeud;
-    nb_geo   = 1;
-    AFF      = <a name="a57"></a><a class="code" href="a00365_a69cd9d268e3435284ae69fe041927c5b.html#a69cd9d268e3435284ae69fe041927c5b">MED_GEOMETRIE_NOEUD_AFF</a>;
-    <span class="keywordflow">break</span>;
-  <span class="keywordflow">case</span>  <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a> : 
-    type_geo = typmai;
-    nb_geo   = <a class="code" href="a00325_a8add57f7491ab37c07fca17b1b81ed93.html#a8add57f7491ab37c07fca17b1b81ed93">MED_NBR_GEOMETRIE_MAILLE</a>+2;
-    AFF      =  <a name="a58"></a><a class="code" href="a00365_a03796453fad9587e4d204c180978ecc3.html#a03796453fad9587e4d204c180978ecc3">MED_GEOMETRIE_MAILLE_AFF</a>;
-    <span class="keywordflow">break</span>;
-  <span class="keywordflow">case</span>  <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08ab0641799ff99918e8e95edca23114f83">MED_FACE</a> : 
-    type_geo = typfac;
-    nb_geo   = <a class="code" href="a00325_aa2235671226a8b72bcb7beefa5615f53.html#aa2235671226a8b72bcb7beefa5615f53">MED_NBR_GEOMETRIE_FACE</a>+1;
-    AFF      =  <a name="a59"></a><a class="code" href="a00365_a19935cce59617e6eb3fa1c3b54d28c95.html#a19935cce59617e6eb3fa1c3b54d28c95">MED_GEOMETRIE_FACE_AFF</a>;
-    <span class="keywordflow">break</span>;
-  <span class="keywordflow">case</span>  <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08ace31cb42b6f0ecacdafc847f04f89cce">MED_ARETE</a> : 
-    type_geo = typare;
-    nb_geo   = <a class="code" href="a00325_ae3e9addb935923b7fefe16e91cadc8b0.html#ae3e9addb935923b7fefe16e91cadc8b0">MED_NBR_GEOMETRIE_ARETE</a>;
-    AFF      =  <a name="a60"></a><a class="code" href="a00365_a992d6b4f4cccd42db909ee8127154d08.html#a992d6b4f4cccd42db909ee8127154d08">MED_GEOMETRIE_ARETE_AFF</a>;
-   <span class="keywordflow">break</span>;
-  }
-        
-      
-  <span class="keywordflow">for</span> (k=0;k&lt;nb_geo;k++) {
-    
-    <span class="comment">/* Combien de (PDT,NOR) a lire */</span>
-    nbpdtnor = <a name="a61"></a><a class="code" href="a00351_a179806a8b0d2835762dd425e4d7e3ddd.html#a179806a8b0d2835762dd425e4d7e3ddd">MEDnPasdetemps</a>(fid,nomcha,entite,type_geo[k]); 
-    <span class="keywordflow">if</span> (nbpdtnor &lt; 1 ) <span class="keywordflow">continue</span>;
-
-    <span class="keywordflow">for</span> (j=0;j&lt;nbpdtnor;j++) {
-                
-      <span class="keywordflow">if</span> ( <a name="a62"></a><a class="code" href="a00351_ac2a12553d33b75cd20135b4afe7aca5b.html#ac2a12553d33b75cd20135b4afe7aca5b">MEDpasdetempsInfo</a>(fid,nomcha,entite,type_geo[k],
-                             j+1, &amp;ngauss, &amp;numdt, &amp;numo, dt_unit,
-                             &amp;dt, maa_ass, &amp;local, &amp;nbrefmaa) &lt;0) {
-        <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la demande d&apos;information sur (pdt,nor) : &quot;</span>); 
-        <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt); <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numo);
-        ret = -1; <span class="keywordflow">continue</span>;
-      };
-      
-      printf(<span class="stringliteral">&quot;\n  +Pas de Temps n.%i (%f) [%s], n. d&apos;ordre %i, avec %i pts de gauss sur le maillage par defaut.\n&quot;</span>,numdt,dt,dt_unit,numo,ngauss);
-      
-      printf(<span class="stringliteral">&quot;\tLe maillage par defaut est : |%s|, sur un total de : %i maillages associes\n&quot;</span>,
-             maa_ass, nbrefmaa);
-
-      <span class="comment">/* Le maillage reference est-il porte par un autre fichier */</span>
-      <span class="keywordflow">if</span> ( !local ) {
-        
-        <span class="keywordflow">if</span> ( (lnsize=<a name="a63"></a><a class="code" href="a00351_a34e3e5a968b121e3f920eb1f07a11fef.html#a34e3e5a968b121e3f920eb1f07a11fef">MEDnValLien</a>(fid,maa_ass) ) &lt; 0 )  {
-          <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture de la taille du lien : &quot;</span>); 
-          <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa_ass);
-          ret = -1;
-        } <span class="keywordflow">else</span> {
-
-          lien = malloc(lnsize*<span class="keyword">sizeof</span>(<span class="keywordtype">char</span>));
-          <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(lien == NULL,NULL,NULL);
-
-          <span class="keywordflow">if</span> ( <a class="code" href="a00351_a96e18875a998d79ea8a20608049dd56d.html#a96e18875a998d79ea8a20608049dd56d">MEDlienLire</a>(fid, lien, maa_ass) &lt; 0 )  {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du lien : &quot;</span>); 
-            <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa_ass);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(lien);
-            ret = -1; 
-          } <span class="keywordflow">else</span> {
-            printf(<span class="stringliteral">&quot;\tLe maillage |%s| est porte par un fichier distant |%s|\n&quot;</span>,maa_ass,lien);
-          }
-          free(lien);
-        }
-      }
-
-      <span class="comment">/* Combien de maillages lies aux (nomcha,ent,geo,numdt,numo)  */</span>
-      <span class="comment">/* Notons que cette information est egalement disponible a partir de MEDpasdetempsInfo */</span>
-      <span class="keywordflow">if</span> ( (nbrefmaa = <a name="a64"></a><a class="code" href="a00351_a1e608f24ebfeebf484a678d655c4fe36.html#a1e608f24ebfeebf484a678d655c4fe36">MEDnChampRef</a>(fid,nomcha,entite,type_geo[k],numdt,numo) ) &lt; 0 ) {
-        <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la demande du nombre de maillages references par le champ : &quot;</span>); 
-        <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nomcha); <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt); <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numo);
-        ret = -1; <span class="keywordflow">continue</span>;
-      };
-
-      <span class="keywordflow">for</span> (l=0;l&lt;nbrefmaa;l++) {
-        
-        <span class="keywordflow">if</span> ( <a name="a65"></a><a class="code" href="a00351_a74c01d48fd1bfd3699e4c92af1a4c99b.html#a74c01d48fd1bfd3699e4c92af1a4c99b">MEDchampRefInfo</a>(fid,nomcha,entite,type_geo[k],
-                             l+1,numdt, numo, maa_ass, &amp;local, &amp;ngauss) &lt;0 ) {
-          <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la demande d&apos;information sur le maillage utilise par le champ n° : &quot;</span>); 
-          <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nomcha);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(entite);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(type_geo[k]);
-          <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(l+1);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt); <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numo);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa_ass); 
-          ret = -1; <span class="keywordflow">continue</span>;
-        };                
-                  
-        <span class="comment">/* Prend en compte le nbre de pt de gauss automatiquement */</span>
-        <span class="keywordflow">if</span> ((nval = <a name="a66"></a><a class="code" href="a00351_a546f01658aae7a8f85e5c89ef10d1676.html#a546f01658aae7a8f85e5c89ef10d1676">MEDnVal</a>(fid,nomcha,entite,type_geo[k],numdt,numo,maa_ass,<a name="a67"></a><a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>)) &lt;= 0)   {
-          <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de valeurs du champ : &quot;</span>); 
-          <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nomcha);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(entite);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(type_geo[k]);
-          <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numo);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa_ass);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>);
-          ret = -1; <span class="keywordflow">continue</span>;
-        };      
-          
-          
-        printf(<span class="stringliteral">&quot;\t- Il y a %d valeurs en mode %i. Chaque entite %s\</span>
-<span class="stringliteral"> de type geometrique %s associes au maillage |%s| a %i pts de gauss \n&quot;</span>,
-               nval,<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,<a name="a68"></a><a class="code" href="a00365_a5e49cd4b7934dfbdff422abf7c43ccd2.html#a5e49cd4b7934dfbdff422abf7c43ccd2">MED_ENTITE_MAILLAGE_AFF</a>[(<span class="keywordtype">int</span>)entite],AFF[k],maa_ass,ngauss);                    
-        
-        <span class="comment">/* Le maillage reference est-il porte par un autre fichier */</span>
-        <span class="keywordflow">if</span> ( !local ) {
-        
-          <span class="keywordflow">if</span> ( (lnsize=<a class="code" href="a00351_a34e3e5a968b121e3f920eb1f07a11fef.html#a34e3e5a968b121e3f920eb1f07a11fef">MEDnValLien</a>(fid,maa_ass) ) &lt; 0 )  {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture de la taille du lien : &quot;</span>); 
-            <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa_ass);
-            ret = -1;
-          } <span class="keywordflow">else</span> {
-            
-            lien = malloc(lnsize*<span class="keyword">sizeof</span>(<span class="keywordtype">char</span>));
-            <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(lien == NULL,NULL,NULL);
-            
-            <span class="keywordflow">if</span> ( <a class="code" href="a00351_a96e18875a998d79ea8a20608049dd56d.html#a96e18875a998d79ea8a20608049dd56d">MEDlienLire</a>(fid, lien, maa_ass) &lt; 0 )  {
-              <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du lien : &quot;</span>); 
-              <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa_ass);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(lien);
-              ret = -1; 
-            } <span class="keywordflow">else</span> {
-              printf(<span class="stringliteral">&quot;\tLe maillage |%s| est porte par un fichier distant |%s|\n&quot;</span>,maa_ass,lien);
-            }
-            free(lien);
-          }
-        }
-        
-        <span class="comment">/*Lecture des valeurs du champ */</span>
-        <span class="keywordflow">if</span> (typcha == <a name="a69"></a><a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>) {
-          
-          valr = (<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) calloc(ncomp*nval,<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>));
-          <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(valr == NULL,NULL,NULL);
-          <span class="keywordflow">if</span> ( <a name="a70"></a><a class="code" href="a00351_a784d36c48d5878853f7277e44f558287.html#a784d36c48d5878853f7277e44f558287">MEDchampLire</a>(fid,maa_ass,nomcha,(<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*)valr,stockage,<a name="a71"></a><a class="code" href="a00325_a35be9cde013c9b7c347dfd0e821a1bcb.html#a35be9cde013c9b7c347dfd0e821a1bcb">MED_ALL</a>,locname,
-                            pflname,<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,entite,type_geo[k],numdt,numo) &lt; 0 ) {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de valeurs du champ : &quot;</span>); 
-            <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nomcha);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(entite);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(type_geo[k]);
-            <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numo);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa_ass);
-            ret = -1;
-          };              
-
-        } <span class="keywordflow">else</span> {
-          
-          vale = (<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*) calloc(ncomp*nval,<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>));
-          <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(vale == NULL,NULL,NULL);
-          <span class="keywordflow">if</span> ( <a class="code" href="a00351_a784d36c48d5878853f7277e44f558287.html#a784d36c48d5878853f7277e44f558287">MEDchampLire</a>(fid,maa_ass,nomcha,(<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*)vale,stockage,<a class="code" href="a00325_a35be9cde013c9b7c347dfd0e821a1bcb.html#a35be9cde013c9b7c347dfd0e821a1bcb">MED_ALL</a>,locname,
-                            pflname,<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,entite,type_geo[k],numdt,numo) &lt; 0 ) {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des valeurs du champ : &quot;</span>); 
-            <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nomcha);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(entite);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(type_geo[k]);
-            <a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt);<a class="code" href="a00353_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numo);<a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa_ass);
-            ret = -1;
-          };    
-          
-        }
-
-        <span class="keywordflow">if</span> ( ngauss &gt; 1 )
-          printf(<span class="stringliteral">&quot;\t- Modèle de localisation des points de Gauss de nom |%s|\n&quot;</span>,locname);
-
-      <span class="keywordflow">switch</span> (stockage) {
-      
-      <span class="keywordflow">case</span> <a name="a72"></a><a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a> : 
-        printf(<span class="stringliteral">&quot;\t- Valeurs :\n\t&quot;</span>);
-        <span class="keywordflow">for</span> (m=0;m&lt;nval/ngauss;m++) {
-          printf(<span class="stringliteral">&quot;|&quot;</span>);
-          <span class="keywordflow">for</span> (n=0;n&lt;ngauss*ncomp;n++)     
-            <span class="keywordflow">if</span> (typcha == <a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>) 
-              printf(<span class="stringliteral">&quot; %f &quot;</span>,*(valr+(m*ngauss*ncomp)+n));
-            <span class="keywordflow">else</span>
-              printf(<span class="stringliteral">&quot; %d &quot;</span>,*(vale+(m*ngauss*ncomp)+n));
-
-        }
-        <span class="keywordflow">break</span>;
-        
-        <span class="comment">/*Affichage en fonction du profil à traiter*/</span>
-      <span class="keywordflow">case</span> <a name="a73"></a><a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa5c7f85d1c271fe5dbaf9e9f1d3211fea">MED_NO_INTERLACE</a> :
-        printf(<span class="stringliteral">&quot;\t- Valeurs :\n\t&quot;</span>);
-        <span class="keywordflow">for</span> (m=0;m&lt;ncomp;m++) {
-          printf(<span class="stringliteral">&quot;|&quot;</span>);
-          <span class="keywordflow">for</span> (n=0;n&lt;nval;n++) 
-            <span class="keywordflow">if</span> (typcha == <a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>) 
-              printf(<span class="stringliteral">&quot; %f &quot;</span>,*(valr+(m*nval)+n));
-            <span class="keywordflow">else</span>
-              printf(<span class="stringliteral">&quot; %d &quot;</span>,*(vale+(m*nval)+n));
-        }
-        <span class="keywordflow">break</span>;
-      }
-      
-      printf(<span class="stringliteral">&quot;|\n&quot;</span>);  
-      <span class="keywordflow">if</span> (typcha == <a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>) {
-        <span class="keywordflow">if</span> ( valr ) {free(valr);valr = NULL;}}
-      <span class="keywordflow">else</span>
-        <span class="keywordflow">if</span> (vale) { free(vale);vale = NULL; }
-      
-      <span class="comment">/*Lecture du profil associe */</span>
-      <span class="keywordflow">if</span> (strcmp(pflname,<a name="a74"></a><a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>) == 0 )
-        printf(<span class="stringliteral">&quot;\t- Profil : MED_NOPFL\n&quot;</span>);
-      <span class="keywordflow">else</span> {
-        
-          <span class="keywordflow">if</span> ( (pflsize = <a name="a75"></a><a class="code" href="a00351_ae5a58925505ac7c7c2861563ae5ef2d6.html#ae5a58925505ac7c7c2861563ae5ef2d6">MEDnValProfil</a>(fid,pflname)) &lt;0 )  {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de valeurs du profil : &quot;</span>); 
-            <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(pflname);
-            ret = -1; <span class="keywordflow">continue</span>;
-          }
-                  
-          printf(<span class="stringliteral">&quot;\t- Profil : |%s| de taille %i\n&quot;</span>,pflname,pflsize);
-          
-          pflval = (<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>)*pflsize);
-          <a class="code" href="a00353_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(pflval == NULL,NULL,NULL);
-          <span class="keywordflow">if</span> ( <a class="code" href="a00351_aba95bfbc3669bb30fc08e0ab553c3715.html#aba95bfbc3669bb30fc08e0ab553c3715">MEDprofilLire</a>(fid,pflval,pflname) &lt;0) {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des valeurs du profil : &quot;</span>); 
-            <a class="code" href="a00353_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(pflname);
-            ret = -1;
-          }
-          printf(<span class="stringliteral">&quot;\t&quot;</span>);
-          <span class="keywordflow">for</span> (m=0;m&lt;pflsize;m++) printf(<span class="stringliteral">&quot; %i &quot;</span>,*(pflval+m));
-          printf(<span class="stringliteral">&quot;\n&quot;</span>);
-          free(pflval);
-          
-        }
-        
-      }
-    } 
-  } <span class="comment">/* fin for sur les mailles*/</span>
   
   <span class="keywordflow">return</span> ret;
 }
 
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:07 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

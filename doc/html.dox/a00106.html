@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: usecases/f/UsesCase_MEDfield_4.f</title>
+<title>MED fichier: f/2.3.6/test3.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,9 +18,9 @@
   </div>
 </div>
 <div class="contents">
-<h1>usecases/f/UsesCase_MEDfield_4.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
+<h1>f/2.3.6/test3.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
 <a name="l00002"></a>00002 <span class="comment">C*</span>
-<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
+<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
 <a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
 <a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
 <a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
@@ -35,162 +35,87 @@
 <a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <a name="l00016"></a>00016 <span class="comment">C*</span>
 <a name="l00017"></a>00017 
-<a name="l00018"></a>00018 <span class="comment">C******************************************************************************</span>
-<a name="l00019"></a>00019 <span class="comment">C *</span>
-<a name="l00020"></a>00020 <span class="comment">C * Field use case 4 : write a field with computing steps</span>
-<a name="l00021"></a>00021 <span class="comment">C *</span>
-<a name="l00022"></a>00022 <span class="comment">C *****************************************************************************</span>
-<a name="l00023"></a>00023       <span class="keyword">program</span> <a class="code" href="a00985_a23d8053339e2e21cea845b7af80da483.html#a23d8053339e2e21cea845b7af80da483">UsesCase_MEDfield_4</a>
-<a name="l00024"></a>00024 <span class="comment">C     </span>
-<a name="l00025"></a>00025       <span class="keyword">implicit none</span>
-<a name="l00026"></a>00026       include <span class="stringliteral">&apos;med.hf77&apos;</span>
-<a name="l00027"></a>00027 <span class="comment">C</span>
-<a name="l00028"></a>00028 <span class="comment">C     </span>
-<a name="l00029"></a>00029       <span class="keywordtype">integer</span> cret
-<a name="l00030"></a>00030       <span class="keywordtype">integer</span> fid
-<a name="l00031"></a>00031 <span class="comment">C     component number, node number</span>
-<a name="l00032"></a>00032       <span class="keywordtype">integer</span> ncompo
-<a name="l00033"></a>00033 <span class="comment">C     triangular elements number, quadrangular elements number</span>
-<a name="l00034"></a>00034       <span class="keywordtype">integer</span> ntria3, nquad4
-<a name="l00035"></a>00035 <span class="comment">C     med file name,  link file name</span>
-<a name="l00036"></a>00036       <span class="keywordtype">character*64</span>  fname, lfname
-<a name="l00037"></a>00037 <span class="comment">C     mesh name, field name, component name, commponent unit</span>
-<a name="l00038"></a>00038       <span class="keywordtype">character*64</span>  mname, finame, cpname, cpunit
-<a name="l00039"></a>00039       <span class="keywordtype">character*16</span> dtunit
-<a name="l00040"></a>00040       <span class="keywordtype">real*8</span> dt
-<a name="l00041"></a>00041       <span class="keywordtype">integer</span> ndt, nit
-<a name="l00042"></a>00042 <span class="comment">C     mesh num dt, mesh num it</span>
-<a name="l00043"></a>00043       <span class="keywordtype">integer</span> mnumdt, mnumit
-<a name="l00044"></a>00044 <span class="comment">C</span>
-<a name="l00045"></a>00045       <span class="keywordtype">real*8</span> t3vs1(8)
-<a name="l00046"></a>00046       <span class="keywordtype">real*8</span> t3vs2(8)
-<a name="l00047"></a>00047       <span class="keywordtype">real*8</span> q4vs1(4)
-<a name="l00048"></a>00048       <span class="keywordtype">real*8</span> q4vs2(4)
-<a name="l00049"></a>00049 <span class="comment">C</span>
-<a name="l00050"></a>00050       parameter (fname = <span class="stringliteral">&quot;UsesCase_MEDfield_4.med&quot;</span>)
-<a name="l00051"></a>00051       parameter (lfname = <span class="stringliteral">&quot;./UsesCase_MEDmesh_1.med&quot;</span>)
-<a name="l00052"></a>00052       parameter (mname = <span class="stringliteral">&quot;2D unstructured mesh&quot;</span>)
-<a name="l00053"></a>00053       parameter (finame = <span class="stringliteral">&quot;TEMPERATURE_FIELD&quot;</span>)
-<a name="l00054"></a>00054       parameter (cpname =<span class="stringliteral">&quot;TEMPERATURE&quot;</span>, cpunit = <span class="stringliteral">&quot;C&quot;</span>)
-<a name="l00055"></a>00055       parameter (dtunit = <span class="stringliteral">&quot;ms&quot;</span>)
-<a name="l00056"></a>00056       parameter (ncompo = 1 )
-<a name="l00057"></a>00057       parameter (ntria3 =  8, nquad4 = 4)
-<a name="l00058"></a>00058 
-<a name="l00059"></a>00059       <span class="keyword">data</span> t3vs1 / 1000., 2000., 3000., 4000., 
-<a name="l00060"></a>00060      &amp;             5000., 6000., 7000., 8000. /
-<a name="l00061"></a>00061       <span class="keyword">data</span> q4vs1 / 10000., 20000., 30000., 4000. /
-<a name="l00062"></a>00062       <span class="keyword">data</span> t3vs2 / 1500., 2500., 3500., 4500., 
-<a name="l00063"></a>00063      &amp;             5500., 6500., 7500., 8500. /
-<a name="l00064"></a>00064       <span class="keyword">data</span> q4vs2 / 15000., 25000., 35000., 45000. /
-<a name="l00065"></a>00065 <span class="comment">C </span>
-<a name="l00066"></a>00066 <span class="comment">C</span>
-<a name="l00067"></a>00067 <span class="comment">C     file creation</span>
-<a name="l00068"></a>00068       call <a class="code" href="a01049_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,fname,<a class="code" href="a00326_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a>,cret)
-<a name="l00069"></a>00069       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00070"></a>00070          print *,<span class="stringliteral">&apos;ERROR : file creation&apos;</span>
-<a name="l00071"></a>00071          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00072"></a>00072       <span class="keyword">endif</span>  
-<a name="l00073"></a>00073 <span class="comment">C</span>
-<a name="l00074"></a>00074 <span class="comment">C</span>
-<a name="l00075"></a>00075 <span class="comment">C     create mesh link</span>
-<a name="l00076"></a>00076       call <a class="code" href="a01053_gae59398cfad0c204510a33b8e31634103.html#gae59398cfad0c204510a33b8e31634103">mlnliw</a>(fid,mname,lfname,cret)
-<a name="l00077"></a>00077       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00078"></a>00078          print *,<span class="stringliteral">&apos;ERROR : create mesh link ...&apos;</span>
-<a name="l00079"></a>00079          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00080"></a>00080       <span class="keyword">endif</span>
-<a name="l00081"></a>00081 <span class="comment">C</span>
-<a name="l00082"></a>00082 <span class="comment">C</span>
-<a name="l00083"></a>00083 <span class="comment">C     field creation : temperature field  : 1 component in celsius degree</span>
-<a name="l00084"></a>00084 <span class="comment">C                      the mesh is the 2D unstructured mesh of</span>
-<a name="l00085"></a>00085 <span class="comment">C                      UsecaseMEDmesh_1.f use case. Computation step unit in &apos;ms&apos;</span>
-<a name="l00086"></a>00086       call <a class="code" href="a01048_ga39b999f360260e193e45dfa771b03de1.html#ga39b999f360260e193e45dfa771b03de1">mfdcre</a>(fid,finame,<a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>,ncompo,cpname,cpunit,dtunit,
-<a name="l00087"></a>00087      &amp;            mname,cret)
-<a name="l00088"></a>00088       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00089"></a>00089          print *,<span class="stringliteral">&apos;ERROR : create field ...&apos;</span>
-<a name="l00090"></a>00090          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00091"></a>00091       <span class="keyword">endif</span>
-<a name="l00092"></a>00092 <span class="comment">C</span>
-<a name="l00093"></a>00093 <span class="comment">C</span>
-<a name="l00094"></a>00094 <span class="comment">C     two computation steps :</span>
-<a name="l00095"></a>00095 <span class="comment">C      - first  on meshname MED_NO_DT,MED_NO_IT mesh computation step</span>
-<a name="l00096"></a>00096 <span class="comment">C      - second on meshname 1,3 mesh computation step</span>
-<a name="l00097"></a>00097 <span class="comment">C     write values at cell centers : 8 MED_TRIA3 and 4 MED_QUAD4</span>
-<a name="l00098"></a>00098 <span class="comment">C</span>
-<a name="l00099"></a>00099 <span class="comment">C</span>
-<a name="l00100"></a>00100 <span class="comment">C     STEP 1 : dt1 = 5.5, it = 1</span>
-<a name="l00101"></a>00101 <span class="comment">C</span>
-<a name="l00102"></a>00102 <span class="comment">C</span>
-<a name="l00103"></a>00103 <span class="comment">C     MED_TRIA3</span>
-<a name="l00104"></a>00104       dt = 5.5d0
-<a name="l00105"></a>00105       ndt = 1
-<a name="l00106"></a>00106       nit = 1
-<a name="l00107"></a>00107       call <a class="code" href="a01048_ga26e92d93157118f6d1296a843e924bd5.html#ga26e92d93157118f6d1296a843e924bd5">mfdrvw</a>(fid,finame,ndt,nit,dt,<a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,<a class="code" href="a00326_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
-<a name="l00108"></a>00108      &amp;            <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,<a class="code" href="a00326_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,
-<a name="l00109"></a>00109      &amp;            ntria3,t3vs1,cret)
-<a name="l00110"></a>00110       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00111"></a>00111          print *,<span class="stringliteral">&apos;ERROR : write field values on MED_TRIA3&apos;</span>
-<a name="l00112"></a>00112          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00113"></a>00113       <span class="keyword">endif</span>
-<a name="l00114"></a>00114 <span class="comment">C</span>
-<a name="l00115"></a>00115 <span class="comment">C</span>
-<a name="l00116"></a>00116 <span class="comment">C     MED_QUAD4</span>
-<a name="l00117"></a>00117       call <a class="code" href="a01048_ga26e92d93157118f6d1296a843e924bd5.html#ga26e92d93157118f6d1296a843e924bd5">mfdrvw</a>(fid,finame,ndt,nit,dt,<a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,<a class="code" href="a00326_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
-<a name="l00118"></a>00118      &amp;            <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,<a class="code" href="a00326_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,
-<a name="l00119"></a>00119      &amp;            nquad4,q4vs1,cret)
-<a name="l00120"></a>00120       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00121"></a>00121          print *,<span class="stringliteral">&apos;ERROR : write field values on MED_TRIA3&apos;</span>
-<a name="l00122"></a>00122          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00123"></a>00123       <span class="keyword">endif</span>
-<a name="l00124"></a>00124 <span class="comment">C</span>
-<a name="l00125"></a>00125 <span class="comment">C</span>
-<a name="l00126"></a>00126 <span class="comment">C     STEP 2 : dt2 = 8.9, it = 1</span>
-<a name="l00127"></a>00127 <span class="comment">C</span>
-<a name="l00128"></a>00128 <span class="comment">C     MED_TRIA3</span>
-<a name="l00129"></a>00129       dt = 8.9d0
-<a name="l00130"></a>00130       ndt = 2
-<a name="l00131"></a>00131       nit = 1
-<a name="l00132"></a>00132       call <a class="code" href="a01048_ga26e92d93157118f6d1296a843e924bd5.html#ga26e92d93157118f6d1296a843e924bd5">mfdrvw</a>(fid,finame,ndt,nit,dt,<a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,<a class="code" href="a00326_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
-<a name="l00133"></a>00133      &amp;            <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,<a class="code" href="a00326_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,
-<a name="l00134"></a>00134      &amp;            ntria3,t3vs2,cret)
-<a name="l00135"></a>00135       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00136"></a>00136          print *,<span class="stringliteral">&apos;ERROR : write field values on MED_TRIA3&apos;</span>
-<a name="l00137"></a>00137          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00138"></a>00138       <span class="keyword">endif</span>
-<a name="l00139"></a>00139 <span class="comment">C</span>
-<a name="l00140"></a>00140 <span class="comment">C</span>
-<a name="l00141"></a>00141 <span class="comment">C     MED_QUAD4</span>
-<a name="l00142"></a>00142       call <a class="code" href="a01048_ga26e92d93157118f6d1296a843e924bd5.html#ga26e92d93157118f6d1296a843e924bd5">mfdrvw</a>(fid,finame,ndt,nit,dt,<a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,<a class="code" href="a00326_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
-<a name="l00143"></a>00143      &amp;            <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,<a class="code" href="a00326_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,
-<a name="l00144"></a>00144      &amp;            nquad4,q4vs2,cret)
-<a name="l00145"></a>00145       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00146"></a>00146          print *,<span class="stringliteral">&apos;ERROR : write field values on MED_TRIA3&apos;</span>
-<a name="l00147"></a>00147          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00148"></a>00148       <span class="keyword">endif</span>
-<a name="l00149"></a>00149 <span class="comment">C</span>
-<a name="l00150"></a>00150 <span class="comment">C</span>
-<a name="l00151"></a>00151 <span class="comment">C     Write associated mesh computation step</span>
-<a name="l00152"></a>00152       mnumdt = 1
-<a name="l00153"></a>00153       mnumit = 3
-<a name="l00154"></a>00154       call <a class="code" href="a01048_ga8aae13d5501c214872fb2f8b3a9a415d.html#ga8aae13d5501c214872fb2f8b3a9a415d">mfdcmw</a>(fid,finame,ndt,nit,mnumdt,mnumit,cret)
-<a name="l00155"></a>00155       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00156"></a>00156          print *,<span class="stringliteral">&apos;ERROR : write field mesh computation step error &apos;</span>
-<a name="l00157"></a>00157          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00158"></a>00158       <span class="keyword">endif</span>
-<a name="l00159"></a>00159 <span class="comment">C</span>
-<a name="l00160"></a>00160 <span class="comment">C</span>
-<a name="l00161"></a>00161 <span class="comment">C     close file</span>
-<a name="l00162"></a>00162       call <a class="code" href="a01049_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
-<a name="l00163"></a>00163       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00164"></a>00164          print *,<span class="stringliteral">&apos;ERROR :  close file&apos;</span>
-<a name="l00165"></a>00165          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00166"></a>00166       <span class="keyword">endif</span>        
-<a name="l00167"></a>00167 <span class="comment">C</span>
-<a name="l00168"></a>00168 <span class="comment">C</span>
-<a name="l00169"></a>00169 <span class="comment">C</span>
-<a name="l00170"></a>00170 <span class="keyword">      end</span>
-<a name="l00171"></a>00171 <span class="comment">C</span>
+<a name="l00018"></a>00018 <span class="comment">C ******************************************************************************</span>
+<a name="l00019"></a>00019 <span class="comment">C * - Nom du fichier : test3.f</span>
+<a name="l00020"></a>00020 <span class="comment">C *</span>
+<a name="l00021"></a>00021 <span class="comment">C * - Description : lecture des informations sur les maillages dans un fichier</span>
+<a name="l00022"></a>00022 <span class="comment">C*                  MED.</span>
+<a name="l00023"></a>00023 <span class="comment">C *</span>
+<a name="l00024"></a>00024 <span class="comment">C ******************************************************************************</span>
+<a name="l00025"></a>00025       <span class="keyword">program</span> <a class="code" href="a00876_a39ce7831e289456f9986577a73e2816a.html#a39ce7831e289456f9986577a73e2816a">test3</a>
+<a name="l00026"></a>00026 <span class="comment">C     </span>
+<a name="l00027"></a>00027       <span class="keyword">implicit none</span>
+<a name="l00028"></a>00028       include <span class="stringliteral">&apos;med.hf&apos;</span>
+<a name="l00029"></a>00029 <span class="comment">C</span>
+<a name="l00030"></a>00030 <span class="comment">C</span>
+<a name="l00031"></a>00031       <span class="keywordtype">integer</span>       cret,fid,cres,type,cnu
+<a name="l00032"></a>00032       <span class="keywordtype">character*32</span>  maa
+<a name="l00033"></a>00033       <span class="keywordtype">character*80</span>  nomu
+<a name="l00034"></a>00034       <span class="keywordtype">character*200</span> desc
+<a name="l00035"></a>00035       <span class="keywordtype">integer</span>       nmaa,i,mdim,edim
+<a name="l00036"></a>00036       
+<a name="l00037"></a>00037 <span class="comment">C ** Ouverture du fichier en lecture seule</span>
+<a name="l00038"></a>00038       call <a class="code" href="a00278_a52258574889f45fa4f8ddafa9f1a4889.html#a52258574889f45fa4f8ddafa9f1a4889">efouvr</a>(fid,<span class="stringliteral">&apos;test2.med&apos;</span>,<a class="code" href="a00331_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a1e1c70755b1014521efa67ec9e0eff9b">MED_LECTURE</a>, cret)
+<a name="l00039"></a>00039       print *,cret
+<a name="l00040"></a>00040       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00041"></a>00041          print *,<span class="stringliteral">&apos;Erreur ouverture du fichier en lecture&apos;</span>
+<a name="l00042"></a>00042          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00043"></a>00043       <span class="keyword">endif</span>      
+<a name="l00044"></a>00044 
+<a name="l00045"></a>00045 <span class="comment">C ** lecture du nombre de maillage                      **</span>
+<a name="l00046"></a>00046       call <a class="code" href="a00300_ab1d6fdc15d84bace4851790e0b646439.html#ab1d6fdc15d84bace4851790e0b646439">efnmaa</a>(fid,nmaa,cret)
+<a name="l00047"></a>00047       print *,cret
+<a name="l00048"></a>00048       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00049"></a>00049          print *,<span class="stringliteral">&apos;Erreur lecture du nombre de maillage&apos;</span>
+<a name="l00050"></a>00050          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00051"></a>00051       <span class="keyword">endif</span>      
+<a name="l00052"></a>00052       print *,<span class="stringliteral">&apos;Nombre de maillages = &apos;</span>,nmaa
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054 <span class="comment">C ** lecture des infos sur les maillages : **</span>
+<a name="l00055"></a>00055 <span class="comment">C ** - nom, dimension, type,description</span>
+<a name="l00056"></a>00056 <span class="comment">C ** - options : nom universel, dimension de l&apos;espace</span>
+<a name="l00057"></a>00057       <span class="keyword">do</span> i=1,nmaa  
+<a name="l00058"></a>00058          call <a class="code" href="a00300_a9eb9728b20513a57e6670abbfe937d38.html#a9eb9728b20513a57e6670abbfe937d38">efmaai</a>(fid,i,maa,mdim,type,desc,cret)
+<a name="l00059"></a>00059          edim = -1
+<a name="l00060"></a>00060          call <a class="code" href="a00300_af1fce2dc12e84e4361dcaa4f7acb3b94.html#af1fce2dc12e84e4361dcaa4f7acb3b94">efespl</a>(fid,maa,edim,cres)
+<a name="l00061"></a>00061          call <a class="code" href="a00300_a93594c3767e03c8c8c064da92e253601.html#a93594c3767e03c8c8c064da92e253601">efunvl</a>(fid,maa,nomu,cnu)
+<a name="l00062"></a>00062          print *,cret
+<a name="l00063"></a>00063          <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00064"></a>00064             print *,<span class="stringliteral">&apos;Erreur acces au maillage&apos;</span>
+<a name="l00065"></a>00065             call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00066"></a>00066          <span class="keyword">endif</span>      
+<a name="l00067"></a>00067          print <span class="stringliteral">&apos;(A,I1,A,A4,A,I1,A,A65,A65)&apos;</span>,<span class="stringliteral">&apos;maillage &apos;</span>
+<a name="l00068"></a>00068      &amp;        ,i,<span class="stringliteral">&apos; de nom &apos;</span>,maa,<span class="stringliteral">&apos; et de dimension &apos;</span>,mdim,
+<a name="l00069"></a>00069      &amp;        <span class="stringliteral">&apos; de description &apos;</span>,desc
+<a name="l00070"></a>00070          <span class="keyword">if</span> (type.eq.<a class="code" href="a00331_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aab7d4f368e2ca5acd022e6e16fefafcb7">MED_NON_STRUCTURE</a>) <span class="keyword">then</span>
+<a name="l00071"></a>00071             print *,<span class="stringliteral">&apos;Maillage non structure&apos;</span>
+<a name="l00072"></a>00072          <span class="keyword">else</span>
+<a name="l00073"></a>00073             print *,<span class="stringliteral">&apos;Maillage structure&apos;</span>
+<a name="l00074"></a>00074          <span class="keyword">endif</span>
+<a name="l00075"></a>00075          <span class="keyword">if</span> (cres.eq.0) <span class="keyword">then</span>
+<a name="l00076"></a>00076             print *,<span class="stringliteral">&apos;Dimension espace &apos;</span>, edim
+<a name="l00077"></a>00077          <span class="keyword">else</span>
+<a name="l00078"></a>00078             print *,<span class="stringliteral">&apos;Dimension espace &apos;</span>, mdim
+<a name="l00079"></a>00079          <span class="keyword">endif</span>
+<a name="l00080"></a>00080          <span class="keyword">if</span> (cnu.eq.0) <span class="keyword">then</span>
+<a name="l00081"></a>00081             print *,<span class="stringliteral">&apos;Nom universel : &apos;</span>,nomu
+<a name="l00082"></a>00082          <span class="keyword">else</span>
+<a name="l00083"></a>00083             print *,<span class="stringliteral">&apos;Pas de nom universel&apos;</span>
+<a name="l00084"></a>00084          <span class="keyword">endif</span>
+<a name="l00085"></a>00085       <span class="keyword">enddo</span>         
+<a name="l00086"></a>00086          
+<a name="l00087"></a>00087 <span class="comment">C **  fermeture du fichier</span>
+<a name="l00088"></a>00088       call <a class="code" href="a00278_ae1883f4493e1cbf51239c485ce88937d.html#ae1883f4493e1cbf51239c485ce88937d">efferm </a>(fid,cret)
+<a name="l00089"></a>00089       print *,cret
+<a name="l00090"></a>00090       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00091"></a>00091          print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
+<a name="l00092"></a>00092          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00093"></a>00093       <span class="keyword">endif</span>      
+<a name="l00094"></a>00094 <span class="comment">C</span>
+<a name="l00095"></a>00095 <span class="keyword">      end </span>
+<a name="l00096"></a>00096 
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:07 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

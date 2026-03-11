@@ -713,7 +713,7 @@ EXAMPLE_PATH           = @abs_top_srcdir@/doc/html/ \
 # and *.h) to filter out the source-files in the directories. If left 
 # blank all files are included.
 
-EXAMPLE_PATTERNS       = *
+EXAMPLE_PATTERNS       =
 
 # If the EXAMPLE_RECURSIVE tag is set to YES then subdirectories will be 
 # searched for input files to be used with the \include or \dontinclude 
@@ -726,7 +726,8 @@ EXAMPLE_RECURSIVE      = NO
 # directories that contain image that are included in the documentation (see 
 # the \image command).
 
-IMAGE_PATH             = @abs_top_srcdir@/doc/odt
+IMAGE_PATH             = @abs_top_srcdir@/doc/odt \
+                         @abs_top_srcdir@/doc/png
 
 # The INPUT_FILTER tag can be used to specify a program that doxygen should 
 # invoke to filter for each input file. Doxygen will invoke the filter program 

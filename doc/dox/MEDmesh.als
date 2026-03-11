@@ -23,8 +23,8 @@
 "meshtype=Type du maillage (non structuré ou structuré)." \
 "sortingtype=Ordre de tri des séquences de calcul dans le maillage (#MED_SORT_DTIT ou #MED_SORT_ITDT)." \
 "axistype=Type du repère des coordonnées (cartésien #MED_CARTESIAN , cylindrique #MED_CYLINDRICAL ou sphérique #MED_SPHERICAL )." \
-"axisname=Noms des axes du repère des coordonnées. Chaque nom est de taille #MED_SNAME_SIZE caractères." \  
-"axisunit=Unités des axes du repère des coordonnées. Chaque unité est un nom de taille #MED_SNAME_SIZE caractères." \  
+"axisname=Noms des axes du repère des coordonnées. Chaque nom est de taille #MED_SNAME_SIZE caractères." \
+"axisunit=Unités des axes du repère des coordonnées. Chaque unité est un nom de taille #MED_SNAME_SIZE caractères." \
 "cmode=Mode de connectivité (nodale ou descendante)." \
 "connectivity=Tableau des connectivités du type géométrique d'élément du maillage." \
 "dimselect=Composant (ou dimension) sélectionné, #MED_ALL_CONSTITUENT pour les sélectionner tous." \
@@ -57,7 +57,7 @@
 "nnode=Nombre de noeuds." \
 "datatype=Type de la donnée." \
 "changement=Indicateur de changement par rapport à la séquence de calcul précédente." \
-"transformation=Indicateur de transformation par rapport à la séquence de calcul précédente." \ 
+"transformation=Indicateur de transformation par rapport à la séquence de calcul précédente." \
 "withname_=Indicateur booléen de présence des noms." \
 "withname=\withname_" \
 "withelementname=\withname_" \
@@ -99,14 +99,14 @@
 \
 "MEDmeshCrBrief=Cette routine permet de créer un maillage dans un fichier." \
 "MEDmeshCrDetails=Cette routine permet de créer un maillage dans un fichier. Un maillage est caractérise par : \
-\li son nom  ; \ 
+\li son nom  ; \
 \li sa dimension  : cette dimension est inférieure ou égale à celle de la dimension de l'espace de calcul\
  (on peut avoir un maillage 2D dans un espace de calcul 3D) ; \
 \li son type : structuré ou non structuré ; \
 \li le repère des coordonnées définies selon la dimension de l'espace de calcul : cartésien, sphérique, cylindrique. \
 \li le mode de tri des séquence de calcul (ordre d'accès aux séquences de calcul) :\
  en privilégiant les pas de temps sur les numéro d'itération (#MED_SORT_DTIT) ou inversement (#MED_SORT_ITDT). \
-Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'étape de calcul par défaut ( #MED_NO_DT , #MED_NO_IT )." \ 
+Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'étape de calcul par défaut ( #MED_NO_DT , #MED_NO_IT )." \
 \
 "MEDmeshElementConnectivityAdvancedRdBrief=Cette routine permet de lire dans un maillage le tableau des connectivités pour un type géométrique d'un élément,\
  selon une séquence de calcul et un filtre donnés." \
@@ -126,13 +126,13 @@ Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'
 "MEDmeshElementConnectivityRdBrief=Cette routine permet de lire dans un maillage le tableau des connectivités pour un type géométrique d'un élément, selon une séquence de calcul donnée." \
 "MEDmeshElementConnectivityRdDetails=Cette routine permet de lire dans un maillage le tableau des connectivités pour un type géométrique d'un élément, selon une séquence de calcul donnée. A noter que le : \
 \li Le type de l'entite est soit une maille (connectivité nodale ou descendante), une face (connectivité descendante uniquement) ou une arête (connectivité descendante uniquement). \
-\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \ 
+\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \
 \li Le mode de stockage du tableau de connectivité en mémoire est soit entrelacé soit non entrelacé." \
 \
 "MEDmeshElementConnectivityWrBrief=Cette routine permet d'écrire dans un maillage le tableau des connectivités pour un type géométrique d'un élément, selon une séquence de calcul donnée." \
 "MEDmeshElementConnectivityWrDetails=Cette routine permet d'écrire dans un maillage le tableau des connectivités pour un type géométrique d'un élément, selon une séquence de calcul donnée. A noter que : \
 \li Le type de l'entite est soit une maille (connectivité nodale ou descendante), une face (connectivité descendante uniquement) ou une arête (connectivité descendante uniquement). \
-\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \ 
+\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \
 \li Le mode de stockage du tableau de connectivité en mémoire est soit entrelacé ou non entrelacé." \
 "MEDmeshElementConnectivityRdBrief=Cette routine permet de lire dans un maillage le tableau des connectivités pour un type géométrique d'un élément, selon une séquence de calcul donnée." \
 \
@@ -140,14 +140,14 @@ Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'
 "MEDmeshElementConnectivityWithProfileRdDetails=Cette routine permet de lire dans un maillage le tableau des connectivités pour un type géométrique d'un élément, selon une séquence de calcul et un profil donnés.\
  Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global. A noter que le : \
 \li Le type de l'entite est soit une maille (connectivité nodale ou descendante), une face (connectivité descendante uniquement) ou une arête (connectivité descendante uniquement). \
-\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \ 
+\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \
 \li Le mode de stockage du tableau de connectivité en mémoire est soit entrelacé ou non entrelacé." \
 \
 "MEDmeshElementConnectivityWithProfileWrBrief=Cette routine permet d'écrire dans un maillage le tableau des connectivités pour un type géométrique d'un élément, selon une séquence de calcul et un profil donnés." \
 "MEDmeshElementConnectivityWithProfileWrDetails=Cette routine permet d'écrier dans un maillage le tableau des connectivités pour un type géométrique d'un élément, selon une séquence de calcul et un profil donnés.\
  Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global. A noter que le : \
 \li Le type de l'entite est soit une maille (connectivité nodale ou descendante), une face (connectivité descendante uniquement) ou une arête (connectivité descendante uniquement). \
-\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \ 
+\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \
 \li Le mode de stockage du tableau de connectivité en mémoire est soit entrelacé ou non entrelacé." \
 \
 "MEDmeshEntityFamilyNumberRdBrief=Cette routine permet la lecture des numéros de famille d'un type d'entité d'un maillage." \
@@ -196,17 +196,23 @@ Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'
 \
 "MEDmeshGridIndexCoordinateRdBrief= Cette routine permet la lecture des coordonnées des noeuds d'un maillage structuré selon un axe du repère des coordonnées." \
 "MEDmeshGridIndexCoordinateRdDetails=Cette routine permet la lecture des coordonnées des noeuds d'un maillage structuré selon un axe du repère des coordonnées.\
- Pour N axes dans le repère des coordonnées, les numéros des axes vont de 1 à N. Pour lire les coordonnées dun maillage structuré de type #MED_CURVILINEAR_GRID,\
+ Pour N axes dans le repère des coordonnées, les numéros des axes vont de 1 à N. Pour lire les coordonnées d'un maillage structuré de type #MED_CURVILINEAR_GRID,\
  il faut utiliser la même routine de lecture des coordonnées que pour les maillages non structurés." \
 \
 "MEDmeshGridIndexCoordinateWrBrief= Cette routine permet l'écriture des coordonnées des noeuds d'un maillage structuré selon un axe du repère des coordonnées." \
 "MEDmeshGridIndexCoordinateWrDetails=Cette routine permet l'écriture des coordonnées des noeuds du maillage structuré #MED_STRUCTURED_MESH \a meshname de type #MED_CARTESIAN_GRID ou #MED_POLAR_GRID  selon un axe du repère des coordonnées. Pour N axes dans le repère des coordonnées, les numéros des axes vont de 1 à N. Pour écrire les coordonnées d'un maillage structuré de type #MED_CURVILINEAR_GRID, il faut utiliser la routine d'écriture des coordonnées des maillages non structurés \ref MEDmeshNodeCoordinateWr." \
-"MEDmeshGridIndexCoordinateWrRem=Cette routine ne permet pas l'écriture des noeuds d'un maillage structuré #MED_STRUCTURED_MESH de type #MED_CURVILINEAR_GRID." \
+"MEDmeshGridIndexCoordinateWrRem= \
+\li Une grille #MED_CARTESIAN_GRID doit utiliser un système de coordonnées #MED_CARTESIAN \
+\li Une grille #MED_POLAR_GRID peut utiliser un système de coordonnées #MED_CYLINDRICAL ou #MED_SPHERICAL \
+\li Cette routine ne permet pas l'écriture des noeuds d'un maillage structuré #MED_STRUCTURED_MESH de type #MED_CURVILINEAR_GRID." \
 \
 "MEDmeshGridStructRdBrief=Cette routine permet la lecture de la structure (nombre de points sur chaque axe du repère) d'un maillage structuré de type #MED_CURVILINEAR_GRID." \
 "MEDmeshGridStructRdDetails=Cette routine permet la lecture de la structure d'un maillage structuré (nombre de points sur chaque axe du repère) de type #MED_CURVILINEAR_GRID.\
  Par exemple une grille 5x3 (15 noeuds, 8 quadrangles) a une structure égale au tableau [5,3]." \
- \
+\
+"MEDmeshGridStructRem=\
+\li Une grille #MED_CURVILINEAR_GRID peut utiliser un système de coordonnées quelconque" \
+\
 "MEDmeshGridStructWrBrief=Cette routine définit la structure (nombre de points sur chaque axe du repère) d'un maillage structuré de type #MED_CURVILINEAR_GRID." \
 "MEDmeshGridStructWrDetails=Cette routine définit la structure d'un maillage structuré (nombre de points sur chaque axe du repère) de type #MED_CURVILINEAR_GRID.\
  Par exemple une grille 5x3 (15 noeuds, 8 quadrangles) a une structure égale au tableau [5,3]." \
@@ -219,16 +225,16 @@ Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'
 \
 "MEDmeshInfoBrief=Cette routine permet de lire les informations relatives à un maillage dans un fichier." \
 "MEDmeshInfoDetails=Cette routine permet de lire les informations relatives à un maillage dans un fichier. L'accès au maillage se fait via un itérateur. Un maillage est caractérise par : \
-\li son nom  ; \ 
+\li son nom  ; \
 \li sa dimension  : cette dimension est inférieure ou égale à celle de la dimension de l'espace de calcul (on peut avoir un maillage 2D dans un espace de calcul 3D) ; \
 \li son type : structuré ou non structuré ; \
 \li le repère des coordonnées définies selon la dimension de l'espace de calcul : cartésien, sphérique, cylindrique. \
 \li le mode de tri des séquence de calcul (ordre d'accès aux séquences de calcul) : en privilégiant les pas de temps sur les numéro d'itération (#MED_SORT_DTIT) ou inversement (#MED_SORT_ITDT) ; \
-\li le nombre de séquences de calcul présentes dans le maillage. " \ 
+\li le nombre de séquences de calcul présentes dans le maillage. " \
 \
 "MEDmeshInfoByNameBrief=Cette routine permet de lire les informations relatives à un maillage en précisant son nom." \
 "MEDmeshInfoByNameDetails=Cette routine permet de lire les informations relatives à un maillage dans un fichier. L'accès au maillage se fait directement via son nom. Un maillage est caractérise par : \
-\li son nom  ; \ 
+\li son nom  ; \
 \li sa dimension  : cette dimension est inférieure ou égale à celle de la dimension de l'espace de calcul (on peut avoir un maillage 2D dans un espace de calcul 3D) ; \
 \li son type : structuré ou non structuré ; \
 \li le repère des coordonnées définies selon la dimension de l'espace de calcul : cartésien, sphérique, cylindrique. \
@@ -240,7 +246,8 @@ Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'
 \
 "MEDmeshNodeCoordinateAdvancedWrBrief=Cette routine permet d'écrire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul et un filtre donnés." \
 "MEDmeshNodeCoordinateAdvancedWrDetails=Cette routine permet d'écrire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul et un filtre donnés. Cette routine est une routine dite avancée car le paramètre correspondant au filtre permet de sélectionner finement les données lues en mode séquentiel ou parallèle : avec ou sans profil, mode d'entrelacement, par blocs, etc." \
-"MEDmeshNodeCoordinateWrnogridRem=Cette routine ne permet pas l'écriture des coordonnées des noeuds des maillages structurés #MED_STRUCTURED_MESH quelqu'en soit le type #med_grid_type." \
+"MEDmeshNodeCoordinateWrnogridRem= \
+\li Cette routine ne permet pas l'écriture des coordonnées des noeuds des maillages structurés #MED_STRUCTURED_MESH quelqu'en soit le type #med_grid_type." \
 \
 "MEDmeshNodeCoordinateRdBrief=Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul donnée." \
 "MEDmeshNodeCoordinateRdDetails=Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul donnée. Le mode de stockage du tableau de coordonnées en mémoire est entrelacé ou non entrelacé." \
@@ -249,7 +256,9 @@ Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'
 \
 "MEDmeshNodeCoordinateWithProfileWrBrief=Cette routine permet d'écrire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul donnée et un profil donnés." \
 "MEDmeshNodeCoordinateWithProfileWrDetails=Cette routine permet d'écrire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul et un profil donnés. Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global. Le mode de stockage du tableau de coordonnées en mémoire est entrelacé ou non entrelacé." \
-"MEDmeshNodeCoordinateWrgridRem1=Cette routine est également utilisée pour écrire les noeuds des maillages structurés #MED_STRUCTURED_MESH de type #MED_CURVILINEAR_GRID. Pour les autres types de maillages structurés (#MED_CARTESIAN_GRID, #MED_POLAR_GRID) utiliser la routine \ref MEDmeshGridIndexCoordinateWr qui permet l'écriture des noeuds principaux selon les axes choisis." \
+"MEDmeshNodeCoordinateWrgridRem1=\
+\li Cette routine est également utilisée pour écrire les noeuds des maillages structurés #MED_STRUCTURED_MESH de type #MED_CURVILINEAR_GRID. \
+\li Pour les autres types de maillages structurés (#MED_CARTESIAN_GRID, #MED_POLAR_GRID) utiliser la routine \ref MEDmeshGridIndexCoordinateWr qui permet l'écriture des noeuds principaux selon les axes choisis." \
 \
 "MEDmeshNodeCoordinateWithProfileRdBrief=Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul donnée et un profil donnés." \
 "MEDmeshNodeCoordinateWithProfileRdDetails=Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul et un profil donnés. Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global. Le mode de stockage du tableau de coordonnées en mémoire est entrelacé ou non entrelacé." \
@@ -264,7 +273,7 @@ Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'
 \li En connectivité descendante (#MED_DESCENDING), les entiers stockés dans le tableau de connectivités correspondent à des numéros d'arêtes. \
 \li Dans notre exemple, en mode #MED_NODAL cela revient à avoir les 2 tableaux suivants (par convention les indexes MED débutent à 1) : \n \
 \n \image html exemple_connectivite_polygones.png \n \n \
-\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \ 
+\li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \
 \li Le seul mode de stockage du tableau \a connectivity possible est le mode non entrelacé." \
 \
 "MEDmeshPolygon2RdBrief= \MEDmeshPolygonRdBrief " \
@@ -288,12 +297,12 @@ Exemples de deux polygones quadratiques : poly1 : 12,1,2,3,4,5 + 6,7,8,9,10,11 e
 "MEDmeshPolyhedronWrDetails=Cette routine permet l'écriture dans un maillage des connectivités de polyèdres (polyèdres quelconques non référencés dans les éléments géométriques de base). " \
 "MEDmeshPolyhedronRem= \
 \li Pour le stockage des données en mémoire en connectivité nodale, on accède aux connectivités via un système de double indexation :  le premier tableau <i>faceindex</i> renvoie à la liste des faces de chaque polyèdre, \
-le second tableau <i>nodeindex</i> renvoie pour chaque face à la liste des noeuds qui la composent. \
+le second tableau <i>nodeindex</i> renvoie pour chaque face à la liste des noeuds qui la compose. \
 \li Les faces communes sont décrites 2 fois (mêmes listes de noeuds mais orientations différentes). La normale des faces doit être extérieure. \
-\n \n \image html exemple_connectivite_nodale_polyedres.png \n \n \
+\n \n \image html exemple_connectivite_nodale_polyedres.svg \n \n \
 \li Pour le stockage des données en mémoire en connectivité descendante, un seul niveau d'indexation suffit (<i>faceindex</i>). Le tableau des connectivités contient les numéros des faces. Le tableau <i>nodeindex</i> contient alors le type géométrique de chaque face (exemple : #MED_TRIA3). \
-\li La définition de la connectivité descendante se base sur la numérotation locale à chaque type géométrique (exemple : 1..nq pour les #MED_QUAD4, 1..nt pour les #MED_TRIA3...). \
-\n \n \image html exemple_connectivite_descendante_polyedres.png \n \n \
+\li Les numéros des faces en connectivité descendante se base sur la numérotation locale à chaque type géométrique (exemple : 1..nq pour les #MED_QUAD4, 1..nt pour les #MED_TRIA3...). \
+\n \n \image html exemple_connectivite_descendante_polyedres.svg \n \n \
 \li Quelque soit le type de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités." \
 \
 "MEDmeshPolyhedronRdBrief=Cette routine permet la lecture dans un maillage des connectivités de polyèdres." \
@@ -383,9 +392,10 @@ Cette routine retourne selon la valeur des paramètres et en tenant compte du mo
 "MEDmeshSortingTypeRdBrief=Cette routine lit l'ordre de tri des séquences évolutives du maillage." \
 "MEDmeshSortingTypeRdDetails=Cette routine lit l'ordre de tri des séquences évolutives du maillage.\
  Le mode de tri (ordre d'accès aux séquences de calcul) consiste à privilégier les pas de temps sur les numéro d'itération (#MED_SORT_DTIT) ou inversement (#MED_SORT_ITDT)." \
-"MEDmeshEntityAttributeAdvancedRdBrief=Cette routine permet de lire les attributs optionnels d'entités d'un maillage en utilisant un filtre." \
-"MEDmeshEntityAttributeAdvancedRdDetails=Cette routine permet de lire les attributs optionnels (noms,numéros,numéros de famille) d'entités d'un maillage en utilisant un filtre. " \
-"MEDmeshEntityAttributeAdvancedRdRem=Le type d'attribut optionnel concerné est indiqué par le paramètre datatype qui peut prendre les valeurs suivantes : \n \
+\
+"MEDmeshEntityAttributeAdvancedBrief{1}=Cette routine permet \1 les attributs optionnels d'entités d'un maillage en utilisant un filtre." \
+"MEDmeshEntityAttributeAdvancedDetails{1}=Cette routine permet \1 les attributs optionnels (noms,numéros,numéros de famille) d'entités d'un maillage en utilisant un filtre. " \
+"MEDmeshEntityAttributeAdvancedRem=Le type d'attribut optionnel concerné est indiqué par le paramètre datatype qui peut prendre les valeurs suivantes : \n \
 \li #MED_NAME : Noms optionnels \
 \li #MED_NUM : Numéros optionnels \
 \li #MED_FAMILY_NUMBER : Numéros de familles " \

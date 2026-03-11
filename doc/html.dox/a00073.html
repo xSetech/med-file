@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: usecases/c/UsesCase_MEDstructElement_2.c</title>
+<title>MED fichier: f/test20.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,282 +18,196 @@
   </div>
 </div>
 <div class="contents">
-<h1>usecases/c/UsesCase_MEDstructElement_2.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
-<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
-<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
-<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
-<span class="comment"> *  (at your option) any later version.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
-<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<span class="comment"> *  GNU Lesser General Public License for more details.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
-<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<span class="comment"> */</span>
-
-<span class="preprocessor">#include &lt;med.h&gt;</span>
-<span class="preprocessor">#define MESGERR 1</span>
-<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
-
-<span class="preprocessor">#include &lt;string.h&gt;</span>
-
-<span class="comment">/* </span>
-<span class="comment"> * StructElement use case 2 : read struct element models in a file </span>
-<span class="comment"> * Classical iteration approach</span>
-<span class="comment"> * STEP 1 : read suppport mesh</span>
-<span class="comment"> * STEP 2 : read struct element model</span>
-<span class="comment"> * STEP 3 : read in a computation mesh</span>
-<span class="comment"> * A access from the computation mesh is defined in StructElement use case 3.</span>
-<span class="comment"> */</span>
-
-<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00771_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {
-  <a name="a1"></a><a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
-  <a name="a2"></a><a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nmodels, nsmesh;
-  <span class="keywordtype">int</span> i,j,k;
-  <span class="keywordtype">char</span>       elementname    [<a name="a3"></a><a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span>       supportmeshname[<a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keyword">const</span> <span class="keywordtype">char</span> computmeshname [<a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;COMPUT_MESH&quot;</span>;
-  <a name="a4"></a><a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *geotype;
-  <a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geocelltype;
-
-  <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entitype;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> elementdim,nnode,ncell;
-  <a class="code" href="a00326_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> anyprofile=0;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nconstatt, *nvaratt;
-  <span class="keywordtype">char</span> attname    [<a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> profilename[<a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <a class="code" href="a00326_ab6689ff0f472c1b88f02f030d34825b8.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> atttype;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nattcomp;
-  <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> attentitype;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> profilesize;
-  <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *value;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> size=0;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> meshdim, spacedim;
-  <span class="keywordtype">char</span> description[<a name="a5"></a><a class="code" href="a00326_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> axisname   [3*<a name="a6"></a><a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> axisunit   [3*<a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <a class="code" href="a00326_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204d">med_axis_type</a> axistype;
-  <a name="a7"></a><a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *coordinates;
-  <a class="code" href="a00326_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> coordinatechangement, geotransformation;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nseg2, *seg2connectivity;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nentities=0;
-  <a class="code" href="a00326_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798">med_sorting_type</a> sortingtype;
-  <a class="code" href="a00326_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1">med_mesh_type</a>    meshtype;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nstep;
-  <span class="keywordtype">char</span> dtunit  [<a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> unitname[2*<a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">char</span> tmp     [<a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-  <span class="keywordtype">int</span> ret=-1;
-
-  <span class="comment">/* open file */</span>
-  fid = <a name="a8"></a><a class="code" href="a01034_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;UsesCase_MEDstructElement_1.med&quot;</span>,<a name="a9"></a><a class="code" href="a00326_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>);
-  <span class="keywordflow">if</span> (fid &lt; 0) {
-    <a name="a10"></a><a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file creation ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
- 
-  <span class="comment">/* STEP 1 */</span>
-
-  <span class="comment">/* how many support mesh in the file ? */</span>
-  <span class="keywordflow">if</span> ((nsmesh = <a name="a11"></a><a class="code" href="a01045_ga19e188df09fd462a4a91a6c5dd6ffe7d.html#ga19e188df09fd462a4a91a6c5dd6ffe7d" title="Cette routine permet de lire le nombre de maillages support dans un fichier.">MEDnSupportMesh</a>(fid)) &lt; 0 ) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read number of support mesh ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-  
-  <span class="comment">/* read each support mesh */</span>
-  <span class="keywordflow">for</span> (i=0; i&lt;nsmesh; i++) {
-    <span class="keywordflow">if</span> ( <a name="a12"></a><a class="code" href="a01045_ga23ddf2e0ab45f4e7a37be051aa5753e4.html#ga23ddf2e0ab45f4e7a37be051aa5753e4" title="Cette routine permet de lire les informations relatives à un maillage support dans...">MEDsupportMeshInfo</a>(fid, i+1, supportmeshname, &amp;spacedim, &amp;meshdim, description,
-                            &amp;axistype, axisname, axisunit) &lt; 0 ) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read information about mesh support ...&quot;</span>);
-      <span class="keywordflow">goto</span> ERROR;
-    }
-    
-    <span class="comment">/* read how many nodes in the mesh */</span>
-    <span class="keywordflow">if</span> ((nnode = <a name="a13"></a><a class="code" href="a01040_ga45758103360dacf7b8a6c53ebfa4d7e5.html#ga45758103360dacf7b8a6c53ebfa4d7e5" title="Cette routine permet de lire le nombre d&amp;#39;entités dans un maillage pour une séquence...">MEDmeshnEntity</a>(fid, supportmeshname, <a name="a14"></a><a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a name="a15"></a><a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a name="a16"></a><a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>, <a name="a17"></a><a class="code" href="a00326_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>,
-                                <a name="a18"></a><a class="code" href="a00326_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bad78949eab3c743083dfbf687c92bbdcb">MED_COORDINATE</a>, <a name="a19"></a><a class="code" href="a00326_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a2b1e772016688b78b808e96a44d1ee02">MED_NO_CMODE</a>, &amp;coordinatechangement,
-                                &amp;geotransformation)) &lt; 0) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read number of nodes ...&quot;</span>);
-      <span class="keywordflow">goto</span> ERROR;
-    }
-  
-    <span class="comment">/* read mesh nodes coordinates */</span>
-    coordinates = (<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*nnode*spacedim);
-    
-    <span class="keywordflow">if</span> (<a name="a20"></a><a class="code" href="a01040_ga392a4bd4e6d340020755de7353f8a528.html#ga392a4bd4e6d340020755de7353f8a528" title="Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds...">MEDmeshNodeCoordinateRd</a>(fid, supportmeshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a name="a21"></a><a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,
-                                coordinates) &lt; 0) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read nodes coordinates ...&quot;</span>);
-      free(coordinates);
-      <span class="keywordflow">goto</span> ERROR;
-    }
-  
-    <span class="comment">/* free memory */</span>
-    free(coordinates);
-  
-    <span class="comment">/* ... In this case, we suppose that we have only MED_SEG2</span>
-<span class="comment">     *     as cell elements in our support meshes </span>
-<span class="comment">     *     a real code working would check ...  */</span>
-    <span class="keywordflow">if</span> ((nseg2 = <a class="code" href="a01040_ga45758103360dacf7b8a6c53ebfa4d7e5.html#ga45758103360dacf7b8a6c53ebfa4d7e5" title="Cette routine permet de lire le nombre d&amp;#39;entités dans un maillage pour une séquence...">MEDmeshnEntity</a>(fid, supportmeshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a name="a22"></a><a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,<a name="a23"></a><a class="code" href="a00326_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,
-                                <a name="a24"></a><a class="code" href="a00326_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bac845229e0179819897411d7cb9186824">MED_CONNECTIVITY</a>, <a name="a25"></a><a class="code" href="a00326_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a>, &amp;coordinatechangement,
-                                &amp;geotransformation)) &lt; 0) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : number of MED_SEG2 ...&quot;</span>);
-      <span class="keywordflow">goto</span> ERROR;
-    }
-  
-    <span class="comment">/* read MED_SEG2 connectivity if necessary */</span>
-    <span class="keywordflow">if</span> (nseg2 &gt; 0) {
-      seg2connectivity = (<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>)*nseg2*2);
-      
-      <span class="keywordflow">if</span> (<a name="a26"></a><a class="code" href="a01040_ga014f716ad13c72466b4aa94237876bf5.html#ga014f716ad13c72466b4aa94237876bf5" title="Cette routine permet de lire dans un maillage le tableau des connectivités pour...">MEDmeshElementConnectivityRd</a>(fid, supportmeshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,
-                                       <a class="code" href="a00326_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>, <a class="code" href="a00326_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a>, <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, seg2connectivity) &lt; 0) {
-        <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : MED_SEG2 connectivity ...&quot;</span>);
-        free(seg2connectivity);
-        <span class="keywordflow">goto</span> ERROR;  
-      }
-      
-      free(seg2connectivity);
-    }
-
-  }
-  <span class="comment">/* STEP 2 */</span>
-  <span class="comment">/* how many struct element models ? */</span>
-  <span class="keywordflow">if</span> ((nmodels =  <a name="a27"></a><a class="code" href="a01043_ga09f7085855b24af662c32291d0816a59.html#ga09f7085855b24af662c32291d0816a59" title="Cette routine renvoie le nombre de modèles d&amp;#39;éléments de structure.">MEDnStructElement</a>(fid)) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read number of struct element models ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-
-  geotype = (<a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>)*nmodels);
-  nvaratt = (<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>)*nmodels);
-  
-
-  <span class="comment">/* read each model */</span>
-  <span class="keywordflow">for</span> (i=0; i&lt;nmodels; i++) {
-        <span class="keywordflow">if</span> (<a name="a28"></a><a class="code" href="a01043_ga6caf4937712d2a1d39ab1fd1482f61a3.html#ga6caf4937712d2a1d39ab1fd1482f61a3" title="Cette routine décrit les caractéristiques d&amp;#39;un modèle d&amp;#39;élément de structure...">MEDstructElementInfo</a>(fid, i+1, elementname, geotype+i, &amp;elementdim,
-                                 supportmeshname, &amp;entitype, &amp;nnode, &amp;ncell,
-                                 &amp;geocelltype, &amp;nconstatt, &amp;anyprofile, nvaratt+i) &lt; 0) {
-          <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : struct element models information ...&quot;</span>);
-          <span class="keywordflow">goto</span> ERROR;
-        }
-
-        <span class="comment">/* read constant attribute(s) */</span>
-        <span class="keywordflow">for</span> (j=0; j&lt;nconstatt; j++) {
-          <span class="keywordflow">if</span> ( <a name="a29"></a><a class="code" href="a01043_gae18e73993c83d627ef6f3684694ab930.html#gae18e73993c83d627ef6f3684694ab930" title="Cette routine décrit les caractéristiques d&amp;#39;un attribut constant de modèle...">MEDstructElementConstAttInfo</a>(fid, elementname, j+1, 
-                                            attname, &amp;atttype, &amp;nattcomp, &amp;attentitype,
-                                            profilename, &amp;profilesize) &lt; 0) {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : const attribute information ...&quot;</span>);
-            <span class="keywordflow">goto</span> ERROR;
-          }
-
-          <span class="comment">/* memory allocation */</span>
-          <span class="keywordflow">if</span> (profilesize != 0)
-            size = profilesize*nattcomp*<a name="a30"></a><a class="code" href="a01043_ga40d7f05b412bc08666b765a25c0388a1.html#ga40d7f05b412bc08666b765a25c0388a1" title="Cette routine renvoie la taille en octets du type élémentaire atttype.">MEDstructElementAttSizeof</a>(atttype);
-          <span class="keywordflow">else</span>
-            <span class="keywordflow">if</span> (entitype == <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>)
-              size = nnode*nattcomp*<a class="code" href="a01043_ga40d7f05b412bc08666b765a25c0388a1.html#ga40d7f05b412bc08666b765a25c0388a1" title="Cette routine renvoie la taille en octets du type élémentaire atttype.">MEDstructElementAttSizeof</a>(atttype);
-            <span class="keywordflow">else</span>
-              size = ncell*nattcomp*<a class="code" href="a01043_ga40d7f05b412bc08666b765a25c0388a1.html#ga40d7f05b412bc08666b765a25c0388a1" title="Cette routine renvoie la taille en octets du type élémentaire atttype.">MEDstructElementAttSizeof</a>(atttype);
-          <span class="keywordflow">if</span> ( atttype == <a name="a31"></a><a class="code" href="a00326_ab6689ff0f472c1b88f02f030d34825b8.html#ab6689ff0f472c1b88f02f030d34825b8af8c39990c775c4813629cfb6947cbc9e">MED_ATT_NAME</a>) ++size;
-          value = (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *) malloc(size);
-
-          <span class="comment">/* read attribute(s) value(s) */</span>
-          <span class="keywordflow">if</span> ( <a name="a32"></a><a class="code" href="a01043_gad1ed6ae520fcf95a45b6496b32a7a530.html#gad1ed6ae520fcf95a45b6496b32a7a530" title="Cette routine lit la valeur d&amp;#39;un attribut caractéristique constant d&amp;#39;un...">MEDstructElementConstAttRd</a>(fid, elementname, attname, (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *)value ) &lt; 0 ) {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : const attribute value ...&quot;</span>);
-            free(value);
-            <span class="keywordflow">goto</span> ERROR;
-          }
-
-          free(value);
-
-        }
-
-        <span class="comment">/* read variable attribute(s)                              */</span>
-        <span class="comment">/* values must be read in a computation mesh =&gt; see STEP 3 */</span>
-  }
-
-  <span class="comment">/* STEP 3 */</span>
-
-  <span class="comment">/* </span>
-<span class="comment">   * ... In this case, we know that the MED file has only one mesh, </span>
-<span class="comment">   * a real code working would check ... </span>
-<span class="comment">   */</span>
-  <span class="comment">/* read mesh informations : mesh dimension, space dimension ... */</span>
-  <span class="keywordflow">if</span> (<a name="a33"></a><a class="code" href="a01040_gaf5e84a05155579ded1ba18a672385f97.html#gaf5e84a05155579ded1ba18a672385f97" title="Cette routine permet de lire les informations relatives à un maillage en précisant...">MEDmeshInfoByName</a>(fid, computmeshname, &amp;spacedim, &amp;meshdim, &amp;meshtype, description, 
-                        dtunit, &amp;sortingtype, &amp;nstep, &amp;axistype, axisname, unitname) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : mesh info ...&quot;</span>);
-    <span class="keywordflow">goto</span> ERROR;
-  }
-
-
-  <span class="comment">/* Get dynamically struct element name for each struct element model,</span>
-<span class="comment">     then for each type read the connectivity if a support mesh exist and</span>
-<span class="comment">     finaly the variable(s) attribute(s) */</span>
-  <span class="keywordflow">for</span> (i=0;i&lt;nmodels;i++) {
-
-    <span class="comment">/* read how many MED_STRUCT_ELEMENT of type *(geotype+i) there is in the mesh */</span>
-    <span class="keywordflow">if</span> ((nentities = <a class="code" href="a01040_ga45758103360dacf7b8a6c53ebfa4d7e5.html#ga45758103360dacf7b8a6c53ebfa4d7e5" title="Cette routine permet de lire le nombre d&amp;#39;entités dans un maillage pour une séquence...">MEDmeshnEntity</a>(fid, computmeshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, <a name="a34"></a><a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a>,*(geotype+i),
-                                    <a class="code" href="a00326_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bac845229e0179819897411d7cb9186824">MED_CONNECTIVITY</a>, <a class="code" href="a00326_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a>, &amp;coordinatechangement,
-                                    &amp;geotransformation)) &lt; 0) {
-      <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : number of MED_STRUCT_ELEMENT ...&quot;</span>);
-      <span class="keywordflow">goto</span> ERROR;
-    }
-
-    <span class="keywordflow">if</span> (<a name="a35"></a><a class="code" href="a01043_gab6cc5a1b97bee5ee0126092dd9d65771.html#gab6cc5a1b97bee5ee0126092dd9d65771" title="Cette routine renvoie le nom du modèle d&amp;#39;éléments de structure associé au...">MEDstructElementName</a>(fid,*(geotype+i),elementname) &lt; 0) {
-          <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : get element name ...&quot;</span>);
-          <span class="keywordflow">goto</span> ERROR;
-    }
-
-    <span class="keywordflow">for</span> (j=0; j&lt;*(nvaratt+i); j++) {
-
-      <span class="comment">/* read informations about each attribute */</span>
-      <span class="keywordflow">if</span> ( <a name="a36"></a><a class="code" href="a01043_ga0cc47995358440cb879ce89fd34eefc5.html#ga0cc47995358440cb879ce89fd34eefc5" title="Cette routine décrit les caractéristiques d&amp;#39;un attribut variable de modèle...">MEDstructElementVarAttInfo</a>(fid, elementname, j+1,
-                                      attname, &amp;atttype, &amp;nattcomp) &lt; 0) {
-            <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : var attribute information ...&quot;</span>);
-            <span class="keywordflow">goto</span> ERROR;
-      }
-
-      <span class="comment">/* memory allocation */</span>
-      <span class="keywordflow">if</span> (entitype == <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>)
-        size = nattcomp*nentities*<a class="code" href="a01043_ga40d7f05b412bc08666b765a25c0388a1.html#ga40d7f05b412bc08666b765a25c0388a1" title="Cette routine renvoie la taille en octets du type élémentaire atttype.">MEDstructElementAttSizeof</a>(atttype);
-      <span class="keywordflow">else</span>
-        size = nattcomp*nentities*<a class="code" href="a01043_ga40d7f05b412bc08666b765a25c0388a1.html#ga40d7f05b412bc08666b765a25c0388a1" title="Cette routine renvoie la taille en octets du type élémentaire atttype.">MEDstructElementAttSizeof</a>(atttype);
-      <span class="keywordflow">if</span> ( atttype == <a class="code" href="a00326_ab6689ff0f472c1b88f02f030d34825b8.html#ab6689ff0f472c1b88f02f030d34825b8af8c39990c775c4813629cfb6947cbc9e">MED_ATT_NAME</a>) ++size;
-      value = (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> *) malloc(size);
-
-      <span class="comment">/* read attribute values */</span>
-      <span class="keywordflow">if</span> (<a name="a37"></a><a class="code" href="a01043_gadaad15d6beac5cd36a36587894afa35c.html#gadaad15d6beac5cd36a36587894afa35c" title="Cette routine lit les valeurs d&amp;#39;un attribut caractéristique variable sur les...">MEDmeshStructElementVarAttRd</a>(fid, computmeshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>,
-                                       *(geotype+i), attname, value ) &lt; 0) {
-        <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : read variable attributes values ...&quot;</span>);
-        free(value);
-        <span class="keywordflow">goto</span> ERROR;
-      }
-
-      <span class="comment">/*TODO : Lire les connectivit�s des �l�ments de structures */</span>
-
-      free(value);
-
-    }
-  }
-
-  ret=0;
- ERROR:
-  
-  free(geotype);
-  free(nvaratt);
-
-  <span class="comment">/* close file */</span>
-  <span class="keywordflow">if</span> (<a name="a38"></a><a class="code" href="a01034_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file closing ...&quot;</span>);
-    ret=-1;
-  }
-
-  <span class="keywordflow">return</span> ret;
-}
-
+<h1>f/test20.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
+<a name="l00002"></a>00002 <span class="comment">C*</span>
+<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
+<a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
+<a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
+<a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
+<a name="l00007"></a>00007 <span class="comment">C*  (at your option) any later version.</span>
+<a name="l00008"></a>00008 <span class="comment">C*</span>
+<a name="l00009"></a>00009 <span class="comment">C*  MED is distributed in the hope that it will be useful,</span>
+<a name="l00010"></a>00010 <span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<a name="l00011"></a>00011 <span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<a name="l00012"></a>00012 <span class="comment">C*  GNU Lesser General Public License for more details.</span>
+<a name="l00013"></a>00013 <span class="comment">C*</span>
+<a name="l00014"></a>00014 <span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span>
+<a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<a name="l00016"></a>00016 <span class="comment">C*</span>
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 <span class="comment">C ******************************************************************************</span>
+<a name="l00019"></a>00019 <span class="comment">C * - Nom du fichier : test20.f</span>
+<a name="l00020"></a>00020 <span class="comment">C *</span>
+<a name="l00021"></a>00021 <span class="comment">C * - Description : montage/demontage de fichiers MED. </span>
+<a name="l00022"></a>00022 <span class="comment">C *</span>
+<a name="l00023"></a>00023 <span class="comment">C ******************************************************************************</span>
+<a name="l00024"></a>00024       <span class="keyword">program</span> <a class="code" href="a00836_ad7cd2ef1eb786d4b29e29f7312eea3a0.html#ad7cd2ef1eb786d4b29e29f7312eea3a0">test20</a>
+<a name="l00025"></a>00025 <span class="comment">C     </span>
+<a name="l00026"></a>00026       <span class="keyword">implicit none</span>
+<a name="l00027"></a>00027       include <span class="stringliteral">&apos;med.hf&apos;</span>
+<a name="l00028"></a>00028 <span class="comment">C</span>
+<a name="l00029"></a>00029 <span class="comment">C</span>
+<a name="l00030"></a>00030       <span class="keywordtype">integer</span> cret, fid, ncha, nmaa, mid, mid2
+<a name="l00031"></a>00031       <span class="keywordtype">integer</span> i, ncomp, type
+<a name="l00032"></a>00032       <span class="keywordtype">character*16</span>  comp(3), unit(3), dtunit
+<a name="l00033"></a>00033       <span class="keywordtype">character*64</span>  nomcha,nommaa
+<a name="l00034"></a>00034       <span class="keywordtype">integer</span> lmesh, ncst
+<a name="l00035"></a>00035 <span class="comment">C</span>
+<a name="l00036"></a>00036 <span class="comment">C     ** Ouverture du fichier test2.med en mode lecture ajout</span>
+<a name="l00037"></a>00037       call <a class="code" href="a01058_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&apos;test2.med&apos;</span>,<a class="code" href="a00332_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a09bafcc9e6dad89588c12c9d6a9efa12">MED_ACC_RDEXT</a>, cret)
+<a name="l00038"></a>00038       print *,cret 
+<a name="l00039"></a>00039       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00040"></a>00040          print *,<span class="stringliteral">&apos;Erreur ouverture du fichier&apos;</span>
+<a name="l00041"></a>00041          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00042"></a>00042       <span class="keyword">endif</span>      
+<a name="l00043"></a>00043       print *,<span class="stringliteral">&apos;On ouvre le fichier test2.med&apos;</span>
+<a name="l00044"></a>00044 <span class="comment">C</span>
+<a name="l00045"></a>00045 <span class="comment">C     ** Lecture du nombre de champ</span>
+<a name="l00046"></a>00046       call <a class="code" href="a01057_gab3f938bf89ffceff9981225942d16514.html#gab3f938bf89ffceff9981225942d16514">mfdnfd</a>(fid,ncha,cret)
+<a name="l00047"></a>00047       print *,cret
+<a name="l00048"></a>00048       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00049"></a>00049          print *,<span class="stringliteral">&apos;Erreur lecture du nombre de champ&apos;</span>
+<a name="l00050"></a>00050          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00051"></a>00051       <span class="keyword">endif</span>      
+<a name="l00052"></a>00052       print *,<span class="stringliteral">&apos;Nombre de champs dans test2.med : &apos;</span>,ncha
+<a name="l00053"></a>00053 <span class="comment">C</span>
+<a name="l00054"></a>00054 <span class="comment">C     ** Montage du fichier test10.med (acces aux champs et maillages)</span>
+<a name="l00055"></a>00055       call <a class="code" href="a01058_ga4110ef3056468b90d52f86c2866d5e0b.html#ga4110ef3056468b90d52f86c2866d5e0b">mfiomn</a>(fid, <span class="stringliteral">&apos;test10.med&apos;</span>, <a class="code" href="a00332_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648a15839cd5f93479fe8a6e1564456994a1">MED_FIELD</a>, mid, cret)
+<a name="l00056"></a>00056       print *,cret
+<a name="l00057"></a>00057       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00058"></a>00058          print *,<span class="stringliteral">&apos;Erreur montage du fichier&apos;</span>
+<a name="l00059"></a>00059          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00060"></a>00060       <span class="keyword">endif</span>      
+<a name="l00061"></a>00061       print *,<span class="stringliteral">&apos;On monte les champs du fichier test10.med&apos;</span>
+<a name="l00062"></a>00062 <span class="comment">C</span>
+<a name="l00063"></a>00063 <span class="comment">C     ** Lecture du nombre de champ apres montage</span>
+<a name="l00064"></a>00064       call <a class="code" href="a01057_gab3f938bf89ffceff9981225942d16514.html#gab3f938bf89ffceff9981225942d16514">mfdnfd</a>(fid,ncha,cret)
+<a name="l00065"></a>00065       print *,cret
+<a name="l00066"></a>00066       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00067"></a>00067          print *,<span class="stringliteral">&apos;Erreur lecture du nombre de champ&apos;</span>
+<a name="l00068"></a>00068          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00069"></a>00069       <span class="keyword">endif</span>      
+<a name="l00070"></a>00070       print *,<span class="stringliteral">&apos;Nombre de champs dans test2.med apres montage : &apos;</span>,ncha
+<a name="l00071"></a>00071 <span class="comment">C</span>
+<a name="l00072"></a>00072 <span class="comment">C     ** Acces a tous les champs de test10.med a travers le point de </span>
+<a name="l00073"></a>00073 <span class="comment">C     ** montage</span>
+<a name="l00074"></a>00074 <span class="comment">C</span>
+<a name="l00075"></a>00075       <span class="keyword">do</span> 10 i = 1,ncha
+<a name="l00076"></a>00076 <span class="comment">C</span>
+<a name="l00077"></a>00077 <span class="comment">C        ** Lecture du nombre de composante dans le champ</span>
+<a name="l00078"></a>00078          call <a class="code" href="a01057_gaba0c5e98f838ac894ecdb8b2d160d045.html#gaba0c5e98f838ac894ecdb8b2d160d045">mfdnfc</a>(fid,i,ncomp,cret)
+<a name="l00079"></a>00079          print *,cret
+<a name="l00080"></a>00080          <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00081"></a>00081             print *,<span class="stringliteral">&apos;Erreur lecture du nombre de composante&apos;</span>
+<a name="l00082"></a>00082             call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00083"></a>00083          <span class="keyword">endif</span>      
+<a name="l00084"></a>00084 <span class="comment">C</span>
+<a name="l00085"></a>00085  10   continue
+<a name="l00086"></a>00086 <span class="comment">C    </span>
+<a name="l00087"></a>00087 <span class="comment">C</span>
+<a name="l00088"></a>00088 <span class="comment">C     ** Demontage de test10.med</span>
+<a name="l00089"></a>00089       call <a class="code" href="a01058_ga19946219dd1ba0c71df93f89b3457084.html#ga19946219dd1ba0c71df93f89b3457084">mfioun</a>(fid, mid, <a class="code" href="a00332_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648a15839cd5f93479fe8a6e1564456994a1">MED_FIELD</a>, cret)
+<a name="l00090"></a>00090       print *,cret
+<a name="l00091"></a>00091       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00092"></a>00092          print *,<span class="stringliteral">&apos;Erreur demontage du fichier&apos;</span>
+<a name="l00093"></a>00093          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00094"></a>00094       <span class="keyword">endif</span>      
+<a name="l00095"></a>00095       print *,<span class="stringliteral">&apos;On demonte le fichier test10.med&apos;</span>
+<a name="l00096"></a>00096 <span class="comment">C</span>
+<a name="l00097"></a>00097 <span class="comment">C     ** Lecture du nombre de champ apres demontage</span>
+<a name="l00098"></a>00098       call <a class="code" href="a01057_gab3f938bf89ffceff9981225942d16514.html#gab3f938bf89ffceff9981225942d16514">mfdnfd</a>(fid,ncha,cret)
+<a name="l00099"></a>00099       print *,cret
+<a name="l00100"></a>00100       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00101"></a>00101          print *,<span class="stringliteral">&apos;Erreur lecture du nombre de champ&apos;</span>
+<a name="l00102"></a>00102          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00103"></a>00103       <span class="keyword">endif</span>      
+<a name="l00104"></a>00104       print *,<span class="stringliteral">&apos;Nombre de champs apres demontage : &apos;</span>,ncha
+<a name="l00105"></a>00105 <span class="comment">C</span>
+<a name="l00106"></a>00106 <span class="comment">C     ** Fermeture du fichier</span>
+<a name="l00107"></a>00107       call <a class="code" href="a01058_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
+<a name="l00108"></a>00108       print *, cret
+<a name="l00109"></a>00109       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00110"></a>00110          print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
+<a name="l00111"></a>00111          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00112"></a>00112       <span class="keyword">endif</span>      
+<a name="l00113"></a>00113       print *,<span class="stringliteral">&apos;On ferme le fichier test2.med&apos;</span>
+<a name="l00114"></a>00114 <span class="comment">C</span>
+<a name="l00115"></a>00115 <span class="comment">C     ** Creation du fichier test20.med</span>
+<a name="l00116"></a>00116       call <a class="code" href="a01058_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&apos;test20.med&apos;</span>,<a class="code" href="a00332_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85ab53f10a6b700d1087d7a50710fe29f00">MED_ACC_RDWR</a>,cret)
+<a name="l00117"></a>00117       print *,cret
+<a name="l00118"></a>00118       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00119"></a>00119          print *,<span class="stringliteral">&apos;Erreur creation du fichier&apos;</span>
+<a name="l00120"></a>00120          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00121"></a>00121       <span class="keyword">endif</span>      
+<a name="l00122"></a>00122       print *,<span class="stringliteral">&apos;Creation du fichier test20.med&apos;</span>
+<a name="l00123"></a>00123 <span class="comment">C</span>
+<a name="l00124"></a>00124 <span class="comment">C     ** Montage du fichier test2.med (acces aux maillages)</span>
+<a name="l00125"></a>00125       call <a class="code" href="a01058_ga4110ef3056468b90d52f86c2866d5e0b.html#ga4110ef3056468b90d52f86c2866d5e0b">mfiomn</a>(fid, <span class="stringliteral">&apos;test2.med&apos;</span>, <a class="code" href="a00332_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648a741065b9e55fc3dc2ca055b74461adc9">MED_MESH</a>, mid, cret)
+<a name="l00126"></a>00126       print *,cret
+<a name="l00127"></a>00127       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00128"></a>00128          print *,<span class="stringliteral">&apos;Erreur montage du fichier&apos;</span>
+<a name="l00129"></a>00129          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00130"></a>00130       <span class="keyword">endif</span>      
+<a name="l00131"></a>00131       print *,<span class="stringliteral">&apos;On monte le fichier test2.med&apos;</span>
+<a name="l00132"></a>00132 <span class="comment">C</span>
+<a name="l00133"></a>00133 <span class="comment">C     ** Lecture du nombre de maillage apres montage</span>
+<a name="l00134"></a>00134       call <a class="code" href="a01064_gaa5b32afa34c872e3dc8a844040fe0657.html#gaa5b32afa34c872e3dc8a844040fe0657">mmhnmh</a>(fid,nmaa,cret)
+<a name="l00135"></a>00135       print *,cret
+<a name="l00136"></a>00136       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00137"></a>00137          print *,<span class="stringliteral">&apos;Erreur lecture du nombre de maillage&apos;</span>
+<a name="l00138"></a>00138          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00139"></a>00139       <span class="keyword">endif</span>      
+<a name="l00140"></a>00140       print *,<span class="stringliteral">&apos;Nombre de maillage apres montage : &apos;</span>, nmaa
+<a name="l00141"></a>00141 <span class="comment">C</span>
+<a name="l00142"></a>00142 <span class="comment">C     ** Montage du fichier test10.med (acces aux champs)</span>
+<a name="l00143"></a>00143       call <a class="code" href="a01058_ga4110ef3056468b90d52f86c2866d5e0b.html#ga4110ef3056468b90d52f86c2866d5e0b">mfiomn</a>(fid, <span class="stringliteral">&apos;test10.med&apos;</span>, <a class="code" href="a00332_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648a15839cd5f93479fe8a6e1564456994a1">MED_FIELD</a>, mid2, cret)
+<a name="l00144"></a>00144       print *,cret
+<a name="l00145"></a>00145       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00146"></a>00146          print *,<span class="stringliteral">&apos;Erreur montage du fichier&apos;</span>
+<a name="l00147"></a>00147          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00148"></a>00148       <span class="keyword">endif</span>      
+<a name="l00149"></a>00149       print *,<span class="stringliteral">&apos;On monte le fichier test10.med&apos;</span>
+<a name="l00150"></a>00150 <span class="comment">C</span>
+<a name="l00151"></a>00151 <span class="comment">C     ** Lecture du nombre de champs apres montage</span>
+<a name="l00152"></a>00152       call <a class="code" href="a01057_gab3f938bf89ffceff9981225942d16514.html#gab3f938bf89ffceff9981225942d16514">mfdnfd</a>(fid,ncha,cret)
+<a name="l00153"></a>00153       print *,cret
+<a name="l00154"></a>00154       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00155"></a>00155          print *,<span class="stringliteral">&apos;Erreur lecture du nombre de champ&apos;</span>
+<a name="l00156"></a>00156          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00157"></a>00157       <span class="keyword">endif</span>      
+<a name="l00158"></a>00158       print *,<span class="stringliteral">&apos;Nombre de champ  apres montage : &apos;</span>,ncha
+<a name="l00159"></a>00159 <span class="comment">C</span>
+<a name="l00160"></a>00160 <span class="comment">C     ** Demontage de test10.med</span>
+<a name="l00161"></a>00161       call <a class="code" href="a01058_ga19946219dd1ba0c71df93f89b3457084.html#ga19946219dd1ba0c71df93f89b3457084">mfioun</a>(fid, mid2,<a class="code" href="a00332_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648a15839cd5f93479fe8a6e1564456994a1">MED_FIELD</a>,cret)
+<a name="l00162"></a>00162       print *,cret
+<a name="l00163"></a>00163       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00164"></a>00164          print *,<span class="stringliteral">&apos;Erreur demontage du fichier&apos;</span>
+<a name="l00165"></a>00165          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00166"></a>00166       <span class="keyword">endif</span>      
+<a name="l00167"></a>00167       print *,<span class="stringliteral">&apos;On demonte test10.med&apos;</span>
+<a name="l00168"></a>00168 <span class="comment">C</span>
+<a name="l00169"></a>00169 <span class="comment">C     ** Demontage de test2.med</span>
+<a name="l00170"></a>00170       call <a class="code" href="a01058_ga19946219dd1ba0c71df93f89b3457084.html#ga19946219dd1ba0c71df93f89b3457084">mfioun</a>(fid, mid,<a class="code" href="a00332_a5e06cfaa421118c530bd15f0628dc648.html#a5e06cfaa421118c530bd15f0628dc648a741065b9e55fc3dc2ca055b74461adc9">MED_MESH</a>,cret)
+<a name="l00171"></a>00171       print *,cret
+<a name="l00172"></a>00172       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00173"></a>00173          print *,<span class="stringliteral">&apos;Erreur demontage du fichier&apos;</span>
+<a name="l00174"></a>00174          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00175"></a>00175       <span class="keyword">endif</span>      
+<a name="l00176"></a>00176       print *,<span class="stringliteral">&apos;On demonte test2.med&apos;</span>
+<a name="l00177"></a>00177 <span class="comment">C</span>
+<a name="l00178"></a>00178 <span class="comment">C     ** Fermeture du fichier</span>
+<a name="l00179"></a>00179       call <a class="code" href="a01058_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
+<a name="l00180"></a>00180       print *,cret
+<a name="l00181"></a>00181       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00182"></a>00182          print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
+<a name="l00183"></a>00183          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00184"></a>00184       <span class="keyword">endif</span>      
+<a name="l00185"></a>00185       print *,<span class="stringliteral">&apos;Fermeture du fichier test20.med&apos;</span>
+<a name="l00186"></a>00186 <span class="comment">C</span>
+<a name="l00187"></a>00187 <span class="keyword">      end</span>
+<a name="l00188"></a>00188 <span class="comment">C</span>
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:07 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

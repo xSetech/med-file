@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier medinterp.f</title>
+<title>MED fichier: Référence du fichier MEDimport.hxx</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,31 +16,33 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_9e8aa819f6cc17fdfd61570823c4ccc2.html">fi</a>
+  <div class="navpath"><a class="el" href="dir_a0aa163f1191afd35e07e4162b62c072.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_1c2e039cab605be7c1ddddc381601aab.html">medimport</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_204abed11affc8a3719af5598e74f7e1.html">include</a>
   </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier medinterp.f</h1>
+<h1>Référence du fichier MEDimport.hxx</h1><code>#include &quot;<a class="el" href="a00505_source.html">medimportcxx_win_dll.h</a>&quot;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de MEDimport.hxx:</div>
+<div class="dynsection">
+<div class="center"><img src="a01485.jpg" border="0" usemap="#MEDimport_8hxx_map" alt=""/></div>
+<map name="MEDimport_8hxx_map" id="MEDimport_8hxx">
+<area shape="rect" id="node3" href="a00505.html" title="medimportcxx_win_dll.h" alt="" coords="5,86,165,117"/></map>
+</div>
+<div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dynsection">
+<div class="center"><img src="a01486.jpg" border="0" usemap="#MEDimport_8hxxdep_map" alt=""/></div>
+<map name="MEDimport_8hxxdep_map" id="MEDimport_8hxxdep">
+<area shape="rect" id="node3" href="a00504.html" title="medimportcxx.cxx" alt="" coords="5,86,133,117"/></map>
+</div>
+
 <p><a href="a00502_source.html">Aller au code source de ce fichier.</a></p>
 <table border="0" cellpadding="0" cellspacing="0">
 <tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01051_ga6043fb74b17a756d1cb0e0130560db67.html#ga6043fb74b17a756d1cb0e0130560db67">mipcre</a> (fid, name, gtype, cnode, nvar, maxd, nmaxc, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de créer une nouvelle fonction d'interpolation polynômiale nommée <em>interpname</em>.  <a href="a01051_ga6043fb74b17a756d1cb0e0130560db67.html#ga6043fb74b17a756d1cb0e0130560db67"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01051_ga47fb2995a1a920e720901127669bddc8.html#ga47fb2995a1a920e720901127669bddc8">mipbfw</a> (fid, name, it, nc, pw, co, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet l'écriture d'une fonction de base/forme de l'interpolation <em>interpname</em>.  <a href="a01051_ga47fb2995a1a920e720901127669bddc8.html#ga47fb2995a1a920e720901127669bddc8"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01051_gaffcbfcdc12ace78e5fdfa3d3162f8785.html#gaffcbfcdc12ace78e5fdfa3d3162f8785">mipbfr</a> (fid, name, it, nc, pw, co, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture d'une fonction de base/forme de l'interpolation <em>interpname</em>.  <a href="a01051_gaffcbfcdc12ace78e5fdfa3d3162f8785.html#gaffcbfcdc12ace78e5fdfa3d3162f8785"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01051_gab0bc5d8a91ff9decf980673eba3850f2.html#gab0bc5d8a91ff9decf980673eba3850f2">mipnip</a> (fid, n, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine renvoie le nombre d'interpolations disponibles dans le fichier.  <a href="a01051_gab0bc5d8a91ff9decf980673eba3850f2.html#gab0bc5d8a91ff9decf980673eba3850f2"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01051_gaa7dc205e0c8064ecfa76afaf828bb42e.html#gaa7dc205e0c8064ecfa76afaf828bb42e">mipiin</a> (fid, name, gtype, cnode, nbf, nvar, maxd, nmaxc, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette fonction informe des caractéristiques de la fonction d'interpolation nommée <em>interpname</em>.  <a href="a01051_gaa7dc205e0c8064ecfa76afaf828bb42e.html#gaa7dc205e0c8064ecfa76afaf828bb42e"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01051_gaf16d60904a25c13945f0164357228fda.html#gaf16d60904a25c13945f0164357228fda">mipipi</a> (fid, it, name, gtype, cnode, nbf, nvar, maxd, nmaxc, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette fonction informe des caractéristiques de la fonction d'interpolation n° <em>interpit</em>.  <a href="a01051_gaf16d60904a25c13945f0164357228fda.html#gaf16d60904a25c13945f0164357228fda"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01051_gaab6a18c32556fc0a7d1501c304cc4c7d.html#gaab6a18c32556fc0a7d1501c304cc4c7d">mipcsz</a> (fid, name, it, n, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine retourne ne nombre de coefficients/monômes de la fonction de base/forme n° <em>basisfunctit</em> de l'interpolation <em>interpname</em>.  <a href="a01051_gaab6a18c32556fc0a7d1501c304cc4c7d.html#gaab6a18c32556fc0a7d1501c304cc4c7d"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDIMPORTCXX_EXPORT int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00502_a150af53f6b8a79cc52d805eca175a1af.html#a150af53f6b8a79cc52d805eca175a1af">MEDimport</a> (char *filein, char *fileout)</td></tr>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:35 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:30 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

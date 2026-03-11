@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: usecases/c/MEDmesh_13.c</title>
+<title>MED fichier: f/2.3v3.0/test2.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,112 +18,85 @@
   </div>
 </div>
 <div class="contents">
-<h1>usecases/c/MEDmesh_13.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
-<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
-<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
-<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
-<span class="comment"> *  (at your option) any later version.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
-<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<span class="comment"> *  GNU Lesser General Public License for more details.</span>
-<span class="comment"> *</span>
-<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
-<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<span class="comment"> */</span>
-
-<span class="comment">/*</span>
-<span class="comment"> *  How to create an unstructured mesh </span>
-<span class="comment"> *</span>
-<span class="comment"> *  Use case 1 : a 2D unstructured mesh with 15 nodes, 8 triangular cells, 4 triangular cells</span>
-<span class="comment"> *  - Computation step : NO. </span>
-<span class="comment"> */</span>
-
-<span class="preprocessor">#include &lt;med.h&gt;</span>
-<span class="preprocessor">#define MESGERR 1</span>
-<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
-
-<span class="preprocessor">#include &lt;string.h&gt;</span>
-
-<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00771_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {
-  <a name="a1"></a><a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
-  <span class="keywordtype">char</span> meshname[<a name="a2"></a><a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;2D unstructured mesh&quot;</span>;
-  <a name="a3"></a><a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> spacedim = 2;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> meshdim = 2;
-  <span class="keywordtype">char</span> axisname[2*<a name="a4"></a><a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;x               y               &quot;</span>;
-  <span class="keywordtype">char</span> unitname[2*<a class="code" href="a00326_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;cm              cm              &quot;</span>;
-  <a name="a5"></a><a class="code" href="a00325_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> coordinates[30] = { 2.,1.,  7.,1.,  12.,1.,  17.,1.,  22.,1.,
-                                2.,6.,  7.,6.,  12.,6.,  17.,6.,  22.,6.,
-                                2.,11., 7.,11., 12.,11., 17.,11., 22.,11.};
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nnodes = 15;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> triaconnectivity[24] = { 1,7,6,   2,7,1,  3,7,2,   8,7,3,   
-                                   13,7,8, 12,7,13, 11,7,12, 6,7,11 };
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ntria3 = 8;
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> quadconnectivity[16] = {3,4,9,8,    4,5,10,9, 
-                                  15,14,9,10, 13,8,9,14};
-  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nquad4 = 4;
-  
-  <span class="comment">/* open MED file */</span>
-  fid = <a name="a6"></a><a class="code" href="a01034_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;UsesCase_MEDmesh_1.med&quot;</span>,<a name="a7"></a><a class="code" href="a00326_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a>);
-  <span class="keywordflow">if</span> (fid &lt; 0) {
-    <a name="a8"></a><a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file creation ...&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-
-  <span class="comment">/* write a comment in the file */</span>
-  <span class="keywordflow">if</span> (<a name="a9"></a><a class="code" href="a01034_ga08d625f5403fefb9deb7d47f9a915c41.html#ga08d625f5403fefb9deb7d47f9a915c41" title="Ecriture d&amp;#39;un descripteur dans un fichier MED.">MEDfileCommentWr</a>(fid,<span class="stringliteral">&quot;A 2D unstructured mesh : 15 nodes, 12 cells&quot;</span>) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : write file description ...&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  
-  <span class="comment">/* mesh creation : a 2D unstructured mesh */</span>
-  <span class="keywordflow">if</span> (<a name="a10"></a><a class="code" href="a01040_ga6007c3f1a62732e7a46c5eca232be78a.html#ga6007c3f1a62732e7a46c5eca232be78a" title="Cette routine permet de créer un maillage dans un fichier.">MEDmeshCr</a>(fid, meshname, spacedim, meshdim, <a name="a11"></a><a class="code" href="a00326_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1a3719e53a4838d222f0a58148292fda41">MED_UNSTRUCTURED_MESH</a>, 
-                <span class="stringliteral">&quot;A 2D unstructured mesh&quot;</span>,<span class="stringliteral">&quot;&quot;</span>,<a name="a12"></a><a class="code" href="a00326_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798ae896b6adfbde9870b4e875e5167eddd0">MED_SORT_DTIT</a>,<a name="a13"></a><a class="code" href="a00326_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204da682ef7f1042079519664eae87f90297e">MED_CARTESIAN</a>, axisname, unitname) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : mesh creation ...&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-
-  <span class="comment">/* nodes coordinates in a cartesian axis in full interlace mode </span>
-<span class="comment">     (X1,Y1, X2,Y2, X3,Y3, ...) with no iteration and computation step </span>
-<span class="comment">  */</span>
-  <span class="keywordflow">if</span> (<a name="a14"></a><a class="code" href="a01040_gab2a6fcbbb0dfb0dba573320ed07f503b.html#gab2a6fcbbb0dfb0dba573320ed07f503b" title="Cette routine permet d&amp;#39;écrire dans un maillage le tableau des coordonnées des...">MEDmeshNodeCoordinateWr</a>(fid, meshname, <a name="a15"></a><a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a name="a16"></a><a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, 0.0,
-                              <a name="a17"></a><a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, nnodes, coordinates) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : nodes coordinates ...&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-
-  <span class="comment">/* cells connectiviy is defined in nodal mode */</span>
-  <span class="keywordflow">if</span> (<a name="a18"></a><a class="code" href="a01040_ga091f97ef25e5bb96e3d941b85131cea9.html#ga091f97ef25e5bb96e3d941b85131cea9" title="Cette routine permet d&amp;#39;écrire dans un maillage le tableau des connectivités...">MEDmeshElementConnectivityWr</a>(fid, meshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, 0.0, <a name="a19"></a><a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>, <a name="a20"></a><a class="code" href="a00326_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
-                                   <a name="a21"></a><a class="code" href="a00326_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a>, <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, ntria3, triaconnectivity) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : triangular cells connectivity ...&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-
-  <span class="keywordflow">if</span> (<a class="code" href="a01040_ga091f97ef25e5bb96e3d941b85131cea9.html#ga091f97ef25e5bb96e3d941b85131cea9" title="Cette routine permet d&amp;#39;écrire dans un maillage le tableau des connectivités...">MEDmeshElementConnectivityWr</a>(fid, meshname, <a class="code" href="a00326_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>, <a class="code" href="a00326_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>, 0.0, <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>, <a name="a22"></a><a class="code" href="a00326_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
-                                   <a class="code" href="a00326_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a>, <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, nquad4, quadconnectivity) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : quadrangular cells connectivity ...&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-
-  <span class="comment">/* create family 0 : by default, all mesh entities family number is 0 */</span>
-  <span class="keywordflow">if</span> (<a name="a23"></a><a class="code" href="a01032_ga0873b54d0dc1472eee12c42aaf4fbca3.html#ga0873b54d0dc1472eee12c42aaf4fbca3" title="Cette routine permet la création d&amp;#39;une famille portant sur les entités d&amp;#39;un...">MEDfamilyCr</a>(fid, meshname,<span class="stringliteral">&quot;&quot;</span>, 0, 0, <span class="stringliteral">&quot;&quot;</span>) &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : quadrangular cells connectivity ...&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-  
-  <span class="comment">/* close MED file */</span>
-  <span class="keywordflow">if</span> (<a name="a24"></a><a class="code" href="a01034_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid)  &lt; 0) {
-    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : close file ...&quot;</span>);
-    <span class="keywordflow">return</span> -1;
-  }
-
-  <span class="keywordflow">return</span> 0;
-}
+<h1>f/2.3v3.0/test2.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
+<a name="l00002"></a>00002 <span class="comment">C*</span>
+<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2016  EDF R&amp;D, CEA/DEN</span>
+<a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
+<a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
+<a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
+<a name="l00007"></a>00007 <span class="comment">C*  (at your option) any later version.</span>
+<a name="l00008"></a>00008 <span class="comment">C*</span>
+<a name="l00009"></a>00009 <span class="comment">C*  MED is distributed in the hope that it will be useful,</span>
+<a name="l00010"></a>00010 <span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<a name="l00011"></a>00011 <span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<a name="l00012"></a>00012 <span class="comment">C*  GNU Lesser General Public License for more details.</span>
+<a name="l00013"></a>00013 <span class="comment">C*</span>
+<a name="l00014"></a>00014 <span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span>
+<a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<a name="l00016"></a>00016 <span class="comment">C*</span>
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 <span class="comment">C ******************************************************************************</span>
+<a name="l00019"></a>00019 <span class="comment">C * - Nom du fichier : test2.f</span>
+<a name="l00020"></a>00020 <span class="comment">C *</span>
+<a name="l00021"></a>00021 <span class="comment">C * - Description : exemples de creations de maillage MED</span>
+<a name="l00022"></a>00022 <span class="comment">C *</span>
+<a name="l00023"></a>00023 <span class="comment">C ******************************************************************************</span>
+<a name="l00024"></a>00024       <span class="keyword">program</span> <a class="code" href="a00829_a9b25640dcd682d50a16889ca355954bb.html#a9b25640dcd682d50a16889ca355954bb">test2</a>
+<a name="l00025"></a>00025 <span class="comment">C     </span>
+<a name="l00026"></a>00026       <span class="keyword">implicit none</span>
+<a name="l00027"></a>00027       include <span class="stringliteral">&apos;med.hf&apos;</span>
+<a name="l00028"></a>00028 <span class="comment">C</span>
+<a name="l00029"></a>00029 <span class="comment">C</span>
+<a name="l00030"></a>00030       <span class="keywordtype">integer</span> cret,ret
+<a name="l00031"></a>00031       <span class="keywordtype">integer</span> fid
+<a name="l00032"></a>00032       <span class="keywordtype">character*200</span> des
+<a name="l00033"></a>00033       <span class="keywordtype">integer</span> hdfok, medok
+<a name="l00034"></a>00034       <span class="keywordtype">character*16</span> nomcoo(2)
+<a name="l00035"></a>00035       <span class="keywordtype">character*16</span> unicoo(2)
+<a name="l00036"></a>00036       <span class="keyword">data</span>  nomcoo /<span class="stringliteral">&quot;x&quot;</span>,<span class="stringliteral">&quot;y&quot;</span>/, unicoo /<span class="stringliteral">&quot;cm&quot;</span>,<span class="stringliteral">&quot;cm&quot;</span>/
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038 <span class="comment">C  ** verifie que le fichier test1.med est au bon format **</span>
+<a name="l00039"></a>00039       call <a class="code" href="a01058_gafe8966708bfc658ffa1b8b83550624c1.html#gafe8966708bfc658ffa1b8b83550624c1">mficom</a>(<span class="stringliteral">&apos;test1.med&apos;</span>,hdfok,medok,cret)
+<a name="l00040"></a>00040       print *,hdfok, medok, cret
+<a name="l00041"></a>00041       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00042"></a>00042          print *,<span class="stringliteral">&apos;Erreur à la vérification du format&apos;</span>
+<a name="l00043"></a>00043          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00044"></a>00044       <span class="keyword">endif</span>      
+<a name="l00045"></a>00045 
+<a name="l00046"></a>00046 <span class="comment">C  ** Ouverture en mode de lecture du fichier test1.med</span>
+<a name="l00047"></a>00047       call <a class="code" href="a01058_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&apos;test1.med&apos;</span>,<a class="code" href="a00332_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>, cret)
+<a name="l00048"></a>00048       print *,cret
+<a name="l00049"></a>00049       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00050"></a>00050          print *,<span class="stringliteral">&apos;Erreur ouverture du fichier en lecture&apos;</span>
+<a name="l00051"></a>00051          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00052"></a>00052       <span class="keyword">endif</span>      
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054 <span class="comment">C  ** Lecture de l&apos;en-tete du fichier</span>
+<a name="l00055"></a>00055       call <a class="code" href="a01058_gab26d974190257fbd793fe0ea03b7efe0.html#gab26d974190257fbd793fe0ea03b7efe0">mficor</a>(fid,des,cret)
+<a name="l00056"></a>00056       print *,cret
+<a name="l00057"></a>00057       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00058"></a>00058          print *,<span class="stringliteral">&apos;Erreur lecture en-tete du fichier&apos;</span>
+<a name="l00059"></a>00059          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00060"></a>00060       <span class="keyword">endif</span>      
+<a name="l00061"></a>00061       print *,<span class="stringliteral">&quot;DESCRIPTEUR DE FICHIER : &quot;</span>,des
+<a name="l00062"></a>00062 
+<a name="l00063"></a>00063  
+<a name="l00064"></a>00064 <span class="comment">C  ** Fermeture du fichier test1.med </span>
+<a name="l00065"></a>00065       call <a class="code" href="a01058_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
+<a name="l00066"></a>00066       print *,cret
+<a name="l00067"></a>00067       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00068"></a>00068          print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
+<a name="l00069"></a>00069          call <a class="code" href="a00270_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00070"></a>00070       <span class="keyword">endif</span>    
+<a name="l00071"></a>00071 <span class="comment">C      </span>
+<a name="l00072"></a>00072 <span class="keyword">      end </span>
+<a name="l00073"></a>00073 
+<a name="l00074"></a>00074 
+<a name="l00075"></a>00075 
+<a name="l00076"></a>00076 
+<a name="l00077"></a>00077 
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Jan 21 18:06:07 2016 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>
