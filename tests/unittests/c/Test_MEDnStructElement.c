@@ -47,6 +47,12 @@ int main (int argc, char **argv)
 
   ISCRUTE(_nstructelement);
 
+  /* close file */
+  if (MEDfileClose(_fid) < 0) {
+    MESSAGE("ERROR : close file ...");
+    return -1;
+  }
+
   return _ret;
 
 }

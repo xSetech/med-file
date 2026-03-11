@@ -115,7 +115,6 @@
 \example usecases/f/UsesCase_MEDmesh_9.f
 \example usecases/f/UsesCase_MEDmesh_1.f
 \example usecases/f/UsesCase_MEDmesh_4.f
-\example parallel/fvm_to_med.c
 \example parallel/getBlocksOfEntitiesPartition.c
 \example parallel/generateDatas.c
 \example parallel/filterBlockOfentities.c

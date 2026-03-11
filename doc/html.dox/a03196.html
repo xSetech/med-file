@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier: f/test23.f</title>
+<title>MED fichier: usecases/c/UsesCase_MEDfield_13.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -39,142 +39,144 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">f/test23.f</div>  </div>
+<div class="title">usecases/c/UsesCase_MEDfield_13.c</div>  </div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">C*  This file is part of MED.</span></div>
-<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment">C*</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment">C*  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
-<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment">C*  MED is free software: you can redistribute it and/or modify</span></div>
-<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span></div>
-<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span></div>
-<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="comment">C*  (at your option) any later version.</span></div>
-<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;<span class="comment">C*</span></div>
-<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="comment">C*  MED is distributed in the hope that it will be useful,</span></div>
-<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
-<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></div>
-<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="comment">C*  GNU Lesser General Public License for more details.</span></div>
-<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;<span class="comment">C*</span></div>
-<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span></div>
-<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
-<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment">C*</span></div>
-<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160; </div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="comment">C       *******************************************************************************</span></div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="comment">C       * - Nom du fichier : test23.f</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="comment">C       *</span></div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="comment">C       * - Description : ecriture de mailles MED_POLYGONE dans un maillage MED</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment">C       *</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">C       ******************************************************************************</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;        <span class="keyword">program</span> <a class="code" href="a00956_a69465f7d6de9e5017cf0d872738adf5c.html#a69465f7d6de9e5017cf0d872738adf5c">test23</a></div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">C       </span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;        <span class="keywordtype">implicit none</span></div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;        include <span class="stringliteral">&#39;med.hf&#39;</span></div>
-<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">C       </span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;        <span class="keywordtype">integer*8</span> fid</div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;        <span class="keywordtype">integer</span> cret,mdim,sdim</div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;        parameter(mdim = 2, sdim = 2)</div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;        <span class="keywordtype">character*64</span> maa        </div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;        <span class="keywordtype">integer</span> ni, n</div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;        parameter(ni=4, n=3)</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;        <span class="keywordtype">integer</span> index(ni)</div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;        <span class="keywordtype">character*16</span> nom(n)</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;        <span class="keywordtype">integer</span> num(n),fam(n)</div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;        <span class="keywordtype">integer</span> con(16)</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">C       ** tables des noms et des unites des coordonnees    **</span></div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">C           profil : (dimension)                            **</span></div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;        <span class="keywordtype">character*16</span> nomcoo(2)</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;        <span class="keywordtype">character*16</span> unicoo(2)</div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">C</span></div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;        <span class="keyword">data</span> con  / 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 /    </div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;        <span class="keyword">data</span> nom  / <span class="stringliteral">&quot;poly1&quot;</span>, <span class="stringliteral">&quot;poly2&quot;</span>, <span class="stringliteral">&quot;poly3&quot;</span>/ </div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;        <span class="keyword">data</span> num  / 1,2,3 /, fam /0,-1,-2/</div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;        <span class="keyword">data</span> index /1,6,12,17/</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;        <span class="keyword">data</span> maa /<span class="stringliteral">&quot;maa1&quot;</span>/</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;        <span class="keyword">data</span> nomcoo /<span class="stringliteral">&quot;x&quot;</span>,<span class="stringliteral">&quot;y&quot;</span>/, unicoo /<span class="stringliteral">&quot;cm&quot;</span>,<span class="stringliteral">&quot;cm&quot;</span>/</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">C       ** Creation du fichier test23.med                   **</span></div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;        <span class="keyword">call </span><a class="code" href="a02492_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&#39;test23.med&#39;</span>,med_acc_rdwr, cret)</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;        print *,cret</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;           print *,<span class="stringliteral">&#39;Erreur creation du fichier&#39;</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;           <span class="keyword">call </span>efexit(-1)</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="keywordflow">        endif</span>      </div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;        print *,<span class="stringliteral">&#39;Creation du fichier test23.med&#39;</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="comment">C       ** Creation du maillage          **</span></div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;        <span class="keyword">call </span><a class="code" href="a02498_ga2197e06484561ced5e71f6edd39fd1fd.html#ga2197e06484561ced5e71f6edd39fd1fd">mmhcre</a>(fid,maa,mdim,sdim,</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;     &amp;     med_unstructured_mesh,<span class="stringliteral">&#39;un maillage pour test 23&#39;</span>, </div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;     &amp;     <span class="stringliteral">&quot;&quot;</span>,med_sort_dtit,med_cartesian,nomcoo,unicoo,cret)</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;        print *,cret</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;           print *,<span class="stringliteral">&#39;Erreur creation du maillage&#39;</span></div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;           <span class="keyword">call </span>efexit(-1)</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="keywordflow">        endif</span>      </div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;        print *,<span class="stringliteral">&#39;Creation du maillage&#39;</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160; </div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;<span class="comment">C       ** Ecriture de la connectivite des mailles polygones **</span></div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;        <span class="keyword">call </span><a class="code" href="a02498_ga4db0ef0f4babe52baa64350185067da3.html#ga4db0ef0f4babe52baa64350185067da3">mmhpgw</a>(fid,maa,med_no_dt,med_no_it,med_undef_dt,med_cell,</div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;     &amp;              med_nodal,ni,index,con,cret)</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;           print *,<span class="stringliteral">&#39;Erreur ecriture des connectivite polygones&#39;</span></div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;           <span class="keyword">call </span>efexit(-1)</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;<span class="keywordflow">        endif</span>      </div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;        print *,cret</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;        print *,<span class="stringliteral">&#39;Ecriture des connectivites des mailles de type</span></div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;<span class="stringliteral"></span><span class="stringliteral">     &amp; MED_POLYGONE&#39;</span></div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160; </div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;<span class="comment">C       ** Ecriture des noms des mailles polygones          **</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;        <span class="keyword">call </span><a class="code" href="a02498_ga27356154f96bb6373410ab208299eaf7.html#ga27356154f96bb6373410ab208299eaf7">mmheaw</a>(fid,maa,med_no_dt,med_no_it,med_cell,</div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;     &amp;              med_polygon,n,nom,cret)</div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;        print *,cret</div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;           print *,<span class="stringliteral">&#39;Erreur ecriture des noms polygones&#39;</span></div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;           <span class="keyword">call </span>efexit(-1)</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;<span class="keywordflow">        endif</span>      </div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;        print *,<span class="stringliteral">&#39;Ecriture des noms des polygones&#39;</span></div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;<span class="comment">C       ** Ecriture des numeros des mailles polygones **</span></div>
-<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;        <span class="keyword">call </span><a class="code" href="a02498_gab1e24c695e9bb39370d3e2fafe2474c7.html#gab1e24c695e9bb39370d3e2fafe2474c7">mmhenw</a>(fid,maa,med_no_dt,med_no_it,med_cell,</div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;     &amp;              med_polygon,n,num,cret)</div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;           print *,<span class="stringliteral">&#39;Erreur ecriture des numeros polygones&#39;</span></div>
-<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;           <span class="keyword">call </span>efexit(-1)</div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;<span class="keywordflow">        endif</span>      </div>
-<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;        print *,cret</div>
-<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;        print *,<span class="stringliteral">&#39;Ecriture des numeros des polygones&#39;</span></div>
-<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160; </div>
-<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;<span class="comment">C       ** Ecriture des numeros des familles des mailles polygones  **</span></div>
-<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;        <span class="keyword">call </span><a class="code" href="a02498_ga8d0d2d15c7996a41ae2fb3ceba30d288.html#ga8d0d2d15c7996a41ae2fb3ceba30d288">mmhfnw</a>(fid,maa,med_no_dt,med_no_it,med_cell,</div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;     &amp;              med_polygon,n,fam,cret)         </div>
-<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
-<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;           print *,<span class="stringliteral">&#39;Erreur ecriture des numeros de famille polygones&#39;</span></div>
-<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;           <span class="keyword">call </span>efexit(-1)</div>
-<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;<span class="keywordflow">        endif</span>      </div>
-<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;        print *,cret</div>
-<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;        print *,<span class="stringliteral">&#39;Ecriture des numeros de familles des polygones&#39;</span></div>
-<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160; </div>
-<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;<span class="comment">C       ** Fermeture du fichier                            **</span></div>
-<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;        <span class="keyword">call </span><a class="code" href="a02492_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)</div>
-<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;        print *,cret</div>
-<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;        <span class="keywordflow">if</span> (cret .ne. 0 ) <span class="keywordflow">then</span></div>
-<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;           print *,<span class="stringliteral">&#39;Erreur fermeture du fichier&#39;</span></div>
-<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;           <span class="keyword">call </span>efexit(-1)</div>
-<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;<span class="keywordflow">        endif</span>      </div>
-<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;        print *,<span class="stringliteral">&#39;Fermeture du fichier&#39;</span></div>
-<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;<span class="comment">C     </span></div>
-<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;        <span class="keyword">end</span></div>
+<div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2025  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
+<div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
+<div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
+<div class="line"><span class="comment"> *  (at your option) any later version.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  MED is distributed in the hope that it will be useful,</span></div>
+<div class="line"><span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
+<div class="line"><span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></div>
+<div class="line"><span class="comment"> *  GNU Lesser General Public License for more details.</span></div>
+<div class="line"><span class="comment"> *</span></div>
+<div class="line"><span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span></div>
+<div class="line"><span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*</span></div>
+<div class="line"><span class="comment"> * Field use case 13 : write a field on nodes elements in a MED file</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a02339.html">med.h</a>&gt;</span></div>
+<div class="line"><span class="preprocessor">#define MESGERR 1</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a02345.html">med_utils.h</a>&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a03359_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
+<div class="line">  <a class="code" href="a02339_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> meshname[<a name="a1"></a><a class="code" href="a02339_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;2D unstructured mesh&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> fieldname[<a class="code" href="a02339_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE_FIELD&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02339_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent = 1;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentname[<a name="a2"></a><a class="code" href="a02339_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;TEMPERATURE&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">char</span> componentunit[<a class="code" href="a02339_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;C&quot;</span>;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02339_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nquad4 = 4;</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02339_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values_step1[4*4] = { 10000.,  20000.,  30000.,  40000.,</div>
+<div class="line">                                             50000.,  60000.,  70000.,  80000.,</div>
+<div class="line">                                             90000., 100000., 110000., 120000.,</div>
+<div class="line">                                             130000., 140000., 150000., 160000. };</div>
+<div class="line">  <span class="keyword">const</span> <a class="code" href="a02339_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> quad4values_step2[4*4] = { 100.,  200.,  300.,  400.,</div>
+<div class="line">                                             500.,  600.,  700.,  800.,</div>
+<div class="line">                                             900., 1000., 1100., 1200.,</div>
+<div class="line">                                             1300., 1400., 1500., 1600. };</div>
+<div class="line">  <span class="keywordtype">int</span> ret=-1;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* file creation */</span></div>
+<div class="line">  fid = <a name="a3"></a><a class="code" href="a02351_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a>(<span class="stringliteral">&quot;UsesCase_MEDfield_13.med&quot;</span>,<a name="a4"></a><a class="code" href="a02339_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a>);</div>
+<div class="line">  <span class="keywordflow">if</span> (fid &lt; 0) {</div>
+<div class="line">    <a name="a5"></a><a class="code" href="a02345_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : file creation ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* create mesh link */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a6"></a><a class="code" href="a02355_ga08d1c8b15fbab77a11c6b59a0c600c4e.html#ga08d1c8b15fbab77a11c6b59a0c600c4e">MEDlinkWr</a>(fid,meshname,<span class="stringliteral">&quot;./UsesCase_MEDmesh_1.med&quot;</span>) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a02345_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : create mesh link ...&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/*</span></div>
+<div class="line"><span class="comment">   * Temperature field  creation :</span></div>
+<div class="line"><span class="comment">   * - 1 component</span></div>
+<div class="line"><span class="comment">   * - component unit : celsius degree</span></div>
+<div class="line"><span class="comment">   * - mesh is the 2D unstructured mesh of UsecaseMEDmesh_1.c use case.</span></div>
+<div class="line"><span class="comment">   * - computation step unit in &#39;ms&#39;</span></div>
+<div class="line"><span class="comment">   */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a7"></a><a class="code" href="a02350_ga8f73c6eb1a1b85f5e1e8bc1823c01ab9.html#ga8f73c6eb1a1b85f5e1e8bc1823c01ab9">MEDfieldCr</a>(fid, fieldname, <a name="a8"></a><a class="code" href="a02339_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cdad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>,</div>
+<div class="line">                 ncomponent, componentname, componentunit,</div>
+<div class="line">                 <span class="stringliteral">&quot;ms&quot;</span>, meshname) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a02345_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : create field&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* two computation steps */</span></div>
+<div class="line">  <span class="comment">/* write values at nodes elements : 4 MED_QUAD4 */</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* STEP 1 : dt1 = 5.5, it = 1*/</span></div>
+<div class="line">  <span class="comment">/* MED_QUAD4  : with no profile */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a9"></a><a class="code" href="a02350_gac369c1fc64c95923cadfc39e41ea8f8d.html#gac369c1fc64c95923cadfc39e41ea8f8d">MEDfieldValueWithProfileWr</a>(fid, fieldname, 1, 1, 5.5, <a name="a10"></a><a class="code" href="a02339_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a>, <a name="a11"></a><a class="code" href="a02339_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,</div>
+<div class="line">                                 <a name="a12"></a><a class="code" href="a02339_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a>, <a name="a13"></a><a class="code" href="a02339_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>, <a name="a14"></a><a class="code" href="a02339_a2acd5f0b336ddb4026fe1dd314fbd1e0.html#a2acd5f0b336ddb4026fe1dd314fbd1e0">MED_NO_LOCALIZATION</a>,</div>
+<div class="line">                                 <a name="a15"></a><a class="code" href="a02339_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, <a name="a16"></a><a class="code" href="a02339_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,</div>
+<div class="line">                                 nquad4, (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*) quad4values_step1) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a02345_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : write field values on MED_QUAD4 &quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* STEP 2 : dt2 = 8.9, it = 1*/</span></div>
+<div class="line">  <span class="comment">/* MED_QUAD4 : with no profile */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a class="code" href="a02350_gac369c1fc64c95923cadfc39e41ea8f8d.html#gac369c1fc64c95923cadfc39e41ea8f8d">MEDfieldValueWithProfileWr</a>(fid, fieldname, 2, 1, 8.9, <a class="code" href="a02339_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a>, <a class="code" href="a02339_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,</div>
+<div class="line">                                 <a class="code" href="a02339_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a>, <a class="code" href="a02339_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>, <a class="code" href="a02339_a2acd5f0b336ddb4026fe1dd314fbd1e0.html#a2acd5f0b336ddb4026fe1dd314fbd1e0">MED_NO_LOCALIZATION</a>,</div>
+<div class="line">                                 <a class="code" href="a02339_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>, <a class="code" href="a02339_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,</div>
+<div class="line">                                 nquad4, (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*) quad4values_step2) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a02345_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : write field values on MED_QUAD4 ... &quot;</span>);</div>
+<div class="line">    <span class="keywordflow">goto</span> ERROR;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  ret=0;</div>
+<div class="line"> ERROR:</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* close file */</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a17"></a><a class="code" href="a02351_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a>(fid) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a02345_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;ERROR : close file ...&quot;</span>);</div>
+<div class="line">    ret=-1;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> ret;</div>
+<div class="line">}</div>
+<div class="line"> </div>
 </div><!-- fragment --> </div><!-- contents -->
-<div class="ttc" id="aa02492_gabaf92f77da8cad332344587fca32c410_html_gabaf92f77da8cad332344587fca32c410"><div class="ttname"><a href="a02492_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a></div><div class="ttdeci">subroutine mficlo(fid, cret)</div><div class="ttdoc">Fermeture d'un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a02168_source.html#l00082">medfile.f:82</a></div></div>
-<div class="ttc" id="aa02498_ga27356154f96bb6373410ab208299eaf7_html_ga27356154f96bb6373410ab208299eaf7"><div class="ttname"><a href="a02498_ga27356154f96bb6373410ab208299eaf7.html#ga27356154f96bb6373410ab208299eaf7">mmheaw</a></div><div class="ttdeci">subroutine mmheaw(fid, mname, numdt, numit, entype, geotype, n, ename, cret)</div><div class="ttdoc">Cette routine permet d'écrire les noms d'un type d'entité d'un maillage.</div><div class="ttdef"><b>Definition:</b> <a href="a02189_source.html#l00508">medmesh.f:508</a></div></div>
-<div class="ttc" id="aa02498_ga4db0ef0f4babe52baa64350185067da3_html_ga4db0ef0f4babe52baa64350185067da3"><div class="ttname"><a href="a02498_ga4db0ef0f4babe52baa64350185067da3.html#ga4db0ef0f4babe52baa64350185067da3">mmhpgw</a></div><div class="ttdeci">subroutine mmhpgw(fid, name, numdt, numit, dt, entype, cmode, isize, index, con, cret)</div><div class="ttdoc">Cette routine permet l'écriture des connectivités de polygones.</div><div class="ttdef"><b>Definition:</b> <a href="a02189_source.html#l00890">medmesh.f:890</a></div></div>
-<div class="ttc" id="aa02498_gab1e24c695e9bb39370d3e2fafe2474c7_html_gab1e24c695e9bb39370d3e2fafe2474c7"><div class="ttname"><a href="a02498_gab1e24c695e9bb39370d3e2fafe2474c7.html#gab1e24c695e9bb39370d3e2fafe2474c7">mmhenw</a></div><div class="ttdeci">subroutine mmhenw(fid, name, numdt, numit, entype, geotype, n, num, cret)</div><div class="ttdoc">Cette routine permet d'écrire les numéros d'un type d'entité d'un maillage.</div><div class="ttdef"><b>Definition:</b> <a href="a02189_source.html#l00424">medmesh.f:424</a></div></div>
-<div class="ttc" id="aa02498_ga2197e06484561ced5e71f6edd39fd1fd_html_ga2197e06484561ced5e71f6edd39fd1fd"><div class="ttname"><a href="a02498_ga2197e06484561ced5e71f6edd39fd1fd.html#ga2197e06484561ced5e71f6edd39fd1fd">mmhcre</a></div><div class="ttdeci">subroutine mmhcre(fid, name, sdim, mdim, mtype, desc, dtunit, stype, atype, aname, aunit, cret)</div><div class="ttdoc">Cette routine permet de créer un maillage dans un fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a02189_source.html#l00020">medmesh.f:20</a></div></div>
-<div class="ttc" id="aa02498_ga8d0d2d15c7996a41ae2fb3ceba30d288_html_ga8d0d2d15c7996a41ae2fb3ceba30d288"><div class="ttname"><a href="a02498_ga8d0d2d15c7996a41ae2fb3ceba30d288.html#ga8d0d2d15c7996a41ae2fb3ceba30d288">mmhfnw</a></div><div class="ttdeci">subroutine mmhfnw(fid, name, numdt, numit, entype, geotype, n, num, cret)</div><div class="ttdoc">Cette routine permet l'écriture des numéros de famille d'un type d'entité d'un maillage.</div><div class="ttdef"><b>Definition:</b> <a href="a02189_source.html#l00466">medmesh.f:466</a></div></div>
-<div class="ttc" id="aa02492_ga68bd28216f39b6aac3f3cdeb58ca0343_html_ga68bd28216f39b6aac3f3cdeb58ca0343"><div class="ttname"><a href="a02492_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a></div><div class="ttdeci">subroutine mfiope(fid, name, access, cret)</div><div class="ttdoc">Ouverture d'un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a02168_source.html#l00042">medfile.f:42</a></div></div>
-<div class="ttc" id="aa00956_a69465f7d6de9e5017cf0d872738adf5c_html_a69465f7d6de9e5017cf0d872738adf5c"><div class="ttname"><a href="a00956_a69465f7d6de9e5017cf0d872738adf5c.html#a69465f7d6de9e5017cf0d872738adf5c">test23</a></div><div class="ttdeci">program test23</div><div class="ttdef"><b>Definition:</b> <a href="a00956_source.html#l00024">test23.f:24</a></div></div>
+<div class="ttc" id="aa03359_a3c04138a5bfe5d72780bb7e82a18e627_html_a3c04138a5bfe5d72780bb7e82a18e627"><div class="ttname"><a href="a03359_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></div><div class="ttdeci">int main(int argc, char **argv)</div><div class="ttdef"><b>Definition:</b> <a href="a03359_source.html#l00050">3.0.8/test10.c:50</a></div></div>
+<div class="ttc" id="aa02339_a24ea9c52f5bde41d9a072925249ec06c_html_a24ea9c52f5bde41d9a072925249ec06c"><div class="ttname"><a href="a02339_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a></div><div class="ttdeci">#define MED_QUAD4</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00208">med.h:208</a></div></div>
+<div class="ttc" id="aa02339_a3f7b3a3c5ddcaba3fa1741a367503c8d_html_a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c"><div class="ttname"><a href="a02339_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a></div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00113">med.h:113</a></div></div>
+<div class="ttc" id="aa02339_a5615eeaf85e0b3f40b74bdd24178f2cd_html_a5615eeaf85e0b3f40b74bdd24178f2cdad44e111629f7a5811626b87c8b42b3ea"><div class="ttname"><a href="a02339_a5615eeaf85e0b3f40b74bdd24178f2cd.html#a5615eeaf85e0b3f40b74bdd24178f2cdad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a></div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00169">med.h:169</a></div></div>
+<div class="ttc" id="aa02339_a213ecd1a546eb96092b980a870bc386b_html_a213ecd1a546eb96092b980a870bc386b"><div class="ttname"><a href="a02339_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a></div><div class="ttdeci">#define MED_SNAME_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00083">med.h:83</a></div></div>
+<div class="ttc" id="aa02339_afa4ec8284026c8c5545e5333475fb65a_html_afa4ec8284026c8c5545e5333475fb65a"><div class="ttname"><a href="a02339_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a></div><div class="ttdeci">hid_t med_idt</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00335">med.h:335</a></div></div>
+<div class="ttc" id="aa02355_ga08d1c8b15fbab77a11c6b59a0c600c4e_html_ga08d1c8b15fbab77a11c6b59a0c600c4e"><div class="ttname"><a href="a02355_ga08d1c8b15fbab77a11c6b59a0c600c4e.html#ga08d1c8b15fbab77a11c6b59a0c600c4e">MEDlinkWr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDlinkWr(const med_idt fid, const char *const meshname, const char *const link)</div><div class="ttdoc">Cette routine permet d'écrire un lien dans un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01679_source.html#l00036">MEDlinkWr.c:36</a></div></div>
+<div class="ttc" id="aa02339_a2acd5f0b336ddb4026fe1dd314fbd1e0_html_a2acd5f0b336ddb4026fe1dd314fbd1e0"><div class="ttname"><a href="a02339_a2acd5f0b336ddb4026fe1dd314fbd1e0.html#a2acd5f0b336ddb4026fe1dd314fbd1e0">MED_NO_LOCALIZATION</a></div><div class="ttdeci">#define MED_NO_LOCALIZATION</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00279">med.h:279</a></div></div>
+<div class="ttc" id="aa02339_a0d451e4036adbb12b14cb16d7db0c37d_html_a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1"><div class="ttname"><a href="a02339_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a></div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00099">med.h:99</a></div></div>
+<div class="ttc" id="aa02339_ab1eab99ca56ac95ce5b1c0e4ae0f095a_html_ab1eab99ca56ac95ce5b1c0e4ae0f095a"><div class="ttname"><a href="a02339_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a></div><div class="ttdeci">double med_float</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00340">med.h:340</a></div></div>
+<div class="ttc" id="aa02345_a3756046b0a6a7e51b8eb544d0d77c17c_html_a3756046b0a6a7e51b8eb544d0d77c17c"><div class="ttname"><a href="a02345_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a></div><div class="ttdeci">#define MESSAGE(chaine)</div><div class="ttdef"><b>Definition:</b> <a href="a02345_source.html#l00324">med_utils.h:324</a></div></div>
+<div class="ttc" id="aa02345_html"><div class="ttname"><a href="a02345.html">med_utils.h</a></div></div>
+<div class="ttc" id="aa02339_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02339_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00346">med.h:346</a></div></div>
+<div class="ttc" id="aa02350_ga8f73c6eb1a1b85f5e1e8bc1823c01ab9_html_ga8f73c6eb1a1b85f5e1e8bc1823c01ab9"><div class="ttname"><a href="a02350_ga8f73c6eb1a1b85f5e1e8bc1823c01ab9.html#ga8f73c6eb1a1b85f5e1e8bc1823c01ab9">MEDfieldCr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfieldCr(const med_idt fid, const char *const fieldname, const med_field_type fieldtype, const med_int ncomponent, const char *const componentname, const char *const componentunit, const char *const dtunit, const char *const meshname)</div><div class="ttdoc">Cette fonction crée un champ dans un fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a01490_source.html#l00044">MEDfieldCr.c:44</a></div></div>
+<div class="ttc" id="aa02350_gac369c1fc64c95923cadfc39e41ea8f8d_html_gac369c1fc64c95923cadfc39e41ea8f8d"><div class="ttname"><a href="a02350_gac369c1fc64c95923cadfc39e41ea8f8d.html#gac369c1fc64c95923cadfc39e41ea8f8d">MEDfieldValueWithProfileWr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfieldValueWithProfileWr(const med_idt fid, const char *const fieldname, const med_int numdt, const med_int numit, const med_float dt, const med_entity_type entitype, const med_geometry_type geotype, const med_storage_mode storagemode, const char *const profilename, const char *const localizationname, const med_switch_mode switchmode, const med_int componentselect, const med_int nentity, const unsigned char *const value)</div><div class="ttdoc">Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une...</div><div class="ttdef"><b>Definition:</b> <a href="a01550_source.html#l00048">MEDfieldValueWithProfileWr.c:48</a></div></div>
+<div class="ttc" id="aa02351_ga12a0e901c376be997a41a073ce426283_html_ga12a0e901c376be997a41a073ce426283"><div class="ttname"><a href="a02351_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfileClose(med_idt fid)</div><div class="ttdoc">Fermeture d'un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01556_source.html#l00030">MEDfileClose.c:30</a></div></div>
+<div class="ttc" id="aa02339_html"><div class="ttname"><a href="a02339.html">med.h</a></div></div>
+<div class="ttc" id="aa02351_ga9376a1654b7bf099c3f8941074c5fdfb_html_ga9376a1654b7bf099c3f8941074c5fdfb"><div class="ttname"><a href="a02351_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a></div><div class="ttdeci">MEDC_EXPORT med_idt MEDfileOpen(const char *const filename, const med_access_mode accessmode)</div><div class="ttdoc">Ouverture d'un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01613_source.html#l00042">MEDfileOpen.c:42</a></div></div>
+<div class="ttc" id="aa02339_adcd0322de9fec3b5e199ffeda3f44c85_html_adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e"><div class="ttname"><a href="a02339_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a></div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00126">med.h:126</a></div></div>
+<div class="ttc" id="aa02339_a0ae989cbbfeecbb5296b3ceba8dab886_html_a0ae989cbbfeecbb5296b3ceba8dab886"><div class="ttname"><a href="a02339_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a></div><div class="ttdeci">#define MED_NAME_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00082">med.h:82</a></div></div>
+<div class="ttc" id="aa02339_a65a18ab6db672a2d21312d1813a3bb19_html_a65a18ab6db672a2d21312d1813a3bb19"><div class="ttname"><a href="a02339_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a></div><div class="ttdeci">#define MED_ALL_CONSTITUENT</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00303">med.h:303</a></div></div>
+<div class="ttc" id="aa02339_aaa89a5e5e6d32de69614b70cf74e29cc_html_aaa89a5e5e6d32de69614b70cf74e29cc"><div class="ttname"><a href="a02339_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a></div><div class="ttdeci">#define MED_NO_PROFILE</div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00285">med.h:285</a></div></div>
+<div class="ttc" id="aa02339_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25"><div class="ttname"><a href="a02339_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a></div><div class="ttdef"><b>Definition:</b> <a href="a02339_source.html#l00147">med.h:147</a></div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 15 Mai 2025 17:08:58 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Lundi 19 Mai 2025 19:37:15 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

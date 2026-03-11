@@ -130,7 +130,7 @@ MEDfileObjectDescriptionWr(fid,MED_ELSTRUCT,MED_PARTICLE_NAME,
                            "++un élément de structure pour test34++")
 
 
-MEDlocalizationWr(fid, locname, MED_TRIA6, MED_TRIA6/100, refcoo1, MED_FULL_INTERLACE,
+MEDlocalizationWr(fid, locname, MED_TRIA6, MED_TRIA6//100, refcoo1, MED_FULL_INTERLACE,
 			ngauss1_1, gscoo1_1, wg1_1,
 			MED_NO_INTERPOLATION, MED_NO_MESH_SUPPORT )
 description1="une localisation de points d'intégration pour test34"

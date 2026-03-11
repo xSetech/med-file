@@ -29,7 +29,7 @@ int main (int argc, char **argv)
 {
   med_int major,minor,release;
   med_int majorFromStr, minorFromStr, releaseFromStr;
-  char version[11];
+  char version[5+3*2+2];
 
   /* Get library version numbers */
   if (MEDlibraryNumVersion(&major,&minor,&release) < 0) {

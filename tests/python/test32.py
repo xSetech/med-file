@@ -62,13 +62,13 @@ print("Nombre de noeuds ",nnoe," \n")
 
 if nnoe > 0 :
     numglobalnoe = MEDINT(nnoe)
-for i in xrange(nnoe): numglobalnoe[i]=i+100
+for i in range(nnoe): numglobalnoe[i]=i+100
 
 #/* ecriture de la numerotation globale */
 
 MEDmeshGlobalNumberRd(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,numglobalnoe)
 
-for i in xrange(nnoe):
+for i in range(nnoe):
     print("Numero global du noeud %d : %d \n"%(i+1,numglobalnoe[i]))
 
 

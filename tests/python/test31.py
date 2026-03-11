@@ -60,7 +60,7 @@ print("Nombre de noeuds ",nnoe," \n")
 
 if nnoe > 0 :
     numglobalnoe = MEDINT(nnoe)
-for i in xrange(nnoe): numglobalnoe[i]=i+100
+for i in range(nnoe): numglobalnoe[i]=i+100
 
 #/* ecriture de la numerotation globale */
 
