@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -58,7 +58,7 @@
   Les gidname sont utilisés pour générér des messages d'erreur avec des informations significatives (todo : retrouver le nom avec l'objid)
 */
 
-med_int  _MEDfieldValueUpdateEntityList(const char *            const gid0name    ,
+static med_int  _MEDfieldValueUpdateEntityList(const char *            const gid0name    ,
 					const char *            const gid1name    ,
 					const med_idt                 gid0	  ,
 					const med_idt                 gid1	  ,

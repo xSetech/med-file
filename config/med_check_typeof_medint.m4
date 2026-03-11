@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -21,8 +21,7 @@ AC_DEFUN([MED_CHECK_TYPEOF_MEDINT], [
 ## or auto-detection must be used
 
 AC_ARG_WITH([med_int],
-            AC_HELP_STRING([--with-med_int=<C type>],
-	                   [Use <C type int or long> for med_int]),
+            AS_HELP_STRING([--with-med_int=<C type>],[Use <C type int or long> for med_int]),
 	    [],
 	    [withval=no])
 

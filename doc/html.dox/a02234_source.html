@@ -48,7 +48,7 @@ $(function() {
 <div class="contents">
 <a href="a02234.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment"> *</span></div>
-<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2020  EDF R&amp;D, CEA/DEN</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="comment"> *  COPYRIGHT (C) 1999 - 2021  EDF R&amp;D, CEA/DEN</span></div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
 <div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
 <div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
@@ -552,9 +552,9 @@ $(function() {
 <div class="line"><a name="l00504"></a><span class="lineno">  504</span>&#160;   fprintf(stdout,<span class="stringliteral">&quot;(******************************)\n&quot;</span>);</div>
 <div class="line"><a name="l00505"></a><span class="lineno">  505</span>&#160; }</div>
 <div class="line"><a name="l00506"></a><span class="lineno">  506</span>&#160; </div>
-<div class="line"><a name="l00507"></a><span class="lineno">  507</span>&#160;  <span class="comment">/* lecture de touts les joints associes a nommaa */</span></div>
+<div class="line"><a name="l00507"></a><span class="lineno">  507</span>&#160;  <span class="comment">/* lecture de tous les joints associes a nommaa */</span></div>
 <div class="line"><a name="l00508"></a><span class="lineno">  508</span>&#160;  <span class="keywordflow">for</span> (i = 0;i&lt;njnt;i++) {</div>
-<div class="line"><a name="l00509"></a><span class="lineno">  509</span>&#160;    fprintf(stdout,<span class="stringliteral">&quot;- Joint numero : &quot;</span><a class="code" href="a02315_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; &quot;</span>,i+1);</div>
+<div class="line"><a name="l00509"></a><span class="lineno">  509</span>&#160;    fprintf(stdout,<span class="stringliteral">&quot;\n- Joint numero : &quot;</span><a class="code" href="a02315_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; &quot;</span>,i+1);</div>
 <div class="line"><a name="l00510"></a><span class="lineno">  510</span>&#160; </div>
 <div class="line"><a name="l00511"></a><span class="lineno">  511</span>&#160;    <span class="comment">/* lecture des infos sur le joint */</span></div>
 <div class="line"><a name="l00512"></a><span class="lineno">  512</span>&#160;    ret = <a class="code" href="a02331_ga25a6e4dff83d09a8f46ed161136bf44c.html#ga25a6e4dff83d09a8f46ed161136bf44c">MEDsubdomainJointInfo</a>(fid,nommaa,i+1,jn,des,&amp;ndom,maa_dist,&amp;njstep,&amp;nodtitncor);</div>
@@ -613,12 +613,12 @@ $(function() {
 <div class="line"><a name="l00565"></a><span class="lineno">  565</span>&#160;            }</div>
 <div class="line"><a name="l00566"></a><span class="lineno">  566</span>&#160;          }</div>
 <div class="line"><a name="l00567"></a><span class="lineno">  567</span>&#160;          free(cortab);</div>
-<div class="line"><a name="l00568"></a><span class="lineno">  568</span>&#160;        }</div>
+<div class="line"><a name="l00568"></a><span class="lineno">  568</span>&#160;        } <span class="comment">/*nent*/</span></div>
 <div class="line"><a name="l00569"></a><span class="lineno">  569</span>&#160; </div>
 <div class="line"><a name="l00570"></a><span class="lineno">  570</span>&#160;        corit++;</div>
-<div class="line"><a name="l00571"></a><span class="lineno">  571</span>&#160;      }</div>
-<div class="line"><a name="l00572"></a><span class="lineno">  572</span>&#160;    }</div>
-<div class="line"><a name="l00573"></a><span class="lineno">  573</span>&#160;  }</div>
+<div class="line"><a name="l00571"></a><span class="lineno">  571</span>&#160;      } <span class="comment">/*ncor*/</span></div>
+<div class="line"><a name="l00572"></a><span class="lineno">  572</span>&#160;    } <span class="comment">/*njstep*/</span></div>
+<div class="line"><a name="l00573"></a><span class="lineno">  573</span>&#160;  } <span class="comment">/*njnt*/</span></div>
 <div class="line"><a name="l00574"></a><span class="lineno">  574</span>&#160; </div>
 <div class="line"><a name="l00575"></a><span class="lineno">  575</span>&#160;  <span class="keywordflow">return</span>;</div>
 <div class="line"><a name="l00576"></a><span class="lineno">  576</span>&#160;}</div>
@@ -4196,7 +4196,7 @@ $(function() {
 <div class="ttc" id="aa02309_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e"><div class="ttname"><a href="a02309_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e">MED_DESCENDING_EDGE</a></div><div class="ttdef"><b>Definition:</b> <a href="a02309_source.html#l00143">med.h:143</a></div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Jeudi 12 Mars 2020 16:44:18 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Vendredi 8 Octobre 2021 13:44:05 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

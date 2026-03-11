@@ -931,6 +931,7 @@
   \param flt \filter
   \param val \attributevalue
   \param cret  \error
+  \see MEDmeshEntityAttributeAdvancedWr
   \details \MEDmeshEntityAttributeAdvancedDetails{d'écrire}
   \remarks
   \MEDmeshEntityAttributeAdvancedRem
@@ -950,6 +951,7 @@
   \param flt \filter
   \param val \attributevalue
   \param cret  \error
+  \see MEDmeshEntityAttributeAdvancedRd
   \details \MEDmeshEntityAttributeAdvancedDetails{de lire}
   \remarks
   \MEDmeshEntityAttributeAdvancedRem

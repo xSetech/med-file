@@ -28,11 +28,11 @@ case $file in
 esac
 output=/dev/null && test "x${OUTPUT}" = "xyes" && output=${file}.out
 ${CHECKER} ${EXECDIR}/${file} ${optfile} > ${output} 2>&1 && ${H5DUMP} ${h5dumpArgs} ${BUILDDIR}/${file}.med > ${BUILDDIR}/${file}.dump  && ( \
-sed -e 's/H5T_STD_I32[LB]E//g'  -e 's/H5T_STD_I64[LB]E//g' -e 's/H5T_IEEE_F64[LB]E//g' -e 's/H5T_IEEE_F32[LB]E//g' \
+sed -e 's/H5T_STD_[BI]32[LB]E//g'  -e 's/H5T_STD_I64[LB]E//g' -e 's/H5T_IEEE_F64[LB]E//g' -e 's/H5T_IEEE_F32[LB]E//g' \
     -e 's/H5T_STD_[IU]8[LB]E//g' \
     -e 's/HDF5.*{//g' \
 	${BUILDDIR}/${file}.dump > ${BUILDDIR}/${file}.dump.tmp && \
-sed -e 's/H5T_STD_I32[LB]E//g'  -e 's/H5T_STD_I64[LB]E//g'  \
+sed -e 's/H5T_STD_[BI]32[LB]E//g'  -e 's/H5T_STD_I64[LB]E//g'  \
     -e 's/H5T_IEEE_F64[LB]E//g' -e 's/H5T_IEEE_F32[LB]E//g' \
     -e 's/H5T_STD_[IU]8[LB]E//g'  \
     -e 's/HDF5.*{//g' \

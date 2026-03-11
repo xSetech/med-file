@@ -75,8 +75,7 @@
 #serial 1
 
 AC_DEFUN([AX_PROG_CC_MPI], [
-AC_PREREQ(2.50)
-AC_BEFORE([$0],[AC_PROG_CC_C99])
+AC_PREREQ([2.71])
 AC_BEFORE([$0],[AC_PROG_CC])
 
 # Check for compiler
@@ -152,7 +151,7 @@ dnl  cmpicc
 dnl  cc
 dnl
 AC_DEFUN([__AX_PROG_CC_MPI], [
-AC_BEFORE([$0],[AC_PROG_CC_C99])
+
 AC_BEFORE([$0],[AC_PROG_CC])
 
   AC_ARG_VAR(MPICC,[MPI C compiler command])
@@ -182,6 +181,6 @@ dnl  AC_PROG_CC
 AC_DEFUN([_AX_PROG_CC_MPI], [
   AC_REQUIRE([__AX_PROG_CC_MPI],[__AX_PROG_CC_MPI([$1])])
 dnl   echo "---------3-----------------------"
-  AC_PROG_CC_C99
+AC_PROG_CC
 dnl   echo "---------4-----------------------"
 ])

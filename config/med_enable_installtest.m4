@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -18,8 +18,7 @@ dnl
 AC_DEFUN([MED_ENABLE_INSTALLTEST],dnl
 [
 AC_ARG_ENABLE([installtest],
-               AC_HELP_STRING([--enable-installtest],
-               [Install test programs. [default = disabled]]),
+               AS_HELP_STRING([--enable-installtest],[Install test programs. [default = disabled]]),
 	       [med_installtest=$enableval],
 	       [med_installtest=no])
 if test "x$med_installtest" = "xyes"

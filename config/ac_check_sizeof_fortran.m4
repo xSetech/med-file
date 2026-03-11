@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -33,7 +33,7 @@ AC_DEFUN([AC_CHECK_SIZEOF_FORTRAN], [
       old_LDFLAGS="$LDFLAGS"
       LDFLAGS="conftestf.$ac_objext $LDFLAGS"
 #"$ac_cv_f77_libs"
-      AC_TRY_RUN([
+      AC_RUN_IFELSE([AC_LANG_SOURCE([[
 #       include <stdio.h>
 #         define CSIZE F77_FUNC(csize,CSIZE)
 #         define FSIZE F77_FUNC(fsize,FSIZE)
@@ -53,7 +53,7 @@ AC_DEFUN([AC_CHECK_SIZEOF_FORTRAN], [
           fprintf (f, "%ld\n", size_val);
           return 0;
         }
-     ])
+     ]])],[],[],[])
      LDFLAGS="$old_LDFLAGS"
      ac_cv_sizeof_fortran_[]translit($1, [A-Z *], [a-z_p])=`cat conftestval`
      rm -f conftestval conftestf.$ac_objext

@@ -2846,8 +2846,6 @@ linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)
   finish_cmds='PATH="\$PATH:/sbin" ldconfig -n $libdir'
   shlibpath_var=LD_LIBRARY_PATH
   shlibpath_overrides_runpath=no
-# EF :
-  hardcode_into_libs=yes
 
   # Some binutils ld are patched to set DT_RUNPATH
   AC_CACHE_VAL([lt_cv_shlibpath_overrides_runpath],

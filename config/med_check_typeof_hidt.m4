@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -22,8 +22,7 @@ AC_REQUIRE([MED_CHECK_HDF5])
 ## or auto-detection must be used
 
 AC_ARG_WITH([hid_t],
-            AC_HELP_STRING([--with-hid_t=<C type>],
-	                   [Use <C type int or long> for hid_t (autodetect by default)]),
+            AS_HELP_STRING([--with-hid_t=<C type>],[Use <C type int or long> for hid_t (autodetect by default)]),
 	    [],
 	    [withval=no])
 

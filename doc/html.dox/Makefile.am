@@ -13,6 +13,8 @@ EXTRA_DIST = $(srcdir)/htmllistfile1.am $(srcdir)/htmllistfile2.am $(srcdir)/htm
 EXTRA_DIST += CMakeLists.txt
 
 #La règle suivante permet de générer la doc à inclure dans la distribution
+# Caution : Embedded documentation contains generated fortran documentation produced with a patched Doxygen version
+#           If you rebuild it with your own doxygen Fortran documentation will differ
 #La documentation générée n'est pas versionnée.
 #Le fichier $(srcdir)/htmllistfile.am est également généré,
 #il contient la liste des fichiers à installer et est inclus dans ce Makefile.am

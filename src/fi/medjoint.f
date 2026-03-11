@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -30,11 +30,11 @@ c
       integer   dom, cret
       integer   msdfjcr
 c     
-      print *,lmname
-      print *,jname
-      print *,des
-      print *,dom
-      print *,rmname
+c      print *,lmname
+c      print *,jname
+c      print *,des
+c      print *,dom
+c      print *,rmname
       cret = msdfjcr(fid,lmname,len(lmname),
      &               jname,len(jname),
      &               des, len(des),

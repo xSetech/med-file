@@ -5,7 +5,7 @@
 AC_DEFUN([_MED_DEFINE_SWIG_WITH],[
 
   AC_ARG_WITH([swig],
-    AC_HELP_STRING([--with-swig@<:@=DIR@:>@], [set SWIG installation directory. @<:@]m4_default([$2], /usr)[@:>@]),
+    AS_HELP_STRING([--with-swig@<:@=DIR@:>@],[set SWIG installation directory. @<:@m4_default($2, /usr)@:>@]),
     [with_swig=$withval], [with_swig=no])
   AC_ARG_VAR([SWIGFLAGS],[The list of flags that should be passed to SWIG.])
 

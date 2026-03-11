@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -19,8 +19,7 @@ AC_DEFUN([_MED_DEFINE_F90_ARGS],[
 ## Guess where as f90prog is defined by the F90 environement variable
 ## or by the --with-f90 option
  AC_ARG_WITH([f90],
-             AC_HELP_STRING([--with-f90=<compiler>],
- 	                   [Use <compiler> for F90 compiler (default:no)]),
+             AS_HELP_STRING([--with-f90=<compiler>],[Use <compiler> for F90 compiler (default:no)]),
  	    [
             ], [with_f90=no
  ])

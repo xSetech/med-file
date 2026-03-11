@@ -33,7 +33,8 @@ swig_runtime.h:
 	$(SWIG) $(SWIG_PYTHON_OPT) $(AM_CPPFLAGS) $(SWIGFLAGS) -external-runtime $@
 
 # Rules to build *.py, *_wrap.c  and *_module.i.dep from a *_module.i file
-SUFFIXES = _int_wrap.cc _long_wrap.cc _module.i .py _int.py _long.py
+SUFFIXES = _int_wrap.cc _long_wrap.cc _module.i _module.i.dep .py _int.py _long.py
+
 EXTRA_DIST += \
 medenum_int_wrap.cc         medfamily_int_wrap.cc  medfilter_int_wrap.cc   medlink_int_wrap.cc          medparameter_int_wrap.cc \
 medenumtest_int_wrap.cc     medfield_int_wrap.cc   medinterp_int_wrap.cc   medlocalization_int_wrap.cc  medprofile_int_wrap.cc   \
@@ -51,7 +52,7 @@ medenumtest_long.py     medfield_long.py   medinterp_long.py   medlocalization_l
 medequivalence_long.py  medfile_long.py    medlibrary_long.py  medmesh_long.py          medsubdomain_long.py   medstructelement_long.py
 
 if WITH_SWIG
-# Crée une dépendance de reconstruction des wrappers si SWIG est activé
+# Crée les dépendances de reconstruction des wrappers si SWIG est activé
 # Crée aussi une dépendance au Makefile (inconvénients à voir)
 MED_SWIG_SRC = Makefile
 
@@ -74,6 +75,7 @@ endif
 	$(SWIG) $(SWIG_PYTHON_OPT) $(DEFS) $(AM_CPPFLAGS) $(SWIGFLAGS) -o ${@}.tmp $<
 	mv $*.py $*_long.py
 	mv ${@}.tmp ${@}
+
 endif
 
 #_int.py  -> .py:
@@ -93,9 +95,35 @@ if WITH_PYTHON
 pyexec_DATA                 =
 pkgpyexec_PYTHON            +=  __init__.py
 
+# bug automake #31465:
+local_depfiles = \
+./$(DEPDIR)/medlibrary_module.i.dep \
+./$(DEPDIR)/medfile_module.i.dep \
+./$(DEPDIR)/medenum_module.i.dep \
+./$(DEPDIR)/medmesh_module.i.dep \
+./$(DEPDIR)/medfield_module.i.dep \
+./$(DEPDIR)/medfamily_module.i.dep \
+./$(DEPDIR)/medequivalence_module.i.dep \
+./$(DEPDIR)/medenumtest_module.i.dep \
+./$(DEPDIR)/medprofile_module.i.dep \
+./$(DEPDIR)/medlocalization_module.i.dep \
+./$(DEPDIR)/medlink_module.i.dep \
+./$(DEPDIR)/medparameter_module.i.dep \
+./$(DEPDIR)/medfilter_module.i.dep \
+./$(DEPDIR)/medsubdomain_module.i.dep \
+./$(DEPDIR)/medinterp_module.i.dep \
+./$(DEPDIR)/medstructelement_module.i.dep
+
+$(local_depfiles):
+	@$(MKDIR_P) $(@D)
+	@echo '# dummy' >$@-t && $(am__mv) $@-t $@
+
+am--depfiles: $(am__depfiles_remade) $(local_depfiles)
+
 ########################################
 
 ## Python module : medlibrary
+
 nodist_pkgpyexec_PYTHON   +=  medlibrary.py
 pkgpyexec_LTLIBRARIES     += _medlibrary.la
 
@@ -114,7 +142,7 @@ swig_DATA               += medlibrary_module.i
 MAINTAINERCLEANFILES += medlibrary.py medlibrary_@LONG_OR_INT@.py medlibrary_@LONG_OR_INT@_wrap.cc
 medlibrary_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medlibrary_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medlibrary_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medfile
 
@@ -135,7 +163,7 @@ swig_DATA               += medfile_module.i
 MAINTAINERCLEANFILES += medfile.py medfile_@LONG_OR_INT@.py medfile_@LONG_OR_INT@_wrap.cc
 medfile_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medfile_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medfile_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medenum
 
@@ -157,7 +185,7 @@ swig_DATA               += medenum_module.i
 MAINTAINERCLEANFILES += medenum.py medenum_@LONG_OR_INT@.py medenum_@LONG_OR_INT@_wrap.cc
 medenum_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medenum_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medenum_module.i.dep # am--include-marker @am__quote@
 
 
 ## Python module : medmesh
@@ -180,7 +208,7 @@ swig_DATA               += medmesh_module.i
 MAINTAINERCLEANFILES += medmesh.py medmesh_@LONG_OR_INT@.py medmesh_@LONG_OR_INT@_wrap.cc
 medmesh_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medmesh_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medmesh_module.i.dep # am--include-marker @am__quote@
 
 
 ## Python module : medfield
@@ -203,7 +231,7 @@ swig_DATA               += medfield_module.i
 MAINTAINERCLEANFILES += medfield.py medfield_@LONG_OR_INT@.py  medfield_@LONG_OR_INT@_wrap.cc
 medfield_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medfield_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medfield_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medfamily
 
@@ -225,7 +253,12 @@ swig_DATA               += medfamily_module.i
 MAINTAINERCLEANFILES += medfamily.py medfamily_@LONG_OR_INT@.py medfamily_@LONG_OR_INT@_wrap.cc
 medfamily_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medfamily_module.i.dep@am__quote@
+# if AMDEP
+# $(DEPDIR)/medfamily_module.i.dep: medfamily_module.i
+# 	$(SWIG) $(SWIG_PYTHON_OPT) $(DEFS) $(AM_CPPFLAGS) $(SWIGFLAGS) -MT $@ -MM $< > $(DEPDIR)/$(STARBASENAME)_module.i.dep.tmp
+# 	mv $(DEPDIR)/$(STARBASENAME)_module.i.dep.tmp $(DEPDIR)/$(STARBASENAME)_module.i.dep
+# endif
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medfamily_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medequivalence
 
@@ -247,7 +280,7 @@ swig_DATA               += medequivalence_module.i
 MAINTAINERCLEANFILES += medequivalence.py medequivalence_@LONG_OR_INT@.py medequivalence_@LONG_OR_INT@_wrap.cc
 medequivalence_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medequivalence_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medequivalence_module.i.dep # am--include-marker @am__quote@
 
 
 ## Python module : medenumtest
@@ -270,7 +303,7 @@ swig_DATA               += medenumtest_module.i
 MAINTAINERCLEANFILES += medenumtest.py medenumtest_@LONG_OR_INT@.py medenumtest_@LONG_OR_INT@_wrap.cc
 medenumtest_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medenumtest_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medenumtest_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medprofile
 
@@ -292,7 +325,7 @@ swig_DATA               += medprofile_module.i
 MAINTAINERCLEANFILES += medprofile.py medprofile_@LONG_OR_INT@.py medprofile_@LONG_OR_INT@_wrap.cc
 medprofile_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medprofile_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medprofile_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medlocalization
 
@@ -314,7 +347,7 @@ swig_DATA               += medlocalization_module.i
 MAINTAINERCLEANFILES += medlocalization.py medlocalization_@LONG_OR_INT@.py medlocalization_@LONG_OR_INT@_wrap.cc
 medlocalization_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medlocalization_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medlocalization_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medlink
 
@@ -336,7 +369,7 @@ swig_DATA               += medlink_module.i
 MAINTAINERCLEANFILES += medlink.py medlink_@LONG_OR_INT@.py medlink_@LONG_OR_INT@_wrap.cc
 medlink_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medlink_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medlink_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medparameter
 
@@ -358,7 +391,7 @@ swig_DATA               += medparameter_module.i
 MAINTAINERCLEANFILES += medparameter.py medparameter_@LONG_OR_INT@.py medparameter_@LONG_OR_INT@_wrap.cc
 medparameter_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medparameter_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medparameter_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medfilter
 
@@ -380,7 +413,7 @@ swig_DATA               += medfilter_module.i
 MAINTAINERCLEANFILES += medfilter.py medfilter_@LONG_OR_INT@.py medfilter_@LONG_OR_INT@_wrap.cc
 medfilter_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medfilter_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medfilter_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medsubdomain
 
@@ -402,7 +435,7 @@ swig_DATA               += medsubdomain_module.i
 MAINTAINERCLEANFILES += medsubdomain.py medsubdomain_@LONG_OR_INT@.py medsubdomain_@LONG_OR_INT@_wrap.cc
 medsubdomain_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medsubdomain_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medsubdomain_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medinterp
 
@@ -424,7 +457,7 @@ swig_DATA               += medinterp_module.i
 MAINTAINERCLEANFILES += medinterp.py medinterp_@LONG_OR_INT@.py medinterp_@LONG_OR_INT@_wrap.cc
 medinterp_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medinterp_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medinterp_module.i.dep # am--include-marker @am__quote@
 
 ## Python module : medstructelement
 
@@ -446,7 +479,9 @@ swig_DATA               += medstructelement_module.i
 MAINTAINERCLEANFILES += medstructelement.py medstructelement_@LONG_OR_INT@.py medstructelement_@LONG_OR_INT@_wrap.cc
 medstructelement_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medstructelement_module.i.dep@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medstructelement_module.i.dep # am--include-marker @am__quote@
+
+MAINTAINERCLEANFILES += $(local_depfiles)
 
 endif
 
@@ -513,3 +548,5 @@ DISTCLEANFILES+=\
 ./medenum_long_wrap.cc          \
 ./medprofile_long_wrap.cc       \
 ./medfilter_long.py
+
+DISTCLEANFILES+= $(local_depfiles)

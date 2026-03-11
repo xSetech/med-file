@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -21,8 +21,7 @@ AC_DEFUN([MED_CHECK_MESGERR],dnl
 ## Guess if we have to deactivate explicit error messages
 
 AC_ARG_ENABLE([mesgerr],
-               AC_HELP_STRING([--enable-mesgerr],
-	                   [MED library display error messages @<:@default=yes@:>@]),
+               AS_HELP_STRING([--enable-mesgerr],[MED library display error messages @<:@default=yes@:>@]),
 	       [med_check_mesgerr=$enableval],
 	       [med_check_mesgerr=yes])
 

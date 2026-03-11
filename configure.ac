@@ -3,7 +3,7 @@
 ## Initialize Autoconf & defined package name...
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],4.1.0,[eric.fayolle@edf.fr],med)
+AC_INIT([MED Fichier],[4.1.1],[eric.fayolle@edf.fr],[med])
 
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am 
@@ -15,8 +15,8 @@ AC_INIT([MED Fichier],4.1.0,[eric.fayolle@edf.fr],med)
 ##Mettre à jour les tests de compatibilité dans MEDfileCompatibility (chgt de majeur/mineur)
 MED_NUM_MAJEUR=4
 MED_NUM_MINEUR=1
-MED_NUM_RELEASE=0
-#Mettre à jour à chaque nouvelle release de version 4 pour prendre en compte les dernières évolotions des versions med-3 (après intégration des developpements de la version 3 dans la version 4)
+MED_NUM_RELEASE=1
+#Mettre à jour à chaque nouvelle release de version 4 pour prendre en compte les dernières évolutions des versions med-3 (après intégration des developpements de la version 3 dans la version 4)
 #Mettre à jour CMakeLists.txt.in également
 MED_3_LATEST_MINOR=3
 MED_40_LATEST_RELEASE=1
@@ -47,7 +47,7 @@ AC_SUBST(MED_40_LATEST_RELEASE)
 #
 #MAJ : Changer le versionement libtool et mettre à jour celui de cmake
 MED_LIBTOOL_MAJ=12
-MED_LIBTOOL_MIN=0
+MED_LIBTOOL_MIN=1
 MED_LIBTOOL_REL=1
 AC_SUBST(MED_LIBTOOL_MAJ)
 AC_SUBST(MED_LIBTOOL_MIN)
@@ -58,9 +58,9 @@ AC_SUBST(MED_LIBTOOL_REL)
 #Don't use med-fichier product number for .so numbers, this is a nonsense
 #The .so numbers defined for CMake are for Linux
 MED_CMAKE_SO_MAJ=11
-MED_CMAKE_SO_MIN=0
+MED_CMAKE_SO_MIN=1
 MED_CMAKE_SO_REL=1
-dnl MED_CMAKE_SO_VERSION="11.0.0"
+dnl MED_CMAKE_SO_VERSION="11.1.1"
 AC_SUBST(MED_CMAKE_SO_MAJ)
 AC_SUBST(MED_CMAKE_SO_MIN)
 AC_SUBST(MED_CMAKE_SO_REL)
@@ -137,7 +137,7 @@ AC_CONFIG_MACRO_DIR([config])
 AM_INIT_AUTOMAKE([dist-bzip2 tar-ustar serial-tests])
 
 ##
-AC_CONFIG_HEADER(include/med_config.h)
+AC_CONFIG_HEADERS([include/med_config.h])
 
 dnl Ne pas activer ici (cross compiling)
 dnl AC_CHECK_SIZEOF_FORTRAN(integer)
@@ -202,8 +202,7 @@ dnl AX_CXX_COMPILE_STDCXX(11)
 MED_ENABLE_API23
 
 # Libtool
-AC_LIBTOOL_WIN32_DLL
-LT_INIT
+LT_INIT([win32-dll])
 
 
 ## LOOKING FOR diff program
@@ -246,11 +245,12 @@ if test "X$WISH" = "X"; then
 fi
 AC_SUBST(WISH)
 
-
 # Checks for header files.
-AC_HEADER_STDC
-AC_HEADER_TIME
-AC_CHECK_HEADERS([malloc.h sys/time.h sys/timeb.h])
+AC_CHECK_INCLUDES_DEFAULT
+AC_PROG_EGREP
+
+AC_CHECK_HEADERS_ONCE([sys/time.h])
+AC_CHECK_HEADERS([malloc.h sys/timeb.h])
 AC_HEADER_STDBOOL
 AC_CHECK_HEADERS([sys/types.h pwd.h unistd.h])
 AC_CHECK_FUNCS([getpwuid geteuid cuserid])

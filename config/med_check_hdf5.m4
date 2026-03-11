@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -19,26 +19,22 @@ AC_DEFUN([_MED_DEFINE_HDF5_ARGS],[
 ## Guess where as hdf5 is located by the HDF5HOME environement variable
 ## or by the --with-hdf5 option
  AC_ARG_WITH([hdf5],
-             AC_HELP_STRING([--with-hdf5=<path>],
-	                   [Use <path> for HDF5 path.]),
+             AS_HELP_STRING([--with-hdf5=<path>],[Use <path> for HDF5 path.]),
 	    [],
 [with_hdf5=yes])
 
  AC_ARG_WITH([hdf5-include],
-             AC_HELP_STRING([--with-hdf5-include=<include path>],
-	                   [Use <include path> for HDF5 include path.]),
+             AS_HELP_STRING([--with-hdf5-include=<include path>],[Use <include path> for HDF5 include path.]),
 	    [],
 [with_hdf5_include=no])
 
  AC_ARG_WITH([hdf5-lib],
-             AC_HELP_STRING([--with-hdf5-lib=<lib path>],
-	                   [Use <lib path> for lib HDF5 path.]),
+             AS_HELP_STRING([--with-hdf5-lib=<lib path>],[Use <lib path> for lib HDF5 path.]),
 	    [],
 [with_hdf5_lib=no])
 
  AC_ARG_WITH([hdf5-bin],
-             AC_HELP_STRING([--with-hdf5-bin=<bin path>],
-	                   [Use <bin path> for bin HDF5 path.]),
+             AS_HELP_STRING([--with-hdf5-bin=<bin path>],[Use <bin path> for bin HDF5 path.]),
 	    [hdf5bin=$with_hdf5_bin],
 [with_hdf5_bin=no])
 

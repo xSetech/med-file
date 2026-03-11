@@ -75,7 +75,7 @@
 #serial 1
 
 AC_DEFUN([AX_PROG_CXX_MPI], [
-AC_PREREQ(2.50)
+AC_PREREQ([2.71])
 AC_BEFORE([$0],[AC_PROG_CXX])
 
 # Check for compiler

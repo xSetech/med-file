@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -504,9 +504,9 @@ void lecture_joint_maillage(med_idt fid,const char * const nommaa,med_int njnt)
    fprintf(stdout,"(******************************)\n");
  }
 
-  /* lecture de touts les joints associes a nommaa */
+  /* lecture de tous les joints associes a nommaa */
   for (i = 0;i<njnt;i++) {
-    fprintf(stdout,"- Joint numero : "IFORMAT" ",i+1);
+    fprintf(stdout,"\n- Joint numero : "IFORMAT" ",i+1);
 
     /* lecture des infos sur le joint */
     ret = MEDsubdomainJointInfo(fid,nommaa,i+1,jn,des,&ndom,maa_dist,&njstep,&nodtitncor);
@@ -560,17 +560,17 @@ void lecture_joint_maillage(med_idt fid,const char * const nommaa,med_int njnt)
 	  } else {
 	    if (!structure) {
 	      for (k=0;k<nent;k++)
-		fprintf(stdout,"\n\t\t- Correspondance "IFORMAT" : "IFORMAT" et "IFORMAT" ",k+1,
+		fprintf(stdout,"\t\t- Correspondance "IFORMAT" : "IFORMAT" et "IFORMAT" \n",k+1,
 			*(cortab+2*k),*(cortab+2*k+1));
 	    }
 	  }
 	  free(cortab);
-	}
+	} /*nent*/
 
 	corit++;
-      }
-    }
-  }
+      } /*ncor*/
+    } /*njstep*/
+  } /*njnt*/
 
   return;
 }

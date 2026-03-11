@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -63,7 +63,7 @@ MFIFVOP(const char const *name,
 	const int const *access, 
 	const med_int* const major, 
 	const med_int* const minor, 
-	const med_int* const release
+	const med_int* const release,
 	const med_int* const len)
 #else
 med_idt
@@ -389,7 +389,7 @@ MFIFOEX (const med_idt const *fid,
 	 char    *oname,
 	 unsigned int bidon,
 	 med_int *len,
-	 med_int *oxist)
+	 med_int *oexist)
 #else
 med_int
 nmfifoex(const med_idt const *fid,

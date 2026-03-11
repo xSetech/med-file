@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -19,8 +19,7 @@ AC_DEFUN([MED_ENABLE_CHECK23],dnl
 [
 
 AC_ARG_ENABLE([check23],
-               AC_HELP_STRING([--enable-check23],
-               [Return an error if a MED file contains an object of a previous data model version \
+               AS_HELP_STRING([--enable-check23],[Return an error if a MED file contains an object of a previous data model version \
 which is not managable by a MED3.0 function. [default = enabled]]),
 	       [med_check23=$enableval],
 	       [med_check23=yes])

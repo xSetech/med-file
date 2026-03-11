@@ -12,6 +12,26 @@ AC_DEFUN([_MED_DEFINE_PYTHON_ENABLE],[
  ],[
   enable_python=yes
  ])
+
+# Pré-positionne le cache du prefix python avant l'appel à _AM_PATH_PYTON
+# car il utilise le prefix de l'installation de python ce qui n'est pas le comportement
+# par défaut que l'on veut pour med-fichier
+ if test "x$prefix" = xNONE
+ then
+   med__usable_prefix=$ac_default_prefix
+ else
+   med__usable_prefix=$prefix
+ fi
+ AC_CACHE_VAL([am_cv_python_prefix],[am_cv_python_prefix=${med__usable_prefix}])
+
+
+ if test "x$exec_prefix" = xNONE
+ then
+   med__usable_exec_prefix=$med__usable_prefix
+ else
+   med__usable_exec_prefix=$exec_prefix
+ fi
+ AC_CACHE_VAL([am_cv_python_exec_prefix],[am_cv_python_exec_prefix=${med__usable_exec_prefix}])
 ])
 
 AC_DEFUN([MED_CHECK_PYTHON], [
@@ -19,11 +39,11 @@ AC_DEFUN([MED_CHECK_PYTHON], [
  AC_BEFORE([$0],[AM_PATH_PYTHON])
 
 # Si swig n'est pas activé mais l'utilisation de python oui,
-# il faut appeler la macro MEDCHECK_PYTHON_DEVEL (également appelée par MEDCHECK_SWIG si le swig est activée).
-# Elle permet de positionner les flags de compilation/édition des liens (python devel)
-# pour compiler les interfaces python embarquées en essayant de trouver la version PYTHON_VERSION_REF
-# ou au minimum  PYTHON_VERSION_MIN
-# Elle définie  également la version de python utilisée via ac_python_version, les tests suivants ont besoin
+#  il faut appeler la macro MEDCHECK_PYTHON_DEVEL (également appelée par MEDCHECK_SWIG si le swig est activée).
+#  Elle permet de positionner les flags de compilation/édition des liens (python devel)
+#  pour compiler les interfaces python embarquées en essayant de trouver la version PYTHON_VERSION_REF
+#  ou au minimum  PYTHON_VERSION_MIN
+# Elle définie également la version de python utilisée via ac_python_version, les tests suivants ont besoin
 # La version est codée  "x.y" (pas de release).
 # Ne pas utiliser PYTHON_VERSION qui est une variable préciseuse
  AS_IF([test x$enable_python = xyes && test -z "$ac_python_version"],[MED_CHECK_PYTHON_DEVEL])

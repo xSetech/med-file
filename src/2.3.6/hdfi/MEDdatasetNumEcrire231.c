@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2021  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -98,7 +98,7 @@ void  _MEDdatasetNumEcrire231(int dummy,...) {
       break;
  
     case MED_INT64 :
-      type_hdf = H5T_NATIVE_LONG;
+      type_hdf = MED_H5T_INT64;
       break;
       
     default :

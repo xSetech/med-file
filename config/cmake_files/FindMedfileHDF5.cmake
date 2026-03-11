@@ -52,7 +52,7 @@ IF(EXISTS "${HDF5_ROOT_DIR}")
       SET(_OPT shared)
   ENDIF()
   # [ABN] from HDF5 1.10.1, CMake procedure has become ... complicated:
-  FIND_PACKAGE(HDF5 CONFIG COMPONENTS C ${_opt} QUIET PATHS "${_CONF_DIR}"
+  FIND_PACKAGE(HDF5 CONFIG COMPONENTS C ${_OPT} QUIET PATHS "${_CONF_DIR}"
       NO_CMAKE_BUILDS_PATH NO_CMAKE_PACKAGE_REGISTRY NO_CMAKE_SYSTEM_PACKAGE_REGISTRY)
     
   IF (NOT (HDF5_FOUND OR hdf5_FOUND))  
@@ -110,22 +110,7 @@ IF (HDF5_FOUND)
       ENDIF()        
   ENDIF()
 
-  # 6. Expose MPI configuration to the rest of the world
-  IF(HDF5_ENABLE_PARALLEL)
-      # HDF5 was compiled with MPI support
-      # Unfortunately HDF5 doesn't expose its MPI configuration easily ...
-      # We sniff the properties of the HDF5 target which should also be there:
-      GET_PROPERTY(_lib_lst TARGET hdf5 PROPERTY IMPORTED_LINK_INTERFACE_LIBRARIES_NOCONFIG)
-      FOREACH(s ${_lib_lst})
-        STRING(FIND "${s}" "mpi." _res)   # should cover WIN(?) and LINUX
-        IF(_res GREATER -1)
-          GET_FILENAME_COMPONENT(_tmp "${s}" PATH)     # go up to levels
-          GET_FILENAME_COMPONENT(MPI_ROOT_DIR_EXP "${_tmp}" PATH)
-          BREAK()
-        ENDIF()
-      ENDFOREACH()
-  ENDIF(HDF5_ENABLE_PARALLEL)
-    
+
   # Make some advanced stuff hidden by default:
   MARK_AS_ADVANCED(FORCE HDF5_INCLUDE_DIR HDF5_INCLUDE_DIRS HDF5_LIB HDF5_DIR)
   
@@ -143,8 +128,30 @@ IF (HDF5_FOUND)
     ENDIF()
     SET(HDF5_LIBRARIES "${_target_prefix}hdf5${_suffix}")
   ENDIF()
-  
+
   SET(HDF5_ROOT_DIR ${_tmp_ROOT_DIR})
+
+  # Expose HDF5 MPI Root Directory to the rest of the world
+  IF(HDF5_ENABLE_PARALLEL)
+      # HDF5 was compiled with MPI support
+      # Unfortunately HDF5 doesn't expose its MPI configuration easily ...
+      # We sniff the properties of the HDF5 target which should also be there:
+      # EF: GET_PROPERTY(_lib_lst TARGET hdf5 PROPERTY IMPORTED_LINK_INTERFACE_LIBRARIES_NOCONFIG)
+      # EF: Since hdf5-1.10, hdf5 target use a prefix 
+      # GET_PROPERTY(_lib_lst TARGET ${HDF5_LIBRARIES} PROPERTY INTERFACE_LINK_LIBRARIES)
+      # EF: FOREACH(s ${_lib_lst})
+      # EF :Since hdf5-1.10, hdf5 target do not use property for MPI stuff 
+      FOREACH(s ${HDF5_MPI_C_INCLUDE_PATH})
+        # EF : STRING(FIND "${s}" "mpi." _res)   # should cover WIN(?) and LINUX
+        STRING(FIND "${s}" "mpi" _res)   # should cover WIN(?) and LINUX
+        IF(_res GREATER -1)
+          GET_FILENAME_COMPONENT(_tmp "${s}" PATH)     # go up to levels
+          GET_FILENAME_COMPONENT(MPI_ROOT_DIR_EXP "${_tmp}" PATH)
+          BREAK()
+        ENDIF()
+      ENDFOREACH()
+  ENDIF(HDF5_ENABLE_PARALLEL)
+
   
   # Parse HDF5_VERSION to extract major, minor and release number
   if(NOT HDF5_VERSION)
