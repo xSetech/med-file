@@ -1,0 +1,591 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+Documentation de la bibliothèque MED-fichier V2.2 : Guide de référence - Module "MED_Equivalence".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Liste des routines</A>
+<LI> <B>Accès direct par le nom</B>
+<UL>
+<LI> <B>Interface C</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="equivalence_reference.html#2.1">MEDequivCr</A>
+<LI> <A HREF="equivalence_reference.html#3.1">MEDequivEcr</A>
+
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="equivalence_reference.html#5.1">MEDequivInfo</A>
+<LI> <A HREF="equivalence_reference.html#7.1">MEDequivLire</A>
+
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="equivalence_reference.html#6.1">MEDnCorres</A>
+<LI> <A HREF="equivalence_reference.html#4.1">MEDnEquiv</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+<LI> <B>Interface FORTRAN</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="equivalence_reference.html#2.2">efequc</A>
+<LI> <A HREF="equivalence_reference.html#3.2">efeque</A>
+
+</UL>
+</TD>
+<TD>
+<UL>
+
+<LI> <A HREF="equivalence_reference.html#5.2">efequi</A>
+<LI> <A HREF="equivalence_reference.html#7.2">efequl</A>
+
+
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="equivalence_reference.html#6.2">efncor</A>
+<LI> <A HREF="equivalence_reference.html#4.2">efnequ</A>
+
+</UL>
+</TD>
+</TR>
+</TABLE>
+</UL>
+
+<LI> <B>Accès thématique</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#2.">Création d'une équivalence</A>
+<UL>
+<LI> Interface C : <A HREF="#2.1">MEDequivCr</A>
+<LI> Interface FORTRAN : <A HREF="#2.2">efequc</A>
+
+</UL>
+<LI> <A HREF="#3.">Ecriture d'un tableau de correspondance</A>
+<UL>
+<LI> Interface C : <A HREF="#3.1">MEDequivEcr</A>
+<LI> Interface FORTRAN : <A HREF="#3.2">efeque</A>
+
+</UL>
+<LI> <A HREF="#4.">Lecture du nombre d'équivalence</A>
+<UL>
+<LI> Interface C : <A HREF="#4.1">MEDnEquiv</A>
+<LI> Interface FORTRAN : <A HREF="#4.2">efnequ</A>
+</UL>
+
+
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="#5.">Lecture des informations dans une équivalence</A>
+<UL>
+<LI> Interface C : <A HREF="#5.1">MEDequivInfo</A>
+<LI> Interface FORTRAN : <A HREF="#5.2">efequi</A>
+
+</UL>
+<LI> <A HREF="#6.">Lecture du nombre de correspondance</A>
+<UL>
+<LI> Interface C : <A HREF="#6.1">MEDnCorres</A>
+<LI> Interface FORTRAN : <A HREF="#6.2">efncor</A>
+</UL>
+
+<LI> <A HREF="#7.">Lecture d'un tableau de correspondances</A>
+<UL>
+<LI> Interface C : <A HREF="#7.1">MEDequivLire</A>
+<LI> Interface FORTRAN : <A HREF="#7.2">efequl</A>
+
+</UL>
+</UL>
+</TD>
+</TR>
+</TABLE>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="reference_guide.html">Retour à la page du guide de référence</A>.
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Liste des routines</A></H1>
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer une équivalence dans un maillage.
+<LI> Ecrire un tableau de correspondances entre binômes d'entités du maillage dans une équivalence.
+<LI> Lire le nombre d'équivalence dans un maillage.
+<LI> Lire les informations concernant une équivalence.
+<LI> Lire le nombre de correspondance existant dans un tableau de correspondances.
+<LI> Lire un tableau de correspondances dans une équivalence.
+</UL>
+</P>
+
+<H1> <A NAME="2.">Création d'une équivalence</A></H1>
+
+<H3> <A NAME="2.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDequivCr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDequivCr(med_idt fid,char *maa, char *eq, char *desc)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED. 
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>eq</B> (IN) : nom de l'équivalence.
+<LI> <B>desc</B> (IN) : description de l'équivalence.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="2.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efequc</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efequc ( fid , maa , eq , desc , cret)
+      character *(*) maa, desc, eq
+      integer fid, cret
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED. 
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>eq</B> (IN) : nom de l'équivalence.
+<LI> <B>desc</B> (IN) : description de l'équivalence.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="2.3">Description</A></H3>
+
+<P>
+Création d'une équivalence dans un maillage.
+</P>
+
+<H3> <A NAME="2.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom de l'équivalence est une chaîne de  MED_TAILLE_NOM (32) caractères.
+<LI> La description est une chaîne de MED_TAILLE_DESC (200) caractères.
+</UL>
+</P>
+
+<H1> <A NAME="3.">Ecriture d'un tableau de correspondance dans une équivalence</A></H1>
+
+<H3> <A NAME="3.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDequivEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDequivEcr(med_idt fid, char *maa, char *eq, med_int *corr, med_int n, 
+	    med_entite_maillage typent, med_geometrie_element typgeo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B> fid </B> (IN) : descripteur du fichier.
+<LI> <B> maa </B> (IN) : nom du maillage.
+<LI> <B> eq </B> (IN) : nom de l'équivalence.
+<LI> <B> corr </B> (IN) : tableau des correspondances.
+<LI> <B> n </B> (IN) : nombre de correspondances dans le tableau.
+<LI> <B> typent </B> (IN) : type des entités mises en correspondance.
+<LI> <B> typgeo </B> (IN) : type géométrique des entités.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon. 
+</UL>
+
+<H3> <A NAME="3.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efeque</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efeque (fid,maa,eq,corr,n,typent,typgeo,cret)
+      integer fid, cret, corr(*), n, typent, typgeo
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B> fid </B> (IN) : descripteur du fichier.
+<LI> <B> maa </B> (IN) : nom du maillage.
+<LI> <B> eq </B> (IN) : nom de l'équivalence.
+<LI> <B> corr </B> (IN) : tableau des correspondances.
+<LI> <B> n </B> (IN) : nombre de correspondances dans le tableau.
+<LI> <B> typent </B> (IN) : type des entités mises en correspondance.
+<LI> <B> typgeo </B> (IN) : type géométrique des entités.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="3.3">Description</A></H3>
+
+<P>
+Ecriture des correspondances 2 à 2 associées à une équivalence pour un type géométrique 
+d'une entité du maillage.
+</P>
+
+<H3> <A NAME="3.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom de l'équivalence est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> Le tableau des correspondances est un tableau à 1 dimension de taille égale à "2 * n".
+Les correspondances y sont rangées 2 à 2.
+<LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+<LI> Le type géométrique peut être :
+<UL>
+<LI> Pour les noeuds : 0.
+<LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
+</UL>
+<LI> <i>Evolutions apportées par MED-fichier V2.2</i> :
+     <UL>
+     <LI> Disparition du paramètre "mode" qui spécifiait le mode d'écriture des correspondances. 
+          Le mode d'accès aux données d'un fichier MED se décide désormais à l'ouverture de ce fichier.
+     </UL>
+</UL>
+</P>
+
+<H1> <A NAME="4.">Lecture du nombre d'équivalence dans un maillage</A></H1>
+
+<H3> <A NAME="4.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnEquiv</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int 
+MEDnEquiv(med_idt fid, char *maa)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED. 
+<LI> <B>maa</B> (IN) : nom du maillage.
+</UL>
+
+<LI> <B>Code retourné</B> : nombre d'équivalence si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="4.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnequ</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efnequ(fid,maa,n,cret)
+      character *(*) maa
+      integer fid, cret, n
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED. 
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>n</B> (OUT) : nombre d'équivalence.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="4.3">Description</A></H3>
+
+<P>
+Lecture du nombre d'équivalence dans un maillage.
+</P>
+
+<H3> <A NAME="4.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+</UL>
+</P>
+
+
+<H1> <A NAME="5.">Lecture des informations relatives à une équivalence</A></H1>
+
+<H3> <A NAME="5.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDequivInfo</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDequivInfo(int fid, char *maa, int ind, char *eq, char *des)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>ind</B> (IN) : indice de l'équivalence dans le maillage.
+<LI> <B>eq</B> (OUT)) : nom de l'équivalence.
+<LI> <B>des</B> (OUT) : description de l'équivalence.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="5.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efequi</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efequi(fid,maa,ind,eq,des,cret)
+      character *(*) maa,eq,des
+      integer fid, cret,ind
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>ind</B> (IN) : indice de l'équivalence dans le maillage.
+<LI> <B>eq</B> (OUT)) : nom de l'équivalence.
+<LI> <B>des</B> (OUT) : description de l'équivalence.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="5.3">Description</A></H3>
+
+<P>
+Lecture des informations sur une équivalence. Les données lues sont :
+<UL>
+<LI> Le nom.
+<LI> La description.
+</UL> 
+</P>
+
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom de l'équivalence est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> La chaîne de description est une chaîne de MED_TAILLE_DESC (200) caractères.
+<LI> Si un maillage contient "n" équivalences, les indices vont de 1 à "n".
+</UL>
+</P>
+
+<H1> <A NAME="6.">Lecture du nombre de correspondance</A></H1>
+
+<H3> <A NAME="6.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnCorres</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int 
+MEDnCorres(med_idt fid,char *maa,char *eq,med_entite_maillage typent,
+	   med_geometrie_element typgeo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>eq</B> (IN) : nom de l'équivalence.
+<LI> <B>typent</B> (IN) : type de l'entité.
+<LI> <B>typgeo</B> (IN) : type géométrique de l'entité.
+</UL>
+
+<LI> <B>Code retourné</B> : nombre de correspondances si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="6.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efncor</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efncor(fid,maa,eq,typent,typgeo,n,cret)
+      character *(*) maa, eq
+      integer fid, cret, n,typent, typgeo
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>eq</B> (IN) : nom de l'équivalence.
+<LI> <B>typent</B> (IN) : type de l'entité.
+<LI> <B>typgeo</B> (IN) : type géométrique de l'entité.
+<LI> <B>n</B> (OUT) : nombre de correspondances.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="6.3">Description</A></H3>
+
+<P>
+Lecture du nombre de correspondance dans une équivalence pour
+un type d'entité donné. 
+</P>
+
+<H3> <A NAME="6.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom de l'équivalence est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+<LI> Le type géométrique peut être :
+<UL>
+<LI> Pour les noeuds : 0.
+<LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
+</UL>
+</UL>
+</P>
+
+<H1> <A NAME="7.">Lecture d'un tableau de correspondance dans une équivalence</A></H1>
+
+<H3> <A NAME="7.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDequivLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDequivLire(med_idt fid, char *maa, char *eq, med_int *corr, med_int n,
+            med_entite_maillage typent,med_geometrie_element typgeo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B> fid </B> (IN) : descripteur du fichier.
+<LI> <B> maa </B> (IN) : nom du maillage.
+<LI> <B> eq </B> (IN) : nom de l'équivalence.
+<LI> <B> corr </B> (OUT) : tableau des correspondances.
+<LI> <B> n </B> (IN) : nombre de correspondances dans le tableau.
+<LI> <B> typent </B> (IN) : type des entités mises en correspondance.
+<LI> <B> typgeo </B> (IN) : type géométrique des entités.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="7.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efequl</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efequl(fid,maa,eq,corr,n,typent,typgeo,cret)
+      character *(*) maa, eq
+      integer fid, cret, corr(*), n,typent, typgeo
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B> fid </B> (IN) : descripteur du fichier.
+<LI> <B> maa </B> (IN) : nom du maillage.
+<LI> <B> eq </B> (IN) : nom de l'équivalence.
+<LI> <B> corr </B> (OUT) : tableau des correspondances.
+<LI> <B> n </B> (IN) : nombre de correspondances dans le tableau.
+<LI> <B> typent </B> (IN) : type des entités mises en correspondance.
+<LI> <B> typgeo </B> (IN) : type géométrique des entités.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="7.3">Description</A></H3>
+
+<P>
+Lecture des correspondances 2 à 2 associées à une équivalence pour un type géométrique 
+d'une entité du maillage.
+</P>
+
+
+<H3> <A NAME="7.4">Remarques</A></H3>
+
+<UL>
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom de l'équivalence est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> Le tableau des correspondances "corr" est un tableau à 1 dimension de taille égale à "2 * n".
+Les correspondances y sont rangées 2 à 2.
+<LI> Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE.
+<LI> Le type géométrique peut être :
+<UL>
+<LI> Pour les noeuds : 0.
+<LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
+</UL>
+</UL>
+</P>
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

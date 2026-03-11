@@ -1,0 +1,176 @@
+<html>
+<head>
+<title>~/TMP/test28.f.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828">  1</font>  <font color="#0000f8">C*************************************************************************</font>
+<font color="#a02828">  2</font>  <font color="#0000f8">C COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
+<font color="#a02828">  3</font>  <font color="#0000f8">C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a02828">  4</font>  <font color="#0000f8">C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a02828">  5</font>  <font color="#0000f8">C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a02828">  6</font>  <font color="#0000f8">C EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a02828">  7</font>  <font color="#0000f8">C</font>
+<font color="#a02828">  8</font>  <font color="#0000f8">C THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a02828">  9</font>  <font color="#0000f8">C WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a02828"> 10</font>  <font color="#0000f8">C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a02828"> 11</font>  <font color="#0000f8">C LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a02828"> 12</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 13</font>  <font color="#0000f8">C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a02828"> 14</font>  <font color="#0000f8">C ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a02828"> 15</font>  <font color="#0000f8">C INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a02828"> 16</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 17</font>  <font color="#0000f8">C**************************************************************************</font>
+<font color="#a02828"> 18</font>
+<font color="#a02828"> 19</font>  <font color="#0000f8">C       ******************************************************************************</font>
+<font color="#a02828"> 20</font>  <font color="#0000f8">C       * - Nom du fichier : test28.f</font>
+<font color="#a02828"> 21</font>  <font color="#0000f8">C       *</font>
+<font color="#a02828"> 22</font>  <font color="#0000f8">C       * - Description : lecture des maillages structures (grille cartesienne |</font>
+<font color="#a02828"> 23</font>  <font color="#0000f8">C       *                 grille de-structuree ) dans le fichier test27.med</font>
+<font color="#a02828"> 24</font>  <font color="#0000f8">C       *</font>
+<font color="#a02828"> 25</font>  <font color="#0000f8">C       *****************************************************************************</font>
+<font color="#a02828"> 26</font>        <font color="#a020f0">program</font> test28
+<font color="#a02828"> 27</font>  <font color="#0000f8">C       </font>
+<font color="#a02828"> 28</font>          <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
+<font color="#a02828"> 29</font>          <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
+<font color="#a02828"> 30</font>  <font color="#0000f8">C       </font>
+<font color="#a02828"> 31</font>  <font color="#0000f8">C       </font>
+<font color="#a02828"> 32</font>          <font color="#288850"><b>integer</b></font>       cret, fid,i,j
+<font color="#a02828"> 33</font>  <font color="#0000f8">C       ** la dimension du maillage                         **</font>
+<font color="#a02828"> 34</font>          <font color="#288850"><b>integer</b></font>       mdim,nind,nmaa,<font color="#288850"><b>type</b></font>,quoi,rep,typmaa
+<font color="#a02828"> 35</font>  <font color="#0000f8">C       ** nom du maillage de longueur maxi MED_TAILLE_NOM  **</font>
+<font color="#a02828"> 36</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font>  maa
+<font color="#a02828"> 37</font>  <font color="#0000f8">C       ** le nombre de noeuds                              **</font>
+<font color="#a02828"> 38</font>          <font color="#288850"><b>integer</b></font>       nnoe
+<font color="#a02828"> 39</font>  <font color="#0000f8">C       ** table des coordonnees                            **</font>
+<font color="#a02828"> 40</font>  <font color="#288850"><b>        real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>        coo(<font color="#f800f8">8</font>)
+<font color="#a02828"> 41</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font>  comp, comp2(<font color="#f800f8">2</font>)
+<font color="#a02828"> 42</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font>  <font color="#6858c8">unit</font>, unit2(<font color="#f800f8">2</font>)
+<font color="#a02828"> 43</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> desc
+<font color="#a02828"> 44</font>          <font color="#288850"><b>integer</b></font>       strgri(<font color="#f800f8">2</font>)
+<font color="#a02828"> 45</font>  <font color="#0000f8">C       ** grille cartesienne                               **</font>
+<font color="#a02828"> 46</font>          <font color="#288850"><b>integer</b></font>       axe
+<font color="#a02828"> 47</font>  <font color="#288850"><b>        real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>        indice(<font color="#f800f8">4</font>)
+<font color="#a02828"> 48</font>          <font color="#288850"><b>integer</b></font> tmp
+<font color="#a02828"> 49</font>
+<font color="#a02828"> 50</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 51</font>  <font color="#0000f8">C       On ouvre le fichier test27.med en lecture seule</font>
+<font color="#a02828"> 52</font>          <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test27.med'</font>,MED_LECTURE, cret)
+<font color="#a02828"> 53</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 54</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ouverture du fichier test27.med'</font>
+<font color="#a02828"> 55</font>  <font color="#0000f8">C   </font>
+<font color="#a02828"> 56</font>  <font color="#0000f8">C       Combien de maillage ?</font>
+<font color="#a02828"> 57</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 58</font>              <font color="#a020f0">call</font> efnmaa(fid,nmaa,cret)
+<font color="#a02828"> 59</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 60</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 61</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 62</font>  <font color="#0000f8">C       On boucle sur les maillages et on ne lit que les</font>
+<font color="#a02828"> 63</font>  <font color="#0000f8">C       maillages structures</font>
+<font color="#a02828"> 64</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 65</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 66</font>             <font color="#a02828"><b>do</b></font> <font color="#f800f8">10</font> i<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,nmaa
+<font color="#a02828"> 67</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 68</font>  <font color="#0000f8">C          On repere les maillages qui nous interessent</font>
+<font color="#a02828"> 69</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 70</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 71</font>                  <font color="#a020f0">call</font> efmaai(fid,i,maa,mdim,typmaa,desc,cret)
+<font color="#a02828"> 72</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Maillage de nom : '</font>,maa
+<font color="#a02828"> 73</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Dimension : '</font>,mdim
+<font color="#a02828"> 74</font>                  <font color="#a02828"><b>if</b></font> (typmaa <font color="#a02828"><b>.eq.</b></font> MED_STRUCTURE) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 75</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Type : MED_STRUCTURE'</font>
+<font color="#a02828"> 76</font>                  <font color="#a02828"><b>else</b></font>
+<font color="#a02828"> 77</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Type : MED_NON_STRUCTURE'</font>
+<font color="#a02828"> 78</font>                  <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 79</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 80</font>                <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 81</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 82</font>  <font color="#0000f8">C          On repere le type de la grille</font>
+<font color="#a02828"> 83</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font> <font color="#a02828"><b>.and.</b></font> typmaa <font color="#a02828"><b>.eq.</b></font> MED_STRUCTURE) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 84</font>                  <font color="#a020f0">call</font> efnagl(fid,maa,<font color="#288850"><b>type</b></font>,cret)
+<font color="#a02828"> 85</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 86</font>                  <font color="#a02828"><b>if</b></font> (<font color="#288850"><b>type</b></font> <font color="#a02828"><b>.eq.</b></font> MED_GRILLE_CARTESIENNE) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 87</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Nature de la grille : MED_GRILLE_CARTESIE</font>
+<font color="#a02828"> 88</font>  <font color="#f800f8">     </font><span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span><font color="#f800f8">                         NNE'</font>
+<font color="#a02828"> 89</font>                  <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 90</font>                  <font color="#a02828"><b>if</b></font> (<font color="#288850"><b>type</b></font> <font color="#a02828"><b>.eq.</b></font> MED_GRILLE_STANDARD) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 91</font>                     <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Nature de la grille : MED_GRILLE_STANDARD'</font>
+<font color="#a02828"> 92</font>                  <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 93</font>                <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 94</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 95</font>  <font color="#0000f8">C          On regarde la structure et les coordonnees de la grille MED_GRILLE_STANDARD</font>
+<font color="#a02828"> 96</font>                <font color="#a02828"><b>if</b></font> ((cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>.and.</b></font> (<font color="#288850"><b>type</b></font> <font color="#a02828"><b>.eq.</b></font> MED_GRILLE_STANDARD)
+<font color="#a02828"> 97</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>            <font color="#a02828"><b>.and.</b></font> (typmaa <font color="#a02828"><b>.eq.</b></font> MED_STRUCTURE)) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 98</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 99</font>                  <font color="#a020f0">call</font> efnema(fid,maa,MED_COOR,MED_NOEUD,<font color="#f800f8">0</font>,<font color="#f800f8">0</font>,nnoe,cret)
+<font color="#a02828">100</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">101</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Nombre de noeuds : '</font>,nnoe
+<font color="#a02828">102</font>  <font color="#0000f8">C</font>
+<font color="#a02828">103</font>                  <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">104</font>                      <font color="#a020f0">call</font> efscol(fid,maa,mdim,strgri,cret)
+<font color="#a02828">105</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">106</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Structure de la grille : '</font>,strgri
+<font color="#a02828">107</font>                  <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">108</font>  <font color="#0000f8">C</font>
+<font color="#a02828">109</font>                  <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">110</font>                      <font color="#a020f0">call</font> efcool(fid,maa,mdim,coo,MED_FULL_INTERLACE,MED_<span style="background-color: #f8fc00"><font color="#0000f8">ALL,tmp,</font></span>
+<font color="#a02828">111</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                          <font color="#f800f8">0</font>,rep,comp2,unit2,cret)
+<font color="#a02828">112</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">113</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Coordonnees :'</font>
+<font color="#a02828">114</font>                      <font color="#a02828"><b>do</b></font> <font color="#f800f8">20</font> j<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,nnoe<font color="#a02828"><b>*</b></font>mdim
+<font color="#a02828">115</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,coo(j)
+<font color="#a02828">116</font>   <font color="#6858c8">20</font>                <font color="#a02828"><b>continue</b></font>
+<font color="#a02828">117</font>                  <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">118</font>  <font color="#0000f8">C</font>
+<font color="#a02828">119</font>                <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">120</font>  <font color="#0000f8">C</font>
+<font color="#a02828">121</font>                <font color="#a02828"><b>if</b></font> ((cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>.and.</b></font> (<font color="#288850"><b>type</b></font> <font color="#a02828"><b>.eq.</b></font> MED_GRILLE_CARTESIENNE)
+<font color="#a02828">122</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>             <font color="#a02828"><b>.and.</b></font> (typmaa <font color="#a02828"><b>.eq.</b></font> MED_STRUCTURE)) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">123</font>  <font color="#0000f8">C</font>
+<font color="#a02828">124</font>                  <font color="#a02828"><b>do</b></font> <font color="#f800f8">30</font> axe<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,mdim
+<font color="#a02828">125</font>                      <font color="#a02828"><b>if</b></font> (axe <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">1</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">126</font>                          quoi <font color="#a02828"><b>=</b></font> MED_COOR_IND1
+<font color="#a02828">127</font>                      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">128</font>                      <font color="#a02828"><b>if</b></font> (axe <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">2</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">129</font>                          quoi <font color="#a02828"><b>=</b></font> MED_COOR_IND2
+<font color="#a02828">130</font>                      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">131</font>                      <font color="#a02828"><b>if</b></font> (axe <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">3</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">132</font>                          quoi <font color="#a02828"><b>=</b></font> MED_COOR_IND3
+<font color="#a02828">133</font>                      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">134</font>  <font color="#0000f8">C                   Lecture de la taille de l'indice selon la dimension</font>
+<font color="#a02828">135</font>  <font color="#0000f8">C                   fournie par le parametre quoi</font>
+<font color="#a02828">136</font>                      <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">137</font>                          <font color="#a020f0">call</font> efnema(fid,maa,quoi,MED_NOEUD,<font color="#f800f8">0</font>,<font color="#f800f8">0</font>,nind,
+<font color="#a02828">138</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                              cret)
+<font color="#a02828">139</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">140</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Axe '</font>,axe
+<font color="#a02828">141</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Nombre d indices : '</font>,nind
+<font color="#a02828">142</font>                      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">143</font>  <font color="#0000f8">C                   Lecture des indices des coordonnees de la grille</font>
+<font color="#a02828">144</font>                      <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">145</font>                          <font color="#a020f0">call</font> eficol(fid,maa,mdim,indice,nind,axe,comp,<font color="#6858c8">unit</font>,cret)
+<font color="#a02828">146</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">147</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'- Axe '</font>,comp
+<font color="#a02828">148</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'  unite : '</font>,<font color="#6858c8">unit</font>
+<font color="#a02828">149</font>                          <font color="#a02828"><b>do</b></font> <font color="#f800f8">40</font> j<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,nind
+<font color="#a02828">150</font>                              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,indice(j)
+<font color="#a02828">151</font>   <font color="#6858c8">40</font>                     <font color="#a02828"><b>continue</b></font>
+<font color="#a02828">152</font>                      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">153</font>   <font color="#6858c8">30</font>             <font color="#a02828"><b>continue</b></font>
+<font color="#a02828">154</font>  <font color="#0000f8">C</font>
+<font color="#a02828">155</font>                <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">156</font>  <font color="#0000f8">C</font>
+<font color="#a02828">157</font>   <font color="#6858c8">10</font>        <font color="#a02828"><b>continue</b></font>
+<font color="#a02828">158</font>  <font color="#0000f8">C</font>
+<font color="#a02828">159</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">160</font>  <font color="#0000f8">C</font>
+<font color="#a02828">161</font>  <font color="#0000f8">C       On ferme le fichier</font>
+<font color="#a02828">162</font>          <font color="#a020f0">call</font> efferm (fid,cret)
+<font color="#a02828">163</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">164</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Fermeture du fichier'</font>
+<font color="#a02828">165</font>  <font color="#0000f8">C   </font>
+<font color="#a02828">166</font>          <font color="#a020f0">end</font>
+</pre>
+</body>
+</html>

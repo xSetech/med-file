@@ -1,0 +1,61 @@
+Modification dans la version 2.2.3 :
+
+- FT95 : Lecture de la localisation des points de Gauss avec 
+	 MEDchamplire/efchal incorrecte.
+	
+- FT85 : TEST 26 ne passe pas en mode OSF_32.
+
+- FT86 : Bug dans MEDstructureCoordEcr/Lire pour
+         les maillages structures 3D.
+
+- FT83 : Portage sous LINUX 64 bits (Opteron).
+
+- FT89 : Type géométrique écrit incorrectement par MEDGaussEcr.
+	 Sur TRUE64 le test C n°10 enregistre le type géométrique 
+	 de façon incorrecte.
+
+- FT91 : medimport et hdf 5-1.4.4. Pb de conversion des familles 
+	 avec hdf 5-1.4.4.
+
+- FT88 : Localisation des points de Gauss. Dans le dump, quand un champ 
+	comporte des points de Gauss, il faudrait mettre le nom 
+	de la localisation associée.
+
+- FT90 : Type de champ incorrectement géré dans MEDchampLire MEDscalaireInfo 
+	MEDchampInfo MEDgaussLire sur TRUE64.
+
+- FT92 : Erreur dans la description de la routine efngau.
+
+- FT93 : Pb de fermeture avec MEDnoeudLire. Pb de fermeture du fichier apres ex         ecution de MEDnoeudLire.
+
+- FT94:	 Mise a jour de l affichage des coordonnees dans  mdump.
+
+
+
+Modification dans la version 2.2.2 :
+
+- FT79 : Retour du nom de maillage dans la routine efpdti.
+Le nom de maillage retourne comporte maintenant des blancs.
+
+- FT74 : Declaration de MED_NOREF dans med.hf.
+
+- FT75 :  Affichage des polyèdres dans mdump.
+Le problème d'affichage est corrigé.
+
+- FT73 :  Affichage des polygones dans mdump.
+Les polygones déclarés comme des faces dans un fichier ne sont plus affichés par "mdump".
+
+- FT80 : Routine efmaai
+Le problème de la routine efmaai pour la lecture du type du maillage est corrigé.
+
+- FT81 : Routines efgaue et efgaul
+Le problème de déclaration des paramètres des types géométriques et du mode de stockage des coordonnées est corrigé.
+
+- FT77 : Affichage des groupes dans mdump 
+Ancien mode d'affichage de la numérotation : 0..(N-1).
+Nouveau mode d'affichage : 1..N
+
+- FT78 : Documentation de MEDpasDeTempsInfo/efpdti.
+Les unités des pas de temps sont desormais  définies comme étant à 16 caractères.
+Quand il n'y a pas de points de Gauss MED_NOPG est renvoyé.
+

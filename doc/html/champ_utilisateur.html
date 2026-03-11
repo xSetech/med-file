@@ -1,0 +1,716 @@
+<HTML>
+<HEAD>
+   <TITLE>MED-fichier V2.2</TITLE>
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+ Documentation de la bibliothèque MED-fichier V2.2 : Guide d'utilisation - Module "MED_Champ".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+<HR NOSHADE>
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Routines disponibles</A>
+<LI> <A HREF="#2.">Modèles de programmation</A>
+<UL>
+<LI> <A HREF="#2.1">Créer un champ dans un fichier</A>
+<LI> <A HREF="#2.2">Ecrire des valeurs de résultat dans un champ</A>
+<LI> <A HREF="#2.3">Créer un lien vers un fichier distant</A>
+<LI> <A HREF="#2.4">Accéder dans un fichier aux liens vers des fichiers distants</A>
+<LI> <A HREF="#2.5">Lire le nombre de liens vers des fichiers distants dans un fichier</A>
+<LI> <A HREF="#2.6">Lire les informations sur un lien vers un fichier distant</A>
+<LI> <A HREF="#2.7">Lire la taille d'un lien vers un fichier distant</A>
+<LI> <A HREF="#2.8">Lire un lien vers un fichier distant</A>
+<LI> <A HREF="#2.9">Accéder aux champs de résultat dans un fichier</A>
+<LI> <A HREF="#2.10">Lire le nombre de champ dans un fichier ou de composantes dans un champ</A>
+<LI> <A HREF="#2.11">Lire les informations sur un champ</A>
+<LI> <A HREF="#2.12">Lire le nombre de pas de temps (séquence de calcul) dans un champ</A>
+<LI> <A HREF="#2.13">Lire les informations sur un pas de temps (séquence de calcul)</A>
+<LI> <A HREF="#2.14">Lire le nombre de maillages référencés dans un pas de temps (séquence de calcul)</A>
+<LI> <A HREF="#2.15">Lire les informations sur les valeurs référencées par un maillage dans une séquence de calcul </A>
+<LI> <A HREF="#2.16">Lire le nombre de valeur à lire pour un type géométrique d'entité, une séquence de calcul et un maillage donnés</A>
+<LI> <A HREF="#2.17">Lire des valeurs de résultat dans un champ</A>
+</UL>
+<LI> <A HREF="#3.">Exemples de programmation</A>
+<UL>
+<LI> <A HREF="#3.1">Exemple de création de champs dans un fichier</A>
+<LI> <A HREF="#3.2">Exemple de lecture des champs dans un fichier</A>
+</UL>
+<LI> <A HREF="#4.">Convention sur la définition des champs de résultats</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="user_guide.html">Retour à la page de garde du guide d'utilisation</A>
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Routines disponibles</A></H1>
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer un champ.
+<LI> Créer un lien vers un fichier distant (les résultats peuvent porter sur les entités d'un maillage stocké dans un fichier distant) 
+     (NOUVELLE FONCTIONNALITE).
+<LI> Ecrire des valeurs de résultat dans un champ portant sur les entités d'un maillage qui peut être local (dans le même fichier) ou distant (le maillage
+     est contenu dans un autre fichier). 
+     Les valeurs peuvent porter sur :
+     <ul>
+     <li> Les noeuds. 
+     <li> Les éléments.
+     <lI> Les points de Gauss des éléments.
+     </UL>
+     Ces valeurs peuvent être associées à
+     <ul>
+     <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
+     <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
+     <li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+     </uL>
+<LI> Lire le nombre de lien vers des fichiers distants dans un fichier (NOUVELLE FONCTIONNALITE).
+<LI> Lire les informations sur un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
+<LI> Lire la taille d'un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
+<LI> Lire un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de champ dans un fichier ou de composantes dans un champ.
+<LI> Lire les informations sur un champ.
+<LI> Lire le nombre de pas de temps (séquence de calcul) dans un champ.
+<LI> Lire les informations sur un pas de temps (séquence de calcul).
+<LI> Lire le nombre de maillages référencés dans un pas de temps (séquence de calcul) (NOUVELLE FONCTIONNALITE).
+<LI> Lire les informations sur les valeurs référencées par un maillage dans une séquence de calcul (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de valeur à lire dans un champ pour un type géométrique d'entité donné, une  
+     séquence de calcul donnée et un maillage donné.
+<LI> Lire des valeurs dans un champ sur les entités d'un maillage qui peut être local (dans le même fichier) ou distant (le maillage
+     est contenu dans un autre fichier). 
+     Les valeurs peuvent porter sur :
+     <ul>
+     <li> Les noeuds. 
+     <li> Les éléments.
+     <lI> Les points de Gauss des éléments.
+     </UL>
+     Ces valeurs peuvent être associées à
+     <ul>
+     <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
+     <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
+     <li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+     </uL>
+</UL>
+</P> 
+
+<P>
+Ces routines sont détaillées dans le <A HREF="champ_reference.html" target="root">guide de référence du module "MED_Champ"</A>.
+</P>
+
+<H1> <A NAME="2.">Modèles de programmation</A></H1>
+
+<H3> <A NAME="2.1">Créer un champ dans un fichier</A></H3>
+
+<P>
+La routine <i>MEDChampCr/efchac</i> permet de créer un champ dans un fichier
+MED.
+Un champ est identifié par son nom qui est une chaîne de MED_TAILLE_NOM (32) caractères.
+</P>
+
+<P>
+Un champ est composé de plusieurs composantes scalaires. Chaque composante
+se voit attribuer un nom et une unité.
+</P>
+
+<P>
+Un champ porte un type qui correspond au type de ses composantes qui peut être :
+<ul>
+<LI> <i>MED_FLOAT64</i> : réel 64 bits IEEE.
+<LI> <i>MED_INT32</i> : entier 32 bits.
+<LI> <i>MED_INT64</i> : entier 64 bits.
+</ul>
+</P>
+
+<H3> <A NAME="2.2">Ecrire des valeurs de résultat dans un champ</A></H3>
+
+<P>
+La routine <i>MEDchampEcr/efchae</i> permet d'écrire dans un champ
+des valeurs correspondant à un résultat portant sur un type d'entité géométrique
+d'un maillage donné. Si le champ porte sur plusieurs types d'entité, il faut
+donc appeler cette routine autant de fois qu'il y a de types différents.
+</P>
+
+<P>
+Les valeurs peuvent porter sur :
+<ul>
+<li> Les noeuds. 
+<li> Les éléments.
+<lI> Les points de Gauss des éléments.
+</UL>
+Ces valeurs peuvent être associées à
+<ul>
+<li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
+<li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
+<li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+</uL>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> Le maillage référencé peut être stocké dans un autre fichier que celui du champ. 
+     Pour indiquer que ce fichier est distant, il faut définir un lien vers un fichier
+     distant.
+<LI> Pour un même type d'entité et pour une même séquence de calcul, il est
+     possible d'écrire des valeurs portant sur les entités de plusieurs
+     maillages (NOUVEAU !). Le premier appel à <i>MEDchampEcr/efchae</i>
+     pour une même séquence de calcul sur un type d'entité définit le maillage
+     par défaut. 
+<LI> Dans un même champ, il n'est pas possible de référencer un maillage local
+     et un maillage distant portant le même nom.
+<LI> Le mode de stockage mémoire du tableau de valeur à écrire est au choix :
+<UL>
+<LI> <i>MED_FULL_INTERLACE</i>.
+<LI> <I>MED_NO_INTERLACE</i>.
+</UL>
+<LI> A une séquence de calcul donnée, un type d'entité donné et pour un maillage donné, on ne peut référencer
+     qu'un seul profil. Avec un profil, il existe deux modes de définition du tableau des valeurs :
+<OL>
+<LI> <i>MED_COMPACT</i> : seules les valeurs relatives au profil sont présentes en mémoire.
+<LI> <i>MED_GLOBAL</i> : la totalité des valeurs du champ sont présentes en mémoire. La routine
+     va sélectionner les valeurs à écrire selon les numéros définis dans le profil. 
+</OL>
+<LI> A une séquence de calcul donnée, un type d'entité donné et pour un maillage donné, on ne peut référencer
+     qu'un seul élément de référence de la localisation des points de Gauss.
+</ul>
+</P>
+
+<H3> <A NAME="2.3">Créer un lien vers un fichier distant</A></H3>
+
+<P>
+La routine <i>MEDlienEcr/efliee</i> permet de créer et écrire un lien 
+sur un fichier distant dans le fichier courant. Un lien est identifié par son nom qui correspond
+au nom du maillage stocké dans le fichier distant que l'on veut
+référencer.
+</P>
+
+<P>
+Les données écrites sont donc :
+<ul>
+<Li> Le nom du lien qui doit correspondre au nom du maillage.
+<LI> Le chemin d'accès au fichier distant.
+</ul>
+</P>
+
+<P>
+Remarques :
+<ul>
+<LI> Cette routine permet d'indiquer que le maillage qui donne son
+     nom au lien n'est pas défini dans le fichier courant, mais
+     dans un autre fichier (le fichier distant) dont on spécifie le
+     chemin d'accès.
+<LI> Pour accéder à partir du fichier courant, au contenu d'un fichier distant, 
+     on peut utiliser les fonctionnalités de montage de fichier
+     fournies par les routines
+<UL>
+<LI> <i>MEDmonter/efmont</I>.
+<LI> <i>MEDdemonter/efdemo</I>.
+</UL>  
+</ul>
+</P>
+
+<H3> <A NAME="#2.4">Accéder dans un fichier aux liens sur fichiers distants</A></H3>
+
+<P>
+Il existe 2 possibilités :
+<ol>
+<LI> <B>La première consiste à balayer et lire l'ensemble des liens distants écrits dans un fichier</B> :
+
+<P>
+Dès que l'on connait le nombre de liens distants dans un fichier, il est possible d'accéder 
+à chacun d'entre eux par l'intermédiaire d'une boucle.
+Si on a "N" liens distants, cette boucle ira de 1 à N. A chaque itération, 
+la valeur du compteur de la boucle est un indice permettant 
+l'accés à un lien distant donné.
+</P>
+
+<P>
+La lecture dans un fichier de l'ensemble des liens distants consiste donc à : 
+<UL>
+<LI>       Lire le nombre de liens sur fichier distant.
+<LI>       Pour chaque lien sur fichier distant :
+<UL>
+<LI>              Lire les informations (nom, taille).
+<LI>              Allouer la mémoire nécessaire au stockage du lien (chaîne de caractères). 
+<LI>              Lire le lien (chemin d'accès au fichier distant). 
+</UL>
+</UL>
+</P>
+
+
+<LI> <b>La seconde consiste à lire un lien directement référencé dans un champ </b> :
+
+<P>
+Les routines de lecture d'un champ permettent de voir si le maillage sur 
+lequel portent les résultats est local ou non. Dans le cas où il
+est déclaré non local, on peut directement accéder au lien vers
+le fichier distant, pour cela il faut :
+<ul>
+<li> Lire la taille du lien.
+<LI> Allouer la mémoire nécessaire au stockage du lien (chaîne de caractères). 
+<LI> Lire le lien (chemin d'accès au fichier distant). 
+</ul> 
+</P>
+
+</OL>
+</P>
+
+<H3> <A NAME="#2.5">Lire le nombre de liens vers des fichiers distants dans un fichier</A></H3>
+
+<P>
+La routine <i>MEDnLien/efnlie</i> permet de lire le nombre de liens sur fichier
+distant dans un fichier.
+</P>
+
+<H3> <A NAME="#2.6">Lire les informations sur un lien vers un fichier distant</A></H3>
+
+<P>
+La routine <i>MEDlienInfo/efliei</i> permet de lire les informations sur
+un lien vers un fichier distant (nom du lien, taille du lien).
+</P>
+
+<P>
+Remarques :
+<ul>
+<LI> Le nom du lien correspond au nom de l'objet stocké dans le 
+     fichier distant, ici le nom du maillage.
+<LI> La taille lue est celle de la chaîne de 
+     caractères correspondant aux chemin d'accès et au 
+     nom du fichier distant.
+</UL>
+</P>
+
+<H3> <A NAME="#2.7">Lire la taille d'un lien vers un fichier distant</A></H3>
+
+<P>
+La routine <i>MEDnValLien/efnvli</i> permet de lire la taille
+d'un lien dont on connait le nom : la taille lue est celle de la chaîne de 
+     caractères correspondant aux chemin d'accès et au 
+     nom du fichier distant.
+</P>
+
+<H3> <A NAME="#2.8">Lire un lien vers un fichier distant</A></H3>
+
+
+<P>
+La routine <i>MEDlienLire/efliel</i> permet de lire un lien 
+sur un fichier distant dans le fichier courant. Un lien est identifié par son nom qui correspond
+au nom du maillage stocké dans le fichier distant que l'on veut
+référencer.
+</P>
+
+<P>
+L'information lue correspond au chemin d'accès au fichier distant.
+</P>
+
+<P>
+Remarques :
+<ul>
+<LI> Pour accéder à partir du fichier courant, au contenu d'un fichier distant, 
+     on peut utiliser les fonctionnalités de montage de fichier
+     fournies par les routines
+<UL>
+<LI> <i>MEDmonter/efmont</I>.
+<LI> <i>MEDdemonter/efdemo</I>.
+</UL>  
+</ul>
+</P>
+
+
+<H3> <A NAME="2.9">Accéder aux champs de résultat dans un fichier</A></H3>
+
+<P>
+Le modèle d'accès complet en lecture au(x) champ(s) d'un fichier MED consiste à :
+<UL>
+<LI> Lire le nombre de champ.
+<LI> Pour chaque champ :
+<UL>
+<LI> Lire le nombre de composante.
+<LI> Lire les informations du champ : nom, type, noms et unités de la ou des composante(s).
+<LI> Pour chaque type géométrique d'entité fournis par le modèle MED (noeuds, maille, face, arête) :
+<UL>
+<LI> Lire le nombre de séquence de calcul (pas de temps et/ou numéro d'ordre).
+<LI> Pour chaque séquence de calcul (pas de temps et/ou numéro d'ordre) :
+<UL>
+<LI> Lire les informations sur le pas de temps et les valeurs stockées 
+     (valeur du pas de temps, unité du pas de temps, 
+     numéro d'ordre associé,  
+     nom du maillage par défaut sur lequel portent les valeurs,
+     nombre de maillages référencés dans cette séquence).
+<LI> Pour chaque maillage référencé dans la séquence de calcul :
+<UL>
+<LI> Lire les informations sur le maillage référencé (nom, localisation, nombre de points de Gauss). 
+<LI> Si le maillage n'est pas local, on peut accéder au lien sur fichier distant qui indique dans quel fichier il se trouve.
+<LI> Lire le nombre valeurs à lire en mémoire (taille du tableau à allouer).
+<LI> Allouer la mémoire pour le stockage des valeurs.
+<LI> Lire des valeurs selon un éventuel profil. 
+<LI> Si un profil est renvoyé, lire le profil.
+</UL>
+</UL>
+</UL>
+</UL>
+</UL>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> Ce mode d'accès aux champs d'une fichier MED est un mode d'accès exhaustif qui garantit
+     de pouvoir lire tous les champs de tous les fichiers MED V2.2.
+     Vous pouvez cependant choisir de définir un mode d'accès plus restreint notamment si vous ne pouvez pas gérer :
+     <ul>
+     <li> Les séquences de calcul. 
+     <LI> Les références sur plusieurs maillages dans une même séquence de calcul.
+     </ul>
+     Toutes ces restrictions possibles sont présentées en détail dans 
+     le <A HREF="champ_reference.html" target="root">guide de référence du module "MED_Champ"</A>.
+</ul>
+</P>
+
+<H3> <A NAME="2.10">Lire le nombre de champ dans un fichier ou de composantes dans un champ</A></H3>
+
+<P>
+La routine <i>MEDnChamp/efncha</i> permet de lire selon la valeur des ses paramètres :
+<ul>
+<li> Le nombre de champ dans un fichier.
+<LI> Le nombre de composante d'un champ.
+</UL>
+</P>
+
+<H3> <A NAME="2.11">Lire les informations sur un champ</A></H3>
+
+<P>
+La routine <i>MEDchampInfo/efchai</i> permet de lire les 
+informations sur un champ. 
+</P>
+
+<P>
+Les informations lues sont :
+<ul>
+<LI> Le nom du champ.
+<LI> Le type des composantes du champ.
+<LI> Le nom et l'unité de chacune des composantes du champ.
+</UL>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> 
+Un champ est identifié par son nom qui est une chaîne de MED_TAILLE_NOM (32) caractères.
+<li>
+Un champ est composé de plusieurs composantes scalaires. Chaque composante
+se voit attribuer un nom et une unité.
+<li> Un champ porte un type qui correspond au type de ses composantes qui peut être :
+<ul>
+<LI> <i>MED_FLOAT64</i> : réel 64 bits IEEE.
+<LI> <i>MED_INT32</i> : entier 32 bits.
+<LI> <i>MED_INT64</i> : entier 64 bits.
+</ul>
+</UL>
+</P>
+
+<H3> <A NAME="2.12">Lire le nombre de pas de temps (séquence de calcul) dans un champ</A></H3>
+
+<P>
+La routine <i>MEDnPasdeTemps/efnpdt</i> permet de lire le nombre de 
+séquence de calcul dans un champ pour un type d'entité donné. Une séquence de calcul 
+correspond à un pas de temps et/ou un numéro d'ordre.
+</P>
+
+<H3> <A NAME="2.13">Lire les informations sur un pas de temps (séquence de calcul)</A></H3>
+
+<P>
+La routine <i>MEDpasdetempsInfo/efpdti</i> permet de lire les informations
+sur une séquence de calcul (pas de temps et/ou numéro d'ordre) pour un type
+d'entité donné.
+</P>
+
+<P>
+Les informations lues sont :
+<ul>
+<LI> Le pas de temps : valeur réelle, numéro, unité.
+<LI> Le numéro d'ordre.
+<LI> Le nom du maillage par défaut sur lequel portent les valeurs de résultats stockées dans cette séquence de calcul. 
+     Ce maillage est soit local, soit distant.
+<LI> Le nombre de maillages référencés dans cette séquence : les valeurs d'un champ
+     pour un même séquence de calcul peuvent porter sur différents maillages.
+<LI> Le nombre de points de Gauss. Le nombre de points de Gauss est lié au type
+     géométrique de l'élément et est constant pour un type géométrique donné.
+</UL>
+</P>
+
+<H3> <A NAME="2.14">Lire le nombre de maillages référencés dans un pas de temps (séquence de calcul)</A></H3>
+
+<P>
+La routine <i>MEDnChampRef/efnref</i> permet de lire le nombre de maillage référencés dans 
+une séquence de calcul (pas de temps et/ou numéro d'ordre).
+</P>
+
+<P>
+Remarques :
+<ul>
+<LI> Cette information est également fournie par <i>MEDpasdetempsInfo/efpdti</i>.
+     Cette routine est donc à utilisée uniquement si vous ne pouvez pas
+     utiliser les séquences de calcul dans les champs de résultat.
+<LI> Une même séquence de calcul peut contenir des valeurs sur des entités de plusieurs
+     maillages.
+</ul>
+</P>
+
+<H3> <A NAME="2.15">Lire les informations sur les valeurs relatives à un maillage dans une séquence de calcul </A></H3>
+
+<P>
+La routine <i>MEDchampRefInfo/efrefi</i> permet de lire les informations sur les valeurs 
+relatives à  un maillage dans une séquence de calcul 
+</P>
+
+<P>
+Les informations lues sont :
+<ul>
+<LI> Le nom du maillage référencé.
+<LI> La nature de la localisation du maillage : locale ou dans un fichier distant.
+<LI> Le nombre de points de Gauss. Le nombre de points de Gauss est lié au type
+     géométrique de l'élément et est constant pour un type géométrique donné.
+</ul>
+</P>
+
+<H3> <A NAME="2.16">Lire le nombre de valeur à lire pour un type géométrique d'entité, une séquence de calcul et un maillage donnés</A></H3>
+
+<P>
+La routine <i>MEDnVal/efnval</i> permet de lire le nombre de valeur à lire dans un champ pour 
+<ul>
+<li> Un type géométrique d'entité donné, 
+<li> Une séquence de calcul donnée,
+<li> Un maillage donné.
+</UL>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> Si un profil existe pour ces valeurs, cette routine renvoie selon le mode 
+     mémoire choisi :
+<ul>
+<LI> <i>MED_COMPACT</i> : Le nombre de valeurs définies par le profil.
+<LI> <i>MED_GLOBAL</I> : Le nombre total de valeurs du champ.
+</ul>
+<LI> Cette routine prend en compte le nombre de points de Gauss, mais pas
+     le nombre de composantes du champ. A l'allocation, il convient donc
+     de multiplier le nombre de valeur obtenu par le nombre de composantes.
+</ul>
+</P>
+
+<H3> <A NAME="2.17">Lire des valeurs de résultat dans un champ</A></H3>
+
+<P>
+La routine <i>MEDchampLire/efchal</i> permet de lire dans un champ
+des valeurs correspondant à un résultat :
+<ul>
+<li> Portant sur un type d'entité géométrique.
+Les valeurs peuvent porter sur :
+<ul>
+<li> Les noeuds. 
+<li> Les éléments.
+<lI> Les points de Gauss des éléments.
+</UL>
+<LI> Pour une séquence de calcul (pas de temps/numéro d'ordre).
+<LI> Pour un maillage donné. 
+</UL>
+</P>
+
+<P>
+Les valeurs lues peuvent être associées à
+<ul>
+<li> Un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
+<li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+</uL>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> Le maillage référencé et passé en argument peut être stocké dans un autre fichier que celui du champ. 
+     Dans un même champ, il n'est pas possible d'avoir un maillage local
+     et un maillage distant portant le même nom.
+<LI> Le mode de stockage mémoire du tableau de valeurs est soit :
+<UL>
+<LI> <i>MED_FULL_INTERLACE</i>.
+<LI> <I>MED_NO_INTERLACE</i>.
+</UL>
+<LI> A une séquence de calcul donnée, un type d'entité donné et pour un maillage donné, on ne peut référencer
+     qu'un seul profil. Avec un profil, il existe deux modes de définition du tableau de valeurs :
+<OL>
+<LI> <i>MED_COMPACT</i> : seules les valeurs relatives au profil sont présentes en mémoire.
+<LI> <i>MED_GLOBAL</i> : la totalité des valeurs du champ sont présentes en mémoire. La routine
+     va sélectionner les valeurs à lire selon les numéros définis dans le profil. 
+</OL>
+<LI> A une séquence de calcul donnée, un type d'entité donné et pour un maillage donné, on ne peut référencer
+     qu'un seul élément de référence de localisation des points de Gauss.
+</ul>
+</P>
+
+
+
+<H1> <A NAME="3.">Exemples de programmation</A></H1>
+
+<H3><A NAME="3.1">Exemple de création de champs dans un fichier</A></H3>
+
+<P>
+Le programme suivant présente les différents cas d'utilisations
+possibles quant à l'écriture de valeurs d'un champ de résultat dans un fichier MED -i.e :
+<ul>
+<LI> Création dans le fichier "test10.med" de deux champs : un champ entier et un champ réel.
+<LI> Ecriture de valeurs de résultats dans ces deux champs selon différents cas d'utilisation :
+<ul>
+<li> Avec et sans séquence de calcul. Pour une même séquence les valeurs
+     peuvent porter sur les entités de plusieurs maillages. Les maillages
+     sont soit locaux, soit déclarés dans des fichiers distants par des liens
+     sur fichiers distants. Les liens sur fichiers distants référencés 
+     sont créés dans le fichier.
+<LI> Avec et sans profils. Les profils référencés sont également créés dans le fichier.
+<LI> Les valeurs portent sur différents types d'entités :
+<ul>
+<li> Noeuds.
+<li> Eléments.
+<li> Points de Gauss des éléments. Dans ces cas là, les éléments de référence de 
+     la localisation des points de Gauss sont créés dans le fichier.
+</ul>
+</ul>
+<LI> Fermeture du fichier "test10.med".
+</UL>
+</P>
+
+<P>
+Accès aux sources :
+<UL>
+<li> <A TARGET="top" HREF="../tests/test10.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test10.f.html">Version FORTRAN</A>.
+</UL>
+</P>
+
+<H3><A NAME="3.2">Exemple de lecture des champs dans un fichier</A></H3>
+
+<P>
+Ce programme permet de lire tous les champs de résultats
+d'un fichier MED selon le modèle de programmation pré-défini
+qui consiste à :
+<UL>
+<LI> Lire le nombre de champ.
+<LI> Pour chaque champ :
+<UL>
+<LI> Lire le nombre de composante.
+<LI> Lire les informations du champ : nom, type, noms et unités des composantes.
+<LI> Pour chaque type géométrique d'entité (noeud, maille, face, arête) :
+<UL>
+<LI> Lire le nombre de séquence de calcul (pas de temps et/ou numéro d'ordre).
+<LI> Pour chaque séquence de calcul (pas de temps et/ou numéro d'ordre) :
+<UL>
+<LI> Lire les informations sur le pas de temps et les valeurs stockées 
+     (valeur du pas de temps, unité du pas de temps, 
+     numéro d'ordre associé, 
+     nombre de points de Gauss, 
+     nom du maillage par défaut sur lequel portent les valeurs,
+     nombre de maillages référencés dans cette séquence) :
+<LI> Pour chaque maillage référencé dans la séquence de calcul :
+<UL>
+<LI> Lire les informations sur le maillage référencé (nom,localité,nombre de points de Gauss). 
+<LI> Si le maillage n'est pas local, accéder au lien sur fichier distant.
+<LI> Lire le nombre valeurs à lire en mémoire (taille du tableau à allouer).
+<LI> Allouer la mémoire pour le stockage des valeurs.
+<LI> Lire des valeurs selon un éventuel profil. 
+<LI> Si un profil est renvoyé, lire le profil.
+</UL>
+</UL>
+</UL>
+</UL>
+</UL>
+Son également lus :
+<ul>
+<LI> Les éventuels profils.
+<LI> Les éventuels liens sur fichiers distants.
+<LI> Les éventuels éléments de référence de la localisation des points de Gauss.
+</ul>
+</P>
+
+<P>
+Accès aux sources :
+<UL>
+<li> <A TARGET="top" HREF="../tests/test11.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test11.f90.html">Version FORTRAN</A>.
+</UL>
+</P>
+
+<H1> <A NAME="4.">Convention sur la définition des champs de résultats</A></H1>
+
+<P>
+Un champ est composé de plusieurs composantes scalaires. Chaque composante
+se voit attribuer un nom et une unité.
+Un champ porte un type qui correspond au type de ses composantes qui peut être :
+<ul>
+<LI> <i>MED_FLOAT64</i> : réel 64 bits IEEE.
+<LI> <i>MED_INT32</i> : entier 32 bits.
+<LI> <i>MED_INT64</i> : entier 64 bits.
+</ul>
+</P>
+
+<P>
+Les valeurs définies dans un champ de résultat portent sur les entités
+d'un ou plusieurs maillages. Les valeurs peuvent porter sur :
+<ul>
+<li> Les noeuds. 
+<li> Les éléments.
+<lI> Les points de Gauss des éléments.
+</UL>
+Ces valeurs peuvent être associées à
+<ul>
+<li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
+<li> Un référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
+<li> Une référence à un élément de référence de la localisation des points de Gauss.
+</uL>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> Un maillage sur lequel porte les valeurs d'un champ peut être stocké dans un autre fichier que celui du champ. 
+     Pour indiquer que ce fichier est distant, il faut définir un lien vers un fichier
+     distant. Dans un même champ, il n'est pas possible de référencer un maillage local
+     et un maillage distant portant le même nom.
+<LI> A une séquence de calcul donnée, un type d'entité donné et pour un maillage donné, on ne peut référencer
+     qu'un seul profil. 
+<LI> A une séquence de calcul donnée, un type d'entité donné et pour un maillage donné, on ne peut référencer
+     qu'un seul élément de référence de localisation des points de Gauss. La définition de la localisation
+     des points de Gauss est obligatoire si on définit des valeurs sur les points de Gauss dans un champ.
+</ul>
+</P>
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

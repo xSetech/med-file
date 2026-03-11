@@ -1,0 +1,147 @@
+------------------
+TABLE DES MATIERES
+------------------
+
+1. 	Obtenir la derniere version
+
+2.   	Installer la bibliotheque MED 2.2
+2.1 	Plates-formes supportees
+2.2 	Logiciels necessaires a l'installation
+2.3	Lancement de l'installation sous UNIX
+
+3.      Utilisation des tests et des makefiles associes
+
+4.      Utilitaires
+
+5.	Documentation
+
+6.	Joindre les correspondants MED
+
+----------------------------------------------------------------------
+
+1. 	Obtenir la derniere version
+
+La version la plus recente de la bibliotheque MED se trouve
+sur le serveur intranet EDF R&D : http://med.der.edf.fr.
+
+
+2. 	Installer la bibliotheque MED 2.2
+
+Pour compiler et installer la librairie MED2.2 ainsi que sa
+batterie de programmes tests et ses utilitaires, 
+verifiez tout d'abord que vous disposez 
+d'un environnement adequat puis appliquez les instructions suivantes.
+
+2.1	Plates-formes supportees et testees
+
+OS	    COMPILATEURS	
+			   
+INTEL-LINUX (gcc/g77 3.3.5, pgf90 5.2.1)
+
+SUN-SOLARIS (gcc/g77 2.95.4 sans f90 ou workshop 6.0 cc,f77,f90 )
+
+DEC-OSF     ( Compaq C V6.4-014 et Compaq Fortran V5.5-1877 (F77,f90))
+
+2.2	Logiciels necessaires a l'installation
+
+a. HDF 5-1.6.4 (http://hdf.ncsa.uiuc.edu).
+a1. Variable d'environement HDF5HOME positionnée à l'emplacement d'HDF5
+    ou utilisation de l'option --with-hdf5=<hdf5 path> à l'étape de configuration.
+b. libz
+b1. Si vous compilez en dynamique hdf5 doit pouvoir être trouvé soit
+    dans le système (/usr/lib) soit par la variable LD_LIBRARY_PATH.
+
+2.3	Lancement de l'installation sous UNIX
+
+Dans le repertoire des sources :
+./configure --prefix=<repertoire cible> 
+make
+make check 
+make install ou make install-strip
+
+Remarques :
+
+- Pour compiler les tests en Fortran90 vous devez utiliser l'option 
+  --with-f90 positionnée au nom du compilateur ou 
+  positionner la variable F90 et indiquer --with-f90 seul : 
+  Configurez par la commande : ./configure --prefix=<repertoire cible> --with-f90=pgf90
+
+- Pour compiler la bibliotheque en mode debug utilisez : 
+	./configure --prefix=<repertoire cible> CFLAGS=-g FFLAGS=-g
+
+- Pour enlever les symboles de debugging dans le repertoire d'install faire 
+  make install-strip au lieu de make install
+
+- Vous pouvez indiquez vos propres options de compilation : 
+  ./configure MAKE=<mon make> CC=<mon compilo C> CFLAGS=<mes options C> \
+  F77=<mon compilo f77> FFLAGS=<mes options f77>  \ 
+  --prefix=<repertoire cible>
+
+- Pour spécifier où se trouve HDF5 sans utiliser la variable 
+  d'environnement HDF5HOME utilisez : --with-hdf5=<path> 
+
+- Il est possible de compiler uniquement la bibliotheque en
+  version statique ou dynamique en utilisant respectivement les options 
+  du configure --disable-shared  ou --disable-static
+
+Exemples de configure : 
+
+- Sous Solaris :
+
+	/* Pour utiliser Workshop 6.0*/
+	export LD_LIBRARY_PATH=/logiciels/public/zlib-1.1.4/lib:\
+/home/med/hdf5-1.6.4.SUN4SOL2/lib:/logiciels/workshop-6.0/SUNWspro/lib
+	export PATH=/logiciels/workshop-6.0/SUNWspro/bin/:$PATH
+	export F90=f90
+
+	./configure CC="cc" CFLAGS="-O" F77="f77 -silent" FFLAGS="-O2" \
+ --prefix=/tmp/med-2.2.1.sun --with-hdf5=/home/med/hdf5-1.6.4.SUN4SOL2/ \
+ --with-f90 --disable-shared
+
+	
+  Notez l'apparition du -silent qui permet au configure de detecter correctement
+  la capacité de ce compilateur à générer une bibliothèque dynamique.
+  Sans ce flag f77 écrit sur la stderr le nom de la routine en cours de compilation
+  ce qui est détecté comme une erreur au configure.
+
+
+- Sous OSF/1 :
+
+	Par défaut le configure utilisé positionne la taille des entiers à 64bits,
+	pour désactiver cette fonctionnalité utiliser --disable-int64. Prendre garde à 
+	positionner les FFLAGS fortran de façon adéquate (-integer_size 64).
+
+F77=f90 
+FFLAGS="-fast -r8 -integer_size 64 -arch host -tune host"
+CC=cc
+CFLAGS="-g0 -verbose -std  -O4  -arch host -tune host -ansi_args -fp_reorder -readonly_strings -inline speed"
+HDF5HOME=/home05/med/hdf5-1.6.4
+F90=f90
+
+./configure --prefix=/home05/med/med-2.2.3 --with-f90
+
+
+3.	Utilitaires
+
+Trois utilitaires sont compiles et installes dans <repertoire cible>/bin.
+Ce sont :
+- mdump (xmdump) : outil de dump d'un fichier MED au format V2.2.
+- medimport : traducteur de fichier V2.1 vers V2.2.
+- mdeconforme : vérificateur de conformité de fichier.
+
+4.	Documentation
+
+Toute la documentation est presente dans le répertoire
+<reperoire cible>/doc. Il s'agit d'une documentation en ligne
+au format HTML.
+
+
+5. 	Joindre les correspondants MED
+
+Par e-mail : 
+vincent.lefebvre@edf.fr
+eric.fayolle@edf.fr
+
+
+
+

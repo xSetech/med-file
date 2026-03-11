@@ -1,0 +1,173 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED "fichier" V2.1.5</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+ MED "fichier" V2.1.5 : Modèles de programmation concernant l'accès aux noeuds dans un maillage donné. 
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+
+<TABLE BGCOLOR=steelblue width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor="#003366"><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Routines disponibles</A>
+
+<LI> <A HREF="#2.">Modèles de programmation</A>
+<UL>
+<LI> <A HREF="#2.1">A l'écriture</A>
+<LI> <A HREF="#2.2">A la lecture</A>
+</UL>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="user_guide.html">Retour à la page de garde du guide utilisateur</A>
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Routines disponibles</A></H1>
+
+<P>
+L'API de la bibliothèque MED offre des routines d'accès aux noeuds d'un maillage donné (cf. le
+package "Noeud" du modèle de données). On distinguera 2 modes d'accès :
+<OL>
+<LI> Accès en écriture (on écrit dans le fichier MED), on peut dans ce cadre :
+<UL>
+<LI> Ecrire les coordonnées, type du repère, noms et unités des coordonnées.
+<LI> Ecrire les noms des noeuds.
+<LI> Ecrire les numéros des noeuds.
+<LI> Ecrire les numéros de familles de noeuds.
+</UL>
+<LI> Accès en lecture (on lit dans le fichier MED), on peut dans ce cadre :
+<UL>
+<LI> Lire le nombre de noeuds du maillage.
+<LI> Lire les coordonnées, le type du repère, les noms et unités des coordonnées.
+<LI> Lire les noms des noeuds.
+<LI> Lire les numéros des noeuds.
+<LI> Lire les numéros des familles des noeuds.
+</UL>
+</OL>
+
+Ces routines sont détaillées dans le <A HREF="maillage_reference.html" target="root">guide de référence</A>.
+</P>
+
+<P>
+Pour accéder aux noeuds, on distingue 2 niveaux de routines dans l'API MED "fichier" :
+<OL>
+<LI> Les routines de niveau 1 qui permettent de écrire/lire séparément
+les coordonnées, les noms, les numéros, les numéros de famille (4 routines distinctes pour l'écriture, 4 autres routines
+pour la lecture).
+<LI> Les routines de niveau 2 qui permettent de écrire/lire en un seul appel
+les coordonnées, les noms, les numéros, les numéros de famille (1 routine englobante pour l'écriture, 1
+autre routine pour la lecture,  ces routines 
+font elles-mêmes appel aux routines de niveau 1).
+</OL>
+On peut utiliser indifférement chaque niveau. Les routines de niveau
+1 offrent plus de souplesse à l'utilisation (cf. les modèles de programmation
+de lecture), les routines de niveau 2 permettent de limiter le
+nombre d'appels aux routines de l'API et de simplifier l'interface MED. 
+</P>
+
+<P>
+Nous offrons des modèles de programmation de ces 2 types de routines à la fois
+dans le cas de l'écriture d'un fichier au format MED que dans le cas de sa lecture.
+</P>
+
+<H1> <A NAME="2.">Modèles de programmation</A></H1>
+
+<H3> <A NAME="2.1">A l'écriture</A></H3>
+
+<P>
+Pour les noeuds d'un maillage dans un fichier MED, la présence des :
+<UL>
+<LI> coordonnées et numéros de famille est obligatoire.
+<LI> noms et numéros est optionnelle : on n'est pas obligé de les écrire, ni de les lire.
+</UL>
+</P>
+
+<P>
+Si les noms et numéros existent, ils doivent être présents pour tous
+les noeuds.
+</P>
+
+<P>
+Avec les routines de niveau 1, on obtient le modèle de programmation suivant :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test4.c">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test4.f">Version FORTRAN</A>.
+</ul>
+</P>
+
+<P>
+Avec les routines de niveau 2, on obtient le modèle de programmation suivant :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test14.c">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test14.f">Version FORTRAN</A>.
+</ul>
+</P>
+
+<H3> <A NAME="2.2">A la lecture</A></H3>
+
+<P>
+Pour la lecture, le modèle de programmation consiste à :
+<UL>
+<LI> Lire le nombre de noeuds
+<LI> Allouer les tableaux de données en conséquence : coordonnées, noms (optionnel), numéros (optionnel)
+et numéros de famille.
+<LI> Remplir les tableaux avec les routines de niveau 1 ou de niveau 2.
+</UL>
+</P>
+
+<P>
+A la différence des routines de niveau 2 pour lesquelles cela
+n'est pas possible, les routines de niveau 1 (avec MEDcoordLire/efcool) 
+permettent de lire les coordonnées des noeuds en sélectionnant
+une composante et/ou en appliquant un profil sur les noeuds (liste des numéros de noeuds à lire). 
+Avec la routine de niveau 2 (MEDnoeudsLire/efnoel), on lit
+systématiquement toutes les composantes de tous les noeuds.
+</P>
+
+<P>
+Avec les routines de niveau 1, on obtient le modèle de programmation suivant :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test5.c">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test5.f90">Version FORTRAN</A>.
+</ul>
+</P>
+
+<P>
+Avec les routines de niveau 2, on obtient le modèle de programmation suivant :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test15.c">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test15.f90">Version FORTRAN</A>.
+</ul>
+</P>
+
+
+</BODY>
+</HTML>

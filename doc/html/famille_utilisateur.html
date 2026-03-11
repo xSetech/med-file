@@ -1,0 +1,305 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE> 
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+ Documentation de la bibliothèque MED-fichier V2.2 : Guide d'utilisation - Module "MED_Famille".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Introduction</A>
+<LI> <A HREF="#2.">Modèles de programmation</A>
+<UL>
+<LI> <A HREF="#2.1">Créer une famille dans un maillage</A>
+<LI> <A HREF="#2.2">Lire le nombre de famille dans un maillage</A>
+<LI> <A HREF="#2.6">Accéder aux familles d'un maillage</A>
+<LI> <A HREF="#2.3">Lire le nombre d'attribut dans une famille</A>
+<LI> <A HREF="#2.4">Lire le nombre de groupe dans une famille</A>
+<LI> <A HREF="#2.5">Lire les informations sur une famille</A>
+<LI> <A HREF="#2.5">Convertir une liste de groupes en familles et créer ces familles dans un maillage</A>
+</UL>
+<LI> <A HREF="#3.">Exemples de programmation</A>
+<UL>
+<LI> <A HREF="#3.1">Exemple de création de familles de noeud et d'élément dans un maillage</A>
+<LI> <A HREF="#3.2">Exemple de lecture des toutes les familles d'un maillage</A>
+<LI> <A HREF="#3.3">Exemple de conversion d'une liste de groupes en familles et écriture de ces familles dans un maillage</A>
+</UL>
+<LI> <A HREF="#4.">Conventions sur la définition des familles dans un maillage</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="user_guide.html">Retour à la page de garde du guide d'utilisation</A>
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Introduction</A></H1>
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer une famille dans un maillage.
+<LI> Savoir combien de familles contient un maillage.
+<LI> Savoir combien d'attribut contient une famille.
+<LI> Savoir combien de groupe contient une famille.
+<LI> Lire les informations sur une famille (valeurs des attributs, liste des groupes).
+<LI> Convertir une liste de groupes en familles et écrire ces familles dans un maillage.
+</UL>
+Ces routines sont détaillées dans le 
+<A HREF="maillage_reference.html" target="root">guide de référence du module MED_Famille</A>.
+</P>
+
+
+<H1> <A NAME="2.">Modèles de programmation</A></H1>
+
+<H3> <A NAME="2.1">Créer une famille dans un maillage</A></H3>
+
+<P>
+La routine <i>MEDfamCr/effamc</i> permet de créer une 
+famille dans un maillage.
+</P>
+
+<P>
+Les conventions sur la création des familles dans un maillage
+sont décrites dans la rubrique <a href="famille_utilisateur.html#4.">Conventions sur la définition des familles dans un maillage</A>.
+</P>
+
+<H3> <A NAME="2.2">Lire le nombre de famille dans un maillage</A></H3>
+
+<P>
+La routine <i>MEDnFam/efnfam</i> permet de lire le nombre de famille
+dans un maillage.
+</P>
+
+<H3> <A NAME="2.6">Accéder aux familles d'un maillage</A></H3>
+
+<P>
+Dès que l'on connait le nombre de famille, il est possible d'accéder 
+à chaque famille par l'intermédiaire d'une boucle.
+Si on a "N" familles, cette boucle ira de 1 à N. A chaque itération, 
+la valeur du compteur de la boucle est un indice permettant 
+l'accés à une famille donnée.
+</P>
+
+<P>
+La lecture des familles d'un maillage consiste à : 
+<UL>
+<LI>       Déterminer le nombre de famille.
+<LI>       Pour chaque famille :
+<UL>
+<LI>              Lire le nombre d'attributs 
+<LI>              Lire le nombre de groupes.  
+<LI>              Allouer la mémoire nécessaire au stockage des noms de groupes
+                  et des attributs en mémoire.
+<LI>              Lire les informations sur la famille (nom, numéro, attribut(s), groupes). 
+</UL>
+</UL>
+</P>
+
+<H3> <A NAME="2.3">Lire le nombre d'attribut dans une famille</A></H3>
+
+<P>
+La routine <i>MEDnAttribut/efnatt</i> permet de lire le nombre
+d'attribut dans une famille.
+</P>
+
+
+<H3> <A NAME="2.4">Lire le nombre de groupe dans une famille</A></H3>
+
+<P>
+La routine <i>MEDnGroupe/efngro</i> permet de lire le nombre
+de groupe dans une famille.
+</P>
+
+
+<H3> <A NAME="2.5">Lire les informations sur une famille</A></H3>
+
+<P>
+La routine <i>MEDfamInfo/effami</i> permet de lire les 
+informations sur une famille. Les données
+lues sont :
+<UL>
+<LI> Le nom.
+<LI> Le numéro.
+<LI> Les attributs.
+<LI> Les groupes.
+</UL>
+</P>
+
+<P>
+Les conventions sur la définition des familles dans un maillage
+sont décrites dans la rubrique <a href="famille_utilisateur.html#4.">Conventions sur la définition des familles dans un maillage</A>.
+</P>
+
+<H3> <A NAME="2.5">Convertir une liste de groupes en familles et créer ces familles dans un maillage</A></H3>
+
+<P>
+La routine <i>MEDgro2famCr/efg2fc</i> permet de :
+<UL>
+<LI> Convertir une liste de groupes d'entités en familles d'entités.
+<LI> Créer ces familles dans un maillage.
+<LI> Ecrire les numéros des familles des entités dans un maillage.
+</UL>
+</P>
+
+<P>
+<B>Avertissements </B> : Cette routine n'a pas encore été testée
+sur de gros cas d'utilisation. Il est recommandé d'attendre une 
+prochaine version de la bibliothèque avant de l'utiliser.
+</P>
+
+<H1> <A NAME="3.">Exemples de programmation</A></H1>
+
+<H3> <A NAME="3.1">Exemple de création de familles de noeud et d'élément dans un maillage</A></H3>
+
+<P>
+Le programme suivant crée dans un maillage des familles de noeuds
+et d'éléments selon les conventions définies dans la rubrique 
+<a href="famille_utilisateur.html#4.">Conventions sur la définition des familles dans un maillage</A>.
+</P>
+
+<P>
+Ce programme va :
+<ul>
+<li> Créer un fichier de nom "test8.med".
+<li> Créer dans ce fichier un maillage non structuré.
+<li> Créer la famille vide de numéro 0.
+<LI> Créer 3 familles d'éléments de numéros -1, -2 et -3.
+<LI> Créer 2 familles de noeuds de numéros 1 et 2.
+<li> Fermer le fichier "test8.med".
+</ul>
+</P>
+
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test8.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test8.f.html">Version FORTRAN</A>.
+</ul>
+</P>
+
+<H3> <A NAME="3.2">Exemple de lecture des toutes les familles d'un maillage</A></H3>
+
+<P>
+Le programme suivant va lire toutes les familles d'un maillage 
+selon les conventions définies dans la rubrique 
+<a href="famille_utilisateur.html#4.">Conventions sur la définition des familles dans un maillage</A>.
+</P>
+
+
+<P>
+Ce programme va :
+<ul>
+<li> Ouvrir le fichier de nom "test8.med" en mode MED_LECTURE.
+<li> Identifier le premier maillage de ce fichier.
+<LI> Lire le nombre de famille de ce maillage.
+<LI> Pour chaque famille :
+<ul>
+<li> Lire le nombre de groupe.
+<LI> Lire le nombre d'attribut.
+<lI> Lire les informations sur la famille (nom, numéro, attribut(s), groupe(s)).
+</ul>
+<li> Fermer le fichier "test8.med".
+</ul>
+</P>
+
+
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test9.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test9.f90.html">Version FORTRAN</A>.
+</ul>
+</P>
+
+<H3> <A NAME="3.3">Exemple de conversion d'une liste de groupes en familles et écriture de ces familles dans un maillage</A></H3>
+
+<P>
+Le programme suivant permet de :
+<UL>
+<LI> Créer le fichier de nom "test19.med".
+<LI> Créer dans ce fichier un maillage non structuré.
+<LI> Créer dans ce maillage la famille vide de numéro 0.
+<LI> Convertir une liste de groupe de noeuds en familles de noeuds et les créer dans le maillage.
+<LI> Convertir une liste de groupe de d'éléments en familles d'éléments et les créer dans le maillage.
+<LI> Fermer le fichier "tets19.med".
+</UL>
+</P>
+
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test19.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test19.f.html">Version FORTRAN</A>.
+</ul>
+</P>
+
+<H1> <A NAME="4.">Conventions sur la définition des familles dans un maillage</A></H1>
+
+<P>
+<UL>
+<LI> Une famille est composée de :
+<UL>
+<LI> Une liste d'attributs de valeurs entières (éventuellement vide).
+<LI> Une liste de noms de groupes (éventuellement vide).
+</UL>
+<LI> 
+Chaque attribut de famille est  composé de :
+<UL>
+<LI> Un descripteur entier qui correspond à un numéro d'ordre dans la liste.
+<LI> Une valeur entière.
+<LI> Un descripteur qui est une chaîne de MED_TAILLE_DESC (200) caractères.
+</UL>
+Les descripteurs et les valeurs sont stockés dans deux listes distinctes. Les descripteurs sont
+stockés dans un tableau de caractères.
+<LI> Dans un maillage MED, on trouve trois types de familles:
+<UL>
+<LI> La famille de numéro 0 qui ne comporte aucun attribut ni groupe.
+<LI> Zéro ou plusieurs familles des noeuds dont le numéro doit être strictement positif.
+<LI> Zéro ou plusieurs familles d'éléments (mailles/faces/arêtes) dont le numéro doit être strictement négatif.
+</UL>
+<LI> La définition de la famille vide de numéro 0 est obligatoire, elle constitue la famille
+     de référence pour tous les noeuds et les éléments qui n'appartiennent
+     à aucun groupe et n'ont aucun attribut.
+<LI> Une famille de noeuds peut porter le même nom qu'un famille
+     d'éléments. Par contre les familles d'éléments (respectivement de noeuds) doivent 
+     toutes avoir des noms différents.
+<LI> Le numéro de famille est le lien existant entre la famille considérée et 
+     une entité du maillage (noeud, maille, face ou arête). Ce numéro doit
+     être unique dans chaque maillage. 
+</UL>
+</P>
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

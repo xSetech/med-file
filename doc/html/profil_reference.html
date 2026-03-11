@@ -1,0 +1,505 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <title>MED-fichier V2.2</title>
+</head>
+<body text="#000000" bgcolor="#ffffff" link="#0000ee" vlink="#551a8b"
+ alink="#ff0000">
+<!--debut bandeau-->
+
+<HR NOSHADE>
+
+<center>
+<table width="80%">
+  <tbody>
+    <tr>
+      <td>
+      <h2> <font color="#ff0000">
+      <center> 
+       Documentation de la biliothèque MED-fichier V2.2 : Guide de référence - Module "MED_Profil".
+      </center>
+      </font></h2>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr noshade="noshade">
+
+<table bgcolor=cyan width="100%" border="0" cellspacing="0"
+ cellpading="3">
+  <tbody>
+    <tr>
+      <th bgcolor=steelblue><font size="+1" color="white">Sommaire de la page</font></th>
+    </tr>
+    <tr>
+      <td>
+      <ul>
+        <li> <a href="#1.">Liste des routines</a>
+        </li>
+        <li> <b>Acc&egrave;s direct par le nom</b>
+          <ul>
+            <li> <b>Interface C</b>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                    <ul>
+ 
+                      <li> <a href="profil_reference.html#13.1">MEDnProfil</a>
+                      <li> <a href="profil_reference.html#7.1">MEDnValProfil</a></li>
+
+                    </ul>
+                    </td>
+                    <td>
+                    <ul>
+                      <li><a href="profil_reference.html#3.1">MEDprofilEcr</a>
+                      </li>
+                      <li><a href="profil_reference.html#14.1">MEDprofilInfo</a>
+                      </li>
+  
+                    </ul>
+                    </td>
+                    <td valign=top>
+                    <br>
+                    <ul>
+                      <li> <a href="profil_reference.html#8.1">MEDprofilLire</a>
+                      </li>
+                    </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </li>
+            <li> <b>Interface FORTRAN</b>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                    <ul>
+                      <li> <a href="profil_reference.html#13.2">efnpro</a>
+                      <li> <a href="profil_reference.html#8.2">epfll</a>
+                    </ul>
+                    </td>
+
+                    <td>
+                    <ul>
+                      <li> <a href="profil_reference.html#3.2">efpfle</a>
+                      <li> <a href="profil_reference.html#7.2">efnpfl</a>
+                    </ul>
+                    </td>
+                    <td>
+                    <ul>
+                      <li> <a href="profil_reference.html#14.2">efproi</a>
+                    </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </li>
+          </ul>
+        </li>
+        <li> <b>Acc&egrave;s th&eacute;matique</b>
+          <table>
+            <tbody>
+              <tr>
+                <td>
+                <ul>
+                  <li> <a href="profil_reference.html#3.">Ecriture d'un profil</a>
+                    <ul>
+                      <li> Interface C : <a href="profil_reference.html#3.1"> MEDprofilEcr</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="profil_reference.html#3.2">efpfle</a>
+                      </li>
+                    </ul>
+
+                  <li> <a href="profil_reference.html#7.">Lecture de la taille d'un profil</a>
+                    <ul>
+                      <li> Interface C : <a href="profil_reference.html#7.1">MEDnValProfil</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="profil_reference.html#7.2">efnpfl</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li> <a href="profil_reference.html#8.">Lecture d'un profil</a>
+                    <ul>
+                      <li> Interface C : <a href="profil_reference.html#8.1">MEDprofilLire</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="profil_reference.html#8.2">efpfll</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                </ul>
+                </td>
+                <td>
+                <ul>
+
+                  <li> <a href="profil_reference.html#13.">Lecture du nombre de profils dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="profil_reference.html#13.1">MEDnProfil</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="profil_reference.html#13.2">efnpro</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li> <a href="profil_reference.html#14.">Lecture des informations relatives &agrave; un profil</a>
+                    <ul>
+                      <li> Interface C : <a href="profil_reference.html#14.1">MEDprofilInfo</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="profil_reference.html#14.2">efproi</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </li>
+      </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>
+<a href="reference_guide.html">Retour &agrave; la page du guide de
+r&eacute;f&eacute;rence</a>.
+</p>
+<hr noshade="noshade"><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+<h1> <a name="1.">Liste des routines</a></h1>
+<p>
+Les routines disponibles permettent de :
+</p>
+<ul>
+  <li> Ecrire un profil dans un fichier.
+  </li>
+  <li> Lire le nombre de profil dans un fichier
+  </li>
+  <li> Lire les informations sur un profil.
+  </li>
+  <li> Lire la taille d'un profil.
+  </li>
+  <li> Lire un profil dans un fichier.
+  </li>
+</ul>
+<p></p>
+
+
+<p></p>
+<h1> <a name="3.">Cr&eacute;ation d'un profil</a></h1>
+<h3> <a name="3.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDprofilEcr</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err<br>MEDprofilEcr(med_idt fid,med_int *pflval,med_int n,char *nom)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier.
+      </li>
+      <li> <b>pflval</b> (IN) : tableau de valeurs du profil.
+      </li>
+      <li> <b>n</b> (IN) : taille du profil.
+      </li>
+      <li> <b>nom</b> (IN) : nom profil.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="3.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efpfle</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efpfle(fid,pflval,n,nom,cret)<br>      integer fid,n,cret<br>      integer pflval(*)<br>      character *(*) nom<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier.
+      </li>
+      <li> <b>pflval</b> (IN) : tableau de valeurs du profil.
+      </li>
+      <li> <b>n</b> (IN) : taille du profil.
+      </li>
+      <li> <b>nom</b> (IN) : nom profil.
+      </li>
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3> <a name="3.3">Description</a></h3>
+<p>
+Cr&eacute;ation d'un profil de champ. </p>
+<h3> <a name="3.4">Remarques</a></h3>
+<p>
+Un profil est identifi&eacute; par son nom de taille MED_TAILLE_NOM
+(32) caract&egrave;res.
+</p>
+<p>
+Les valeurs d'un champ ne sont pas forc&eacute;ment d&eacute;finies sur
+tous
+les &eacute;l&eacute;ments d'un maillage. Le profil permet de
+d&eacute;signer les &eacute;l&eacute;ments
+pour lesquels les valeurs sont pr&eacute;sentes. Le profil est en fait
+un tableau d'entiers qui contient une liste de num&eacute;ros
+d'&eacute;l&eacute;ments (tableau "pflval"). </p>
+<p>
+Pour &eacute;crire cette liste d'&eacute;l&eacute;ments on devra
+prendre les <b>conventions suivantes </b>:
+</p>
+<ul>
+  <li> Les numéros d'entité utilisés pour définir un profil sont ceux de la numérotation implicite
+       (ordre d'apparition des entités par ordre croissant).
+  </li>
+  <li> Il s'agit d'une <b>liste compacte</b> : on ne met que les
+num&eacute;ros repr&eacute;sentatifs. Exemple : sur un maillage de 30
+noeuds, si on a un champ portant
+sur les noeuds de num&eacute;ros de r&eacute;f&eacute;rence 4, 5 et 12,
+le profil correspondant sera la liste (4,5,12). </li>
+</ul>
+<p></p>
+
+<p></p>
+<h1> <a name="7.">Lecture de la taille d'un profil</a></h1>
+<h3> <a name="7.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDnValProfil</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_int <br>MEDnValProfil(med_idt fid, char *nom)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier.
+      </li>
+      <li> <b>nom</b> (IN) : nom du profil.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : taille du profil (nombre de
+valeurs) du profil "nom" si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="7.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efnpfl</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efnpfl(fid,nom,n,cret)<br>      integer fid,cret,n<br>      character *(*) nom<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier.
+      </li>
+      <li> <b>nom</b> (IN) : nom du profil.
+      </li>
+      <li> <b>n</b> (OUT) : taille du profil (nombre de valeurs) du
+profil "nom".
+      </li>
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3> <a name="7.3">Description</a></h3>
+<p>
+Retourne la taille du profil (nombre de valeurs) du profil "nom".
+</p>
+<h3> <a name="7.4">Remarques</a></h3>
+<p>
+Le nom du profil est cod&eacute; sur MED_TAILLE_NOM (32)
+caract&egrave;res.
+</p>
+<h1> <a name="8.">Lecture d'un profil</a></h1>
+<h3> <a name="8.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDprofilLire</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err <br>MEDprofilLire(med_idt fid,med_int *pflval, char *nom)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier.
+      </li>
+      <li> <b>pflval</b> (OUT) : tableau de valeurs du profil.
+      </li>
+      <li> <b>nom</b> (IN) : nom du profil.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="8.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efpfll</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efpfll(fid,pflval,nom,cret)<br>      integer fid,cret<br>      integer pflval(*)<br>      character *(*) nom<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier.
+      </li>
+      <li> <b>pflval</b> (OUT) : tableau de valeurs du profil.
+      </li>
+      <li> <b>nom</b> (IN) : nom du profil.
+      </li>
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3> <a name="8.3">Description</a></h3>
+<p>
+Lecture des valeurs d'un profil.
+</p>
+<h3> <a name="8.4">Remarques</a></h3>
+<p>
+Le nom du profil est stock&eacute; sur MED_TAILLE_NOM (32)
+caract&egrave;res.
+</p>
+<p>
+Les valeurs d'un champ ne sont pas forc&eacute;ment d&eacute;finies sur
+tous
+les &eacute;l&eacute;ments d'un maillage. Le profil permet de
+d&eacute;signer les &eacute;l&eacute;ments
+pour lesquels les valeurs sont pr&eacute;sentes. Le profil est en fait
+un tableau d'entiers qui contient une liste de num&eacute;ros
+d'&eacute;l&eacute;ments (tableau "pflval"). </p>
+<p>
+Pour lire cette liste d'&eacute;l&eacute;ments on devra prendre les <b>conventions
+suivantes </b>:
+</p>
+<ul>
+  <li> Les numéros d'entité utilisés pour définir un profil sont ceux de la numérotation implicite
+       (ordre d'apparition des entités par ordre croissant).
+  </li>
+  <li> Il s'agit d'une <b>liste compacte</b> : on ne met que les
+num&eacute;ros repr&eacute;sentatifs. Exemple : sur un maillage de 30
+noeuds, si on a un champ portant
+sur les noeuds de num&eacute;ros de r&eacute;f&eacute;rence 4, 5 et 12,
+le profil correspondant sera la liste (4,5,12). </li>
+</ul>
+<p></p>
+
+<p></p>
+<h1> <a name="13.">Lecture du nombre de profils dans un fichier</a></h1>
+<h3> <a name="13.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDnProfil</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_int <br>MEDnProfil(med_idt fid)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier. </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : nombre de profils dans le fichier
+d'ID fid si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="13.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efnpro</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efnpro(fid,n,cret)<br>      integer fid, n, cret<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier. </li>
+      <li> <b>n</b> (IN) : nombre de profils dans le fichier d'ID fid.
+      </li>
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3> <a name="13.3">Description</a></h3>
+<p>
+Renvoie le nombre de profils dans une fichier dont le descripteur ID
+est
+pass&eacute; en param&egrave;tre.
+</p>
+<h3> <a name="13.4">Remarques</a></h3>
+<h1> <a name="14.">Lecture des informations relatives &agrave; un
+profil</a></h1>
+<h3> <a name="14.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDprofilInfo</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err <br>MEDprofilInfo(med_idt fid, int indice, char * profil, med_int *n)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier. </li>
+      <li> <b>indice</b> (IN) : num&eacute;ro d'indice du profil au
+sein du fichier.
+      </li>
+      <li> <b>profil</b> (OUT) : nom de profil correspondant.
+      </li>
+      <li> <b>n</b> (OUT) : taille du profil.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="14.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efproi</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efproi(fid , indice , pro , n , cret)<br>      integer fid, indice, n, cret<br>      character *(*) pro<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier. </li>
+      <li> <b>indice</b> (IN) : num&eacute;ro d'indice du profil au
+sein du fichier.
+      </li>
+      <li> <b>pro</b> (OUT) : nom de profil correspondant.
+      </li>
+      <li> <b>n</b> (OUT) : taille du profil.
+      </li>
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3> <a name="14.3">Description</a></h3>
+<p>
+Renvoie les informations relatives &agrave; un profil donn&eacute;
+(nom, taille) dans un fichier dont le descripteur (ID) est pass&eacute;
+en param&egrave;tre.
+</p>
+<h3> <a name="14.4">Remarques</a></h3>
+<p>
+<ul>
+<li>Le nom du profil est cod&eacute; sur MED_TAILLE_NOM (32)
+caract&egrave;res.
+<li>
+Pour "n" profils, les num&eacute;ros d'indices vont de 1 &agrave; "n".
+</UL>
+</p>
+<hr noshade="noshade">
+</body>
+</html>

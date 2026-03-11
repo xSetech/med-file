@@ -1,0 +1,297 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+Documentation de la biliothèque MED-fichier V2.2 : Guide d'utilisation - Module "MED_Maillage".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Introduction</A>
+<LI> <A HREF="#2.">Modèles de programmation</A>
+<UL>
+<LI> <A HREF="#2.1">Créer un maillage dans un fichier</A>
+<LI> <A HREF="#2.2">Créer et écrire un nom universel pour un maillage</A>
+<LI> <A HREF="#2.3">Ecrire la dimension de l'espace du domaine de calcul dans un maillage</A>
+<LI> <A HREF="#2.4">Ecrire le type de grille correspondant à un maillage structuré</A>
+<LI> <A HREF="#2.6">Lire le nombre de maillage dans un fichier</A>
+<LI> <A HREF="#2.7">Identifier les maillages dans un fichier</A>
+<LI> <A HREF="#2.8">Lire le nom universel d'un maillage</A>
+<LI> <A HREF="#2.9">Lire la dimension de l'espace du domaine de calcul dans un maillage</A>
+<LI> <A HREF="#2.10">Lire le type de grille correspondant à un maillage structuré</A>
+</UL>
+<LI> <A HREF="#3.">Exemples de programmation</A>
+<UL>
+<LI> <A HREF="#3.5">Exemples de création de maillages dans un fichier</A>
+<LI> <A HREF="#3.11">Exemple d'identification et de lecture des informations de tous les maillages d'un fichier</A>
+</UL>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="user_guide.html">Retour à la page de garde du guide d'utilisation</A>
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Introduction</A></H1>
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer un maillage dans un fichier.
+<LI> Ecrire/lire des informations sur un maillage dans un fichier :
+<UL>
+<LI> Ecrire/lire la dimension de l'espace du domaine de calcul (NOUVELLES FONCTIONNALITES).
+<LI> Ecrire/lire le type de grille d'un maillage structuré (grille cartésienne, polaire) - 
+     (NOUVELLES FONCTIONNALITES).
+<LI> Lire le nombre de maillage dans un fichier.
+<LI> Lire la dimension d'un maillage.
+<LI> Lire le nom la dimension et le type d'un maillage.
+<LI> Ecrire/lire un nom universel (unique généré automatiquement) associé à un maillage.
+</UL>
+</UL>
+</P>
+
+<P>
+Ces routines sont détaillées dans la rubrique du 
+<A HREF="maillage_reference.html" target="root">guide de référence du module "MED_Maillage"</A>.
+</P>
+
+
+<H1> <A NAME="2.">Modèles de programmation</A></H1>
+
+<H3> <A NAME="2.1">Créer un maillage dans un fichier</A></H3>
+
+<P>
+La routine <i>MEDmaaCr/efmaac</i> permet de créer un 
+maillage dans un fichier MED ouvert selon un des modes 
+d'écriture parmi ceux autorisés. Un maillage est identifié par son 
+nom qui est une chaîne de MED_TAILLE_NOM (32) caractères.
+Dans un fichier MED, on ne peut pas avoir plusieurs maillages
+portant le même nom.
+</P>
+
+<P>
+Lors de la création d'un maillage, on écrit également dans
+le fichier les paramètres de base qui permettent de 
+caractériser ce maillage à savoir sa dimension et 
+son type qui peut prendre les valeurs :
+<UL>
+<li> <i>MED_NON_STRUCTURE</i> : maillage non structuré.
+<li> <i>MED_STRUCTURE</i> : maillage structuré.
+</UL>
+</P>
+
+<H3> <A NAME="2.2">Créer et écrire un nom universel pour un maillage</A></H3>
+
+<P>
+La routine <i>MEDunvCr/efunvc</i> permet de créer un nom universel
+pour un maillage donné. Ce nom universel qui est créé de manière automatique,
+est unique : il est constitué du nom fourni, par l'utilisateur concaténé 
+avec la date d'exécution de la routine.
+</P>
+
+<P>
+L'écriture du nom universel est optionnelle. Le plus souvent le nom utilisateur
+passé en paramètre à la routine <i>MEDmaaCr/efmaac</i> suffit à identifier
+de manière certaine le maillage.
+</P>
+
+<H3> <A NAME="2.3">Ecrire la dimension de l'espace du domaine de calcul dans un maillage</A></H3>
+
+<P>
+Si la dimension de l'espace du domaine de calcul est différente de celle du maillage
+(on peut avoir un maillage 2D dans un espace de dimension 3), il est possible
+d'écrire la dimension de cet espace avec la routine <i>MEDdimEspaceCr/efespc</i>.
+</P>
+
+<P>
+L'écriture dans un maillage de la dimension de l'espace ne doit avoir lieu
+que si cette dimension est différente de celle du maillage. Par défaut, 
+on considère que les 2 dimensions sont les mêmes. 
+</P>
+
+<H3> <A NAME="2.4">Ecrire le type de grille correspondant à un maillage structuré</A></H3>
+
+<P>
+La routine <i>MEDnatureGrilleEcr/efnage</i> permet d'écrire dans un maillage
+de type MED_STRUCTURE le type de grille qui lui correspond. On distingue les types 
+suivants :
+<UL>
+<li> <i>MED_GRILLE_CARTESIENNE</i> : grille cartésienne.
+<li> <i>MED_GRILLE_POLAIRE</i> : grille polaire.
+<li> <i>MED_GRILLE_STANDARD</i> : grille standard.
+</UL> 
+</P>
+
+
+
+
+
+
+<H3> <A NAME="2.6">Lire le nombre de maillage dans un fichier</A></H3>
+
+<P>
+La routine <i>MEDnMaa/efnmaa</i> permet de lire le nombre total 
+de maillage dans un fichier MED. 
+</P>
+
+
+<H3> <A NAME="2.7">Identifier les maillages dans un fichier</A></H3>
+
+<P>
+Dès que l'on connait le nombre de maillage, il est possible d'accéder 
+au nom et aux informations sur chaque maillage à partir d'une boucle :
+Si on a "N" maillages, cette boucle ira de 1 à N. A chaque itération, 
+la valeur du compteur de la boucle est un indice 
+permettant l'accés à un maillage donné. Pour identifier le maillage associé à l'indice de boucle,
+il faut utiliser la routine <i>MEDmaaInfo/efmaai</i> qui va lire :
+<ul>
+<li> Le nom utilisateur du maillage.
+<LI> La dimension .
+<LI> Le type (MED_STRUCTURE ou MED_NON_STRUCTURE).
+<LI> La description associée.
+</UL>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> Les maillages d'un fichier sont classés selon l'ordre alphabétique
+     des noms des différents maillages et non selon l'ordre chronologique
+     de création.
+<LI> La routine <i>MEDmaaInfo/efmaai</i> récupère les informations
+     écrites par la routine <i>MEDmaaCr/efmaac</i>.
+</ul>
+</P>
+
+<H3> <A NAME="2.8">Lire le nom universel d'un maillage</A></H3>
+
+<P>
+La routine <i>MEDunvLire/efunvl</i> permet de lire un nom universel
+dans un maillage donné. 
+</P>
+
+<P>
+La lecture et la présence dans un maillage du nom universel sont optionnelles. Le plus souvent le nom utilisateur
+récupéré par la routine <i>MEDmaaInfo/efmaai</i> suffit à identifier
+de manière certaine le maillage.
+</P>
+
+<H3> <A NAME="2.9">Lire la dimension de l'espace du domaine de calcul dans un maillage</A></H3>
+
+<P>
+La dimension de l'espace du domaine de calcul peut être est différente de celle du maillage
+(on peut avoir un maillage 2D dans un espace de dimension 3). Il est possible
+de lire la dimension de cet espace avec la routine <i>MEDdimEspaceLire/efespl</i>.
+</P>
+
+<P>
+Par défaut, si la dimension de l'espace n'est pas présente dans un maillage, 
+on considère qu'elle est égale à celle du maillage. 
+</P>
+
+<H3> <A NAME="2.10">Lire le type de grille correspondant à un maillage structuré</A></H3>
+
+<P>
+La routine <i>MEDnatureGrilleLire/efnagl</i> permet de lire dans un maillage
+de type MED_STRUCTURE le type de grille qui lui correspond. On distingue les types 
+suivants :
+<UL>
+<li> <i>MED_GRILLE_CARTESIENNE</i> : grille cartésienne.
+<li> <i>MED_GRILLE_POLAIRE</i> : grille polaire.
+<li> <i>MED_GRILLE_STANDARD</i> : grille standard.
+</UL> 
+</P>
+
+
+<H1> <A NAME="3.">Exemples de programmation</A></H1>
+
+<H3> <A NAME="3.5">Exemples de création de maillages dans un fichier</A></H3>
+
+<P>
+Le programme suivant :
+<UL>
+<LI> Crée un fichier de nom "test2.med".
+<LI> Crée dans le fichier un maillage "maa1" de type MED_NON_STRUCTURE de 
+     dimension 3.
+<LI> Crée et écrit dans ce maillage, un nom universel.
+<LI> Crée dans le fichier un second maillage "maa2" de type MED_NON_STRUCTURE de 
+     dimension 2.
+<LI> Ecrit dans ce maillage la dimension de l'espace du domaine de calcul qui 
+     est égale à 3. On a donc un maillage 2D dans un espace 3D. 
+<LI> Crée dans le fichier un troisième maillage "maa3" de type MED_STRUCTURE de 
+     dimension 1. 
+<LI> Ferme le fichier "test2.med".
+</UL>
+</P>
+
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test2.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test2.f.html">Version FORTRAN</A>.
+</ul>
+</P>
+
+
+<H3> <A NAME="3.10">Exemple d'identification et de lecture des informations de tous les maillages d'un fichier</A></H3>
+
+
+<P>
+Le programme suivant :
+<ul>
+<li> Ouvre le fichier "test2.med" en mode MED_LECTURE.
+<li> Lit le nombre de maillages dans ce fichier.
+<LI> Itère sur tous les maillages du fichier et pour chacun d'entre eux :
+     <ul>
+     <li> Identifie le maillage (nom,type,dimension).
+     <li> Lit le nom universel dont la présence est optionnelle.
+     <li> Lit la dimension de l'espace qui n'est présente que si elle est différente
+          de celle du maillage.
+     </ul>
+<li> Ferme le fichier "test2.med".
+</ul>
+</P>
+
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test3.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test3.f.html">Version FORTRAN</A>.
+</ul>
+</P>
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

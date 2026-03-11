@@ -1,0 +1,854 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+ Documentation de la biliothèque MED-fichier V2.2 : Guide de référence - Module "MED_Fichier".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Liste des routines</A>
+<LI> <B>Accès direct par le nom</B>
+<UL>
+<LI> <B>Interface C</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="fichier_reference.html#7.1">MEDformatConforme</A>
+<LI> <A HREF="fichier_reference.html#3.1">MEDfermer</A>
+<LI> <A HREF="fichier_reference.html#4.1">MEDfichDesEcr</A>
+<LI> <A HREF="fichier_reference.html#6.1">MEDfichEntete</A>
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="fichier_reference.html#5.1">MEDlFichDes</A>
+<LI> <A HREF="fichier_reference.html#2.1">MEDouvrir</A>
+<LI> <A HREF="fichier_reference.html#8.1">MEDversionConforme</A>
+<LI> <A HREF="fichier_reference.html#9.1">MEDversionDonner</A>
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="fichier_reference.html#10.1">MEDversionLire</A>
+<LI> <A HREF="fichier_reference.html#11.1">MEDmonter</A>
+<LI> <A HREF="fichier_reference.html#12.1">MEDdemonter</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+<LI> <B>Interface FORTRAN</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="fichier_reference.html#7.2">effoco</A>
+<LI> <A HREF="fichier_reference.html#3.2">efferm</A>
+<LI> <A HREF="fichier_reference.html#4.2">effide</A>
+<LI> <A HREF="fichier_reference.html#6.2">effien</A>
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="fichier_reference.html#5.2">eflfde</A>
+<LI> <A HREF="fichier_reference.html#2.2">efouvr</A>
+<LI> <A HREF="fichier_reference.html#8.2">efveco</A>
+<LI> <A HREF="fichier_reference.html#9.2">efvedo</A>
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="fichier_reference.html#10.2">efveli</A>
+<LI> <A HREF="fichier_reference.html#11.2">efmont</A>
+<LI> <A HREF="fichier_reference.html#12.2">efdemo</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+</UL>
+
+<LI> <B>Accès thématique</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#2.">Création/ouverture d'un fichier</A>
+<UL>
+<LI> Interface C : <A HREF="#2.1">MEDouvrir</A>
+<LI> Interface FORTRAN : <A HREF="#2.2">efouvr</A>
+
+</UL>
+<LI> <A HREF="#3.">Fermeture d'un fichier</A>
+<UL>
+<LI> Interface C : <A HREF="#3.1">MEDfermer</A>
+<LI> Interface FORTRAN : <A HREF="#3.2">efferm</A>
+
+</UL>
+
+<LI> <A HREF="#4.">Ecriture d'un descripteur de fichier</A>
+<UL>
+<LI> Interface C : <A HREF="#4.1">MEDfichDesEcr</A>
+<LI> Interface FORTRAN : <A HREF="#4.2">effide</A>
+</UL>
+
+<LI> <A HREF="#5.">Lecture de la taille du descripteur d'un fichier</A>
+<UL>
+<LI> Interface C : <A HREF="#5.1">MEDlFichDes</A>
+<LI> Interface FORTRAN : <A HREF="#5.2">eflfde</A>
+</UL>
+
+<LI> <A HREF="#6.">Lecture du descripteur d'un fichier</A>
+<UL>
+<LI> Interface C : <A HREF="#6.1">MEDfichEntete</A>
+<LI> Interface FORTRAN : <A HREF="#6.2">effien</A>
+</UL>
+
+<LI> <A HREF="#7.">Vérification de la conformité du format HDF d'un fichier</A>
+<UL>
+<LI> Interface C : <A HREF="#7.1">MEDformatConforme</A>
+<LI> Interface FORTRAN : <A HREF="#7.2">effoco</A>
+</UL>
+
+</UL>
+</TD>
+<TD>
+<UL>
+
+
+
+
+<LI> <A HREF="#8.">Vérification de la conformité du format MED d'un fichier</A>
+<UL>
+<LI> Interface C : <A HREF="#8.1">MEDversionConforme</A>
+<LI> Interface FORTRAN : <A HREF="#8.2">efveco</A>
+</UL>
+
+<LI> <A HREF="#9.">Accès au numéro de version de la bibliothèque MED</A>
+<UL>
+<LI> Interface C : <A HREF="#9.1">MEDversionDonner</A>
+<LI> Interface FORTRAN : <A HREF="#9.2">efvedo</A>
+</UL>
+
+<LI> <A HREF="#10.">Lire le numéro de version de MED d'un fichier</A>
+<UL>
+<LI> Interface C : <A HREF="#10.1">MEDversionLire</A>
+<LI> Interface FORTRAN : <A HREF="#10.2">efveli</A>
+</UL>
+
+<LI> <A HREF="#11.">Monter un fichier dans le fichier courant</A>
+<UL>
+<LI> Interface C : <A HREF="#11.1">MEDmonter</A>
+<LI> Interface FORTRAN : <A HREF="#11.2">efmont</A>
+</UL>
+
+<LI> <A HREF="#12.">Démonter un fichier dans le fichier courant</A>
+<UL>
+<LI> Interface C : <A HREF="#12.1">MEDdemonter</A>
+<LI> Interface FORTRAN : <A HREF="#12.2">efdemo</A>
+</UL>
+
+</UL>
+</TD>
+</TR>
+</TABLE>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="reference_guide.html">Retour à la page de garde du guide de référence</A>.
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+
+<H1> <A NAME="1.">Liste des routines</A></H1>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer un fichier MED.
+<LI> Ouvrir (en lecture ou en écriture) un fichier existant.
+<LI> Fermer un fichier.
+<LI> Ecrire/lire un descripteur associé à un fichier.
+<UL>
+<LI> Ecrire le descripteur.
+<LI> Lire la taille du  descripteur.
+<LI> Lire le descripteur. 
+</UL>
+<LI> Accéder au numéro de version de la bibliothèque MED que l'on utilise.
+<LI> Lire dans un fichier le numéro de version de la bibliothèque MED qui a été utilisée  pour
+     le créer.
+<LI> Tester si le fichier que l'on veut lire a été créé avec la même version de bibliothèque MED
+     que celle qu'on utilise pour le lire.
+<LI> Tester si le fichier que l'on veut lire est au format HDF V5. 
+<LI> Monter le contenu d'un fichier MED dans le fichier courant (NOUVELLE FONCTIONNALITE).
+<LI> Démonter un fichier précédemment monté (NOUVELLE FONCTIONNALITE).
+</UL>
+</UL>
+
+<H1> <A NAME="2.">Création/ouverture d'un fichier</A></H1>
+
+<H3> <A NAME="2.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDouvrir</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_idt
+MEDouvrir(char *nom, med_mode_acces mode_acces)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>nom</B> (IN) : nom du fichier à ouvrir.
+<LI> <B>mode_acces</B> (IN) : mode d'accès au fichier.
+<UL>
+<LI> <i>MED_LECTURE</i> : Ouverture en lecture seule. Il est alors impossible de modifier le contenu du fichier. 
+<LI> <i>MED_LECTURE_ECRITURE</i> : Ouverture en lecture/écriture du fichier. Si une donnée existe
+     déjà et qu'on la réécrit, elle est écrasée. 
+<LI> <i>MED_LECTURE_AJOUT</i> : Ouverture en lecture/écriture du fichier. L'écriture n'est possible que pour
+     ajouter de nouvelles données : si une donnée existe et qu'on tente de la réécrire dans le fichier, une erreur est générée.
+<LI> <i>MED_CREATION</i> : Création du fichier s'il n'existe pas, écrasement sinon.
+</UL>
+</UL>
+<LI> <B>Code retourné</B> : identificateur (ID) du fichier si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="2.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efouvr</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine efouvr(fid, nom, acces, cret)
+      character *(*) nom
+      integer acces, fid, cret
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (OUT) : identificateur (ID) du fichier si réussite.
+<LI> <B>nom</B> (IN) : nom du fichier à ouvrir.
+<LI> <B>acces</B> (IN) : mode d'accès au fichier.
+<UL>
+<LI> <i>MED_LECTURE</i> : Ouverture en lecture seule. Il est alors impossible de modifier le contenu du fichier. 
+<LI> <i>MED_LECTURE_ECRITURE</i> : Ouverture en lecture/écriture du fichier. Si une donnée existe
+     déjà et qu'on la réécrit, elle est écrasée. 
+<LI> <i>MED_LECTURE_AJOUT</i> : Ouverture en lecture/écriture du fichier. L'écriture n'est possible que pour
+     ajouter de nouvelles données : si une donnée existe et qu'on tente de la réécrire dans le fichier, une erreur est générée.
+<LI> <i>MED_CREATION</i> : Création du fichier s'il n'existe pas, écrasement sinon.
+</UL>
+<LI><B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="2.3">Description</A></H3>
+
+Cette routine permet de créer ou d'ouvrir un fichier au format MED selon le mode d'accès souhaité.
+
+<H3> <A NAME="2.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI>Le résultat i.e. l'identificateur entier (ID) retourné sera utilisé
+par les routines de l'API pour accéder au contenu du fichier.
+
+<LI> <i>Apport de la V2.2 : </i><BR>
+Dans MED-fichier V2.2., la gestion des droits d'accès à un fichier MED
+a été redéfinie. Désormais le droit d'accès au contenu d'un fichier 
+est spécifié à l'ouverture du fichier et uniquement à ce moment là. 
+L'ensemble des routines qui disposaient dans les versions précédentes
+de la bibliothèque d'un paramètre équivalent au paramètre <i>mode</i> 
+voient ce paramètre disparaître dans la V2.2.
+Si on décide d'ouvrir plusieurs fichiers en même temps, le mode d'accès
+doit être le même pour tous les fichiers.
+</UL>
+</P>
+
+<H1> <A NAME="3.">Fermeture d'un fichier</A></H1>
+
+<H3> <A NAME="3.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDfermer</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDfermer(med_idt fid)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : identificateur du fichier à fermer.
+</UL>
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="3.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efferm</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine efferm(fid, cret)
+      integer fid,cret
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : identificateur du fichier à fermer.
+<LI> <B>cret</B> (OUT) : Code retourné, 0 si réussite, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="3.3">Description</A></H3>
+
+Cette routine permet de fermer un fichier MED. 
+
+<H3> <A NAME="3.4">Remarques</A></H3>
+
+<P>
+En cas d'accès en écriture à un fichier MED, la garantie que 
+les données sont physiquement écrites dans le fichier 
+n'est donnée que suite à l'appel de cette routine.
+</P>
+
+<H1> <A NAME="4.">Ecriture du descripteur d'un fichier</A></H1>
+
+<H3> <A NAME="4.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDfichDesEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDfichDesEcr(med_idt fid, char *des)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : identificateur du fichier MED.
+<LI> <B>des</B> (IN) : description (MED_TAILLE_DESC caractères) à associer au fichier.
+</UL>
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="4.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>effide</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine effide (fid,des,cret)
+     integer fid,cret
+     character*(*) des
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : identificateur du fichier MED.
+<LI> <B>des</B> (IN) : description (MED_TAILLE_DESC caractères) à associer au fichier.
+<LI> <B>cret</B> (OUT) :code retour, 0 si réussite, -1 sinon. 
+</UL>
+
+</UL>
+<H3> <A NAME="4.3">Description</A></H3>
+
+<P>
+Cette routine permet d'associer une description à un fichier : la description
+est écrite dans le fichier.
+</P>
+
+<H3> <A NAME="4.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> La taille de la description doit être au maximum de <B>MED_TAILLE_DESC</B> (200) caractères.
+<LI> <i>Apport de la V2.2</i> : <BR>
+     Le paramètre <i>mode</i> a disparu. Le mode d'écriture est désormais uniquement spécifié lors de 
+     l'ouverture du fichier. 
+</UL>
+</P>
+
+<H1> <A NAME="5.">Lecture de la taille du descripteur d'un fichier</A></H1>
+
+<H3> <A NAME="5.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDlFichDes</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int
+MEDlFichDes(med_idt fid)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : identificateur du fichier MED.
+</UL>
+<LI> <B>Code retourné</B> : longueur de la description associée au fichier si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="5.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>eflfde</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine eflfde (fid,lon,cret)
+      integer fid,cret,lon
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>lon</B> (OUT) : longueur de la description associée au fichier.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="5.3">Description</A></H3>
+
+Retourne la longueur de la description associée à un fichier MED si cette description existe.
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<P>
+L'appel à cette routine est utile pour estimer la taille 
+mémoire à allouer avant d'effectuer la lecture de l'en-tête du fichier.
+</P>
+
+<H1> <A NAME="6.">Lecture du descripteur d'un fichier</A></H1>
+
+<H3> <A NAME="6.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDfichEntete</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDfichEntete(med_idt fid, med_fich_info quoi, char str[])
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : identificateur du fichier MED.
+<LI> <B>quoi</B> (IN) : quelle information ?
+<UL>
+<LI> <i>MED_HDF_VERSION</i> : version de la bibliothèque HDF utilisée.
+<LI> <i>MED_VERSION</i> : version de la bibliothèque MED utilisée.
+<LI> <i>MED_FICH_DES</i> : description associée au fichier.
+</UL>
+<LI> <B>str</B> (OUT) : chaîne de caractères retournée. 
+</UL>
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="6.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>effien</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine effien (fid,quoi,str,cret)
+      integer fid,quoi,cret
+      character*(*) str
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : identificateur du fichier MED.
+<LI> <B>quoi</B> (IN) : quelle information ?
+<UL>
+<LI> <i>MED_HDF_VERSION</i> : version de la bibliothèque HDF utilisée.
+<LI> <i>MED_VERSION</i> : version de la bibliothèque MED.
+<LI> <i>MED_FICH_DES</i> : description associée au fichier.
+</UL>
+<LI> <B>str</B> (OUT) : chaîne de caractères retournée. 
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+
+</UL>
+
+<H3> <A NAME="6.3">Description</A></H3>
+
+Cette routine permet de lire dans un fichier MED existant selon les paramètres utilisés :
+<UL>
+<LI> La version de HDF utilisée, résultat renvoyé sous forme de chaîne de caractères.
+<LI> La version de MED utilisée, résultat renvoyé sous forme de chaîne de caractères.
+<LI> Le descripteur associé au fichier s'il existe.
+</UL>
+
+<H3> <A NAME="6.4">Remarques</A></H3>
+
+La présence du descripteur dans un fichier MED est optionnelle.
+
+<H1> <A NAME="7.">Vérification de la conformité du format HDF d'un fichier</A></H1>
+
+<H3> <A NAME="7.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDformatConforme</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDformatConforme(const char *nom)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>nom</B> (IN) : nom du fichier dont on veut vérifier le format HDF.
+</UL>
+<LI> <B>Code retourné</B> : 0 si le fichier est au format HDF V5 (peu importe la version HDF V5-X.Y.Z), -1 sinon.
+</UL>
+
+<H3> <A NAME="7.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>effoco</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine effoco(nom, cret)
+      integer cret
+      character* (*) nom
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>nom</B> (IN) : nom du fichier dont on veut vérifier le format HDF.
+<LI> <B>cret</B> (OUT) : 0 si le fichier est au format HDF V5 (peu importe la version HDF V5-X.Y.Z), -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="7.3">Description</A></H3>
+
+Cette routine permet de tester si un fichier est au format HDF V5.
+
+<H3> <A NAME="7.4">Remarques</A></H3>
+
+Cette routine est utile pour constituer un premier test avant d'ouvrir un fichier MED
+existant. Elle permet de détecter par exemple 
+si le fichier passé en argument est un fichier au format HDF V4 ou autre.
+
+<H1> <A NAME="8.">Vérification de la conformité du format MED d'un fichier</A></H1>
+
+<H3> <A NAME="8.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDversionConforme</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDversionConforme(const char *nom)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>nom</B> (IN) : nom du fichier dont on veut vérifier le format MED.
+</UL>
+<LI> <B>Code retourné</B> : 0 si le fichier a été créé avec la même version de la bibliothèque MED que 
+     celle utilisée pour lire le fichier, -1 sinon.
+</UL>
+
+<H3> <A NAME="8.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efveco</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine efveco(nom, cret)
+      integer cret
+      character* (*) nom
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>nom</B> (IN) : nom du fichier dont on veut vérifier le format MED.
+<LI> <B>cret</B> (OUT) : 0 si le fichier a été créé avec la même version de la bibliothèque MED que 
+     celle utilisée pour lire le fichier, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="8.3">Description</A></H3>
+
+Cette routine permet de tester si un fichier que l'on veut lire a été créé avec la même version 
+de la bibliothèque MED que celle utilisée pour lire ce fichier.
+
+<H3> <A NAME="8.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Cette routine est utile pour constituer un second test avant d'ouvrir un fichier MED existant :
+elle permet de vérifier si le fichier que l'on veut ouvrir a été créé avec la version de MED utilisée.
+<LI> Avertissement : il y a non compatibilité entre un fichier MED V2.1 et un fichier V2.2, il
+est nécessaire de convertir un fichier MED V2.1 avec l'utilitaire "medimport" afin de 
+pouvoir lire le fichier MED V2.2 ainsi créé avec la bibliothèque MED-fichier V2.2.  
+</UL>
+</P>
+
+
+<H1> <A NAME="9.">Accès au numéro de version de la bibliothèque MED</A></H1>
+
+<H3> <A NAME="9.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDversionDonner</B>
+<LI> <B>Signature</B> :
+<PRE>
+void
+MEDversionDonner(med_int *majeur, med_int *mineur, med_int *release)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>majeur</B> (OUT) : Numéro de version majeur.
+<LI> <B>mineur</B> (OUT) : Numéro de version mineur.
+<LI> <B>release</B> (OUT) : Numéro de release.
+</UL>
+<LI> <B>Code retourné</B> : aucun.
+</UL>
+
+<H3> <A NAME="9.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efvedo</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine efvedo(maj,min,rel,cret)
+      integer maj,min,rel,cret
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>maj</B> (OUT) : Numéro de version majeur.
+<LI> <B>min</B> (OUT) : Numéro de version mineur.
+<LI> <B>rel</B> (OUT) : Numéro de release.
+<LI> <B>cret</B> (OUT) : 0 si réussite, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="9.3">Description</A></H3>
+
+Cette routine renvoie les entiers composant le numéro de version de la bibliothèque :
+<ul>
+<li> numéro majeur : 2.
+<li> numéro mineur : 2.
+<li> numéro de release : 1.
+</ul>
+
+<H3> <A NAME="9.4">Remarques</A></H3>
+
+<H1> <A NAME="10.">Lire le numéro de version de MED d'un fichier</A></H1>
+
+<H3> <A NAME="10.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDversionLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDversionLire(med_idt fid, med_int *majeur, med_int *mineur, med_int *release)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : ID du fichier.
+<LI> <B>majeur</B> (OUT) : Numéro de version majeur.
+<LI> <B>mineur</B> (OUT) : Numéro de version mineur.
+<LI> <B>release</B> (OUT) : Numéro de release.
+</UL>
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="10.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efveli</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine efveli(fid,maj,min,rel, cret)
+      integer fid,maj,min,rel,cret
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : ID du fichier.
+<LI> <B>maj</B> (OUT) : Numéro de version majeur.
+<LI> <B>min</B> (OUT) : Numéro de version mineur.
+<LI> <B>rel</B> (OUT) : Numéro de release.
+<LI> <B>cret</B> (OUT) : 0 si réussite, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="10.3">Description</A></H3>
+
+<P>
+Cette routine donne les entiers composant le numéro de version de la bibliothèque MED-fichier
+qui a été utilisée pour créer le fichier auquel on accède vie l'ID <i>fid</i>. 
+Par exemple, dans le cas d'un fichier créé avec MED-fichier V2.1.5, on obtient :
+<ul>
+<li> numéro majeur : 2.
+<li> numéro mineur : 1.
+<li> numéro de release : 5.
+</ul>
+</P>
+
+
+<H3> <A NAME="10.4">Remarques</A></H3>
+
+<P>
+Attention, si le fichier a été créé avec une version antérieure à MED-fichier V2.1.5
+(MED V2.0, MED V2.1.1, MED V2.1.2, MED V2.1.3, MED V2.1.4), la routine renverra :
+<ul>
+<li> numéro majeur : 2.
+<li> numéro mineur : -1.
+<li> numéro de release : -1.
+</ul>
+</P>
+
+<H1> <A NAME="11.">Monter un fichier dans le fichier courant</A></H1>
+
+<H3> <A NAME="11.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDmonter</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_idt
+MEDmonter(med_idt fid, const char *acces, med_type_donnee type)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : ID du fichier courant.
+<li> <b>acces</b> (IN) : Le nom du fichier que l'on veut monter.
+<li> <b>type</b> (IN) : Type des données auxquelles on veut accéder :
+<UL>
+<li> <i>MED_MAILLAGE</i> : accès au(x) maillage(s) du fichier que l'on veut monter.
+<li> <i>MED_CHAMP</i> :accès au(x) champ(s) du fichier que l'on veut monter.
+</UL>
+</UL>
+<LI> <B>Code retourné</B> : (ID) du point de montage si réussite, -1 si échec du montage.
+</UL>
+
+<H3> <A NAME="11.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efmont</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine efmont(fid,acces,type,mid,cret)
+      integer cret,fid,mid,type
+      character* (*) acces
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : ID du fichier courant.
+<li> <b>acces</b> (IN) : Le nom du fichier que l'on veut monter.
+<li> <b>type</b> (IN) : Type des données auxquelles on veut accéder :
+<UL>
+<li> <i>MED_MAILLAGE</i> : accès au(x) maillage(s) du fichier que l'on veut monter.
+<li> <i>MED_CHAMP</i> :accès au(x) champ(s) du fichier que l'on veut monter.
+</UL>
+<LI> <B>mid</B> (OUT) : (ID) du point de montage.
+<LI> <B>cret</B> (OUT) : 0 en cas de réussite du montage, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="11.3">Description</A></H3>
+
+Cette routine permet de monter le contenu d'un fichier MED (soit les 
+maillages, soit les champs) dans le fichier MED courant.
+
+<H3> <A NAME="11.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Cette routine est utile quand les champs et les maillages d'une étude
+se situent dans des fichiers différents.
+<LI> Le montage est sélectif : on monte soit les maillages, soit les champs.
+<LI> Une fois le montage effectué, l'accès aux données montées est transparent. 
+<LI> Avertissement : Un point de montage masque temporairement les données
+     du fichier courant. Exemple : si on monte dans le fichier courant les 
+     maillages d'un autre fichier, les propres maillages du fichier courant sont 
+     inaccessibles tant que le montage est actif. 
+</UL>
+</P>
+
+<H1> <A NAME="12.">Démonter un fichier dans le fichier courant</A></H1>
+
+<H3> <A NAME="12.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDdemonter</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDdemonter(med_idt fid, med_idt mid, med_type_donnee type)
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : ID du fichier courant.
+<li> <b>mid</b> (IN) : ID du point de montage actif.
+<li> <b>type</b> (IN) : Type des données qui sont montées dans le fichier courant :
+<UL>
+<li> <i>MED_MAILLAGE</i> : maillage(s).
+<li> <i>MED_CHAMP</i> : champ(s).
+</UL>
+</UL>
+<LI> <B>Code retourné</B> : 0 si réussite, -1 si échec du démontage.
+</UL>
+
+<H3> <A NAME="12.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efdemo</B>
+<LI> <B>Signature</B> :
+<PRE>
+subroutine efdemo(fid,mid,type,cret)
+      integer cret,fid,mid,type
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : ID du fichier courant.
+<LI> <B>mid</B> (IN) : (ID) du point de montage actif.
+<li> <b>type</b> (IN) : Type des données qui sont montées dans le fichier courant:
+<UL>
+<li> <i>MED_MAILLAGE</i> : maillage(s).
+<li> <i>MED_CHAMP</i> : champ(s).
+</UL>
+
+<LI> <B>cret</B> (OUT) : 0 en cas de réussite du démontage, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="12.3">Description</A></H3>
+
+Cette routine permet désactiver un point de montage.
+
+<H3> <A NAME="12.4">Remarques</A></H3>
+
+<P>
+Une fois le démontage effectué, les données précédemment montées ne 
+sont plus accessibles et les données du fichier local qui étaient
+éventuellement masquées redeviennent accessibles. 
+</UL>
+</P>
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

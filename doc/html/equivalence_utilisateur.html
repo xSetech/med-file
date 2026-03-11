@@ -1,0 +1,284 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+ Documentation de la bibliothèque MED-fichier V2.2 : Guide d'utilisation - Module "MED_Equivalence".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Introduction</A>
+<LI> <A HREF="#2.">Modèles de programmation</A>
+<UL>
+<LI> <A HREF="#2.1">Créer une équivalence dans un maillage</A>
+<LI> <A HREF="#2.2">Ecrire un tableau de correspondances dans une équivalence</A>
+<LI> <A HREF="#2.3">Lire le nombre d'équivalence dans un maillage</A>
+<LI> <A HREF="#2.4">Accéder aux équivalences dans un maillage</A>
+<LI> <A HREF="#2.5">Lire les informations sur une équivalence</A>
+<LI> <A HREF="#2.8">Accéder aux tableaux de correspondances dans une équivalence</A>
+<LI> <A HREF="#2.6">Lire le nombre de correspondance dans un tableau de correspondances</A>
+<LI> <A HREF="#2.7">Lire un tableau de correspondance dans une équivalence</A>
+</UL>
+<LI> <A HREF="#3.">Exemples de programmation</A>
+<UL>
+<LI> <A HREF="#3.1">Exemple de création d'équivalence dans un maillage</A>
+<LI> <A HREF="#3.2">Exemple de lecture de toutes les équivalences d'un maillage</A>
+</UL>
+<LI> <A HREF="#4.">Conventions sur la définition des correspondances dans une équivalence</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="user_guide.html">Retour à la page de garde du guide utilisateur</A>
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Introduction</A></H1>
+
+<P>
+
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer une équivalence dans un maillage.
+<LI> Ecrire un tableau de correspondances entre binômes d'entités du maillage dans une équivalence.
+<LI> Lire le nombre d'équivalence dans un maillage.
+<LI> Lire les informations concernant une équivalence.
+<LI> Lire le nombre de correspondance existant dans un tableau de correspondances.
+<LI> Lire un tableau de correspondances dans une équivalence.
+</UL>
+
+Ces routines sont détaillées dans le <A HREF="maillage_reference.html" target="root">guide de référence du module "MED_Equivalence"</A>.
+</P>
+
+
+</P>
+
+<H1> <A NAME="2.">Modèles de programmation</A></H1>
+
+<H3> <A NAME="2.1">Créer une équivalence dans un maillage</A></H3>
+
+<P>
+La routine <i>MEDequivCr/efequc</i> permet de créer une 
+équivalence dans un maillage.
+</P>
+
+<P>
+Remarques :
+<UL>
+<LI> L'écriture des équivalences dans un maillage est optionnelle : un maillage
+     peut contenir de zéro à plusieurs équivalences.
+<LI> Pour chaque équivalence, il s'agit :
+     <UL>
+     <LI> De la créer.
+     <LI> De lui associer des tableaux de correspondances entre les entités souhaitées. 
+     </UL>
+</UL>
+</P>
+
+<H3> <A NAME="2.2">Ecrire un tableau de correspondances dans une équivalence</A></H3>
+
+<P>
+La routine <i>MEDequivEcr/efeque</i> permet d'écrire un tableau de correspondance dans une
+équivalence pour un type d'entité (MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE). Si cette
+entité correspond à un élément, il faut en plus préciser le type géométrique de l'élément.
+Ce type géométrique peut être :
+<UL>
+<LI> Pour les noeuds : 0.
+<LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
+</UL> 
+</P>
+
+<P>
+La définition du tableau de correspondance doit respecter la convention définie
+dans la rubrique 
+<a href="equivalence_utilisateur.html#4.">Conventions sur la définition des correspondances dans une équivalence</a>. 
+</P>
+
+
+<H3> <A NAME="2.3">Lire le nombre d'équivalence dans un maillage</A></H3>
+
+<P>
+La routine <i>MEDnEquiv/efnequ</i> permet de lire le nombre
+d'équivalence dans un maillage.
+</P>
+
+<P>
+Remarques :
+<ul>
+<lI> La présence des équivalences dans un maillage est optionnelle : un maillage
+     peut contenir de zéro à plusieurs équivalences.
+</ul>
+</P>
+
+<H3> <A NAME="2.4">Accéder aux équivalences dans un maillage</A></H3>
+
+<P>
+Dès que l'on connaît le nombre d'équivalence, il est possible d'accéder 
+à chacune d'entre elles  par l'intermédiaire d'une boucle.
+Si on a "N" équivalences, cette boucle ira de 1 à N. A chaque itération, 
+la valeur du compteur de la boucle est un indice permettant 
+l'accès à une équivalence donnée. 
+</P>
+
+<H3> <A NAME="2.5">Lire les informations sur une équivalence</A></H3>
+
+<P>
+La routine <i>MEDequivInfo/efequi</i> permet de lire les informations
+sur une équivalence, à savoir :
+<UL>
+<LI> Le nom.
+<LI> La description.
+</UL>
+</P>
+
+<H3> <A NAME="2.8">Accéder aux tableaux de correspondances dans une équivalence</A></H3>
+
+Dans une équivalence donnée, l'accès aux tableaux de correspondances
+se fait type d'entité par type d'entité de la manière suivante :
+<UL>
+<LI> Pour chaque type d'entité du maillage :
+<UL>
+<LI> Lire le nombre de correspondance portant sur le type d'entité dans l'équivalence.
+<LI> Si ce nombre est positif, lire le tableau des correspondances.
+</UL>
+</UL>
+
+<H3> <A NAME="2.6">Lire le nombre de correspondance dans un tableau de correspondances</A></H3>
+
+<P>
+La routine <i>MEDnCorres/efncor</i> permet de lire dans une équivalence
+le nombre de correspondance pour
+un type d'entité (MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE). Si cette
+entité correspond à un élément, il faut en plus préciser le type géométrique de l'élément.
+Ce type géométrique peut être :
+<UL>
+<LI> Pour les noeuds : 0.
+<LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
+</UL> 
+</P>
+
+<H3> <A NAME="2.7">Lire un tableau de correspondance dans une équivalence</A></H3>
+
+<P>
+La routine <i>MEDequivLire/efequl</i> permet de lire un tableau de correspondance dans une
+équivalence pour un type d'entité (MED_NOEUD, MED_MAILLE, MED_FACE, MED_ARETE). Si cette
+entité correspond à un élément, il faut en plus préciser le type géométrique de l'élément.
+Ce type géométrique peut être :
+<UL>
+<LI> Pour les noeuds : 0.
+<LI> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
+<LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
+</UL> 
+</P>
+
+<P>
+La définition du tableau de correspondance récupéré doit respecter la convention définie
+dans la rubrique 
+<a href="equivalence_utilisateur.html#4.">Conventions sur la définition des correspondances dans une équivalence</a>. 
+</P>
+
+<H1> <A NAME="3.">Exemples de programmation</A></H1>
+
+<H3> <A NAME="3.1">Exemple de création d'équivalence dans un maillage</A></H3>
+
+<P>
+Le programme suivant va :
+<ul>
+<Li> Créer le fichier "test12.med".
+<li> Créer dans ce fichier un maillage non structuré.
+<LI> Créer dans ce maillage une équivalence.
+<LI> Ecrire dans l'équivalence un tableau de correspondances sur les mailles MED_TRIA3.
+<li> Fermer le fichier "test12.med". 
+</ul>
+</P>
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test12.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test12.f.html">Version FORTRAN</A>.
+</ul>
+</P>
+
+
+
+<H3> <A NAME="3.2">Exemple de lecture de toutes les équivalences d'un maillage</A></H3>
+
+<P>
+Le programme suivant offre un exemple de lecture des 
+équivalences d'un maillage. Ce programme va :
+<UL>
+<li> Ouvrir le fichier MED dont le nom est passé en argument en mode MED_LECTURE.
+<li> Accéder au premier maillage du fichier.
+<LI> Lire le nombre d'équivalence dans ce maillage.
+<li> Pour chaque équivalence :
+<ul>
+<li> Lire les informations sur l'équivalence.
+<li> Lire tous les tableaux de correspondance 
+     sur les noeuds, les différents types géométriques de mailles, de faces et d'arêtes.
+</ul>
+<li> Fermer le fichier MED.
+</Ul>
+</P>
+
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test13.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test13.f90.html">Version FORTRAN</A>.
+</ul>
+
+</P>
+
+<H1> <A NAME="4.">Conventions sur la définition des correspondances dans une équivalence</A></H1>
+
+<P>
+Une équivalence est une liste de correspondances 2 à 2 entre
+des entités (noeuds, mailles, faces, arêtes) d'un même type. Les correspondances
+entre entités sont stockées 2 à 2 en mémoire dans une équivalence : ainsi
+le tableau de correspondances suivant {1,2,3,4,5,6} appliqué à des entités de type MED_TRIA3,
+signifie qu'on a les 3 correspondances suivantes :
+<UL>
+<LI> Entre le triangle numéro 1 et le triangle numéro 2.
+<LI> Entre le triangle numéro 3 et le triangle numéro 4.
+<LI> Entre le triangle numéro 5 et le triangle numéro 6.
+</UL>
+</P>
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

@@ -1,0 +1,10 @@
+- Positionner automatiquement les flags optimisés pour les <> plateformes ?.
+- On pourrait creer une routine plus simple lorsque l'on n'utilise pas 
+  les pas de temps et n°d'ordre et profil ....MEDsimpleChampEcr
+- Completer les tests des champs entier en INT64 
+- Lander les tests des champs en mode MED_NO_INTERLACE et MED_FULL_INTERLACE de façon automatique
+- Traiter l'ensemble des routines pour l'affichage débrayable des messages d'erreur.
+- Proposer une option dans configure pour débrayer l'affichage des messages d'erreur.
+- Etablir une vérification de la taille des paramètres de type chaine.
+- Tester spécifiquement l'ensemble des routines en fonction du mode d'accès au fichier.
+

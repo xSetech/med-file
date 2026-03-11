@@ -1,0 +1,197 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+Documentation de la bibliothèque MED-fichier V2.2 : Tutorial
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la rubrique</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Introduction</A> 
+<LI> <A HREF="#2.">Intégrer MED-fichier dans un code de calcul C ou FORTRAN</A> 
+<LI> <A HREF="#3.">Mettre à jour une interface MED-fichier V2.1</A> 
+<LI> <A HREF="#4.">Développer une interface MED-fichier V2.2</A>
+</UL> 
+</TD>
+</TR>
+</TABLE>
+<HR NOSHADE>
+
+<H1> <A NAME="1.">Introduction</A></H1>
+
+<P>
+Cette rubrique constitue un tutorial de la bibliothèque MED-fichier, elle
+a pour objectif de guider un utilisateur dans la réalisation d'une interface
+MED-fichier dans un code de calcul C ou FORTRAN. 
+</P>
+
+<P>
+Il s'agit d'un premier jet qui sera complété prochainement par des exemples
+concrets de définition de maillages et de champs de résultats au 
+format MED V2.2.
+</P>
+
+<H1> <A NAME="2.">Intégrer MED-fichier dans un code de calcul C ou FORTRAN</A></H1>
+
+<P>
+Pour intégrer la bibliothèque MED-fichier V2.2 dans un code de calcul 
+C ou FORTRAN, il faut :
+<ul>
+<li> Vérifier si le modèle de données MED V2.2 est compatible avec   
+     les données que vous voulez échanger. 
+     Pour cela, vous devez consulter la description complète du <a href="modele_de_donnees.html">modèle de données associé à la V2.2</A>.
+<LI> Développer dans le code une interface avec la bibliothèque MED-fichier V2.2 qui permette de lire et d'écrire
+des fichiers au format MED V2.2.
+<LI> Valider votre interface en réalisant :
+<ol>
+<LI> Un chaînage interne : vous devez pouvoir lire les fichiers MED V2.2 que vous avez créés.
+<LI> Un ou plusieurs chaînages avec un ou plusieurs autres codes disposant déjà d'une interface MED V2.2 validée. Il s'agit
+     de pouvoir lire les fichiers MED fournis par ce(s) code(s) et de s'assurer que ce(s) code(s) puisse(nt)
+     lire vos fichiers.
+</ol>
+</ul>
+</P>
+
+<P>
+Intégrer la bibliothèque MED-fichier dans un code de calcul 
+revient à définir une architecture comprenant 3 couches fonctionnelles différentes :
+<OL>
+<LI> La <b>couche basse</b> fournit les fonctions d'acc&egrave;s au support d'&eacute;change (fichier sur disque).  Cette couche constitue un module r&eacute;utilisable et externe au code 
+de calcul. De plus elle est totalement ind&eacute;pendante du mod&egrave;le de donn&eacute;es commun : 
+elle offre uniquement un service d'acc&egrave;s &agrave; des structures de donn&eacute;es g&eacute;n&eacute;rales (tableaux,
+listes, matrices, ...). Dans le cadre de MED, &eacute;tant donn&eacute;s les volumes de donn&eacute;s cibl&eacute;s
+(maillages &agrave; plusieurs millions de noeuds), c'est le <b>format de fichier binaire HDF V5</B> qui a &eacute;t&eacute; choisi. 
+<LI> La <b>couche interm&eacute;diaire</b> d&eacute;finit le mode de repr&eacute;sentation et d'acc&egrave;s aux donn&eacute;es du
+mod&egrave;le commun et utilise les services de la couche basse. Cette couche constitue &eacute;galement un module r&eacute;utilisable et externe au code de calcul.
+La <b>biblioth&egrave;que informatique MED-fichier constitue ce module. </b>
+<LI> La <b>couche haute</b> g&egrave;re l'import/export des donn&eacute;es du mod&egrave;le commun &agrave; partir
+ou vers les structures de donn&eacute;es propres &agrave; chaque code de calcul. La couche haute utilise
+les services de la couche interm&eacute;diaire. Cette interface avec la biblioth&egrave;que MED 
+permet &agrave; un code de calcul de lire/&eacute;crire dans un fichier au format HDF les
+donn&eacute;es du mod&egrave;le commun. <B>C'est cette couche haute que vous devez développer</B>
+dans votre code de calcul.
+</OL>
+</P>
+
+<H1> <A NAME="3.">Mettre à jour une interface MED-fichier V2.1</A></H1>
+
+<P>
+Pour mettre à jour une interface MED-fichier V2.1 et intégrer les évolutions
+fournies par la V2.2, vous pouvez directement passer à la rubrique 
+"<A HREF="passageV2.1_V2.2.html">De la V2.1 &agrave; la V2.2</A>". 
+</P>
+ 
+<H1> <A NAME="4.">Développer une interface MED-fichier V2.2</A></H1>
+
+<P>
+Pour développer une interface MED-fichier V2.2 en partant de zéro, vous devez vous appuyer sur :
+<ol>
+<li> Le <a href="user_guide.html">guide d'utilisation</A> qui fournit des modèles de 
+     programmation des routines de l'API de la bibliothèque MED-fichier V2.2.
+<li> Le <a href="reference_guide.html">guide de référence</A> qui fournit la description de chacune
+     des routines de l'API de la bibliothèque MED-fichier V2.2.
+</ol>
+</P>
+
+<P>
+Une interface MED-fichier V2.2 complète doit permettre de lire et d'écrire 
+tout type de fichier MED. Pour accéder en lecture ou en écriture à un fichier MED, il faut ouvrir 
+le fichier selon un des modes d'accès fournis par la bibliothèque. Les différentes
+fonctionnalités disponibles autour de la gestion des fichiers MED V2.2
+sont décrites dans le <a href="fichier_utilisateur.html">module "MED_Fichier" du guide d'utilisation</A>.
+</P>
+
+<P>
+Un fichier MED V2.2 standard contient :
+<ul>
+<li> Un ou plusieurs maillages :
+<UL>
+<LI> Un maillage MED peut être non structuré ou structuré. 
+     Le mode d'accès aux différents types de maillages disponibles est décrit 
+     dans le <a href="maillage_utilisateur.html">module "MED_Maillage" du guide d'utilisation</A>.
+<LI> Un maillage contient :
+<ul>
+<lI> Des entités géométriques : le mode d'accès aux différents types d'entités selon la nature du maillage est défini
+     dans le <a href="entite_utilisateur.html">module "MED_Entite" du guide d'utilisation</A>.
+<LI> Une ou plusieurs familles : le mode d'accès aux familles est défini
+     dans le <a href="famille_utilisateur.html">module "MED_Famille" du guide d'utilisation</A>.
+<LI> De zéro à plusieurs équivalences : le mode d'accès aux équivalences est défini
+     dans le <a href="equivalence_utilisateur.html">module "MED_Equivalence" du guide d'utilisation</A>.
+</UL>
+</UL>
+<li> Un ou plusieurs champs de résultat : le mode d'accès aux champs de résultats est défini
+     dans le <a href="champ_utilisateur.html">module "MED_Champ" du guide d'utilisation</A>.
+<li> Zéro ou plusieurs profils : le mode d'accès aux profils est défini
+     dans le <a href="profil_utilisateur.html">module "MED_Profil" du guide d'utilisation</A>.
+<li> Zéro ou plusieurs élements de référence aux points de Gauss : le mode d'accès aux éléments
+     de référence aux points de Gauss est défini
+     dans le <a href="point_de_gauss_utilisateur.html">module "MED_Point_De_Gauss" du guide d'utilisation</A>.
+<LI> Zéro ou plusieurs variables scalaires numériques : le mode d'accès aux variables scalaires est défini
+     dans le <a href="scalaire_utilisateur.html">module "MED_Variable_Scalaire" du guide d'utilisation</A>.
+</ul>
+</P>
+
+<P>
+La prise en compte de certaines données est cependant optionnelle. 
+Vous pouvez ne pas prendre en compte les :
+<ul>
+<li> Variables scalaires numériques : 
+     <ul>
+     <li> A l'écriture : aucun problème, les fichiers MED que vous serez amenés
+          à créer ne contiendront aucune variable scalaire.
+     <li> A la lecture : si vous êtes amenés à lire un fichier MED contenant
+          des variables scalaires, vous n'aurez pas accès à ces données.
+     </ul>
+<li> Maillages structurés :
+     <UL>
+     <LI> A l'écriture : aucun problème, les fichiers MED que vous serez amenés
+          à créer ne contiendront aucun maillage de ce type.
+     <li> A la lecture : si vous êtes amenés à lire un fichier MED contenant
+          des maillages structurés, vous n'aurez pas accès à ces données.
+          Il est recommandé si vous trouvez un tel maillage de renvoyer alors
+          une erreur ou un avertissement à l'utilisateur.
+     </UL>
+<li> Eléments polyèdres et polygones quelconques dans un maillage non structuré :
+     <UL>
+     <LI> A l'écriture : aucun problème, les maillages structurés que vous serez amenés
+          à créer ne contiendront aucun élément de ce type.
+     <li> A la lecture : si vous êtes amenés à lire un maillage non structuré contenant
+          des polyèdres ou des polygones quelconques, vous devez renvoyer une erreur
+          car vous ne serez pas alors capable de lire toute la description géométrique 
+          du maillage.
+     </UL>
+</ul>
+</P>
+
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+
+</BODY>
+</HTML>

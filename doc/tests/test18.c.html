@@ -1,0 +1,101 @@
+<html>
+<head>
+<title>~/TMP/test18.c.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828"> 1</font>  <font color="#0000f8">/*</font><font color="#0000f8">************************************************************************</font>
+<font color="#a02828"> 2</font>  <font color="#0000f8">* COPYRIGHT (C) </font><font color="#f800f8">1999</font><font color="#0000f8"> - </font><font color="#f800f8">2003</font><font color="#0000f8">  EDF R&amp;D</font>
+<font color="#a02828"> 3</font>  <font color="#0000f8">* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a02828"> 4</font>  <font color="#0000f8">* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a02828"> 5</font>  <font color="#0000f8">* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a02828"> 6</font>  <font color="#0000f8">* EITHER VERSION </font><font color="#f800f8">2.1</font><font color="#0000f8"> OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a02828"> 7</font>  <font color="#0000f8">*  </font>
+<font color="#a02828"> 8</font>  <font color="#0000f8">* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a02828"> 9</font>  <font color="#0000f8">* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a02828">10</font>  <font color="#0000f8">* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a02828">11</font>  <font color="#0000f8">* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a02828">12</font>  <font color="#0000f8">*</font>
+<font color="#a02828">13</font>  <font color="#0000f8">* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a02828">14</font>  <font color="#0000f8">* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a02828">15</font>  <font color="#0000f8">* INC., </font><font color="#f800f8">59</font><font color="#0000f8"> TEMPLE PLACE, SUITE </font><font color="#f800f8">330</font><font color="#0000f8">, BOSTON, MA </font><font color="#a020f0">0</font><font color="#f800f8">2111</font><font color="#0000f8">-</font><font color="#f800f8">1307</font><font color="#0000f8"> USA</font>
+<font color="#a02828">16</font>  <font color="#0000f8">*</font>
+<font color="#a02828">17</font>  <font color="#0000f8">************************************************************************</font><font color="#0000f8">*/</font>
+<font color="#a02828">18</font>
+<font color="#a02828">19</font>  <font color="#0000f8">/*</font><font color="#0000f8">*****************************************************************************</font>
+<font color="#a02828">20</font>  <font color="#0000f8"> * - Nom du fichier : test18.c</font>
+<font color="#a02828">21</font>  <font color="#0000f8"> *</font>
+<font color="#a02828">22</font>  <font color="#0000f8"> * - Description : routines de test de la conformite d'un fichier MED.</font>
+<font color="#a02828">23</font>  <font color="#0000f8"> *</font>
+<font color="#a02828">24</font>  <font color="#0000f8"> ****************************************************************************</font><font color="#0000f8">*/</font>
+<font color="#a02828">25</font>
+<font color="#a02828">26</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;med.h&gt;</font>
+<font color="#a02828">27</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;med_utils.h&gt;</font>
+<font color="#a02828">28</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;stdlib.h&gt;</font>
+<font color="#a02828">29</font>
+<font color="#a02828">30</font>  <font color="#288850"><b>int</b></font> main() {
+<font color="#a02828">31</font>    med_idt fid;
+<font color="#a02828">32</font>    med_int majeur, mineur, release;
+<font color="#a02828">33</font>
+<font color="#a02828">34</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Creation du fichier test18.med </font><font color="#0000f8">*/</font>
+<font color="#a02828">35</font>    <font color="#a02828"><b>if</b></font> ((fid = MEDouvrir(<font color="#f800f8">&quot;test18.med&quot;</font>,MED_CREATION)) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">36</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la creation du fichier test18.med&quot;</font>);
+<font color="#a02828">37</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828">38</font>    }
+<font color="#a02828">39</font>    fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Creation du fichier test18.med </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,fid);
+<font color="#a02828">40</font>
+<font color="#a02828">41</font>    <font color="#a02828"><b>if</b></font> (MEDfermer(fid) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">42</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la fermeture du fichier&quot;</font>);
+<font color="#a02828">43</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828">44</font>    }
+<font color="#a02828">45</font>    fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Fermeture du fichier </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">46</font>
+<font color="#a02828">47</font>    <font color="#0000f8">/*</font>
+<font color="#a02828">48</font>  <font color="#0000f8">   * Quelle version de la bibliotheque MED est utilisee ?</font>
+<font color="#a02828">49</font>  <font color="#0000f8">   </font><font color="#0000f8">*/</font>
+<font color="#a02828">50</font>    MEDversionDonner(&amp;majeur, &amp;mineur, &amp;release);
+<font color="#a02828">51</font>    fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Version de MED utilisee pour lire le fichier : </font><font color="#6858c8">%d</font><font color="#f800f8">.</font><font color="#6858c8">%d</font><font color="#f800f8">.</font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,majeur,mineur,release);
+<font color="#a02828">52</font>    <font color="#0000f8">/*</font>
+<font color="#a02828">53</font>  <font color="#0000f8">   * Le fichier à lire est-il au bon format de fichier HDF ?</font>
+<font color="#a02828">54</font>  <font color="#0000f8">   </font><font color="#0000f8">*/</font>
+<font color="#a02828">55</font>    <font color="#a02828"><b>if</b></font> (! MEDformatConforme(<font color="#f800f8">&quot;test18.med&quot;</font>))
+<font color="#a02828">56</font>      fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Format HDF du fichier MED conforme au format HDF utilise par la bibliotheque </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">57</font>    <font color="#a02828"><b>else</b></font>
+<font color="#a02828">58</font>      fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Format HDF du fichier MED non conforme au format HDF utilise par la bibliotheque </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">59</font>
+<font color="#a02828">60</font>    <font color="#0000f8">/*</font>
+<font color="#a02828">61</font>  <font color="#0000f8">   * Le fichier a lire a-t-il été créé avec une version de la bibliothèque MED conforme avec celle utilise ?</font>
+<font color="#a02828">62</font>  <font color="#0000f8">   * (Numéros majeur et mineur identiques).</font>
+<font color="#a02828">63</font>  <font color="#0000f8">   </font><font color="#0000f8">*/</font>
+<font color="#a02828">64</font>    <font color="#a02828"><b>if</b></font> (! MEDversionConforme(<font color="#f800f8">&quot;test18.med&quot;</font>))
+<font color="#a02828">65</font>      fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Version MED du fichier conforme a la bibliotheque MED utilisee </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">66</font>    <font color="#a02828"><b>else</b></font>
+<font color="#a02828">67</font>      fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Version MED du fichier non conforme a la bibliotheque MED utilisee </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">68</font>
+<font color="#a02828">69</font>    <font color="#a02828"><b>if</b></font> ((fid = MEDouvrir(<font color="#f800f8">&quot;test18.med&quot;</font>,MED_LECTURE)) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">70</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a l'ouverture du fichier test18.med&quot;</font>);
+<font color="#a02828">71</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828">72</font>    }
+<font color="#a02828">73</font>    fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Ouverture du fichier en lecture </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,fid);
+<font color="#a02828">74</font>
+<font color="#a02828">75</font>    <font color="#0000f8">/*</font>
+<font color="#a02828">76</font>  <font color="#0000f8">   * Une fois le fichier ouvert on peut avoir acces au numero de version complet</font>
+<font color="#a02828">77</font>  <font color="#0000f8">   </font><font color="#0000f8">*/</font>
+<font color="#a02828">78</font>    <font color="#a02828"><b>if</b></font> (MEDversionLire(fid, &amp;majeur, &amp;mineur, &amp;release) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">79</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la lecture du numero de version de la bibliothèque &quot;</font>);
+<font color="#a02828">80</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828">81</font>    }
+<font color="#a02828">82</font>    fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Ce fichier a ete cree avec MED </font><font color="#6858c8">%d</font><font color="#f800f8">.</font><font color="#6858c8">%d</font><font color="#f800f8">.</font><font color="#6858c8">%d</font><font color="#f800f8"> </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>,majeur,mineur,release);
+<font color="#a02828">83</font>
+<font color="#a02828">84</font>    <font color="#a02828"><b>if</b></font> (MEDfermer(fid) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">85</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la fermeture du fichier&quot;</font>);
+<font color="#a02828">86</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828">87</font>    }
+<font color="#a02828">88</font>    fprintf(<font color="#f800f8">stdout</font>,<font color="#f800f8">&quot;- Fermeture du fichier </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">89</font>
+<font color="#a02828">90</font>    <font color="#a02828"><b>return</b></font> <font color="#f800f8">0</font>;
+<font color="#a02828">91</font>  }
+</pre>
+</body>
+</html>

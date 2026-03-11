@@ -1,0 +1,2681 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2.</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+Documentation de la bibliothèque MED-fichier V2.2 : Modèle de données
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la rubrique</font></TH>
+</TR>
+<TR>
+<TD>
+<OL>
+<LI> <A HREF="modele_de_donnees.html#0.">Introduction</A>
+<LI> <A HREF="modele_de_donnees.html#1.">Dictionnaire</A>
+<LI> <A HREF="modele_de_donnees.html#2.">Modèle de données</A>
+<UL>
+<LI> <A HREF="modele_de_donnees.html#2.1">Types de base</A>
+<LI> <A HREF="modele_de_donnees.html#2.2">Vue d'ensemble</A>
+<LI> <A HREF="modele_de_donnees.html#2.3">Package "Etude"</A>
+<LI> <A HREF="modele_de_donnees.html#2.4">Package "Maillage"</A>
+<LI> <A HREF="modele_de_donnees.html#2.5">Package "Noeud"</A>
+<LI> <A HREF="modele_de_donnees.html#2.6">Package "Maille"</A>
+<UL>
+<LI> <A HREF="modele_de_donnees.html#2.7">Sous package "Maille 0D"</A>
+<LI> <A HREF="modele_de_donnees.html#2.8">Sous package "Maille 1D"</A>
+<LI> <A HREF="modele_de_donnees.html#2.9">Sous package "Maille 2D"</A>
+<LI> <A HREF="modele_de_donnees.html#2.10">Sous-package "Maille 3D"</A>
+</UL>
+<LI> <A HREF="modele_de_donnees.html#2.11">Package "Face"</A>
+<LI> <A HREF="modele_de_donnees.html#2.12">Package "Arête"</A>
+<LI> <A HREF="modele_de_donnees.html#2.13">Package "Famille"</A>
+<LI> <A HREF="modele_de_donnees.html#2.14">Package "Equivalence"</A>
+<LI> <A HREF="modele_de_donnees.html#2.15">Package "Résultat"</A>
+<li> <A HREF="modele_de_donnees.html#2.16">Package "Séquence de valeurs sur entité"</A>
+<li> <A HREF="modele_de_donnees.html#2.17">Package "Valeur sur entité"</A>
+<li> <A HREF="modele_de_donnees.html#2.18">Package "Profil"</A>
+<li> <A HREF="modele_de_donnees.html#2.19">Package "Variable scalaire numérique"</A>
+<li> <A HREF="modele_de_donnees.html#2.20">Package "Evolution temporelle"</A>
+<li> <A HREF="modele_de_donnees.html#2.21">Package "Localisation des points de Gauss par type d'élément"</A>
+</UL>
+<LI> <A HREF="modele_de_donnees.html#3.">Conventions pour les maillages non structurés  : connectivités de référence</A>
+<UL>
+<LI> <A HREF="modele_de_donnees.html#3.1">Segments</A>
+<LI> <A HREF="modele_de_donnees.html#3.2">Triangles</A>
+<LI> <A HREF="modele_de_donnees.html#3.3">Quadrangles</A>
+<LI> <A HREF="modele_de_donnees.html#3.4">Tétraèdres</A>
+<LI> <A HREF="modele_de_donnees.html#3.5">Pyramides</A>
+<LI> <A HREF="modele_de_donnees.html#3.6">Hexaèdres</A>
+<LI> <A HREF="modele_de_donnees.html#3.7">Pentaèdres</A>
+<LI> <A HREF="modele_de_donnees.html#3.8">Polygones et polyèdres quelconques</A>
+</UL>
+<LI> <A HREF="modele_de_donnees.html#4.">Conventions pour les maillages structurés</A>
+<UL>
+<LI> <A HREF="modele_de_donnees.html#4.1">Indexation d'une grille</A>
+<LI> <A HREF="modele_de_donnees.html#4.2">Numérotation des noeuds et des élements d'une grille</A>
+<LI> <A HREF="modele_de_donnees.html#4.3">Définition des coordonnées des noeuds d'une grille polaire ou cartésienne</A>
+</UL>
+<LI> <A HREF="modele_de_donnees.html#5.">Conventions et notations UML employées</A>
+<UL>
+<LI> <A HREF="modele_de_donnees.html#5.1">Classe et attribut de classe</A>
+<LI> <A HREF="modele_de_donnees.html#5.2">Association</A>
+<LI> <A HREF="modele_de_donnees.html#5.3">Agrégation</A>
+<LI> <A HREF="modele_de_donnees.html#5.4">Composition</A>
+<LI> <A HREF="modele_de_donnees.html#5.5">Héritage</A>
+<LI> <A HREF="modele_de_donnees.html#5.6">Package</A>
+</UL>
+</OL>
+</TD>
+</TR>
+</TABLE>
+
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="0.">1. Introduction</A></H1>
+
+<H3>Présentation de la démarche de modélisation</H3>
+
+<P>
+Le modèle de données MED se base sur :
+<UL>
+<LI> Un dictionnaire commun des concepts manipulés. Le dictionnaire permet de s'assurer
+     qu'il n'y a pas d'ambiguïté sur les termes utilisés.
+<LI> Un modèle de données commun 
+     bâti à partir des définitions du dictionnaire. Ce modèle définit de manière 
+     logique les structures de données échangées entre les différents codes. 
+     Ce modèle de données est défini selon une approche orientée objet et est décrit en UML 
+     (Unified Modeling Language). La section <a href="modele_de_donnees.html#5.">6</a>
+     présente les conventions et notations UML utilisées pour décrire les diagrammes de classes.
+</UL>
+</P>
+
+<H3>Présentation rapide des données modélisées</H3>
+
+<P>
+Les données modélisées sont des données destinées à être échangées entre codes de calcul au cours
+d'une étude, ces données portent sur les notions de :
+<ul>
+<li> <b>Maillage</b>,
+<li> <b>Résultat</b>, 
+<li> <B>Valeurs scalaires numériques</B> quelconques.
+</uL>
+</P>
+
+<P>
+Une <B>étude</B> correspond à un enchaînement de séquences de calculs effectué dans le cadre d'une simulation. 
+Une étude s'appuie sur un ou plusieurs <B>maillages</B>. Elle aboutit à des <B>résultats</B> sur les
+maillages utilisés en entrée.
+</P>
+
+<P>
+Le maillage fournit une représentation du domaine de calcul.
+A ce titre, un maillage contient les types d'informations suivants :
+<UL>
+<LI> <B>Les informations géométriques</B> portées par les entités du maillage : liste des <B>noeuds</B> et des <B>mailles</B>
+     et éventuellement des <b>faces</b> et des <b>arêtes</b>. 
+<LI> <B>Les informations sur l'interpolation par éléments finis</B> : le maillage doit être compatible
+avec l'interpolation choisie.
+<LI> <B>Les informations permettant la mise en oeuvre des calculs physiques</B> : des repérages pour affecter
+les caractéristiques physiques des matériaux, conditions initiales et conditions aux limites.
+</UL>
+On distingue parmi les
+maillages, les <B>maillages structurés</B> des <B>maillages non structurés</B>. 
+</P>
+
+<P>
+Un <B>résultat</B> est constitué d'un ensemble de valeurs définies sur les entités du maillage.
+Un résultat est constitué d'un ou plusieurs <B>champs</B>, les champs pouvant avoir plusieurs
+composantes (valeurs scalaires). Les champs peuvent être définis sur les :
+<ul>
+<li> <b>Noeuds</b>, 
+<li> <b>Eléments</b> (mailles, faces, arêtes)  
+<li> <b>Points de Gauss</b> des éléments. 
+</UL>
+Ils peuvent n'être définis que sur une partie du maillage. 
+</P>
+
+<P>
+Le modèle de données définit également la notion de <b>variable scalaire numérique</b>.
+Une variable scalaire numérique peut contenir une séquence de valeurs scalaires.
+</P>
+
+<H1> <A NAME="1.">2. Dictionnaire</A></H1>
+
+<UL>
+<LI> <B>Arête</B> : Une arête peut être une arête d'une maille volumique ou d'une maille surfacique. Elle est constituée par 2 ou 3 noeuds (les sommets et éventuellement un noeud milieu).
+<LI> <B>Champ</B> : Un champ est constitué d'une ou plusieurs composantes scalaires. A un champ est associé un type et les valeurs correspondant aux différentes composantes sont toutes du même type.
+<LI> <B>Composante</B> : Pour chaque composante d'un champ, et à chaque entité du maillage, peut correspondre une valeur entière ou réelle.
+<LI> <B>Connectivité</B> : La connectivité d'un maillage définit le type des connexions entre ses sommets.
+<LI> <B>Connectivité de référence</B> : Pour chaque type d'entité du maillage, la connectivité de référence définit la
+topologie d'une entité.
+<LI> <B>Connectivité descendante</B> : C'est la description des entités de maillage de dimension N par la liste ordonnée des entités géométriques (noeuds, arêtes ou faces) de dimension N-1. 
+<LI> <B>Connectivité nodale</B> : C'est la description d'une entité du maillage par la liste ordonnée des noeuds qui la composent.
+<LI> <B>Entité de référence</B> : A chaque maille, face ou arête est associée un type géométrique.
+<LI> <B>Entité du maillage</B> : Ce sont les composants géométriques du maillage : noeuds, mailles, faces et arêtes. Les faces et les arêtes ne sont que des entités intermédiaires qui permettent de définir
+les mailles en connectivité descendante.
+<LI> <B>Equivalence</B> : Une équivalence est une liste de correspondance 2 à 2 entre des entités de même dimension. 
+<LI> <B>Etude</B> : Une étude correspond à un enchaînement de séquences de calcul.
+<LI> <B>Face</B> : Face d'une maille volumique (triangle, quadrangle). 
+<LI> <B>Famille</B> : Les entités du maillage sont décrites par un certain nombre de caractéristiques (conditions limites, appartenance à des groupes). Les familles sont des classes d'équivalence par rapport
+à ces caractéristiques (deux entités du maillage appartiennent à la même famille ssi elles ont
+les mêmes caractéristiques). Une famille est décrite par des attributs et par une liste d'appartenance
+aux groupes.
+<LI> <B>Groupe</B> : Ensemble non ordonné d'entités du maillage. Une même entité peut appartenir à plusieurs groupes. 
+<LI> <B>Maillage</B> : Un maillage d'un domaine D est un ensemble E recouvrant D. Cet ensemble est constitué d'un nombre fini de mailles.
+<LI> <b>Maillage libre</b> : cf. "Maillage non structuré".
+<li> <B>Maillage non structuré </B> : Un maillage est non structuré si sa connectivité est quelconque. Un tel maillage est
+composé de triangles, de quadrangles et éventuellement de polygones quelconques en dimension 2, de tétraèdres, d'hexaèdres, de pentaèdres, de pyramides 
+et éventuellement de polyèdres quelconques en dimension 3. 
+<LI> <B>Maillage structuré</B> : Un maillage structuré est un maillage dont la construction utilise des directions
+géométriques particulières. Un tel maillage est appelé une grille. 
+En dimension 2, l'élément d'une grille est le quadrangle tandis qu'en dimension 3, une grille
+est composée d'héxaèdres. On distingue des grilles quelconques, les grilles cartésiennes et les grilles polaires.
+<LI> <B>Maille</B> : Les mailles sont les éléments de l'ensemble E. Elles sont définies par leur
+connectivité. Une maille peut être de dimension 0, 1, 2 ou 3.
+<LI> <B>Noeud</B> : Un noeud peut être un noeud isolé du maillage, un noeud sommet ou un noeud milieu
+d'une arête. Un noeud est associé à un point.
+<LI> <B>Point</B> : Entité géométrique définie par ses coordonnées dans l'espace de définition du domaine D.
+<LI> <B>Profil de champ</B> : Les champs ne peuvent être définis que sur une partie du maillage. Le
+profil d'un champ ou d'une composante d'un champ indique sur quelles entités du maillage se trouvent
+les valeurs.
+<LI> <B>Résultat</B> : Liste de champs portant sur un même maillage.
+</UL>
+ 
+
+<H1> <A NAME="2.">3. Modèle de données</A></H1>
+
+<H3> <A NAME="2.1">Types de base</A></H3>
+
+<P>
+Les types de base attribués aux attributs internes des classes du modèle 
+sont définis de la manière suivante :
+<ul>
+<li> <B>Types numériques</B> :
+<ul>
+<li> Entier.
+<li> Réel.
+</ul>
+<li> <B>Chaînes de caractères</B> :
+<ul>
+<li> Chaîne 16 : chaîne de 16 caractères.
+<li> Chaîne 32 : chaîne de 32 caractères.
+<li> Chaîne 80 : chaîne de 80 caractères.
+<li> Chaîne 200 : chaîne de 200 caractères.
+</ul>
+</ul>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/types_de_base.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.2">Vue d'ensemble</A></H3>
+
+<P>
+Nous présentons dans cette section une vue d'ensemble du modéle de données MED.
+L'ensemble des données modélisées dans MED sont rassemblées dans le package
+englobant "MED : Modélisation et Echanges de Données" qui constitue le package
+racine du modèle. 
+</P>
+<P>
+Le schéma suivant fournit une vue d'ensemble des différents packages composant
+le modèle MED. Les différentes classes du modèle
+sont réparties entre divers packages. Des relations de dépendance apparaissent
+entre deux packages du modèle quand des classes issues de ces deux packages sont associées. 
+Les packages portant le stéréotype "layer" ont un caractère uniquement descriptif
+qui permet d'illustrer le découpage logique des données du modèle et n'apparaissent
+que dans ce diagramme. Chacun des packages contient un ou plusieurs packages internes.
+Ce sont ces packages internes qui contiennent les diagrammes de classe du modèle.
+Chaque package interne sera détaillé dans la suite de la section 3. 
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/med.png" BORDER="0">
+</CENTER>
+</P>
+
+<P>
+Au sommet de la hiérarchie, le package "Etude" va regrouper l'ensemble des données échangées au cours
+d'une étude. Ces données d'étude sont définies dans les packages :
+<UL>
+<LI> "Maillage",
+<LI> "Résultat",
+<LI> "Variable scalaire numérique".
+</UL>
+On a donc une dépendance du package "Etude" vers ces trois
+packages. 
+</P>
+
+<P>
+Le package "Maillage" donne accès à la description du 
+domaine de calcul : 
+<ul>
+<li> Le package "Entités du maillage" fournit la description 
+     des entités géométriques qui sont décrites dans les packages :
+<ul>
+<li> "Noeud".
+<lI> "Maille".
+<li> "Face".
+<li> "Arête".
+</ul>
+<li> Les propriétés physiques des entités d'un maillage sont définies dans le package
+     "Famille".
+<LI> La notion de périodicité est décrite dans le package "Equivalence".
+</ul>
+</P>
+
+<P>
+Les relations de dépendance entre ces différentes catégories de packages
+sont les suivantes :
+<UL>
+<LI> En interne au package "Entités d'un maillage", 
+les mailles sont définies  directement à partir des noeuds
+(connectivité nodale) ou par l'intermédiaire des faces
+et des arêtes (connectivité descendante). On a donc des relations
+de dépendance du package "Maille" vers les packages "Noeud", "Face"
+et "Arête". En connectivité descendante, les faces sont
+décrites par des arêtes, on a donc une dépendance  du package "Face"  
+vers le package "Arête", de plus les arêtes sont décrites par des
+noeuds, on a donc une dépendance du package "Arête" vers le package "Noeud".
+
+<LI> L'application des propriétés physiques aux entités du maillage (noeuds, mailles,
+faces ou arêtes) est décrite par des familles. On a donc une relation
+de dépendance du package "Entité d'un maillage" vers le package "Famille". 
+
+<LI> Les équivalences peuvent porter sur les éléments géométriques
+du maillage (noeuds, mailles, faces ou arêtes). On a donc une relation 
+de dépendance du package "Equivalence" vers
+le package "Entités d'un maillage".
+</UL>
+</P>
+
+<P>
+Le package "Résultat" donne un "accès aux valeurs des résultats" 
+qui portent sur les "Entités d'un maillage".  
+L'accès à ces valeurs se fait par l'intermédiaire de séquences de 
+valeurs qui sont décrites dans le package "Séquences de valeurs
+sur entité". Une "Séquence de valeurs sur entité" peut se voir associer
+les paramètres suivants  :
+<ul>
+<li> Une "Etape de calcul" qui est spécifiée dans
+     le package "Evolution temporelle". Une évolution peut être temporelle
+     ou itérative. Il existe donc une dépendance du package "Séquence de valeurs sur entité" vers
+     le package "Evolution temporelle"
+<LI> L'accès éventuel à un "Profil" qui permet de savoir sur quelles entités du maillage 
+     les valeurs du champ sont présentes (par défaut sans profil, les
+     valeurs sont associées à toutes les entités du même type). 
+     Il existe donc une dépendance du package "Séquence de valeurs sur entité" vers
+     le package "Profil".
+<LI> L'accès éventuel à la "Localisation des points de Gauss par type d'élément". 
+     Cette information est utile pour les échanges de champs
+     exprimés aux points de Gauss des éléments (mailles, faces, arêtes) du maillage.
+     Le package "Localisation des points de Gauss par type d'élément" fournit
+     une description de la répartition des points de Gauss par type d'élément géométrique selon la modélisation 
+     numérique utilisée. Il existe donc une dépendance du package "Séquence de valeurs sur entité" vers
+     le package "Localisation des points de Gauss par type d'élément".
+</UL>
+Les valeurs du résultat correspondant à la "Séquence de valeurs sur entité" sont décrites dans le package 
+"Valeur sur entité" et sont associées à des entités d'un ou plusieurs maillages. On a donc une dépendance du
+package "Séquence de valeurs sur entité" vers le package "Valeur sur entité" et du package
+"Valeur sur entité" vers le package "Entités d'un maillage".
+</P>
+
+<P>
+Enfin le package "Variable scalaire numérique" fournit une description des données
+numériques scalaires qu'il est possible d'échanger. Ces données sont indépendantes
+des maillages mais peuvent se voir associer à une "Etape de calcul". On a donc une 
+dépendance du package "Variable scalaire numérique" vers le package "Evolution temporelle".
+</P>
+
+<P>
+A noter que les packages "Profil" et "Localisation des points de Gauss par élément" 
+dépendent directement du package "Etude" car les informations définies dans ces
+packages peuvent être partagées par différentes séries de résultats.
+</P>
+
+<H3> <A NAME="2.3">Package "Etude"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Une étude correspond à un enchaînement de calculs.
+Une étude peut s'appuyer sur plusieurs maillages. Elle fournit
+des résultats sur ces maillages et éventuellement des valeurs
+numériques indépendantes des maillages.
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+Le package "Etude" ne contient
+qu'une seule classe, la classe "Etude". Un objet "Etude"
+est le conteneur logique de toutes les instances des
+classes du modèle d'échanges de données MED -i.e. il 
+contient :
+<ul>
+<li> Un ou plusieurs objets maillages.
+<li> Un ou plusieurs objets résultats.
+<li> Zéro ou plusieurs objets variables scalaires numériques.
+<LI> Zéro ou plusieurs objets profils.
+<LI> Zéro ou plusieurs objets éléments de référence aux points de Gauss.
+</ul>
+</P>
+
+<P>
+La classe "Etude" contient également des attributs spécifiques
+qui permettent de l'identifier (nom, date de
+dernière modification, auteur). Tous ces attributs 
+sont des chaînes de caractères.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/etude.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.4">Package "Maillage"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Un maillage doit contenir les informations utiles
+aux calculs d'une étude : informations géométriques,
+informations physiques :
+<UL>
+<LI> Les listes de mailles et de noeuds fournissent la description géométrique
+du maillage. Cette description géométrique peut être complétée
+par les listes de faces et d'aretes. Les faces et les arêtes constituent
+des entités intermédiaires qui permettent de définir les mailles 
+en connectivité descendante.
+
+<LI> Les familles portent les propriétés physiques du
+maillage (conditions aux limites, conditions initiales, appartenance 
+à des groupes, ...).  
+
+<LI> D'autre part pour les maillages périodiques ou dans le cas des domaines maillés
+contenant des fissures, on utilise la notion d'équivalence qui permet de mettre
+en correspondance deux à deux des entités géométriques de même dimension (par exemple
+des segments ou des triangles).
+</UL>
+</P>
+
+<P>
+On distingue dans MED, deux catégories de maillages :
+<ol>
+<li> Les maillages non structurés,
+<li> Les maillages structurés (grille cartésienne, grille polaire et standard).
+</ol>
+</P>
+
+<P>
+Un maillage structuré est uniquement défini par ses
+noeuds. La connectivité entre les noeuds est
+de type (i,j,k) en 3D, (i,j) en 2D et (i) en 1D.
+Pour un axe donné (i, j ou k), on doit fournir un nombre 
+de points qui permet spécifier un découpage régulier
+de l'axe. 
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe "Maillage" est la classe abstraite qui
+constitue la racine du package "Maillage".
+La classe Maillage comprend les attributs suivants :
+<ul>
+<li> <i>nom</i> : chaîne de 32 caractères qui définit le nom du maillage. Il s'agit du nom spécifié par 
+     l'utilisateur.
+<li> <i>nom universel</i> : chaîne de 200 caractères. Le nom universel est
+     unique pour chaque maillage. 
+<li> <i>type</i> : attribut qui spécifie le type du maillage (structuré ou non structuré). Cet
+     attribut est de type "med_maillage" qui est un type énuméré contenant les 
+     valeurs MED_NON_STRUCTURE et MED_STRUCTURE.
+<li> <i>description</i> : chaîne de 200 caractères qui peut être fournie
+     par l'utilisateur en complément de l'attribut "nom".
+<li> <i>dimension</i> : Entier qui spécifie la dimension du maillage (1,2 ou 3).
+<li> <i>dimension espace</i> : Entier qui indique la dimension de l'espace de calcul qui 
+     peut être supérieure ou égale à celle du maillage (on peut avoir un maillage de 
+     dimension 2 dans un espace de dimension 3). 
+</ul>
+</P>
+
+<P>
+Un objet maillage contient également :
+<ul>
+<LI> Un ou plusieurs objets noeuds.
+<LI> Un ou plusieurs objets mailles.
+<LI> Zéro ou plusieurs objets faces. 
+<LI> Zéro ou plusieurs objets arêtes.
+<li> Un ou plusieurs objets familles.
+<lI> Zéro ou plusieurs objets équivalences.
+</uL>
+</P>
+
+<P>
+La classe "Maillage" est spécialisée (par héritage) en deux classes :
+<ol>
+<li> "Maillage non structuré",
+<li> "Maillage structuré".
+</OL>
+La classe "Maillage structuré" se dérive elle-même en deux nouvelles classes
+<ol>
+<li> "Grille cartésienne", 
+<li> "Grille polaire". 
+</ol>
+</P>
+
+<P>
+La classe "Maillage non structuré" comporte l'attribut :
+<ul>
+<li> <i>type</i> : attribut de type "med_maillage" dont la valeur est fixée à MED_NON_STRUCTURE.
+<li> <i>nombre de noeuds isolés</i> : Entier.
+<li> <i>nombre de noeuds maximum dans une maille</i> : Entier.
+<li> <i>nombre de noeuds sommet</i> : Entier.
+</ul>
+</P>
+
+<P>
+La classe "Maillage structuré" contient les attributs :
+<ul>
+<li> <i>type</i> : attribut de type "med_maillage" dont la valeur est fixée à MED_STRUCTURE.
+<li> <i>type_grille</i> : attribut de type "med_type_grille" qui spécifie le type
+     de la grille correspondant au maillage. Dans cette classe la valeur de cet attribut
+     est fixée à "MED_GRILLE_STANDARD".
+</ul>
+</P>
+
+<P>
+La classe "Grille cartésienne" contient l'attribut :
+<ul>
+<li> <i>type_grille</i> : attribut de type "med_type_grille" qui spécifie le type
+     de la grille correspondant au maillage. Dans cette classe la valeur de cet attribut
+     est fixée à "MED_GRILLE_CARTESIENNE".
+</ul>
+</P>
+
+<P>
+La classe "Grille polaire" contient l'attribut :
+<ul>
+<li> <i>type_grille</i> : attribut de type "med_type_grille" qui spécifie le type
+     de la grille correspondant au maillage. Dans cette classe la valeur de cet attribut
+     est fixée à "MED_GRILLE_POLAIRE".
+</ul>
+</P>
+
+<P>
+Un objet maillage structuré se voit associer de un à trois objets 
+axe selon sa dimension. La classe "Axe" contient l'attribut :
+<ul>
+<li> <i>nombre de points</i> : Entier qui spécifie le nombre
+     de points définis sur l'axe.
+</ul>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/maillage.png" BORDER="0">
+</CENTER>
+</P>
+
+
+<H3> <A NAME="2.5">Package "Noeud"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Un noeud peut être le sommet d'une ou plusieurs arêtes, le milieu d'une arête ou un noeud isolé
+qui n'apparaît dans aucune connectivité.
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe racine du package "Noeud" est la classe "Noeud" qui contient 
+les attributs suivants :
+<ul>
+<lI> <i>nom</i> : chaîne de 16 caractères.
+<li> <i>numéro</i> : Entier.
+</ul>
+Ces deux attributs internes permettent d'identifier le noeud.
+</P>
+<P>
+Un noeud est associé à un point qui indique sa localisation spatiale.
+On a donc une association entre la classe "Noeud" et la classe abstraite
+"Point" qui se spécialise en fonction de la dimension de l'espace : 
+le nombre de coordonnées d'un point dépend de la dimension
+de l'espace (1,2 ou 3). Les valeurs des coordonnées sont placées
+en attributs internes des classes "Point 1D", "Point 2D" et "Point 3D". 
+</P>
+<P>
+Les coordonnées sont exprimées selon un repère géométrique particulier (cartésien, cylindrique
+ou sphérique). La classe "Point" est donc associée à la classe "Repère". La classe "Repère"
+possède les attributs internes :
+<ul>
+<lI> <i>type</i> : cet attribut de type "med_repere" précise la nature du repère (cartésien : MED_CARTESIEN, 
+     cylindrique : MED_CYLINDRIQUE ou sphérique : MED_SPHERIQUE).
+<LI> <i>nombre de coordonnées</i> : cet attribut entier précise le nombre de coordonnées par point. Ce nombre
+     est égal à celui de la dimension de l'espace du domaine maillé.
+</ul> 
+</P>
+
+<P>
+Les coordonnées associées au repère sont décrites dans la classe "Coordonnées" 
+dont les attributs internes sont :
+<ul>
+<li> <i>nom</i> : chaîne comportant au plus 16 caractères, exemples : "x", "y","z","r","theta",...
+<li> <i>unité</i> : chaîne comportant au plus 16 caractères, exemples : "cm","m",...
+</ul>
+</P>
+
+<P>
+Les conditions limites ou initiales associées à un noeud
+sont placées dans une unique famille. Un noeud se
+retrouve donc associé à une unique famille.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/noeud.png" BORDER="0">
+</CENTER>
+</P>
+
+<H4>Cas spécifique des maillages structurés</H4>
+
+<P>
+Un maillage structuré est uniquement défini par ses
+noeuds. La connectivité entre les noeuds est
+de type (i,j,k) en 3D, (i,j) en 2D et (i) en 1D.
+Les conventions d'indexation, de numérotation des noeuds ainsi 
+que le mode de définition des coordonnées d'une grille sont définies
+dans la section <a href="modele_de_donnees.html#4.">5</a>.
+</P>
+
+<H3> <A NAME="2.6">Package "Maille"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+On trouve des mailles de dimension 0,1,2 ou 3. Une maille est
+décrite soit par connectivité nodale, soit par connectivité 
+descendante :
+<ul>
+<LI> La connectivité nodale correspond à une liste ordonnée de noeuds.
+<LI> La connectivité descendante correspond à une liste ordonnée de noeuds, d'arêtes
+     ou de faces selon la dimension de la maille considérée.
+</UL>
+Au même titre que pour les noeuds, les conditions limites ou initiales associées à une maille
+sont placées dans une unique famille.
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe racine du package "Maille" est la classe abstraite "Maille" 
+qui contient les attributs internes suivants :
+<ul>
+<li> <i>nom</i> : Chaîne 16.
+<li> <i>numéro</i> : Entier.
+</ul>
+Ces deux attributs permettent d'identifier la maille.
+</P>
+
+<P>
+Une association de la classe "Maille" vers la classe "Famille" 
+permet d'accéder aux propriéts physiques de la maille.
+</P>
+
+<P>
+La classe "Maille" est spécialisée (par héritage) en fonction de
+sa dimension, on a donc les classes "Maille 0D", "Maille 1D",
+"Maille 2D" et "Maille 3D". Chaque catégorie de maille est décrite
+dans un sous package spécifique.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/maille.png" BORDER="0">
+</CENTER>
+</P>
+
+<H4>Cas spécifique des maillages structurés</H4>
+
+<P>
+Un maillage structuré est uniquement défini par ses
+noeuds. La définition de la connectivité des mailles 
+d'un maillage structuré est
+implicite : cf la section <a href="modele_de_donnees.html#4.">5</a>.
+</P>
+
+<H3> <A NAME="2.7">Sous package "Maille 0D"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Une maille de dimension 0 est réduite à un noeud.
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe racine du package "Maille 0D" est la classe
+abstraite "Maille 0D". La connectivité d'une "Maille 0D"
+se réduit à un seul objet "Noeud".
+La classe "Maille 0D" se spécialise
+en classe "MED_MAILLE_POINT1".
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/maille_0D.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.8">Sous package "Maille 1D"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+En connectivité descendante ou nodale, une maille de dimension 1 est décrite
+par 2 sommets et éventuellement un noeud milieu. 
+</P>
+<P>
+Une "Maille 1D" est orientée. L'ordre dans lequel sont donnés les noeuds 
+dans les deux types de connectivité définit une orientation implicite de la maille.
+Ces orientations sont fournies pour tous les types géométriques dans la section
+<A HREF="modele_de_donnees.html#3.">4</A>.
+</P>
+
+<P>
+Les deux types géométrique de type "Maille 1D" sont :
+<OL>
+<LI> Les segments à 2 noeuds.
+<LI> Les segments à 3 noeuds. 
+</OL>
+
+<H4>Diagramme de classe</H4>
+
+<p>
+La classe racine du package "Maille 1D" est la 
+classe abstraite "Maille 1D". La connectivité 
+d'un objet "Maille 1D" est décrite par deux
+ou trois objets "Noeud". 
+</p>
+
+<P>
+La classe "Maille 1D", se spécialise en fonction 
+des deux types géométriques pré-cités en deux sous-classes : 
+MED_MAILLE_SEG2 (segment à 2 noeuds) et MED_MAILLE_SEG3 (segment à 3 noeuds).
+</P>
+
+<CENTER>
+<IMG SRC="../png/maille_1D.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.9">Sous package "Maille 2D"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Les mailles de dimension 2 sont orientées.
+En connectivité descendante, les mailles de dimension 2
+sont décrites par une liste ordonnée d'arêtes. Celles-ci
+sont précédées d'un signe qui indique l'orientation. En
+connectivité nodale, la liste des noeuds définit le
+sens de parcours. Ces orientations sont fournies pour tous les types géométriques dans la section
+<A HREF="modele_de_donnees.html#3.">4</A>.
+</P>
+
+<P>
+Les cinq types géométriques possibles sont :
+<OL>
+<LI> Les triangles à 3 noeuds.
+<LI> Les triangles à 6 noeuds.
+<LI> Les quadrangles à 4 noeuds.
+<LI> Les quadrangles à 8 noeuds. 
+<li> Les polygones quelconques.
+</OL>
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe racine de ce package est la classe abstraite
+"Maille 2D". Selon le mode de description de la connectivité, 
+on accède à :
+<ul>
+<li> Mode nodal : au moins 3 noeuds.
+<li> Mode descendant : au moins 3 arêtes.
+</ul>
+La classe "Maille 2D" est spécialisée par héritage 
+selon les différents types géométriques possibles :
+<ul>
+<LI> Les triangles à 3 noeuds : classe "MED_MAILLE_TRIA3".
+<LI> Les triangles à 6 noeuds : classe "MED_MAILLE_TRIA6".
+<LI> Les quadrangles à 4 noeuds : classe "MED_MAILLE_QUAD4".
+<LI> Les quadrangles à 8 noeuds : classe "MED_MAILLE_QUAD8".
+<LI> Les polygones quelconques :  classe "MED_MAILLE_POLYGONE".
+</UL>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/maille_2D.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.10">Sous package "Maille 3D"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+En connectivité descendante, les mailles de
+dimension 3 sont décrites par une liste
+ordonnée de faces, les faces étant elles-mêmes
+orientées. En connectivité nodale, les mailles
+de dimension 3 sont décrites
+par une liste ordonnée des noeuds qui les composent.
+Ces orientations sont fournies pour tous les types géométriques dans la section
+<A HREF="modele_de_donnees.html#3.">4</A>.
+</P>
+
+<P>
+Les 9 types géométriques possibles sont :
+<OL>
+<LI> Les tétraèdres à 4 noeuds.
+<LI> Les tétraèdres à 10 noeuds.
+<LI> Les pyramides à 5 noeuds.
+<LI> Les pyramides à 13 noeuds.
+<LI> Les hexaèdres à 8 noeuds.
+<LI> Les héxaèdres à 20 noeuds.
+<LI> Les pentaèdres à 6 noeuds.
+<LI> Les pentaèdres à 15 noeuds.
+<LI> Les polyèdres quelconques.
+</OL>
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe racine de ce package est la classe abstraite
+"Maille 3D". Selon le mode de description de la connectivité, 
+on accède à :
+<ul>
+<li> Mode nodal : au moins quatre noeuds.
+<li> Mode descendant : au moins six faces.
+</ul>
+La classe "Maille 3D" est spécialisée par héritage 
+selon les différents types géométriques possibles :
+<ul>
+<LI> Les tétraèdres à 4 noeuds : MED_MAILLE_TETRA4.
+<LI> Les tétraèdres à 10 noeuds : MED_MAILLE_TETRA10.
+<LI> Les pyramides à 5 noeuds : MED_MAILLE_PYRA5.
+<LI> Les pyramides à 13 noeuds : MED_MAILLE_PYRA13.
+<LI> Les hexaèdres à 8 noeuds : MED_MAILLE_HEXA8.
+<LI> Les héxaèdres à 20 noeuds : MED_MAILLE_HEXA20.
+<LI> Les pentaèdres à 6 noeuds : MED_MAILLE_PENTA6.
+<LI> Les pentaèdres à 15 noeuds : MED_MAILLE_PENTA15.
+<LI> Les polyèdres quelconques : MED_MAILLE_POLYEDRE.
+</UL>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/maille_3D.png" BORDER="0" >
+</CENTER>
+</P>
+
+<H3><A NAME="2.11">Package "Face"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Une face est une entité intermédiaire qui
+apparaît dans la connectivité descendante d'une maille 
+3D. Une face peut être triangulaire ou quadrangulaire. 
+</P>
+
+<P>
+De même que les mailles de dimension 2, les faces sont orientées. Elles
+sont décrites par leur connectivité descendante (liste ordonnée d'arêtes
+orientées).
+</P>
+
+<P>
+Les 4 types possibles sont :
+<OL>
+<LI> Les triangles à 3 noeuds.
+<LI> Les triangles à 6 noeuds.
+<LI> Les quadrangles à 4 noeuds.
+<LI> Les quadrangles à 8 noeuds. 
+<LI> Les polygones quelconques.
+</OL>
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe racine de ce package est la classe abstraite
+"Face" qui contient les attributs internes suivants :
+<ul>
+<li> <i>nom</i> : Chaîne 16.
+<li> <i>numéro</i> : Entier.
+</ul>
+Ces deux attributs permettent d'identifier la face.
+</P>
+
+<P>
+La connectivité d'une face étant forcément 
+décrite selon le mode de connectivité descendante, on accède en 
+fonction de la géométrie de la face à au moins 3 arêtes.
+</P>
+
+<P>
+La classe "Face" est spécialisée par héritage 
+selon les différents types géométriques possibles :
+<ul>
+<LI> Les triangles à 3 noeuds : classe "MED_FACE_TRIA3".
+<LI> Les triangles à 6 noeuds : classe "MED_FACE_TRIA6".
+<LI> Les quadrangles à 4 noeuds : classe "MED_FACE_QUAD4".
+<LI> Les quadrangles à 8 noeuds : classe "MED_FACE_QUAD8".
+<LI> Les polygones quelconques :  classe "MED_FACE_POLYGONE".
+</UL>
+</P>
+
+<P>
+De même que pour les noeuds et les mailles, les propriétés
+physiques d'une face sont portées par une unique famille. 
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/face.png" BORDER="0" >
+</CENTER>
+</P>
+
+
+<H4>Cas spécifique des maillages structurés</H4>
+
+<P>
+Un maillage structuré est uniquement défini par ses
+noeuds. 
+La définition de la connectivité des faces d'un maillage structuré est
+implicite (cf. la section <a href="modele_de_donnees.html#4.">5</a>).
+</P>
+
+<H3> <A NAME="2.12">Package "Arête"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Une arête apparaît dans la connectivité descendante d'une maille surfacique
+ou d'une face. Elle est définie par un segment. 
+</P>
+
+<P>
+De même que les mailles de dimension 1, les arêtes sont orientées.
+</P>
+
+<P>
+Les 2 types géométriques possibles sont :
+<UL>
+<LI> Les segments à deux noeuds.
+<LI> Les segments à trois noeuds.
+</UL>
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<p>
+La classe racine du package est la 
+classe abstraite "Arête" qui contient les attributs internes suivants :
+<ul>
+<li> <i>nom</i> : Chaîne 16.
+<li> <i>numéro</i> : Entier.
+</ul>
+Ces deux attributs permettent d'identifier une arête.
+</P>
+
+<P>
+La connectivité 
+d'un objet "Arête" est décrite par deux
+ou trois objets "Noeud". 
+</p>
+
+<P>
+La classe "Arête", se spécialise en fonction 
+des deux types géométriques pré-cités en deux sous-classes : 
+<ul>
+<lI> Classe "MED_ARETE_SEG2" : segment à 2 noeuds
+<LI> Classe "MED_ARETE_SEG3" : segment à 3 noeuds.
+</UL>
+</P>
+
+<P>
+De même que pour les noeuds, les mailles et les faces, les propriétés
+physiques d'une face sont portées par une unique famille. 
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/arete.png" BORDER="0" >
+</CENTER>
+</P>
+
+<H4>Cas spécifique des maillages structurés</H4>
+
+<P>
+Un maillage structuré est uniquement défini par ses
+noeuds. 
+La définition de la connectivité des arêtes d'un maillage structuré est
+implicite (cf. la section <a href="modele_de_donnees.html#4.">5</a>).
+</P>
+
+<H3> <A NAME="2.13">Package "Famille"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Les familles constituent
+une partition de l'ensemble des entités du maillage : chaque
+entité du maillage (noeud, maille, face ou arête) appartient
+à une seule famille. Chaque famille repère des zones à particulariser
+pour le calcul : propriétés physiques, conditions aux limites, extraction
+des résultats, etc.
+</P>
+
+<P>
+Un objet famille est identifié par son nom et son numéro.
+Une famille est décrite par un ensemble de paramètres (attributs)
+et par une liste de groupes auxquels les entités
+de la famille appartiennent. 
+</P>
+
+<P>
+Une famille donnée ne peut porter que sur un seul type d'entité, une famille
+est donc soit (exclusif) :
+<ul>
+<li> Une famille de noeuds,
+<li> Une famille d'éléments (mailles/faces/arêtes).
+</ul>
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe racine du package "Famille" est la classe "Famille" qui 
+comporte les attributs internes :
+<ul>
+<li> <i>nom</i> : Chaîne de 32 caractères.
+<LI> <i>numéro</i> : Entier.
+</ul>
+Ces 2 attributs permettent d'identifier une famille.
+<P>
+
+<P>
+Le paramètre d'une famille est défini dans la classe
+"Attribut". Cette classe possède les attributs internes 
+suivants :
+<ul>
+<li> <i>identificateur</i> : Entier.
+<lI> <i>valeur</i> : Entier.
+<lI> <i>description</i> : Chaîne de 200 caractères.
+</ul>
+</P>
+
+<P>
+Un groupe est défini dans la classe "Groupe" qui possède
+un seul attribut <i>nom</i> de type "Chaîne 80" et qui correspond au nom du
+groupe.  
+</P>
+
+<P>
+Un objet "Famille" peut contenir une référence à :
+<ul>
+<li> Zéro ou plusieurs objets attribut.
+<li> Zéro ou plusieurs objets groupe.
+</ul>
+A noter qu'un objet groupe ou attribut
+peut être référencé par plusieurs familles. 
+</P>
+
+<P>
+Une famille donnée ne pouvant porter les propriétés physiques que
+d'un seul type entité, on a donc une association exclusive de type 
+"XOR" entre la classe "Famille" et
+<UL>
+<LI> La classe "Noeud" d'une part.
+<LI> Les classes "Maille", "Face" et "Arêtes" d'autre part.
+</UL>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/famille.png" BORDER="0" >
+</CENTER>
+</P>
+
+<H3> <A NAME="2.14">Package "Equivalence"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+La notion d'équivalence permet de gérer des listes de correspondances
+mettant en relation deux entités de même type (deux noeuds, deux mailles, deux arêtes
+ou deux faces).
+</P>
+
+<p>Une équivalence est identifiée par son nom et possède également une description.
+</p>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe "Equivalence" possède les attributs internes suivants :
+<ul>
+<li> <i>nom</i> : Chaîne 32.
+<LI> <i>description</i> : Chaîne 200.
+</ul>
+Le nom permet d'identifier un objet équivalence. 
+</P>
+
+<P>
+Un objet "Equivalence" possède de un à plusieurs
+objets instances de la classe "Correspondance".
+</P>
+
+<P>
+La classe "Correspondance" permet d'associer des entités 
+du maillage du même type, on a donc une association exclusive de type 
+"XOR" entre la classe "Correspondance" et les classes :
+<ul>
+<li> "Noeud".
+<li> "Face".
+<li> "Arête".
+<lI> "Maille 0D".
+<lI> "Maille 1D".
+<lI> "Maille 2D".
+</ul>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/equivalence.png" BORDER="0" >
+</CENTER>
+</P>
+
+<H3> <A NAME="2.15">Package Résultat</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Un résultat est constitué d'un ensemble de champs, chaque champ
+pouvant lui-même être constitué de plusieurs composantes. 
+Un champ est identifié par son nom et le type de ses composantes
+(entier ou réel).
+Les composantes correspondent à des valeurs scalaires (Exemple :
+un résultat peut être composé d'un champ PRESSION à 1 composante et d'un champ
+VITESSE à 3 composantes).
+</P>
+
+<P>
+Les valeurs du champ sont réparties entre différentes séquences de valeurs. 
+Ces valeurs portent sur les entités d'un ou plusieurs maillages.
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe "Résultat" est la classe racine du package "Résultat". 
+Un objet instance de la classe "Résultat" peut contenir de un
+à plusieurs objets instances de la classe "Champ".
+</P>
+
+<P>
+La classe "Champ" contient les attributs internes :
+<ul>
+<li> <i>nom</i> : Chaîne 32.
+<li> <i>type</i> : attribut de type "med_type_champ" qui est un type énuméré qui spécifie
+     le type des valeurs du champ : MED_INT32, MED_INT64 et MED_FLOAT64.
+</ul>
+Un objet "Champ" contient de :
+<ul>
+<LI> Un à plusieurs objets instances de la classe
+"Composante".
+<LI> Un ou plusieurs objets instances de la classe
+"Séquence de valeurs sur entité".
+</uL> 
+L'attribut "nom" permet d'identifier un objet champ. 
+</P>
+
+<P>
+La classe "Composante" comporte les attributs internes suivants :
+<UL>
+<LI> <i>nom</i> : Chaîne 16.
+<LI> <i>unité</i> : Chaîne 16.
+</UL>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/resultat.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.16">Package "Séquence de valeurs sur entité"</A></H3>
+
+
+<H4>Description</H4>
+
+<P>
+L'accès aux valeurs d'un champ  se fait par l'intermédiaire de séquences de 
+valeurs qui peuvent porter sur les entités d'un ou plusieurs maillages.
+</P>
+
+<P>
+Chaque séquence de valeurs peut se voir associer :
+<ul>
+<li> Une étape de calcul, il s'agit d'une date (pas de temps) et/ou d'une étape itérative (numéro d'ordre).
+<LI> L'accès à un ou plusieurs profils qui permet(tent) de savoir sur quelles entités du maillage 
+     les valeurs sont présentes (par défaut sans profil, les
+     valeurs sont associées à toutes entités du même type). 
+     Les composantes n'ont pas forcément de valeur sur toutes les entités 
+     du même type (noeuds, mailles, faces, arêtes) d'un maillage. Le profil permet de savoir où les valeurs sont présentes. 
+<LI> Un accès éventuel à la localisation des points de Gauss sur des éléments de référence. 
+     Cette information est utile pour les échanges de champs
+     exprimés aux points de Gauss des éléments (mailles, faces, arêtes) du maillage.
+</ul>
+
+
+<H4>Diagramme de classe</H4>
+
+<P>
+L'unique classe du package est la classe
+"Séquence de valeurs sur entité". Un objet instance de cette classe
+possède de :
+<ul>
+<LI> Zéro ou un objet pas de temps.
+<LI> Zéro ou un objet numéro d'ordre.
+<LI> Zéro à plusieurs références vers des objets profil. 
+<LI> Zéro à plusieurs références vers des objets éléments de référence aux points de Gauss. 
+<LI> Un à plusieurs objets valeur sur entité.
+</ul> 
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/sequence_de_calcul.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.17">Package "Valeur sur entité"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+On peut associer une valeur scalaire par composante du champ à :
+<ul>
+<li> Une entité d'un maillage, -i.e. soit à :
+<ul>
+<li> Un noeud.
+<LI> Un élément (maille, face ou arête).
+</UL>
+<LI> Aux points de Gauss d'un élément d'un maillage.
+</ul>
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe  abstraite "Valeur sur entité" est la classe
+racine du package. Cette classe par héritage se spécialise selon 
+le type d'entité sur lequel portent les valeurs des composantes 
+du champ. Les classes dérivées sont les suivantes :
+<ul>
+<li> "Valeur au noeud".
+<li> "Valeur sur élément".
+</Ul> 
+</P>
+
+<P>
+La classe "Valeur au noeud" permet d'associer une valeur scalaire par
+composante du champ à un noeud du maillage. Un objet "Valeur au noeud"
+contient donc de un à plusieurs objets "Valeur par composante" et
+porte une référence vers un objet "Noeud".
+</P>
+
+<P>
+La classe "Valeur sur élément" permet d'associer une valeur scalaire par
+composante du champ  :
+<ul>
+<li> Soit directement à un élément d'un maillage. Dans ce cas, l'objet 
+     contient de un à plusieurs objets "Valeur par composante" (1 objet par composante).
+<li> Soit aux points de Gauss d'un élément d'un maillage. Dans ce cas, l'objet 
+     contient de un à plusieurs objets "Valeur au point de Gauss" 
+     (un objet par point de Gauss). Un objet "Valeur au point de Gauss"
+     contient lui-même de un à plusieurs objets "Valeur par composante".
+</ul>
+De plus un objet "Valeur sur élément" porte une référence
+vers un objet élément d'un maillage ("Maille", "Face" ou "Arête").   
+</P>
+
+<P>
+La classe "Valeur par composante" comporte un attribut <i>valeur</i>
+de type "med_type_champ" qui correspond à une valeur numérique entière ou réelle.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/valeur_sur_entite.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.18">Package "Profil"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Un profil désigne une liste d'entités d'un maillage (noeuds, mailles, faces ou arêtes).
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe "profil" est classe racine de ce package. Cette classe
+comporte un attribut interne <i>nom</i> de type "Chaîne 32" qui 
+permet d'identifier un objet profil.
+</P>
+
+<P>
+La classe "Profil" permet de référencer des entités 
+du maillage d'un type géométrique donné. On a donc une composition exclusive de type
+"XOR"  entre la classe "Profil" et les classes 
+définissant les différents types d'entité d'un maillage :
+<UL>
+<LI> "Référence à un noeud". Un objet intance de classe constitue
+     une référence à un objet noeud.
+<LI> "Référence à une maille". Un objet intance de classe constitue
+     une référence à un objet maille.
+<LI> "Référence à une face". Un objet intance de classe constitue
+     une référence à un objet face.
+<LI> "Référence à une arête". Un objet intance de classe constitue
+     une référence à un objet arête.
+</UL>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/profil.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.19">Package "Variable scalaire numérique"</A></H3>
+
+<H4>Description</H4>
+
+<P>
+Une variable scalaire numérique correspond à une variable entière ou
+réelle non directement liée au domaine de calcul et donc indépendante 
+de la notion de maillage.
+</P>
+
+<P>  
+Les valeurs numériques stockées dans ce type de variable 
+peuvent être associées à une étape de calcul identifiée
+par un pas de temps et/ou un numéro d'ordre.
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+La classe "Variable scalaire numérique" est la classe 
+racine de ce package. Cette classe a les attributs
+internes suivants :
+<ul>
+<li> <i>nom</i> : Chaîne 32
+<li> <i>type</i> : attribut de type "med_type_champ" qui précise le type numérique
+     (MED_INT32, MED_INT64 ou MED_FLOAT64).
+<li> <i>description</i> : Chaîne 200. 
+</ul>
+Un objet instance de la classe variable scalaire numérique possède
+de un à plusieurs objets valeur scalaire.
+</P>
+
+<P>
+La classe "Valeur scalaire" contient un attribut interne <i>valeur</i> 
+de type "med_type_champ". Chaque objet valeur scalaire peut être associé
+à une étape de calcul identifiée par un objet pas de temps et/ou un objet
+numéro d'ordre.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/variable_scalaire_numerique.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.20">Package "Evolution temporelle"</A></H3>
+
+
+<H4>Description</H4>
+
+<P>
+Une étude correspond à un enchaînement de séquences de calcul.
+Le package "Evolution temporelle" fournit les éléments 
+nécessaires à l'identification d'une étape de calcul :
+<ul>
+<li> Par date avec un pas de temps.
+<li> Par itération avec un numéro d'ordre.
+</ul>
+</P>
+
+<P>
+Les pas de temps et numéros d'ordre sont utilisés pour identifier
+des étapes de calcul au sein des champs de résultats et les variables scalaires.
+</P>
+
+<H4>Diagramme de classe</H4>
+
+<P>
+Le package "Evolution temporelle" contient les classes
+"Pas de temps" et "Numéro d'ordre".
+</P>
+
+<P>
+La classe "Pas de temps" contient les attributs internes :
+<ul>
+<li> <i>date</i> : Réel. Cet attribut définit la date correspondant à la séquence de calcul.
+<li> <i>numéro</i> : Entier. Cet attribut constitue le numéro d'ordre.
+<LI> <i>unité</i> : Chaîne 16. Cet attribut spécifie l'unité de l'attribut "date".
+</ul>
+</P>
+
+<P>
+La classe "Numéro d'ordre" contient un unique attribut <i>numéro</i> qui 
+correspond à un numéro d'itération.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/evolution_temporelle.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="2.21">Package "Localisation des points de Gauss par type d'élément"</A></H3>
+
+
+<H4>Description</H4>
+
+<P>
+Il est possible dans MED d'échanger des champs exprimés sur les points de Gauss
+des éléments. Ces points sont répartis au sein des éléments en des lieux différents
+selon les modélisations numériques utilisées. Pour chaque type de modélisation, il
+est possible de spécifier cette localisation sur des éléments de référence.
+</P>
+
+<P>
+On distingue différentes familles de points de Gauss en fonction du
+nombre de points d'intégration. Chaque point d'intégration 
+est localisé au sein d'un élément de référence par ses coordonnées et se voit associer
+un poids.
+</P>
+
+<P>
+La localisation des points de Gauss pour un élément de référence nécessite donc
+de connaître :
+<ul>
+<lI> Le type géométrique de l'élément : triangle à 3 noeuds, triangle à 6 noeuds, ... 
+<li> Les coordonnées des noeuds de l'élement.
+<LI> Les coordonnées et le poids de chaque point de Gauss. 
+</UL>
+</P>
+
+<H4>Diagramme de classe</H4>
+
+
+<P>
+La classe "Elément de référence aux points de Gauss" constitue 
+la classe racine du package "Localisation des points de Gauss par type d'élément".
+Cette classe contient les attributs suivants :
+<ul>
+<li> <i>nom</I> : de type Chaîne 32 qui permet d'identifier un objet instance de cette classe.  
+<li> <i>type</i> : de type "med_géométrie_élément" (type énuméré qui liste tous les types géométriques d'éléments pré-définis, 
+ MED_SEG2 : segment à deux noeuds, MED_SEG3 : segment à trois noeuds, ...).
+<lI> <i>nombre de points de Gauss </i> : Entier.
+</ul>
+</P>
+
+<P>
+Pour chaque élément de référence, il est possible :
+<ul>
+<lI> D'accéder aux noeuds de l'élément. Un objet "Elément de référence aux points de Gauss"
+     va donc contenir de un à plusieurs objets noeud. 
+<li> D'accéder aux points de Gauss de l'élément. Un objet "Elément de référence aux points de Gauss"
+     va donc contenir de un à plusieurs objets "Point de Gauss". 
+</UL>
+</P>
+
+<P>
+La classe "Point de Gauss" contient un attribut interne <i>poids</i>
+de type Réel. Un objet "Point de Gauss" contient un objet noeud
+qui portent les coordonnées du point de Gauss.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/points_de_gauss_par_element.png" BORDER="0">
+</CENTER>
+</P>
+
+<H1> <A NAME="3.">4. Conventions les maillages non structurés  : Connectivités de référence</A></H1>
+
+<P>
+Cette section décrit les connectivités de référence. Pour chaque type
+de maille, la connectivité de référence permet de reconstituer les
+arêtes et les faces des mailles (on donne la composition en noeuds
+des arêtes et la composition en arêtes des faces).
+</P>
+
+<H3> <A NAME="3.1">Les segments</A></H3>
+
+<UL>
+<LI> Segments à 2 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+</TR>
+</TABLE>
+</P>
+<LI> Segments à 3 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+<TH> Milieu </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+</TR>
+</TABLE>
+</P>
+</UL>
+
+
+<CENTER>
+<IMG SRC="../gif/segments.gif" BORDER="0">
+</CENTER>
+
+
+<H3> <A NAME="3.2">Les triangles</A></H3>
+
+<UL>
+<LI> Les triangles à 3 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N1 </TD>
+</TR>
+</TABLE>
+</P>
+<LI> Les triangles à 6 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+<TH> Milieu </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+<TD> N4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N1 </TD>
+<TD> N6 </TD>
+</TR>
+</TABLE>
+</P>
+</UL>
+
+<CENTER>
+<IMG SRC="../gif/triangles.gif" BORDER="0">
+</CENTER>
+
+<H3> <A NAME="3.3">Les quadrangles</A></H3>
+
+
+<UL>
+<LI> Les quadrangles à 4 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N4 </TD>
+<TD> N1 </TD>
+</TR>
+</TABLE>
+</P>
+<LI> Les quadrangles à 8 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+<TH> Milieu </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+<TD> N6 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N4 </TD>
+<TD> N7 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N4 </TD>
+<TD> N1 </TD>
+<TD> N8 </TD>
+</TR>
+</TABLE>
+</P>
+</UL>
+
+
+<CENTER>
+<IMG SRC="../gif/quadrangles.gif" BORDER="0">
+</CENTER>
+
+<H3> <A NAME="3.4">Les tétraèdres</A></H3>
+
+
+<UL>
+<LI> Les tétraêdres à 4 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N1 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N1 </TD>
+<TD> N4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A5 </TD>
+<TD> N2 </TD>
+<TD> N4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A6 </TD>
+<TD> N3 </TD>
+<TD> N4 </TD>
+</TR>
+</TABLE>
+</P>
+
+
+<LI> Les tétraèdres à 10 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+<TH> Milieu </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+<TD> N6 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N1 </TD>
+<TD> N7 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N1 </TD>
+<TD> N4 </TD>
+<TD> N8 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A5 </TD>
+<TD> N2 </TD>
+<TD> N4 </TD>
+<TD> N9 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A6 </TD>
+<TD> N3 </TD>
+<TD> N4 </TD>
+<TD> N10 </TD>
+</TR>
+</TABLE>
+</P>
+
+<LI> Connectivité descendante commune
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Face </TH>
+<TH> Arête 1 </TH>
+<TH> Arête 2 </TH>
+<TH> Arête 3 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F1 </TD>
+<TD> A1 </TD>
+<TD> A2 </TD>
+<TD> A3 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F2 </TD>
+<TD> A4 </TD>
+<TD> -A5 </TD>
+<TD> -A1 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F3 </TD>
+<TD> A5 </TD>
+<TD> -A6 </TD>
+<TD> -A2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F4 </TD>
+<TD> A6 </TD>
+<TD> -A4 </TD>
+<TD> -A3 </TD>
+</TR>
+</TABLE>
+</P>
+</UL>
+
+<CENTER>
+<IMG SRC="../gif/tetraedres.gif" BORDER="0">
+</CENTER>
+
+<H3> <A NAME="3.5">Les pyramides</A></H3>
+
+<UL>
+<LI> Les pyramides 5 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N4 </TD>
+<TD> N1 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A5 </TD>
+<TD> N1 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A6 </TD>
+<TD> N2 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A7 </TD>
+<TD> N3 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A8 </TD>
+<TD> N4 </TD>
+<TD> N5 </TD>
+</TR>
+</TABLE>
+</P>
+
+
+<LI> Les pyramides à 13  noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+<TH> Milieu </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+<TD> N6 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+<TD> N7 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N4 </TD>
+<TD> N8 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N4 </TD>
+<TD> N1 </TD>
+<TD> N9 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A5 </TD>
+<TD> N1 </TD>
+<TD> N5 </TD>
+<TD> N10 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A6 </TD>
+<TD> N2 </TD>
+<TD> N5 </TD>
+<TD> N11 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A7 </TD>
+<TD> N3 </TD>
+<TD> N5 </TD>
+<TD> N12 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A8 </TD>
+<TD> N4 </TD>
+<TD> N5 </TD>
+<TD> N13 </TD>
+</TR>
+</TABLE>
+</P>
+
+<LI> Connectivité descendante commune
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Face </TH>
+<TH> Arête 1 </TH>
+<TH> Arête 2 </TH>
+<TH> Arête 3 </TH>
+<TH> Arête 4 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F1 </TD>
+<TD> A1 </TD>
+<TD> A2 </TD>
+<TD> A3 </TD>
+<TD> A4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F2 </TD>
+<TD> A5 </TD>
+<TD> -A6 </TD>
+<TD> -A1 </TD>
+<TD> _ </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F3 </TD>
+<TD> A6 </TD>
+<TD> -A7 </TD>
+<TD> -A2 </TD>
+<TD> _ </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F4 </TD>
+<TD> A7 </TD>
+<TD> -A8 </TD>
+<TD> -A3 </TD>
+<TD> _ </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F5 </TD>
+<TD> A8 </TD>
+<TD> -5 </TD>
+<TD> -A4 </TD>
+<TD> _ </TD>
+</TR>
+</TABLE>
+</P>
+</UL>
+
+<CENTER>
+<IMG SRC="../gif/pyramides.gif" BORDER="0">
+</CENTER>
+
+<H3> <A NAME="3.6">Les hexaèdres</A></H3>
+
+<UL>
+<LI> Les hexaèdres à 8 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N4 </TD>
+<TD> N1 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A5 </TD>
+<TD> N5 </TD>
+<TD> N6 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A6 </TD>
+<TD> N6 </TD>
+<TD> N7 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A7 </TD>
+<TD> N7 </TD>
+<TD> N8 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A8 </TD>
+<TD> N8 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A9 </TD>
+<TD> N1 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A10 </TD>
+<TD> N2 </TD>
+<TD> N6 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A11 </TD>
+<TD> N3 </TD>
+<TD> N7 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A12 </TD>
+<TD> N4 </TD>
+<TD> N8 </TD>
+</TR>
+</TABLE>
+</P>
+
+
+<LI> Les hexaèdres à 20 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+<TH> Milieu </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+<TD> N9 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+<TD> N10 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N4 </TD>
+<TD> N11 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N4 </TD>
+<TD> N1 </TD>
+<TD> N12 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A5 </TD>
+<TD> N5 </TD>
+<TD> N6 </TD>
+<TD> N13 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A6 </TD>
+<TD> N6 </TD>
+<TD> N7 </TD>
+<TD> N14 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A7 </TD>
+<TD> N7 </TD>
+<TD> N8 </TD>
+<TD> N15 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A8 </TD>
+<TD> N8 </TD>
+<TD> N5 </TD>
+<TD> N16 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A9 </TD>
+<TD> N1 </TD>
+<TD> N5 </TD>
+<TD> N17 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A10 </TD>
+<TD> N2</TD>
+<TD> N6 </TD>
+<TD> N18 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A11 </TD>
+<TD> N3 </TD>
+<TD> N7 </TD>
+<TD> N19 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A12 </TD>
+<TD> N4 </TD>
+<TD> N8 </TD>
+<TD> N20 </TD>
+</TR>
+</TABLE>
+</P>
+
+<LI> Connectivité descendante commune
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Face </TH>
+<TH> Arête 1 </TH>
+<TH> Arête 2 </TH>
+<TH> Arête 3 </TH>
+<TH> Arête 4 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F1 </TD>
+<TD> A1 </TD>
+<TD> A2 </TD>
+<TD> A3 </TD>
+<TD> A4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F2 </TD>
+<TD> -A8 </TD>
+<TD> -A7 </TD>
+<TD> -A6 </TD>
+<TD> -A5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F3 </TD>
+<TD> A9 </TD>
+<TD> A5 </TD>
+<TD> -A10 </TD>
+<TD> -A1 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F4 </TD>
+<TD> A10 </TD>
+<TD> A6 </TD>
+<TD> -A11 </TD>
+<TD> -A2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F5 </TD>
+<TD> A11 </TD>
+<TD> A7 </TD>
+<TD> -A12 </TD>
+<TD> -A3 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F6 </TD>
+<TD> A12 </TD>
+<TD> A8 </TD>
+<TD> -A9 </TD>
+<TD> -A4 </TD>
+</TR>
+</TABLE>
+</P>
+</UL>
+
+<CENTER>
+<IMG SRC="../gif/hexaedres.gif" BORDER="0">
+</CENTER>
+
+<H3> <A NAME="3.7">Les pentaèdres</A></H3>
+
+<UL>
+<LI> Les pentaèdres à 6 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N1 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N4 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A5 </TD>
+<TD> N5 </TD>
+<TD> N6 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A6 </TD>
+<TD> N6 </TD>
+<TD> N4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A7 </TD>
+<TD> N1 </TD>
+<TD> N4 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A8 </TD>
+<TD> N2 </TD>
+<TD> N5 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A9 </TD>
+<TD> N3 </TD>
+<TD> N6 </TD>
+</TR>
+</TABLE>
+</P>
+
+
+<LI> Les pentaèdres à 15 noeuds
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Arête </TH>
+<TH> Sommet 1 </TH>
+<TH> Sommet 2 </TH>
+<TH> Milieu </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A1 </TD>
+<TD> N1 </TD>
+<TD> N2 </TD>
+<TD> N7 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A2 </TD>
+<TD> N2 </TD>
+<TD> N3 </TD>
+<TD> N8 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A3 </TD>
+<TD> N3 </TD>
+<TD> N1 </TD>
+<TD> N9 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A4 </TD>
+<TD> N4 </TD>
+<TD> N5 </TD>
+<TD> N10 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A5 </TD>
+<TD> N5 </TD>
+<TD> N6 </TD>
+<TD> N11 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A6 </TD>
+<TD> N6 </TD>
+<TD> N4 </TD>
+<TD> N12 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A7 </TD>
+<TD> N1 </TD>
+<TD> N4 </TD>
+<TD> N13 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A8 </TD>
+<TD> N2 </TD>
+<TD> N5 </TD>
+<TD> N14 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> A9 </TD>
+<TD> N3 </TD>
+<TD> N6 </TD>
+<TD> N15 </TD>
+</TR>
+</TABLE>
+</P>
+
+<LI> Connectivité descendante commune
+<P>
+<TABLE BORDER>
+<TR bgcolor=red>
+<TH> Face </TH>
+<TH> Arête 1 </TH>
+<TH> Arête 2 </TH>
+<TH> Arête 3 </TH>
+<TH> Arête 4 </TH>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F1 </TD>
+<TD> A1 </TD>
+<TD> A2 </TD>
+<TD> A3 </TD>
+<TD>  _ </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F2 </TD>
+<TD> -A6 </TD>
+<TD> -A5 </TD>
+<TD> -A4 </TD>
+<TD> _ </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F3 </TD>
+<TD> A7 </TD>
+<TD> A4 </TD>
+<TD> -A8 </TD>
+<TD> -A1 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F4 </TD>
+<TD> A8 </TD>
+<TD> A5 </TD>
+<TD> -A9 </TD>
+<TD> -A2 </TD>
+</TR>
+<TR bgcolor="#BBFFFF">
+<TD> F5 </TD>
+<TD> A9 </TD>
+<TD> A6 </TD>
+<TD> -A7 </TD>
+<TD> -A3 </TD>
+</TR>
+</TABLE>
+</P>
+</UL>
+
+<CENTER>
+<IMG SRC="../gif/pentaedres.gif" BORDER="0">
+</CENTER>
+
+
+<H3> <A NAME="3.8">Les polygones et polyèdres quelconques</A></H3>
+
+<P>
+Les éléments considérés ont les propriétés suivantes :
+<ol>
+<li> L'élément est fermé et borné.
+<li> L'élément est connexe.
+<li> Les sommets de l'élément sont distincts.
+<LI> L'élément n'est pas dégénéré (volume/surface non nul(le)).
+</ol>
+</P>
+
+<P>
+Les polygones et les polyèdres peuvent apparaître dans un maillage
+MED issu d'un raccordement non conforme de deux maillages.
+</P>
+
+<H1> <A NAME="4.">5. Conventions pour les maillages structurés</A></H1>
+
+<H3> <A NAME="4.1">Indexation d'une grille</A></H3>
+
+<P>
+Un maillage structuré est uniquement défini par ses
+noeuds. La connectivité entre les noeuds est
+de type (i,j,k) en 3D, (i,j) en 2D et (i) en 1D : 
+la connaissance des indices d'un noeud en donne la position relative. 
+Nous adopterons le système d'indexation suivant pour ce type de maillage :
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/indexation_grille.png" BORDER="0">
+</CENTER>
+</P>
+
+<P>
+Par convention également, le noeud "origine" d'une grille
+a pour index (1,1,1) en 3D, (1,1) en 2D et (1) en 1D. 
+</P>
+<P>
+Voici par exemple le résultat obtenu pour une grille "5x3". 
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/exemple_grille_cartesienne.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="4.2">Numérotation des noeuds et des éléments d'une grille</A></H3>
+
+<P>
+Dans un maillage structuré, la numérotation des noeuds et des éléments
+est implicite. 
+</P>
+<P>
+Considérons un maillage structuré 2D dont le premier axe comporte
+"n" points et le second axe "p" points :
+<ul>
+<li>Le noeud d'index (i,j) a pour numéro (i + (j-1) *n).  
+<li>L'élément d'index (i,j) (élément porté par le noeud 
+d'index (i,j)) a pour numéro (i + (j-1) * (n-1).
+</ul>
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/numerotation_grille.png" BORDER="0">
+</CENTER>
+</P>
+
+<P>
+Si on reporte cette convention de numérotation des noeuds
+et des éléments sur notre grille "5x3", on obtient :
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/exemple_numerotation_grille.png" BORDER="0">
+</CENTER>
+</P>
+
+<H3> <A NAME="4.3">Définition des coordonnées des noeuds d'une grille polaire ou cartésienne</A></H3>
+
+<P>
+Pour une grille cartésienne (MED_GRILLE_CARTESIENNE), le repère est cartésien. Pour
+une grille polaire (MED_GRILLE_POLAIRE), le repère est cylindrique.
+</P>
+
+<P>
+Pour ces deux types de grilles, il est inutile de spécifier l'ensemble
+des coordonnées des noeuds du maillage, il suffit de décrire les coordonnées des 
+points selon chacun des axes de la grille.
+</P>
+
+<P>
+Par exemple, pour une grille cartésienne "5x3", il suffit de spécifier
+les coordonnées selon chacun des axes :
+<ul>
+<lI> Pour l'axe "X", on donnera donc 5 réels : X1, X2, X3, X4 et X5.
+<li> Pour l'axe "Y", on donnera donc 3 réels : Y1, Y2 et Y3.
+</ul> 
+</P>
+
+<P>
+Les coordonnées de chaque noeud se déduisent ensuite en fonction
+de sa position (index) dans la grille. Par exemple le noeud
+d'index (2,3) et de numéro 12 a pour coordonnées X2,Y3. 
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/exemple_grille_cartesienne_coordonnees.png" BORDER="0">
+</CENTER>
+</P>
+
+
+<H1> <A NAME="5.">6. Conventions et notations UML employées</A></H1>
+
+
+
+<H3> <A NAME="5.1">Classe et attribut de classe</A></H3>
+
+<P>
+Une classe est un modèle qui décrit des objets (instances). Une classe
+comporte des attributs internes. Les attributs d'une classe sont définis
+par un nom, un type et éventuellement une valeur initiale.
+</P>
+
+<P>
+En UML, chaque classe est représentée par un rectangle divisée en compartiments.
+Le premier compartiment contient le nom de la classe. Le second compartiment
+contient la liste des attributs. 
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/classe.png" BORDER="0" >
+</CENTER>
+</P>
+
+<H3> <A NAME="5.2">Association</A></H3>
+
+<P> 
+Une <b>association</b> décrit un lien entre deux classes d'objets :
+
+<ul> 
+<li> On peut définir des associations multiples. Chaque extrémité d'une association 
+peut porter une information qui précise le nombre d'instances qui participe
+à la relation. La valeur par défaut est 1, les valeurs les plus courantes sont
+<ul>
+<li> 0..1 : zéro ou un.
+<li> 0..* : zéro ou plusieurs.
+<li> 1..* : un ou plusieurs.
+</ul>
+
+<li>
+Pour améliorer la lisibilité d'un diagramme de classes, il est possible
+de préciser le "rôle d'une association" à l'aide d'une forme verbale passive ou active.
+Le sens de la lecture est précisé par une flèche.
+</li>
+
+<li>
+Toutes sortes de contraintes peuvent être définies sur un groupe d'associations.
+Les contraintes se représentent par des expressions placées entre accolades.
+Par exemple, la contrainte {XOR} indique que pour un objet donné, une seule
+association parmi un groupe d'associations est valide.
+</li>
+
+<li>
+Une association peut être vue comme un canal de navigation entre
+deux objets ou deux classes. Par défaut les associations sont
+navigables dans les deux sens. Dans certains cas, un seul sens
+de navigation est nécessaire : l'extrémité de l'association vers
+laquelle la navigation est possible, porte alors une flèche.
+</li>
+</UL>
+</P>
+
+<P>
+Voici en UML, les types d'associations que nous venons de décrire.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/association.png" BORDER="0" >
+</CENTER>
+</P>
+
+<H3> <A NAME="5.3">Agrégation</A></H3>
+
+<P>
+Une <b>agrégation</b> est une association qui exprime un couplage fort entre
+deux classes. Une des classes (agrégat) joue un rôle dominant dans 
+la relation : relation de type maître/esclave.
+</P>
+
+<P>
+La notation UML pour définir une agrégation est la suivante.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/agregation.png" BORDER="0" >
+</CENTER>
+</P>
+
+
+<H3> <A NAME="5.4">Composition</A></H3> 
+
+<P>
+Une <b>composition</b> est une agrégation avec une notion de couplage
+encore plus forte. La classe ayant le rôle dominant est 
+appelée conteneur.
+</P>
+
+<P>
+La composition implique une coïncidence des durées de vie
+des objets mis en relation :
+<ul>
+<lI> La destruction du conteneur entraîne la destruction de tous
+     les autres objets.
+<li> La création, la modification, la destruction des divers
+     objets internes est à la charge du conteneur.
+</ul>
+D'autre part, la valeur maximum de la multiplicité du côté du conteneur
+ne doit pas excéder 1.
+</P>
+
+<P>
+La notation UML définissant une composition est la suivante.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/composition.png" BORDER="0" >
+</CENTER>
+</P>
+
+<H3> <A NAME="5.5">Héritage</A></H3> 
+
+<P>
+L'<B>héritage</b> est un mécanisme de généralisation, par l'intermédiaire
+de ce mécanisme, une classe (la classe dérivée) récupère les 
+propriétés (attributs) de la classe parent (classe de base).
+</P>
+
+<P>
+Une classe de base peut être une classe abstraite (une classe abtraite
+n'est pas instanciable, elle ne peut pas donner naissance à un objet).
+</P>
+
+<P>
+La notation UML pour définir un héritage en UML est la suivante.
+Par convention en UML, le nom d'une classe abstraite est en italique.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/heritage.png" BORDER="0" >
+</CENTER>
+</P>
+
+<H3> <A NAME="5.6">Package</A></H3>
+
+<P>
+Les <b>packages</b> ou paquetages offrent un mécanisme de partition des classes. 
+Les packages permettent de regrouper des classes ou d'autres packages
+dans un diagramme de classes. Une couche purement logique est définie 
+par un package qui se voit associer le mot clé "layer".
+</P>
+
+<P>
+Une relation de <b>dépendance</b> entre packages doit exister dès que deux
+éléments issus des deux packages différents sont associés. Une relation
+de dépendance est orientée du package "source" (client) vers le package "cible"
+(fournisseur). 
+</P>
+
+<P>
+En UML, un package est représenté graphiquement par un dossier.
+</P>
+
+<P>
+<CENTER>
+<IMG SRC="../png/package.png" BORDER="0" >
+</CENTER>
+</P>
+
+</BODY>
+</HTML>

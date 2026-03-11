@@ -1,0 +1,3202 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head>
+  <title>MED-fichier V2.2</title>
+
+  
+
+</head><body alink="#ff0000" vlink="#551a8b" link="#0000ee" style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);"><!--debut bandeau-->
+&nbsp;
+
+<hr noshade="noshade">
+
+<center>
+<table width="80%">
+  <tbody>
+    <tr>
+      <td>
+      <h2> <font color="#ff0000">
+      <center> 
+Documentation de la bilioth&egrave;que MED-fichier V2.2 : Guide de r&eacute;f&eacute;rence - Module "MED_Champ".
+      </center>
+      </font></h2>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</center>
+
+
+
+
+
+
+
+<hr noshade="noshade">
+
+<table cellpading="3" cellspacing="0" border="0" width="100%" bgcolor="cyan">
+
+
+
+
+
+
+
+  <tbody>
+    <tr>
+      <th bgcolor="steelblue"><font color="white" size="+1">Sommaire de
+la page</font></th>
+    </tr>
+    <tr>
+      <td>
+      <ul>
+        <li> <a href="#1.">Liste des routines</a>
+        </li>
+        <li> <b>Acc&egrave;s direct par le nom</b>
+          <ul>
+            <li> <b>Interface C</b>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                    <ul>
+                      <li> <a href="champ_reference.html#2.1">MEDchampCr</a>
+                      </li>
+                      <li> <a href="champ_reference.html#4.1">MEDchampEcr</a>
+                      </li>
+                      <li> <a href="champ_reference.html#6.1">MEDchampInfo</a>
+                      </li>
+                      <li> <a href="champ_reference.html#12.1">MEDchampLire</a></li>
+                      <li> <a href="champ_reference.html#50.1">MEDchampRefInfo</A>
+                      </li>
+
+                      </ul>
+                    </td>
+                    <td>
+                    <ul>
+                      <li><a href="champ_reference.html#60.1">MEDlienEcr</A></li>
+                      <li><a href="champ_reference.html#61.1">MEDlienInfo</A><br>
+                      <li><a href="champ_reference.html#62.1">MEDlienLire</A></li>
+                      <li><a href="champ_reference.html#5.1">MEDnChamp</a></li>
+                      <li><a href="champ_reference.html#51.1">MEDnChampRef</A>
+                      </ul>
+                    </td>
+                    <td>
+                    <br>
+<ul>
+                      <li><a href="champ_reference.html#63.1">MEDnLien</A></li>
+                      <li><a href="champ_reference.html#9.1">MEDnPasdeTemps</a>
+                      </li>
+
+                      <li><a href="champ_reference.html#11.1">MEDnVal</a></li>
+                      <li><a href="champ_reference.html#64.1">MEDnValLien</A></li>
+                      <li><a href="champ_reference.html#10.1">MEDpasdetempsInfo</a>
+                      </li>
+
+                    </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </li>
+            <li> <b>Interface FORTRAN</b>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                    <ul>
+                      <li> <a href="champ_reference.html#2.2">efchac</a>
+                      <li> <a href="champ_reference.html#6.2">efchai</a>
+                      <li> <a href="champ_reference.html#12.2">efchal</a>
+                      <li> <a href="champ_reference.html#4.2">efchae</a>
+                      <li> <a href="champ_reference.html#60.2">efliee</a>
+                    </ul>
+                    </td>
+                    <td>
+                    <ul>
+                      <li> <a href="champ_reference.html#61.2">efliei</a>
+                      <li> <a href="champ_reference.html#62.2">efliel</a>
+                      <li> <a href="champ_reference.html#5.2">efncha</a>
+                      <li> <a href="champ_reference.html#63.2">efnlie</a>
+                      <li> <a href="champ_reference.html#9.2">efnpdt</a>
+                    </ul>
+                    </td>
+                    <td>
+                    <ul>
+                      <li> <a href="champ_reference.html#11.2">efnval</a>
+                      <li> <a href="champ_reference.html#64.2">efnvli</a>
+                      <li> <a href="champ_reference.html#51.2">efnref</a>
+                      <li> <a href="champ_reference.html#10.2">efpdti</a>
+                      <li> <a href="champ_reference.html#14.2">efproi</a>
+                      <li> <a href="champ_reference.html#50.2">efrefi</a>
+                    </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </li>
+          </ul>
+        </li>
+        <li> <b>Acc&egrave;s th&eacute;matique</b>
+          <table>
+            <tbody>
+              <tr>
+                <td>
+                <ul>
+                  <li> <a href="#2.">Cr&eacute;ation d'un champ</a>
+                    <ul>
+                      <li> Interface C : <a href="#2.1">MEDchampCr</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#2.2">efchac</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li> <a href="#4.">Ecriture des valeurs d'un champ</a>
+                    <ul>
+                      <li> Interface C : <a href="#4.1">MEDchampEcr</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#4.2">efchae</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li> <a href="#5.">Lecture du nombre de champs dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="#5.1">MEDnChamp</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#5.2">efncha</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li> <a href="#6.">Lecture des informations sur un champ</a>
+                    <ul>
+                      <li> Interface C : <a href="#6.1">MEDchampInfo</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#6.2">efchai</a>
+                      </li>
+                    </ul>
+                  </li>
+                 <li> <a href="#9.">Lecture du nombre de pas de temps dans un champ</a>
+                    <ul>
+                      <li> Interface C : <a href="#9.1">MEDnPasdeTemps</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#9.2">efnpdt</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li> <a href="#10.">Lecture des informations sur un pas de temps</a>
+                    <ul>
+                      <li> Interface C : <a href="#10.1">MEDpasdetempsInfo</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#10.2">efpdti</a>
+                      </li>
+                    </ul>
+
+
+                  <li> <a href="#11.">Lecture du nombre de valeurs dans un champ</a>
+                    <ul>
+                      <li> Interface C : <a href="#11.1">MEDnVal</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#11.2">efnval</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li> <a href="#12.">Lecture des valeurs dans un champ</a>
+                    <ul>
+                      <li> Interface C : <a href="#12.1">MEDchampLire</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#12.2">efchal</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  </UL>
+                </td>
+
+                <td>
+                <ul> 
+
+                 <li> <a href="#51">Lecture du nombre de maillage référencés dans une séquence de calcul</a>
+                    <ul>
+                      <li> Interface C : <a href="#51.1">MEDnChampRef</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#51.2">efnref</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li> <a href="#50">Lecture des informations sur un maillage référencé dans une séquence de calcul</a>
+                    <ul>
+                      <li> Interface C : <a href="#50.1">MEDChampRefInfo</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#50.2">efrefi</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li> <a href="#60">Ecriture d'un lien sur fichier distant dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="#60.1">MEDlienEcr</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#60.2">efliee</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li> <a href="#61">Lecture des informations sur un fichier distant</a>
+                    <ul>
+                      <li> Interface C : <a href="#61.1">MEDlienInfo</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#61.2">efliei</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li> <a href="#62">Lecture d'un lien sur un fichier distant dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="#62.1">MEDlienLire</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="#62.2">efliel</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li> <a href="#63">Lecture du nombre de lien sur un fichier distant dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="#63.1">MEDnLien</a>
+                      <li> Interface FORTRAN : <a href="#63.2">efnlie</a>
+                    </ul>
+                  </li>
+
+                  <li> <a href="#64">Lecture de la taille d'un lien sur fichier distant</a>
+                    <ul>
+                      <li> Interface C : <a href="#64.1">MEDnValLien</a>
+                      <li> Interface FORTRAN : <a href="#64.2">efnvli</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </li>
+      </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+<p>
+<a href="reference_guide.html">Retour &agrave; la page du guide de r&eacute;f&eacute;rence</a>.
+</p>
+
+
+<hr noshade="noshade"><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+<h1> <a name="1.">Liste des routines</a></h1>
+
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer un champ.
+<LI> Créer un lien vers un fichier distant (les résultats peuvent porter sur les entités d'un maillage stocké dans un fichier distant) 
+     (NOUVELLE FONCTIONNALITE).
+<LI> Ecrire des valeurs de résultat dans un champ portant sur les entités d'un maillage qui peut être local (dans le même fichier) ou distant (le maillage
+     est contenu dans un autre fichier). 
+     Les valeurs peuvent porter sur :
+     <ul>
+     <li> Les noeuds. 
+     <li> Les éléments.
+     <lI> Les points de Gauss des éléments.
+     </UL>
+     Ces valeurs peuvent être associées à
+     <ul>
+     <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
+     <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
+     <li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+     </uL>
+<LI> Lire le nombre de lien vers des fichiers distants dans un fichier (NOUVELLE FONCTIONNALITE).
+<LI> Lire les informations sur un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
+<LI> Lire la taille d'un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
+<LI> Lire un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de champ dans un fichier ou de composantes dans un champ.
+<LI> Lire les informations sur un champ.
+<LI> Lire le nombre de pas de temps (séquence de calcul) dans un champ.
+<LI> Lire les informations sur un pas de temps (séquence de calcul).
+<LI> Lire le nombre de maillages référencés dans un pas de temps (séquence de calcul) (NOUVELLE FONCTIONNALITE).
+<LI> Lire les informations sur les valeurs référencées par un maillage dans une séquence de calcul (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de valeur à lire dans un champ pour un type géométrique d'entité donné, une  
+     séquence de calcul donnée et un maillage donné.
+<LI> Lire des valeurs dans un champ sur les entités d'un maillage qui peut être local (dans le même fichier) ou distant (le maillage
+     est contenu dans un autre fichier). 
+     Les valeurs peuvent porter sur :
+     <ul>
+     <li> Les noeuds. 
+     <li> Les éléments.
+     <lI> Les points de Gauss des éléments.
+     </UL>
+     Ces valeurs peuvent être associées à
+     <ul>
+     <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
+     <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
+     <li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+     </uL>
+</UL>
+</P>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1> <a name="2.">Cr&eacute;ation d'un champ</a></h1>
+
+
+
+
+
+
+
+<h3> <a name="2.1">Interface C</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>MEDchampCr</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err MEDchampCr(med_idt fid, char *cha, med_type_champ type, char *comp,<br>		   char *unit,med_int ncomp)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier. </li>
+      <li> <b>cha</b> (IN) : nom du champ.
+      </li>
+      <li> <b>type</b> (IN) : type du champ.
+      </li>
+      <li> <b>comp</b> (IN) : nom des composantes du champ.
+      </li>
+      <li> <b>unit</b> (IN) : unit&eacute;s des composantes du champ.
+      </li>
+      <li> <b>ncomp</b> (IN) : nombre de composantes.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="2.2">Interface FORTRAN</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>efchac</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      
+    subroutine efchac(fid,cha,type,comp,unit,ncomp,cret)
+             
+    character*32 cha
+    character*16 comp,unit    
+    integer fid, ncomp, cret, type
+    </pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier. </li>
+      <li> <b>cha</b> (IN) : nom du champ.
+      </li>
+      <li> <b>type</b> (IN) : type du champ.
+      </li>
+      <li> <b>comp</b> (IN) : nom des composantes du champ.
+      </li>
+      <li> <b>unit</b> (IN) : unit&eacute;s des composantes du champ.
+      </li>
+      <li> <b>ncomp</b> (IN) : nombre de composantes.
+      </li>
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="2.3">Description</a></h3>
+
+
+
+
+
+
+
+<p>
+Cr&eacute;ation d'un champ dans un fichier. </p>
+
+
+
+
+
+
+
+<h3> <a name="2.4">Remarques</a></h3>
+
+
+
+
+
+
+
+
+<p>
+</p>
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+<li> Le nom d'un champ est un cha&icirc;ne de MED_TAILLE_NOM (32) caract&egrave;res.
+</li><li>
+Un champ est compos&eacute; d'une ou plusieurs composantes scalaires.
+Chaque
+composante se voit attribuer un nom et une unit&eacute;. Chaque nom ou unit&eacute; de composante est
+une cha&icirc;ne de MED_TAILLE_PNOM (16) caract&egrave;res.
+</li><li>
+Le param&egrave;tre "type" d&eacute;finit le type
+&eacute;l&eacute;mentaire des valeurs des champs de r&eacute;sultats.
+
+<ul>
+  <li> <b>MED_FLOAT64</b> : flottant 64 bits IEEE.
+  </li>
+  <li> <b>MED_INT32</b> : entier 32 bits.
+  </li>
+  <li> <b>MED_INT64</b> : entier 64 bits. </li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+<h1> <a name="4.">Ecriture des valeurs d'un champ</a></h1>
+
+
+
+
+
+
+
+<h3> <a name="4.1">Interface C</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>MEDchampEcr</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err MEDchampEcr(med_idt fid, char *maa, char *cha,<br>		    unsigned char *val, med_mode_switch modswt, med_int nbelem, char * locname, <br>		    med_int numco, char * profil, med_mode_profil pflmod, <br>		    med_entite_maillage typent, med_geometrie_element typgeo, <br>		    med_int numdt,char * dt_unit, med_float dt, med_int numo)</pre></li><li><b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; (IN) : descripteur du fichier.
+      </li>
+      <li> <b>maa</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; (IN) : nom du maillage sur lequel porte les
+r&eacute;sultats (eventuellement distant).
+      </li>
+      <li> <b>cha</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : nom du champ.
+      </li>
+      <li> <b>val</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : valeurs du champ &agrave; stocker.
+      </li>
+      <li> <b>modswt</b>&nbsp;&nbsp; (IN) : mode de stockage des donn&eacute;es utilis&eacute; en m&eacute;moire .
+      </li>
+      <li> <b>nbelem</b>&nbsp;&nbsp;&nbsp; (IN) : nombre de valeurs.
+      </li>
+      <li> <b>locname</b>&nbsp; (IN) :  cl&eacute; utilis&eacute;e pour la d&eacute;finition de la localisation des points de Gauss, s'il y a
+lieu .
+      </li>
+      <li> <b>numco</b>&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro de composante &agrave;
+s&eacute;lectionner pour l'&eacute;criture s'il y a lieu .
+      </li>
+      <li> <b>profil</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : nom du profil &agrave; utiliser s'il y
+a lieu .
+      </li>
+      
+      <li><b>pflmod</b>&nbsp;&nbsp; (IN)&nbsp; : Indique comment lire les informations en m&eacute;moire. <br>
+</li><li><b>typent</b>&nbsp;&nbsp;&nbsp;&nbsp; (IN) : type d'entit&eacute; sur lequel porte
+le champ r&eacute;sultat.
+      </li>
+
+      <li> <b>typgeo</b>&nbsp;&nbsp;&nbsp;&nbsp; (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute; s'il y a lieu.
+      </li>
+      <li> <b>numdt</b>&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro du pas de temps s'il y a
+lieu.
+      </li>
+      <li> <b>dtunit</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : unit&eacute; du pas de temps s'il y a
+lieu.
+      </li>
+      <li> <b>dt</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : valeur du pas de temps s'il y a lieu.
+      </li>
+      <li> <b>numo</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro d'ordre s'il y a lieu.<br>
+</li></ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="4.2">Interface FORTRAN</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>efchae</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efchae(fid,maa,cha,val,modswt,n,locname,numco,<br>     1                  profil,pflmod,typent,typgeo,numdt,dtunit,<br>     1                  dt,numo,cret)<br>      character*(*) cha,maa,profil,locname<br>      character*16 dtunit<br>      integer fid,val(*)<br>      integer n,pflmod,typent,typgeo,cret<br>      integer modswt,numco,numdt,numo<br>      real*8 dt<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul><li>Idem Interface C <br>
+ </li><li><b>cret</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+
+    </ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="4.3">Description</a></h3>
+
+
+<P>
+Ecriture de valeurs dans un champ de résultat :
+<UL>
+<LI>
+L'&eacute;criture des valeurs s'effectue sur un ensemble
+d'entit&eacute;s &lt;typent&gt; de type g&eacute;om&eacute;trique
+&lt;typgeo&gt; existantes dans le maillage &lt;maa&gt;. 
+<LI> Si le champ
+porte sur plusieurs types d'entit&eacute;s et/ou types
+g&eacute;om&eacute;triques, l'enregistrement du champ s'effectue
+par des appels successifs &agrave; la routine. 
+</UL>
+</P>
+
+
+
+
+
+
+
+<h4>Classement des valeurs du champ par &eacute;tape de calcul <br>
+</h4>
+
+
+
+
+
+
+<p>
+<ul>
+<li> L'utilisateur a la possibilit&eacute; d'enregistrer&nbsp; le
+champ pour diff&eacute;rentes &eacute;tapes de calcul par appels
+successifs &agrave; la routine. Il suffit de positionner un
+num&eacute;ro de date&nbsp; &lt;numdt&gt; et/ou un num&eacute;ro
+d'it&eacute;ration &lt;numo&gt;. <br>
+
+<li> Dans le cas d'une utilisation exclusive des dates,&nbsp; &lt;numo&gt; est&nbsp;
+positionn&eacute; &agrave; MED_NONOR,&nbsp; la date est&nbsp; &lt;dt&gt; et son unit&eacute;&nbsp; &lt;dtunit&gt;. <br>
+
+<li> Dans le cas d'une utilisation exclusive d'&eacute;tapes
+it&eacute;ratives &lt;numdt&gt; est positionn&eacute;e &agrave;
+MED_NOPDT, &lt;numo&gt; est l'&eacute;tape d'it&eacute;ration.<br>
+
+<li> Il est possible de stocker des ensembles diff&eacute;rents de valeurs
+sur des maillages&nbsp; &lt;maa&gt; diff&eacute;rents &agrave;
+&eacute;tape de calcul fix&eacute; (&nbsp; couple
+(&lt;numdt&gt;,&lt;numo&gt; ).<br>
+
+<li>A &eacute;tape de calcul fix&eacute;e et maillage fix&eacute; une seule s&eacute;lection par profil est possible.
+
+<li>A &eacute;tape de calcul fix&eacute;e et maillage fix&eacute; une seule d&eacute;finition des points de Gauss est possible.
+</UL>
+</p>
+
+
+
+
+
+
+<h4>Entrelacement des donn&eacute;es en m&eacute;moire</h4>
+
+
+
+
+
+
+<p>Si le champ a plus d'une composante, deux modes de repr&eacute;sentation en m&eacute;moire sont disponibles :<br>
+</p>
+
+
+
+
+
+
+<ol>
+
+
+
+
+
+
+  <li><i>MED_FULL_INTERLACE</i> : Les diff&eacute;rentes composantes d'une
+entit&eacute; apparaissent avant celles de l'entit&eacute; suivante
+(X1Y1Z1X2Y2Z2.....).</li>
+  <li><i>MED_NO_INTERLACE</i>
+: Les composantes de n&deg;i de toutes les entit&eacute;s apparaissent
+avant celles de n&deg;i+1 (X1X2....Y1Y2....Z1Z2...).<br>
+  </li>
+</ol>
+
+
+
+
+
+
+<h4>Maillage local ou distant<br>
+</h4>
+
+
+
+
+
+
+
+<p>
+<ul>
+<LI> Le maillage est indiff&eacute;rement local (m&ecirc;me fichier
+MED) ou distant (fichiers MED diff&eacute;rents). <br>
+
+<li> Il n'est
+pas possible d'avoir &agrave; la fois un maillage local de nom &lt;maa1&gt; et un maillage
+distant de m&ecirc;me nom (lien de nom &lt;maa1&gt;, voir <i>MEDlienEcr/efliee</i>).
+<li> Comme indiqu&eacute; précédemment , une
+fois la date et le num&eacute;ro d'ordre fix&eacute;s, il est possible
+de stocker des ensembles diff&eacute;rents de valeurs en faisant
+r&eacute;f&eacute;rence &agrave; des maillages &lt;maa&gt;
+diff&eacute;rents. 
+<li> Le premier appel &agrave; <i>MEDchampEcr/efchae</i> d&eacute;finit
+le maillage par d&eacute;faut pour la date et le num&eacute;ro d'ordre
+donn&eacute;s, c'est le maillage par d&eacute;faut indiqu&eacute;
+&agrave; l'appel de <i>MEDpasdetempsInfo/efpdti</i>.
+<li> Pour chaque r&eacute;f&eacute;rence &agrave; un maillage, il est
+possible de sp&eacute;cifier un &lt;profil&gt; diff&eacute;rent.<br>
+<li> Pour chaque r&eacute;f&eacute;rence &agrave; un maillage, il est
+possible de sp&eacute;cifier une localisation des points de Gauss
+&lt;locname&gt; diff&eacute;rente.<br>
+</UL>
+</p>
+
+
+
+
+
+
+<h4>S&eacute;lection d'une composante et/ou d'un sous-ensemble&nbsp;
+d'entit&eacute;s de m&ecirc;me type g&eacute;om&eacute;trique (profil)<br>
+</h4>
+
+
+
+
+
+
+<p>Il est possible de sélectionner une composante et/ou un sous
+ensemble d'entit&eacute;s pour lequelles&nbsp; &lt;val&gt; contient les
+valeurs&nbsp; associ&eacute;es :</p>
+
+
+
+
+
+
+<ol>
+
+
+
+
+
+
+  <li><i>S&eacute;lection d'une composante</i>. Le param&egrave;tre
+&lt;numco&gt; indique&nbsp; le num&eacute;ro de la composante du champ considérée  
+pour chaque entit&eacute;. Le mot cl&eacute;&nbsp; MED_ALL
+s&eacute;lectionne toutes les composantes. Par appels successifs
+&agrave; la routine il est possible d'&eacute;crire les
+diff&eacute;rentes composantes sans perdre les pr&eacute;c&eacute;dentes 
+(si le fichier est ouvert en mode MED_LECTURE_ECRITURE). Cette
+s&eacute;lection prend en compte le mode de stockage &lt;modswt&gt;
+utilis&eacute; en m&eacute;moire.<br>
+  </li>
+
+  <li><i>S&eacute;lection d'un sous-ensemble d'entit&eacute;s de
+m&ecirc;me type g&eacute;om&eacute;trique</i>. La d&eacute;finition
+pr&eacute;alable d'un profil (par appel &agrave; <i>MEDprofilEcr/efpfle</i>) permet
+d'indiquer &agrave; <i>MEDchampEcr/efchae</i> le nom de profil &lt;profil&gt;
+qui d&eacute;crit le sous-ensemble des entit&eacute;s &lt;typent&gt; de
+type g&eacute;om&eacute;trique &lt;typgeo&gt;&nbsp; pour lesquelles
+&lt;val&gt; d&eacute;finit des valeurs. Quelque soit la taille du
+profil, &lt;nbelem&gt; indique la taille du champ sans profil. En effet la
+taille du profil utilis&eacute; est connue depuis l'&eacute;criture du
+profil et le profil doit exister avant l'appel
+&agrave; <I>MEDchampEcr/efchae</i>. Les profils utilis&eacute;s par un ensemble de
+champs doivent &ecirc;tre stock&eacute;s dans le m&ecirc;me fichier que
+ces champs. <br>
+</li>
+</ol>
+
+L'utilisation conjointe des deux modes de s&eacute;lection est
+possible. Il est possible d'utiliser les deux modes de s&eacute;lection
+et une localisation des points de Gauss.<br>
+
+<br>
+
+Le param&egrave;tre &lt;pflmod&gt; permet la sélection en m&eacute;moire 
+des valeurs relatives au &lt;profil&gt; selon deux modes :<br>
+
+<ol>
+  <li><i>MED_COMPACT</i> : Seules les valeurs relatives aux &lt;profil&gt; sont
+en m&eacute;moire. Les points de Gauss apparaissent&nbsp; normalement
+en m&eacute;moire. L'entrelacement est pris en compte.</li>
+  <li><I>MED_GLOBAL</i> (en test) : La totalit&eacute; des
+valeurs du champ sont en m&eacute;moire. MED s'occupe de
+s&eacute;lectionner les valeurs en fonction des num&eacute;ros
+indiqu&eacute;s &agrave; l'&eacute;criture du profil (<i>MEDprofilEcr/efpfle</I>).
+Les points de Gauss apparaissent&nbsp; normalement en m&eacute;moire.
+L'entrelacement est pris en compte.</li>
+</ol>
+
+
+
+
+
+
+L'ensemble de num&eacute;ros d'entit&eacute;s utilis&eacute; pour
+d&eacute;finir le profil utilise la num&eacute;rotation implicite
+(ordre d'apparition des entit&eacute;s par index croissant) des
+entit&eacute;s. Elle ne prend pas en compte l'&eacute;criture des
+num&eacute;ros optionnels d'entit&eacute;s (<I>MEDnumEcr/efnume</i>).<br>
+
+
+
+
+
+
+
+<h4>D&eacute;finition des points de Gauss</h4>
+
+
+
+
+<P>
+<UL>
+<LI> Les
+valeurs du champ peuvent &ecirc;tre d&eacute;finies en des points
+particuliers des
+entit&eacute;s. La d&eacute;finition pr&eacute;alable d'une
+localisation (appel &agrave; <i>MEDgaussEcr/efgaue</i>) permet d'indiquer &agrave;
+<I>MEDchampEcr/efchae</i> le nom de localisation &lt;locname&gt;. Cette localisation
+d&eacute;crit le
+nombre de points de Gauss et leurs localisation pour une entit&eacute;
+&lt;typent&gt;, &lt;typgeo&gt; de r&eacute;f&eacute;rence. Le type
+g&eacute;om&eacute;trique utilis&eacute; &agrave; la d&eacute;finition
+de la localisation doit &ecirc;tre le m&ecirc;me que le
+param&egrave;tre &lt;typgeo&gt; pass&eacute; &agrave; <i>MEDchampEcr/efchae</i>. 
+
+<li>Les valeurs (scalaires, vectorielles) aux points de Gauss d'une
+entit&eacute; doivent &ecirc;tre contig&uuml;es (quel que soit le mode d'entrelacement). 
+
+<lI> Dans le cas d' un
+champ &agrave; plus d'une composante,&nbsp; le mode
+d'entrelacement&nbsp; &lt;modswt&gt; s'applique &agrave; la valeur en
+chaque point de Gauss comme dans le cas d'une valeur (vectorielle) sur une
+entit&eacute; classique. 
+
+<LI> La valeur de &lt;nbelem&gt; doit prendre en compte le
+nombre de points de gauss utilis&eacute; par entit&eacute;.<br>
+
+
+<LI> Il
+est possible d'utiliser une localisation des points de Gauss avec les
+deux types de s&eacute;lection d&eacute;finies
+pr&eacute;c&eacute;dement.<br>
+
+<LI>Si aucune localisation n'est utilis&eacute;, <i>MED_NOGAUSS</i> doit &ecirc;tre pass&eacute; en argument.<br>
+
+</UL>
+</P>
+
+
+
+
+<h3><a name="4.4">Remarques</a></h3>
+
+
+
+
+
+<ul>
+
+
+
+
+
+  <LI> Valeurs possibles pour les paramètres :
+  <UL>
+
+  <li> <b>modswt</b> (IN) : MED_FULL_INTERLACE ou MED_NO_INTERLACE.
+  </li>
+  <li> <b>locname</b> (IN) : nom de la localisation de taille MED_TAILLE_NOM,
+MED_NOGAUSS sinon.
+  </li>
+  <li> <b>numco</b> (IN) : num&eacute;ro de composante &agrave;
+s&eacute;lectionner pour l'&eacute;criture s'il y a lieu ou MED_ALL.
+  </li>
+  <li> <b>profil</b> (IN) : nom du profil  de taille MED_TAILLE_NOM, &agrave; utiliser s'il y a
+lieu, MED_NOPFL sinon.</li><li><b>pflmod </b>(IN) : {MED_NO_PFLMOD,MED_COMPACT,MED_GLOBAL}.</li>
+
+  
+  <li> <b>typent</b> (IN) : type d'entit&eacute; sur lequel porte les
+r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+  </li>
+  <li> <b>typgeo</b> (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute; s'il y a lieu :
+    <ul>
+      <li> <b>MED_POINT1</b> : point &agrave; 1 noeud.
+      </li>
+      <li> <b>MED_SEG2</b> : segment &agrave; 2 noeuds.
+      </li>
+      <li> <b>MED_SEG3</b> : segment &agrave; 3 noeuds.
+      </li>
+      <li> <b>MED_TRIA3</b> : triangle &agrave; 3 noeuds.
+      </li>
+      <li> <b>MED_TRIA6</b> : triangle &agrave; 6 noeuds. </li>
+      <li> <b>MED_QUAD4</b> : quadrangle &agrave; 4 noeuds.
+      </li>
+      <li> <b>MED_QUAD8</b> : quadrangle &agrave; 8 noeuds.
+      </li>
+      <li> <b>MED_TETRA4</b> : t&eacute;tra&egrave;dre &agrave; 4
+noeuds.
+      </li>
+      <li> <b>MED_TETRA10</b> : t&eacute;tra&egrave;dre &agrave; 10
+noeuds.
+      </li>
+      <li> <b>MED_HEXA8</b> : hexa&egrave;dre &agrave; 8 noeuds.
+      </li>
+      <li> <b>MED_HEXA20</b> : hexa&egrave;dre &agrave; 20 noeuds.
+      </li>
+      <li> <b>MED_PENTA6</b> : penta&egrave;dre &agrave; 6 noeuds.
+      </li>
+      <li> <b>MED_PENTA15</b> : penta&egrave;dre &agrave; 15 noeuds.
+      </li>
+      <li> <b>MED_PYRA5</b> : pyramide &agrave; 5 noeuds.
+      </li>
+      <li> <b>MED_PYRA13</b> : pyramide &agrave; 13 noeuds.
+      <li> <b>MED_POLYGONE</b> : polygone quelconque.
+      <li> <b>MED_POLYEDRE</b> : polyèdre quelconque.
+
+  
+
+    </ul>
+  </li>
+  <li> <b>numdt</b> (IN) : num&eacute;ro du pas de temps s'il y a
+lieu, MED_NOPDT sinon.
+  </li>
+  <li> <b>dtunit</b> (IN) : unit&eacute; du pas de temps s'il y a lieu
+(cod&eacute;e sur MED_TAILLE_PNOM (16) caract&egrave;res), valeur
+non prise en compte sinon.
+  </li>
+  <li> <b>dt</b> (IN) : valeur du pas de temps s'il y a lieu, valeur
+non prise en compte sinon.
+  </li>
+  <li> <b>numo</b> (IN) : num&eacute;ro d'ordre s'il y a lieu,
+MED_NONOR sinon.</li>
+
+</ul>
+
+  <li><i>Evolutions apport&eacute;es par MED-fichier V2.2 :</i> 
+  <ul>
+  <LI> Disparition
+du param&egrave;tre "mode" qui sp&eacute;cifiait le mode
+d'&eacute;criture du tableau des valeurs. Le mode
+d'acc&egrave;s aux donn&eacute;es d'un fichier MED se d&eacute;cide
+d&eacute;sormais &agrave; l'ouverture de ce fichier. 
+  <LI> Remplacement du
+param&egrave;tre "ngauss" par "locname". Le nombre de points de Gauss
+et la localisation associ&eacute;e sont d&eacute;finis &agrave; l'appel
+de <I>MEDgaussEcr/efgaue</I>. 
+  </UL>
+  <li><i>Apport fonctionnel de MED-fichier V2.2 : </i> 
+
+<UL>
+<LI> Il est d&eacute;sormais possible de localiser les points de GAUSS (<i>MEDgaussEcr/efgaue</i>).
+<LI> Le maillage peut &ecirc;tre local ou distant.&nbsp; 
+<LI> Pour une m&ecirc;me
+&eacute;tape de calcul, il est possible de d&eacute;finir des ensembles
+diff&eacute;rents de valeurs en pr&eacute;cisant des nom de maillages
+différents. 
+<LI> Il est possible de sp&eacute;cifier le mode de
+stockage m&eacute;moire utilis&eacute; pour un profil.
+</UL>
+</li>
+
+</ul>
+
+
+
+<h1> <a name="5.">Lecture du nombre de champs dans un fichier</a></h1>
+
+
+
+
+
+
+
+<h3> <a name="5.1">Interface C</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>MEDnChamp</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_int <br>MEDnChamp(med_idt fid, int ind)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier MED.
+      </li>
+      <li> <b>ind</b> (IN) : num&eacute;ro d'indice.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : nombre de champ dans le fichier
+si "ind" est &eacute;gal &agrave; 0, le nombre de composantes du champ
+correspondant
+&agrave; l'indice "ind", -1 si &eacute;chec.
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="5.2">Interface FORTRAN</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>efncha</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efncha(fid,ind,n,cret)<br>      integer fid,ind,cret,n<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier MED.
+      </li>
+      <li> <b>ind</b> (IN) : num&eacute;ro d'indice.
+      </li>
+      <li> <b>n</b> (OUT) : nombre de champ dans le fichier si "ind"
+est &eacute;gal &agrave; 0, le nombre de composantes du champ
+correspondant
+&agrave; l'indice "ind".
+      </li>
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="5.3">Description</a></h3>
+
+
+
+
+
+
+
+<p>
+Retourne le nombre de champ dans le fichier si "ind" est &eacute;gal
+&agrave; 0 ou le nombre de composantes du champ correspondant
+&agrave; l'indice "ind".
+</p>
+
+
+
+
+
+
+
+<h3> <a name="5.4">Remarques</a></h3>
+
+
+
+
+
+
+
+<p>
+Pour un fichier contenant "N" champs, la valeur de "ind" peut
+aller de 1 &agrave; "N".
+</p>
+
+
+
+
+
+
+
+<h1> <a name="6.">Lecture des informations sur un champ</a></h1>
+
+
+
+
+
+
+
+<h3> <a name="6.1">Interface C</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>MEDchampInfo</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err MEDchampInfo(med_idt fid,int ind,char *cha,<br>		     med_type_champ *type,char *comp,char *unit, <br>		     med_int ncomp)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier.
+      </li>
+      <li> <b>ind</b> (IN) : num&eacute;ro d'indice du champ dans le
+fichier.
+      </li>
+      <li> <b>cha</b> (OUT) : nom du champ.
+      </li>
+      <li> <b>type</b> (OUT) : type des valeurs des composantes du
+champ.
+      </li>
+      <li> <b>comp</b> (OUT) : noms des composantes.
+      </li>
+      <li> <b>unit</b> (OUT) : nom des unit&eacute;s des composantes.
+      </li>
+      <li> <b>ncomp</b> (IN) : nombre de composantes.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="6.2">Interface FORTRAN</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>efchai</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efchai(fid,ind,cha,type,comp,unit,ncomp,cret)<br>      character *(*) cha,comp,unit<br>      integer fid,ind,type,ncomp,cret<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul><li>Idem C +<br>
+ </li><li><b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+
+    </ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="6.3">Description</a></h3>
+
+
+
+
+
+
+
+<p>
+Retourne les informations propres &agrave; l'identification d'un champ
+: 
+<ul>
+<li> Nom du champ.
+<li> Noms et unit&eacute;s des composantes.
+<LI> Type des composantes.
+</UL>
+</p>
+
+
+
+
+
+
+
+<h3> <a name="6.4">Remarques</a></h3>
+
+
+
+
+
+
+
+<p>
+<UL>
+<LI> Un champ est identifi&eacute; par un nom "cha" de taille MED_TAILLE_NOM (32) caract&egrave;res.
+
+<li>
+Un champ est compos&eacute; d'une ou plusieurs composantes scalaires.
+Chaque
+composante se voit attribuer un nom et un type (d&eacute;finis
+respectivement
+dans "comp" et "unit"). Chaque nom ou unit&eacute; de composante est
+cod&eacute;e
+sur MED_TAILLE_PNOM (16) caract&egrave;res.
+
+<li>
+Le param&egrave;tre "type" d&eacute;finit le type
+&eacute;l&eacute;mentaire des valeurs des champs de r&eacute;sultats :
+
+
+
+
+
+<UL>
+  <li> <b>MED_FLOAT64</b> : flottant 64 bits IEEE.
+  </li>
+  <li> <b>MED_INT32</b> : entier 32 bits.
+  </li>
+  <li> <b>MED_INT64</b> : entier 64 bits. </li>
+</ul>
+</UL>
+
+
+
+
+
+<h1> <a name="9.">Lecture du nombre de pas de temps dans un champ</a></h1>
+
+<h3> <a name="9.1">Interface C</a></h3>
+
+
+<ul>
+
+  <li> <b>Nom</b> : <b>MEDnPasdeTemps</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_int <br>MEDnPasdetemps(med_idt fid,char *cha,med_entite_maillage typent, med_geometrie_element typgeo)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : descripteur du fichier.
+      </li>
+      <li> <b>cha</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : nom du champ.
+      </li>
+      <li> <b>typent</b> (IN) : type de l'entit&eacute;
+consid&eacute;r&eacute;.
+      </li>
+      <li> <b>typgeo</b> (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute;.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : nombre de pas de temps si
+r&eacute;ussite, eventuellement 0, -1 si erreur.
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="9.2">Interface FORTRAN</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>efnpdt</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efnpdt(fid,cha,typent,typgeo,n,cret)<br>      integer fid,type,geo,n,cret<br>      character*32 cha<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul><li>Idem C +<br>
+ </li><li><b>n</b> (OUT) : nombre de pas de temps, eventuellement 0.
+      </li>
+
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="9.3">Description</a><br>
+</h3>
+
+
+
+
+
+
+
+<p>Cette routine permet de d&eacute;couvrir pour le champ
+&lt;cha&gt; (précédemment identifié par <i>MEDchampInfo/efchai</i>) 
+l'existence de valeurs sur les entit&eacute;s &lt;typent&gt; de type g&eacute;om&eacute;trique
+&lt;typegeo&gt; :
+<UL>
+<LI>
+Si l'utilisateur ne connait pas les
+entit&eacute;s support et l'(es) &eacute;tape(s) de calcul&nbsp;
+relative(s) au champ qu'il veut lire, il appelle g&eacute;n&eacute;ralement cette routine au sein d'une double boucle
+sur les valeurs &lt;typent&gt; et &lt;typgeo&gt;.<br>
+
+
+<LI>
+Si un champ r&eacute;sultat existe, elle retourne le nombre d'&eacute;tapes de calcul disponibles pour le champ &lt;cha&gt;.<br>
+</UL>
+</P>
+
+<h4>Gestion des &eacute;tapes de calcul et/ou de plusieurs maillages associ&eacute;s</h4>
+
+
+
+
+
+<p>
+Pour la suite des traitements, différents cas d'utilisation se présentent selon
+les choix opérés :
+<ul>
+<LI> <i>Dans le cas d'une utilisation de MED ou l'ensemble de vos interlocuteurs ne
+gère pas les séquences de calcul ou que votre propre code
+n'est pas en mesure de les traiter</I> : 
+<UL>
+<LI> Si plus d'une séquence de calcul existe, vous devez renvoyer un 
+     avertissement ou une erreur. 
+<LI> Vous ne traiter alors que le cas où vos résultats sont associés
+     à aucun pas de temps, ni numéro d'ordre (MED_NOPDT,MED_NONOR). 
+     Dans cas de figure, Vous n'avez pas
+     besoin par la suite d'utiliser la routine <i>MEDpasdetempsInfo/efpdti</i> pour identifier
+     l'ensemble des séquences de calcul. 
+</UL>
+
+<LI>
+<I> Dans le cas où vous gérez les séquences de calcul, deux cas d'utilisation 
+se présentent pour la suite des traitements </I> :
+<ol>
+
+<li><i>L'ensemble de vos interlocuteurs ne g&eacute;re pas les
+r&eacute;f&eacute;rences multiples aux maillages ou votre propre code n'est pas en mesure de les traiter </i> :
+<ul>
+<li> La routine <I>MEDnChampRef/efnref</I> permet de s'assurer qu'il n'y a pas plus
+d'un maillage associ&eacute; à la séquence de calcul. 
+<LI> La routine <i>MEDnVal/efnval</i>  
+      permet de connaitre la taille mémoire à allouer 
+      pour stocker les valeurs du champ (utiliser le paramètre <i>MED_NOREF</I> pour indiquer que vous utilisez le paramètre
+      par défaut).
+<LI> La routine <i>MEDchampLire/efchal</i>  
+     permet de lire les valeurs du champ sur le maillage par défaut
+     (utiliser le paramètre <i>MED_NOREF</I> pour indiquer que vous utilisez le paramètre
+      par défaut).
+<LI> Vous pouvez ensuite facilement&nbsp; tester le caract&egrave;re&nbsp;
+     local ou distant du maillage par défaut. Cette localisation vous sera
+     indiquée par la routine <i>MEDchampLire/efchal</i>. 
+</UL>
+  <li> <i>Vous g&eacute;rez les r&eacute;f&eacute;rences multiples aux maillages 
+       dans une même séquence de calcul </i> : 
+  <UL>
+  <LI> La routine <i>MEDnChampRef/efnref</i> permet de 
+       conna&icirc;tre le nombre de maillage
+       associés à cette séquence.
+  <LI> Pour chaque maillage référencé :
+  <UL>
+  <LI> La  routine <i>MEDchampRefInfo/efrefi</I> 
+       permet d'identifier chacun de ces maillages.
+  <LI> La routine <i>MEDnVal/efnval</i>  permet de connaître
+       la taille mémoire à  allouer pour stocker les valeurs du champ
+       associées à  chaque maillage.
+  <LI> La routine <i>MEDchampLire/efchal</i> permet enfin de lire ces valeurs. 
+  <LI> Vous pouvez ensuite facilement&nbsp; tester le caract&egrave;re&nbsp;
+     local ou distant du maillage. Cette localisation vous sera
+     indiquée par la routine <i>MEDchampLire/efchal</i>. 
+  </UL>
+</ul>
+</ol>
+</UL>
+</P>
+
+
+
+
+<h3><a name="9.4">Remarques</a></h3>
+
+
+
+
+
+
+
+<p>
+<UL>
+
+<LI> Bien qu'il soit informatiquement possible d'avoir un nombre d'&eacute;tapes
+diff&eacute;rent en fonction&nbsp; du couple ("typent","typgeo"), la pr&eacute;sente
+documentation l'interdit. Cette routine verra son interface modifi&eacute;e par
+la suppression des param&egrave;tres &lt;typent&gt; et &lt;typegeo&gt;.<br>
+
+<LI>Le nom du champ est cod&eacute; sur MED_TAILLE_NOM (32)
+caract&egrave;res.
+
+<LI> Quelques remarques sur les paramètres :
+<ul>
+
+
+  <li> <b>typent</b> (IN) : type d'entit&eacute; sur lequel porte les
+r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+  </li>
+  <li> <b>typgeo</b> (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute; s'il y a lieu :
+    <ul>
+      <li> <b>MED_POINT1</b> : point &agrave; 1 noeud.
+      </li>
+      <li> <b>MED_SEG2</b> : segment &agrave; 2 noeuds.
+      </li>
+      <li> <b>MED_SEG3</b> : segment &agrave; 3 noeuds.
+      </li>
+      <li> <b>MED_TRIA3</b> : triangle &agrave; 3 noeuds.
+      </li>
+      <li> <b>MED_TRIA6</b> : triangle &agrave; 6 noeuds. </li>
+      <li> <b>MED_QUAD4</b> : quadrangle &agrave; 4 noeuds.
+      </li>
+      <li> <b>MED_QUAD8</b> : quadrangle &agrave; 8 noeuds.
+      </li>
+      <li> <b>MED_TETRA4</b> : t&eacute;tra&egrave;dre &agrave; 4
+noeuds.
+      </li>
+      <li> <b>MED_TETRA10</b> : t&eacute;tra&egrave;dre &agrave; 10
+noeuds.
+      </li>
+      <li> <b>MED_HEXA8</b> : hexa&egrave;dre &agrave; 8 noeuds.
+      </li>
+      <li> <b>MED_HEXA20</b> : hexa&egrave;dre &agrave; 20 noeuds.
+      </li>
+      <li> <b>MED_PENTA6</b> : penta&egrave;dre &agrave; 6 noeuds.
+      </li>
+      <li> <b>MED_PENTA15</b> : penta&egrave;dre &agrave; 15 noeuds.
+      </li>
+      <li> <b>MED_PYRA5</b> : pyramide &agrave; 5 noeuds.
+      </li>
+      <li> <b>MED_PYRA13</b> : pyramide &agrave; 13 noeuds.</li>
+      <li> <b>MED_POLYGONE</b> : polygone quelconque.
+      <li> <b>MED_POLYEDRE</B> : polyèdre quelconque.
+
+    </ul>
+  </li>
+</ul>
+
+</UL>
+
+
+
+
+
+
+<h1> <a name="10.">Lecture des informations sur un pas de temps</a></h1>
+
+
+
+
+
+
+
+<h3> <a name="10.1">Interface C</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>MEDpasdetempsInfo</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err <br>MEDpasdetempsInfo(med_idt fid, char *cha, med_entite_maillage typent, med_geometrie_element typgeo,<br>		  int ind, med_int * ngauss, med_int * numdt, med_int * numo,<br clear="all">                  char * dtunit, med_float * dt, char * maa, med_booleen * local, med_int *nmaa)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier.
+      </li>
+      <li> <b>cha</b> (IN) : nom du champ.
+      </li>
+      <li> <b>typent</b> (IN) : type de l'entit&eacute;
+consid&eacute;r&eacute;.
+      </li>
+      <li> <b>typgeo</b> (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute; s'il y a lieu.
+      </li>
+      <li> <b>ind</b> (IN) : indice du pas de temps dans le champ.</li>
+      <li><b>ngauss</b> (OUT) : nombre de points de Gauss, MED_NOPG si aucun.</li>
+      <li> <b>numdt</b> (OUT) : num&eacute;ro du&nbsp; pas de temps.</li>
+      <li><b>numo</b> (OUT) : num&eacute;ro d'ordre.</li>
+      <li> <b>dtunit</b> (OUT) : unit&eacute; du pas de temps.</li>
+      <li><b>dt</b> (OUT) : valeur flottante du pas de temps.</li>
+      <li> <b>maa</b> (OUT) :&nbsp; le nom du&nbsp; maillage par
+d&eacute;faut sur lequel le champ&nbsp; r&eacute;sultat s'applique au
+couple (numdt,numo) donn&eacute;.<br>
+      </li>
+      <li> <b>local </b>(OUT)&nbsp; : MED_VRAI si le lien est local, MED_FAUX sinon.</li><li><b>nmaa</b> (OUT)&nbsp; : le nombre de maillages r&eacute;f&eacute;renc&eacute;s</li>
+
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="10.2">Interface FORTRAN</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>efpdti</b>
+  </li>
+  <li> <b>Signature</b> :
+    
+    <pre>      subroutine efpdti(fid,cha,typent,typgeo,ind,ngauss,<br>     1                  numdt,numo,dtunit,dt,maa,local,nmaa,cret)<br>      integer fid,typent,typgeo,ind,ngauss,numdt,numo,nmaa,cret<br>      character*32 cha,maa<br>      character*16 dtunit<br>      logical local<br>      real*8 dt</pre>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Param&egrave;tres</b> :
+    <ul>Idem C +<li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+
+<h3> <a name="10.3">Description</a></h3>
+
+
+
+
+
+
+<P>
+Lecture des informations caractérisant une séquence de calcul (pas de temps, numéro d'ordre) :
+<ul>
+<LI> Une fois le nombre d'&eacute;tapes de calcul connu (information fournie par la routine <i>MEDnPasTemp/efnpdt</I>),
+     il est possible de lire les informations caract&eacute;risant chaque
+     &eacute;tape par it&eacute;ration sur &lt;ind&gt;.
+<LI> La séquence de calcul est identifiée par les param&egrave;tres
+     &lt;numdt&gt; et &lt;numo&gt; (les valeurs renvoyées peuvent
+     être MED_NOPDT et MED_NONOR).
+<LI> Si&nbsp; &lt;numdt&gt; est diff&eacute;rent de MED_NOPDT, la valeur et
+l'unit&eacute; de la date sont donn&eacute;es respectivement&nbsp; par
+les paramètres &lt;dt&gt; et &lt;dtunit&gt;. 
+<LI> La routine indique le maillage par
+d&eacute;faut &lt;maa&gt; pour cette &eacute;tape de calcul, sa
+localité &lt;local&gt; et s'il existe d'autres maillages
+associ&eacute;s par l'interm&eacute;diaire de &lt;nmaa&gt;.<br>
+</UL>
+</P>
+
+
+
+
+
+<h4>Gestion des &eacute;tapes de calcul et/ou de plusieurs maillages associ&eacute;s<br>
+</h4>
+
+
+
+
+<p>
+Pour la suite des traitements, différents cas d'utilisation se présentent selon
+les choix opérés :
+<ol>
+
+<li><i>L'ensemble de vos interlocuteurs ne g&eacute;re pas les
+r&eacute;f&eacute;rences multiples aux maillages ou votre propre code n'est pas en mesure de les traiter </i> :
+<ul>
+<li> La routine <I>MEDnChampRef/efnref</I> permet de s'assurer qu'il n'y a pas plus
+d'un maillage associ&eacute; à la séquence de calcul. 
+<LI> La routine <i>MEDnVal/efnval</i>  
+      permet de connaitre la taille mémoire à allouer 
+      pour stocker les valeurs du champ (utiliser le paramètre <i>MED_NOREF</I> pour indiquer que vous utilisez le paramètre
+      par défaut).
+<LI> La routine <i>MEDchampLire/efchal</i>  
+     permet de lire les valeurs du champ sur le maillage par défaut
+     (utiliser le paramètre <i>MED_NOREF</I> pour indiquer que vous utilisez le paramètre
+      par défaut).
+<LI> Vous pouvez ensuite facilement&nbsp; tester le caract&egrave;re&nbsp;
+     local ou distant du maillage par défaut. Cette localisation vous sera
+     indiquée par la routine <i>MEDchampLire/efchal</i>. 
+</UL>
+  <li> <i>Vous g&eacute;rez les r&eacute;f&eacute;rences multiples aux maillages 
+       dans une même séquence de calcul </i> : 
+  <UL>
+  <LI> La routine <i>MEDnChampRef/efnref</i> permet de 
+       conna&icirc;tre le nombre de maillage
+       associés à cette séquence.
+  <LI> Pour chaque maillage référencé :
+  <UL>
+  <LI> La  routine <i>MEDchampRefInfo/efrefi</I> 
+       permet d'identifier chacun de ces maillages.
+  <LI> La routine <i>MEDnVal/efnval</i>  permet de connaître
+       la taille mémoire à  allouer pour stocker les valeurs du champ
+       associées à  chaque maillage.
+  <LI> La routine <i>MEDchampLire/efchal</i> permet enfin de lire ces valeurs. 
+  <LI> Vous pouvez ensuite facilement&nbsp; tester le caract&egrave;re&nbsp;
+     local ou distant du maillage. Cette localisation vous sera
+     indiquée par la routine <i>MEDchampLire/efchal</i>. 
+  </UL>
+</ul>
+</ol>
+</P>
+
+
+
+
+
+
+<h3> <a name="10.4">Remarques</a></h3>
+
+
+
+<P>
+
+<UL>
+
+<LI>Pour un code qui ne g&egrave;re pas d'&eacute;tape de calcul 
+    la valeur obtenue pour les parmètres &lt;numdt&gt; et &lt;numo&gt; doit toujours &ecirc;tre
+    MED_NOPDT,MED_NONOR.
+
+
+
+
+
+<LI>Le nombre de points de gauss
+est li&eacute; au type g&eacute;om&eacute;trique de
+l'&eacute;l&eacute;ment et doit donc &ecirc;tre constant pour un type
+d'entit&eacute; et un type g&eacute;om&eacute;trique fix&eacute;.<br>
+
+</UL>
+</P>
+
+
+
+
+
+
+
+<h1><A NAME="51">Lecture du nombre de maillage référencés dans une séquence de calcul</A></h1>
+
+
+
+
+
+
+
+<h3><A NAME="51.1">Interface C</A></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li><b>Nom : MEDnChampRef</b></li>
+  <li><b>Signature :</b>
+    <pre>med_int<br clear="all">MEDnChampRef(med_idt fid,char *cha,med_entite_maillage typent, med_geometrie_element typgeo,<br>, med_int numdt, med_int numo) <br></pre>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<b>Param&egrave;tres</b> :
+<ul>
+
+
+
+
+
+
+
+  <li> <b>fid</b> (IN) : descripteur du fichier.
+  </li>
+  <li> <b>cha</b> (IN) : nom du champ.
+  </li>
+  <li> <b>typent</b> (IN) : type de l'entit&eacute;
+consid&eacute;r&eacute;e.
+  </li>
+  <li> <b>typgeo</b> (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute;, s'il y a lieu.
+  </li>
+  <li> <b>numdt</b> (IN) : num&eacute;ro du pas de temps s'il y a
+lieu.
+  </li>
+  <li> <b>numo</b> (IN) : num&eacute;ro d'ordre s'il y a lieu.</li>
+  <li><b>Code retourn&eacute;</b> : nombre de maillages
+associ&eacute;s au champ (cha,typent,typgeo,numdt,numo), 0 si aucun, -1 si erreur<br>
+</li>
+</ul>
+
+
+<br>
+
+
+<h3><A NAME="51.2">Interface FORTRAN</A></h3>
+
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+<li>
+  <b>Nom</b> : <b>efnref</b></li><li> <b>Signature</b> :
+    <pre>      
+    efnref(fid,cha,typent,typgeo,numdt,numo,n,cret)
+
+    integer fid,tyent,typgeo,numdt,numo,n,cret
+    character*32 cha<br>
+    </pre>
+  </li><li> <b>Param&egrave;tres</b> :</li>
+  <ul>
+    <li>Idem&nbsp; Interface C + </li>
+    <li><b>n</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (OUT) : nombre de maillages
+associ&eacute;s au champ (cha,typent,typgeo,numdt,numo), 0 si aucun
+      </li>
+    <li> <b>cret</b>&nbsp; (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+  </ul>
+
+  
+
+</ul>
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<h3 style="text-align: left;">Description</h3>
+
+
+
+
+
+
+
+
+<p>Cette routine renvoie le nombre de maillages associ&eacute;s au champ &lt;cha&gt;
+   sur les entit&eacute;s &lt;typent&gt; de type g&eacute;om&eacute;trique
+   &lt;typgeo&gt; &agrave; l'&eacute;tape de calcul
+  (&lt;numdt&gt;,&lt;numo&gt;).
+</P>
+
+
+
+
+
+
+
+
+
+<h3> <a name="11.4">Remarques</a></h3>
+
+
+
+
+
+<p>
+
+<ul>
+
+
+
+
+<LI>Cette information est &eacute;galement
+renvoy&eacute;e par la routine <i>MEDpasdetempsInfo/efpdti</i>. 
+La routine <i>MEDnChampRef/efnref</I> est donc utile dans
+le cas d'une communaut&eacute; d'utilisateurs ou d'un code ne g&eacute;rant pas les
+&eacute;tapes de calcul mais g&eacute;rant les r&eacute;f&eacute;rences
+multiples aux maillages.
+
+
+<li><i>Apport fonctionnel de MED-fichier V2.2 :&nbsp;</i> 
+    possibilité d'associer plusieurs maillages dans une même séquence
+    de calcul.
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1><a name="11.">Lecture du nombre de valeurs dans un champ</a></h1>
+
+
+
+
+
+
+
+<h3> <a name="11.1">Interface C</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+  <li> <b>Signature</b> :
+    
+    <pre>med_int <br>MEDnVal(med_idt fid, char *cha, med_entite_maillage typent, <br>	med_geometrie_element typgeo, med_int numdt, med_int numo, char * maa, med_mode_profil pflmod)<br></pre>
+  </li>
+</ul>
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>MEDnVal</b>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; (IN) &nbsp; : descripteur du fichier.
+      </li>
+      <li> <b>cha</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; (IN)&nbsp; : nom du champ.
+      </li>
+      <li> <b>typent</b>&nbsp;&nbsp; (IN)&nbsp; : type de l'entit&eacute;
+consid&eacute;r&eacute;e.
+      </li>
+      <li> <b>typgeo</b>&nbsp;&nbsp; (IN)&nbsp; : type g&eacute;om&eacute;trique de
+l'entit&eacute;, s'il y a lieu.
+      </li>
+      <li> <b>numdt</b>&nbsp;&nbsp; (IN)&nbsp; : num&eacute;ro du pas de temps s'il y a
+lieu.
+      </li>
+      <li> <b>numo</b>&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : num&eacute;ro d'ordre s'il y a lieu.</li><li><span style="font-weight: bold;">maa</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : le nom du maillage sur lequel s'applique le champ <br>
+      </li>
+      <li><span style="font-weight: bold;">pflmod</span>&nbsp; (IN)&nbsp; : Indique s'il faut calculer le nombre de valeurs pour un mode MED_COMPACT ou MED_GLOBAL.<br>
+        <br>
+      </li>
+
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : nombre de
+valeurs dans le champs
+sur les entit&eacute;s du maillage sp&eacute;cifi&eacute;es et selon le
+pas de temps et le num&eacute;ro d'ordre. La valeur -1 est
+retourn&eacute; si le champ n'existe pas pour les param&egrave;tres
+demand&eacute;s.<br>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+<h3> <a name="11.2">Interface FORTRAN</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>efnval</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efnval(fid,cha,typent,typgeo,numdt,numo,maa,pflmod,n,cret)<br>      integer fid,typent,typgeo,n,cret<br>      integer numdt, numo, pflmod<br>      character *(*) cha, maa<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :<ul><li>Idem&nbsp; Interface C + </li><li><b>n</b> (OUT) : nombre de valeurs dans le champs sur les
+entit&eacute;s du maillage sp&eacute;cifi&eacute;es et selon le pas de
+temps et le num&eacute;ro d'ordre.
+      </li>
+
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="11.3">Description</a></h3>
+
+
+
+
+
+
+
+<p>
+Retourne le nombre de valeurs du champ &lt;cha&gt; &agrave; l'&eacute;tape de calcul (&lt;numdt&gt;,&lt;numo&gt;) sur les
+entit&eacute;s &lt;tyent&gt; de type g&eacute;om&eacute;trique &lt;typgeo&gt; du maillage &lt;maa&gt;.
+<P>
+<P>
+Si un profil existe pour ce champ, cette routine calcule le nombre de valeurs pour une future lecture en mode :<br>
+
+<ol>
+
+<li><i>MED_COMPACT</i> : Seules les valeurs relatives au &lt;profil&gt; (renvoy&eacute; par <I>MEDchampLire/efchal</I> ) seront
+en m&eacute;moire. Si aucun profil n'existe l'appel est &eacute;quivalent &agrave; MED_GLOBAL.<br>
+</li><li><I>MED_GLOBAL</I> : La totalit&eacute; des
+valeurs du champ seront lues en m&eacute;moire. La routine <i>MEDchampLire/efchal</I> s'occupera de
+placer en m&eacute;moire les valeurs en fonction des num&eacute;ros
+indiqu&eacute;s par le&nbsp; &lt;profil&gt;.<br>
+</li>
+</ol>
+
+<P>
+Si vous ne gérez pas les
+r&eacute;f&eacute;rences multiples aux maillages :
+<ul>
+<LI>  Vous devez utiliser  le paramètre
+<i>MED_NOREF</I> pour r&eacute;f&eacute;rencer le maillage par d&eacute;faut
+   à la fois dans <I>MEDnVal/efnval</I> et <i>MEDchampLire/efchal</i>.
+</UL>
+</p>
+
+
+
+
+
+<h3> <a name="11.4">Remarques</a></h3>
+
+
+
+
+
+<UL>
+
+<LI>Le calcul du nombre de valeurs prend en compte le nombre de points
+de Gauss mais pas le nombre de composantes du champ. Il
+convient donc de multiplier le nombre de valeurs obtenu par le nombre
+de composantes du champ.
+
+<li><i>Apport fonctionnel de MED-fichier V2.2 : </I>
+    <UL>
+    <LI> Il est d&eacute;sormais
+possible de conna&icirc;tre de fa&ccedil;on pr&eacute;cise la taille
+&agrave; allouer si un profil est utilis&eacute;.
+    <LI> Il est désormais possible de référencer plusieurs maillages dans une même séquence de calcul.
+</UL>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+<h1><a name="Lecture_des_valeurs_dans_un_champ"></a> <a name="12.">Lecture des valeurs dans un champ</a></h1>
+
+
+
+
+
+
+
+<h3> <a name="12.1">Interface C</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>MEDchampLire</b>
+  </li>
+  <li> <b>Signature</b> :
+    
+    <pre>med_err <br>MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switch modswt,med_int numco,<br>	     char * locname, char *profil, med_mode_profil pflmod, med_entite_maillage typent, med_geometrie_element typgeo,<br>	     med_int numdt, med_int numo)<br></pre>
+</li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (IN) : descripteur du fichier.
+      </li>
+      <li> <b>maa</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(IN/OUT) : 
+<ul>
+<LI> IN : Nom du maillage sur lequel porte les r&eacute;sultats.
+<LI> IN/OUT :
+<OL>
+<LI> IN : <I>MED_NOREF</I> 
+<LI> OUT : nom du maillage par défaut.
+</UL>
+</OL>
+      </li>
+
+      <li> <b>cha</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : nom du champ o&ugrave; lire les valeurs.
+      </li>
+      <li> <b>val</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; (OUT) : tableau des valeurs.
+      </li>
+      <li> <b>modswt</b>&nbsp;&nbsp;&nbsp;&nbsp; (IN) : mode de stockage des donn&eacute;es
+dans "val".
+      </li>
+      <li> <b>numco</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro de composante &agrave;
+s&eacute;lectionner pour la lecture s'il y a lieu.
+      </li>
+      <li> <b>locname</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : nom du mod&ugrave;le de localisation des points de Gauss pour le type g&eacute;om&eacute;trique concern&eacute;.
+      </li>
+      <li> <b>profil</b>&nbsp;&nbsp;&nbsp;&nbsp; (OUT) : nom du profil utilis&eacute;.</li><li><b>pflmod</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Indique comment lire les informations en m&eacute;moire. </li>
+
+      <li> <b>typent</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : type d'entit&eacute; sur lequel porte
+les r&eacute;sultats.
+      </li>
+      <li> <b>typgeo</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute; s'il y a lieu.
+      </li>
+      <li> <b>numdt</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro du pas de temps s'il y a
+lieu.
+      </li>
+      <li> <b>numo</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro d'ordre s'il y a lieu.
+      </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="12.2">Interface FORTRAN</a></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+
+
+
+
+  <li> <b>Nom</b> : <b>efchal</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efchal(fid,maa,cha,val,<br>     1                  modswt,numco,locname,profil,pflmod,<br>     1                  typent,typgeo,<br>     1                  numdt, numo,cret)<br>      character *(*) cha,maa,locname,profil<br>      integer fid,val(*),n,typent,typgeo,cret<br>      integer modswt,numco,pflmod,numdt,numo<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul><li>Idem interface C +<br>
+ </li><li><b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+
+    </ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> <a name="12.3">Description</a><br>
+</h3>
+
+<P>
+Lecture des valeurs dans un champ de résultat :
+<UL>
+<LI> Il est possible de lire le champ
+&lt;cha&gt; &agrave; l'&eacute;tape de calcul
+(&lt;numdt&gt;,&lt;numo&gt;) sur un ensemble
+d'entit&eacute;s &lt;typent&gt; de type g&eacute;om&eacute;trique
+&lt;typgeo&gt; existantes dans le maillage &lt;maa&gt;. 
+<LI> Cet ensemble
+peut &ecirc;tre&nbsp; la totalit&eacute; des entit&eacute;s disponibles
+ou un ensemble r&eacute;duit d&eacute;finit par un &lt;profil&gt;. <br>
+<LI> Si le champ
+porte sur plusieurs types d'entit&eacute;s et/ou types
+g&eacute;om&eacute;triques, sa lecture s'effectue
+par des appels successifs &agrave; la routine.
+</ul>
+</p>
+
+
+
+
+
+
+<h4>Lecture des valeurs du champ pour diff&eacute;rentes &eacute;tapes de calcul <br>
+</h4>
+
+
+<p>
+<UL>
+ 
+<LI> 
+Il est possible de lire des ensembles diff&eacute;rents de valeurs
+pour une même séquence de calcul identifiée par le couple
+(&lt;numdt&gt;,&lt;numo&gt;) en faisant varier le paramètre &lt;maa&gt;
+qui permet d'identifier le maillage référencé :
+<ul>
+<LI>  Le nombre de maillage r&eacute;f&eacute;renc&eacute;s 
+      dans une séquence de calcul ainsi que le nom du maillage
+      par défaut sont fournis par la routine
+      <I>MEDpasdetempsInfo/efpdti</I>. Le nombre de 
+      maillage référencés est également fourni par la routine
+      <i>MEDnChampRef/efnref</i>.
+<LI> La routine <i>MEDchampRefInfo/efrefi</I> permet d'identifier
+     tous les maillages référencés en supplément du maillage par défaut.
+
+</UL>
+
+<LI> 
+Dans le cas d'une utilisation exclusive des dates, le paramètre &lt;numo&gt; est&nbsp;
+positionn&eacute; &agrave; MED_NONOR,&nbsp; la date du pas de temps est&nbsp; &lt;dt&gt; et son unit&eacute;&nbsp; &lt;dtunit&gt;. <br>
+
+<LI>
+Dans le cas d'une utilisation exclusive d'&eacute;tapes
+it&eacute;ratives, &lt;numdt&gt; est positionn&eacute;e &agrave;
+MED_NOPDT, &lt;numo&gt; est l'&eacute;tape d'it&eacute;ration.<br>
+
+
+<LI>A une &eacute;tape de calcul fix&eacute;e et un maillage fix&eacute;, un unique profil peut &ecirc;tre d&eacute;fini
+ 
+<LI> A
+une &eacute;tape de calcul fix&eacute;e et un maillage fix&eacute;, une seule
+localisation des points de Gauss peut &ecirc;tre d&eacute;finie.
+
+
+<LI>
+Si vous ne gérez pas les &eacute;tapes de calcul et les r&eacute;f&eacute;rences multiples aux maillages :
+<ul>
+<li> Le paramètre&lt;maa&gt; doit &ecirc;tre positionn&eacute; &agrave; MED_NOREF.
+<li> Le paramètre &lt;numdt&gt; doit être positionné à MED_NOPDT 
+<li> Le paramètre &lt;numo&gt;  doit être positionné à MED_NONOR.&nbsp; 
+</UL>
+A noter qu'au pr&eacute;alable la routine
+<I>MEDnVal/efnval</I> permet de connaître la taille du tableau
+des valeurs à lire. Cette routine prend en compte le profil eventuel et le nombre de
+points de GAUSS . 
+</UL>
+
+
+
+
+
+
+
+<h4>Entrelacement des donn&eacute;es en m&eacute;moire</h4>
+
+
+
+
+
+
+
+<p>Si le champ a plus d'une composante, il est possible
+de d&eacute;finir le mode de repr&eacute;sentation m&eacute;moire
+attendu :<br>
+</p>
+
+
+
+
+
+
+
+<ol>
+
+
+
+
+
+
+<li><I>MED_FULL_INTERLACE</I> : Les diff&eacute;rentes composantes d'une
+entit&eacute; apparaissent avant celles de l'entit&eacute; suivante
+(X1Y1Z1X2Y2Z2.....).</li>
+
+<li><I>MED_NO_INTERLACE</I>
+: Les composantes de n&deg;i de toutes les entit&eacute;s apparaissent
+avant celles de n&deg;i+1 (X1X2....Y1Y2....Z1Z2...).<br>
+</li>
+</ol>
+
+
+
+
+
+
+<h4>Maillage local ou distant<br>
+
+</h4>
+
+
+
+
+
+
+<UL>
+
+<LI> Le maillage est indiff&eacute;rement local (m&ecirc;me fichier
+MED) ou distant (fichiers MED diff&eacute;rents). <br>
+
+
+<LI> Il n'est
+pas possible d'avoir &agrave; la fois un maillage local de nom &lt;maa1&gt; et un maillage
+distant de m&ecirc;me nom.
+
+
+<LI> Pour chaque r&eacute;f&eacute;rence &agrave; un maillage, il est
+possible d'obtenir un &lt;profil&gt; diff&eacute;rent.<br>
+
+
+<LI> Pour chaque r&eacute;f&eacute;rence &agrave; un maillage, il est
+possible d'obtenir une localisation des points de Gauss
+&lt;locname&gt; diff&eacute;rente.
+
+
+</UL>
+
+<h4>Lecture d'une composante et/ou d'un sous-ensemble
+d'entit&eacute;s de m&ecirc;me type g&eacute;om&eacute;trique (profil)<br>
+</h4>
+
+<p>Il est possible de lire uniquement une composante et/ou un sous
+ensemble d'entit&eacute;s : </p>
+
+<ol>
+
+<li><i>Lecture d'une composante</i> : Le param&egrave;tre
+&lt;numco&gt; indique&nbsp; le num&eacute;ro de la composante &agrave;
+lire parmi les composantes disponibles. M&ecirc;me pour
+la relecture d'une seule composante, &lt;val&gt; doit avoir un
+emplacement m&eacute;moire r&eacute;serv&eacute; pour toutes les composantes. 
+Le mot cl&eacute;&nbsp; MED_ALL
+s&eacute;lectionne toutes les composantes. Par appels successifs
+&agrave; la routine il est possible de lire les
+diff&eacute;rentes composantes. Cette
+s&eacute;lection prend en compte le mode de stockage &lt;modswt&gt;
+utilis&eacute; en m&eacute;moire. <br>
+  </li><li><i>Lecture
+d'un sous-ensemble d'entit&eacute;s de
+m&ecirc;me type g&eacute;om&eacute;trique</i>. Si le champ &agrave;
+&eacute;t&eacute; pr&eacute;alablement &eacute;crit avec un
+profil&nbsp; le nom du &lt;profil&gt;
+est retourn&eacute;. Il d&eacute;crit le sous-ensemble
+des entit&eacute;s &lt;typent&gt; de
+type g&eacute;om&eacute;trique &lt;typgeo&gt;&nbsp; pour lesquelles
+&lt;val&gt; contient des valeurs.&nbsp; Les profils utilis&eacute;s par
+un ensemble de
+champs doivent &ecirc;tre stock&eacute;s dans le m&ecirc;me fichier que
+ces champs. <br>
+</li>
+</ol>
+
+
+
+
+
+<P>
+L'utilisation conjointe des deux modes de s&eacute;lection est
+possible. Il est également possible d'utiliser les deux modes de s&eacute;lection
+et une localisation des points de Gauss.<br>
+</P>
+
+
+
+
+
+
+<P>
+Le param&egrave;tre &lt;pflmod&gt; permet l'enregistrement en m&eacute;moire
+des valeurs relatives au &lt;profil&gt; selon deux modes :<br>
+<ol>
+
+<li><i>MED_COMPACT</i> : 
+<ul>
+<LI> Seule les valeurs relatives au &lt;profil&gt; sont
+en m&eacute;moire. 
+<LI> Les points de Gauss apparaissent&nbsp; normalement
+en m&eacute;moire. 
+<LI> L'entrelacement est pris en compte.
+</UL>
+</li><li><I>MED_GLOBAL</I>
+(en test) : 
+<UL>
+<LI> La totalit&eacute; des
+valeurs du champ sont en m&eacute;moire. 
+<LI> La routine <i>MEDchampLire/efchal</i> s'occupe de placer en m&eacute;moire les valeurs
+ en fonction des num&eacute;ros
+indiqu&eacute;s par le&nbsp; &lt;profil&gt;. 
+<LI>Les points de Gauss
+apparaissent&nbsp; normalement en m&eacute;moire. 
+<LI>L'entrelacement est pris en
+compte.</li>
+</UL>
+</ol>
+
+L'ensemble de num&eacute;ros d'entit&eacute;s utilis&eacute; pour
+d&eacute;finir le profil utilise la num&eacute;rotation implicite
+(ordre d'apparition des entit&eacute;s par index croissant) des
+entit&eacute;s. Elle ne prend pas en compte l'&eacute;criture des
+num&eacute;ros optionnels d'entit&eacute;s.
+
+</P>
+
+
+
+
+<h4>Lecture des valeurs aux points de Gauss</h4>
+
+
+
+
+
+
+<UL>
+<LI> Les
+valeurs du champ peuvent &ecirc;tre d&eacute;finies sur les points
+de Gauss des éléments d'un maillage.
+
+<LI> Dans ce cas, la routine <i>MEDchampLire/efchal</i>
+     retourne le nom de l'élément de référence de localisation des points de Gauss
+     dans le paramètre &lt;locname&gt;. Cette élément de référence
+     d&eacute;crit la localisation des points de Gauss pour une entit&eacute;
+     &lt;typent&gt;, &lt;typgeo&gt; de r&eacute;f&eacute;rence. Le type
+g&eacute;om&eacute;trique utilis&eacute; &agrave; la d&eacute;finition
+de la localisation est le m&ecirc;me que le
+param&egrave;tre &lt;typgeo&gt; pass&eacute; &agrave; 
+la routine <i>MEDchampLire/efchal</I>. 
+
+
+<LI> Les
+valeurs (scalaires, vectorielles) aux points de Gauss d'une
+entit&eacute; sont contig&uuml;es (quel que soit le mode
+d'entrelacement). Dans le cas d' un
+champ &agrave; plus d'une composante,&nbsp; le mode
+d'entrelacement&nbsp; &lt;modswt&gt; s'applique &agrave; la valeur en
+chaque point de Gauss comme dans le cas d'une valeur (vectorielle) sur
+une
+entit&eacute; classique. 
+
+<LI> La taille de &lt;val&gt; retourn&eacute;e par
+la routine <i>MEDnVal/efnval</i> prendre en compte le
+nombre de points de gauss utilis&eacute;.
+
+<LI> Il
+est possible d'avoir une localisation des points de Gauss avec les
+deux types de s&eacute;lection d&eacute;finies
+pr&eacute;c&eacute;dement.<br>
+
+<LI> Si le champ ne porte pas sur les points de Gauss,
+ la valeur <i>MED_NOGAUSS</i> est retournée dans 
+ le paramètre &lt;locname&gt;.
+
+</UL>
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<h3> <a name="12.4">Remarques</a></h3>
+
+
+
+
+
+
+
+<p>
+
+Précisions supplémentaires sur les paramètres :
+<ul>
+
+
+
+
+
+
+
+  <li> <b>modswt</b> &nbsp;&nbsp; &nbsp; (IN) : MED_FULL_INTERLACE ou MED_NO_INTERLACE.
+  </li>
+  <li> <b>locname</b> (OUT) : nom de la localisation de taille MED_TAILLE_NOM,
+MED_NOGAUSS sinon.</li><li><b>numco</b>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; (IN) : num&eacute;ro de composante &agrave;
+s&eacute;lectionner pour la lecture s'il y a lieu,
+MED_ALL sinon..
+  </li>
+
+  <li> <b>profil</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (OUT) : nom du profil utilis&eacute; s'il y a
+lieu, MED_NOPFL sinon.
+  </li>
+  <li> <b>pflmod&nbsp;&nbsp; &nbsp; &nbsp; </b>(IN) : {MED_NO_PFLMOD,MED_COMPACT,MED_GLOBAL}.</li><li><b>typent</b>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; (IN) : type d'entit&eacute; sur lequel porte les
+r&eacute;sultats, soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+  </li>
+
+  <li> <b>typgeo</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute; s'il y a lieu :
+    <ul>
+      <li> <b>MED_POINT1</b> : point &agrave; 1 noeud.
+      </li>
+      <li> <b>MED_SEG2</b> : segment &agrave; 2 noeuds.
+      </li>
+      <li> <b>MED_SEG3</b> : segment &agrave; 3 noeuds.
+      </li>
+      <li> <b>MED_TRIA3</b> : triangle &agrave; 3 noeuds.
+      </li>
+      <li> <b>MED_TRIA6</b> : triangle &agrave; 6 noeuds. </li>
+      <li> <b>MED_QUAD4</b> : quadrangle &agrave; 4 noeuds.
+      </li>
+      <li> <b>MED_QUAD8</b> : quadrangle &agrave; 8 noeuds.
+      </li>
+      <li> <b>MED_TETRA4</b> : t&eacute;tra&egrave;dre &agrave; 4
+noeuds.
+      </li>
+      <li> <b>MED_TETRA10</b> : t&eacute;tra&egrave;dre &agrave; 10
+noeuds.
+      </li>
+      <li> <b>MED_HEXA8</b> : hexa&egrave;dre &agrave; 8 noeuds.
+      </li>
+      <li> <b>MED_HEXA20</b> : hexa&egrave;dre &agrave; 20 noeuds.
+      </li>
+      <li> <b>MED_PENTA6</b> : penta&egrave;dre &agrave; 6 noeuds.
+      </li>
+      <li> <b>MED_PENTA15</b> : penta&egrave;dre &agrave; 15 noeuds.
+      </li>
+      <li> <b>MED_PYRA5</b> : pyramide &agrave; 5 noeuds.
+      </li>
+      <li> <b>MED_PYRA13</b> : pyramide &agrave; 13 noeuds.
+      <li> <b>MED_POLYGONE</b> : polygone quelconque.
+      <li> <b>MED_POLYEDRE</b> : polyèdre quelconque.
+
+    </ul>
+  </li>
+  <li> <b>numdt</b> (IN) : num&eacute;ro du pas de temps s'il y a
+lieu, MED_NOPDT sinon.
+  </li>
+  <li> <b>numo</b> (IN) : num&eacute;ro d'ordre s'il y a lieu,
+MED_NONOR sinon.</li>
+</ul>
+
+</P>
+
+
+
+<h1> <A NAME="50">Lecture des information sur un maillage référencé dans une séquence de calcul</A></h1>
+
+<h3><A NAME="50.1">Interface C</A></h3>
+
+<ul>
+
+<li> <b>Nom</b> : <b>MEDchampRefInfo</b>
+  </li><li> <b>Signature</b> :
+    <pre>med_err MEDchampRefInfo(med_idt fid,char *cha,<br>		med_entite_maillage typent, med_geometrie_element typgeo,<br>		int indice, med_int numdt, med_int numo,<br>		char * maa, med_booleen * local, med_int *ngauss)<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <br>
+<ul><li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (IN) : descripteur du fichier.
+      </li>
+      <li> <b>cha</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : nom du champ o&ugrave; lire les valeurs.</li>
+      <li><b>typent</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : type d'entit&eacute; sur lequel porte
+les r&eacute;sultats.</li>
+      <li><b>typgeo</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : type g&eacute;om&eacute;trique de
+l'entit&eacute; s'il y a lieu.</li>
+      <li> <b>indice</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : indice du pas de temps dans le champ.</li>
+      <li> <b>numdt</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro du pas de temps s'il y a
+lieu.
+      </li>
+      <li> <b>numo</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : num&eacute;ro d'ordre s'il y a lieu.</li>
+      <li><b>maa</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (OUT) : maillage associ&eacute;.</li>
+      <li><b>local</b> &nbsp;&nbsp;&nbsp;&nbsp; (OUT) : maillage local (MED_VRAI) ou distant (MED_FAUX).</li>
+</ul>
+    <ul>
+      <li><b>ngauss</b> (OUT) : nombre de points de Gauss.</li>
+    </ul>
+
+  </li><li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+<h3><A NAME="50.2">Interface FORTRAN</h3>
+
+
+<ul>
+
+<li> <b>Nom</b> : <b>efrefi</b>
+  </li><li> <b>Signature</b> :
+    <pre>      subroutine efrefi(fid, cha, typent, typgeo, indice, numdt, numo,<br>     1                  maa, local, ngauss, cret)<br>      integer fid,typent,typgeo,indice,cret<br>      integer numdt, numo, ngauss<br>      character *(*) cha, maa<br>      logical local<br>      integer edfrefi<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul>Idem C +<br>
+<li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li></ul>
+  </li>
+</ul>
+
+
+
+
+<h3> Description</h3>
+
+
+<P>
+La routine <i>MEDchampRefInfo/efrefi</i> permet d'identifier
+un maillage référencé dans une séquence de calcul.
+Les données lues sont :
+<ul>
+<LI> Le nom du maillage.
+<LI> Sa localisation (locale ou non).
+<LI> Le nombre de points de Gauss.
+</ul>
+</P>
+
+
+
+
+
+
+
+
+<h3> Remarques</h3>
+
+
+<p>
+<UL>
+<LI>La routine <i>MEDnChampref/efnref</I> fournit le nombre
+de maillages associés à une séquence de calcul. On peut alors
+itérer sur ces maillages pour les identifier avec la routine
+<i>MEDchampRefInfo/efrefi</i>.
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 :</I> 
+Possibilité de référencer plusieurs maillages dans une séquence de calcul.
+</ul>
+</P>
+
+
+<h1><a name="60">Ecriture d'un lien sur fichier distant dans un fichier</A></h1>
+
+
+
+<h3><a name="60.1">Interface C</A></h3>
+
+
+
+
+
+<ul>
+
+
+
+
+<li> <b>Nom</b> : <b>MEDlienEcr</b>
+  </li><li> <b>Signature</b> :
+    <pre>med_err<br>MEDlienEcr(med_idt fid, char *lienval, char *maa)<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : descripteur du fichier.
+      </li><li> <span style="font-weight: bold;">lienval</span>&nbsp;&nbsp; (IN) : chemin d'acc&egrave;s (absolu ou relatif) au fichier distant
+      </li><li> <span style="font-weight: bold;">maa </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : nom du lien.
+      </li></ul>
+  </li><li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+<h3><a name="60.2">Interface FORTRAN</A></h3>
+
+
+
+<ul>
+
+
+
+
+<li> <b>Nom</b> : <b>efliee</b>
+  </li><li> <b>Signature</b> :
+    <pre>      subroutine efliee(fid,lienval,maa,cret)<br>      integer fid,cret<br>      character *(*) lienval, maa<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <span style="font-weight: bold;">Idem C +</span><br>
+</li><li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li></ul>
+  </li>
+</ul>
+
+
+
+
+
+<h3> Description</h3>
+
+<P>
+Cette routine permet de r&eacute;f&eacute;rencer le
+fichier &lt;lienval&gt; comme &eacute;tant celui qui porte le maillage
+&lt;maa&gt;.
+</P>
+
+
+
+<h3> Remarques</h3>
+
+<UL>
+<LI> Un maillage &lt;maa&gt; ne peut pas &ecirc;tre &agrave; la fois distant et local.<br>
+<LI> La nature de la localisation des maillages référencés dans un champ est fournie par 
+     les routines :
+<ul> 
+<LI> <I>MEDpasdetempsInfo/efpdti</i> 
+     pour le maillage par d&eacute;faut.<br>
+<LI> <I>MEDchampRefInfo/efrefi</i> pour
+     un maillage quelconque d'une séquence de calcul.
+</UL>
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 :</I> 
+Possibilité de stocker les champs et les fichiers dans des fichiers différents.
+</UL>
+
+<h1><a name="63">Lecture du nombre de lien sur fichier distant dans un fichier</A>
+</h1>
+
+
+
+
+
+
+<h3><a name="63.1">Interface C</A></h3>
+
+
+
+
+
+
+<ul>
+
+
+
+<li> <b>Nom</b> : <b>MEDnLien</b>
+  </li><li> <b>Signature</b> :
+    <pre>med_err<br>MEDnLien(med_idt fid)<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : descripteur du fichier.
+      </li></ul>
+  </li><li> <b>Code retourn&eacute;</b> : nombre de liens, eventuellement nul&nbsp; si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+
+<h3><a name="63.2">Interface FORTRAN</h3>
+
+
+
+
+
+
+<ul>
+
+
+
+<li> <b>Nom</b> : <b>efnlie</b>
+  </li><li> <b>Signature</b> :
+    <pre>      subroutine efnlie(fid,n,cret)<br>      integer fid,n,cret<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <span style="font-weight: bold;">Idem C +</span></li><li><span style="font-weight: bold;"><b>n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </b></span>(OUT) : nombre de liens, eventuellement nul <br>
+      </li>
+<li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li></ul>
+  </li>
+</ul>
+
+
+
+
+
+
+<h3> Description</h3>
+
+<P>
+Cette routine renvoie le nombre de lien sur fichier distant dans un fichier. 
+</P>
+
+<h3> Remarques</h3>
+
+<P>
+<UL>
+<LI> Ce nombre peut être égal à 0.
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 :</I> 
+Possibilité de stocker les champs et les fichiers dans des fichiers différents.
+</UL>
+</P>
+
+
+
+<h1><a name="61">Lecture des informations sur un lien sur fichier distant</A></h1>
+
+<h3><a name="61.1">Interface C</A></h3>
+
+<ul>
+
+
+
+<li> <b>Nom</b> : <b>MEDlienInfo</b>
+  </li><li> <b>Signature</b> :
+    <pre>med_err<br>MEDlienInfo( med_idt fid, int indice, char * maa, med_int * n)<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : descripteur du fichier</li><li><b>indice</b> &nbsp;&nbsp;&nbsp; (IN)&nbsp; : it&eacute;ration en cours (1..n)<br>
+      </li>
+      <li><span style="font-weight: bold;">maa</span> &nbsp;&nbsp; (OUT)&nbsp; : maillage pour lequel un lien existe<br>
+      </li>
+      <li><span style="font-weight: bold;">n &nbsp;&nbsp;</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (OUT)&nbsp; : taille &agrave; allouer pour lire la valeur du lien<br>
+      </li>
+</ul>
+  </li><li> <b>Code retourn&eacute;</b> : 0&nbsp; si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3><a name="61.2">Interface FORTRAN</A></h3>
+
+
+
+
+
+
+
+<ul>
+
+
+
+<li> <b>Nom</b> : <b>efliei</b>
+  </li><li> <b>Signature</b> :
+    <pre>      subroutine efliei(fid,indice,maa,n,cret)<br>      character *(*) maa<br>      integer fid,indice,n,cret<br></pre>
+
+  </li>
+<li> <b>Param&egrave;tres</b> :
+    <ul><li> <span style="font-weight: bold;">Idem C +</span></li><li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li></ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+<h3> Description</h3>
+
+<P>
+Cette routine lit les informations sur un lien sur fichier distant.
+Les informations lues sont :
+<ul>
+<LI> Le nom du lien qui correspond au nom d'un maillage référencé dans
+     une séquence de calcul.
+<LI> La taille de la chaîne de caractère à allouer pour lire ce lien. 
+</ul>
+</P>
+
+
+<h3> Remarques</h3>
+
+<P>
+<UL>
+<LI>Cette routine est utile pour lire l'ensemble
+des liens contenus dans un fichier. 
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 :</I> 
+Possibilité de stocker les champs et les fichiers dans des fichiers différents.
+</UL>
+</P>
+
+
+
+
+<h1><a name="64">Lecture de la taille d'un lien sur fichier distant</A></h1>
+
+
+<h3><a name="64.1">Interface C</A></h3>
+
+<ul>
+
+
+<li> <b>Nom</b> : <b>MEDnValLien</b>
+  </li><li> <b>Signature</b> :
+    <pre>med_err<br>MEDnValLien(med_idt fid, char *maa)<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : descripteur du fichier</li><li><span style="font-weight: bold;">maa</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : maillage pour lequel un lien existe<br>
+      </li></ul>
+  </li><li> <b>Code retourn&eacute;</b> : taille du lien, eventuellement nul&nbsp; si r&eacute;ussite, -1 sinon.</li>
+</ul>
+<br>
+<h3><a name="64.2">Interface FORTRAN</A></h3>
+
+
+
+
+
+
+
+
+<ul>
+<li> <b>Nom</b> : <b>efnvli</b>
+  </li><li> <b>Signature</b> :
+    <pre>      subroutine efnvli(fid,maa,n,cret)<br>      character *(*) maa<br>      integer fid,n,cret<br></pre>
+
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <span style="font-weight: bold;">Idem C +</span></li><li><span style="font-weight: bold;"><b>n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </b></span>(OUT) : taille du lien, eventuellement nul&nbsp; si r&eacute;ussite</li>
+<li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li></ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+
+<h3> Description</h3>
+Cette routine permet de conna&icirc;tre la taille du lien associ&eacute;e au maillage distant &lt;maa&gt;.<br>
+
+
+
+
+
+
+
+
+
+
+
+<h3> Remarques</h3>
+
+<UL>
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 :</I> 
+Possibilité de stocker les champs et les fichiers dans des fichiers différents.
+</UL>
+
+
+<h1><a name="62">Lecture d'un lien sur fichier distant dans un fichier</A></h1>
+
+
+<h3> <a name="62.1">Interface C</A></h3>
+
+<ul>
+<li> <b>Nom</b> : <b>MEDlienLire</b>
+  </li><li> <b>Signature</b> :
+    <pre>med_err<br>MEDlienLire( med_idt fid, char * lienval, char * maa)<br></pre>
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : descripteur du fichier</li><li><span style="font-weight: bold;">lienval</span>&nbsp;&nbsp; (IN)&nbsp; : chemin d'acc&egrave;s au fichier <br>
+ </li>
+<li><span style="font-weight: bold;">maa</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN)&nbsp; : maillage pour lequel un lien existe<br>
+      </li></ul>
+  </li><li> <b>Code retourn&eacute;</b> : taille du lien, eventuellement nul&nbsp; si r&eacute;ussite, -1 sinon.</li>
+</ul>
+
+<br>
+
+<h3> <a name="62.2">Interface FORTRAN</A></h3>
+
+
+<ul>
+<li> <b>Nom</b> : <b>efliel</b>
+  </li><li> <b>Signature</b> :
+    <pre>      subroutine efliel(fid,lienval,n,maa,cret)<br>      character *(*) maa,lienval<br>      integer fid,n,cret<br></pre>
+
+  </li><li> <b>Param&egrave;tres</b> :
+    <ul><li> <span style="font-weight: bold;">Idem C +</span></li><li><span style="font-weight: bold;"><b>n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </b></span>(IN) : taille du lien<br>
+</li><li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li></ul>
+  </li>
+</ul>
+
+
+
+
+
+
+
+
+
+<h3> Description</h3>
+Permet de lire le lien &lt;lienval&gt; associé au maillage distant
+&lt;maa&gt;. <br>
+
+<br>
+<h3> Remarques</h3>
+<P>
+<UL>
+<LI> Une fois &lt;lienval&gt; connu, il est possible de monter le fichier distant 
+en utilisant les routines de montage/démontage de fichier distant :
+<ul>
+<LI> <i>MEDmonter/efmont</i>.
+<lI> <i>MEDdemonter/efdemo</i>.
+</ul>
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 :</I> 
+Possibilité de stocker les champs et les fichiers dans des fichiers différents.
+</UL> 
+</P>
+
+<hr noshade="noshade">
+</li>
+</ul>
+
+</body></html>

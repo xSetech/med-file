@@ -1,0 +1,428 @@
+<html>
+<head>
+<title>~/TMP/test10.f.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828">  1</font>  C<font color="#a02828"><b>*************************************************************************</b></font>
+<font color="#a02828">  2</font>  C COPYRIGHT (C) <font color="#f800f8">1999</font> <font color="#a02828"><b>-</b></font> <font color="#f800f8">2003</font>  EDF R<span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>D
+<font color="#a02828">  3</font>  C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND<font color="#a02828"><b>/</b></font>OR MODIFY
+<font color="#a02828">  4</font>  C IT UNDER THE TERMS OF THE GNU LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE
+<font color="#a02828">  5</font>  C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION;
+<font color="#a02828">  6</font>  C EITHER VERSION <font color="#f800f8">2.1</font> OF THE LICENSE, OR (AT YOUR OPTION) <font color="#6858c8">ANY</font> LATER VERSION.
+<font color="#a02828">  7</font>  C
+<font color="#a02828">  8</font>  C THIS LIBRARY IS DISTRIBUTED <font color="#288850"><b>IN</b></font> THE HOPE THAT IT WILL BE USEFUL, BUT
+<font color="#a02828">  9</font>  C WITHOUT <font color="#6858c8">ANY</font> WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
+<font color="#a02828"> 10</font>  C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
+<font color="#a02828"> 11</font>  C LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE FOR MORE DETAILS.
+<font color="#a02828"> 12</font>  C
+<font color="#a02828"> 13</font>  C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE
+<font color="#a02828"> 14</font>  C ALONG WITH THIS LIBRARY; <font color="#a02828"><b>IF</b></font> <font color="#6858c8">NOT</font>, <font color="#6858c8">WRITE</font> <font color="#a02828"><b>TO</b></font> THE FREE SOFTWARE FOUNDATION,
+<font color="#a02828"> 15</font>  C INC., <font color="#f800f8">59</font> TEMPLE PLACE, SUITE <font color="#f800f8">330</font>, BOSTON, MA <font color="#f800f8">02111</font><font color="#a02828"><b>-</b></font><font color="#f800f8">1307</font> USA
+<font color="#a02828"> 16</font>  C
+<font color="#a02828"> 17</font>  C<font color="#a02828"><b>**************************************************************************</b></font>
+<font color="#a02828"> 18</font>
+<font color="#a02828"> 19</font>  C <font color="#a02828"><b>******************************************************************************</b></font>
+<font color="#a02828"> 20</font>  C <font color="#a02828"><b>*</b></font> <font color="#a02828"><b>-</b></font> Nom du fichier : test10.f
+<font color="#a02828"> 21</font>  C <font color="#a02828"><b>*</b></font>
+<font color="#a02828"> 22</font>  C <font color="#a02828"><b>*</b></font> <font color="#a02828"><b>-</b></font> Description : ecriture de champs de resultats MED
+<font color="#a02828"> 23</font>  C <font color="#a02828"><b>*</b></font>
+<font color="#a02828"> 24</font>  C <font color="#a02828"><b>******************************************************************************</b></font>
+<font color="#a02828"> 25</font>      <font color="#a020f0">program</font> test10
+<font color="#a02828"> 26</font>  C
+<font color="#a02828"> 27</font>      <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
+<font color="#a02828"> 28</font>      <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
+<font color="#a02828"> 29</font>  C
+<font color="#a02828"> 30</font>      <font color="#288850"><b>integer</b></font>      ret,fid,USER_INTERLACE,USER_MODE
+<font color="#a02828"> 31</font>  <font color="#288850"><b>    real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>       a,b,p1,p2,dt
+<font color="#a02828"> 32</font>
+<font color="#a02828"> 33</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> maa1,maa2,maa3
+<font color="#a02828"> 34</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">13</font> lien_maa2
+<font color="#a02828"> 35</font>  C       CHAMP N°<font color="#f800f8">1</font>
+<font color="#a02828"> 36</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> nomcha1
+<font color="#a02828"> 37</font>      <font color="#288850"><b>integer</b></font>      mdim
+<font color="#a02828"> 38</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font> comp1(<font color="#f800f8">2</font>), unit1(<font color="#f800f8">2</font>)
+<font color="#a02828"> 39</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font> dtunit1
+<font color="#a02828"> 40</font>      <font color="#288850"><b>integer</b></font>      ncomp1
+<font color="#a02828"> 41</font>  C   MODEL N°<font color="#f800f8">1</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828"> 42</font>      <font color="#288850"><b>integer</b></font>      ngauss1_1
+<font color="#a02828"> 43</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> gauss1_1
+<font color="#a02828"> 44</font>  <font color="#288850"><b>    real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>       refcoo1(<font color="#f800f8">12</font>), gscoo1_1(<font color="#f800f8">12</font>), wg1_1(<font color="#f800f8">6</font>)
+<font color="#a02828"> 45</font>      <font color="#288850"><b>integer</b></font>      nval1_1
+<font color="#a02828"> 46</font>  <font color="#288850"><b>    real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>       valr1_1(<font color="#f800f8">1</font><font color="#a02828"><b>*</b></font><font color="#f800f8">6</font><font color="#a02828"><b>*</b></font><font color="#f800f8">2</font>)
+<font color="#a02828"> 47</font>  C   MODEL N°<font color="#f800f8">2</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828"> 48</font>      <font color="#288850"><b>integer</b></font>      ngauss1_2
+<font color="#a02828"> 49</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> gauss1_2
+<font color="#a02828"> 50</font>  <font color="#288850"><b>    real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>       gscoo1_2(<font color="#f800f8">6</font>), wg1_2(<font color="#f800f8">3</font>)
+<font color="#a02828"> 51</font>      <font color="#288850"><b>integer</b></font>      nval1_2
+<font color="#a02828"> 52</font>  <font color="#288850"><b>    real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>       valr1_2(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font><font color="#f800f8">3</font><font color="#a02828"><b>*</b></font><font color="#f800f8">2</font>)
+<font color="#a02828"> 53</font>  <font color="#288850"><b>    real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>       valr1_2p(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font><font color="#f800f8">3</font>)
+<font color="#a02828"> 54</font>  C   MODEL N°<font color="#f800f8">3</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828"> 55</font>      <font color="#288850"><b>integer</b></font>      ngauss1_3,nval1_3
+<font color="#a02828"> 56</font>  <font color="#288850"><b>    real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>       valr1_3(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font><font color="#f800f8">3</font><font color="#a02828"><b>*</b></font><font color="#f800f8">2</font>)
+<font color="#a02828"> 57</font>  <font color="#288850"><b>    real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font>       valr1_3p(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font><font color="#f800f8">2</font>)
+<font color="#a02828"> 58</font>
+<font color="#a02828"> 59</font>  C   CHAMP N°<font color="#f800f8">2</font>
+<font color="#a02828"> 60</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> nomcha2
+<font color="#a02828"> 61</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font> comp2(<font color="#f800f8">3</font>), unit2(<font color="#f800f8">3</font>)
+<font color="#a02828"> 62</font>      <font color="#288850"><b>integer</b></font>      ncomp2, nval2
+<font color="#a02828"> 63</font>      <font color="#288850"><b>integer</b></font>      valr2(<font color="#f800f8">5</font><font color="#a02828"><b>*</b></font><font color="#f800f8">3</font>),   valr2p(<font color="#f800f8">3</font><font color="#a02828"><b>*</b></font><font color="#f800f8">3</font>)
+<font color="#a02828"> 64</font>
+<font color="#a02828"> 65</font>  C   PROFILS UTILISES
+<font color="#a02828"> 66</font>      <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> nomprofil1
+<font color="#a02828"> 67</font>      <font color="#288850"><b>integer</b></font>      profil1(<font color="#f800f8">2</font>) , profil2(<font color="#f800f8">3</font>)
+<font color="#a02828"> 68</font>
+<font color="#a02828"> 69</font>      <font color="#288850"><b>parameter</b></font> (USER_INTERLACE <font color="#a02828"><b>=</b></font> MED_FULL_INTERLACE)
+<font color="#a02828"> 70</font>      <font color="#288850"><b>parameter</b></font> (USER_MODE <font color="#a02828"><b>=</b></font> MED_COMPACT )
+<font color="#a02828"> 71</font>      <font color="#288850"><b>parameter</b></font> ( a<font color="#a02828"><b>=</b></font><font color="#f800f8">0.446948490915965</font>, b<font color="#a02828"><b>=</b></font><font color="#f800f8">0.091576213509771</font>    )
+<font color="#a02828"> 72</font>      <font color="#288850"><b>parameter</b></font> ( p1<font color="#a02828"><b>=</b></font><font color="#f800f8">0.11169079483905</font>, p2<font color="#a02828"><b>=</b></font><font color="#f800f8">0.0549758718227661</font>  )
+<font color="#a02828"> 73</font>  C       MAILLAGES
+<font color="#a02828"> 74</font>      <font color="#288850"><b>parameter</b></font> ( maa1 <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;maa1&quot;</font>, maa2 <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;maa2&quot;</font>, maa3 <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;maa3&quot;</font> )
+<font color="#a02828"> 75</font>      <font color="#288850"><b>parameter</b></font> ( lien_maa2<font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;./testfoo.med&quot;</font>                  )
+<font color="#a02828"> 76</font>  C       CHAMP N°<font color="#f800f8">1</font>
+<font color="#a02828"> 77</font>      <font color="#288850"><b>parameter</b></font> ( nomcha1 <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;champ reel&quot;</font> )
+<font color="#a02828"> 78</font>      <font color="#288850"><b>parameter</b></font> ( ncomp1 <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font> )
+<font color="#a02828"> 79</font>      <font color="#288850"><b>parameter</b></font> ( dtunit1 <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;&quot;</font>)
+<font color="#a02828"> 80</font>  C       MODEL N°<font color="#f800f8">1</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828"> 81</font>      <font color="#288850"><b>parameter</b></font> ( gauss1_1 <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;Model n1&quot;</font> )
+<font color="#a02828"> 82</font>      <font color="#288850"><b>parameter</b></font> ( ngauss1_1 <font color="#a02828"><b>=</b></font> <font color="#f800f8">6</font> )
+<font color="#a02828"> 83</font>  C       MODEL N°<font color="#f800f8">2</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828"> 84</font>      <font color="#288850"><b>parameter</b></font> ( gauss1_2  <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;Model n2&quot;</font> )
+<font color="#a02828"> 85</font>      <font color="#288850"><b>parameter</b></font> ( ngauss1_2 <font color="#a02828"><b>=</b></font> <font color="#f800f8">3</font> )
+<font color="#a02828"> 86</font>  C       MODEL N°<font color="#f800f8">3</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828"> 87</font>      <font color="#288850"><b>parameter</b></font> ( ngauss1_3 <font color="#a02828"><b>=</b></font> <font color="#f800f8">6</font> )
+<font color="#a02828"> 88</font>      <font color="#288850"><b>parameter</b></font> ( nval1_3 <font color="#a02828"><b>=</b></font> <font color="#f800f8">6</font> )
+<font color="#a02828"> 89</font>  C       CHAMP N°<font color="#f800f8">2</font>
+<font color="#a02828"> 90</font>      <font color="#288850"><b>parameter</b></font> ( nomcha2<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;champ entier&quot;</font>)
+<font color="#a02828"> 91</font>          <font color="#288850"><b>parameter</b></font> ( ncomp2 <font color="#a02828"><b>=</b></font> <font color="#f800f8">3</font>, nval2<font color="#a02828"><b>=</b></font> <font color="#f800f8">5</font>  )
+<font color="#a02828"> 92</font>  C       PROFILS
+<font color="#a02828"> 93</font>      <font color="#288850"><b>parameter</b></font> ( nomprofil1  <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;PROFIL(champ(1))&quot;</font> )
+<font color="#a02828"> 94</font>
+<font color="#a02828"> 95</font>
+<font color="#a02828"> 96</font>  C       CHAMP N°<font color="#f800f8">1</font>
+<font color="#a02828"> 97</font>      <font color="#288850"><b>data</b></font> comp1 <font color="#a02828"><b>/</b></font><font color="#f800f8">&quot;comp1&quot;</font>, <font color="#f800f8">&quot;comp2&quot;</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 98</font>          <font color="#288850"><b>data</b></font> unit1 <font color="#a02828"><b>/</b></font><font color="#f800f8">&quot;unit1&quot;</font>,<font color="#f800f8">&quot;unit2&quot;</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 99</font>  C       MODEL N°<font color="#f800f8">1</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828">100</font>      <font color="#288850"><b>data</b></font> nval1_1  <font color="#a02828"><b>/</b></font> <font color="#f800f8">1</font><font color="#a02828"><b>*</b></font><font color="#f800f8">6</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828">101</font>      <font color="#288850"><b>data</b></font> refcoo1  <font color="#a02828"><b>/</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1.0</font>,<font color="#f800f8">1.0</font>, <font color="#a02828"><b>-</b></font><font color="#f800f8">1.0</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">1.0</font>, <font color="#f800f8">1.0</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">1.0</font>, <font color="#a02828"><b>-</b></font><font color="#f800f8">1.0</font>,<font color="#f800f8">0.0</font>,
+<font color="#a02828">102</font>       <font color="#f800f8">1</font>                <font color="#f800f8">0.0</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">1.0</font>, <font color="#f800f8">0.0</font>,<font color="#f800f8">0.0</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828">103</font>      <font color="#288850"><b>data</b></font> valr1_1  <font color="#a02828"><b>/</b></font>  <font color="#f800f8">0.0</font>,<font color="#f800f8">1.0</font>, <font color="#f800f8">2.0</font>,<font color="#f800f8">3.0</font>, <font color="#f800f8">10.0</font>,<font color="#f800f8">11.0</font>, <font color="#f800f8">12.0</font>,<font color="#f800f8">13.0</font>,
+<font color="#a02828">104</font>       <font color="#f800f8">1</font>                   <font color="#f800f8">20.0</font>,<font color="#f800f8">21.0</font>, <font color="#f800f8">22.0</font>,<font color="#f800f8">23.0</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">105</font>  C       MODEL N°<font color="#f800f8">2</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828">106</font>      <font color="#288850"><b>data</b></font> valr1_2  <font color="#a02828"><b>/</b></font> <font color="#f800f8">0.0</font>,<font color="#f800f8">1.0</font>, <font color="#f800f8">2.0</font>,<font color="#f800f8">3.0</font>, <font color="#f800f8">10.0</font>,<font color="#f800f8">11.0</font>,
+<font color="#a02828">107</font>       <font color="#f800f8">1</font>                  <font color="#f800f8">12.0</font>,<font color="#f800f8">13.0</font>, <font color="#f800f8">20.0</font>,<font color="#f800f8">21.0</font>, <font color="#f800f8">22.0</font>,<font color="#f800f8">23.0</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828">108</font>      <font color="#288850"><b>data</b></font> valr1_2p <font color="#a02828"><b>/</b></font> <font color="#f800f8">12.0</font>,<font color="#f800f8">13.0</font>, <font color="#f800f8">20.0</font>,<font color="#f800f8">21.0</font>, <font color="#f800f8">22.0</font>,<font color="#f800f8">23.0</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828">109</font>  C       MODEL N°<font color="#f800f8">3</font> DE LOC. DES PTS DE GAUSS PR CHAMP1
+<font color="#a02828">110</font>      <font color="#288850"><b>data</b></font> valr1_3  <font color="#a02828"><b>/</b></font> <font color="#f800f8">0.0</font>,<font color="#f800f8">1.0</font>, <font color="#f800f8">2.0</font>,<font color="#f800f8">3.0</font>, <font color="#f800f8">10.0</font>,<font color="#f800f8">11.0</font>, <font color="#f800f8">12.0</font>,<font color="#f800f8">13.0</font>,
+<font color="#a02828">111</font>       <font color="#f800f8">1</font>                  <font color="#f800f8">20.0</font>,<font color="#f800f8">21.0</font>, <font color="#f800f8">22.0</font>,<font color="#f800f8">23.0</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828">112</font>      <font color="#288850"><b>data</b></font> valr1_3p <font color="#a02828"><b>/</b></font> <font color="#f800f8">2.0</font>,<font color="#f800f8">3.0</font>, <font color="#f800f8">10.0</font>,<font color="#f800f8">11.0</font>   <font color="#a02828"><b>/</b></font>
+<font color="#a02828">113</font>  C       CHAMP N°<font color="#f800f8">2</font>
+<font color="#a02828">114</font>      <font color="#288850"><b>data</b></font> comp2 <font color="#a02828"><b>/</b></font><font color="#f800f8">&quot;comp1&quot;</font>, <font color="#f800f8">&quot;comp2&quot;</font>, <font color="#f800f8">&quot;comp3&quot;</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">115</font>          <font color="#288850"><b>data</b></font> unit2 <font color="#a02828"><b>/</b></font><font color="#f800f8">&quot;unit1&quot;</font>,<font color="#f800f8">&quot;unit2&quot;</font>, <font color="#f800f8">&quot;unit3&quot;</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">116</font>      <font color="#288850"><b>data</b></font> valr2 <font color="#a02828"><b>/</b></font> <font color="#f800f8">0</font>,<font color="#f800f8">1</font>,<font color="#f800f8">2</font>, <font color="#f800f8">10</font>,<font color="#f800f8">11</font>,<font color="#f800f8">12</font>, <font color="#f800f8">20</font>,<font color="#f800f8">21</font>,<font color="#f800f8">22</font>, <font color="#f800f8">30</font>,<font color="#f800f8">31</font>,<font color="#f800f8">32</font>, <font color="#f800f8">40</font>,<font color="#f800f8">41</font>,<font color="#f800f8">42</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828">117</font>      <font color="#288850"><b>data</b></font> valr2p <font color="#a02828"><b>/</b></font> <font color="#f800f8">0</font>,<font color="#f800f8">1</font>,<font color="#f800f8">2</font>,           <font color="#f800f8">20</font>,<font color="#f800f8">21</font>,<font color="#f800f8">22</font>,           <font color="#f800f8">40</font>,<font color="#f800f8">41</font>,<font color="#f800f8">42</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828">118</font>  C       PROFILS
+<font color="#a02828">119</font>      <font color="#288850"><b>data</b></font> profil1 <font color="#a02828"><b>/</b></font><font color="#f800f8">2</font>,<font color="#f800f8">3</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">120</font>      <font color="#288850"><b>data</b></font> profil2 <font color="#a02828"><b>/</b></font><font color="#f800f8">1</font>,<font color="#f800f8">3</font>,<font color="#f800f8">5</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">121</font>
+<font color="#a02828">122</font>      ret <font color="#a02828"><b>=</b></font> <font color="#f800f8">0</font>
+<font color="#a02828">123</font>
+<font color="#a02828">124</font>      gscoo1_1(<font color="#f800f8">1</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>b<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">125</font>      gscoo1_1(<font color="#f800f8">2</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">1</font><font color="#a02828"><b>-</b></font><font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>b
+<font color="#a02828">126</font>      gscoo1_1(<font color="#f800f8">3</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>b<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">127</font>      gscoo1_1(<font color="#f800f8">4</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>b<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">128</font>      gscoo1_1(<font color="#f800f8">5</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">1</font><font color="#a02828"><b>-</b></font><font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>b
+<font color="#a02828">129</font>      gscoo1_1(<font color="#f800f8">6</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>b<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">130</font>      gscoo1_1(<font color="#f800f8">7</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">1</font><font color="#a02828"><b>-</b></font><font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>a
+<font color="#a02828">131</font>      gscoo1_1(<font color="#f800f8">8</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>a<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">132</font>      ygscoo1_1(<font color="#f800f8">9</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>a<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">133</font>      gscoo1_1(<font color="#f800f8">10</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">1</font><font color="#a02828"><b>-</b></font><font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>a
+<font color="#a02828">134</font>      gscoo1_1(<font color="#f800f8">11</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>a<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">135</font>      gscoo1_1(<font color="#f800f8">12</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>a<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">136</font>
+<font color="#a02828">137</font>      wg1_1(<font color="#f800f8">1</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>p2
+<font color="#a02828">138</font>      wg1_1(<font color="#f800f8">2</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>p2
+<font color="#a02828">139</font>      wg1_1(<font color="#f800f8">3</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>p2
+<font color="#a02828">140</font>      wg1_1(<font color="#f800f8">4</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>p1
+<font color="#a02828">141</font>      wg1_1(<font color="#f800f8">5</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>p1
+<font color="#a02828">142</font>      wg1_1(<font color="#f800f8">6</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">4</font><font color="#a02828"><b>*</b></font>p1
+<font color="#a02828">143</font>
+<font color="#a02828">144</font>      nval1_2 <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font><font color="#a02828"><b>*</b></font><font color="#f800f8">3</font>
+<font color="#a02828">145</font>      gscoo1_2(<font color="#f800f8">1</font>) <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">2.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">146</font>      gscoo1_2(<font color="#f800f8">2</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">1.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">147</font>      gscoo1_2(<font color="#f800f8">3</font>) <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">2.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">148</font>      gscoo1_2(<font color="#f800f8">4</font>) <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">2.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">149</font>      gscoo1_2(<font color="#f800f8">5</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">1.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">150</font>      gscoo1_2(<font color="#f800f8">6</font>) <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">2.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">151</font>
+<font color="#a02828">152</font>      wg1_2(<font color="#f800f8">1</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">153</font>      wg1_2(<font color="#f800f8">2</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">154</font>      wg1_2(<font color="#f800f8">3</font>) <font color="#a02828"><b>=</b></font>  <font color="#f800f8">2.0</font><font color="#a02828"><b>/</b></font><font color="#f800f8">3</font>
+<font color="#a02828">155</font>
+<font color="#a02828">156</font>  C     <font color="#a02828"><b>**</b></font> ouverture du fichier                            <font color="#a02828"><b>**</b></font>
+<font color="#a02828">157</font>      <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test10.med'</font>,MED_CREATION, ret)
+<font color="#a02828">158</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">159</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''ouverture du fichier  : '</font>,<font color="#f800f8">'test10.med'</font>
+<font color="#a02828">160</font>          <font color="#a020f0">call</font> efexit(<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>)
+<font color="#a02828">161</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">162</font>
+<font color="#a02828">163</font>  C     <font color="#a02828"><b>**</b></font> creation du maillage maa1 de <font color="#288850"><b>dimension</b></font> <font color="#f800f8">3</font>         <font color="#a02828"><b>**</b></font>
+<font color="#a02828">164</font>      <font color="#a020f0">call</font> efmaac(fid,maa1,<font color="#f800f8">3</font>,MED_NON_STRUCTURE,
+<font color="#a02828">165</font>      <font color="#6858c8">1</font>               <font color="#f800f8">&quot;Maillage vide&quot;</font>,ret)
+<font color="#a02828">166</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">167</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la création du maillage : '</font>, maa1
+<font color="#a02828">168</font>          <font color="#a020f0">call</font> efexit(<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>)
+<font color="#a02828">169</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">170</font>
+<font color="#a02828">171</font>  C     <font color="#a02828"><b>**</b></font> creation du maillage maa3 de <font color="#288850"><b>dimension</b></font> <font color="#f800f8">3</font>         <font color="#a02828"><b>**</b></font>
+<font color="#a02828">172</font>      <font color="#a020f0">call</font> efmaac(fid,maa3,<font color="#f800f8">3</font>,MED_NON_STRUCTURE,
+<font color="#a02828">173</font>       <font color="#f800f8">1</font>              <font color="#f800f8">&quot;Maillage vide&quot;</font>,ret)
+<font color="#a02828">174</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">175</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la création du maillage : '</font>, maa3
+<font color="#a02828">176</font>         <font color="#a020f0">call</font> efexit(<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>)
+<font color="#a02828">177</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">178</font>
+<font color="#a02828">179</font>
+<font color="#a02828">180</font>  C     <font color="#a02828"><b>**</b></font> creation du champ réel n°<font color="#f800f8">1</font>                        <font color="#a02828"><b>**</b></font>
+<font color="#a02828">181</font>      <font color="#a020f0">call</font> efchac(fid,nomcha1,MED_FLOAT64,comp1,unit1,ncomp1,ret)
+<font color="#a02828">182</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">183</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la création du champ : '</font>, nomcha1
+<font color="#a02828">184</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">185</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">186</font>
+<font color="#a02828">187</font>  C     <font color="#a02828"><b>**</b></font> creation du champ entier n°<font color="#f800f8">2</font>                      <font color="#a02828"><b>**</b></font>
+<font color="#a02828">188</font>      <font color="#a020f0">call</font> efchac(fid,nomcha2,MED_INT32,comp2,unit2,ncomp2,ret)
+<font color="#a02828">189</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">190</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la création du champ : '</font>, nomcha2
+<font color="#a02828">191</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">192</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">193</font>
+<font color="#a02828">194</font>  C     <font color="#a02828"><b>**</b></font> creation du lien au fichier distant contenant maa2 <font color="#a02828"><b>**</b></font>
+<font color="#a02828">195</font>      <font color="#a020f0">call</font> efliee(fid,lien_maa2,maa2,ret)
+<font color="#a02828">196</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">197</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la création du lien : '</font>, lien_maa2
+<font color="#a02828">198</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">199</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">200</font>
+<font color="#a02828">201</font>  C     <font color="#a02828"><b>**</b></font> creation de la localisation des points de Gauss modèle n°<font color="#f800f8">1</font> <font color="#a02828"><b>**</b></font>
+<font color="#a02828">202</font>      <font color="#a020f0">call</font> efgaue(fid, MED_TRIA6, refcoo1, USER_INTERLACE,
+<font color="#a02828">203</font>      <font color="#6858c8">1</font>             ngauss1_1, gscoo1_1, wg1_1, gauss1_1, ret)
+<font color="#a02828">204</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">205</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la création du modèle n°1 : '</font>, gauss1_1
+<font color="#a02828">206</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">207</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">208</font>
+<font color="#a02828">209</font>  C     <font color="#a02828"><b>**</b></font> creation de la localisation des points de Gauss modèle n°<font color="#f800f8">2</font> <font color="#a02828"><b>**</b></font>
+<font color="#a02828">210</font>      <font color="#a020f0">call</font> efgaue(fid, MED_TRIA6, refcoo1, USER_INTERLACE,
+<font color="#a02828">211</font>      <font color="#6858c8">1</font>            ngauss1_2, gscoo1_2, wg1_2, gauss1_2, ret)
+<font color="#a02828">212</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">213</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la création du modèle n°2 : '</font>, gauss1_2
+<font color="#a02828">214</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">215</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">216</font>
+<font color="#a02828">217</font>
+<font color="#a02828">218</font>  C     <font color="#a02828"><b>**</b></font> Ecriture du champ <font color="#f800f8">1</font>
+<font color="#a02828">219</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> enregistre uniquement la composante <font color="#f800f8">2</font> de valr1_1
+<font color="#a02828">220</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> pas de pas de temps, ni de numero d ordre
+<font color="#a02828">221</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha1,valr1_1,USER_INTERLACE,nval1_1,
+<font color="#a02828">222</font>      <font color="#6858c8">1</font>               gauss1_1,<font color="#f800f8">2</font>,MED_NOPFL,MED_NO_PFLMOD,
+<font color="#a02828">223</font>      <font color="#6858c8">2</font>               MED_MAILLE,MED_TRIA6,
+<font color="#a02828">224</font>      <font color="#6858c8">3</font>               MED_NOPDT,dtunit1,<font color="#f800f8">0.0</font>,MED_NONOR,ret)
+<font color="#a02828">225</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">226</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha1,<font color="#f800f8">'et.1'</font>
+<font color="#a02828">227</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">228</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">229</font>
+<font color="#a02828">230</font>  C     <font color="#a02828"><b>**</b></font> Nouvelle Ecriture du champ reel en mode remplacement
+<font color="#a02828">231</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> complete le champ precedent en enregistrant les composantes <font color="#f800f8">1</font>
+<font color="#a02828">232</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> pas de pas de temps, ni de numero d ordre
+<font color="#a02828">233</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha1,valr1_1,USER_INTERLACE,nval1_1,
+<font color="#a02828">234</font>      <font color="#6858c8">1</font>               gauss1_1,<font color="#f800f8">1</font>,MED_NOPFL,MED_NO_PFLMOD,
+<font color="#a02828">235</font>      <font color="#6858c8">2</font>               MED_MAILLE,MED_TRIA6,
+<font color="#a02828">236</font>      <font color="#6858c8">3</font>               MED_NOPDT,dtunit1,<font color="#f800f8">0.0</font>,MED_NONOR,ret)
+<font color="#a02828">237</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">238</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha1,<font color="#f800f8">'et.2'</font>
+<font color="#a02828">239</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">240</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">241</font>
+<font color="#a02828">242</font>  C     <font color="#a02828"><b>**</b></font> Ecriture sur le champ reel
+<font color="#a02828">243</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> De la 1ere composante du tableau valr1_2
+<font color="#a02828">244</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Avec un pas de temps égal a <font color="#f800f8">5.5</font>
+<font color="#a02828">245</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Pas de numero d ordre
+<font color="#a02828">246</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> maa2 est distant
+<font color="#a02828">247</font>      dt <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.5</font>
+<font color="#a02828">248</font>      <font color="#a020f0">call</font> efchae(fid,maa2,nomcha1,valr1_2,USER_INTERLACE,nval1_2,
+<font color="#a02828">249</font>       <font color="#f800f8">1</font>               gauss1_2,<font color="#f800f8">1</font>,MED_NOPFL,MED_NO_PFLMOD,
+<font color="#a02828">250</font>       <font color="#f800f8">2</font>               MED_MAILLE,MED_TRIA6,
+<font color="#a02828">251</font>       <font color="#f800f8">3</font>               <font color="#f800f8">1</font>,<font color="#f800f8">&quot;ms&quot;</font>,dt,MED_NONOR,ret)
+<font color="#a02828">252</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">253</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha1,<font color="#f800f8">'et.3'</font>
+<font color="#a02828">254</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">255</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">256</font>
+<font color="#a02828">257</font>  C     <font color="#a02828"><b>**</b></font> Ecriture sur le champ reel
+<font color="#a02828">258</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> De la 2ere composante du tableau valr1_2
+<font color="#a02828">259</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Avec un pas de temps égal a <font color="#f800f8">5.5</font>
+<font color="#a02828">260</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Pas de numero d ordre
+<font color="#a02828">261</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> maa1 est local
+<font color="#a02828">262</font>      dt <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.5</font>
+<font color="#a02828">263</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha1,valr1_1,USER_INTERLACE,nval1_1,
+<font color="#a02828">264</font>       <font color="#f800f8">1</font>               gauss1_1,<font color="#f800f8">2</font>,MED_NOPFL,MED_NO_PFLMOD,
+<font color="#a02828">265</font>       <font color="#f800f8">2</font>               MED_MAILLE,MED_TRIA6,
+<font color="#a02828">266</font>       <font color="#f800f8">3</font>               <font color="#f800f8">1</font>,<font color="#f800f8">&quot;ms&quot;</font>,dt,MED_NONOR,ret)
+<font color="#a02828">267</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">268</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha1,<font color="#f800f8">'et.4'</font>
+<font color="#a02828">269</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">270</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">271</font>
+<font color="#a02828">272</font>
+<font color="#a02828">273</font>  C     <font color="#a02828"><b>**</b></font> Ecriture sur le champ reel
+<font color="#a02828">274</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> De la 1ere composante du tableau valr1_1
+<font color="#a02828">275</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Avec un pas de temps égal a <font color="#f800f8">5.5</font>
+<font color="#a02828">276</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Numero d ordre egal a <font color="#f800f8">2</font>
+<font color="#a02828">277</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> maa3 est local
+<font color="#a02828">278</font>      dt <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.5</font>
+<font color="#a02828">279</font>      <font color="#a020f0">call</font> efchae(fid,maa3,nomcha1,valr1_2,USER_INTERLACE,nval1_2,
+<font color="#a02828">280</font>       <font color="#f800f8">1</font>               gauss1_2,<font color="#f800f8">1</font>,MED_NOPFL,MED_NO_PFLMOD,
+<font color="#a02828">281</font>       <font color="#f800f8">2</font>               MED_MAILLE,MED_TRIA6,
+<font color="#a02828">282</font>       <font color="#f800f8">3</font>               <font color="#f800f8">1</font>,<font color="#f800f8">&quot;ms&quot;</font>,dt,<font color="#f800f8">2</font>,ret<span style="background-color: #f80000"><font color="#f8fcf8">)</font></span>
+<font color="#a02828">283</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">284</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha1,<font color="#f800f8">'et.5'</font>
+<font color="#a02828">285</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">286</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">287</font>
+<font color="#a02828">288</font>  C     <font color="#a02828"><b>**</b></font> Creation de profil
+<font color="#a02828">289</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> qui selectionne uniquement le 2e element du tableau valr1
+<font color="#a02828">290</font>      <font color="#a020f0">call</font> efpfle(fid,profil1,<font color="#f800f8">1</font>,nomprofil1,ret)
+<font color="#a02828">291</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">292</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la création du profil : '</font>, nomprofil1
+<font color="#a02828">293</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">294</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">295</font>
+<font color="#a02828">296</font>
+<font color="#a02828">297</font>  C     <font color="#a02828"><b>**</b></font> Ecriture du champ reel
+<font color="#a02828">298</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Toutes les composantes du 2e element de valr1_1 (MED_ALL)
+<font color="#a02828">299</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Extrait a partir du profil de nom <font color="#f800f8">&quot;profil1(1)&quot;</font>
+<font color="#a02828">300</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Pas de temps <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.6</font>
+<font color="#a02828">301</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Numero d ordre <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font>
+<font color="#a02828">302</font>      dt <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.6</font>
+<font color="#a02828">303</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha1,valr1_3p,USER_INTERLACE,nval1_3,
+<font color="#a02828">304</font>       <font color="#f800f8">1</font>               MED_NOGAUSS,MED_ALL,nomprofil1,USER_MODE,
+<font color="#a02828">305</font>       <font color="#f800f8">2</font>               MED_MAILLE,MED_TRIA6,
+<font color="#a02828">306</font>       <font color="#f800f8">3</font>               <font color="#f800f8">2</font>,<font color="#f800f8">&quot;ms&quot;</font>,dt,<font color="#f800f8">2</font>,ret)
+<font color="#a02828">307</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">308</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha1,<font color="#f800f8">'et.6'</font>
+<font color="#a02828">309</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">310</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">311</font>
+<font color="#a02828">312</font>  C     <font color="#a02828"><b>**</b></font> Ecriture du champ reel
+<font color="#a02828">313</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Toutes les composantes du 2e element de valr1_1 (MED_ALL)
+<font color="#a02828">314</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Extrait a partir du profil de nom <font color="#f800f8">&quot;profil1(1)&quot;</font>
+<font color="#a02828">315</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Pas de temps <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.6</font>
+<font color="#a02828">316</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Numero d ordre <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font>
+<font color="#a02828">317</font>      dt <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.6</font>
+<font color="#a02828">318</font>      <font color="#a020f0">call</font> efchae(fid,maa2,nomcha1,valr1_2p,USER_INTERLACE,nval1_2,
+<font color="#a02828">319</font>       <font color="#f800f8">1</font>               gauss1_2,MED_ALL,nomprofil1,USER_MODE,
+<font color="#a02828">320</font>       <font color="#f800f8">2</font>               MED_MAILLE,MED_TRIA6,
+<font color="#a02828">321</font>       <font color="#f800f8">3</font>               <font color="#f800f8">2</font>,<font color="#f800f8">&quot;ms&quot;</font>,dt,<font color="#f800f8">2</font>,ret)
+<font color="#a02828">322</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">323</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha1,<font color="#f800f8">'et.7'</font>
+<font color="#a02828">324</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">325</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">326</font>
+<font color="#a02828">327</font>
+<font color="#a02828">328</font>  C     <font color="#a02828"><b>**</b></font> Ecriture du champ reel
+<font color="#a02828">329</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> 2e composante du 2e element du champ
+<font color="#a02828">330</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Extrait a partir du profil de nom <font color="#f800f8">&quot;profil1(1)&quot;</font>
+<font color="#a02828">331</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Pas de temps <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.7</font>
+<font color="#a02828">332</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> Numero d ordre <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font>
+<font color="#a02828">333</font>      dt <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.7</font>
+<font color="#a02828">334</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha1,valr1_3p,USER_INTERLACE,nval1_3,
+<font color="#a02828">335</font>       <font color="#f800f8">1</font>               MED_NOGAUSS,<font color="#f800f8">2</font>,nomprofil1,USER_MODE,
+<font color="#a02828">336</font>       <font color="#f800f8">2</font>               MED_MAILLE,MED_TRIA6,
+<font color="#a02828">337</font>       <font color="#f800f8">3</font>               <font color="#f800f8">3</font>,<font color="#f800f8">&quot;ms&quot;</font>,dt,<font color="#f800f8">2</font>,ret)
+<font color="#a02828">338</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">339</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha1,<font color="#f800f8">'et.8'</font>
+<font color="#a02828">340</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">341</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">342</font>
+<font color="#a02828">343</font>
+<font color="#a02828">344</font>  C     <font color="#a02828"><b>**</b></font> Ecriture du champ entier n°<font color="#f800f8">2</font>
+<font color="#a02828">345</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> 1ere composante des éléments de valr2
+<font color="#a02828">346</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> pas de pas de temps, ni de numero d ordre
+<font color="#a02828">347</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha2,valr2,USER_INTERLACE,nval2,
+<font color="#a02828">348</font>       <font color="#f800f8">1</font>     MED_NOGAUSS,<font color="#f800f8">1</font>,MED_NOPFL,MED_NO_PFLMOD,MED_ARETE,
+<font color="#a02828">349</font>       <font color="#f800f8">1</font>               MED_SEG2,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR,ret<span style="background-color: #f80000"><font color="#f8fcf8">)</font></span>
+<font color="#a02828">350</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">351</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha2,<font color="#f800f8">'et.1'</font>
+<font color="#a02828">352</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">353</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">354</font>
+<font color="#a02828">355</font>  C     <font color="#a02828"><b>**</b></font> Ecriture du champ entier n°<font color="#f800f8">2</font>
+<font color="#a02828">356</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> 2ere composante des éléments de valr2
+<font color="#a02828">357</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> pas de pas de temps, ni de numero d ordre
+<font color="#a02828">358</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> pour des raisons de complétude des tests on change
+<font color="#a02828">359</font>  C     <font color="#a02828"><b>**</b></font>   le <font color="#288850"><b>type</b></font> d élément (aucun sens phys.)<span style="background-color: #f80000"><font color="#f8fcf8">)</font></span>
+<font color="#a02828">360</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha2,valr2,USER_INTERLACE,nval2,
+<font color="#a02828">361</font>       <font color="#f800f8">1</font>     MED_NOGAUSS,<font color="#f800f8">2</font>,MED_NOPFL,MED_NO_PFLMOD,MED_NOEUD,
+<font color="#a02828">362</font>       <font color="#f800f8">1</font>               <font color="#f800f8">0</font>,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR,ret)
+<font color="#a02828">363</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">364</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha2,<font color="#f800f8">'et.2'</font>
+<font color="#a02828">365</font>        ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">366</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">367</font>
+<font color="#a02828">368</font>
+<font color="#a02828">369</font>  C     <font color="#a02828"><b>**</b></font> Ecriture du champ entier n°<font color="#f800f8">2</font>
+<font color="#a02828">370</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> 3ere composante des éléments de valr2
+<font color="#a02828">371</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> pas de pas de temps, ni de numero d<font color="#f800f8">'ordre</font>
+<font color="#a02828">372</font>  <font color="#f800f8">C     ** - pour des raisons de complétude des tests on change </font>
+<font color="#a02828">373</font>  <font color="#f800f8">C     **   le type d'</font>élément (aucun sens phys.)<span style="background-color: #f80000"><font color="#f8fcf8">)</font></span>
+<font color="#a02828">374</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha2,valr2,USER_INTERLACE,nval2,
+<font color="#a02828">375</font>       <font color="#f800f8">1</font>     MED_NOGAUSS,<font color="#f800f8">3</font>,MED_NOPFL,MED_NO_PFLMOD,MED_FACE,
+<font color="#a02828">376</font>       <font color="#f800f8">1</font>               MED_TRIA6,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR,ret)
+<font color="#a02828">377</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">378</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du champ : '</font>, nomcha2,<font color="#f800f8">'et.3'</font>
+<font color="#a02828">379</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">380</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">381</font>
+<font color="#a02828">382</font>  C     <font color="#a02828"><b>**</b></font> Creation de profil
+<font color="#a02828">383</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> selectionne les elements <font color="#f800f8">1</font>,<font color="#f800f8">3</font>,<font color="#f800f8">5</font> du tableau valr2
+<font color="#a02828">384</font>      <font color="#a020f0">call</font> efpfle(fid,profil2,<font color="#f800f8">3</font>,<font color="#f800f8">&quot;PROFIL(champ2)&quot;</font>,ret)
+<font color="#a02828">385</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">386</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du profil : '</font>, <font color="#f800f8">'profil2(champ2)'</font>
+<font color="#a02828">387</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">388</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">389</font>
+<font color="#a02828">390</font>
+<font color="#a02828">391</font>  C     <font color="#a02828"><b>**</b></font> Ecriture du champ entier n°<font color="#f800f8">2</font>
+<font color="#a02828">392</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> 3eme composante des éléments de valr2
+<font color="#a02828">393</font>  C     <font color="#a02828"><b>**</b></font> <font color="#a02828"><b>-</b></font> pas de pas de temps, ni de numero d<font color="#f800f8">'ordre</font>
+<font color="#a02828">394</font>  <font color="#f800f8">C     ** - profils </font>
+<font color="#a02828">395</font>  <font color="#f800f8">C     ** - pour des raisons de complétude des tests on change </font>
+<font color="#a02828">396</font>  <font color="#f800f8">C     **   le type d'</font>élément (aucun sens phys.)<span style="background-color: #f80000"><font color="#f8fcf8">)</font></span>
+<font color="#a02828">397</font>      <font color="#a020f0">call</font> efchae(fid,maa1,nomcha2,valr2p,USER_INTERLACE,nval2,
+<font color="#a02828">398</font>       <font color="#f800f8">1</font>     MED_NOGAUSS,<font color="#f800f8">3</font>,<font color="#f800f8">&quot;PROFIL(champ2)&quot;</font>,USER_MODE,MED_MAILLE,
+<font color="#a02828">399</font>       <font color="#f800f8">1</font>               MED_TRIA6,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR,ret)
+<font color="#a02828">400</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">401</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à l''écriture du profil : '</font>, <font color="#f800f8">'profil2(champ2)'</font>
+<font color="#a02828">402</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">403</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">404</font>
+<font color="#a02828">405</font>  C     <font color="#a02828"><b>**</b></font> Fermeture du fichier <font color="#a02828"><b>*</b></font>
+<font color="#a02828">406</font>      <font color="#a020f0">call</font> efferm (fid,ret)
+<font color="#a02828">407</font>      <font color="#a02828"><b>if</b></font> (ret <font color="#a02828"><b>.ne.</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">408</font>         <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Erreur à la fermeture du fichier : '</font>
+<font color="#a02828">409</font>         ret <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828">410</font>      <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">411</font>
+<font color="#a02828">412</font>      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Le code retour : &quot;</font>,ret
+<font color="#a02828">413</font>      <font color="#a020f0">call</font> efexit(ret)
+<font color="#a02828">414</font>
+<font color="#a02828">415</font>      <font color="#a020f0">end</font>
+<font color="#a02828">416</font>
+<font color="#a02828">417</font>
+<font color="#a02828">418</font>
+</pre>
+</body>
+</html>

@@ -1,0 +1,416 @@
+C*************************************************************************
+C COPYRIGHT (C) 1999 - 2003  EDF R&D
+C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
+C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
+C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
+C EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
+C
+C THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
+C WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
+C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
+C LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
+C
+C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
+C ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
+C INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
+C
+C**************************************************************************
+
+      subroutine efchac(fid,cha,type,comp,unit,ncomp,cret)
+c
+      implicit none
+      save
+c      
+      character *(*) cha,comp,unit
+      integer fid, ncomp, cret, type
+      integer edfchac
+c
+      cret = edfchac (fid, cha,len(cha),type, comp,16*ncomp,
+     1     unit, 16*ncomp, ncomp)
+c      
+      return
+      end
+c
+c
+c
+      subroutine efchae(fid,maa,cha,val,interlace,n,locname,numco,
+     1                  profil,pflmod,typent,typgeo,numdt,dtunit,
+     1                  dt,numo,cret)
+c
+      implicit none
+      save
+c      
+      character *(*) cha,maa,profil,locname
+      character*(*) dtunit
+      integer fid,val(*)
+      integer n,pflmod,typent,typgeo,cret
+      integer interlace,numco,numdt,numo
+      real*8 dt
+      integer edfchae
+c
+      cret = edfchae(fid,maa,len(maa),cha,len(cha),val,
+     1     interlace,n,locname,len(locname),numco,
+     1     profil,len(profil),pflmod,
+     1     typent,typgeo,numdt,dtunit,len(dtunit),
+     1     dt,numo)
+c      
+      return
+      end
+c
+c     Ecriture des champs en differenciant ENTIERS et REELS
+c
+      subroutine efchie(fid,maa,cha,val,interlace,n,locname,numco,
+     1                  profil,pflmod,typent,typgeo,numdt,dtunit,
+     1                  dt,numo,cret)
+c
+      implicit none
+      save
+c      
+      character *(*) cha,maa,profil,locname
+      character*(*) dtunit
+      integer fid,val(*),n,pflmod,typent,typgeo,cret
+      integer interlace,numco,numdt,numo
+      real*8 dt
+      integer edfchae
+c
+      cret = edfchae(fid,maa,len(maa),cha,len(cha),val,
+     1     interlace,n,locname,len(locname),numco,
+     1     profil,len(profil),pflmod,
+     1     typent,typgeo,numdt,dtunit,len(dtunit),
+     1     dt,numo)
+c      
+      return
+      end
+c
+c    
+c     
+      subroutine efchre(fid,maa,cha,val,interlace,n,locname,numco,
+     1                  profil,pflmod,typent,typgeo,numdt,dtunit,
+     1                  dt,numo,cret)
+c
+      implicit none
+      save
+c      
+      character *(*) cha,maa,profil,locname
+      character*(*) dtunit
+      integer fid,n,pflmod,typent,typgeo,cret
+      integer interlace,numco,numdt,numo
+      real*8 dt
+      real*8 val(*)
+      integer edfchae
+c
+      cret = edfchae(fid,maa,len(maa),cha,len(cha),val,
+     1     interlace,n,locname,len(locname),numco,
+     1     profil,len(profil),pflmod,
+     1     typent,typgeo,numdt,dtunit,len(dtunit),
+     1     dt,numo)
+c      
+      return
+      end
+c
+c
+c
+      subroutine efchal(fid,maa,cha,val,
+     1                  interlace,numco,locname,
+     1                  profil,pflmod,
+     1                  typent,typgeo,
+     1                  numdt, numo,cret)
+c
+      implicit none
+      save
+c      
+      character *(*) cha,maa,locname,profil
+      integer fid,val(*),pflmod,typent,typgeo,cret
+      integer interlace,numco,numdt,numo
+      integer edfchal
+c
+      cret = edfchal(fid,maa,len(maa),cha,len(cha),val,
+     1     interlace,numco,locname,profil,pflmod,
+     1     typent,typgeo,numdt,numo)
+c      
+      return
+      end
+c      
+c
+c     Lecture des champs en distinguant les reels et les entiers
+c     
+      subroutine efchil(fid,maa,cha,val,
+     1                  interlace,numco,locname,
+     1                  profil,pflmod,
+     1                  typent,typgeo,
+     1                  numdt, numo,cret)
+c
+      implicit none
+      save
+c      
+      character *(*) cha,maa,locname,profil
+      integer fid,val(*),typent,typgeo,cret,pflmod
+      integer interlace,numco,numdt,numo
+      integer edfchal
+c
+      cret = edfchal(fid,maa,len(maa),cha,len(cha),val,
+     1     interlace,numco,locname,profil,pflmod,
+     1     typent,typgeo,numdt,numo)
+c      
+      return
+      end
+c
+c
+c
+      subroutine efchrl(fid,maa,cha,val,
+     1                  interlace,numco,locname,profil,pflmod,
+     1                  typent,typgeo,
+     1                  numdt, numo,cret)
+c
+      implicit none
+      save
+c      
+      character *(*) cha,maa,locname,profil
+      integer fid,typent,typgeo,cret
+      integer interlace,numco,numdt,numo,pflmod
+      integer edfchal
+      real*8 val(*)
+c
+      cret = edfchal(fid,maa,len(maa),cha,len(cha),val,
+     1     interlace,numco,locname,profil,pflmod,
+     1     typent,typgeo,numdt,numo)
+c      
+      return
+      end
+c
+c
+c
+      subroutine efchai(fid,ind,cha,type,comp,unit,ncomp,cret)
+c
+      implicit none
+      save
+c      
+      character *(*) cha,comp,unit
+      integer fid,ind,type,ncomp,cret
+      integer edfchai
+c
+      cret = edfchai(fid,ind,cha,type,
+     1     comp,unit,ncomp)
+c      
+      return
+      end
+c
+      subroutine efncha(fid,ind,n,cret)
+c
+      implicit none
+      save
+c      
+      integer fid,ind,cret,n
+      integer edfncha
+c
+      n = edfncha(fid,ind)
+      if (n.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+c
+      return
+      end
+c
+
+      subroutine efnval(fid,cha,typent,typgeo,numdt,numo,maa,pflmod,
+     1     n,cret)
+c
+      implicit none
+      save
+c      
+      integer fid,typent,typgeo,n,cret
+      integer numdt, numo, pflmod
+      character *(*) cha, maa
+      integer edfnval
+c
+      n = edfnval(fid,cha,len(cha),typent,typgeo,
+     1            numdt,numo,maa,len(maa),pflmod)
+      if (n.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+c
+      return
+      end
+c
+
+C Nouvelles routines pour MED V2.1
+
+
+      subroutine efnpdt(fid,cha,type,geo,n,cret)
+c
+      implicit none
+      save
+c      
+      integer fid,type,geo,n,cret
+      character*32 cha
+      integer edfnpdt
+c
+      n = edfnpdt(fid,cha,len(cha),type,geo)
+c
+      if (n.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+c
+      return
+      end
+c
+
+      subroutine efpdti(fid,cha,typent,typgeo,ind,ngauss,
+     1                  numdt,numo,dtunit,dt,maa,local,nmaa,cret)
+c
+      implicit none
+      save
+c      
+      integer fid,typent,typgeo,ind,ngauss,numdt,numo,nmaa,cret
+      character*32 cha,maa
+      character*16 dtunit
+      real*8 dt
+      logical local
+      integer edfpdti
+c
+      cret = edfpdti(fid,cha,len(cha),typent,typgeo,ind,
+     1               ngauss,numdt,numo,dtunit,dt,maa,local,nmaa)
+c
+      return
+      end
+c
+c     NOUVELLE ROUTINE MED2.2
+
+      subroutine efnref(fid,cha,typent,typgeo,numdt,numo,n,cret)
+c
+      implicit none
+      save
+c
+      integer fid,typent,typgeo,n,cret
+      integer numdt, numo
+      character *(*) cha
+      integer edfnref
+
+      n = edfnref(fid,cha,len(cha),typent,typgeo,
+     1            numdt,numo)
+
+      if (n.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+c
+      return
+      end
+c
+
+      subroutine efrefi(fid,cha, typent, typgeo, indice, numdt, numo,
+     1                  maa, local, ngauss, cret)
+c
+      implicit none
+      save
+c
+      integer fid,typent,typgeo,indice,n,cret
+      integer numdt, numo, ngauss
+      character *(*) cha, maa
+      logical local
+      integer edfrefi
+
+      n = edfrefi(fid,cha,len(cha),typent,typgeo,indice,
+     1            numdt,numo,maa,local,ngauss)
+
+      if (n.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+c
+      return
+      end
+c
+
+      subroutine efliee(fid,lienval,maa,cret)
+      integer fid,cret
+      character *(*) lienval, maa
+      integer   edfliee
+
+c     
+      cret = edfliee(fid,lienval,len(lienval),maa,len(maa))
+c     
+      return
+      end
+c
+
+
+      subroutine efnlie(fid,n,cret)
+c
+      implicit none
+      save
+c      
+      integer fid,cret,n
+      integer edfnlie
+c
+      n = edfnlie(fid)
+c
+      if (n.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+c
+      return
+      end
+
+      subroutine efliei( fid , indice , maa , n , cret)
+c
+      implicit none
+      save
+c
+      integer fid,n,cret,indice
+      character *(*) maa
+      integer edfliei
+c
+      maa = ' ' 
+c
+      cret = edfliei (fid,indice,maa,n)
+c     
+      return
+      end
+
+      subroutine efnvli(fid,maa,n,cret)
+c
+      implicit none
+      save
+c      
+      integer fid,cret,n
+      character *(*) maa
+      integer edfnvli
+c
+      n = edfnvli(fid,maa,len(maa))
+c
+      if (n.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+c
+      return
+      end
+c
+
+      subroutine efliel(fid,lienval,n,maa,cret)
+c
+      implicit none
+      save
+c      
+      integer fid,n,cret
+      character *(*) maa,lienval
+      integer edfliel
+c
+      cret = edfliel(fid,lienval,n,maa,len(maa))
+c     
+      return
+      end
+c
+

@@ -1,0 +1,127 @@
+<html>
+<head>
+<title>~/TMP/test25.c.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828">  1</font>  <font color="#0000f8">/*</font><font color="#0000f8">************************************************************************</font>
+<font color="#a02828">  2</font>  <font color="#0000f8">* COPYRIGHT (C) </font><font color="#f800f8">1999</font><font color="#0000f8"> - </font><font color="#f800f8">2003</font><font color="#0000f8">  EDF R&amp;D</font>
+<font color="#a02828">  3</font>  <font color="#0000f8">* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a02828">  4</font>  <font color="#0000f8">* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a02828">  5</font>  <font color="#0000f8">* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a02828">  6</font>  <font color="#0000f8">* EITHER VERSION </font><font color="#f800f8">2.1</font><font color="#0000f8"> OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a02828">  7</font>  <font color="#0000f8">*  </font>
+<font color="#a02828">  8</font>  <font color="#0000f8">* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a02828">  9</font>  <font color="#0000f8">* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a02828"> 10</font>  <font color="#0000f8">* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a02828"> 11</font>  <font color="#0000f8">* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a02828"> 12</font>  <font color="#0000f8">*</font>
+<font color="#a02828"> 13</font>  <font color="#0000f8">* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a02828"> 14</font>  <font color="#0000f8">* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a02828"> 15</font>  <font color="#0000f8">* INC., </font><font color="#f800f8">59</font><font color="#0000f8"> TEMPLE PLACE, SUITE </font><font color="#f800f8">330</font><font color="#0000f8">, BOSTON, MA </font><font color="#a020f0">0</font><font color="#f800f8">2111</font><font color="#0000f8">-</font><font color="#f800f8">1307</font><font color="#0000f8"> USA</font>
+<font color="#a02828"> 16</font>  <font color="#0000f8">*</font>
+<font color="#a02828"> 17</font>  <font color="#0000f8">************************************************************************</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 18</font>
+<font color="#a02828"> 19</font>
+<font color="#a02828"> 20</font>  <font color="#0000f8">/*</font><font color="#0000f8">*****************************************************************************</font>
+<font color="#a02828"> 21</font>  <font color="#0000f8"> * - Nom du fichier : test25.c</font>
+<font color="#a02828"> 22</font>  <font color="#0000f8"> *</font>
+<font color="#a02828"> 23</font>  <font color="#0000f8"> * - Description : ecriture de mailles de type MED_POLYEDRE</font>
+<font color="#a02828"> 24</font>  <font color="#0000f8"> *                 dans un maillage MED</font>
+<font color="#a02828"> 25</font>  <font color="#0000f8"> *</font>
+<font color="#a02828"> 26</font>  <font color="#0000f8"> ****************************************************************************</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 27</font>
+<font color="#a02828"> 28</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;med.h&gt;</font>
+<font color="#a02828"> 29</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;med_utils.h&gt;</font>
+<font color="#a02828"> 30</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;stdio.h&gt;</font>
+<font color="#a02828"> 31</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;string.h&gt;</font>
+<font color="#a02828"> 32</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;stdlib.h&gt;</font>
+<font color="#a02828"> 33</font>
+<font color="#a02828"> 34</font>  <font color="#288850"><b>int</b></font> main (<font color="#288850"><b>int</b></font> argc, <font color="#288850"><b>char</b></font> **argv)
+<font color="#a02828"> 35</font>  {
+<font color="#a02828"> 36</font>    med_idt fid;
+<font color="#a02828"> 37</font>    <font color="#288850"><b>char</b></font> maa[MED_TAILLE_NOM+<font color="#f800f8">1</font>] = <font color="#f800f8">&quot;maa1&quot;</font>;
+<font color="#a02828"> 38</font>    med_int mdim = <font color="#f800f8">3</font>;
+<font color="#a02828"> 39</font>    med_int n=<font color="#f800f8">2</font>;
+<font color="#a02828"> 40</font>    <font color="#0000f8">/*</font><font color="#0000f8"> connectivite nodale </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 41</font>    med_int indexp[<font color="#f800f8">3</font>] = {<font color="#f800f8">1</font>,<font color="#f800f8">5</font>,<font color="#f800f8">9</font>};
+<font color="#a02828"> 42</font>    med_int np = <font color="#f800f8">3</font>;
+<font color="#a02828"> 43</font>    med_int indexf[<font color="#f800f8">9</font>] = {<font color="#f800f8">1</font>,<font color="#f800f8">4</font>,<font color="#f800f8">7</font>,<font color="#f800f8">10</font>,<font color="#f800f8">13</font>,<font color="#f800f8">16</font>,<font color="#f800f8">19</font>,<font color="#f800f8">22</font>,<font color="#f800f8">25</font>};
+<font color="#a02828"> 44</font>    med_int nf = <font color="#f800f8">9</font>;
+<font color="#a02828"> 45</font>    med_int conn[<font color="#f800f8">24</font>] = {<font color="#f800f8">1</font>,<font color="#f800f8">2</font>,<font color="#f800f8">3</font>,<font color="#f800f8">4</font>,<font color="#f800f8">5</font>,<font color="#f800f8">6</font>,<font color="#f800f8">7</font>,<font color="#f800f8">8</font>,<font color="#f800f8">9</font>,<font color="#f800f8">10</font>,<font color="#f800f8">11</font>,<font color="#f800f8">12</font>,<font color="#f800f8">13</font>,<font color="#f800f8">14</font>,<font color="#f800f8">15</font>,<font color="#f800f8">16</font>,<font color="#f800f8">17</font>,<font color="#f800f8">18</font>,<font color="#f800f8">19</font>,
+<font color="#a02828"> 46</font>                <font color="#f800f8">20</font>,<font color="#f800f8">21</font>,<font color="#f800f8">22</font>,<font color="#f800f8">23</font>,<font color="#f800f8">24</font>};
+<font color="#a02828"> 47</font>    <font color="#0000f8">/*</font><font color="#0000f8"> connectivite descendante </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 48</font>    med_int indexp2[<font color="#f800f8">3</font>] = {<font color="#f800f8">1</font>,<font color="#f800f8">5</font>,<font color="#f800f8">9</font>};
+<font color="#a02828"> 49</font>    med_int np2 = <font color="#f800f8">3</font>;
+<font color="#a02828"> 50</font>    med_int conn2[<font color="#f800f8">8</font>] = {<font color="#f800f8">1</font>,<font color="#f800f8">2</font>,<font color="#f800f8">3</font>,<font color="#f800f8">4</font>,<font color="#f800f8">5</font>,<font color="#f800f8">6</font>,<font color="#f800f8">7</font>,<font color="#f800f8">8</font>};
+<font color="#a02828"> 51</font>    med_int indexf2[<font color="#f800f8">8</font>] = {MED_TRIA3,MED_TRIA3,MED_TRIA3,MED_TRIA3,
+<font color="#a02828"> 52</font>              MED_TRIA3,MED_TRIA3,MED_TRIA3,MED_TRIA3};
+<font color="#a02828"> 53</font>    med_int nf2=<font color="#f800f8">8</font>;
+<font color="#a02828"> 54</font>    <font color="#0000f8">/*</font><font color="#0000f8">                             </font><font color="#f800f8">12345678901234561234567890123456</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 55</font>    <font color="#288850"><b>char</b></font> nom[MED_TAILLE_PNOM*<font color="#f800f8">2</font>+<font color="#f800f8">1</font>]=<font color="#f800f8">&quot;polyedre1       polyedre2       &quot;</font>;
+<font color="#a02828"> 56</font>    med_int num[<font color="#f800f8">2</font>] = {<font color="#f800f8">1</font>,<font color="#f800f8">2</font>};
+<font color="#a02828"> 57</font>    med_int fam[<font color="#f800f8">2</font>] = {<font color="#f800f8">0</font>,-<font color="#f800f8">1</font>};
+<font color="#a02828"> 58</font>
+<font color="#a02828"> 59</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Creation du fichier test25.med </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 60</font>    <font color="#a02828"><b>if</b></font> ((fid = MEDouvrir(<font color="#f800f8">&quot;test25.med&quot;</font>,MED_CREATION)) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828"> 61</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la creation du fichier test25.med&quot;</font>);
+<font color="#a02828"> 62</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828"> 63</font>    }
+<font color="#a02828"> 64</font>    printf(<font color="#f800f8">&quot;Creation du fichier test25.med </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828"> 65</font>
+<font color="#a02828"> 66</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Creation du maillage </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 67</font>    <font color="#a02828"><b>if</b></font> (MEDmaaCr(fid,maa,mdim,MED_NON_STRUCTURE,
+<font color="#a02828"> 68</font>             <font color="#f800f8">&quot;un maillage pour test25&quot;</font>) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828"> 69</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la creation du maillage&quot;</font>);
+<font color="#a02828"> 70</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828"> 71</font>     }
+<font color="#a02828"> 72</font>    printf(<font color="#f800f8">&quot;Creation du maillage </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828"> 73</font>
+<font color="#a02828"> 74</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Ecriture des connectivites des mailles polyedres en mode nodal </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 75</font>    <font color="#a02828"><b>if</b></font> (MEDpolyedreConnEcr(fid,maa,indexp,np,indexf,nf,conn,MED_NOD) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828"> 76</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a l'ecriture de la connectivite des mailles MED_POLYEDRE&quot;</font>);
+<font color="#a02828"> 77</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828"> 78</font>    }
+<font color="#a02828"> 79</font>    printf(<font color="#f800f8">&quot;Ecriture des connectivites de mailles de type MED_POLYEDRE en mode nodal </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828"> 80</font>
+<font color="#a02828"> 81</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Ecriture des connectivites des mailles polyedres en mode descendant </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 82</font>    <font color="#a02828"><b>if</b></font> (MEDpolyedreConnEcr(fid,maa,indexp2,np2,indexf2,nf2,conn2,MED_DESC) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828"> 83</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a l'ecriture des connectivites des mailles MED_POLYEDRE en mode descendant&quot;</font>);
+<font color="#a02828"> 84</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828"> 85</font>    }
+<font color="#a02828"> 86</font>    printf(<font color="#f800f8">&quot;Ecriture des connectivites de mailles de type MED_POLYEDRE en mode descendant </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828"> 87</font>
+<font color="#a02828"> 88</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Ecriture des noms des polyedres </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 89</font>    <font color="#a02828"><b>if</b></font> (MEDnomEcr(fid,maa,nom,n,MED_MAILLE,MED_POLYEDRE) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828"> 90</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a l'ecriture des noms des mailles MED_POLYEDRE&quot;</font>);
+<font color="#a02828"> 91</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828"> 92</font>    }
+<font color="#a02828"> 93</font>    printf(<font color="#f800f8">&quot;Ecriture des noms des polyedres </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828"> 94</font>
+<font color="#a02828"> 95</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Ecriture des numeros des polyedres </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 96</font>    <font color="#a02828"><b>if</b></font> (MEDnumEcr(fid,maa,num,n,MED_MAILLE,MED_POLYEDRE) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828"> 97</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a l'ecriture des numeros des mailles MED_POLYEDRE&quot;</font>);
+<font color="#a02828"> 98</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828"> 99</font>    }
+<font color="#a02828">100</font>    printf(<font color="#f800f8">&quot;Ecriture des numeros des polyedres </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">101</font>
+<font color="#a02828">102</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Ecriture des numeros des familles des polyedres </font><font color="#0000f8">*/</font>
+<font color="#a02828">103</font>    <font color="#a02828"><b>if</b></font> (MEDfamEcr(fid,maa,fam,n,MED_MAILLE,MED_POLYEDRE) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">104</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a l'ecriture des familles des mailles MED_POLYEDRE&quot;</font>);
+<font color="#a02828">105</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828">106</font>    }
+<font color="#a02828">107</font>    printf(<font color="#f800f8">&quot;Ecriture des numeros des familles des polyedres </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">108</font>
+<font color="#a02828">109</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Fermeture du fichier </font><font color="#0000f8">*/</font>
+<font color="#a02828">110</font>    <font color="#a02828"><b>if</b></font> (MEDfermer(fid) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">111</font>      MESSAGE(<font color="#f800f8">&quot;Erreur a la fermeture du fichier&quot;</font>);
+<font color="#a02828">112</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828">113</font>    }
+<font color="#a02828">114</font>    printf(<font color="#f800f8">&quot;Fermeture du fichier test25.med </font><font color="#6858c8">\n</font><font color="#f800f8">&quot;</font>);
+<font color="#a02828">115</font>
+<font color="#a02828">116</font>    <font color="#a02828"><b>return</b></font> <font color="#f800f8">0</font>;
+<font color="#a02828">117</font>  }
+</pre>
+</body>
+</html>

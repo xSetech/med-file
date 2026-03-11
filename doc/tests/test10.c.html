@@ -1,0 +1,306 @@
+<html>
+<head>
+<title>~/TMP/test10.c.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828">  1</font>  <font color="#0000f8">/*</font><font color="#0000f8">************************************************************************</font>
+<font color="#a02828">  2</font>  <font color="#0000f8">* COPYRIGHT (C) </font><font color="#f800f8">1999</font><font color="#0000f8"> - </font><font color="#f800f8">2003</font><font color="#0000f8">  EDF R&amp;D</font>
+<font color="#a02828">  3</font>  <font color="#0000f8">* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a02828">  4</font>  <font color="#0000f8">* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a02828">  5</font>  <font color="#0000f8">* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a02828">  6</font>  <font color="#0000f8">* EITHER VERSION </font><font color="#f800f8">2.1</font><font color="#0000f8"> OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a02828">  7</font>  <font color="#0000f8">*  </font>
+<font color="#a02828">  8</font>  <font color="#0000f8">* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a02828">  9</font>  <font color="#0000f8">* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a02828"> 10</font>  <font color="#0000f8">* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a02828"> 11</font>  <font color="#0000f8">* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a02828"> 12</font>  <font color="#0000f8">*</font>
+<font color="#a02828"> 13</font>  <font color="#0000f8">* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a02828"> 14</font>  <font color="#0000f8">* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a02828"> 15</font>  <font color="#0000f8">* INC., </font><font color="#f800f8">59</font><font color="#0000f8"> TEMPLE PLACE, SUITE </font><font color="#f800f8">330</font><font color="#0000f8">, BOSTON, MA </font><font color="#a020f0">0</font><font color="#f800f8">2111</font><font color="#0000f8">-</font><font color="#f800f8">1307</font><font color="#0000f8"> USA</font>
+<font color="#a02828"> 16</font>  <font color="#0000f8">*</font>
+<font color="#a02828"> 17</font>  <font color="#0000f8">************************************************************************</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 18</font>
+<font color="#a02828"> 19</font>
+<font color="#a02828"> 20</font>  <font color="#0000f8">/*</font><font color="#0000f8">*****************************************************************************</font>
+<font color="#a02828"> 21</font>  <font color="#0000f8"> * - Nom du fichier : test10.c</font>
+<font color="#a02828"> 22</font>  <font color="#0000f8"> *</font>
+<font color="#a02828"> 23</font>  <font color="#0000f8"> * - Description : ecriture de champs de resultats MED </font>
+<font color="#a02828"> 24</font>  <font color="#0000f8"> *</font>
+<font color="#a02828"> 25</font>  <font color="#0000f8"> ****************************************************************************</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 26</font>
+<font color="#a02828"> 27</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;med.h&gt;</font>
+<font color="#a02828"> 28</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;med_utils.h&gt;</font>
+<font color="#a02828"> 29</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;stdio.h&gt;</font>
+<font color="#a02828"> 30</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;string.h&gt;</font>
+<font color="#a02828"> 31</font>  <font color="#a020f0">#include </font><font color="#f800f8">&lt;stdlib.h&gt;</font>
+<font color="#a02828"> 32</font>  <font color="#a020f0">#define USER_INTERLACE MED_FULL_INTERLACE</font>
+<font color="#a02828"> 33</font>  <font color="#a020f0">#define USER_MODE MED_COMPACT</font>
+<font color="#a02828"> 34</font>  <font color="#288850"><b>int</b></font> main (<font color="#288850"><b>int</b></font> argc, <font color="#288850"><b>char</b></font> **argv)
+<font color="#a02828"> 35</font>  {
+<font color="#a02828"> 36</font>    med_err ret=<font color="#f800f8">0</font>;
+<font color="#a02828"> 37</font>    med_idt fid;
+<font color="#a02828"> 38</font>
+<font color="#a02828"> 39</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Constantes </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 40</font>    med_float a=<font color="#f800f8">0.446948490915965</font>;
+<font color="#a02828"> 41</font>    med_float b=<font color="#f800f8">0.091576213509771</font>;
+<font color="#a02828"> 42</font>    med_float p1=<font color="#f800f8">0.11169079483905</font>;
+<font color="#a02828"> 43</font>    med_float p2=<font color="#f800f8">0.0549758718227661</font>;
+<font color="#a02828"> 44</font>
+<font color="#a02828"> 45</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Maillage support aux champs</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 46</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Ces maillages sont vides</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 47</font>    <font color="#288850"><b>char</b></font> maa1[MED_TAILLE_NOM+<font color="#f800f8">1</font>]= <font color="#f800f8">&quot;maa1&quot;</font>;
+<font color="#a02828"> 48</font>    <font color="#288850"><b>char</b></font> maa2[MED_TAILLE_NOM+<font color="#f800f8">1</font>]= <font color="#f800f8">&quot;maa2&quot;</font>;
+<font color="#a02828"> 49</font>    <font color="#288850"><b>char</b></font> * lien_maa2 = <font color="#f800f8">&quot;./testfoo.med&quot;</font>;
+<font color="#a02828"> 50</font>    <font color="#288850"><b>char</b></font> maa3[MED_TAILLE_NOM+<font color="#f800f8">1</font>]= <font color="#f800f8">&quot;maa3&quot;</font>;
+<font color="#a02828"> 51</font>
+<font color="#a02828"> 52</font>
+<font color="#a02828"> 53</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Caractéristiques du champ n° </font><font color="#f800f8">1</font><font color="#0000f8"> sur TRIA6 </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 54</font>    <font color="#288850"><b>char</b></font> nomcha1[MED_TAILLE_NOM+<font color="#f800f8">1</font>]  = <font color="#f800f8">&quot;champ reel&quot;</font>;
+<font color="#a02828"> 55</font>    <font color="#288850"><b>char</b></font> comp1[<font color="#f800f8">2</font>*MED_TAILLE_PNOM+<font color="#f800f8">1</font>] = <font color="#f800f8">&quot;comp1           comp2           &quot;</font>;
+<font color="#a02828"> 56</font>                                     <font color="#0000f8">/*</font><font color="#f800f8">12345678901234561234567890123456</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 57</font>    <font color="#288850"><b>char</b></font> unit1[<font color="#f800f8">2</font>*MED_TAILLE_PNOM+<font color="#f800f8">1</font>] = <font color="#f800f8">&quot;unit1           unit2           &quot;</font>;
+<font color="#a02828"> 58</font>    med_int ncomp1  = <font color="#f800f8">2</font>;
+<font color="#a02828"> 59</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Caractéristiques du model n° </font><font color="#f800f8">1</font><font color="#0000f8"> de localisation des points de gauss pour le champ n°</font><font color="#f800f8">1</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 60</font>    med_int ngauss1_1 = <font color="#f800f8">6</font>;
+<font color="#a02828"> 61</font>    <font color="#288850"><b>char</b></font> gauss1_1[MED_TAILLE_NOM+<font color="#f800f8">1</font>]  = <font color="#f800f8">&quot;Model n1&quot;</font>;
+<font color="#a02828"> 62</font>    med_float refcoo1[<font color="#f800f8">12</font>] = { -<font color="#f800f8">1.0</font>,<font color="#f800f8">1.0</font>, -<font color="#f800f8">1.0</font>,-<font color="#f800f8">1.0</font>, <font color="#f800f8">1.0</font>,-<font color="#f800f8">1.0</font>, -<font color="#f800f8">1.0</font>,<font color="#f800f8">0.0</font>, <font color="#f800f8">0.0</font>,-<font color="#f800f8">1.0</font>, <font color="#f800f8">0.0</font>,<font color="#f800f8">0.0</font> };
+<font color="#a02828"> 63</font>    med_float gscoo1_1[<font color="#f800f8">12</font>] = { <font color="#f800f8">2</font>*b-<font color="#f800f8">1</font>, <font color="#f800f8">1</font>-<font color="#f800f8">4</font>*b, <font color="#f800f8">2</font>*b-<font color="#f800f8">1</font>, <font color="#f800f8">2</font>*b-<font color="#f800f8">1</font>, <font color="#f800f8">1</font>-<font color="#f800f8">4</font>*b, <font color="#f800f8">2</font>*b-<font color="#f800f8">1</font>, <font color="#f800f8">1</font>-<font color="#f800f8">4</font>*a, <font color="#f800f8">2</font>*a-<font color="#f800f8">1</font>, <font color="#f800f8">2</font>*a-<font color="#f800f8">1</font>, <font color="#f800f8">1</font>-<font color="#f800f8">4</font>*a, <font color="#f800f8">2</font>*a-<font color="#f800f8">1</font>, <font color="#f800f8">2</font>*a-<font color="#f800f8">1</font>   };
+<font color="#a02828"> 64</font>    med_float wg1_1[<font color="#f800f8">6</font>] = { <font color="#f800f8">4</font>*p2, <font color="#f800f8">4</font>*p2, <font color="#f800f8">4</font>*p2, <font color="#f800f8">4</font>*p1, <font color="#f800f8">4</font>*p1, <font color="#f800f8">4</font>*p1 };
+<font color="#a02828"> 65</font>    med_int   nval1_1= <font color="#f800f8">1</font>*<font color="#f800f8">6</font>; <font color="#0000f8">/*</font><font color="#f800f8">1</font><font color="#0000f8"> valeurs et </font><font color="#f800f8">6</font><font color="#0000f8"> points de gauss par valeur </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 66</font>    med_float valr1_1[<font color="#f800f8">1</font>*<font color="#f800f8">6</font>*<font color="#f800f8">2</font>]  = {<font color="#f800f8">0.0</font>,<font color="#f800f8">1.0</font>, <font color="#f800f8">2.0</font>,<font color="#f800f8">3.0</font>, <font color="#f800f8">10.0</font>,<font color="#f800f8">11.0</font>, <font color="#f800f8">12.0</font>,<font color="#f800f8">13.0</font>, <font color="#f800f8">20.0</font>,<font color="#f800f8">21.0</font>, <font color="#f800f8">22.0</font>,<font color="#f800f8">23.0</font>};  <font color="#0000f8">/*</font><font color="#0000f8"> </font><font color="#f800f8">2</font><font color="#0000f8"> composantes</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 67</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Caractéristiques du model n° </font><font color="#f800f8">2</font><font color="#0000f8"> de localisation des points de gauss pour le champ n°</font><font color="#f800f8">1</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 68</font>    med_int ngauss1_2 = <font color="#f800f8">3</font>;
+<font color="#a02828"> 69</font>    <font color="#288850"><b>char</b></font> gauss1_2[MED_TAILLE_NOM+<font color="#f800f8">1</font>]  = <font color="#f800f8">&quot;Model n2&quot;</font>;
+<font color="#a02828"> 70</font>    med_float gscoo1_2[<font color="#f800f8">6</font>] = { -<font color="#f800f8">2.0</font>/<font color="#f800f8">3</font>,<font color="#f800f8">1.0</font>/<font color="#f800f8">3</font>, -<font color="#f800f8">2.0</font>/<font color="#f800f8">3</font>,-<font color="#f800f8">2.0</font>/<font color="#f800f8">3</font>, <font color="#f800f8">1.0</font>/<font color="#f800f8">3</font>,-<font color="#f800f8">2.0</font>/<font color="#f800f8">3</font>  };
+<font color="#a02828"> 71</font>    med_float wg1_2[<font color="#f800f8">3</font>] = { <font color="#f800f8">2.0</font>/<font color="#f800f8">3</font>, <font color="#f800f8">2.0</font>/<font color="#f800f8">3</font>, <font color="#f800f8">2.0</font>/<font color="#f800f8">3</font> };
+<font color="#a02828"> 72</font>    med_int   nval1_2= <font color="#f800f8">2</font>*<font color="#f800f8">3</font>; <font color="#0000f8">/*</font><font color="#f800f8">2</font><font color="#0000f8"> valeurs et </font><font color="#f800f8">3</font><font color="#0000f8"> points de gauss par valeur </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 73</font>    med_float valr1_2[<font color="#f800f8">2</font>*<font color="#f800f8">3</font>*<font color="#f800f8">2</font>]  = {<font color="#f800f8">0.0</font>,<font color="#f800f8">1.0</font>, <font color="#f800f8">2.0</font>,<font color="#f800f8">3.0</font>, <font color="#f800f8">10.0</font>,<font color="#f800f8">11.0</font>,   <font color="#f800f8">12.0</font>,<font color="#f800f8">13.0</font>, <font color="#f800f8">20.0</font>,<font color="#f800f8">21.0</font>, <font color="#f800f8">22.0</font>,<font color="#f800f8">23.0</font>};  <font color="#0000f8">/*</font><font color="#0000f8"> </font><font color="#f800f8">2</font><font color="#0000f8"> composantes</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 74</font>    med_float valr1_2p[<font color="#f800f8">2</font>*<font color="#f800f8">3</font>*<font color="#f800f8">2</font>]  = {                              <font color="#f800f8">12.0</font>,<font color="#f800f8">13.0</font>, <font color="#f800f8">20.0</font>,<font color="#f800f8">21.0</font>, <font color="#f800f8">22.0</font>,<font color="#f800f8">23.0</font>};  <font color="#0000f8">/*</font><font color="#0000f8"> </font><font color="#f800f8">2</font><font color="#0000f8"> composantes</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 75</font>   <font color="#0000f8">/*</font><font color="#0000f8"> Caractéristiques du model n° </font><font color="#f800f8">3</font><font color="#0000f8"> sans points de gauss pour le champ n°</font><font color="#f800f8">1</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 76</font>    med_int   nval1_3= <font color="#f800f8">6</font>; <font color="#0000f8">/*</font><font color="#f800f8">6</font><font color="#0000f8"> valeurs et pas de points de gauss </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 77</font>    med_float valr1_3[<font color="#f800f8">2</font>*<font color="#f800f8">3</font>*<font color="#f800f8">2</font>]  = {<font color="#f800f8">0.0</font>,<font color="#f800f8">1.0</font>, <font color="#f800f8">2.0</font>,<font color="#f800f8">3.0</font>, <font color="#f800f8">10.0</font>,<font color="#f800f8">11.0</font>, <font color="#f800f8">12.0</font>,<font color="#f800f8">13.0</font>, <font color="#f800f8">20.0</font>,<font color="#f800f8">21.0</font>, <font color="#f800f8">22.0</font>,<font color="#f800f8">23.0</font>};  <font color="#0000f8">/*</font><font color="#0000f8"> </font><font color="#f800f8">2</font><font color="#0000f8"> composantes</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 78</font>    med_float valr1_3p[<font color="#f800f8">2</font>*<font color="#f800f8">2</font>*<font color="#f800f8">2</font>] = {         <font color="#f800f8">2.0</font>,<font color="#f800f8">3.0</font>, <font color="#f800f8">10.0</font>,<font color="#f800f8">11.0</font>                                 };  <font color="#0000f8">/*</font><font color="#0000f8"> </font><font color="#f800f8">2</font><font color="#0000f8"> composantes profil1 </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 79</font>
+<font color="#a02828"> 80</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Caractéristiques du champ n° </font><font color="#f800f8">2</font><font color="#0000f8"> </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 81</font>    <font color="#288850"><b>char</b></font> nomcha2[MED_TAILLE_NOM+<font color="#f800f8">1</font>]  = <font color="#f800f8">&quot;champ entier&quot;</font>;
+<font color="#a02828"> 82</font>    <font color="#288850"><b>char</b></font> comp2[<font color="#f800f8">3</font>*MED_TAILLE_PNOM+<font color="#f800f8">1</font>] = <font color="#f800f8">&quot;comp1           comp2           comp3           &quot;</font>;
+<font color="#a02828"> 83</font>                                     <font color="#0000f8">/*</font><font color="#f800f8">123456789012345612345678901234561234567890123456</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 84</font>    <font color="#288850"><b>char</b></font> unit2[<font color="#f800f8">3</font>*MED_TAILLE_PNOM+<font color="#f800f8">1</font>] = <font color="#f800f8">&quot;unit1           unit2           unit3           &quot;</font>;
+<font color="#a02828"> 85</font>    med_int ncomp2  = <font color="#f800f8">3</font>;
+<font color="#a02828"> 86</font>    med_int nval2 = <font color="#f800f8">5</font>;   <font color="#0000f8">/*</font><font color="#f800f8">5</font><font color="#0000f8"> valeurs </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 87</font>    med_int   valr2[<font color="#f800f8">5</font>*<font color="#f800f8">3</font>  ]  = {<font color="#f800f8">0</font>,<font color="#f800f8">1</font>,<font color="#f800f8">2</font>, <font color="#f800f8">10</font>,<font color="#f800f8">11</font>,<font color="#f800f8">12</font>, <font color="#f800f8">20</font>,<font color="#f800f8">21</font>,<font color="#f800f8">22</font>, <font color="#f800f8">30</font>,<font color="#f800f8">31</font>,<font color="#f800f8">32</font>, <font color="#f800f8">40</font>,<font color="#f800f8">41</font>,<font color="#f800f8">42</font>};              <font color="#0000f8">/*</font><font color="#0000f8"> </font><font color="#f800f8">3</font><font color="#0000f8"> composantes</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 88</font>    med_int   valr2p[<font color="#f800f8">3</font>*<font color="#f800f8">3</font>  ] = {<font color="#f800f8">0</font>,<font color="#f800f8">1</font>,<font color="#f800f8">2</font>,           <font color="#f800f8">20</font>,<font color="#f800f8">21</font>,<font color="#f800f8">22</font>,           <font color="#f800f8">40</font>,<font color="#f800f8">41</font>,<font color="#f800f8">42</font>};              <font color="#0000f8">/*</font><font color="#0000f8"> </font><font color="#f800f8">3</font><font color="#0000f8"> composantes</font><font color="#0000f8">*/</font>
+<font color="#a02828"> 89</font>
+<font color="#a02828"> 90</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Profils utilisés </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 91</font>    <font color="#288850"><b>char</b></font> nomprofil1[MED_TAILLE_NOM+<font color="#f800f8">1</font>]  = <font color="#f800f8">&quot;PROFIL(champ(1))&quot;</font>;
+<font color="#a02828"> 92</font>    med_int profil1[<font color="#f800f8">2</font>] = { <font color="#f800f8">2</font>, <font color="#f800f8">3</font> };
+<font color="#a02828"> 93</font>    med_int profil2[<font color="#f800f8">3</font>] = { <font color="#f800f8">1</font>, <font color="#f800f8">3</font>, <font color="#f800f8">5</font> };
+<font color="#a02828"> 94</font>
+<font color="#a02828"> 95</font>    <font color="#0000f8">/*</font><font color="#0000f8"> ouverture du fichier </font><font color="#0000f8">*/</font>
+<font color="#a02828"> 96</font>    <font color="#a02828"><b>if</b></font> ((fid = MEDouvrir(<font color="#f800f8">&quot;test10.med&quot;</font>,MED_CREATION)) &lt; <font color="#f800f8">0</font>){
+<font color="#a02828"> 97</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'ouverture du fichier : &quot;</font>);
+<font color="#a02828"> 98</font>      <font color="#a02828"><b>return</b></font> -<font color="#f800f8">1</font>;
+<font color="#a02828"> 99</font>    }
+<font color="#a02828">100</font>
+<font color="#a02828">101</font>    <font color="#0000f8">/*</font><font color="#0000f8"> creation de maa1 de dimension </font><font color="#f800f8">3</font><font color="#0000f8">*/</font>
+<font color="#a02828">102</font>    <font color="#a02828"><b>if</b></font> ( MEDmaaCr(fid,maa1,<font color="#f800f8">3</font>,MED_NON_STRUCTURE,<font color="#f800f8">&quot;Maillage vide&quot;</font>) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">103</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à la création du maillage : &quot;</font>);SSCRUTE(maa1);
+<font color="#a02828">104</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">105</font>    };
+<font color="#a02828">106</font>
+<font color="#a02828">107</font>    <font color="#0000f8">/*</font><font color="#0000f8"> creation de maa3 de dimension </font><font color="#f800f8">3</font><font color="#0000f8">*/</font>
+<font color="#a02828">108</font>    <font color="#a02828"><b>if</b></font> ( MEDmaaCr(fid,maa3,<font color="#f800f8">3</font>,MED_NON_STRUCTURE,<font color="#f800f8">&quot;Maillage vide&quot;</font>) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">109</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à la création du maillage : &quot;</font>);SSCRUTE(maa3);
+<font color="#a02828">110</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">111</font>    };
+<font color="#a02828">112</font>
+<font color="#a02828">113</font>    <font color="#0000f8">/*</font><font color="#0000f8"> creation du champ réel n°</font><font color="#f800f8">1</font><font color="#0000f8"> </font><font color="#0000f8">*/</font>
+<font color="#a02828">114</font>    <font color="#a02828"><b>if</b></font> ( MEDchampCr(fid,nomcha1,MED_FLOAT64,comp1,unit1,ncomp1) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">115</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à la création du champ : &quot;</font>);SSCRUTE(nomcha1);
+<font color="#a02828">116</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">117</font>    };
+<font color="#a02828">118</font>
+<font color="#a02828">119</font>    <font color="#0000f8">/*</font><font color="#0000f8"> creation du champ entier n°</font><font color="#f800f8">2</font><font color="#0000f8"> </font><font color="#0000f8">*/</font>
+<font color="#a02828">120</font>    <font color="#a02828"><b>if</b></font> ( MEDchampCr(fid,nomcha2,MED_INT32,comp2,unit2,ncomp2) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">121</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à la création du champ : &quot;</font>);SSCRUTE(nomcha2);
+<font color="#a02828">122</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">123</font>    };
+<font color="#a02828">124</font>
+<font color="#a02828">125</font>    <font color="#0000f8">/*</font><font color="#0000f8"> creation du lien au fichier distant contenant maa2 </font><font color="#0000f8">*/</font>
+<font color="#a02828">126</font>    <font color="#a02828"><b>if</b></font> (MEDlienEcr(fid,lien_maa2,maa2) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">127</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à la création du lien : &quot;</font>);SSCRUTE(lien_maa2);
+<font color="#a02828">128</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">129</font>    };
+<font color="#a02828">130</font>
+<font color="#a02828">131</font>    <font color="#0000f8">/*</font><font color="#0000f8"> creation de la localisation des points de Gauss modèle n°</font><font color="#f800f8">1</font><font color="#0000f8"> </font><font color="#0000f8">*/</font>
+<font color="#a02828">132</font>    <font color="#a02828"><b>if</b></font> (MEDgaussEcr(fid, MED_TRIA6, refcoo1, USER_INTERLACE,
+<font color="#a02828">133</font>            ngauss1_1, gscoo1_1, wg1_1, gauss1_1) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">134</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à la création du modèle n°1 : &quot;</font>);SSCRUTE(gauss1_1);
+<font color="#a02828">135</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">136</font>    };
+<font color="#a02828">137</font>
+<font color="#a02828">138</font>     <font color="#0000f8">/*</font><font color="#0000f8"> creation de la localisation des points de Gauss modèle n°</font><font color="#f800f8">2</font><font color="#0000f8"> </font><font color="#0000f8">*/</font>
+<font color="#a02828">139</font>    <font color="#a02828"><b>if</b></font> (MEDgaussEcr(fid, MED_TRIA6, refcoo1, USER_INTERLACE,
+<font color="#a02828">140</font>            ngauss1_2, gscoo1_2, wg1_2, gauss1_2) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">141</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à la création du modèle n°1 : &quot;</font>);SSCRUTE(gauss1_2);
+<font color="#a02828">142</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">143</font>    };
+<font color="#a02828">144</font>
+<font color="#a02828">145</font>    <font color="#0000f8">/*</font><font color="#0000f8"> ecriture du champ n°</font><font color="#f800f8">1</font><font color="#0000f8">*/</font>
+<font color="#a02828">146</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre uniquement les composantes n°</font><font color="#f800f8">2</font><font color="#0000f8"> de valr1_1, et n'utilise ni pas de temps ni n° d'ordre</font><font color="#0000f8">*/</font>
+<font color="#a02828">147</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa1,nomcha1,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr1_1,USER_INTERLACE,nval1_1,gauss1_1,
+<font color="#a02828">148</font>             <font color="#f800f8">2</font>,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR ) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">149</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">150</font>      SSCRUTE(nomcha1);ISCRUTE(MED_NOPDT);ISCRUTE(MED_NONOR);SSCRUTE(MED_NOPFL);
+<font color="#a02828">151</font>      SSCRUTE(maa1);
+<font color="#a02828">152</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">153</font>    };
+<font color="#a02828">154</font>
+<font color="#a02828">155</font>
+<font color="#a02828">156</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre uniquement les composantes n°</font><font color="#f800f8">1</font><font color="#0000f8"> de valr1_1, et n'utilise ni pas de temps ni n° d'ordre </font><font color="#0000f8">*/</font>
+<font color="#a02828">157</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa1,nomcha1,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr1_1,USER_INTERLACE,nval1_1,gauss1_1,
+<font color="#a02828">158</font>                <font color="#f800f8">1</font>,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">159</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">160</font>      SSCRUTE(nomcha1);ISCRUTE(MED_NOPDT);ISCRUTE(MED_NONOR);SSCRUTE(MED_NOPFL);
+<font color="#a02828">161</font>      SSCRUTE(maa1);
+<font color="#a02828">162</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">163</font>    };
+<font color="#a02828">164</font>
+<font color="#a02828">165</font>
+<font color="#a02828">166</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre uniquement les composantes n°</font><font color="#f800f8">1</font><font color="#0000f8"> de valr1_2, au pas de temps n°</font><font color="#f800f8">1</font><font color="#0000f8">(</font><font color="#f800f8">5.5</font><font color="#0000f8">), n'utilise pas de n°d'ordre</font><font color="#0000f8">*/</font>
+<font color="#a02828">167</font>    <font color="#0000f8">/*</font><font color="#0000f8"> ce champ repose sur le maillage maa2 qui est distant </font><font color="#0000f8">*/</font>
+<font color="#a02828">168</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa2,nomcha1,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr1_2,USER_INTERLACE,nval1_2,gauss1_2,
+<font color="#a02828">169</font>                <font color="#f800f8">1</font>,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,<font color="#f800f8">1</font>,<font color="#f800f8">&quot;ms&quot;</font>,<font color="#f800f8">5.5</font>,MED_NONOR) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">170</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">171</font>      SSCRUTE(nomcha1);ISCRUTE(<font color="#f800f8">1</font>);ISCRUTE(MED_NONOR);SSCRUTE(MED_NOPFL);
+<font color="#a02828">172</font>      SSCRUTE(maa2);
+<font color="#a02828">173</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">174</font>    };
+<font color="#a02828">175</font>
+<font color="#a02828">176</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre uniquement les composantes n°</font><font color="#f800f8">2</font><font color="#0000f8"> de valr1_2, au pas de temps n°</font><font color="#f800f8">1</font><font color="#0000f8">(</font><font color="#f800f8">5.5</font><font color="#0000f8">), n'utilise pas de n°d'ordre</font><font color="#0000f8">*/</font>
+<font color="#a02828">177</font>    <font color="#0000f8">/*</font><font color="#0000f8"> ce champ repose sur le maillage maa1 qui est local </font><font color="#0000f8">*/</font>
+<font color="#a02828">178</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa1,nomcha1,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr1_1,USER_INTERLACE,nval1_1,gauss1_1,
+<font color="#a02828">179</font>                <font color="#f800f8">2</font>,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,<font color="#f800f8">1</font>,<font color="#f800f8">&quot;ms&quot;</font>,<font color="#f800f8">5.5</font>,MED_NONOR) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">180</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">181</font>      SSCRUTE(nomcha1);ISCRUTE(<font color="#f800f8">1</font>);ISCRUTE(MED_NONOR);SSCRUTE(MED_NOPFL);
+<font color="#a02828">182</font>      SSCRUTE(maa1);
+<font color="#a02828">183</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">184</font>    };
+<font color="#a02828">185</font>
+<font color="#a02828">186</font>      <font color="#0000f8">/*</font><font color="#0000f8"> enregistre uniquement les composantes n°</font><font color="#f800f8">1</font><font color="#0000f8"> de valr1_1, au pas de temps n°</font><font color="#f800f8">1</font><font color="#0000f8">(</font><font color="#f800f8">5.5</font><font color="#0000f8">), et n°d'itération n°</font><font color="#f800f8">2</font><font color="#0000f8">*/</font>
+<font color="#a02828">187</font>      <font color="#0000f8">/*</font><font color="#0000f8"> ce champ repose sur le maillage maa3 qui est local </font><font color="#0000f8">*/</font>
+<font color="#a02828">188</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa3,nomcha1,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr1_2,USER_INTERLACE,nval1_2,gauss1_2,
+<font color="#a02828">189</font>             <font color="#f800f8">1</font>,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,<font color="#f800f8">1</font>,<font color="#f800f8">&quot;ms&quot;</font>,<font color="#f800f8">5.5</font>,<font color="#f800f8">2</font>) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">190</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">191</font>      SSCRUTE(nomcha1);ISCRUTE(<font color="#f800f8">1</font>);ISCRUTE(<font color="#f800f8">2</font>);SSCRUTE(MED_NOPFL);
+<font color="#a02828">192</font>      SSCRUTE(maa3);
+<font color="#a02828">193</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">194</font>    };
+<font color="#a02828">195</font>
+<font color="#a02828">196</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Creation d'un profil (selection  du deuxieme élément de valr1_1) </font><font color="#0000f8">*/</font>
+<font color="#a02828">197</font>    <font color="#0000f8">/*</font><font color="#0000f8"> On n'utilise que la première valeur (</font><font color="#f800f8">2</font><font color="#0000f8">) du profil </font><font color="#0000f8">*/</font>
+<font color="#a02828">198</font>    <font color="#a02828"><b>if</b></font> ( MEDprofilEcr(fid,profil1,<font color="#f800f8">1</font>,nomprofil1) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">199</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du profil : &quot;</font>);
+<font color="#a02828">200</font>      SSCRUTE(profil1);
+<font color="#a02828">201</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">202</font>    };
+<font color="#a02828">203</font>
+<font color="#a02828">204</font>
+<font color="#a02828">205</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre toutes les composantes du deuxième élément de valr1_1 (premier élément en stockage compact de valr1p),</font>
+<font color="#a02828">206</font>  <font color="#0000f8">     au pas de temps n°</font><font color="#f800f8">2</font><font color="#0000f8">(</font><font color="#f800f8">5.6</font><font color="#0000f8">), et n°d'itération n°</font><font color="#f800f8">2</font><font color="#0000f8">*/</font>
+<font color="#a02828">207</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa1, nomcha1,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr1_3p,USER_INTERLACE,nval1_3,MED_NOGAUSS,
+<font color="#a02828">208</font>             MED_ALL,nomprofil1,USER_MODE,MED_MAILLE,MED_TRIA6,<font color="#f800f8">2</font>,<font color="#f800f8">&quot;ms&quot;</font>,<font color="#f800f8">5.6</font>,<font color="#f800f8">2</font>) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">209</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">210</font>      SSCRUTE(nomcha1);ISCRUTE(<font color="#f800f8">2</font>);ISCRUTE(<font color="#f800f8">2</font>);SSCRUTE(nomprofil1);
+<font color="#a02828">211</font>      SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+<font color="#a02828">212</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">213</font>    };
+<font color="#a02828">214</font>
+<font color="#a02828">215</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre toutes les composantes du deuxième élément de valr1_1 (premier élément en stockage compact de valr1p),</font>
+<font color="#a02828">216</font>  <font color="#0000f8">     au pas de temps n°</font><font color="#f800f8">2</font><font color="#0000f8">(</font><font color="#f800f8">5.6</font><font color="#0000f8">), et n°d'itération n°</font><font color="#f800f8">2</font><font color="#0000f8"> </font><font color="#0000f8">*/</font>
+<font color="#a02828">217</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa2, nomcha1,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr1_2p,USER_INTERLACE,nval1_2,gauss1_2,
+<font color="#a02828">218</font>             MED_ALL,nomprofil1,USER_MODE,MED_MAILLE,MED_TRIA6,<font color="#f800f8">2</font>,<font color="#f800f8">&quot;ms&quot;</font>,<font color="#f800f8">5.6</font>,<font color="#f800f8">2</font>) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">219</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">220</font>      SSCRUTE(nomcha1);ISCRUTE(<font color="#f800f8">2</font>);ISCRUTE(<font color="#f800f8">2</font>);SSCRUTE(nomprofil1);
+<font color="#a02828">221</font>      SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+<font color="#a02828">222</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">223</font>    };
+<font color="#a02828">224</font>
+<font color="#a02828">225</font>
+<font color="#a02828">226</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre la composante n°</font><font color="#f800f8">2</font><font color="#0000f8"> du deuxième élément de valr1, au pas de temps n°</font><font color="#f800f8">2</font><font color="#0000f8">(</font><font color="#f800f8">5.7</font><font color="#0000f8">), et n°d'itération n°</font><font color="#f800f8">2</font><font color="#0000f8">*/</font>
+<font color="#a02828">227</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa1,nomcha1,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr1_3p,USER_INTERLACE,nval1_3,MED_NOGAUSS,
+<font color="#a02828">228</font>             <font color="#f800f8">2</font>,nomprofil1,USER_MODE,MED_MAILLE,MED_TRIA6,<font color="#f800f8">3</font>,<font color="#f800f8">&quot;ms&quot;</font>,<font color="#f800f8">5.7</font>,<font color="#f800f8">2</font>) &lt; <font color="#f800f8">0</font>)  {
+<font color="#a02828">229</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">230</font>      SSCRUTE(nomcha1);ISCRUTE(<font color="#f800f8">2</font>);ISCRUTE(<font color="#f800f8">2</font>);SSCRUTE(nomprofil1);
+<font color="#a02828">231</font>      SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+<font color="#a02828">232</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">233</font>    };
+<font color="#a02828">234</font>
+<font color="#a02828">235</font>
+<font color="#a02828">236</font>
+<font color="#a02828">237</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Ecriture du champ n° </font><font color="#f800f8">2</font><font color="#0000f8"> </font><font color="#0000f8">*/</font>
+<font color="#a02828">238</font>    <font color="#0000f8">/*</font><font color="#0000f8"> TESTER EGALEMENT EN MODE FULL_INTERLACE EN MODIFIANT LA SIGNATURE DE LA ROUTINE </font><font color="#0000f8">*/</font>
+<font color="#a02828">239</font>
+<font color="#a02828">240</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre la composante n°</font><font color="#f800f8">1</font><font color="#0000f8"> des éléments de valr2, et n'utilise ni pas de temps ni n° d'ordre </font><font color="#0000f8">*/</font>
+<font color="#a02828">241</font>    <font color="#a02828"><b>if</b></font> (MEDchampEcr(fid,maa1,nomcha2,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr2,USER_INTERLACE,nval2,MED_NOGAUSS,
+<font color="#a02828">242</font>            <font color="#f800f8">1</font>,MED_NOPFL,MED_NO_PFLMOD,MED_ARETE,MED_SEG2,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR) &lt; <font color="#f800f8">0</font>)  {
+<font color="#a02828">243</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">244</font>      SSCRUTE(nomcha2);ISCRUTE(MED_NOPDT);ISCRUTE(MED_NONOR);SSCRUTE(MED_NOPFL);
+<font color="#a02828">245</font>      SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+<font color="#a02828">246</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">247</font>    };
+<font color="#a02828">248</font>
+<font color="#a02828">249</font>
+<font color="#a02828">250</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre la composante n°</font><font color="#f800f8">2</font><font color="#0000f8"> des éléments de valr2, et n'utilise ni pas de temps ni n° d'ordre </font><font color="#0000f8">*/</font>
+<font color="#a02828">251</font>    <font color="#0000f8">/*</font><font color="#0000f8">        pour des raisons de complétude des tests on change le type d'élément (aucun sens phys.))</font><font color="#0000f8">*/</font>
+<font color="#a02828">252</font>    <font color="#a02828"><b>if</b></font> (MEDchampEcr(fid,maa1,nomcha2,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr2,USER_INTERLACE,nval2,MED_NOGAUSS,
+<font color="#a02828">253</font>                        <font color="#f800f8">2</font>,MED_NOPFL,MED_NO_PFLMOD,MED_NOEUD,<font color="#f800f8">0</font>,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR) &lt; <font color="#f800f8">0</font>)  {
+<font color="#a02828">254</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">255</font>      SSCRUTE(nomcha2);ISCRUTE(MED_NOPDT);ISCRUTE(MED_NONOR);SSCRUTE(MED_NOPFL);
+<font color="#a02828">256</font>      SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+<font color="#a02828">257</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">258</font>    };
+<font color="#a02828">259</font>
+<font color="#a02828">260</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre la composante n°</font><font color="#f800f8">3</font><font color="#0000f8"> des éléments de valr2, et n'utilise ni pas de temps ni n° d'ordre </font><font color="#0000f8">*/</font>
+<font color="#a02828">261</font>    <font color="#0000f8">/*</font><font color="#0000f8">        pour des raisons de complétude des tests on change le type d'élément (aucun sens phys.))</font><font color="#0000f8">*/</font>
+<font color="#a02828">262</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa1,nomcha2,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr2,USER_INTERLACE,nval2,MED_NOGAUSS,
+<font color="#a02828">263</font>             <font color="#f800f8">3</font>,MED_NOPFL,MED_NO_PFLMOD,MED_FACE,MED_TRIA6,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR) &lt; <font color="#f800f8">0</font> ) {
+<font color="#a02828">264</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">265</font>      SSCRUTE(nomcha2);ISCRUTE(MED_NOPDT);ISCRUTE(MED_NONOR);SSCRUTE(MED_NOPFL);
+<font color="#a02828">266</font>      SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+<font color="#a02828">267</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">268</font>    };
+<font color="#a02828">269</font>
+<font color="#a02828">270</font>    <font color="#0000f8">/*</font><font color="#0000f8"> Creation d'un profil (selection  des éléments </font><font color="#f800f8">1</font><font color="#0000f8">,</font><font color="#f800f8">3</font><font color="#0000f8">,</font><font color="#f800f8">5</font><font color="#0000f8"> de valr2) </font><font color="#0000f8">*/</font>
+<font color="#a02828">271</font>    <font color="#0000f8">/*</font><font color="#0000f8"> On utilise les trois valeurs du profil </font><font color="#0000f8">*/</font>
+<font color="#a02828">272</font>    <font color="#a02828"><b>if</b></font> ( MEDprofilEcr(fid,profil2,<font color="#f800f8">3</font>,<font color="#f800f8">&quot;PROFIL(champ2)&quot;</font>) &lt; <font color="#f800f8">0</font>) {
+<font color="#a02828">273</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du profil : &quot;</font>);
+<font color="#a02828">274</font>      SSCRUTE(profil1);
+<font color="#a02828">275</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">276</font>    };
+<font color="#a02828">277</font>
+<font color="#a02828">278</font>    <font color="#0000f8">/*</font><font color="#0000f8"> enregistre la composante n°</font><font color="#f800f8">3</font><font color="#0000f8"> des éléments du profil2 de valr2, et n'utilise ni pas de temps ni n° d'ordre </font><font color="#0000f8">*/</font>
+<font color="#a02828">279</font>    <font color="#a02828"><b>if</b></font> ( MEDchampEcr(fid,maa1,nomcha2,(<font color="#288850"><b>unsigned</b></font> <font color="#288850"><b>char</b></font>*)valr2p,USER_INTERLACE,nval2,MED_NOGAUSS,
+<font color="#a02828">280</font>                        <font color="#f800f8">3</font>,<font color="#f800f8">&quot;PROFIL(champ2)&quot;</font>,USER_MODE,MED_MAILLE,MED_TRIA6,MED_NOPDT,<font color="#f800f8">&quot;&quot;</font>,<font color="#f800f8">0.0</font>,MED_NONOR) &lt; <font color="#f800f8">0</font> ) {
+<font color="#a02828">281</font>      MESSAGE(<font color="#f800f8">&quot;Erreur à l'écriture du champ : &quot;</font>);
+<font color="#a02828">282</font>      SSCRUTE(nomcha2);ISCRUTE(MED_NOPDT);ISCRUTE(MED_NONOR);SSCRUTE(MED_NOPFL);
+<font color="#a02828">283</font>      SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+<font color="#a02828">284</font>      ret = -<font color="#f800f8">1</font>;
+<font color="#a02828">285</font>    };
+<font color="#a02828">286</font>
+<font color="#a02828">287</font>
+<font color="#a02828">288</font>    <font color="#0000f8">/*</font><font color="#0000f8"> fermeture du fichier </font><font color="#0000f8">*/</font>
+<font color="#a02828">289</font>    <font color="#a02828"><b>if</b></font> ( MEDfermer(fid) &lt; <font color="#f800f8">0</font> ) ret=-<font color="#f800f8">1</font>;
+<font color="#a02828">290</font>
+<font color="#a02828">291</font>    <font color="#a02828"><b>return</b></font> ret;
+<font color="#a02828">292</font>  }
+<font color="#a02828">293</font>
+<font color="#a02828">294</font>
+<font color="#a02828">295</font>
+<font color="#a02828">296</font>
+</pre>
+</body>
+</html>

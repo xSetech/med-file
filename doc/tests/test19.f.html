@@ -1,0 +1,128 @@
+<html>
+<head>
+<title>~/TMP/test19.f.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828">  1</font>  <font color="#0000f8">C*************************************************************************</font>
+<font color="#a02828">  2</font>  <font color="#0000f8">C COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
+<font color="#a02828">  3</font>  <font color="#0000f8">C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a02828">  4</font>  <font color="#0000f8">C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a02828">  5</font>  <font color="#0000f8">C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a02828">  6</font>  <font color="#0000f8">C EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a02828">  7</font>  <font color="#0000f8">C</font>
+<font color="#a02828">  8</font>  <font color="#0000f8">C THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a02828">  9</font>  <font color="#0000f8">C WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a02828"> 10</font>  <font color="#0000f8">C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a02828"> 11</font>  <font color="#0000f8">C LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a02828"> 12</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 13</font>  <font color="#0000f8">C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a02828"> 14</font>  <font color="#0000f8">C ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a02828"> 15</font>  <font color="#0000f8">C INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a02828"> 16</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 17</font>  <font color="#0000f8">C**************************************************************************</font>
+<font color="#a02828"> 18</font>
+<font color="#a02828"> 19</font>  <font color="#0000f8">C******************************************************************************</font>
+<font color="#a02828"> 20</font>  <font color="#0000f8">C * - Nom du fichier : test19.f</font>
+<font color="#a02828"> 21</font>  <font color="#0000f8">C *</font>
+<font color="#a02828"> 22</font>  <font color="#0000f8">C * - Description : conversion groupes =&gt; familles</font>
+<font color="#a02828"> 23</font>  <font color="#0000f8">C *</font>
+<font color="#a02828"> 24</font>  <font color="#0000f8">C *****************************************************************************</font>
+<font color="#a02828"> 25</font>        <font color="#a020f0">program</font> test19
+<font color="#a02828"> 26</font>  <font color="#0000f8">C     </font>
+<font color="#a02828"> 27</font>        <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
+<font color="#a02828"> 28</font>        <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
+<font color="#a02828"> 29</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 30</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 31</font>        <font color="#288850"><b>integer</b></font> cret
+<font color="#a02828"> 32</font>        <font color="#288850"><b>integer</b></font> fid
+<font color="#a02828"> 33</font>        <font color="#288850"><b>character</b></font> <font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> maa
+<font color="#a02828"> 34</font>        <font color="#288850"><b>parameter</b></font> (maa <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;maillage_test19&quot;</font>)
+<font color="#a02828"> 35</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> des
+<font color="#a02828"> 36</font>        <font color="#288850"><b>parameter</b></font> (des <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;un maillage pour test19&quot;</font>)
+<font color="#a02828"> 37</font>        <font color="#288850"><b>integer</b></font> mdim
+<font color="#a02828"> 38</font>        <font color="#288850"><b>parameter</b></font> (mdim <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font>)
+<font color="#a02828"> 39</font>  <font color="#0000f8">C     Donnees de tests pour MEDgro2FamCr() </font>
+<font color="#a02828"> 40</font>  <font color="#0000f8">C     Les noeuds/mailles sont numerotes de 1 a 5 et les</font>
+<font color="#a02828"> 41</font>  <font color="#0000f8">C     groupes de 1 a 3.</font>
+<font color="#a02828"> 42</font>  <font color="#0000f8">C     Au depart, on a :</font>
+<font color="#a02828"> 43</font>  <font color="#0000f8">C     - G1 : 1,2</font>
+<font color="#a02828"> 44</font>  <font color="#0000f8">C     - G2 : 3,4,6</font>
+<font color="#a02828"> 45</font>  <font color="#0000f8">C     - G3 : 1,4</font>
+<font color="#a02828"> 46</font>  <font color="#0000f8">C     Au retour, on foit avoir 4 familles de noeuds + 4 familles de mailles </font>
+<font color="#a02828"> 47</font>  <font color="#0000f8">C     + la famille 0 dans le fichier :</font>
+<font color="#a02828"> 48</font>  <font color="#0000f8">C     - F0 : 5       - groupes : aucun groupe par defaut (convention habituelle).</font>
+<font color="#a02828"> 49</font>  <font color="#0000f8">C     - F1 : 1       - groupes : G1,G3  </font>
+<font color="#a02828"> 50</font>  <font color="#0000f8">C     - F2 : 2       - groupes : G1</font>
+<font color="#a02828"> 51</font>  <font color="#0000f8">C     - F3 : 3,6     - groupes : G2</font>
+<font color="#a02828"> 52</font>  <font color="#0000f8">C     - F4 : 4       - groupes : G2,G3</font>
+<font color="#a02828"> 53</font>  <font color="#0000f8">C  </font>
+<font color="#a02828"> 54</font>        <font color="#288850"><b>integer</b></font> ngroup
+<font color="#a02828"> 55</font>        <font color="#288850"><b>parameter</b></font> (ngroup <font color="#a02828"><b>=</b></font> <font color="#f800f8">3</font>)
+<font color="#a02828"> 56</font>        <font color="#288850"><b>integer</b></font> nent
+<font color="#a02828"> 57</font>        <font color="#288850"><b>parameter</b></font> (nent <font color="#a02828"><b>=</b></font> <font color="#f800f8">6</font>)
+<font color="#a02828"> 58</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">80</font> nomgro(ngroup)
+<font color="#a02828"> 59</font>        <font color="#288850"><b>integer</b></font> ent(<font color="#f800f8">7</font>)
+<font color="#a02828"> 60</font>        <font color="#288850"><b>integer</b></font> ind(ngroup<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>)
+<font color="#a02828"> 61</font>        <font color="#288850"><b>integer</b></font> i
+<font color="#a02828"> 62</font>        <font color="#288850"><b>integer</b></font> ngeo
+<font color="#a02828"> 63</font>        <font color="#288850"><b>parameter</b></font> (ngeo <font color="#a02828"><b>=</b></font> <font color="#f800f8">3</font>)
+<font color="#a02828"> 64</font>        <font color="#288850"><b>integer</b></font> geo(ngeo)
+<font color="#a02828"> 65</font>        <font color="#288850"><b>integer</b></font> indgeo(ngeo<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>)
+<font color="#a02828"> 66</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> attdes,gro
+<font color="#a02828"> 67</font>        <font color="#288850"><b>integer</b></font> attval,attide
+<font color="#a02828"> 68</font>        <font color="#288850"><b>integer</b></font> typgeo
+<font color="#a02828"> 69</font>        <font color="#288850"><b>integer</b></font> indtmp
+<font color="#a02828"> 70</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 71</font>        <font color="#288850"><b>data</b></font> nomgro    <font color="#a02828"><b>/</b></font> <font color="#f800f8">&quot;GROUPE1&quot;</font>,<font color="#f800f8">&quot;GROUPE2&quot;</font>,<font color="#f800f8">&quot;GROUPE3&quot;</font>    <font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 72</font>        <font color="#288850"><b>data</b></font> ent       <font color="#a02828"><b>/</b></font>  <font color="#f800f8">1</font>,<font color="#f800f8">2</font>, <font color="#f800f8">3</font>,<font color="#f800f8">4</font>,<font color="#f800f8">6</font>, <font color="#f800f8">1</font>,<font color="#f800f8">4</font>                 <font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 73</font>        <font color="#288850"><b>data</b></font> ind       <font color="#a02828"><b>/</b></font>  <font color="#f800f8">1</font>,   <font color="#f800f8">3</font>,     <font color="#f800f8">6</font>,   <font color="#f800f8">8</font>              <font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 74</font>        <font color="#288850"><b>data</b></font> geo       <font color="#a02828"><b>/</b></font>  MED_SEG2, MED_TRIA3, MED_TETRA4 <font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 75</font>        <font color="#288850"><b>data</b></font> indgeo    <font color="#a02828"><b>/</b></font>  <font color="#f800f8">1</font>,<font color="#f800f8">4</font>,<font color="#f800f8">6</font>,<font color="#f800f8">7</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 76</font>  <font color="#0000f8">C      </font>
+<font color="#a02828"> 77</font>  <font color="#0000f8">C     ** Creation du fichier test19.med</font>
+<font color="#a02828"> 78</font>        <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test19.med'</font>,MED_CREATION, cret)
+<font color="#a02828"> 79</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 80</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation du fichier test19.med'</font>
+<font color="#a02828"> 81</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 82</font>  <font color="#0000f8">C     ** Creation du maillage</font>
+<font color="#a02828"> 83</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 84</font>           <font color="#a020f0">call</font> efmaac(fid,maa,mdim,MED_NON_STRUCTURE,des,cret)
+<font color="#a02828"> 85</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 86</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation du maillage'</font>
+<font color="#a02828"> 87</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 88</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 89</font>  <font color="#0000f8">C     ** Creation de la famille 0</font>
+<font color="#a02828"> 90</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 91</font>           <font color="#a020f0">call</font> effamc(fid,maa,<font color="#f800f8">'FAMILLE_0'</font>,<font color="#f800f8">0</font>,attide,attval,attdes,<font color="#f800f8">0</font>,gro,<font color="#f800f8">0</font>,
+<font color="#a02828"> 92</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>               cret)
+<font color="#a02828"> 93</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 94</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation de la famille 0'</font>
+<font color="#a02828"> 95</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 96</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 97</font>  <font color="#0000f8">C     ** Creation des familles de noeuds</font>
+<font color="#a02828"> 98</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 99</font>           <font color="#a020f0">call</font> efg2fc(fid,maa,nomgro,ind,ngroup,ent,nent,MED_NOEUD,
+<font color="#a02828">100</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>               typgeo,indtmp,<font color="#f800f8">0</font>,cret)
+<font color="#a02828">101</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">102</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation des familles de noeuds dans test19.med'</font>
+<font color="#a02828">103</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">104</font>  <font color="#0000f8">C</font>
+<font color="#a02828">105</font>  <font color="#0000f8">C     ** Creation des familles de mailles</font>
+<font color="#a02828">106</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">107</font>           <font color="#a020f0">call</font> efg2fc(fid,maa,nomgro,ind,ngroup,ent,nent,MED_MAILLE,
+<font color="#a02828">108</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>               geo,indgeo,ngeo,cret)
+<font color="#a02828">109</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">110</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation des familles de mailles dans test19.med'</font>
+<font color="#a02828">111</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">112</font>  <font color="#0000f8">C      </font>
+<font color="#a02828">113</font>  <font color="#0000f8">C     ** Fermeture du fichier</font>
+<font color="#a02828">114</font>        <font color="#a020f0">call</font> efferm (fid,cret)
+<font color="#a02828">115</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">116</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Fermeture du fichier'</font>
+<font color="#a02828">117</font>  <font color="#0000f8">C</font>
+<font color="#a02828">118</font>        <font color="#a020f0">end</font>
+</pre>
+</body>
+</html>

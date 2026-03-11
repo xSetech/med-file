@@ -1,0 +1,110 @@
+<html>
+<head>
+<title>~/TMP/test21.f.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828">  1</font>  <font color="#0000f8">C*************************************************************************</font>
+<font color="#a02828">  2</font>  <font color="#0000f8">C COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
+<font color="#a02828">  3</font>  <font color="#0000f8">C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a02828">  4</font>  <font color="#0000f8">C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a02828">  5</font>  <font color="#0000f8">C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a02828">  6</font>  <font color="#0000f8">C EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a02828">  7</font>  <font color="#0000f8">C</font>
+<font color="#a02828">  8</font>  <font color="#0000f8">C THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a02828">  9</font>  <font color="#0000f8">C WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a02828"> 10</font>  <font color="#0000f8">C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a02828"> 11</font>  <font color="#0000f8">C LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a02828"> 12</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 13</font>  <font color="#0000f8">C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a02828"> 14</font>  <font color="#0000f8">C ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a02828"> 15</font>  <font color="#0000f8">C INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a02828"> 16</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 17</font>  <font color="#0000f8">C**************************************************************************</font>
+<font color="#a02828"> 18</font>
+<font color="#a02828"> 19</font>  <font color="#0000f8">C******************************************************************************</font>
+<font color="#a02828"> 20</font>  <font color="#0000f8">C* - Nom du fichier : test21.f</font>
+<font color="#a02828"> 21</font>  <font color="#0000f8">C*</font>
+<font color="#a02828"> 22</font>  <font color="#0000f8">C* - Description : ecriture de valeurs scalaires numeriques dans un fichier MED</font>
+<font color="#a02828"> 23</font>  <font color="#0000f8">C*</font>
+<font color="#a02828"> 24</font>  <font color="#0000f8">C ******************************************************************************</font>
+<font color="#a02828"> 25</font>        <font color="#a020f0">program</font> test21
+<font color="#a02828"> 26</font>  <font color="#0000f8">C     </font>
+<font color="#a02828"> 27</font>        <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
+<font color="#a02828"> 28</font>        <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
+<font color="#a02828"> 29</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 30</font>        <font color="#288850"><b>integer</b></font> cret, fid
+<font color="#a02828"> 31</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font> edtuni,dtunit1
+<font color="#a02828"> 32</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> nom1, nom2
+<font color="#a02828"> 33</font>        <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> desc1, desc2
+<font color="#a02828"> 34</font>        <font color="#288850"><b>integer</b></font> vali1, vali2
+<font color="#a02828"> 35</font>  <font color="#288850"><b>      real</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">8</font> valr1,dt
+<font color="#a02828"> 36</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 37</font>        <font color="#288850"><b>parameter</b></font> (nom1<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;VariableEntiere&quot;</font>)
+<font color="#a02828"> 38</font>        <font color="#288850"><b>parameter</b></font> (nom2<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;VariableFlottante&quot;</font>)
+<font color="#a02828"> 39</font>        <font color="#288850"><b>data</b></font> desc1 <font color="#a02828"><b>/</b></font> <font color="#f800f8">&quot;Une premiere description&quot;</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 40</font>        <font color="#288850"><b>data</b></font> desc2 <font color="#a02828"><b>/</b></font> <font color="#f800f8">&quot;Une seconde description&quot;</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 41</font>        <font color="#288850"><b>parameter</b></font> (vali1 <font color="#a02828"><b>=</b></font> <font color="#f800f8">56</font>,vali2 <font color="#a02828"><b>=</b></font> <font color="#a02828"><b>-</b></font><font color="#f800f8">789</font>)
+<font color="#a02828"> 42</font>        <font color="#288850"><b>parameter</b></font> (valr1 <font color="#a02828"><b>=</b></font> <font color="#f800f8">67.98</font>)
+<font color="#a02828"> 43</font>        <font color="#288850"><b>parameter</b></font> (edtuni<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;&quot;</font>,dtunit1<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;ms&quot;</font>)
+<font color="#a02828"> 44</font>        <font color="#288850"><b>parameter</b></font> (dt <font color="#a02828"><b>=</b></font> <font color="#f800f8">5.5</font>)
+<font color="#a02828"> 45</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 46</font>  <font color="#0000f8">C     </font>
+<font color="#a02828"> 47</font>  <font color="#0000f8">C     Creation du fichier test21.med</font>
+<font color="#a02828"> 48</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 49</font>        <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test21.med'</font>,MED_CREATION,cret)
+<font color="#a02828"> 50</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 51</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation du fichier test21.med'</font>
+<font color="#a02828"> 52</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 53</font>  <font color="#0000f8">C     Creation d'une variable scalaire entiere </font>
+<font color="#a02828"> 54</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 55</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 56</font>           <font color="#a020f0">call</font> efscac(fid,nom1,MED_INT,desc1,cret)
+<font color="#a02828"> 57</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 58</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation d une variable scalaire entiere'</font>
+<font color="#a02828"> 59</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 60</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 61</font>  <font color="#0000f8">C     Ecriture d'une valeur sans pas de temps ni numero d'ordre</font>
+<font color="#a02828"> 62</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 63</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 64</font>           <font color="#a020f0">call</font> efscee(fid,nom1,vali1,MED_NOPDT,edtuni,<font color="#f800f8">0.0</font>,MED_NONOR,cret)
+<font color="#a02828"> 65</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 66</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ecriture valeur entiere sans pas de temps'</font>
+<font color="#a02828"> 67</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 68</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 69</font>  <font color="#0000f8">C     Ecriture d'une valeur avec pas de temps et sans numero d'ordre</font>
+<font color="#a02828"> 70</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 71</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 72</font>           <font color="#a020f0">call</font> efscee(fid,nom1,vali2,<font color="#f800f8">1</font>,dtunit1,dt,MED_NONOR,cret)
+<font color="#a02828"> 73</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 74</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ecriture valeur entiere avec pas de temps'</font>
+<font color="#a02828"> 75</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 76</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 77</font>  <font color="#0000f8">C     Creation d'une variable scalaire flottante</font>
+<font color="#a02828"> 78</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 79</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 80</font>           <font color="#a020f0">call</font> efscac(fid,nom2,MED_FLOAT64,desc2,cret)
+<font color="#a02828"> 81</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 82</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation d une variable scalaire flottante'</font>
+<font color="#a02828"> 83</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 84</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 85</font>  <font color="#0000f8">C     Ecriture d'une valeur flottante avec pas de temps et numero d'ordre</font>
+<font color="#a02828"> 86</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 87</font>        <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 88</font>           <font color="#a020f0">call</font> efscfe(fid,nom2,valr1,<font color="#f800f8">1</font>,dtunit1,dt,<font color="#f800f8">2</font>,cret)
+<font color="#a02828"> 89</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 90</font>           <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ecriture valeur entiere avec pas de temps'</font>
+<font color="#a02828"> 91</font>        <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 92</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 93</font>  <font color="#0000f8">C     Fermeture du fichier      </font>
+<font color="#a02828"> 94</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 95</font>        <font color="#a020f0">call</font> efferm(fid,cret)
+<font color="#a02828"> 96</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 97</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Fermeture du fichier test21.med'</font>
+<font color="#a02828"> 98</font>  <font color="#0000f8">C</font>
+<font color="#a02828"> 99</font>        <font color="#a020f0">end</font>
+<font color="#a02828">100</font>  <font color="#0000f8">C</font>
+</pre>
+</body>
+</html>

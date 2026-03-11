@@ -1,0 +1,869 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+ Documentation de la bibliothèque MED-fichier V2.2 : Guide de référence - Module "MED_Variable_Scalaire".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Liste des routines</A>
+<LI> <B>Accès direct par le nom</B>
+<UL>
+<LI> <B>Interface C</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="scalaire_reference.html#1.1">MEDscalaireCr</A>
+<LI> <A HREF="scalaire_reference.html#2.1">MEDscalaireEntierEcr</A>
+<LI> <A HREF="scalaire_reference.html#3.1">MEDscalaireFlottantEcr</A>
+</UL>
+</TD>
+
+<TD>
+
+<UL>
+<LI> <A HREF="scalaire_reference.html#4.1">MEDnScalaire</A>
+<LI> <A HREF="scalaire_reference.html#5.1">MEDscalaireInfo</A>
+<LI> <A HREF="scalaire_reference.html#6.1">MEDnScalairePasdeTemps</A>
+</UL>
+
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="scalaire_reference.html#7.1">MEDscalairePasdetempsInfo</A>
+<LI> <A HREF="scalaire_reference.html#8.1">MEDscalaireEntierLire</A>
+<LI> <A HREF="scalaire_reference.html#9.1">MEDscalaireFlottantLire</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+<LI> <B>Interface FORTRAN</B>
+<TABLE>
+<TR>
+<TD>
+
+<UL>
+<LI> <A HREF="scalaire_reference.html#1.2">efscac</A>
+<LI> <A HREF="scalaire_reference.html#2.2">efscee</A>
+<LI> <A HREF="scalaire_reference.html#3.2">efscfe</A>
+</UL>
+</TD>
+<TD>
+
+<UL>
+<LI> <A HREF="scalaire_reference.html#4.2">efnsca</A>
+<LI> <A HREF="scalaire_reference.html#5.2">efscai</A>
+<LI> <A HREF="scalaire_reference.html#6.2">efnspd</A>
+</UL>
+
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="scalaire_reference.html#7.2">efspdi</A>
+<LI> <A HREF="scalaire_reference.html#8.2">efscel</A>
+<LI> <A HREF="scalaire_reference.html#9.2">efscfl</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+</UL>
+
+<LI> <B>Accès thématique</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Création d'une variable scalaire</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#1.1">MEDscalaireCr</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#1.2">efscac</A>
+
+</UL>
+<LI> <A HREF="#2.">Ecriture d'une valeur scalaire entière</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#2.1">MEDscalaireEntierEcr</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#2.2">efscee</A>
+
+</UL>
+
+<LI> <A HREF="#3.">Ecriture d'une valeur scalaire flottante</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#3.1">MEDscalaireFlottantEcr</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#3.2">efscfe</A>
+</UL>
+
+<LI> <A HREF="#4.">Lecture du nombre de variable scalaire</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#4.1">MEDnScalaire</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#4.2">efnsca</A>
+
+</UL>
+<LI> <A HREF="#5.">Lecture des informations sur une variable scalaire</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#5.1">MEDscalaireInfo</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#5.2">efscai</A>
+
+</UL>
+
+
+
+</UL>
+</TD>
+
+<TD>
+<UL>
+
+<LI> <A HREF="#6.">Lecture du nombre de pas de temps dans une variable scalaire</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#6.1">MEDnScalairePasdeTemps</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#6.2">efnspd</A>
+</UL>
+
+<LI> <A HREF="#7.">Lecture des informations sur un pas de temps</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#7.1">MEDscalairePasdetempsInfo</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#7.2">efspdi</A>
+</UL>
+
+<LI> <A HREF="#8.">Lecture d'une valeur entière dans une variable scalaire</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#8.1">MEDscalaireEntierLire</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#8.2">efscel</A>
+</UL>
+
+<LI> <A HREF="#9.">Lecture d'une valeur flottante dans une variable scalaire</A>
+<UL>
+<LI> Interface C : <A HREF="scalaire_reference.html#9.1">MEDscalaireFlottantLire</A>
+<LI> Interface FORTRAN : <A HREF="scalaire_reference.html#9.2">efscfl</A>
+</UL>
+
+</UL>
+</TD>
+
+</TR>
+</TABLE>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="reference_guide.html">Retour à la page du guide de référence</A>.
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Liste des routines</A></H1>
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer une variable scalaire de type entier ou flottant dans un fichier (NOUVELLE FONCTIONNALITE).
+<LI> Ecrire une valeur entière ou flottante dans une variable scalaire du type correspondant
+     selon éventuellement un pas de temps et/ou un numéro d'ordre (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de variables scalaires dans un fichier (NOUVELLE FONCTIONNALITE).
+<LI> Lire les informations sur une variable scalaire (nom, type, description associée)-  (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de pas de temps/numéro d'ordre dans un variable scalaire (NOUVELLE FONCTIONNALITE).
+<LI> Lire les informations sur un pas de temps et/ou un numéro d'ordre (NOUVELLE FONCTIONNALITE).
+<LI> Lire une valeur entière ou flottante dans une variable scalaire du type correspondant
+     selon éventuellement un pas de temps et/ou un numéro d'ordre (NOUVELLE FONCTIONNALITE).
+</UL>
+</P>
+
+<H1> <A NAME="1.">Création d'une variable scalaire</A></H1>
+
+<H3> <A NAME="1.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDscalaireCr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDscalaireCr(med_idt fid,char *scalaire, med_type_champ type, char *desc)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>type</B> (IN) : type de la variable scalaire.
+<LI> <B>desc</B> (IN) : description associée à la variable.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon. 
+</UL>
+
+<H3> <A NAME="1.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efscac</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efscac(fid,sca,type,desc,cret)
+      
+      character *(*) sca,desc
+      integer fid, cret, type
+</PRE>
+
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>type</B> (IN) : type de la variable scalaire.
+<LI> <B>desc</B> (IN) : description associée à la variable.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+ 
+<H3> <A NAME="1.3">Description</A></H3>
+
+<P>
+Création d'un variable scalaire numérique dans un fichier.
+</P>
+
+<H3> <A NAME="1.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom de la variable scalaire est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le type de la variable est au choix :
+  <ul>
+  <li> <i>MED_FLOAT64</i> : flottant 64 bits IEEE.
+  <li> <i>MED_INT32</i> : entier 32 bits.
+  <li> <i>MED_INT64</i> : entier 64 bits 
+  </ul>
+<LI> La description est une chaîne de MED_TAILLE_DESC (200) caractères.
+</UL>
+</P>
+
+<H1> <A NAME="2.">Ecriture d'une valeur scalaire entière</A></H1>
+
+<H3> <A NAME="2.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDscalaireEntierEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDscalaireEntierEcr(med_idt fid, char *sca,med_int val, med_int numdt, 
+                     char *dtunit, med_float dt, med_int numo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>val</B> (IN) : valeur entière.
+<LI> <B>numdt</B> (IN) : numéro du pas de temps.
+<LI> <B>dtunit</B> (IN) : unité du pas de temps.
+<LI> <B>dt</B> (IN) : valeur du pas de temps.
+<LI> <B>numo</B> (IN) : numéro d'ordre.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 en cas de succès, -1 sinon.  
+</UL>
+
+<H3> <A NAME="2.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efscee</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efscee(fid,sca,val,numdt,dtunit,dt,numo,cret)
+      
+      character *32 sca
+      character*16 dtunit
+      integer fid,val,n,cret
+      integer numdt,numo
+      real*8 dt
+</PRE>
+
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>val</B> (IN) : valeur entière.
+<LI> <B>numdt</B> (IN) : numéro du pas de temps.
+<LI> <B>dtunit</B> (IN) : unité du pas de temps.
+<LI> <B>dt</B> (IN) : valeur du pas de temps.
+<LI> <B>numo</B> (IN) : numéro d'ordre.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="2.3">Description</A></H3>
+
+<P>
+Ecriture d'une valeur entière dans une variable scalaire de
+type entier. Cette valeur entière est éventuellement associée
+à un pas de temps et/ou un numéro d'ordre.
+</P>
+
+<H3> <A NAME="2.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom de la variable scalaire est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> La présence d'un pas de temps est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun pas de temps, le paramètre <i>numdt</i> doit prendre la
+     valeur MED_NOPDT (-1). Dans ce cas, les paramètres <i>dt</i> et <i>dtunit</i> ne
+     sont pas pris en compte.
+<LI> L'unité du pas de temps est un chaîne de MED_TAILLE_PNOM (16) caractères.
+<LI> La présence d'un numéro d'ordre est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun numéro d'ordre, le paramètre <i>numo</i> doit prendre la
+     valeur MED_NONOR (-1).
+</UL>
+</P>
+
+
+
+<H1> <A NAME="3.">Ecriture d'une valeur scalaire flottante</A></H1>
+
+<H3> <A NAME="3.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDscalaireFlottantEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDscalaireFlottantEcr(med_idt fid, char *sca,med_float val, med_int numdt, 
+                     char *dtunit, med_float dt, med_int numo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>val</B> (IN) : valeur flottante.
+<LI> <B>numdt</B> (IN) : numéro du pas de temps.
+<LI> <B>dtunit</B> (IN) : unité du pas de temps.
+<LI> <B>dt</B> (IN) : valeur du pas de temps.
+<LI> <B>numo</B> (IN) : numéro d'ordre.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 en cas de succès, -1 sinon.  
+</UL>
+
+<H3> <A NAME="3.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efscfe</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efscfe(fid,sca,val,numdt,dtunit,dt,numo,cret)
+      
+      character *32 sca
+      character*16 dtunit
+      integer fid,n,cret
+      integer numdt,numo
+      real*8 val
+      real*8 dt
+</PRE>
+
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>val</B> (IN) : valeur flottante.
+<LI> <B>numdt</B> (IN) : numéro du pas de temps.
+<LI> <B>dtunit</B> (IN) : unité du pas de temps.
+<LI> <B>dt</B> (IN) : valeur du pas de temps.
+<LI> <B>numo</B> (IN) : numéro d'ordre.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="3.3">Description</A></H3>
+
+<P>
+Ecriture d'une valeur flottante dans une variable scalaire de
+type réel. Cette valeur flottante est éventuellement associée
+à un pas de temps et/ou un numéro d'ordre.
+</P>
+
+<H3> <A NAME="3.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom de la variable scalaire est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> La présence d'un pas de temps est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun pas de temps, le paramètre <i>numdt</i> doit prendre la
+     valeur MED_NOPDT (-1). Dans ce cas, les paramètres <i>dt</i> et <i>dtunit</i> ne
+     sont pas pris en compte.
+<LI> L'unité du pas de temps est un chaîne de MED_TAILLE_PNOM (16) caractères.
+<LI> La présence d'un numéro d'ordre est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun numéro d'ordre, le paramètre <i>numo</i> doit prendre la
+     valeur MED_NONOR (-1).
+</UL>
+</P>
+
+
+<H1> <A NAME="4.">Lecture du nombre de variable scalaire</A></H1>
+
+<H3> <A NAME="4.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnScalaire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int 
+MEDnScalaire(med_idt fid)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+</UL>
+
+<LI> <B>Code retourné</B> : nombre de variable scalaire si réussite, -1 sinon. 
+</UL>
+
+<H3> <A NAME="4.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnsca</B>
+<LI> <B>Signature</B> :
+<PRE>
+     subroutine efnsca(fid,n,cret)   
+
+     integer fid,cret,n
+</PRE>
+
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>n</B> (OUT) : nombre de variable scalaire.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+ 
+<H3> <A NAME="4.3">Description</A></H3>
+
+<P>
+Lecture du nombre de variable scalaire dans un fichier.
+</P>
+
+<H3> <A NAME="4.4">Remarques</A></H3>
+
+<P>
+<P>
+Un fichier peut contenir plusieurs variables scalaire de noms
+différents.
+</P>
+</P>
+
+<H1> <A NAME="5.">Lecture des informations sur une variable scalaire</A></H1>
+
+<H3> <A NAME="5.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDscalaireInfo</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDscalaireInfo(med_idt fid,int ind,char *sca,
+		med_type_champ *type,char *desc)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>ind</B> (IN) : indice de la variable dans le fichier.
+<LI> <B>sca</B> (OUT) : nom de la variable correspondant à l'indice.
+<LI> <B>type</B> (OUT) : type de la variable.
+<LI> <B>desc</B> (OUT) : description associée à la variable.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon. 
+</UL>
+
+<H3> <A NAME="5.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efscai</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efscai(fid,ind,sca,type,desc,cret)
+      
+      character *(*) sca,desc
+      integer fid,ind,type,cret
+</PRE>
+
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>ind</B> (IN) : indice de la variable dans le fichier.
+<LI> <B>sca</B> (OUT) : nom de la variable correspondant à l'indice.
+<LI> <B>type</B> (OUT) : type de la variable.
+<LI> <B>desc</B> (OUT) : description associée à la variable.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+ 
+<H3> <A NAME="5.3">Description</A></H3>
+
+<P>
+Lecture des informations sur une variable scalaire repérée selon 
+un indice dans le fichier -i.e. :
+<ul>
+<li> Le nom.
+<LI> Le type.
+<LI> La description associée.
+</UL>
+</P>
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Pour un fichier contenant N variables, les numéros d'indice vont de 1 à N.
+<LI> Les variables scalaire d'un fichier sont classées selon l'ordre alphabétique
+des noms des différents maillages et non selon l'ordre chronologique
+de création.
+<LI> Le nom de la variable scalaire est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le type de la variable est au choix :
+  <ul>
+  <li> <i>MED_FLOAT64</i> : flottant 64 bits IEEE.
+  <li> <i>MED_INT32</i> : entier 32 bits.
+  <li> <i>MED_INT64</i> : entier 64 bits 
+  </ul>
+<LI> La description est une chaîne de MED_TAILLE_DESC (200) caractères.
+</UL>
+</P>
+
+<H1> <A NAME="6.">Lecture du nombre de pas de temps dans une variable scalaire</A></H1>
+
+<H3> <A NAME="6.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnScalairePasdeTemps</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int 
+MEDnScalairePasdetemps(med_idt fid,char *sca)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+</UL>
+
+<LI> <B>Code retourné</B> : nombre de pas de temps si réussite, -1 sinon. 
+</UL>
+
+<H3> <A NAME="6.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnspd</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efnspd(fid,sca,n,cret)
+     
+      integer fid,n,cret
+      character*32 sca
+</PRE>
+
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>n</B> (OUT) : nombre de pas de temps.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+ 
+<H3> <A NAME="6.3">Description</A></H3>
+
+<P>
+Lecture du nombre de pas de temps dans une variable scalaire.
+</P>
+
+<H3> <A NAME="6.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom de la variable scalaire est une chaîne de MED_TAILLE_NOM (32) caractères.
+</UL>
+</P>
+
+
+<H1> <A NAME="7.">Lecture des informations sur un pas de temps</A></H1>
+
+<H3> <A NAME="7.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDscalairePasdetempsInfo</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDscalairePasdetempsInfo(med_idt fid,char *sca,int ind, 
+			  med_int * numdt, char * dtunit, med_float * dt,med_int * numo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable correspondant à l'indice.
+<LI> <B>ind</B> (IN) : indice du pas de temps dans la variable.
+<LI> <B>numdt</B> (OUT) : numéro du pas de temps.
+<LI> <B>dtunit</B> (OUT) : unité du pas de temps.
+<LI> <B>dt</B> (OUT) : valeur du pas de temps.
+<LI> <B>numo</B> (OUT) : numéro d'ordre.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon. 
+</UL>
+
+<H3> <A NAME="7.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efspdi</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efspdi(fid,sca,ind,
+     1                  numdt,dtunit,dt,numo,cret)
+  
+      integer fid,ind,numdt,numo,cret
+      character*32 sca
+      character*16 dtunit
+      real*8 dt
+</PRE>
+
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable correspondant à l'indice.
+<LI> <B>ind</B> (IN) : indice du pas de temps dans la variable.
+<LI> <B>numdt</B> (OUT) : numéro du pas de temps.
+<LI> <B>dtunit</B> (OUT) : unité du pas de temps.
+<LI> <B>dt</B> (OUT) : valeur du pas de temps.
+<LI> <B>numo</B> (OUT) : numéro d'ordre.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+ 
+<H3> <A NAME="7.3">Description</A></H3>
+
+<P>
+Lecture des informations sur un pas de temps repéré selon 
+un indice dans une variable scalaire. On lit :
+<ul>
+<li> Le numéro du pas de temps.
+<LI> L'unité du pas de temps.
+<LI> La valeur du pas de temps.
+<LI> La valeur du numéro d'ordre.
+</UL>
+</P>
+
+<H3> <A NAME="7.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom de la variable scalaire est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> La présence d'un pas de temps est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun pas de temps, la valeur du paramètre <i>numdt</i> retournée est 
+     MED_NOPDT (-1). Dans ce cas, les paramètres <i>dt</i> et <i>dtunit</i> ne
+     sont pas à prendre en compte.
+<LI> L'unité du pas de temps est un chaîne de MED_TAILLE_PNOM (16) caractères.
+<LI> La présence d'un numéro d'ordre est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun numéro d'ordre, la valeur du paramètre <i>numo</i> renvoyée 
+     est MED_NONOR (-1).
+</UL>
+</P>
+
+
+<H1> <A NAME="8.">Lecture d'une valeur scalaire entière</A></H1>
+
+<H3> <A NAME="8.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDscalaireEntierLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDscalaireEntierLire(med_idt fid, char *sca,med_int *val, med_int numdt,med_int numo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>val</B> (OUT) : valeur entière.
+<LI> <B>numdt</B> (IN) : numéro du pas de temps.
+<LI> <B>numo</B> (IN) : numéro d'ordre.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 en cas de succès, -1 sinon.  
+</UL>
+
+<H3> <A NAME="8.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efscel</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efscel(fid,sca,val,numdt,numo,cret)
+      
+      character *32 sca
+      integer fid,val,n,cret
+      integer numdt,numo
+</PRE>
+
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>val</B> (OUT) : valeur entière.
+<LI> <B>numdt</B> (IN) : numéro du pas de temps.
+<LI> <B>numo</B> (IN) : numéro d'ordre.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="8.3">Description</A></H3>
+
+<P>
+Lecture d'une valeur entière dans une variable scalaire de
+type entier. Cette valeur entière est éventuellement associée
+à un pas de temps et/ou un numéro d'ordre.
+</P>
+
+<H3> <A NAME="8.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom de la variable scalaire est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> La présence d'un pas de temps est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun pas de temps, le paramètre <i>numdt</i> doit prendre la
+     valeur MED_NOPDT (-1). 
+<LI> La présence d'un numéro d'ordre est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun numéro d'ordre, le paramètre <i>numo</i> doit prendre la
+     valeur MED_NONOR (-1).
+</UL>
+</P>
+
+
+
+<H1> <A NAME="9.">Lecture d'une valeur scalaire flottante</A></H1>
+
+<H3> <A NAME="9.1">Version C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDscalaireFlottantLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDscalaireFlottantLire(med_idt fid, char *sca,med_float *val, med_int numdt,med_int numo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>val</B> (OUT) : valeur flottante.
+<LI> <B>numdt</B> (IN) : numéro du pas de temps.
+<LI> <B>numo</B> (IN) : numéro d'ordre.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 en cas de succès, -1 sinon.  
+</UL>
+
+<H3> <A NAME="9.2">Version FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efscfl</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efscfl(fid,sca,val,numdt,numo,cret)
+      
+      character *32 sca
+      integer fid,n,cret
+      integer numdt,numo
+      real*8 val
+</PRE>
+
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>sca</B> (IN) : nom de la variable scalaire.
+<LI> <B>val</B> (OUT) : valeur flottante.
+<LI> <B>numdt</B> (IN) : numéro du pas de temps.
+<LI> <B>numo</B> (IN) : numéro d'ordre.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="9.3">Description</A></H3>
+
+<P>
+Lecture d'une valeur flottante dans une variable scalaire de
+type réel. Cette valeur flottante est éventuellement associée
+à un pas de temps et/ou un numéro d'ordre.
+</P>
+
+<H3> <A NAME="9.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom de la variable scalaire est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> La présence d'un pas de temps est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun pas de temps, le paramètre <i>numdt</i> doit prendre la
+     valeur MED_NOPDT (-1). 
+<LI> La présence d'un numéro d'ordre est optionnelle. Dans le cas où la valeur entière
+     n'est associée à aucun numéro d'ordre, le paramètre <i>numo</i> doit prendre la
+     valeur MED_NONOR (-1).
+</UL>
+</P>
+
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

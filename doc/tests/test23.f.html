@@ -1,0 +1,105 @@
+<html>
+<head>
+<title>~/TMP/test23.f.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828"> 1</font>  C<font color="#a02828"><b>*************************************************************************</b></font>
+<font color="#a02828"> 2</font>  C COPYRIGHT (C) <font color="#f800f8">1999</font> <font color="#a02828"><b>-</b></font> <font color="#f800f8">2003</font>  EDF R<span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>D
+<font color="#a02828"> 3</font>  C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND<font color="#a02828"><b>/</b></font>OR MODIFY
+<font color="#a02828"> 4</font>  C IT UNDER THE TERMS OF THE GNU LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE
+<font color="#a02828"> 5</font>  C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION;
+<font color="#a02828"> 6</font>  C EITHER VERSION <font color="#f800f8">2.1</font> OF THE LICENSE, OR (AT YOUR OPTION) <font color="#6858c8">ANY</font> LATER VERSION.
+<font color="#a02828"> 7</font>  C
+<font color="#a02828"> 8</font>  C THIS LIBRARY IS DISTRIBUTED <font color="#288850"><b>IN</b></font> THE HOPE THAT IT WILL BE USEFUL, BUT
+<font color="#a02828"> 9</font>  C WITHOUT <font color="#6858c8">ANY</font> WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
+<font color="#a02828">10</font>  C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
+<font color="#a02828">11</font>  C LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE FOR MORE DETAILS.
+<font color="#a02828">12</font>  C
+<font color="#a02828">13</font>  C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE
+<font color="#a02828">14</font>  C ALONG WITH THIS LIBRARY; <font color="#a02828"><b>IF</b></font> <font color="#6858c8">NOT</font>, <font color="#6858c8">WRITE</font> <font color="#a02828"><b>TO</b></font> THE FREE SOFTWARE FOUNDATION,
+<font color="#a02828">15</font>  C INC., <font color="#f800f8">59</font> TEMPLE PLACE, SUITE <font color="#f800f8">330</font>, BOSTON, MA <font color="#f800f8">02111</font><font color="#a02828"><b>-</b></font><font color="#f800f8">1307</font> USA
+<font color="#a02828">16</font>  C
+<font color="#a02828">17</font>  C<font color="#a02828"><b>**************************************************************************</b></font>
+<font color="#a02828">18</font>
+<font color="#a02828">19</font>  C       <font color="#a02828"><b>*******************************************************************************</b></font>
+<font color="#a02828">20</font>  C       <font color="#a02828"><b>*</b></font> <font color="#a02828"><b>-</b></font> Nom du fichier : test23.f
+<font color="#a02828">21</font>  C       <font color="#a02828"><b>*</b></font>
+<font color="#a02828">22</font>  C       <font color="#a02828"><b>*</b></font> <font color="#a02828"><b>-</b></font> Description : ecriture de mailles MED_POLYGONE dans un maillage MED
+<font color="#a02828">23</font>  C       <font color="#a02828"><b>*</b></font>
+<font color="#a02828">24</font>  C       <font color="#a02828"><b>******************************************************************************</b></font>
+<font color="#a02828">25</font>          <font color="#a020f0">program</font> test23
+<font color="#a02828">26</font>  C
+<font color="#a02828">27</font>          <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
+<font color="#a02828">28</font>          <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
+<font color="#a02828">29</font>  C
+<font color="#a02828">30</font>          <font color="#288850"><b>integer</b></font> cret, fid,mdim
+<font color="#a02828">31</font>          <font color="#288850"><b>parameter</b></font>  (mdim <font color="#a02828"><b>=</b></font> <font color="#f800f8">3</font>)
+<font color="#a02828">32</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> maa <span style="background-color: #f80000"><font color="#f8fcf8">   </font></span>
+<font color="#a02828">33</font>          <font color="#288850"><b>integer</b></font> ni, n
+<font color="#a02828">34</font>          <font color="#288850"><b>parameter</b></font> (ni<font color="#a02828"><b>=</b></font><font color="#f800f8">4</font>, n<font color="#a02828"><b>=</b></font><font color="#f800f8">3</font>)
+<font color="#a02828">35</font>          <font color="#288850"><b>integer</b></font> <font color="#6858c8">index</font>(ni)
+<font color="#a02828">36</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font> nom(n)
+<font color="#a02828">37</font>          <font color="#288850"><b>integer</b></font> num(n),fam(n)
+<font color="#a02828">38</font>          <font color="#288850"><b>integer</b></font> con(<font color="#f800f8">16</font>)
+<font color="#a02828">39</font>  C
+<font color="#a02828">40</font>          <font color="#288850"><b>data</b></font> con  <font color="#a02828"><b>/</b></font> <font color="#f800f8">1</font>,<font color="#f800f8">2</font>,<font color="#f800f8">3</font>,<font color="#f800f8">4</font>,<font color="#f800f8">5</font>,<font color="#f800f8">6</font>,<font color="#f800f8">7</font>,<font color="#f800f8">8</font>,<font color="#f800f8">9</font>,<font color="#f800f8">10</font>,<font color="#f800f8">11</font>,<font color="#f800f8">12</font>,<font color="#f800f8">13</font>,<font color="#f800f8">14</font>,<font color="#f800f8">15</font>,<font color="#f800f8">16</font> <font color="#a02828"><b>/</b></font>
+<font color="#a02828">41</font>          <font color="#288850"><b>data</b></font> nom  <font color="#a02828"><b>/</b></font> <font color="#f800f8">&quot;poly1&quot;</font>, <font color="#f800f8">&quot;poly2&quot;</font>, <font color="#f800f8">&quot;poly3&quot;</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">42</font>          <font color="#288850"><b>data</b></font> num  <font color="#a02828"><b>/</b></font> <font color="#f800f8">1</font>,<font color="#f800f8">2</font>,<font color="#f800f8">3</font> <font color="#a02828"><b>/</b></font>, fam <font color="#a02828"><b>/</b></font><font color="#f800f8">0</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">2</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">43</font>          <font color="#288850"><b>data</b></font> <font color="#6858c8">index</font> <font color="#a02828"><b>/</b></font><font color="#f800f8">1</font>,<font color="#f800f8">6</font>,<font color="#f800f8">12</font>,<font color="#f800f8">17</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">44</font>          <font color="#288850"><b>data</b></font> maa <font color="#a02828"><b>/</b></font><font color="#f800f8">&quot;maa1&quot;</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828">45</font>
+<font color="#a02828">46</font>  C       <font color="#a02828"><b>**</b></font> Creation du fichier test23.med                   <font color="#a02828"><b>**</b></font>
+<font color="#a02828">47</font>          <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test23.med'</font>,MED_CREATION, cret)
+<font color="#a02828">48</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">49</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation du fichier test23.med'</font>
+<font color="#a02828">50</font>
+<font color="#a02828">51</font>  C       <font color="#a02828"><b>**</b></font> Creation du maillage          <font color="#a02828"><b>**</b></font>
+<font color="#a02828">52</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">53</font>              <font color="#a020f0">call</font> efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
+<font color="#a02828">54</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                 <font color="#f800f8">'un maillage pour test23'</font>,cret)
+<font color="#a02828">55</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">56</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">57</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Creation du maillage'</font>
+<font color="#a02828">58</font>
+<font color="#a02828">59</font>  C       <font color="#a02828"><b>**</b></font> Ecriture de la connectivite des mailles polygones <font color="#a02828"><b>**</b></font>
+<font color="#a02828">60</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">61</font>              <font color="#a020f0">call</font> efpgce(fid,maa,<font color="#6858c8">index</font>,ni,con,MED_MAILLE,MED_NOD,cret)
+<font color="#a02828">62</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">63</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">64</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ecriture des connectivites des mailles de type MED_POLYGONE'</font>
+<font color="#a02828">65</font>
+<font color="#a02828">66</font>  C       <font color="#a02828"><b>**</b></font> Ecriture des noms des mailles polygones          <font color="#a02828"><b>**</b></font>
+<font color="#a02828">67</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">68</font>              <font color="#a020f0">call</font> efnome(fid,maa,nom,n,MED_MAILLE,MED_POLYGONE,
+<font color="#a02828">69</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                 cret)
+<font color="#a02828">70</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">71</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">72</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ecriture des noms des polygones'</font>
+<font color="#a02828">73</font>
+<font color="#a02828">74</font>  C       <font color="#a02828"><b>**</b></font> Ecriture des numeros des mailles polygones <font color="#a02828"><b>**</b></font>
+<font color="#a02828">75</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">76</font>             <font color="#a020f0">call</font> efnume(fid,maa,num,n,MED_MAILLE,MED_POLYGONE,
+<font color="#a02828">77</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                 cret)
+<font color="#a02828">78</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">79</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">80</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ecriture des numeros des polygones'</font>
+<font color="#a02828">81</font>
+<font color="#a02828">82</font>  C       <font color="#a02828"><b>**</b></font> Ecriture des numeros des familles des segments  <font color="#a02828"><b>**</b></font>
+<font color="#a02828">83</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">84</font>           <font color="#a020f0">call</font> effame(fid,maa,fam,n,
+<font color="#a02828">85</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>              MED_MAILLE,MED_POLYGONE,cret)
+<font color="#a02828">86</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">87</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">88</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Ecriture des numeros de familles des polygones'</font>
+<font color="#a02828">89</font>
+<font color="#a02828">90</font>  C       <font color="#a02828"><b>**</b></font> Fermeture du fichier                            <font color="#a02828"><b>**</b></font>
+<font color="#a02828">91</font>          <font color="#a020f0">call</font> efferm (fid,cret)
+<font color="#a02828">92</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">93</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Fermeture du fichier'</font>
+<font color="#a02828">94</font>
+<font color="#a02828">95</font>          <font color="#a020f0">end</font>
+</pre>
+</body>
+</html>

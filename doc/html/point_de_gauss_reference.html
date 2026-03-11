@@ -1,0 +1,481 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><title>MED-fichier V2.2</title></head>
+
+<body alink="#ff0000" vlink="#551a8b" link="#0000ee" bgcolor="#ffffff" text="#000000">
+<!--debut bandeau-->
+
+<hr noshade="noshade">
+
+<center>
+<table width="80%">
+  <tbody>
+    <tr>
+      <td>
+      <h2> <font color="#ff0000">
+      <center> 
+       Documentation de la bilioth&egrave;que MED-fichier V2.2 : Guide de r&eacute;f&eacute;rence - Module "MED_Point_De_Gauss".
+      </center>
+      </font></h2>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr noshade="noshade">
+
+<table cellpading="3" cellspacing="0" border="0" width="100%" bgcolor="cyan">
+  <tbody>
+    <tr>
+      <th bgcolor="steelblue"><font color="white" size="+1">Sommaire de la page</font></th>
+    </tr>
+    <tr>
+      <td>
+      <ul>
+        <li> <a href="#1.">Liste des routines</a>
+        </li>
+        <li> <b>Acc&egrave;s direct par le nom</b>
+          <ul>
+            <li> <b>Interface C</b>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                    <ul>
+ 
+                      <li> <a href="point_de_gauss_reference.html#1.1">MEDgaussEcr</a>
+                      </li><li> <a href="point_de_gauss_reference.html#2.1">MEDgaussInfo</a></li>
+
+                    </ul>
+                    </td>
+                    <td>
+                    <ul>
+                      <li><a href="point_de_gauss_reference.html#3.1">MEDgaussLire</a>
+                      </li>
+                      <li><a href="point_de_gauss_reference.html#4.1">MEDnGauss</a>
+                      </li>
+  
+                    </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </li>
+            <li> <b>Interface FORTRAN</b>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                    <ul>
+                      <li> <a href="point_de_gauss_reference.html#1.2">efgaue</a>
+                      </li><li> <a href="point_de_gauss_reference.html#2.2">efgaui</a>
+                    </li></ul>
+                    </td>
+
+                    <td>
+                    <ul>
+                      <li> <a href="point_de_gauss_reference.html#3.2">efgaul</a>
+                      </li><li> <a href="point_de_gauss_reference.html#4.2">efngau</a>
+                    </li></ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </li>
+          </ul>
+        </li>
+        <li> <b>Acc&egrave;s th&eacute;matique</b>
+          <table>
+            <tbody>
+              <tr>
+                <td>
+                <ul>
+                  <li> <a href="point_de_gauss_reference.html#1.">Ecriture d'un élément de référence de localisation des points de Gauss dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="point_de_gauss_reference.html#1.1">MEDgaussEcr</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="point_de_gauss_reference.html#1.2">efgaue</a>
+                      </li>
+                    </ul>
+
+                  </li><li> <a href="point_de_gauss_reference.html#2.">Lecture des informations sur un &eacute;l&eacute;ment de r&eacute;f&eacute;rence de localisation des points de Gauss dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="point_de_gauss_reference.html#2.1">MEDgaussInfo</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="point_de_gauss_reference.html#2.2">efgaui</a>
+                      </li>
+                    </ul>
+                  </li>
+
+ 
+
+                </ul>
+                </td>
+                <td>
+                <ul>
+                 <li> <a href="point_de_gauss_reference.html#3.">Lecture d'un &eacute;l&eacute;ment de r&eacute;f&eacute;rence de localisation des points de Gauss dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="point_de_gauss_reference.html#3.1">MEDgaussLire</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="point_de_gauss_reference.html#3.2">efgaul</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li> <a href="point_de_gauss_reference.html#4.">Lecture du nombre d'&eacute;l&eacute;ments de r&eacute;f&eacute;rence de localisation des points de Gauss dans un fichier</a>
+                    <ul>
+                      <li> Interface C : <a href="point_de_gauss_reference.html#4.1">MEDnGauss</a>
+                      </li>
+                      <li> Interface FORTRAN : <a href="point_de_gauss_reference.html#4.2">efngau</a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </li>
+      </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>
+<a href="reference_guide.html">Retour &agrave; la page du guide de
+r&eacute;f&eacute;rence</a>.
+</p>
+<hr noshade="noshade"><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+<h1> <a name="0.">Liste des routines</a></h1>
+<p>
+Les routines disponibles permettent de :
+</p><ul>
+<li> Cr&eacute;er un &eacute;l&eacute;ment de r&eacute;f&eacute;rence
+de localisation de points Gauss dans un fichier (NOUVELLE
+FONCTIONNALITE).
+</li><li> Savoir combien d'&eacute;l&eacute;ment de
+r&eacute;f&eacute;rence de localisation de points de Gauss contient un
+fichier (NOUVELLE FONCTIONNALITE).
+</li><li> Lire les informations sur un &eacute;l&eacute;ment de
+r&eacute;f&eacute;rence de localisation des points de Gauss (type
+g&eacute;om&eacute;trique, nombre de point de Gauss) (NOUVELLE
+FONCTIONNALITE).
+</li><li> Lire un &eacute;lément de r&eacute;f&eacute;rence de
+localisation des points de Gauss dans un fichier (NOUVELLE
+FONCTIONNALITE).
+</li></ul>
+<p></p>
+
+<p></p>
+<h1> <a name="1.">Ecriture d'un élément de référence de localisation des points de Gauss dans un fichier</a></h1>
+<h3> <a name="1.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDgaussEcr</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err<br>MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_mode_switch mode_coo,<br>	    med_int ngauss, med_float *gscoo, med_float * wg, char * locname)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(IN) : descripteur du fichier courant. </li>
+      <li> <b>type_geo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </b>(IN) : Le type g&eacute;om&eacute;trique de l'entit&eacute; concern&eacute; {MED_POINT,MED_SEG2 ......}</li><li><span style="font-weight: bold;">refcoo</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(IN) : Les coordonn&eacute;es des noeuds de l'&eacute;l&eacute;ment de
+r&eacute;f&eacute;rence (tableau de taille(typegeo%100)*(typegeo/100) )</li>
+      <li><span style="font-weight: bold;">mode_coo</span>&nbsp;&nbsp;&nbsp; (IN) : Choix du type d'entrelacement utilis&eacute; en m&eacute;moire pour &lt;refcoo&gt; et &lt;gscoo&gt; <br>
+      </li>
+      <li><span style="font-weight: bold;">ngauss</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(IN) : Nombre de points de Gauss pour l'&eacute;l&eacute;ment de
+r&eacute;f&eacute;rence consid&eacute;r&eacute;</li>
+      <li><span style="font-weight: bold;">gscoo</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(IN) : Les coordonn&eacute;es des points de Gauss pour
+l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence (tableau de taille
+ngauss*type_geo/100)</li>
+      <li>&nbsp;<span style="font-weight: bold;">wg&nbsp;</span>&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; (IN) : Poids &agrave;
+appliquer aux points d'int&eacute;gration (tableau de taille ngauss)</li>
+      <li><span style="font-weight: bold;">locname</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Nom &agrave; associer &agrave; la localisation (MED_TAILLE_NOM) <br>
+      </li>
+</ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="1.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efgaue</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efgaue( fid, typgeo, refcoo, mode_coo, ngauss,<br>     1                  gscoo, wg, locname,cret)<br>      integer fid, typgeo, mode_coo, ngauss,cret<br>      real*8 refcoo(*),gscoo(*),wg(*)<br>      character *(*) locname<br>      integer edfgaue</pre></li><li> <b>Param&egrave;tres</b> :
+    <ul><li>Idem C +<br>
+ </li><li><b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+
+    </ul>
+  </li>
+</ul>
+<h3> <a name="1.3">Description</a></h3>
+<p>Cette routine permet de d&eacute;finir la localisation
+de nom &lt;locname&gt; des points de Gauss pour toutes les entit&eacute;s de
+type g&eacute;om&eacute;trique &lt;typgeo&gt; d'un champ utilisant
+cette localisation :
+<UL>
+<LI> Afin de localiser les &lt;ngauss&gt; points de Gauss dans
+l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence, il est tout d'abord
+nécessaire de d&eacute;finir les coordonn&eacute;es &lt;refcoo&gt; des
+points constituant cet &eacute;l&eacute;ment. <br>
+
+<LI>L'ordre d'apparition des noeuds constituant l'&eacute;l&eacute;ment
+de r&eacute;f&eacute;rence doit suivre le mod&egrave;le MED. Par contre
+cette d&eacute;finition est distincte de l'espace utilis&eacute; pour le
+maillage, la dimension de l'espace est celle du type
+g&eacute;om&eacute;trique (dimension = (valeur de "typegeo")/100). 
+Il est donc possible d'utiliser des coordonn&eacute;es relatives pour les (typegeo%100) noeuds de l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence. <br>
+
+<LI>Une fois l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence
+d&eacute;fini, il est possible d'y placer les &lt;ngauss&gt; points de
+Gauss en pla&ccedil;ant leurs coordonn&eacute;es dans le tableau
+&lt;gscoo&gt;. Ces coordonn&eacute;es sont dans le m&ecirc;me espace de
+dimension(typegeo/100) que celui de l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence. <br>
+
+<LI> Il est possible de d&eacute;finir un poids pour chaque point de Gauss dans le tableau &lt;wg&gt;.<br>
+</UL>
+</p>
+
+
+<h3> <a name="1.4">Remarques</a></h3>
+<UL>
+<LI> Le nom de la localisation est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI>
+Le type d'entrelacement utilis&eacute; en m&eacute;moire est soit : <br>
+<ul>
+  <li><i>MED_FULL_INTERLACE</i> : (x1,y1,z1,x2,...)
+  <li><I>MED_NO_INTERLACE</i> : (x1,x2,y1,y2,z1,z2)
+</ul>
+<LI>
+Une localisation doit &ecirc;tre d&eacute;finie avant d'être utilisée en référence
+dans la routine <i>MEDchampEcr/efchae</i>.
+
+<LI>A la lecture des champs portant sur les points de Gauss des éléments, 
+    le nombre de point de Gauss &lt;ngauss&gt; est renvoyé par les 
+    routines <i>MEDpasdetempsInfo/efpdti</i> et 
+    <i>MEDchampRefInfo/efrefi</I>. Ce nombre correspond à celui pass&eacute; 
+    en argument &agrave; <i>MEDgaussEcr/efgaue</i>.
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 : </i> Il
+     est désormais possible de définir des modèles de localisation des points de
+     Gauss sur des éléments de référence.
+</UL>
+</p>
+
+
+
+<p></p>
+<h1> <a name="2.">Lecture des informations sur un &eacute;l&eacute;ment de r&eacute;f&eacute;rence de localisation des points de Gauss</a></h1>
+<h3> <a name="2.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDgaussInfo</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err<br>MEDgaussInfo(med_idt fid, int indice, char * locname, med_geometrie_element * type_geo,<br>	     med_int * ngauss )<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : descripteur du fichier</li><li><span style="font-weight: bold;">indice&nbsp;&nbsp;</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : it&eacute;rateur (commence &agrave; 1)</li>
+      <li><span style="font-weight: bold;">locname</span>&nbsp; (OUT): Nom associ&eacute; &agrave; la localisation (MED_TAILLE_NOM) <br>
+      </li>
+      <li><span style="font-weight: bold;">type_geo </span>(OUT): Le type g&eacute;om&eacute;trique de l'entit&eacute; concern&eacute; {MED_POINT,MED_SEG2 ......}</li>
+      <li><span style="font-weight: bold;">ngauss&nbsp;&nbsp;</span>&nbsp;&nbsp; (OUT): Nombre de points de Gauss pour l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence consid&eacute;r&eacute;</li>
+</ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="2.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efgaui</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efgaui( fid , indice , locname, typgeo, ngauss , cret)<br>      integer fid,indice,typgeo,ngauss,cret<br>      character *(*) locname<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <span style="font-weight: bold;">Idem C +</span><br>
+</li><li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3> <a name="2.3">Description</a></h3>
+
+<P>
+Cette routine lit les informations sur un élément de référence
+de localisation des points de Gauss. Les informations lues 
+sont :
+<ul>
+<lI> Le nom du modèle de localisation.
+<LI> Le nombre de points Gauss définis dans ce modèle.
+</ul>
+</P>
+
+<h3> <a name="2.4">Remarques</a></h3>
+
+<UL>
+<LI> Une fois le nombre de
+localisations connu, il est
+possible de boucler sur tous ces éléments de référence.
+A chaque itération, la routine <i>MEDgaussInfo/efgaui</I>
+permet d'identifier chaque élément de référence. 
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 : </i> Il
+     est désormais possible de définir des modèles de localisation des points de
+     Gauss sur des éléments de référence.
+</UL>
+
+
+<h1> <a name="3.">Lecture d'un élément de référence de localisation des points de Gauss dans un fichier</a></h1>
+<h3> <a name="3.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDgaussLire</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_err <br>MEDgaussLire(med_idt fid, med_float *refcoo, med_float *gscoo, med_float * wg, med_mode_switch mode_coo, char *locname)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(IN) : descripteur du fichier</li><li><span style="font-weight: bold;">refcoo</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(OUT) : Les coordonn&eacute;es des noeuds de l'&eacute;l&eacute;ment de
+r&eacute;f&eacute;rence (tableau de taille(typegeo%100)*(typegeo/100) )</li>
+      <li><span style="font-weight: bold;">gscoo</span>&nbsp;&nbsp;
+&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (OUT) : Les coordonn&eacute;es
+des points de Gauss pour l'&eacute;l&eacute;ment de
+r&eacute;f&eacute;rence (tableau de taille ngauss*type_geo/100)</li>
+      <li><span style="font-weight: bold;">wg</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(OUT) : Poids &agrave; appliquer aux points d'int&eacute;gration
+(tableau de taille ngauss)</li>
+      <li><span style="font-weight: bold;">mode_coo</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Choix du type d'entrelacement utilis&eacute; en m&eacute;moire pour refcoo et gscoo <br>
+      </li>
+
+      <li><span style="font-weight: bold;">locname</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (IN) : Nom &agrave; associer &agrave; la localisation (MED_TAILLE_NOM) <br>
+      </li>
+
+      
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : 0 si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="3.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efgaul</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efgaul( fid, refcoo, gscoo, wg, <br>     1                   mode_coo, locname, cret)<br>      integer fid,mode_coo,cret<br>      real*8 refcoo(*),gscoo(*),wg(*)<br>      character *(*) locname</pre></li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>Idem C +<li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3> <a name="3.3">Description</a></h3>
+<p>Cette routine permet &agrave; partir d'un nom de localisation &lt;locname&gt; de lire dans un fichier la localisation des
+points de Gauss pour toutes les entit&eacute;s de type g&eacute;om&eacute;trique
+&lt;typgeo&gt; d'un champ utilisant cette localisation. :
+<UL>
+<LI> 
+Afin de localiser les &lt;ngauss&gt; points de Gauss dans l'&eacute;l&eacute;ment de
+r&eacute;f&eacute;rence, il est tout d'abord necessaire de s'informer des coordonn&eacute;es
+&lt;refcoo&gt; des points constituant cette &eacute;l&eacute;ment. <br>
+
+<LI>L'ordre d'apparition des noeuds constituant l'&eacute;l&eacute;ment
+de r&eacute;f&eacute;rence appara&icirc;t suivant le mod&egrave;le MED.
+Cette d&eacute;finition est distincte de
+l'espace utilis&eacute; pour le maillage, la dimension de l'espace
+utilis&eacute; est celle
+du type g&eacute;om&eacute;trique (typegeo/100). <br>
+
+
+<LI>Une fois l'&eacute;l&eacute;ment de r&eacute;f&eacute;rence
+d&eacute;fini, il est possible de retrouver l'emplacement&nbsp; des
+&lt;ngauss&gt; points de Gauss en lisant leurs coordonn&eacute;es dans
+le
+tableau &lt;gscoo&gt;. Ces coordonn&eacute;es sont dans le m&ecirc;me
+espace de
+dimension(typegeo/100) que celui de l'&eacute;l&eacute;ment de
+r&eacute;f&eacute;rence. <br>
+
+<li> Chaque point de Gauss se voit affecter un poid indiqu&eacute; dans le tableau &lt;wg&gt;.
+</UL>
+</P>
+
+<h3> <a name="3.4">Remarques</a></h3>
+
+<p>
+<UL>
+<LI> Le nom de la localisation est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI>
+Le type d'entrelacement utilis&eacute; en m&eacute;moire est soit : <br>
+<ul>
+  <li><i>MED_FULL_INTERLACE</i> : (x1,y1,z1,x2,...)
+  <li><I>MED_NO_INTERLACE</i> : (x1,x2,y1,y2,z1,z2)
+</ul>
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 : </i> Il
+     est désormais possible de définir des modèles de localisation des points de
+     Gauss sur des éléments de référence.
+</UL>
+</P>
+
+<h1> <a name="4.">Lecture du nombre d'&eacute;l&eacute;ments de r&eacute;f&eacute;rence de localisation des points de Gauss dans un fichier</a></h1>
+<h3> <a name="4.1">Interface C</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>MEDnGauss</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>med_int <br>MEDnGauss(med_idt fid)<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier. </li>
+    </ul>
+  </li>
+  <li> <b>Code retourn&eacute;</b> : nombre d'éléments de référence de localisation des points de Gauss dans le fichier
+d'ID fid (eventuellement 0) si r&eacute;ussite, -1 sinon.
+  </li>
+</ul>
+<h3> <a name="4.2">Interface FORTRAN</a></h3>
+<ul>
+  <li> <b>Nom</b> : <b>efngau</b>
+  </li>
+  <li> <b>Signature</b> :
+    <pre>      subroutine efngau(fid,n,cret)<br>      integer fid, n, cret<br></pre>
+  </li>
+  <li> <b>Param&egrave;tres</b> :
+    <ul>
+      <li> <b>fid</b> (IN) : descripteur du fichier. </li>
+      <li> <b>n</b> (OUT) : nombre d'éléments de référence de localisation des points de Gauss dans le fichier
+d'ID fid (eventuellement 0).
+      </li>
+      <li> <b>cret</b> (OUT) : code de retour, 0 si r&eacute;ussite,
+-1 sinon.
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3> <a name="4.3">Description</a></h3>
+<p>
+Cette routine renvoie le nombre d'élément de référence de localisation
+des points de Gauss du fichier.
+</p>
+
+
+<h3> <a name="4.4">Remarques</a></h3>
+
+<UL>
+<LI> <i>Apport fonctionnel de MED-fichier V2.2 : </i> Il
+     est désormais possible de définir des modèles de localisation des points de
+     Gauss sur des éléments de référence.
+</UL>
+
+
+<hr noshade="noshade">
+</body></html>

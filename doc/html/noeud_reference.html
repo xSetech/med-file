@@ -1,0 +1,1079 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED "fichier" V2.1.5</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+  MED "fichier" V2.1.5 : API d'accès aux noeuds d'un maillage.
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+
+<TABLE BGCOLOR=steelblue width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor="#003366"><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Liste des routines</A>
+<LI> <B>Accès direct par le nom</B>
+<UL>
+<LI> <B>Interface C</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="noeud_reference.html#2.1">MEDcoordEcr</A>
+<LI> <A HREF="noeud_reference.html#3.1">MEDcoordLire</A>
+<LI> <A HREF="noeud_reference.html#8.1">MEDfamEcr</A>
+<LI> <A HREF="noeud_reference.html#9.1">MEDfamLire</A>
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="noeud_reference.html#10.1">MEDnEntMaa</A>
+<LI> <A HREF="noeud_reference.html#11.1">MEDnoeudsEcr</A>
+<LI> <A HREF="noeud_reference.html#12.1">MEDnoeudsLire</A>
+<LI> <A HREF="noeud_reference.html#4.1">MEDnomEcr</A>
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="noeud_reference.html#5.1">MEDnomLire</A>
+<LI> <A HREF="noeud_reference.html#6.1">MEDnumEcr</A>
+<LI> <A HREF="noeud_reference.html#7.1">MEDnumLire</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+<LI> <B>Interface FORTRAN</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="noeud_reference.html#2.2">efcooe</A>
+<LI> <A HREF="noeud_reference.html#3.2">efcool</A>
+<LI> <A HREF="noeud_reference.html#8.2">effame</A>
+<LI> <A HREF="noeud_reference.html#9.2">effaml</A>
+</UL>
+</TD>
+<TD>
+<UL>
+
+
+<LI> <A HREF="noeud_reference.html#10.2">efnema</A>
+<LI> <A HREF="noeud_reference.html#11.2">efnoee</A>
+<LI> <A HREF="noeud_reference.html#12.2">efnoel</A>
+<LI> <A HREF="noeud_reference.html#4.2">efnome</A>
+
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="noeud_reference.html#5.2">efnoml</A>
+<LI> <A HREF="noeud_reference.html#6.2">effame</A>
+<LI> <A HREF="noeud_reference.html#7.2">effaml</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+</UL>
+
+<LI> <B>Accès thématique</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#2.">Ecriture des coordonnées</A>
+<UL>
+<LI> Interface C : <A HREF="#2.1">MEDcoordEcr</A>
+<LI> Interface FORTRAN : <A HREF="#2.2">efcooe</A>
+
+</UL>
+<LI> <A HREF="#3.">Lecture des coordonnées</A>
+<UL>
+<LI> Interface C : <A HREF="#3.1">MEDcoordLire</A>
+<LI> Interface FORTRAN : <A HREF="#3.2">efcool</A>
+
+</UL>
+<LI> <A HREF="#4.">Ecriture des noms</A>
+<UL>
+<LI> Interface C : <A HREF="#4.1">MEDnomEcr</A>
+<LI> Interface FORTRAN : <A HREF="#4.2">efnome</A>
+</UL>
+<LI> <A HREF="#5.">Lecture des noms</A>
+<UL>
+<LI> Interface C : <A HREF="#5.1">MEDnomLire</A>
+<LI> Interface FORTRAN : <A HREF="#5.2">efnoml</A>
+
+</UL>
+<LI> <A HREF="#6.">Ecriture des numéros</A>
+<UL>
+<LI> Interface C : <A HREF="#6.1">MEDnumEcr</A>
+<LI> Interface FORTRAN : <A HREF="#6.2">efnume</A>
+
+</UL>
+<LI> <A HREF="#7.">Lecture des numéros</A>
+<UL>
+<LI> Interface C : <A HREF="#7.1">MEDnumLire</A>
+<LI> Interface FORTRAN : <A HREF="#7.2">efnuml</A>
+</UL>
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="#8.">Ecriture des numéros de famille</A>
+<UL>
+<LI> Interface C : <A HREF="#8.1">MEDfamEcr</A>
+<LI> Interface FORTRAN : <A HREF="#8.2">effame</A>
+
+</UL>
+<LI> <A HREF="#9.">Lecture des numéros de famille</A>
+<UL>
+<LI> Interface C : <A HREF="#9.1">MEDfamLire</A>
+<LI> Interface FORTRAN : <A HREF="#9.2">effaml</A>
+
+</UL>
+<LI> <A HREF="#10.">Lecture d'un nombre de noeuds</A>
+<UL>
+<LI> Interface C : <A HREF="#10.1">MEDnEntMaa</A>
+<LI> Interface FORTRAN : <A HREF="#10.2">efnema</A>
+
+</UL>
+<LI> <A HREF="#11.">Ecriture globale des entités</A>
+<UL>
+<LI> Interface C : <A HREF="#11.1">MEDnoeudsEcr</A>
+<LI> Interface FORTRAN : <A HREF="#11.2">efnoee</A>
+</UL>
+
+<LI> <A HREF="#12.">Lecture globale des entités</A>
+<UL>
+<LI> Interface C : <A HREF="#12.1">MEDnoeudsLire</A>
+<LI> Interface FORTRAN : <A HREF="#12.2">efnoel</A>
+
+</UL>
+</UL>
+</TD>
+</TR>
+</TABLE>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="reference_guide.html">Retour à la page de garde du guide de référence</A>.
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Liste des routines</A></H1>
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Lire/écrire les coordonnées des noeuds d'un maillage.
+<LI> Lire/écrire les noms des noeuds d'un maillage.
+<LI> Lire/écrire les numéros des noeuds d'un maillage.
+<LI> Lire/écrire les numéros des familles des noeuds d'un maillage.
+<LI> Lire le nombre noeuds d'un maillage existant.
+</UL>
+</P>
+
+<P>
+On distingue deux niveaux de routines :
+<OL>
+<LI> Les routines élémentaires qui permettent d'accéder en lecture ou en écriture 
+aux attributs des noeuds d'un maillage MED de manière atomique. Ce sont des routines élémentaires
+ i.e. qui s'adressent à un type d'attribut en particulier (coordonnées, noms, numéros,
+numéros de famille).   
+<LI> Les routines de niveau 2 qui  mutualisent les fonctions des routines élémentaires i.e.
+elles permettent de lire ou d'écrire tous les attributs des noeuds en un seul appel. 
+</OL>
+</P>
+
+
+<H1> <A NAME="2.">Ecriture des coordonnées</A></H1>
+
+<H3> <A NAME="2.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDcoordEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDcoordEcr(med_idt fid, char *maa, med_int mdim, med_float *coo, 
+	    med_mode_switch mode_switch,med_int n,
+	    med_mode_acces mode_acces, med_repere type_rep, char *nom, char *unit)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier
+<LI> <B>maa</B> (IN) : nom du maillage
+<LI> <B>mdim</B> (IN) : dimension du maillage
+<LI> <B>coo</B> (IN) : tableau des coordonnées des noeuds
+<LI> <B>mode_switch</B> (IN) : mode de stockage des coordonnées dans le tableau coo
+<LI> <B>n</B> (IN) : nombre de noeuds
+<LI> <B>mode_acces</B> (IN) : mode d'écriture
+<LI> <B>type_rep</B> (IN) : repère des coordonnées
+<LI> <B>nom</B> (IN) : noms des coordonnées
+<LI> <B>unit</B> (IN) : unités des coordonnées
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="2.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efcooe</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+       subroutine efcooe(fid, maa, mdim, coo, modswt,
+     &                  n,mode, typrep, 
+     &                  nom,unit,cret)
+
+      character *(*) maa
+      real*8 coo(*)
+      integer fid,mode,typrep,mdim
+      integer n,cret,modswt
+      character *(*) nom, unit
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier
+<LI> <B>maa</B> (IN) : nom du maillage
+<LI> <B>mdim</B> (IN) : dimension du maillage
+<LI> <B>coo</B> (IN) : tableau des coordonnées des noeuds
+<LI> <B>modswt</B> (IN) : mode de stockage des coordonnées dans le tableau coo
+<LI> <B>n</B> (IN) : nombre de noeuds
+<LI> <B>mode</B> (IN) : mode d'écriture
+<LI> <B>typrep</B> (IN) : repère des coordonnées
+<LI> <B>nom</B> (IN) : noms des coordonnées
+<LI> <B>unit</B> (IN) : unités des coordonnées
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon
+</UL>
+
+</UL>
+
+<H3> <A NAME="2.3">Description</A></H3>
+
+Ecriture des coordonnées du maillage de nom "maa" dans le fichier
+MED dont le descripteur "fid" est passé en paramètre.
+
+<H3> <A NAME="2.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau des coordonnées "coo" est un tableau à 1 dimension de taille égale à "n * mdim".
+<LI> Le mode de stockage du tableau "coo" en mémoire est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE.
+<LI> Le mode d'écriture est soit MED_ECRI, soit MED_REMP.
+<LI> Le type du repère est soit MED_CART (cartésien), soit MED_CYL (cylindrique), soit MED_SPHER (sphérique).
+<LI> Chaque nom et unité de coordonnées est de MED_TAILLE_PNOM (8) caractères. 
+</UL>
+</P>
+
+<H1> <A NAME="3.">Lecture des coordonnées</A></H1>
+
+<H3> <A NAME="3.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDcoordLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDcoordLire(med_idt fid, char *maa, med_int mdim, med_float *coo,
+	     med_mode_switch mode_switch,med_int numco,
+	     med_int * pfltab, med_size psize, med_repere *type_rep, char *nom, char *unit)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier
+<LI> <B>maa</B> (IN) : nom du maillage
+<LI> <B>mdim</B> (IN) : dimension du maillage
+<LI> <B>coo</B> (OUT) : tableau des coordonnées des noeuds
+<LI> <B>mode_switch</B> (IN) : mode de stockage en mémoire souhaité pour les coordonnées dans le tableau coo
+<LI> <B>numco</B> (IN) : numéro de la coordonnée à lire.
+<LI> <B>pfltab</B> (IN) : profil des numéros des noeuds à lire
+<LI> <B>psize</B> (IN) : taille du tableau "pfltab"
+<LI> <B>type_rep</B> (OUT) : repère des coordonnées
+<LI> <B>nom</B> (OUT) : noms des coordonnées
+<LI> <B>unit</B> (OUT) : unités des coordonnées
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="3.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efcool</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efcool(fid, maa, mdim,coo,modswt,
+     1                  numco,pfltab,psize, 
+     1                  typrep,nom,unit,cret)
+
+      character *(*) maa
+      real*8 coo(*)
+      integer mdim
+      integer fid,typrep,n,cret,modswt
+      integer pfltab(*),psize, numco
+      character *(*) nom, unit
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier
+<LI> <B>maa</B> (IN) : nom du maillage
+<LI> <B>mdim</B> (IN) : dimension du maillage
+<LI> <B>coo</B> (OUT) : tableau des coordonnées des noeuds
+<LI> <B>modswt</B> (IN) : mode de stockage en mémoire souhaité pour les coordonnées dans le tableau coo
+<LI> <B>numco</B> (IN) : numéro de la coordonnée à lire.
+<LI> <B>pfltab</B> (IN) : profil des numéros des noeuds à lire
+<LI> <B>psize</B> (IN) : taille du tableau "pfltab"
+<LI> <B>typrep</B> (OUT) : repère des coordonnées
+<LI> <B>nom</B> (OUT) : noms des coordonnées
+<LI> <B>unit</B> (OUT) : unités des coordonnées
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon
+</UL>
+
+</UL>
+
+<H3> <A NAME="3.3">Description</A></H3>
+
+Lecture des coordonnées du maillage de nom "maa" dans le fichier
+MED dont le descripteur "fid" est passé en paramètre.
+
+<H3> <A NAME="3.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau des coordonnées "coo" est un tableau à 1 dimension de taille égale à "n * mdim" où "n" est le nombre de noeuds..
+<LI> Le mode de stockage du tableau "coo" en mémoire est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE, la routine renvoie les coordonnées en mémoire selon le mode souhaité.
+<LI> Le paramètre "numco" permet de sélectionner une coordonnée en particulier. Si on a 3 coordonnées, "numco" vaut entre 1 et 3. Si on veut lire toutes les coordonnées, affecter la constante MED_ALL à "numco". 
+<LI> Le tableau "pfltab" est un tableau de profil qui permet d'indiquer la liste des numéros des noeuds dont on veut lire les
+coordonnées. Le paramètre "pflsize" indique la taille du tableau "pfltab". Si on ne veut pas appliquer de profil, affecter la valeur 0 à "pflsize". 
+<LI> Le type du repère est soit MED_CART (cartésien), soit MED_CYL (cylindrique), soit MED_SPHER (sphérique).
+<LI> Chaque nom et unité de coordonnées est de MED_TAILLE_PNOM (8) caractères. 
+</UL>
+</P>
+
+<H1> <A NAME="4.">Ecriture des noms</A></H1>
+
+<H3> <A NAME="4.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnomEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDnomEcr(med_idt fid,char *maa, char *nom, med_int n, med_mode_acces mode,
+	  med_entite_maillage typent,med_geometrie_element typgeo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>nom</B> (IN) : tableau des noms des noeuds.
+<LI> <B>n</B> (IN) : nombre de noms.
+<LI> <B>mode</B> (IN) : mode d'écriture.
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="4.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnome</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+     subroutine efnome(fid, maa, nom, n, mode, 
+     1typent, typgeo,cret)
+
+     character *(*) maa
+     character*(*) nom
+     integer fid,typent, typgeo,cret
+     integer mode,n
+
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>nom</B> (IN) : tableau des noms des noeuds.
+<LI> <B>n</B> (IN) : nombre de noms dans le tableau "noms".
+<LI> <B>mode</B> (IN) : mode d'écriture.
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="4.3">Description</A></H3>
+
+Ecriture des noms des noeuds d'un maillage "maa" dans le fichier MED dont
+le descripteur "fid" est passé en paramètre.
+
+<H3> <A NAME="4.4">Remarques</A></H3>
+
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau "nom" est un tableau à 1 dimension de taille égale à "n * MED_TAILLE_PNOM " (MED_TAILLE_PNOM = 8). 
+<LI> Le mode d'écriture est soit MED_ECRI, soit MED_REMP.
+<LI> La routine MEDnomEcr/efnome étant utilisable également pour les mailles/faces/arêtes, les paramètres
+"typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
+"typent" égal à MED_NOEUD et le paramètre "typgeo" égal à 0.
+</UL>
+
+<H1> <A NAME="5.">Lecture des noms</A></H1>
+
+<H3> <A NAME="5.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnomLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDnomLire(med_idt fid,char *maa, char *nom, med_int n, 
+	   med_entite_maillage type_ent,med_geometrie_element type_geo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>nom</B> (OUT) : tableau des noms des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau des noms.
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="5.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnoml</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efnoml(fid, maa, nom, n,  
+     1typent, typgeo,cret)
+
+      character *(*) maa
+      character*(*) nom
+      integer fid,typent, typgeo,cret,n
+</PRE>
+<LI> <B>Paramètres</B> :
+
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>nom</B> (OUT) : tableau des noms des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau des noms.
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="5.3">Description</A></H3>
+
+Lecture des noms des noeuds d'un maillage "maa" dans le fichier MED dont
+le descripteur "fid" est passé en paramètre.
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau "nom" est un tableau à 1 dimension de taille égale à "n * MED_TAILLE_PNOM"
+(MED_TAILLE_PNOM = 8).
+<LI> La routine MEDnomLire/efnoml étant utilisable également pour les mailles/faces/arêtes, les paramètres
+"typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
+"typent" égal à MED_NOEUD et le paramètre "typgeo" égal à 0.
+</UL>
+
+<H1> <A NAME="6.">Ecriture des numéros</A></H1>
+
+<H3> <A NAME="6.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnumEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDnumEcr(med_idt fid,char *maa, med_int *num, med_int n, med_mode_acces mode,
+	  med_entite_maillage typent,med_geometrie_element typgeo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>num</B> (IN) : tableau des numéros des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau des numéros.
+<LI> <B>mode</B> (IN) : mode d'écriture.
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="6.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnume</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efnume(fid, maa, num, n, mode, 
+     1typent, typgeo,cret)
+
+      character *(*) maa
+      integer num(*)
+      integer fid,typent, typgeo,cret
+      integer mode,n
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>num</B> (IN) : tableau des numéros des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau des numéros.
+<LI> <B>mode</B> (IN) : mode d'écriture.
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="6.3">Description</A></H3>
+
+Ecriture des numéros des noeuds d'un maillage "maa" dans un fichier
+MED dont le descripteur "fid" est passé en paramètre.
+
+<H3> <A NAME="6.4">Remarques</A></H3>
+
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau des numéros "num" est un tableau à 1 dimension de taille égale à "n".
+<LI> Le mode d'écriture est soit MED_ECRI, soit MED_REMP.
+<LI> La routine MEDnumEcr/efnume étant utilisable également pour les mailles/faces/arêtes, les paramètres
+"typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
+"typent" égal à MED_NOEUD et le paramètre "typgeo" égal à 0.
+</UL>
+
+<H1> <A NAME="7.">Lecture des numéros</A></H1>
+
+<H3> <A NAME="7.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnumLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDnumLire(med_idt fid,char *maa, med_int *num, med_int n, 
+	   med_entite_maillage typent,med_geometrie_element typgeo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>num</B> (OUT) : tableau des numéros des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau "num".
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="7.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnuml</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efnuml(fid, maa, num, n, 
+     1typent, typgeo,cret)
+
+      character *(*) maa
+      integer num(*)
+      integer fid,typent, typgeo,cret,n
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>num</B> (OUT) : tableau des numéros des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau "num".
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="7.3">Description</A></H3>
+
+Lecture des numéros des noeuds du maillage "maa" dans le fichier MED identifié par le descripteur "fid".
+
+<H3> <A NAME="7.4">Remarques</A></H3>
+
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau "num" est un tableau à 1 dimension de taille égale à "n".
+<LI> La routine MEDnumLire/efnuml étant utilisable également pour les mailles/faces/arêtes, les paramètres
+"typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
+"typent" égal à MED_NOEUD et le paramètre "typgeo" égal à 0.
+</UL>
+
+<H1> <A NAME="8.">Ecriture des numéros de famille</A></H1>
+
+<H3> <A NAME="8.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDfamEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDfamEcr(med_idt fid,char *maa, med_int *fam, med_int n, med_mode_acces mode,
+	  med_entite_maillage typent, med_geometrie_element typgeo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>fam</B> (IN) : tableau des numéros de famille des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau "fam".
+<LI> <B>mode</B> (IN) : mode d'écriture.
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="8.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>effame</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine effame(fid,maa,fam,n,mode,typent,typgeo,cret)
+
+      integer fid,fam(*),n,mode,typent,typgeo,cret
+      character *(*) maa
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>fam</B> (IN) : tableau des numéros des familles des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau "fam".
+<LI> <B>mode</B> (IN) : mode d'écriture.
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="8.3">Description</A></H3>
+
+Ecriture des numéros des familles des noeuds d'un maillage
+(un numéro par noeud).
+
+<H3> <A NAME="8.4">Remarques</A></H3>
+
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau des numéros de familles "fam" est un tableau à 1 dimension de taille égale à "n".
+<LI> Le mode d'écriture est soit MED_ECRI, soit MED_REMP.
+<LI> La routine MEDfamEcr/effame étant utilisable également pour les mailles/faces/arêtes, les paramètres
+"typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
+"typent" égal à MED_NOEUD et le paramètre "typgeo" égal à 0.
+</UL>
+
+<H1> <A NAME="9.">Lecture des numéros de famille</A></H1>
+
+<H3> <A NAME="9.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDfamLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDfamLire(med_idt fid,char *maa, med_int *fam, med_int n, 
+	   med_entite_maillage type_ent,med_geometrie_element type_geo)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>fam</B> (OUT) : tableau des numéros de famille des noeuds.
+<LI> <B>n</B> (IN) : taille du tableau "fam".
+<LI> <B>typent</B> (IN) : type de l'entité (MED_NOEUD).
+<LI> <B>typgeo</B> (IN) : type géométrique (0).
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="9.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>effaml</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine effaml(fid,maa,fam,n,typent,typgeo,cret)
+
+      integer fid,fam(*),n,typent,typgeo,cret
+      character *(*) maa
+</PRE>
+
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>fam</B> (OUT) : tableau des numéros de famille des mailles/faces/arêtes.
+<LI> <B>n</B> (IN) : taille du tableau "fam".
+<LI> <B>typent</B> (IN) : type de l'entité.
+<LI> <B>typgeo</B> (IN) : type géométrique.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon. 
+</UL>
+
+</UL>
+
+<H3> <A NAME="9.3">Description</A></H3>
+
+Lecture des numéros des familles des noeuds d'un maillage
+(un numéro par noeud).
+
+<H3> <A NAME="9.4">Remarques</A></H3>
+
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau "fam" est un tableau à 1 dimension de taille égale à "n".
+<LI> La routine MEDfamLire/effaml étant utilisable également pour les mailles/faces/arêtes, les paramètres
+"typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
+"typent" égal à MED_NOEUD et le paramètre "typgeo" égal à 0.
+</UL>
+
+<H1> <A NAME="10.">Lecture du nombre de noeuds dans un maillage</A></H1>
+
+<H3> <A NAME="10.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnEntMaa</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int
+MEDnEntMaa(med_idt fid, char *maa, med_table quoi, med_entite_maillage typent, 
+	   med_geometrie_element typgeo, med_connectivite typcon)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>quoi</B> (IN) : information souhaitée (MED_COOR)
+<LI> <B>typent</B> (IN) : type d'entité (MED_NOEUD)
+<LI> <B>typgeo</B> (IN) : type géométrique de l'entité (0).
+<LI> <B>typcon</B> (IN) : type de connectivité (0).
+</UL>
+
+<LI> <B>Code retourné</B> : nombre de noeuds si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="10.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnema</B>
+<LI> <B>Signature</B> :
+
+<PRE>
+      subroutine efnema(fid, maa, quoi,  
+     1typent, typgeo,typcon,n,cret)
+
+      character *(*) maa
+      integer fid,typent, typgeo,cret,typcon,n,quoi
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>quoi</B> (IN) : information souhaitée (MED_COOR)
+<LI> <B>typent</B> (IN) : type d'entité (MED_NOEUD)
+<LI> <B>typgeo</B> (IN) : type géométrique de l'entité (0).
+<LI> <B>typcon</B> (IN) : type de connectivité (0).
+<LI> <B>n</B> (OUT) : nombre de noeuds si réussite (éventuellement 0).
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="10.3">Description</A></H3>
+
+Retourne le nombre de noeuds dans la maillage "maa" du fichier MED identifié
+par le descripteur "fid".
+
+<H3> <A NAME="10.4">Remarques</A></H3>
+
+<UL>
+<LI> Le nom du maillage est de MED_TAILLE_NOM (32) caractères.
+<LI> La routine MEDnEntMaa/efnmaa étant utilisable également pour les mailles/faces/arêtes, les paramètres
+"quoi", "typent" et "typgeo" permettent de spécifier le type exact de l'entité. Pour les noeuds, on doit avoir
+"quoi" égal à MED_COORD, "typent" égal à MED_NOEUD et les paramètres "typgeo" et "typcon" à 0.
+</UL>
+
+<H1> <A NAME="11.">Ecriture globale des attributs</A></H1>
+
+<H3> <A NAME="11.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnoeudsEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDnoeudsEcr(med_idt fid,char *maa,med_int mdim,med_float *coo,
+	     med_mode_switch modswt,
+	     med_repere rep,char *nomcoo, char *unicoo,char *nom,
+	     med_booleen inom,med_int *num,med_booleen inum,med_int *fam,
+	     med_int n,med_mode_acces mode)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>mdim</B> (IN) : dimension du maillage.
+<LI> <B>coo</B> (IN) : tableau des coordonnées.
+<LI> <B>modswt</B> (IN) : mode de stockage en mémoire des données.
+<LI> <B>rep</B> (IN) : type du repère des coordonnées.
+<LI> <B>nomcoo</B> (IN) : nom des coordonnées.
+<LI> <B>unicoo</B> (IN) : unités des coordonnées.
+<LI> <B>nom</B> (IN) : tableau des noms des noeuds.
+<LI> <B>inom</B> (IN) : indicateur de présence des noms des noeuds.
+<LI> <B>num</B> (IN) : tableau des numéros des noeuds.
+<LI> <B>inum</B> (IN) : indicateur de présence des numéros des noeuds.
+<LI> <B>fam</B> (IN) : tableau des numéros des familles des noeuds.
+<LI> <B>n</B> (IN) : nombre de noeuds.
+<LI> <B>mode</B> (IN) : mode d'écriture.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="11.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnoee</B>
+<LI> <B>Signature</B> :
+<PRE>
+	subroutine efnoee(fid,maa,mdim,coo,modswt,rep,nomcoo,unicoo,
+     &                  nom,inom,num,inum,fam,n,mode,cret)
+
+	integer fid,mdim,rep,n,cret,mode,modswt
+        integer num(*),fam(*)
+	logical inom,inum
+	real*8 coo(*)
+	character*(*) maa,nomcoo,unicoo,nom
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>mdim</B> (IN) : dimension du maillage.
+<LI> <B>coo</B> (IN) : tableau des coordonnées.
+<LI> <B>modswt</B> (IN) : mode de stockage en mémoire des données.
+<LI> <B>rep</B> (IN) : type du repère des coordonnées.
+<LI> <B>nomcoo</B> (IN) : nom des coordonnées.
+<LI> <B>unicoo</B> (IN) : unités des coordonnées.
+<LI> <B>nom</B> (IN) : tableau des noms des noeuds.
+<LI> <B>inom</B> (IN) : indicateur de présence des noms des noeuds.
+<LI> <B>num</B> (IN) : tableau des numéros des noeuds.
+<LI> <B>inum</B> (IN) : indicateur de présence des numéros des noeuds.
+<LI> <B>fam</B> (IN) : tableau des numéros des familles des noeuds.
+<LI> <B>n</B> (IN) : nombre de noeuds.
+<LI> <B>mode</B> (IN) : mode d'écriture.
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="11.3">Description</A></H3>
+
+Ecriture globale des attributs des noeuds d'un maillage. Cette routine
+est équivalente aux appels successifs aux routines élémentaires :
+<UL>
+<LI> Ecriture des coordonnées.
+<LI> Ecriture des noms des noms.
+<LI> Ecriture des numéros.
+<LI> Ecriture des numéros des familles.
+</UL>
+
+<H3> <A NAME="11.4">Remarques</A></H3>
+
+<P>
+L'écriture des noms et des numéros étant optionnelle, les
+paramètres "inom" et "inum" indiquent leur présence :
+MED_VRAI si oui, MED_FAUX sinon.
+</P>
+
+<P>
+Pour les autres paramètres, cf. les routines pré-citées.
+</P>
+
+<H1> <A NAME="12.">Lecture globale des attributs</A></H1>
+
+<H3> <A NAME="12.1">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnoeudsLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDnoeudsLire(med_idt fid,char *maa,med_int mdim, med_float *coo,
+	      med_mode_switch modswt,
+	      med_repere *rep,char *nomcoo, char *unicoo,char *nom,
+	      med_booleen *inom,med_int *num,med_booleen *inum,med_int *fam,
+	      med_int n)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>mdim</B> (IN) : dimension du maillage.
+<LI> <B>coo</B> (OUT) : tableau des coordonnées.
+<LI> <B>modswt</B> (IN) : mode de stockage en mémoire des données.
+<LI> <B>rep</B> (OUT) : type du repère des coordonnées.
+<LI> <B>nomcoo</B> (OUT) : nom des coordonnées.
+<LI> <B>unicoo</B> (OUT) : unités des coordonnées.
+<LI> <B>nom</B> (OUT) : tableau des noms des noeuds.
+<LI> <B>inom</B> (OUT) : indicateur de présence des noms des noeuds.
+<LI> <B>num</B> (OUT) : tableau des numéros des noeuds.
+<LI> <B>inum</B> (OUT) : indicateur de présence des numéros des noeuds.
+<LI> <B>fam</B> (OUT) : tableau des numéros des familles des noeuds.
+<LI> <B>n</B> (IN) : nombre de noeuds.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="12.2">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnoel</B>
+<LI> <B>Signature</B> :
+<PRE>
+	subroutine efnoel(fid,maa,mdim,coo,modswt,rep,nomcoo,
+     &                  unicoo,nom,inom,num,inum,fam,n,cret)
+
+	integer fid,mdim,rep,nnoe,cret,modcoo
+        integer num(*),fam(*)
+	logical inom,inum
+	real*8 coo(*)
+	character*(*) maa,nomcoo,unicoo,nom
+	integer pnom,pnum
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier.
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>mdim</B> (IN) : dimension du maillage.
+<LI> <B>coo</B> (OUT) : tableau des coordonnées.
+<LI> <B>modswt</B> (IN) : mode de stockage en mémoire des données.
+<LI> <B>rep</B> (OUT) : type du repère des coordonnées.
+<LI> <B>nomcoo</B> (OUT) : nom des coordonnées.
+<LI> <B>unicoo</B> (OUT) : unités des coordonnées.
+<LI> <B>nom</B> (OUT) : tableau des noms des noeuds.
+<LI> <B>inom</B> (OUT) : indicateur de présence des noms des noeuds.
+<LI> <B>num</B> (OUT) : tableau des numéros des noeuds.
+<LI> <B>inum</B> (OUT) : indicateur de présence des numéros des noeuds.
+<LI> <B>fam</B> (OUT) : tableau des numéros des familles des noeuds.
+<LI> <B>n</B> (IN) : nombre de noeuds.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="12.3">Description</A></H3>
+
+Lecture globale des attributs des noeuds d'un maillage. Cette routine
+est équivalente aux appels successifs aux routines élémentaires:
+<UL>
+<LI> Lecture des coordonnées.
+<LI> Lecture des noms des noms.
+<LI> Lecture des numéros.
+<LI> Lecture des numéros des familles.
+</UL>
+
+<H3> <A NAME="12.4">Remarques</A></H3>
+
+<P>
+La présence des noms et des numéros étant optionnelle, les
+paramètres "inom" et "inum" indiquent leur présence à la sortie
+de la routine :
+MED_VRAI si oui, MED_FAUX sinon.
+</P>
+
+<P>
+Pour les autres paramètres, cf. les routines pré-citées.
+</P>
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

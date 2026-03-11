@@ -1,0 +1,281 @@
+<HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.2</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE> 
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+ Documentation de la bibliothèque MED-fichier V2.2 : Guide d'utilisation - Module "MED_Point_De_Gauss".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Introduction</A>
+<LI> <A HREF="#2.">Modèles de programmation</A>
+<UL>
+<LI> <A HREF="#2.1">Créer un élément de référence de localisation des points de Gauss dans un fichier</A>
+<LI> <A HREF="#2.6">Accéder aux éléments de référence de localisation des points de Gauss dans un fichier</A>
+<LI> <A HREF="#2.3">Lire le nombre d'éléments de référence de localisation des points de Gauss dans un fichier</A>
+<LI> <A HREF="#2.4">Lire le informations sur un élement de référence de localisation des points de Gauss dans un fichier</A>
+<LI> <A HREF="#2.5">Lire un élément de référence de localisation des points de Gauss dans un fichier</A>
+</UL>
+<LI> <A HREF="#3.">Exemples de programmation</A>
+<UL>
+<LI> <A HREF="#3.1">Exemple de création d'éléments de référence de localisation des points de Gauss dans un fichier</A>
+<LI> <A HREF="#3.2">Exemple de lecture d'éléments de référence de localisation des points de Gauss</A>
+</UL>
+<LI> <A HREF="#4.">Convention sur la définition des éléments de référence de localisation des points de Gauss</A>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="user_guide.html">Retour à la page de garde du guide d'utilisation</A>
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Introduction</A></H1>
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer un élément de référence de localisation de points Gauss dans un fichier (NOUVELLE FONCTIONNALITE).
+<LI> Savoir combien d'élément de référence de localisation de points de Gauss contient un fichier (NOUVELLE FONCTIONNALITE).
+<LI> Lire les informations sur un élément de référence de localisation des points de Gauss (type géométrique, nombre de point de Gauss)
+     (NOUVELLE FONCTIONNALITE).
+<LI> Lire un élement de référence de localisation des points de Gauss dans un fichier (NOUVELLE FONCTIONNALITES).
+</UL>
+Ces routines sont détaillées dans le 
+<A HREF="point_de_gauss_reference.html" target="root">guide de référence du module "MED_Point_De_Gauss"</A>.
+</P>
+
+
+<H1> <A NAME="2.">Modèles de programmation</A></H1>
+
+<H3> <A NAME="2.1">Créer un élément de référence de localisation des points de Gauss dans un fichier</A></H3>
+
+<P>
+La routine <i>MEDgaussEcr/efgaue</i> permet de créer et d'écrire dans un fichier MED
+un élément de référence de localisation des points de Gauss pour un type
+géométrique donné.
+</P>
+
+<P>
+Les données écrites pour un type d'élément géométrique donné sont :
+<ul>
+<li> Le tableau des coordonnées des noeuds de l'élément de référence.
+<li> Le nombre de points de Gauss placés sur l'élément de référence.
+<li> Le tableau des coordonnées des points de Gauss dans l'élément de référence.
+<LI> Le tableau des poids à appliquer aux points de Gauss.
+</ul>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> Le mode de stockage en mémoire des tableaux de coordonnées 
+est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE.
+<li> Un élément de référence est identifié par un nom unique de tailles MED_TAILLE_NOM (32) caractères
+     qui correspond au nom de la localisation.
+     Un élément de référence correspond à une modélisation numérique spécifique.
+<LI> Les conventions sur la création des éléments de référence sont décrites dans la rubrique 
+<a href="point_de_gauss_utilisateur.html#4.">Conventions sur la définition d'un élément de référence de localisation des points de Gauss</A>. 
+</ul>
+</P>
+
+
+<H3> <A NAME="2.6">Accéder aux éléments de référence de localisation des points de Gauss dans un fichier</A></H3>
+
+<P>
+Dès que l'on connait le nombre d'élément de référence, il est possible d'accéder 
+à chacun d'entre eux par l'intermédiaire d'une boucle.
+Si on a "N" éléments de référence, cette boucle ira de 1 à N. A chaque itération, 
+la valeur du compteur de la boucle est un indice permettant 
+l'accés à un élément de référence donné.
+</P>
+
+<P>
+La lecture dans un fichier de l'ensemble des éléments de référence de  localisation des points de Gauss consiste à : 
+<UL>
+<LI>       Déterminer le nombre d'éléments de référence.
+<LI>       Pour chaque élément de référence :
+<UL>
+<LI>              Lire le nom de l'élément de référence associé à la localisation, 
+                  le type géométrique de l'élément, le nombre de points de Gauss placés dans l'élément.  
+<LI>              Allouer la mémoire nécessaire au stockage des coordonnées des noeuds de l'élément de référence, 
+                  des coordonnées des points de Gauss, des poids associés aux points de Gauss. 
+<LI>              Lire l'élément de référence (coordonnées des noeuds de l'élément de référence, coordonnées des points de Gauss, poids). 
+</UL>
+</UL>
+</P>
+
+<H3> <A NAME="2.3">Lire le nombre d'éléments de référence de localisation des points de Gauss dans un fichier</A></H3>
+
+<P>
+La routine <i>MEDnGauss/efngau</i> permet de lire dans un fichier le nombre d'élément de référence de localisation des points de Gauss.
+</P>
+
+
+<H3> <A NAME="2.4">Lire le informations sur un élement de référence de localisation des points de Gauss dans un fichier</A></H3>
+
+<P>
+La routine <i>MEDGaussInfo/efgaui</i> permet de lire les 
+informations sur un élément de référence de localisation des points de Gauss pour
+un type géométrique donné. Les données
+lues sont :
+<UL>
+<LI> Le nom associé à la localisation.
+<LI> Le type géométrique de l'entité concerné (Exemples : MED_TRIA3, MED_QUAD4).
+<LI> Le nombre de points Gauss placés dans l'élément.
+</UL>
+</P>
+
+<H3> <A NAME="2.5">Lire un élément de référence de localisation des points de Gauss dans un fichier</A></H3>
+
+<P>
+La routine <i>MEDgaussLire/efgaul</i> permet de lire dans un fichier MED
+un élément de référence de localisation des points de Gauss pour un type
+géométrique donné. 
+</P>
+
+<P>
+Les données lues pour un type d'élément géométrique donné sont :
+<ul>
+<li> Le tableau des coordonnées des noeuds de l'élément de référence.
+<li> Le tableau des coordonnées des points de Gauss dans l'élément de référence.
+<LI> Le tableau des poids à appliquer aux points de Gauss.
+</ul>
+</P>
+
+<P>
+Remarques :
+<ul>
+<li> Le mode de stockage en mémoire des tableaux de coordonnées 
+est soit MED_FULL_INTERLACE, soit MED_NO_INTERLACE.
+<li> Un élément de référence est identifié par un nom unique qui correspond au nom de la localisation.
+Un élément de référence correspond à une modélisation numérique spécifique.
+<LI> Les conventions sur la création des éléments de référence sont décrites dans la rubrique 
+<a href="point_de_gauss_utilisateur.html#4.">Conventions sur la définition d'un élément de référence de localisation des points de Gauss</A>. 
+</ul>
+</P>
+
+<H1> <A NAME="3.">Exemples de programmation</A></H1>
+
+<H3> <A NAME="3.1">Exemple de création d'éléments de référence de localisation des points de Gauss dans un fichier</A></H3>
+
+<P>
+Le programme suivant va créer dans un fichier des élements de référence de localisation
+de points de Gauss.
+</P>
+
+<P>
+Ce programme va notamment :
+<ul>
+<li> Créer un fichier de nom "test10.med".
+<LI> Créer dans ce fichier deux éléments de référence de localisation de points de Gauss sur
+     des MED_TRIA6 et qui correspondent à deux modèles de localisation différents : 
+     un premier cas avec 3 points de Gauss et un second cas avec 6 points de Gauss.
+<li> Fermer le fichier "test10.med".
+</ul>
+</P>
+
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test10.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test10.f.html">Version FORTRAN</A>.
+</ul>
+</P>
+
+<H3> <A NAME="3.2">Exemple de lecture d'éléments de référence de localisation des points de Gauss</A></H3>
+
+
+<P>
+Le programme suivant va lire dans un fichier l'ensemble des élements de référence de localisation
+des points de Gauss.
+</P>
+
+<P>
+Ce programme va notamment :
+<ul>
+<li> Ouvrir le fichier de nom "test10.med" en mode MED_LECTURE.
+<LI>       Déterminer le nombre d'éléments de référence.
+<LI>       Pour chaque élément de référence :
+<UL>
+<LI>              Lire le nom de l'élément de référence associé à la localisation, 
+                  le type géométrique de l'élément, le nombre de points de Gauss placés dans l'élément.  
+<LI>              Allouer la mémoire nécessaire au stockage des coordonnées des noeuds de l'élément de référence, 
+                  des coordonnées des points de Gauss, des poids associés aux points de Gauss. 
+<LI>              Lire l'élément de référence (coordonnées des noeuds de l'élément de référence, coordonnées des points de Gauss, poids). 
+</UL>
+<li> Fermer le fichier "test10.med".
+</ul>
+</P>
+
+
+<P>
+Accès aux sources :
+<ul>
+<li> <A TARGET="top" HREF="../tests/test11.c.html">Version C</A>.
+<li> <A TARGET="top" HREF="../tests/test11.f90.html">Version FORTRAN</A>.
+</ul>
+</P>
+
+
+
+<H1> <A NAME="4.">Convention sur la définition des éléments de référence de localisation des points de Gauss</A></H1>
+
+<P>
+Dans le cadre des &eacute;changes de champs de r&eacute;sultats exprim&eacute;s sur les points de Gauss,
+MED-fichier V2.2 fournit la possibilit&eacute; de localiser ces points sur des
+&eacute;l&eacute;ments de r&eacute;f&eacute;rence en des lieux diff&eacute;rents selon la mod&eacute;lisation num&eacute;rique choisie.
+Pour chaque type de mod&eacute;lisation, il
+est possible de sp&eacute;cifier cette localisation sur des &eacute;l&eacute;ments de r&eacute;f&eacute;rence.
+</P>
+
+<P>
+On distingue diff&eacute;rentes familles de points de Gauss en fonction du
+nombre de points d'int&eacute;gration. Chaque point d'int&eacute;gration 
+est localis&eacute; au sein d'un &eacute;l&eacute;ment de r&eacute;f&eacute;rence par ses coordonn&eacute;es et se voit associer
+un poids.
+</P>
+
+<P>
+La localisation des points de Gauss pour un &eacute;l&eacute;ment de r&eacute;f&eacute;rence n&eacute;cessite donc
+de conna&icirc;tre :
+<ul>
+<lI> Le type g&eacute;om&eacute;trique de l'&eacute;l&eacute;ment : triangle &agrave; 3 noeuds, triangle &agrave; 6 noeuds, ... 
+<li> Les coordonn&eacute;es des noeuds de l'&eacute;lement.
+<LI> Les coordonn&eacute;es et le poids de chaque point de Gauss. 
+</UL>
+</P>
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

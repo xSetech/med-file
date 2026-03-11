@@ -1,0 +1,142 @@
+<html>
+<head>
+<title>~/TMP/test8.f.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828">  1</font>  C<font color="#a02828"><b>*************************************************************************</b></font>
+<font color="#a02828">  2</font>  C COPYRIGHT (C) <font color="#f800f8">1999</font> <font color="#a02828"><b>-</b></font> <font color="#f800f8">2003</font>  EDF R<span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>D
+<font color="#a02828">  3</font>  C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND<font color="#a02828"><b>/</b></font>OR MODIFY
+<font color="#a02828">  4</font>  C IT UNDER THE TERMS OF THE GNU LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE
+<font color="#a02828">  5</font>  C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION;
+<font color="#a02828">  6</font>  C EITHER VERSION <font color="#f800f8">2.1</font> OF THE LICENSE, OR (AT YOUR OPTION) <font color="#6858c8">ANY</font> LATER VERSION.
+<font color="#a02828">  7</font>  C
+<font color="#a02828">  8</font>  C THIS LIBRARY IS DISTRIBUTED <font color="#288850"><b>IN</b></font> THE HOPE THAT IT WILL BE USEFUL, BUT
+<font color="#a02828">  9</font>  C WITHOUT <font color="#6858c8">ANY</font> WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
+<font color="#a02828"> 10</font>  C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
+<font color="#a02828"> 11</font>  C LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE FOR MORE DETAILS.
+<font color="#a02828"> 12</font>  C
+<font color="#a02828"> 13</font>  C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL <font color="#288850"><b>PUBLIC</b></font> LICENSE
+<font color="#a02828"> 14</font>  C ALONG WITH THIS LIBRARY; <font color="#a02828"><b>IF</b></font> <font color="#6858c8">NOT</font>, <font color="#6858c8">WRITE</font> <font color="#a02828"><b>TO</b></font> THE FREE SOFTWARE FOUNDATION,
+<font color="#a02828"> 15</font>  C INC., <font color="#f800f8">59</font> TEMPLE PLACE, SUITE <font color="#f800f8">330</font>, BOSTON, MA <font color="#f800f8">02111</font><font color="#a02828"><b>-</b></font><font color="#f800f8">1307</font> USA
+<font color="#a02828"> 16</font>  C
+<font color="#a02828"> 17</font>  C<font color="#a02828"><b>**************************************************************************</b></font>
+<font color="#a02828"> 18</font>
+<font color="#a02828"> 19</font>  C <font color="#a02828"><b>******************************************************************************</b></font>
+<font color="#a02828"> 20</font>  C <font color="#a02828"><b>*</b></font> <font color="#a02828"><b>-</b></font> Nom du fichier : test8.f
+<font color="#a02828"> 21</font>  C <font color="#a02828"><b>*</b></font>
+<font color="#a02828"> 22</font>  C <font color="#a02828"><b>*</b></font> <font color="#a02828"><b>-</b></font> Description : exemple d<font color="#f800f8">'ecriture des familles d'</font>un maillage MED
+<font color="#a02828"> 23</font>  C <font color="#a02828"><b>*</b></font>
+<font color="#a02828"> 24</font>  C <font color="#a02828"><b>*****************************************************************************</b></font>
+<font color="#a02828"> 25</font>          <font color="#a020f0">program</font> test8
+<font color="#a02828"> 26</font>  C
+<font color="#a02828"> 27</font>          <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
+<font color="#a02828"> 28</font>          <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
+<font color="#a02828"> 29</font>  C
+<font color="#a02828"> 30</font>          <font color="#288850"><b>integer</b></font> cret, fid
+<font color="#a02828"> 31</font>
+<font color="#a02828"> 32</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font>  maa
+<font color="#a02828"> 33</font>          <font color="#288850"><b>integer</b></font>       mdim
+<font color="#a02828"> 34</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font>  nomfam
+<font color="#a02828"> 35</font>          <font color="#288850"><b>integer</b></font>       numfam
+<font color="#a02828"> 36</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> attdes
+<font color="#a02828"> 37</font>          <font color="#288850"><b>integer</b></font>       natt, attide, attval
+<font color="#a02828"> 38</font>          <font color="#288850"><b>integer</b></font>       ngro
+<font color="#a02828"> 39</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">80</font>  gro
+<font color="#a02828"> 40</font>          <font color="#288850"><b>integer</b></font>       nfame, nfamn
+<font color="#a02828"> 41</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">16</font>   str
+<font color="#a02828"> 42</font>
+<font color="#a02828"> 43</font>          <font color="#288850"><b>parameter</b></font>  ( mdim <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font>, nfame <font color="#a02828"><b>=</b></font> <font color="#f800f8">3</font>, nfamn <font color="#a02828"><b>=</b></font> <font color="#f800f8">2</font> )
+<font color="#a02828"> 44</font>          <font color="#288850"><b>data</b></font>       maa <font color="#a02828"><b>/</b></font><font color="#f800f8">&quot;maa1&quot;</font><font color="#a02828"><b>/</b></font>
+<font color="#a02828"> 45</font>
+<font color="#a02828"> 46</font>  C       <font color="#a02828"><b>**</b></font> Creation du fichier test8.med                       <font color="#a02828"><b>**</b></font>
+<font color="#a02828"> 47</font>          <font color="#a020f0">call</font> efouvr(fid,<font color="#f800f8">'test8.med'</font>,MED_CREATION, cret)
+<font color="#a02828"> 48</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 49</font>
+<font color="#a02828"> 50</font>  C       <font color="#a02828"><b>**</b></font> Creation du maillage maa de <font color="#288850"><b>dimension</b></font> <font color="#f800f8">2</font>         <font color="#a02828"><b>**</b></font>
+<font color="#a02828"> 51</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 52</font>         <font color="#a020f0">call</font> efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
+<font color="#a02828"> 53</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                 <font color="#f800f8">'un maillage pour test8'</font>,cret)
+<font color="#a02828"> 54</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 55</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 56</font>
+<font color="#a02828"> 57</font>  C       <font color="#a02828"><b>**</b></font> Ecriture des familles                           <font color="#a02828"><b>**</b></font>
+<font color="#a02828"> 58</font>  C           <font color="#a02828"><b>**</b></font> Conventions :
+<font color="#a02828"> 59</font>  C           <font color="#a02828"><b>-</b></font> Toujours creer une famille de numero <font color="#f800f8">0</font> ne comportant aucun attribut
+<font color="#a02828"> 60</font>  C           ni groupe (famille de reference pour les noeuds ou les elements
+<font color="#a02828"> 61</font>  C           qui ne sont rattaches a aucun groupe ni attribut)
+<font color="#a02828"> 62</font>  C           <font color="#a02828"><b>-</b></font> Les numeros de familles de noeuds sont <font color="#a02828"><b>&gt;</b></font> <font color="#f800f8">0</font>
+<font color="#a02828"> 63</font>  C           <font color="#a02828"><b>-</b></font> Les numeros de familles des elements sont <font color="#a02828"><b>&lt;</b></font> <font color="#f800f8">0</font>
+<font color="#a02828"> 64</font>  C           <font color="#a02828"><b>-</b></font> Rien d imposer sur les noms de familles
+<font color="#a02828"> 65</font>  C        <font color="#a02828"><b>**</b></font>                                                 <font color="#a02828"><b>**</b></font>
+<font color="#a02828"> 66</font>
+<font color="#a02828"> 67</font>  C       <font color="#a02828"><b>**</b></font> Creation de la famille <font color="#f800f8">0</font>
+<font color="#a02828"> 68</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 69</font>             numfam <font color="#a02828"><b>=</b></font> <font color="#f800f8">0</font>
+<font color="#a02828"> 70</font>             nomfam<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;FAMILLE_0&quot;</font>
+<font color="#a02828"> 71</font>             <font color="#a020f0">call</font> effamc(fid,maa,nomfam,numfam,attide,attval,attdes,
+<font color="#a02828"> 72</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>          <font color="#f800f8">0</font>,gro,<font color="#f800f8">0</font>,cret)
+<font color="#a02828"> 73</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 74</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 75</font>
+<font color="#a02828"> 76</font>  C       <font color="#a02828"><b>**</b></font> Creation pour correspondre aux cas tests precedents, <font color="#f800f8">3</font> familles  <font color="#a02828"><b>*</b></font>
+<font color="#a02828"> 77</font>  C       <font color="#a02828"><b>**</b></font>  d elements (<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">2</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">3</font>) et deux familles de noeuds (<font color="#f800f8">1</font>,<font color="#f800f8">2</font>)         <font color="#a02828"><b>*</b></font>
+<font color="#a02828"> 78</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 79</font>             <font color="#a02828"><b>do</b></font> numfam<font color="#a02828"><b>=-</b></font><font color="#f800f8">1</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">3</font>,<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>
+<font color="#a02828"> 80</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 81</font>                   <font color="#6858c8">write</font>(str,<font color="#f800f8">'(I1.0)'</font>) (<font color="#a02828"><b>-</b></font>numfam)
+<font color="#a02828"> 82</font>                   nomfam <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;FAMILLE_ELEMENT_&quot;</font><font color="#a02828"><b>//</b></font>str
+<font color="#a02828"> 83</font>                   attide <font color="#a02828"><b>=</b></font> <font color="#f800f8">1</font>
+<font color="#a02828"> 84</font>                   attval <font color="#a02828"><b>=</b></font> numfam<font color="#a02828"><b>*</b></font><font color="#f800f8">100</font>
+<font color="#a02828"> 85</font>                   natt <font color="#a02828"><b>=</b></font> <font color="#f800f8">1</font>
+<font color="#a02828"> 86</font>                   attdes<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;description attribut&quot;</font>
+<font color="#a02828"> 87</font>                   gro<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;groupe1&quot;</font>
+<font color="#a02828"> 88</font>                   ngro <font color="#a02828"><b>=</b></font> <font color="#f800f8">1</font>
+<font color="#a02828"> 89</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>, nomfam,<font color="#f800f8">&quot; - &quot;</font>,numfam,<font color="#f800f8">&quot; - &quot;</font>,attide,<font color="#f800f8">&quot; - &quot;</font>,
+<font color="#a02828"> 90</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                attval,<font color="#f800f8">&quot; - &quot;</font>,ngro
+<font color="#a02828"> 91</font>
+<font color="#a02828"> 92</font>                   <font color="#a020f0">call</font> effamc(fid,maa,nomfam,numfam,attide,attval,attdes,
+<font color="#a02828"> 93</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                natt,gro,ngro,cret)
+<font color="#a02828"> 94</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;MEDfamCr : &quot;</font>,cret
+<font color="#a02828"> 95</font>                <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 96</font>             <font color="#a02828"><b>end do</b></font>
+<font color="#a02828"> 97</font>          <font color="#a02828"><b>end if</b></font>
+<font color="#a02828"> 98</font>
+<font color="#a02828"> 99</font>          <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">100</font>             <font color="#a02828"><b>do</b></font> numfam<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,nfamn
+<font color="#a02828">101</font>                <font color="#a02828"><b>if</b></font> (cret <font color="#a02828"><b>.eq.</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">102</font>                   <font color="#6858c8">write</font>(str,<font color="#f800f8">'(I1.0)'</font>) numfam
+<font color="#a02828">103</font>                   nomfam <font color="#a02828"><b>=</b></font> <font color="#f800f8">&quot;FAMILLE_NOEUD_&quot;</font><font color="#a02828"><b>//</b></font>str
+<font color="#a02828">104</font>                   attide <font color="#a02828"><b>=</b></font> <font color="#f800f8">1</font>
+<font color="#a02828">105</font>                   attval <font color="#a02828"><b>=</b></font> numfam<font color="#a02828"><b>*</b></font><font color="#f800f8">100</font>
+<font color="#a02828">106</font>                   natt <font color="#a02828"><b>=</b></font> <font color="#f800f8">1</font>
+<font color="#a02828">107</font>                   attdes<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;description attribut&quot;</font>
+<font color="#a02828">108</font>                   gro<font color="#a02828"><b>=</b></font><font color="#f800f8">&quot;groupe1&quot;</font>
+<font color="#a02828">109</font>                   ngro <font color="#a02828"><b>=</b></font> <font color="#f800f8">1</font>
+<font color="#a02828">110</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>, nomfam,<font color="#f800f8">&quot; - &quot;</font>,numfam,<font color="#f800f8">&quot; - &quot;</font>,attide,<font color="#f800f8">&quot; - &quot;</font>,
+<font color="#a02828">111</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                attval,<font color="#f800f8">&quot; - &quot;</font>,ngro
+<font color="#a02828">112</font>                   <font color="#a020f0">call</font> effamc(fid,maa,nomfam,numfam,attide,attval,attdes,
+<font color="#a02828">113</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                natt,gro,ngro,cret)
+<font color="#a02828">114</font>                   <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;MEDfamCr : &quot;</font>,cret
+<font color="#a02828">115</font>
+<font color="#a02828">116</font>                <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">117</font>             <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">118</font>           <font color="#a02828"><b>end if</b></font>
+<font color="#a02828">119</font>
+<font color="#a02828">120</font>
+<font color="#a02828">121</font>  C     <font color="#a02828"><b>**</b></font> Fermeture du fichier <font color="#a02828"><b>*</b></font>
+<font color="#a02828">122</font>        <font color="#a020f0">call</font> efferm (fid,cret)
+<font color="#a02828">123</font>        <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">124</font>
+<font color="#a02828">125</font>
+<font color="#a02828">126</font>        <font color="#a020f0">end</font>
+<font color="#a02828">127</font>
+<font color="#a02828">128</font>
+<font color="#a02828">129</font>
+<font color="#a02828">130</font>
+<font color="#a02828">131</font>
+<font color="#a02828">132</font>
+</pre>
+</body>
+</html>

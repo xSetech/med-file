@@ -1,0 +1,186 @@
+<html>
+<head>
+<title>~/TMP/test13.f90.html</title>
+<meta name="Generator" content="Vim/6.2">
+</head>
+<body bgcolor="#f8fcf8" text="#000000">
+<pre>
+<font color="#a02828">  1</font>  <font color="#0000f8">!*************************************************************************</font>
+<font color="#a02828">  2</font>  <font color="#0000f8">! COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
+<font color="#a02828">  3</font>  <font color="#0000f8">! THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#a02828">  4</font>  <font color="#0000f8">! IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#a02828">  5</font>  <font color="#0000f8">! AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#a02828">  6</font>  <font color="#0000f8">! EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#a02828">  7</font>  <font color="#0000f8">!</font>
+<font color="#a02828">  8</font>  <font color="#0000f8">! THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#a02828">  9</font>  <font color="#0000f8">! WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#a02828"> 10</font>  <font color="#0000f8">! MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#a02828"> 11</font>  <font color="#0000f8">! LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#a02828"> 12</font>  <font color="#0000f8">!</font>
+<font color="#a02828"> 13</font>  <font color="#0000f8">! YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#a02828"> 14</font>  <font color="#0000f8">! ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#a02828"> 15</font>  <font color="#0000f8">! INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#a02828"> 16</font>  <font color="#0000f8">!</font>
+<font color="#a02828"> 17</font>  <font color="#0000f8">!**************************************************************************</font>
+<font color="#a02828"> 18</font>
+<font color="#a02828"> 19</font>  <font color="#0000f8">! ******************************************************************************</font>
+<font color="#a02828"> 20</font>  <font color="#0000f8">! * - Nom du fichier : test13.f90</font>
+<font color="#a02828"> 21</font>  <font color="#0000f8">! *</font>
+<font color="#a02828"> 22</font>  <font color="#0000f8">! * - Description : lecture des equivalences dans un maillage MED.</font>
+<font color="#a02828"> 23</font>  <font color="#0000f8">! *</font>
+<font color="#a02828"> 24</font>  <font color="#0000f8">! ******************************************************************************</font>
+<font color="#a02828"> 25</font>
+<font color="#a02828"> 26</font>          <font color="#a020f0">program</font> test13
+<font color="#a02828"> 27</font>
+<font color="#a02828"> 28</font>          <font color="#288850"><b>implicit</b></font> <font color="#288850"><b>none</b></font>
+<font color="#a02828"> 29</font>          <font color="#a020f0">include</font> <font color="#f800f8">'med.hf'</font>
+<font color="#a02828"> 30</font>  <font color="#0000f8">!</font>
+<font color="#a02828"> 31</font>  <font color="#0000f8">!</font>
+<font color="#a02828"> 32</font>          <font color="#288850"><b>integer</b></font>      ret,cret,fid
+<font color="#a02828"> 33</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font> maa
+<font color="#a02828"> 34</font>          <font color="#288850"><b>integer</b></font>      mdim,nequ,ncor
+<font color="#a02828"> 35</font>          <font color="#288850"><b>integer</b></font>, <font color="#288850"><b>allocatable</b></font>, <font color="#288850"><b>dimension</b></font>(:) :: cor
+<font color="#a02828"> 36</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">32</font>  equ
+<font color="#a02828"> 37</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> des
+<font color="#a02828"> 38</font>          <font color="#288850"><b>integer</b></font>       i,j,k
+<font color="#a02828"> 39</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">255</font> argc
+<font color="#a02828"> 40</font>          <font color="#288850"><b>integer</b></font>, <font color="#288850"><b>parameter</b></font> :: MED_NBR_MAILLE_EQU <font color="#a02828"><b>=</b></font> <font color="#f800f8">8</font>
+<font color="#a02828"> 41</font>          <font color="#288850"><b>integer</b></font>,<font color="#288850"><b>parameter</b></font>  :: typmai(MED_NBR_MAILLE_EQU) <font color="#a02828"><b>=</b></font>
+<font color="#a02828"> 42</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>  (<font color="#a02828"><b>/</b></font> MED_POINT1,MED_SEG2,   &amp;
+<font color="#a02828"> 43</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>     MED_SEG3,MED_TRIA3,    &amp;
+<font color="#a02828"> 44</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>     MED_TRIA6,MED_QUAD4,   &amp;
+<font color="#a02828"> 45</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>     MED_QUAD8,MED_POLYGONE<font color="#a02828"><b>/</b></font>)
+<font color="#a02828"> 46</font>
+<font color="#a02828"> 47</font>          <font color="#288850"><b>integer</b></font>,<font color="#288850"><b>parameter</b></font> :: typfac(MED_NBR_GEOMETRIE_FACE<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>) <font color="#a02828"><b>=</b></font> &amp;
+<font color="#a02828"> 48</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>   (<font color="#a02828"><b>/</b></font>MED_TRIA3,MED_TRIA6,       &amp;
+<font color="#a02828"> 49</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>   MED_QUAD4,MED_QUAD8, MED_POLYGONE<font color="#a02828"><b>/</b></font>)
+<font color="#a02828"> 50</font>          <font color="#288850"><b>integer</b></font>,<font color="#288850"><b>parameter</b></font> ::typare(MED_NBR_GEOMETRIE_ARETE) <font color="#a02828"><b>=</b></font> (<font color="#a02828"><b>/</b></font>MED_SEG2<span style="background-color: #f8fc00"><font color="#0000f8">,&amp;</font></span>
+<font color="#a02828"> 51</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                                                          MED_SEG3<span style="background-color: #f8fc00"><font color="#0000f8">/)</font></span>
+<font color="#a02828"> 52</font>          <font color="#288850"><b>character</b></font><font color="#a02828"><b>*</b></font><font color="#f800f8">200</font> desc
+<font color="#a02828"> 53</font>          <font color="#288850"><b>integer</b></font> <font color="#288850"><b>type</b></font>
+<font color="#a02828"> 54</font>
+<font color="#a02828"> 55</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">'Indiquez le fichier med a decrire : '</font>
+<font color="#a02828"> 56</font>          <font color="#6858c8">read</font>(<font color="#a02828"><b>*</b></font>,<font color="#a02828"><b>*</b></font>) argc
+<font color="#a02828"> 57</font>
+<font color="#a02828"> 58</font>  <font color="#0000f8">!       ** Ouverture du fichier en lecture seule **</font>
+<font color="#a02828"> 59</font>          <font color="#a020f0">call</font> efouvr(fid,argc,MED_LECTURE, cret)
+<font color="#a02828"> 60</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 61</font>
+<font color="#a02828"> 62</font>
+<font color="#a02828"> 63</font>  <font color="#0000f8">!       ** Lecture des infos sur le premier maillage **</font>
+<font color="#a02828"> 64</font>          <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 65</font>              <font color="#a020f0">call</font> efmaai(fid,<font color="#f800f8">1</font>,maa,mdim,<font color="#288850"><b>type</b></font>,desc,cret)
+<font color="#a02828"> 66</font>              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Maillage de nom : &quot;</font>,maa,<font color="#f800f8">&quot; et de dimension : &quot;</font>, mdim
+<font color="#a02828"> 67</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 68</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 69</font>
+<font color="#a02828"> 70</font>
+<font color="#a02828"> 71</font>  <font color="#0000f8">!       ** Lecture du nombre d'equivalence  **</font>
+<font color="#a02828"> 72</font>          <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 73</font>              <font color="#a020f0">call</font> efnequ(fid,maa,nequ,cret)
+<font color="#a02828"> 74</font>              <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 75</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Nombre d'equivalences : &quot;</font>,nequ
+<font color="#a02828"> 76</font>              <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 77</font>          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 78</font>
+<font color="#a02828"> 79</font>  <font color="#0000f8">!** Lecture de toutes les equivalences **</font>
+<font color="#a02828"> 80</font>          <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 81</font>              <font color="#a02828"><b>do</b></font> i<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,nequ
+<font color="#a02828"> 82</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Equivalence numero : &quot;</font>,i
+<font color="#a02828"> 83</font>  <font color="#0000f8">!               ** Lecture des infos sur l'equivalence **</font>
+<font color="#a02828"> 84</font>                  <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 85</font>                      <font color="#a020f0">call</font> efequi(fid,maa,i,equ,des,cret)
+<font color="#a02828"> 86</font>                  <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 87</font>                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828"> 88</font>                  <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 89</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Nom de l'equivalence : &quot;</font>,equ
+<font color="#a02828"> 90</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Description de l'equivalence : &quot;</font>,des
+<font color="#a02828"> 91</font>                  <font color="#a02828"><b>endif</b></font>
+<font color="#a02828"> 92</font>
+<font color="#a02828"> 93</font>  <font color="#0000f8">!**             Lecture des correspondances sur les differents types d'entites **</font>
+<font color="#a02828"> 94</font>                  <font color="#a02828"><b>if</b></font> (cret<font color="#a02828"><b>.eq.</b></font><font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828"> 95</font>  <font color="#0000f8">!**                 Les noeuds **</font>
+<font color="#a02828"> 96</font>                      <font color="#a020f0">call</font> efncor(fid,maa,equ,MED_NOEUD,<font color="#f800f8">0</font>,ncor,cret)
+<font color="#a02828"> 97</font>                      <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Il y a &quot;</font>,ncor
+<font color="#a02828"> 98</font>                      <font color="#6858c8">print</font> <font color="#f800f8">&quot;correspondances sur les noeuds &quot;</font>
+<font color="#a02828"> 99</font>                      <font color="#a02828"><b>if</b></font> (ncor <font color="#a02828"><b>&gt;</b></font> <font color="#f800f8">0</font>) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">100</font>                          <font color="#a02828"><b>allocate</b></font>(cor(ncor<font color="#a02828"><b>*</b></font><font color="#f800f8">2</font>),STAT<font color="#a02828"><b>=</b></font>ret)
+<font color="#a02828">101</font>                          <font color="#a020f0">call</font> efequl(fid,maa,equ,cor,ncor,MED_NOEUD,<font color="#f800f8">0</font>,cre<span style="background-color: #f8fc00"><font color="#0000f8">t)</font></span>
+<font color="#a02828">102</font>                          <font color="#a02828"><b>do</b></font> j<font color="#a02828"><b>=</b></font><font color="#f800f8">0</font>,(ncor<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>)
+<font color="#a02828">103</font>                              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Correspondance &quot;</font>,j<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>,<font color="#f800f8">&quot; : &quot;</font>,
+<font color="#a02828">104</font>                              <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>j<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>),<font color="#f800f8">&quot; et &quot;</font>,cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>j<font color="#a02828"><b>+</b></font><font color="#f800f8">2</font>)
+<font color="#a02828">105</font>                          <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">106</font>                          <font color="#a02828"><b>deallocate</b></font>(cor)
+<font color="#a02828">107</font>                      <font color="#a02828"><b>end if</b></font>
+<font color="#a02828">108</font>
+<font color="#a02828">109</font>  <font color="#0000f8">!** Les mailles : on ne prend pas en compte les mailles 3D **</font>
+<font color="#a02828">110</font>
+<font color="#a02828">111</font>                      <font color="#a02828"><b>do</b></font> j<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,MED_NBR_MAILLE_EQU
+<font color="#a02828">112</font>                          <font color="#a020f0">call</font> efncor(fid,maa,equ,MED_MAILLE,typmai(j), &amp;
+<font color="#a02828">113</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                              ncor,cret)
+<font color="#a02828">114</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Il y a &quot;</font>,ncor,<font color="#f800f8">&quot; correspondances sur&quot;</font>
+<font color="#a02828">115</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot; les mailles &quot;</font>,typmai(j)
+<font color="#a02828">116</font>                          <font color="#a02828"><b>if</b></font> (ncor <font color="#a02828"><b>&gt;</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">117</font>                              <font color="#a02828"><b>allocate</b></font>(cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>ncor),STAT<font color="#a02828"><b>=</b></font>ret)
+<font color="#a02828">118</font>                              <font color="#a020f0">call</font> efequl(fid,maa,equ,cor,ncor,&amp;
+<font color="#a02828">119</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                           MED_MAILLE,typmai(j),cret)
+<font color="#a02828">120</font>                              <font color="#a02828"><b>do</b></font> k<font color="#a02828"><b>=</b></font><font color="#f800f8">0</font>,(ncor<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>)
+<font color="#a02828">121</font>                                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Correspondance &quot;</font>,k<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>,<font color="#f800f8">&quot; : &quot;</font>,
+<font color="#a02828">122</font>                                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>k<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>),<font color="#f800f8">&quot; et &quot;</font>,cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>k<font color="#a02828"><b>+</b></font><font color="#f800f8">2</font>)
+<font color="#a02828">123</font>                              <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">124</font>                              <font color="#a02828"><b>deallocate</b></font>(cor)
+<font color="#a02828">125</font>                          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">126</font>                      <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">127</font>
+<font color="#a02828">128</font>  <font color="#0000f8">!           ** Les faces **</font>
+<font color="#a02828">129</font>                      <font color="#a02828"><b>do</b></font> j<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,MED_NBR_GEOMETRIE_FACE<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>
+<font color="#a02828">130</font>                          <font color="#a020f0">call</font> efncor(fid,maa,equ,MED_FACE,typfac(j), &amp;
+<font color="#a02828">131</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                              ncor,cret)
+<font color="#a02828">132</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Il y a &quot;</font>,ncor,<font color="#f800f8">&quot; correspondances sur &quot;</font>
+<font color="#a02828">133</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;les faces &quot;</font>,typfac(j)
+<font color="#a02828">134</font>                          <font color="#a02828"><b>if</b></font> (ncor <font color="#a02828"><b>&gt;</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">135</font>                              <font color="#a02828"><b>allocate</b></font>(cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>ncor),STAT<font color="#a02828"><b>=</b></font>ret)
+<font color="#a02828">136</font>                              <font color="#a020f0">call</font> efequl(fid,maa,equ,cor,ncor,MED_FACE, &amp;
+<font color="#a02828">137</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                                  typfac(j),cret)
+<font color="#a02828">138</font>                              <font color="#a02828"><b>do</b></font> k<font color="#a02828"><b>=</b></font><font color="#f800f8">0</font>,(ncor<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>)
+<font color="#a02828">139</font>                                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Correspondance &quot;</font>,k<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>,<font color="#f800f8">&quot; : &quot;</font>
+<font color="#a02828">140</font>                                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>k<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>),<font color="#f800f8">&quot; et &quot;</font>,cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>k<font color="#a02828"><b>+</b></font><font color="#f800f8">2</font>)
+<font color="#a02828">141</font>                              <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">142</font>                              <font color="#a02828"><b>deallocate</b></font>(cor)
+<font color="#a02828">143</font>                          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">144</font>                      <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">145</font>
+<font color="#a02828">146</font>  <font color="#0000f8">!            **  Les aretes **</font>
+<font color="#a02828">147</font>                      <font color="#a02828"><b>do</b></font> j<font color="#a02828"><b>=</b></font><font color="#f800f8">1</font>,MED_NBR_GEOMETRIE_ARETE
+<font color="#a02828">148</font>                          <font color="#a020f0">call</font> efncor(fid,maa,equ,MED_ARETE,typare(j), &amp;
+<font color="#a02828">149</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                              ncor,cret)
+<font color="#a02828">150</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Il y a &quot;</font>,ncor
+<font color="#a02828">151</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot; correspondances sur les aretes &quot;</font>
+<font color="#a02828">152</font>                          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,typare(j)
+<font color="#a02828">153</font>                          <font color="#a02828"><b>if</b></font> (ncor <font color="#a02828"><b>&gt;</b></font> <font color="#f800f8">0</font> ) <font color="#a02828"><b>then</b></font>
+<font color="#a02828">154</font>                              <font color="#a02828"><b>allocate</b></font>(cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>ncor),STAT<font color="#a02828"><b>=</b></font>ret)
+<font color="#a02828">155</font>                              <font color="#a020f0">call</font> efequl(fid,maa,equ,cor,ncor,MED_ARETE, <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>
+<font color="#a02828">156</font>       <span style="background-color: #f8fc00"><font color="#0000f8">&amp;</font></span>                                  typare(j),cret)
+<font color="#a02828">157</font>                              <font color="#a02828"><b>do</b></font> k<font color="#a02828"><b>=</b></font><font color="#f800f8">0</font>,(ncor<font color="#a02828"><b>-</b></font><font color="#f800f8">1</font>)
+<font color="#a02828">158</font>                                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,<font color="#f800f8">&quot;Correspondance &quot;</font>,k<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>,<font color="#f800f8">&quot; : &quot;</font>,
+<font color="#a02828">159</font>                                  <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>k<font color="#a02828"><b>+</b></font><font color="#f800f8">1</font>),<font color="#f800f8">&quot; et &quot;</font>,cor(<font color="#f800f8">2</font><font color="#a02828"><b>*</b></font>k<font color="#a02828"><b>+</b></font><font color="#f800f8">2</font>)
+<font color="#a02828">160</font>                              <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">161</font>                              <font color="#a02828"><b>deallocate</b></font>(cor)
+<font color="#a02828">162</font>                          <font color="#a02828"><b>endif</b></font>
+<font color="#a02828">163</font>                      <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">164</font>
+<font color="#a02828">165</font>                  <font color="#a02828"><b>end if</b></font>
+<font color="#a02828">166</font>              <font color="#a02828"><b>end do</b></font>
+<font color="#a02828">167</font>          <font color="#a02828"><b>end if</b></font>
+<font color="#a02828">168</font>
+<font color="#a02828">169</font>  <font color="#0000f8">!       ** Fermeture du fichier   **</font>
+<font color="#a02828">170</font>          <font color="#a020f0">call</font> efferm (fid,cret)
+<font color="#a02828">171</font>          <font color="#6858c8">print</font> <font color="#a02828"><b>*</b></font>,cret
+<font color="#a02828">172</font>
+<font color="#a02828">173</font>          <font color="#a020f0">end program</font> test13
+<font color="#a02828">174</font>
+<font color="#a02828">175</font>
+<font color="#a02828">176</font>
+</pre>
+</body>
+</html>

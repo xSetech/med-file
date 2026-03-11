@@ -1,0 +1,20 @@
+BODY
+	{background:white}
+
+H1
+	{color:red;
+	font-size:30pt;
+	line-height:30pt;
+	text-align:center}
+ 
+H2
+	{font-size:18pt;
+	color:blue}
+
+H3
+	{font-size:14pt;
+	color:blue}
+
+P
+	{margin-left:15;
+	margin-right:15}

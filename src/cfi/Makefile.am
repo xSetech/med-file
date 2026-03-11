@@ -1,0 +1,5 @@
+include $(top_srcdir)/config/automake.common
+
+noinst_LTLIBRARIES = libcfi.la
+libcfi_la_SOURCES   = equcf.c fichcf.c intercf.c rescf.c \
+entmaacf.c famcf.c maacf.c procf.c scalairecf.c gausscf.c exitcf.c

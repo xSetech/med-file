@@ -1,0 +1,197 @@
+HDF5 "test21.med" {
+GROUP "/" {
+   GROUP "INFOS_GENERALES" {
+      ATTRIBUTE "MAJ" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+      ATTRIBUTE "MIN" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+      ATTRIBUTE "REL" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 3
+         }
+      }
+   }
+   GROUP "NUM_DATA" {
+      GROUP "VariableEntiere" {
+         ATTRIBUTE "TYP" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 28
+            }
+         }
+         ATTRIBUTE "DES" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 201;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "Une premiere description                                                                                                                                                                                "
+            }
+         }
+         GROUP "                   1                  -1" {
+            ATTRIBUTE "NDT" {
+               DATATYPE  H5T_STD_I32LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): 1
+               }
+            }
+            ATTRIBUTE "PDT" {
+               DATATYPE  H5T_IEEE_F64LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): 5.5
+               }
+            }
+            ATTRIBUTE "NOR" {
+               DATATYPE  H5T_STD_I32LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): -1
+               }
+            }
+            ATTRIBUTE "UNI" {
+               DATATYPE  H5T_STRING {
+                     STRSIZE 17;
+                     STRPAD H5T_STR_NULLTERM;
+                     CSET H5T_CSET_ASCII;
+                     CTYPE H5T_C_S1;
+                  }
+               DATASPACE  SCALAR
+               DATA {
+               (0): "ms"
+               }
+            }
+            ATTRIBUTE "VAL" {
+               DATATYPE  H5T_STD_I32LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): -789
+               }
+            }
+         }
+         GROUP "                  -1                  -1" {
+            ATTRIBUTE "NDT" {
+               DATATYPE  H5T_STD_I32LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): -1
+               }
+            }
+            ATTRIBUTE "PDT" {
+               DATATYPE  H5T_IEEE_F64LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): 0
+               }
+            }
+            ATTRIBUTE "NOR" {
+               DATATYPE  H5T_STD_I32LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): -1
+               }
+            }
+            ATTRIBUTE "UNI" {
+               DATATYPE  H5T_STRING {
+                     STRSIZE 17;
+                     STRPAD H5T_STR_NULLTERM;
+                     CSET H5T_CSET_ASCII;
+                     CTYPE H5T_C_S1;
+                  }
+               DATASPACE  SCALAR
+               DATA {
+               (0): "                "
+               }
+            }
+            ATTRIBUTE "VAL" {
+               DATATYPE  H5T_STD_I32LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): 56
+               }
+            }
+         }
+      }
+      GROUP "VariableFlottante" {
+         ATTRIBUTE "TYP" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 6
+            }
+         }
+         ATTRIBUTE "DES" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 201;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "Une seconde description                                                                                                                                                                                 "
+            }
+         }
+         GROUP "                   1                   2" {
+            ATTRIBUTE "NDT" {
+               DATATYPE  H5T_STD_I32LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): 1
+               }
+            }
+            ATTRIBUTE "PDT" {
+               DATATYPE  H5T_IEEE_F64LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): 5.5
+               }
+            }
+            ATTRIBUTE "NOR" {
+               DATATYPE  H5T_STD_I32LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): 2
+               }
+            }
+            ATTRIBUTE "UNI" {
+               DATATYPE  H5T_STRING {
+                     STRSIZE 17;
+                     STRPAD H5T_STR_NULLTERM;
+                     CSET H5T_CSET_ASCII;
+                     CTYPE H5T_C_S1;
+                  }
+               DATASPACE  SCALAR
+               DATA {
+               (0): "ms"
+               }
+            }
+            ATTRIBUTE "VAL" {
+               DATATYPE  H5T_IEEE_F64LE
+               DATASPACE  SCALAR
+               DATA {
+               (0): 67.98
+               }
+            }
+         }
+      }
+   }
+}
+}

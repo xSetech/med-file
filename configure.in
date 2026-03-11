@@ -1,0 +1,108 @@
+# Process this file with autoconf to produce a configure script.
+
+## Guess we have a correct src directory by verifying we get the following file
+AC_INIT(src/ci/MEDmaaCr.c)
+
+## Require Automake 1.7.9 or better.
+## AM_INIT_AUTOMAKE(1.7.9) 
+
+## AC_CONFIG_SRCDIR (src/ci/MEDmaaCr.c)
+
+## Use the config directory for libtool stuff ...
+AC_CONFIG_AUX_DIR(config)
+
+AC_SUBST(ac_aux_dir)
+
+## Define the name of the package & the version number
+AM_INIT_AUTOMAKE(med,2.2.3)
+
+## NOT YET USED BY MED
+AC_CONFIG_HEADER(include/med/med_config.h)
+
+## Guess the host tag for med
+AC_CHECK_HOSTTAG
+
+
+# Checks for programs.
+AC_PROG_CC
+AC_PROG_F77
+AC_F77_LIBRARY_LDFLAGS
+AM_PROG_LIBTOOL
+
+##AC_PROG_CPP
+##AC_PROG_INSTALL
+##AC_PROG_LN_S
+##AC_PROG_MAKE_SET
+
+AC_CHECK_F90
+AM_CONDITIONAL([WITHF90],[ test -n "$FC" ])
+AC_SUBST(FC)
+
+## LOOKING FOR diff program
+AC_CHECK_PROG([DIFF],[diff],[yes],[no],[],[])
+
+if test "X$DIFF" = "Xno"; then
+  AC_MSG_ERROR([Can't find diff command, please verify your env. var. PATH])
+fi
+
+## LOOKING FOR sed program
+AC_CHECK_PROG([SED],[sed],[yes],[no],[],[])
+
+if test "X$SED" = "Xno"; then
+  AC_MSG_ERROR([Can't find sed command, please verify your env. var. PATH])
+fi
+
+## Check for tk interpreter : we don't check version
+## (for next realese :-)
+AC_PATH_PROG([WISH],[wish],[],[$PATH])
+
+if test "X$WISH" = "X"; then
+   AC_MSG_WARN([I don't find TK interpreter in your PATH! - You coudn't use graphical dump ! -])
+fi
+AC_SUBST(WISH)
+
+
+
+# Checks for header files.
+AC_HEADER_STDC
+AC_HEADER_TIME
+AC_CHECK_HEADERS([malloc.h sys/time.h sys/timeb.h unistd.h])
+
+# Checks for typedefs, structures, and compiler characteristics.
+##AC_C_CONST
+AC_TYPE_SIZE_T
+
+# Checks for library functions.
+##AC_FUNC_MALLOC
+AC_CHECK_FUNCS([ftime gettimeofday])
+
+## Check For HDF5
+AC_CHECK_HDF5
+
+
+AC_OUTPUT([Makefile
+	   include/Makefile
+           src/Makefile
+	   src/ci/Makefile
+           src/fi/Makefile
+	   src/cfi/Makefile
+	   src/misc/Makefile
+	   src/hdfi/Makefile 
+	   tests/Makefile
+           tests/c/Makefile
+	   tests/c/dumps.ref/Makefile
+	   tests/f/Makefile
+	   tests/f/dumps.ref/Makefile
+           tools/Makefile
+	   tools/mdump/Makefile
+           tools/mdump/xmdump
+           tools/medconforme/Makefile
+           tools/medimport/Makefile
+	   doc/Makefile
+	   doc/gif/Makefile
+	   doc/html/Makefile
+	   doc/jpg/Makefile
+	   doc/png/Makefile
+	   doc/tests/Makefile])
+
+
