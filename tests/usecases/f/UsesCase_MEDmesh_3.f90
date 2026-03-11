@@ -26,7 +26,8 @@ program UsesCase_MEDmesh_3
   include 'med.hf90'
 
   integer cret
-  integer fid, nmesh, imesh, naxis, igeo, geotyp, nelt
+  integer*8 fid
+  integer   nmesh, imesh, naxis, igeo, geotyp, nelt
   character(64)  :: mname, gtname
   character(200) :: desc
   character(16)  :: dtunit

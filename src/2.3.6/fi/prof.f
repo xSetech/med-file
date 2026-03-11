@@ -21,7 +21,8 @@ c
       implicit none
       save
 c
-      integer fid, n, cret
+      integer*8 fid
+      integer   n, cret
       integer edfnpro
 c
       n = edfnpro(fid)
@@ -43,7 +44,8 @@ c
       implicit none
       save
 c
-      integer fid,n,cret,indice
+      integer*8 fid
+      integer  n,cret,indice
       character *(*) pro
       integer edfproi
 c
@@ -61,7 +63,8 @@ c
       implicit none
       save
 c      
-      integer fid,n,cret
+      integer*8 fid
+      integer  n,cret
       integer pflval(*)
       character *(*) nom
       integer edfpfle
@@ -79,7 +82,8 @@ c
       implicit none
       save
 c      
-      integer fid,cret,n
+      integer*8 fid
+      integer  cret,n
       character *(*) nom
       integer edfnpfl
 c
@@ -101,7 +105,8 @@ c
       implicit none
       save
 c      
-      integer fid,cret
+      integer*8 fid
+      integer  cret
       integer pflval(*)
       character *(*) nom
       integer edfpfll

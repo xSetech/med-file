@@ -26,7 +26,8 @@ C
 	implicit none
 	include 'med.hf'
 C
-	integer      ret,fid,USER_INTERLACE,USER_MODE
+	integer*8    fid
+	integer      ret,USER_INTERLACE,USER_MODE
 	real*8       a,b,p1,p2,dt
 
 	character*32 maa1,maa2,maa3

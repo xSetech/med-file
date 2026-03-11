@@ -26,7 +26,8 @@ program UsesCase_MEDmesh_11
   include 'med.hf90'
 
   integer cret
-  integer fid
+  integer*8 fid
+
   ! space dim, mesh dim      
   integer sdim, mdim
   ! axis name, unit name

@@ -26,7 +26,8 @@ program UsesCase_MEDmesh_5
   include 'med.hf90'
 
   integer cret
-  integer fid, nmesh, it, naxis, axis
+  integer*8 fid
+  integer   nmesh, it, naxis, axis
   integer coocha, geotra
   character(64)  :: mname = "2D structured mesh"
   character(200) :: desc

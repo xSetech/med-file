@@ -30,7 +30,8 @@ C
 	include 'med.hf'
 C	
 C
-	integer      cret, fid, mdim, nse2, ntr3, sdim
+	integer*8    fid
+	integer      cret, mdim, nse2, ntr3, sdim
 	character*64 maa
 	parameter    (mdim = 2,nse2 = 5,maa = "maa1", ntr3 = 2, sdim=2)
 	integer      se2   (2*nse2)

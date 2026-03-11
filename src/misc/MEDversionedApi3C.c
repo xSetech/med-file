@@ -36,6 +36,7 @@ MedFuncType _MEDversionedApi3( const char * const key,
   int         _fversionMM  = 100*majeur+10*mineur;
   int         _fversionMMR = _fversionMM+release;
   int         _litminor    = mineur;
+  int         _litmajeur   = majeur;
   const int   _lminminor   = 0;
 
   if ( _fversionMMR <  220 ) {
@@ -51,7 +52,6 @@ MedFuncType _MEDversionedApi3( const char * const key,
     MESSAGE("La version demandée est :");ISCRUTE_int(_fversionMMR);
     goto QUIT;
   }
-
 
 
   /* Dans la bibliothèque 3.0 toutes les APIs en lecture/info
@@ -88,14 +88,26 @@ MedFuncType _MEDversionedApi3( const char * const key,
   if ( (_fversionMMR > 290) ||
        (_fversionMM <= (100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR) )
        ) {
-
+    
+    /* Pour l'instant pas d'implémentation spécifique à la version 4.0 */
+    if (majeur == 4)
+      {_litmajeur=3;_litminor=MED_3_LATEST_MINOR;}
+    else 
+      if (_litminor > MED_3_LATEST_MINOR) {
+      MESSAGE("Cette bibliothèque MED n'est pas capable de lire un fichier med-3 dont le mineur de la version "
+	      "excède celui dont la bibliothèque à connaissance.");
+      MESSAGE("La version demandée est       : ");ISCRUTE_int(_fversionMMR);
+      MESSAGE("La dernière version med-3 connue de cette bibliothèque : ");ISCRUTE_int(300+10*MED_3_LATEST_MINOR+9);
+      }
+    
+    
     /* Recherche décroissante à partir du numéro de release de la bibliothèque */
     while ( ( func == (MedFuncType)NULL) && (_litminor >= _lminminor ) ) {
 
 #ifdef PPRO_NT_CALL
-      _n = _snprintf(_version,4,"%d%d%d",(int) majeur,_litminor,0);
+      _n = _snprintf(_version,4,"%d%d%d",(int) _litmajeur,_litminor,0);
 #else
-      _n = snprintf(_version,4,"%d%d%d",(int) majeur,_litminor,0);
+      _n = snprintf(_version,4,"%d%d%d",(int) _litmajeur,_litminor,0);
 #endif
       if ( (_n < 0) || (_n > 3) ) {
 	MESSAGE("Impossible d'obtenir un numéro de version valide : ");

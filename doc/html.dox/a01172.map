@@ -1,7 +1,7 @@
-<map id="MEDfileClose.c" name="MEDfileClose.c">
+<map id="MEDfileCommentRd.c" name="MEDfileCommentRd.c">
 <area shape="rect" id="node2" href="$a00579.html" title="med_config.h" alt="" coords="553,229,651,256"/>
 <area shape="rect" id="node3" href="$a00575.html" title="med.h" alt="" coords="752,229,809,256"/>
-<area shape="rect" id="node20" href="$a00587.html" title="med_outils.h" alt="" coords="813,80,908,107"/>
+<area shape="rect" id="node20" href="$a00587.html" title="med_outils.h" alt="" coords="791,80,885,107"/>
 <area shape="rect" id="node5" href="$a00588.html" title="med_proto.h" alt="" coords="734,304,827,331"/>
 <area shape="rect" id="node6" href="$a00597.html" title="medC_win_dll.h" alt="" coords="724,453,837,480"/>
 <area shape="rect" id="node7" href="$a00692.html" title="medlibrary.h" alt="" coords="23,379,114,405"/>

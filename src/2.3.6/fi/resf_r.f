@@ -29,7 +29,8 @@ c
 c      
       character *(*) cha,maa,profil,locname
       character*(*) dtunit
-      integer fid,n,pflmod,typent,typgeo,cret
+      integer*8 fid
+      integer  n,pflmod,typent,typgeo,cret
       integer interlace,numco,numdt,numo
       real*8 dt
       real*8 val(*)
@@ -57,7 +58,8 @@ c
       save
 c      
       character *(*) cha,maa,locname,profil
-      integer fid,typent,typgeo,cret
+      integer*8 fid
+      integer  typent,typgeo,cret
       integer interlace,numco,numdt,numo,pflmod
       integer edfchal
       real*8 val(*)

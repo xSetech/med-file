@@ -27,7 +27,8 @@ C
 C
 C     
       integer cret
-      integer fid
+      integer*8 fid
+
       integer sdim, mdim, stype, mtype, atype
       integer axis, isize, entype, nquad4
       character*200 mdesc

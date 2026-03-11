@@ -9,7 +9,7 @@ include $(srcdir)/htmllistfile3.am
 #docdir = $(datadir)/doc/html
 
 #doc_DATA = 
-EXTRA_DIST = $(srcdir)/htmllistfile1.am $(srcdir)/htmllistfile2.am $(srcdir)/htmllistfile3.am
+EXTRA_DIST = htmllistfile1.am htmllistfile2.am htmllistfile3.am
 
 #La règle suivante permet de générer la doc à inclure dans la distribution
 #La documentation générée n'est pas versionnée.

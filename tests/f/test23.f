@@ -26,7 +26,8 @@ C
 	implicit none
 	include 'med.hf'
 C	
-	integer cret, fid,mdim,sdim
+	integer*8 fid
+	integer cret,mdim,sdim
 	parameter  (mdim = 2, sdim = 2)
 	character*64 maa 	
         integer ni, n

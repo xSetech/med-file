@@ -28,7 +28,8 @@ program test30
   include 'med.hf90'
 !
 !
-  integer      ret,cret,fid,edim
+  integer*8    fid
+  integer      ret,cret,edim
   character*64 maa,maadst,corr,jnt
   integer      mdim,njnt,ncor,domdst,nc,nent
   character*64  equ,ent, nodenn, nodent
@@ -119,7 +120,8 @@ program test30
 
    character*(*) maa,jnt
    character*200 des;
-   integer ret,cret,ncor,ntypnent,i,j,fid,nent,ntypent
+   integer*8 fid
+   integer ret,cret,ncor,ntypnent,i,j,nent,ntypent
    integer entlcl,geolcl, entdst, geodst
    integer, allocatable, dimension(:) :: cortab
 

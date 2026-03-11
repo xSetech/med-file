@@ -88,6 +88,7 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
+#TESTS_ENVIRONMENT += OUTPUT="yes" 
 #TESTS_ENVIRONMENT += CHECKER="libtool\ --mode=execute\ valgrind\ --error-limit=no"
 @ENABLE_FORTRAN_TRUE@am__append_1 = $(FTLDFLAGS)
 @ENABLE_FORTRAN_TRUE@am__append_2 = $(FTLIBS)
@@ -748,6 +749,7 @@ LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
+MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
@@ -884,13 +886,12 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 @ENABLE_FORTRAN_TRUE@	_Wr.sh
 #On n'active pas par défaut le diff des sorties en Fortran car les affichages Fortran
 #ne sont pas standardisés (dépendent des compilateurs utilisés)
-#TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
 @ENABLE_FORTRAN_TRUE@TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ \
 @ENABLE_FORTRAN_TRUE@	SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)" \
 @ENABLE_FORTRAN_TRUE@	BUILDDIR="$(abs_builddir)" \
 @ENABLE_FORTRAN_TRUE@	EXECDIR="$(abs_builddir)" CP=${CP} \
 @ENABLE_FORTRAN_TRUE@	CPYMED="no" MEDINT="_@LONG_OR_INT@" \
-@ENABLE_FORTRAN_TRUE@	OUTPUT="yes"
+@ENABLE_FORTRAN_TRUE@	OUTPUT="yes" DIFFOUTPUT="yes"
 @ENABLE_FORTRAN_TRUE@AM_LIBTOOLFLAGS = --tag=F77
 @ENABLE_FORTRAN_TRUE@testfdir = $(bindir)/testf
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@mycheckPROGRAMS = test5 test7 test9 test11 test11b test13 test15 test17 test30 

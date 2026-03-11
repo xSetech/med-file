@@ -6967,7 +6967,7 @@ SWIGINTERN PyObject *_wrap_med_filter_memspace_set(PyObject *SWIGUNUSEDPARM(self
     SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "med_filter_memspace_set" "', argument " "1"" of type '" "med_filter *""'"); 
   }
   arg1 = reinterpret_cast< med_filter * >(argp1);
-  res2 = SWIG_ConvertPtr(obj1, &argp2,SWIGTYPE_p_int, 0 |  0 );
+  res2 = SWIG_ConvertPtr(obj1, &argp2,SWIGTYPE_p_long, 0 |  0 );
   if (!SWIG_IsOK(res2)) {
     SWIG_exception_fail(SWIG_ArgError(res2), "in method '" "med_filter_memspace_set" "', argument " "2"" of type '" "med_idt [4100]""'"); 
   } 
@@ -7002,7 +7002,7 @@ SWIGINTERN PyObject *_wrap_med_filter_memspace_get(PyObject *SWIGUNUSEDPARM(self
   }
   arg1 = reinterpret_cast< med_filter * >(argp1);
   result = (med_idt *)(med_idt *) ((arg1)->memspace);
-  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_int, 0 |  0 );
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_long, 0 |  0 );
   return resultobj;
 fail:
   return NULL;
@@ -7026,7 +7026,7 @@ SWIGINTERN PyObject *_wrap_med_filter_diskspace_set(PyObject *SWIGUNUSEDPARM(sel
     SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "med_filter_diskspace_set" "', argument " "1"" of type '" "med_filter *""'"); 
   }
   arg1 = reinterpret_cast< med_filter * >(argp1);
-  res2 = SWIG_ConvertPtr(obj1, &argp2,SWIGTYPE_p_int, 0 |  0 );
+  res2 = SWIG_ConvertPtr(obj1, &argp2,SWIGTYPE_p_long, 0 |  0 );
   if (!SWIG_IsOK(res2)) {
     SWIG_exception_fail(SWIG_ArgError(res2), "in method '" "med_filter_diskspace_set" "', argument " "2"" of type '" "med_idt [4100]""'"); 
   } 
@@ -7061,7 +7061,7 @@ SWIGINTERN PyObject *_wrap_med_filter_diskspace_get(PyObject *SWIGUNUSEDPARM(sel
   }
   arg1 = reinterpret_cast< med_filter * >(argp1);
   result = (med_idt *)(med_idt *) ((arg1)->diskspace);
-  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_int, 0 |  0 );
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_long, 0 |  0 );
   return resultobj;
 fail:
   return NULL;
@@ -22663,7 +22663,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCr(PyObject *SWIGUNUSEDPARM(self), PyOb
   char *arg2 = (char *) (char *)0 ;
   char *arg3 = (char *) (char *)0 ;
   char *arg4 = (char *) (char *)0 ;
-  int val1 ;
+  long val1 ;
   int ecode1 = 0 ;
   int res2 ;
   char *buf2 = 0 ;
@@ -22684,7 +22684,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCr(PyObject *SWIGUNUSEDPARM(self), PyOb
   med_err result;
   
   if (!PyArg_ParseTupleAndKeywords(args,kwargs,(char *)"OOOO:MEDequivalenceCr",kwnames,&obj0,&obj1,&obj2,&obj3)) SWIG_fail;
-  ecode1 = SWIG_AsVal_int(obj0, &val1);
+  ecode1 = SWIG_AsVal_long(obj0, &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "MEDequivalenceCr" "', argument " "1"" of type '" "med_idt""'");
   } 
@@ -22747,7 +22747,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCorrespondenceWr(PyObject *SWIGUNUSEDPA
   med_geometry_type arg7 ;
   med_int arg8 ;
   med_int *arg9 = (med_int *) (med_int *)0 ;
-  int val1 ;
+  long val1 ;
   int ecode1 = 0 ;
   int res2 ;
   char *buf2 = 0 ;
@@ -22782,7 +22782,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCorrespondenceWr(PyObject *SWIGUNUSEDPA
   med_err result;
   
   if (!PyArg_ParseTupleAndKeywords(args,kwargs,(char *)"OOOOOOOOO:MEDequivalenceCorrespondenceWr",kwnames,&obj0,&obj1,&obj2,&obj3,&obj4,&obj5,&obj6,&obj7,&obj8)) SWIG_fail;
-  ecode1 = SWIG_AsVal_int(obj0, &val1);
+  ecode1 = SWIG_AsVal_long(obj0, &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "MEDequivalenceCorrespondenceWr" "', argument " "1"" of type '" "med_idt""'");
   } 
@@ -22868,7 +22868,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCorrespondenceRd(PyObject *SWIGUNUSEDPA
   med_entity_type arg6 ;
   med_geometry_type arg7 ;
   med_int *arg8 = (med_int *) (med_int *)0 ;
-  int val1 ;
+  long val1 ;
   int ecode1 = 0 ;
   int res2 ;
   char *buf2 = 0 ;
@@ -22901,7 +22901,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCorrespondenceRd(PyObject *SWIGUNUSEDPA
   med_err result;
   
   if (!PyArg_ParseTupleAndKeywords(args,kwargs,(char *)"OOOOOOOO:MEDequivalenceCorrespondenceRd",kwnames,&obj0,&obj1,&obj2,&obj3,&obj4,&obj5,&obj6,&obj7)) SWIG_fail;
-  ecode1 = SWIG_AsVal_int(obj0, &val1);
+  ecode1 = SWIG_AsVal_long(obj0, &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "MEDequivalenceCorrespondenceRd" "', argument " "1"" of type '" "med_idt""'");
   } 
@@ -22985,7 +22985,7 @@ SWIGINTERN PyObject *_wrap_MEDnEquivalence(PyObject *SWIGUNUSEDPARM(self), PyObj
   PyObject *resultobj = 0;
   med_idt arg1 ;
   char *arg2 = (char *) (char *)0 ;
-  int val1 ;
+  long val1 ;
   int ecode1 = 0 ;
   int res2 ;
   char *buf2 = 0 ;
@@ -22998,7 +22998,7 @@ SWIGINTERN PyObject *_wrap_MEDnEquivalence(PyObject *SWIGUNUSEDPARM(self), PyObj
   med_int result;
   
   if (!PyArg_ParseTupleAndKeywords(args,kwargs,(char *)"OO:MEDnEquivalence",kwnames,&obj0,&obj1)) SWIG_fail;
-  ecode1 = SWIG_AsVal_int(obj0, &val1);
+  ecode1 = SWIG_AsVal_long(obj0, &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "MEDnEquivalence" "', argument " "1"" of type '" "med_idt""'");
   } 
@@ -23040,7 +23040,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceInfo(PyObject *SWIGUNUSEDPARM(self), Py
   char *arg5 = (char *) (char *)0 ;
   med_int *arg6 = (med_int *) (med_int *)0 ;
   med_int *arg7 = (med_int *) (med_int *)0 ;
-  int val1 ;
+  long val1 ;
   int ecode1 = 0 ;
   int res2 ;
   char *buf2 = 0 ;
@@ -23066,7 +23066,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceInfo(PyObject *SWIGUNUSEDPARM(self), Py
   arg6 = &temp6;
   arg7 = &temp7;
   if (!PyArg_ParseTupleAndKeywords(args,kwargs,(char *)"OOO:MEDequivalenceInfo",kwnames,&obj0,&obj1,&obj2)) SWIG_fail;
-  ecode1 = SWIG_AsVal_int(obj0, &val1);
+  ecode1 = SWIG_AsVal_long(obj0, &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "MEDequivalenceInfo" "', argument " "1"" of type '" "med_idt""'");
   } 
@@ -23144,7 +23144,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceComputingStepInfo(PyObject *SWIGUNUSEDP
   med_int *arg5 = (med_int *) (med_int *)0 ;
   med_int *arg6 = (med_int *) (med_int *)0 ;
   med_int *arg7 = (med_int *) (med_int *)0 ;
-  int val1 ;
+  long val1 ;
   int ecode1 = 0 ;
   int res2 ;
   char *buf2 = 0 ;
@@ -23173,7 +23173,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceComputingStepInfo(PyObject *SWIGUNUSEDP
   arg6 = &temp6;
   arg7 = &temp7;
   if (!PyArg_ParseTupleAndKeywords(args,kwargs,(char *)"OOOO:MEDequivalenceComputingStepInfo",kwnames,&obj0,&obj1,&obj2,&obj3)) SWIG_fail;
-  ecode1 = SWIG_AsVal_int(obj0, &val1);
+  ecode1 = SWIG_AsVal_long(obj0, &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "MEDequivalenceComputingStepInfo" "', argument " "1"" of type '" "med_idt""'");
   } 
@@ -23269,7 +23269,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCorrespondenceSizeInfo(PyObject *SWIGUN
   med_entity_type *arg7 = (med_entity_type *) (med_entity_type *)0 ;
   med_geometry_type *arg8 = (med_geometry_type *) (med_geometry_type *)0 ;
   med_int *arg9 = (med_int *) (med_int *)0 ;
-  int val1 ;
+  long val1 ;
   int ecode1 = 0 ;
   int res2 ;
   char *buf2 = 0 ;
@@ -23305,7 +23305,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCorrespondenceSizeInfo(PyObject *SWIGUN
   }
   arg9 = &temp9;
   if (!PyArg_ParseTupleAndKeywords(args,kwargs,(char *)"OOOOOOO:MEDequivalenceCorrespondenceSizeInfo",kwnames,&obj0,&obj1,&obj2,&obj3,&obj4,&obj5,&obj6)) SWIG_fail;
-  ecode1 = SWIG_AsVal_int(obj0, &val1);
+  ecode1 = SWIG_AsVal_long(obj0, &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "MEDequivalenceCorrespondenceSizeInfo" "', argument " "1"" of type '" "med_idt""'");
   } 
@@ -23408,7 +23408,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCorrespondenceSize(PyObject *SWIGUNUSED
   med_entity_type arg6 ;
   med_geometry_type arg7 ;
   med_int *arg8 = (med_int *) (med_int *)0 ;
-  int val1 ;
+  long val1 ;
   int ecode1 = 0 ;
   int res2 ;
   char *buf2 = 0 ;
@@ -23440,7 +23440,7 @@ SWIGINTERN PyObject *_wrap_MEDequivalenceCorrespondenceSize(PyObject *SWIGUNUSED
   
   arg8 = &temp8;
   if (!PyArg_ParseTupleAndKeywords(args,kwargs,(char *)"OOOOOOO:MEDequivalenceCorrespondenceSize",kwnames,&obj0,&obj1,&obj2,&obj3,&obj4,&obj5,&obj6)) SWIG_fail;
-  ecode1 = SWIG_AsVal_int(obj0, &val1);
+  ecode1 = SWIG_AsVal_long(obj0, &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "MEDequivalenceCorrespondenceSize" "', argument " "1"" of type '" "med_idt""'");
   } 
@@ -24032,8 +24032,8 @@ static swig_type_info _swigt__p_difference_type = {"_p_difference_type", "differ
 static swig_type_info _swigt__p_double = {"_p_double", "med_float *|med_float64 *|double *|med_double *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_float = {"_p_float", "float *|med_float32 *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_hssize_t = {"_p_hssize_t", "med_ssize *|hssize_t *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_int = {"_p_int", "med_int *|med_geometry_type *|int *|int32_t *|int_least32_t *|med_int32 *|herr_t *|med_idt *|med_err *|hid_t *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_long = {"_p_long", "intptr_t *|med_int64 *|int_least64_t *|int_fast32_t *|int_fast64_t *|int64_t *|long *|int_fast16_t *|intmax_t *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_int = {"_p_int", "med_int *|med_geometry_type *|int *|int32_t *|int_least32_t *|med_int32 *|herr_t *|med_err *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_long = {"_p_long", "intptr_t *|med_int64 *|int_least64_t *|int_fast32_t *|int_fast64_t *|int64_t *|long *|med_idt *|hid_t *|int_fast16_t *|intmax_t *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_med_access_mode = {"_p_med_access_mode", "enum med_access_mode *|med_access_mode *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_med_attribute_type = {"_p_med_attribute_type", "enum med_attribute_type *|med_attribute_type *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_med_axis_type = {"_p_med_axis_type", "enum med_axis_type *|med_axis_type *", 0, 0, (void*)0, 0};
@@ -24953,8 +24953,8 @@ SWIG_init(void) {
   
   SWIG_InstallConstants(d,swig_const_table);
   
-  SWIG_Python_SetConstant(d, "ABSOLUTE_H5IPUBLIC_H",SWIG_FromCharPtr("///local/hdf5-1.8.14.bin//include/H5Ipublic.h"));
-  SWIG_Python_SetConstant(d, "ABSOLUTE_H5PUBLIC_H",SWIG_FromCharPtr("///local/hdf5-1.8.14.bin//include/H5public.h"));
+  SWIG_Python_SetConstant(d, "ABSOLUTE_H5IPUBLIC_H",SWIG_FromCharPtr("///local/hdf5-1.10.1.bin//include/H5Ipublic.h"));
+  SWIG_Python_SetConstant(d, "ABSOLUTE_H5PUBLIC_H",SWIG_FromCharPtr("///local/hdf5-1.10.1.bin//include/H5public.h"));
   SWIG_Python_SetConstant(d, "HAVE_CC_C99",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HAVE_CUSERID",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "HAVE_DLFCN_H",SWIG_From_int(static_cast< int >(1)));
@@ -24990,31 +24990,32 @@ SWIG_init(void) {
   SWIG_Python_SetConstant(d, "PACKAGE",SWIG_FromCharPtr("med"));
   SWIG_Python_SetConstant(d, "PACKAGE_BUGREPORT",SWIG_FromCharPtr("eric.fayolle@edf.fr"));
   SWIG_Python_SetConstant(d, "PACKAGE_NAME",SWIG_FromCharPtr("MED Fichier"));
-  SWIG_Python_SetConstant(d, "PACKAGE_STRING",SWIG_FromCharPtr("MED Fichier 3.3.1"));
+  SWIG_Python_SetConstant(d, "PACKAGE_STRING",SWIG_FromCharPtr("MED Fichier 4.0.0alpha3"));
   SWIG_Python_SetConstant(d, "PACKAGE_TARNAME",SWIG_FromCharPtr("med"));
   SWIG_Python_SetConstant(d, "PACKAGE_URL",SWIG_FromCharPtr(""));
-  SWIG_Python_SetConstant(d, "PACKAGE_VERSION",SWIG_FromCharPtr("3.3.1"));
+  SWIG_Python_SetConstant(d, "PACKAGE_VERSION",SWIG_FromCharPtr("4.0.0alpha3"));
   SWIG_Python_SetConstant(d, "SIZEOF_FORTRAN_INTEGER",SWIG_From_int(static_cast< int >(4)));
-  SWIG_Python_SetConstant(d, "SIZEOF_FORTRAN_INTEGERp4",SWIG_From_int(static_cast< int >(4)));
-  SWIG_Python_SetConstant(d, "SIZEOF_HID_T",SWIG_From_int(static_cast< int >(4)));
+  SWIG_Python_SetConstant(d, "SIZEOF_FORTRAN_INTEGERp8",SWIG_From_int(static_cast< int >(8)));
+  SWIG_Python_SetConstant(d, "SIZEOF_HID_T",SWIG_From_int(static_cast< int >(8)));
   SWIG_Python_SetConstant(d, "SIZEOF_INT",SWIG_From_int(static_cast< int >(4)));
   SWIG_Python_SetConstant(d, "SIZEOF_LONG",SWIG_From_int(static_cast< int >(8)));
   SWIG_Python_SetConstant(d, "SIZEOF_LONG_LONG",SWIG_From_int(static_cast< int >(8)));
   SWIG_Python_SetConstant(d, "STDC_HEADERS",SWIG_From_int(static_cast< int >(1)));
   SWIG_Python_SetConstant(d, "TIME_WITH_SYS_TIME",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "VERSION",SWIG_FromCharPtr("3.3.1"));
+  SWIG_Python_SetConstant(d, "VERSION",SWIG_FromCharPtr("4.0.0alpha3"));
   SWIG_Python_SetConstant(d, "HDF_VERSION_MAJOR_REF",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "HDF_VERSION_MINOR_REF",SWIG_From_int(static_cast< int >(8)));
-  SWIG_Python_SetConstant(d, "HDF_VERSION_RELEASE_REF",SWIG_From_int(static_cast< int >(11)));
-  SWIG_Python_SetConstant(d, "HDF_VERSION_NUM_REF",SWIG_From_int(static_cast< int >((1*10000+8*100+11))));
+  SWIG_Python_SetConstant(d, "HDF_VERSION_MINOR_REF",SWIG_From_int(static_cast< int >(10)));
+  SWIG_Python_SetConstant(d, "HDF_VERSION_RELEASE_REF",SWIG_From_int(static_cast< int >(0)));
+  SWIG_Python_SetConstant(d, "HDF_VERSION_NUM_REF",SWIG_From_int(static_cast< int >((1*10000+10*100+0))));
   SWIG_Python_SetConstant(d, "H5F_LIBVER_18",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "MED_MAJOR_NUM",SWIG_From_int(static_cast< int >(3)));
-  SWIG_Python_SetConstant(d, "MED_MINOR_NUM",SWIG_From_int(static_cast< int >(3)));
-  SWIG_Python_SetConstant(d, "MED_RELEASE_NUM",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "MED_NUM_MAJEUR",SWIG_From_int(static_cast< int >(3)));
-  SWIG_Python_SetConstant(d, "MED_NUM_MINEUR",SWIG_From_int(static_cast< int >(3)));
-  SWIG_Python_SetConstant(d, "MED_NUM_RELEASE",SWIG_From_int(static_cast< int >(1)));
-  SWIG_Python_SetConstant(d, "MED_VERSION_STR",SWIG_FromCharPtr("3.3.1"));
+  SWIG_Python_SetConstant(d, "MED_MAJOR_NUM",SWIG_From_int(static_cast< int >(4)));
+  SWIG_Python_SetConstant(d, "MED_MINOR_NUM",SWIG_From_int(static_cast< int >(0)));
+  SWIG_Python_SetConstant(d, "MED_RELEASE_NUM",SWIG_From_int(static_cast< int >(0)));
+  SWIG_Python_SetConstant(d, "MED_3_LATEST_MINOR",SWIG_From_int(static_cast< int >(3)));
+  SWIG_Python_SetConstant(d, "MED_NUM_MAJEUR",SWIG_From_int(static_cast< int >(4)));
+  SWIG_Python_SetConstant(d, "MED_NUM_MINEUR",SWIG_From_int(static_cast< int >(0)));
+  SWIG_Python_SetConstant(d, "MED_NUM_RELEASE",SWIG_From_int(static_cast< int >(0)));
+  SWIG_Python_SetConstant(d, "MED_VERSION_STR",SWIG_FromCharPtr("4.0.0"));
   SWIG_Python_SetConstant(d, "MED_MAX_PARA",SWIG_From_int(static_cast< int >(20)));
   SWIG_Python_SetConstant(d, "MED_COMMENT_SIZE",SWIG_From_int(static_cast< int >(200)));
   SWIG_Python_SetConstant(d, "MED_IDENT_SIZE",SWIG_From_int(static_cast< int >(8)));

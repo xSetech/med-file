@@ -62,10 +62,10 @@
 <div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a00589.html">med_utils.h</a>&quot;</span></div>
 <div class="line"></div>
 <div class="line"></div>
-<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a00558.html">getBlocksOfEntitiesPartition.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a00560.html">getBlocksOfEntitiesPartition.h</a>&quot;</span></div>
 <div class="line"></div>
 <div class="line"></div>
-<div class="line"><span class="keywordtype">void</span> <a name="a0"></a><a class="code" href="a00557_a1a1e5d889c1ec1e795b6663cbbac7e39.html#a1a1e5d889c1ec1e795b6663cbbac7e39">getContinuousBlocksOfEntities</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> myrank, <span class="keyword">const</span> <span class="keywordtype">int</span> nproc, <span class="keyword">const</span> <span class="keywordtype">int</span> nentities,</div>
+<div class="line"><span class="keywordtype">void</span> <a name="a0"></a><a class="code" href="a00559_a1a1e5d889c1ec1e795b6663cbbac7e39.html#a1a1e5d889c1ec1e795b6663cbbac7e39">getContinuousBlocksOfEntities</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> myrank, <span class="keyword">const</span> <span class="keywordtype">int</span> nproc, <span class="keyword">const</span> <span class="keywordtype">int</span> nentities,</div>
 <div class="line">                                    <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> start, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> stride, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> count, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * blocksize,</div>
 <div class="line">                                    <span class="keywordtype">int</span> * <span class="keyword">const</span> lastusedrank, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> lastblocksize ) {</div>
 <div class="line"></div>
@@ -117,7 +117,7 @@
 <div class="line">    <span class="keywordflow">return</span>;</div>
 <div class="line">}</div>
 <div class="line"></div>
-<div class="line"><span class="keywordtype">void</span> <a name="a2"></a><a class="code" href="a00557_a9a1191a9ceaa2926cc07e5cdd38339cb.html#a9a1191a9ceaa2926cc07e5cdd38339cb">getCyclicBlocksOfEntities</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> myrank, <span class="keyword">const</span> <span class="keywordtype">int</span> nproc, <span class="keyword">const</span> <span class="keywordtype">int</span> nentities,</div>
+<div class="line"><span class="keywordtype">void</span> <a name="a2"></a><a class="code" href="a00559_a9a1191a9ceaa2926cc07e5cdd38339cb.html#a9a1191a9ceaa2926cc07e5cdd38339cb">getCyclicBlocksOfEntities</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> myrank, <span class="keyword">const</span> <span class="keywordtype">int</span> nproc, <span class="keyword">const</span> <span class="keywordtype">int</span> nentities,</div>
 <div class="line">                               <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> start, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> stride,  <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> io_count, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * blocksize,</div>
 <div class="line">                               <span class="keywordtype">int</span> * <span class="keyword">const</span> lastusedrank, <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> lastblocksize ) {</div>
 <div class="line"></div>
@@ -149,7 +149,7 @@
 <div class="line"><span class="comment">    */</span></div>
 <div class="line">    <span class="keywordflow">if</span> ( _blocksize == 0 ) {</div>
 <div class="line">      <a name="a3"></a><a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Downcasting getCyclicBlocksOfEntities to getContinuousBlocksOfEntities&quot;</span>);</div>
-<div class="line">      <a class="code" href="a00557_a1a1e5d889c1ec1e795b6663cbbac7e39.html#a1a1e5d889c1ec1e795b6663cbbac7e39">getContinuousBlocksOfEntities</a>(myrank, nproc, nentities,</div>
+<div class="line">      <a class="code" href="a00559_a1a1e5d889c1ec1e795b6663cbbac7e39.html#a1a1e5d889c1ec1e795b6663cbbac7e39">getContinuousBlocksOfEntities</a>(myrank, nproc, nentities,</div>
 <div class="line">                                    start, stride, io_count, blocksize, lastusedrank, lastblocksize );</div>
 <div class="line">      <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
@@ -182,7 +182,7 @@
 </div><!-- fragment --> </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mardi 31 Octobre 2017 17:15:26 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

@@ -29,7 +29,8 @@ program test17
   implicit none
   include 'med.hf'
 
-  integer      :: cret,ret, fid, nse2, mdim 
+  integer*8    fid
+  integer      :: cret,ret, nse2, mdim 
   integer,     allocatable, dimension(:) ::se2
   character*16, allocatable, dimension(:) ::nomse2
   integer,     allocatable, dimension(:) ::numse2,nufase2 

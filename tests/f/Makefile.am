@@ -61,8 +61,8 @@ TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)"
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no" MEDINT="_@LONG_OR_INT@"
 #On n'active pas par défaut le diff des sorties en Fortran car les affichages Fortran
 #ne sont pas standardisés (dépendent des compilateurs utilisés)
-#TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
-TESTS_ENVIRONMENT += OUTPUT="yes" 
+TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
+#TESTS_ENVIRONMENT += OUTPUT="yes" 
 #TESTS_ENVIRONMENT += CHECKER="libtool\ --mode=execute\ valgrind\ --error-limit=no"
 
 AM_LDFLAGS+= $(FTLDFLAGS)

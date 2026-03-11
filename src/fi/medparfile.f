@@ -21,7 +21,7 @@ c
       implicit none
       save
       character *(*) name
-      integer fid
+      integer*8 fid
       integer access
       integer com,info,cret
       integer mpffope

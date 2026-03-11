@@ -2500,7 +2500,8 @@ med_err getFieldsOn(const med_idt fid,
 	    case MED_FLOAT64: medtype_size=sizeof(med_float64); break;
 	    case MED_FLOAT32: medtype_size=sizeof(med_float32); break;
 	    case MED_INT32  : medtype_size=sizeof(med_int32  ); break;
-	    case MED_INT64  : medtype_size=sizeof(med_int64  ); break;
+	    case MED_INT64  : medtype_size=sizeof(med_int64  );
+	      break;
 	    case MED_INT    : medtype_size=sizeof(med_int)    ; break;
 	    default:
 	      MESSAGE("Erreur a la lecture du type de champ : ");
@@ -3631,7 +3632,7 @@ int main (int argc, char **argv)
    *                       LIENS                                      *
    ****************************************************************************/
   
-  /*On s'informe sur les liens avant de vérifier les paramètres de la ligne de commande
+  /*On s'informe sur les liens avant de vérifier les paramètres ce la ligne de commande
     afin de proposer le montage des maillages distants et de les comptabiliser dans les maillages disponibles */
   /* Cette option n'est pas encore activée */
   lecture_liens(fid, _montage, lecture_en_tete_seulement);
@@ -3647,7 +3648,7 @@ int main (int argc, char **argv)
   /* Quel maillage lire ? */
   if (argc == 2) {
     if (nmaa >0) {
-      fprintf(stdout,"- Il y a "IFORMAT" maillage(s) de type local dans ce fichier \n",nmaa);
+      fprintf(stdout,"- Il y a "IFORMAT" maillages locaux dans ce fichier \n",nmaa);
       fprintf(stdout,"  Lequel voulez-vous lire (0 pour tous|1|2|3|...|n) ?\n");
       do {
 	fprintf(stdout,"  Reponse : ");
@@ -3803,7 +3804,7 @@ int main (int argc, char **argv)
 
 
  /****************************************************************************
-  *          LECTURE DES CHAMPS RESULTATS QLQ SOIENT LES MAILLAGES           *
+  *          LECTURE DES CHAMPS RESULTATS QLQ SOIENT LE MAILLAGE             *
   ****************************************************************************/
 
   if (numero == -1) {

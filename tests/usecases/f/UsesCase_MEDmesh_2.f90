@@ -27,7 +27,8 @@ program UsesCase_MEDmesh_2
   include 'med.hf90'
 
   integer cret
-  integer fid, nmesh, it, naxis
+  integer*8 fid
+  integer   nmesh, it, naxis
   character(64)  :: mname = "2D unstructured mesh"
   character(200) :: desc
   character(16)  :: dtunit

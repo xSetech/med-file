@@ -136,7 +136,6 @@ am_libmisc_la_OBJECTS = MEDsetFilter.lo MEDcstring.lo MED1cstring.lo \
 	_MEDgetDynGeometricParameter.lo _MEDgetDatasetName.lo \
 	_MEDgetDatasetParameter.lo _MEDgetDatatype.lo \
 	_MEDmeshtypeCompatibility.lo _MEDgetEntityTypeName.lo \
-	_MEDgetFieldEntityGeoTypeName.lo \
 	_MEDgetInternalGeometryTypeName.lo \
 	_MEDgetInternalGeometryTypeName30.lo \
 	_MEDgetInternalGeometryTypeName33.lo \
@@ -313,6 +312,7 @@ LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
+MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
@@ -448,7 +448,6 @@ libmisc_la_SOURCES = MEDsetFilter.c MEDcstring.c MED1cstring.c \
 	_MEDgetDynGeometricParameter.c _MEDgetDatasetName.c \
 	_MEDgetDatasetParameter.c _MEDgetDatatype.c \
 	_MEDmeshtypeCompatibility.c _MEDgetEntityTypeName.c \
-	_MEDgetFieldEntityGeoTypeName.c \
 	_MEDgetInternalGeometryTypeName.c \
 	_MEDgetInternalGeometryTypeName30.c \
 	_MEDgetInternalGeometryTypeName33.c \
@@ -534,7 +533,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetDynGeometricParameter.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetEntityTypeName.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetExternalGeometryTypeName.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetFieldEntityGeoTypeName.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetGeometricParameter.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetInternalGeometryTypeName.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetInternalGeometryTypeName30.Plo@am__quote@

@@ -26,7 +26,8 @@ C
 C
 C     
       integer cret
-      integer fid
+      integer*8 fid
+
       character*255 fname
       character*200 des
       parameter (des = "Ceci est un courte description"

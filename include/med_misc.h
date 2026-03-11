@@ -93,12 +93,7 @@ _MEDgetDatatype(med_internal_type  * const datatype,
 extern MEDC_EXPORT med_err
 _MEDgetEntityTypeName(char * const entitytypename,
 		      const med_entity_type entitytype);
-extern MEDC_EXPORT med_err
-_MEDgetFieldEntityGeoTypeName(med_idt fid,
-			      char * const entitygeotypename,
-			      const med_entity_type entitytype,
-			      const med_geometry_type geotype );
-  
+
 extern MEDC_EXPORT med_err
 _MEDgetGeometricParameter(const med_entity_type       entitytype,
 			  const med_geometry_type     geotype,

@@ -29,15 +29,16 @@ program test17
   implicit none
   include 'med.hf90'
 
-  integer      :: cret,ret, fid, nse2, mdim, sdim 
-  integer,     allocatable, dimension(:) ::se2
+  integer*8    fid
+  integer      :: cret, ret, nse2, mdim, sdim 
+  integer,     allocatable,  dimension(:) ::se2
   character*16, allocatable, dimension(:) ::nomse2
-  integer,     allocatable, dimension(:) ::numse2,nufase2 
+  integer,     allocatable,  dimension(:) ::numse2,nufase2 
   integer      ntr3
-  integer,     allocatable, dimension(:) ::tr3
+  integer,     allocatable,  dimension(:) ::tr3
   character*16, allocatable, dimension(:) ::nomtr3
-  integer,     allocatable, dimension(:) ::numtr3
-  integer,     allocatable, dimension(:) ::nufatr3
+  integer,     allocatable,  dimension(:) ::numtr3
+  integer,     allocatable,  dimension(:) ::nufatr3
   character*64  :: maa
   character*200 :: desc
   integer      :: inoele1,inuele1,inoele2,inuele2,ifaele1,ifaele2

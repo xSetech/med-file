@@ -28,7 +28,8 @@ C
 	include 'med.hf'
 C
 C
-        integer cret,fid
+        integer*8 fid
+        integer cret
         character*32 maa , equ 
         character*200 des
         integer mdim ,ncor

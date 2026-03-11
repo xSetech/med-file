@@ -26,7 +26,8 @@ C
 C
 C     
       integer cret
-      integer fid
+      integer*8 fid
+
       character*64 fname
       parameter (fname = "Unittest_MEDparameter_1.med")
       character*64 pname1,pname2,pname

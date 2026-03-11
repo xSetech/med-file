@@ -15,9 +15,12 @@ ELSE()
 ENDIF()
 
 ## Version number 
-SET(MED_NUM_MAJEUR  3)
-SET(MED_NUM_MINEUR  3)
-SET(MED_NUM_RELEASE 1)
+SET(MED_NUM_MAJEUR  4)
+SET(MED_NUM_MINEUR  0)
+SET(MED_NUM_RELEASE 0)
+
+## Previous version
+SET(MED_3_LATEST_MINOR 3)
 
 SET(MED_STR_VERSION "${MED_NUM_MAJEUR}.${MED_NUM_MINEUR}.${MED_NUM_RELEASE}")
 
@@ -34,19 +37,13 @@ OPTION (MEDFILE_INSTALL_DOC "Install pre-built documentation" ON)
 OPTION (MEDFILE_BUILD_PYTHON "Build Python bindings (needs SWIG)" OFF)
 
 # Option checking.
-IF(WIN32 AND MEDFILE_BUILD_SHARED_LIBS AND MEDFILE_BUILD_STATIC_LIBS)
-  MESSAGE(WARNING "On Windows you can not build shared and static libraries at the same time! "
-  "Disabling STATIC build.")
+IF(MEDFILE_BUILD_SHARED_LIBS AND MEDFILE_BUILD_STATIC_LIBS)
+  MESSAGE(FATAL_ERROR "You can not build shared and static libraries at the same time! ")
   SET(MEDFILE_BUILD_STATIC_LIBS OFF)
 ENDIF()
 IF(NOT (MEDFILE_BUILD_SHARED_LIBS OR MEDFILE_BUILD_STATIC_LIBS))
-  MESSAGE(WARNING "You must select to build either STATIC or SHARED libs. Setting "
-  "MEDFILE_BUILD_SHARED_LIBS to ON.")
+  MESSAGE(FATAL_ERROR "You must select to build either STATIC or SHARED libs")
   SET(MEDFILE_BUILD_SHARED_LIBS ON)
-ENDIF()
-IF(MEDFILE_BUILD_SHARED_LIBS AND MEDFILE_BUILD_STATIC_LIBS)
-  MESSAGE(WARNING "You are building both static and shared libs. This might create conflicts when " 
-  "linking projects to med-file. You have been warned.")
 ENDIF()
 
 ## Useful macros

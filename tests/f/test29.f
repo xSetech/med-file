@@ -28,7 +28,8 @@ C
 	include 'med.hf'
 C
 C
-        integer cret,fid, domdst
+        integer*8 fid
+        integer cret, domdst
         character*64 maa , jnt, maadst
         character*200 des
         integer mdim ,ncor

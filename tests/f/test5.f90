@@ -28,7 +28,8 @@
 !     
 !     
       integer cret, ret
-      integer fid
+      integer*8 fid
+
       
 !     ** la dimension du maillage et de l'espace de calcul**
       integer mdim, sdim

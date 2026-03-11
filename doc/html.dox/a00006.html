@@ -66,9 +66,9 @@
 <div class="line"><span class="preprocessor">#include &lt;assert.h&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
 <div class="line"></div>
-<div class="line"><span class="keyword">static</span> <span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00555_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>(<span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *p1, <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *p2) { <span class="keywordflow">return</span> *p1-*p2; }</div>
+<div class="line"><span class="keyword">static</span> <span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00557_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>(<span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *p1, <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *p2) { <span class="keywordflow">return</span> *p1-*p2; }</div>
 <div class="line"></div>
-<div class="line"><a class="code" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a name="a1"></a><a class="code" href="a00555_a388c7cc13e2d139b5518828c5979b041.html#a388c7cc13e2d139b5518828c5979b041">generateFilterArray</a>( <span class="keyword">const</span> <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nentities, <span class="keyword">const</span> <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nvaluesperentity, <span class="keyword">const</span> <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nconstituentpervalue,</div>
+<div class="line"><a class="code" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a name="a1"></a><a class="code" href="a00557_a388c7cc13e2d139b5518828c5979b041.html#a388c7cc13e2d139b5518828c5979b041">generateFilterArray</a>( <span class="keyword">const</span> <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nentities, <span class="keyword">const</span> <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nvaluesperentity, <span class="keyword">const</span> <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nconstituentpervalue,</div>
 <div class="line">                             <span class="keyword">const</span> <a class="code" href="a00575_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> profilearraysize, <span class="keyword">const</span> <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span> profilearray,</div>
 <div class="line">                             <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>  * <span class="keyword">const</span> nentitiesfiltered, <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> **filterarray ) {</div>
 <div class="line"></div>
@@ -111,7 +111,7 @@
 <div class="line">  }</div>
 <div class="line"></div>
 <div class="line">  <span class="comment">/*N&#39;enlève pas les doublons, mais celà fonctionne*/</span></div>
-<div class="line">  qsort(_indexarray, _nentitiesfiltered, <span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>), (<span class="keywordtype">int</span>(*)(<span class="keyword">const</span> <span class="keywordtype">void</span> *, <span class="keyword">const</span> <span class="keywordtype">void</span> *) ) <a class="code" href="a00555_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>);</div>
+<div class="line">  qsort(_indexarray, _nentitiesfiltered, <span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>), (<span class="keywordtype">int</span>(*)(<span class="keyword">const</span> <span class="keywordtype">void</span> *, <span class="keyword">const</span> <span class="keywordtype">void</span> *) ) <a class="code" href="a00557_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>);</div>
 <div class="line"></div>
 <div class="line"><span class="comment">/*   for (_i=0; _i &lt; _nentitiesfiltered; ++_i ) { */</span></div>
 <div class="line"><span class="comment">/*     ISCRUTE(_indexarray[_i]); */</span></div>
@@ -137,7 +137,7 @@
 </div><!-- fragment --> </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mardi 31 Octobre 2017 17:15:26 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

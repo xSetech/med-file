@@ -28,7 +28,8 @@ C
       include 'med.hf'
 C
 C
-      integer      fid
+      integer*8    fid
+
       integer      cret
       integer      maj,min,rel
       

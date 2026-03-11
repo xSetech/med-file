@@ -29,7 +29,8 @@ program test11
   include 'med.hf'
 
 
-  integer       cret,ret,lret,retmem, fid
+  integer*8     fid
+  integer       cret,ret,lret,retmem
   integer       USER_INTERLACE,USER_MODE
   character*32  :: maa,nomcha,pflname,nomlien,locname
   character*200 desc
@@ -258,7 +259,8 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
   implicit none
   include 'med.hf'
 
-  integer      ::fid,typcha,ncomp,entite,stockage
+  integer*8    fid
+  integer      ::typcha,ncomp,entite,stockage
   character(LEN=*)  nomcha
 
   integer      :: j,k,l,m,n,nb_geo,cret,ret,retmem,nvl,nref

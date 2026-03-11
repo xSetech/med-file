@@ -28,7 +28,8 @@ C
 C
 C
       integer cret
-      integer fid
+      integer*8 fid
+
 C     component number, node number
       integer ncompo, nnodes
 C     triangular elements number, quadrangular elements number

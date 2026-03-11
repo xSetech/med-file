@@ -28,7 +28,8 @@ C
 C
 C
       integer cret,ret
-      integer fid
+      integer*8 fid
+
       character*200 des
       integer hdfok, medok
       integer fexist, accok
@@ -92,6 +93,7 @@ C  **  et de dimension 2
       call mmhcre(fid,'maa1',2,2,
      &     MED_UNSTRUCTURED_MESH,'un premier maillage', 
      &     "",MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,ret)
+      print *,cret
       cret = cret + ret
 C     **  Creation du nom universel
       call mmhunw(fid,'maa1',ret)

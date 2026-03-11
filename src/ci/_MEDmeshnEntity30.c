@@ -113,7 +113,7 @@ _MEDmeshnEntity30(int dummy, ...)
 
   if ((_meshid=_MEDmeshDatagroupOpen(fid,meshname,_meshpath,&_isasupportmesh)) < 0) {
     MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_ERR_MESH_MSG);
-    SSCRUTE(meshname); goto ERROR;
+    SSCRUTE(_meshpath); goto ERROR;
   }
 
   /* Lecture de la dimension du maillage  */

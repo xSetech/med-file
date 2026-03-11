@@ -3,7 +3,7 @@
 ## Initialize Autoconf & defined package name...
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],3.3.1,[eric.fayolle@edf.fr],med)
+AC_INIT([MED Fichier],4.0.0alpha3,[eric.fayolle@edf.fr],med)
 
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am
@@ -12,21 +12,24 @@ AC_INIT([MED Fichier],3.3.1,[eric.fayolle@edf.fr],med)
 ##Mettre à jour le ChangeLog et le README
 ##Mettre à jour la table de versionement des APIs internes (en C et en F)
 ##Mettre à jour les tests de compatibilité dans MEDfileCompatibility (chgt de majeur/mineur)
-MED_NUM_MAJEUR=3
-MED_NUM_MINEUR=3
-MED_NUM_RELEASE=1
+MED_NUM_MAJEUR=4
+MED_NUM_MINEUR=0
+MED_NUM_RELEASE=0
+#Mettre à jour à chaque nouvelle release de version 4 pour prendre en compte les dernières évlotions des versions med-3 (après intégration des developpements de la version 3 dans la version 4)
+MED_3_LATEST_MINOR=3
 
 AC_SUBST(MED_NUM_MAJEUR)
 AC_SUBST(MED_NUM_MINEUR)
 AC_SUBST(MED_NUM_RELEASE)
+AC_SUBST(MED_3_LATEST_MINOR)
 
 #Une modification de HDF_VERSION_NUM
 #demande une modification du test de version ds
 #med_check_hdf5.m4
-HDF_VERSION_REF=5-1.8.11
+HDF_VERSION_REF=5-1.10.0
 HDF_VERSION_MAJOR_REF=1
-HDF_VERSION_MINOR_REF=8
-HDF_VERSION_RELEASE_REF=11
+HDF_VERSION_MINOR_REF=10
+HDF_VERSION_RELEASE_REF=0
 AC_SUBST(HDF_VERSION_REF)
 AC_SUBST(HDF_VERSION_MAJOR_REF)
 AC_SUBST(HDF_VERSION_MINOR_REF)
@@ -332,7 +335,6 @@ AC_CONFIG_FILES([Makefile
            tools/medimport/2.3.6/Makefile
            tools/medimport/3.0.0/Makefile
            tools/medimport/3.1.0/Makefile
-           tools/medimport/3.2.0/Makefile
            doc/Makefile
            doc/dox/Makefile
            doc/dox/aliases.als

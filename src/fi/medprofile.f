@@ -24,7 +24,8 @@ c
       save
       character*(*) pname
       integer profil(*)
-      integer fid,cret,psize
+      integer*8 fid
+      integer   cret,psize
       integer mpffprw
 c
       cret = mpffprw(fid,pname,len(pname),psize,profil)
@@ -39,7 +40,8 @@ c     DEC$ ATTRIBUTES DLLEXPORT :: mpfnpf
 c
       implicit none
       save
-      integer fid,n,cret
+      integer*8 fid
+      integer   n,cret
       integer mpffnpf
 c
       n = mpffnpf(fid)
@@ -62,7 +64,8 @@ c
       save
 c
       character *(*) pname
-      integer fid, psize, it, cret
+      integer*8 fid
+      integer   psize, it, cret
       integer mpffpfi
 c
       cret = mpffpfi(fid, it, pname, psize)
@@ -79,7 +82,8 @@ c
       save
 c
       character *(*) pname
-      integer fid, psize, cret
+      integer*8 fid
+      integer   psize, cret
       integer mpffpsn
 c
       cret = mpffpsn(fid, pname, len(pname), psize)
@@ -96,7 +100,8 @@ c
       save
       character*(*) pname
       integer profil(*)
-      integer fid,cret
+      integer*8 fid
+      integer   cret
       integer mpffprr
 c
       cret = mpffprr(fid,pname,len(pname),profil)

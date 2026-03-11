@@ -47,7 +47,12 @@ IF(EXISTS "${HDF5_ROOT_DIR}")
   ENDIF()
   # Try find_package in config mode with a hard-coded guess. This
   # has the priority.
-  FIND_PACKAGE(HDF5 CONFIG COMPONENTS C QUIET PATHS "${_CONF_DIR}"
+  SET(_OPT static)
+  IF (MEDFILE_BUILD_SHARED_LIBS)
+      SET(_OPT shared)
+  ENDIF()
+  # [ABN] from HDF5 1.10.1, CMake procedure has become ... complicated:
+  FIND_PACKAGE(HDF5 CONFIG COMPONENTS C ${_opt} QUIET PATHS "${_CONF_DIR}"
       NO_CMAKE_BUILDS_PATH NO_CMAKE_PACKAGE_REGISTRY NO_CMAKE_SYSTEM_PACKAGE_REGISTRY)
     
   IF (NOT (HDF5_FOUND OR hdf5_FOUND))  

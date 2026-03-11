@@ -26,7 +26,8 @@ C
 C
 C     
       integer cret
-      integer fid
+      integer*8 fid
+
       character*64 fname,lname,giname,isname
       parameter (fname = "Unittest_MEDlocalization_1.med")
       parameter (lname = "Localization name")

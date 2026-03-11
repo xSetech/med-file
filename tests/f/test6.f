@@ -27,7 +27,8 @@ C
 	include 'med.hf'
 C
 C	
-	integer cret, fid
+	integer*8 fid
+	integer cret
 	
 	integer     mdim,nse2,ntr3,sdim
 	parameter  (nse2=5, ntr3=2, mdim=2, sdim=2)

@@ -21,7 +21,8 @@ c
       implicit none
       save
 c
-      integer fid, n, cret
+      integer*8 fid
+      integer   n, cret
       integer edfngau
 c
       n = edfngau(fid)
@@ -43,7 +44,8 @@ c
       implicit none
       save
 c
-      integer fid,indice,typgeo,ngauss,cret
+      integer*8 fid
+      integer  indice,typgeo,ngauss,cret
       character *(*) locname
       integer edfgaui
 c
@@ -63,7 +65,8 @@ c
       implicit none
       save
 c      
-      integer fid,typgeo,mode_coo,ngauss,cret
+      integer*8 fid
+      integer  typgeo,mode_coo,ngauss,cret
       real*8 refcoo(*),gscoo(*),wg(*)
       character *(*) locname
       integer edfgaue
@@ -83,7 +86,8 @@ c
       implicit none
       save
 c      
-      integer fid,mode_coo,cret
+      integer*8 fid
+      integer  mode_coo,cret
       real*8 refcoo(*),gscoo(*),wg(*)
       character *(*) locname
       integer edfgaul 

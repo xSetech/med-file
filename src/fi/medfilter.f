@@ -25,7 +25,8 @@ c
       save
       character*(*) pname 
       integer flta(*)
-      integer fid,nent,nvent,ncent
+      integer*8 fid
+      integer   nent,nvent,ncent
       integer stm,fltas
       integer*8 flt
       integer cret,cs,swm
@@ -79,7 +80,8 @@ c
       implicit none
       save
       character*(*) pname 
-      integer fid,nent,nvent,ncent
+      integer*8 fid
+      integer nent,nvent,ncent
       integer start,stride,count,bsize,lbsize
       integer stm
       integer*8 flt

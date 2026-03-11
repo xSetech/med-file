@@ -38,7 +38,8 @@ C
 C
 C     
       integer cret
-      integer fid
+      integer*8 fid
+
 C     space dim, mesh dim      
       integer sdim, mdim
 C     axis name, unit name

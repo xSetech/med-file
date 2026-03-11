@@ -18,7 +18,6 @@ INCLUDE_DIRECTORIES("${PROJECT_BINARY_DIR}/include"
 ADD_SUBDIRECTORY("2.3.6")
 ADD_SUBDIRECTORY("3.0.0")
 ADD_SUBDIRECTORY("3.1.0")
-ADD_SUBDIRECTORY("3.2.0")
 
 SET(medimporttop_SOURCES
   libmedimport.c
@@ -31,7 +30,6 @@ SET(medimport_SOURCES
   $<TARGET_OBJECTS:_medimport236>
   $<TARGET_OBJECTS:_medimport300>
   $<TARGET_OBJECTS:_medimport310>
-  $<TARGET_OBJECTS:_medimport320>
   ${medimporttop_SOURCES}
 )
 
@@ -41,7 +39,6 @@ SET(medimport_static_SOURCES
   $<TARGET_OBJECTS:_medimport236_static>
   $<TARGET_OBJECTS:_medimport300_static>
   $<TARGET_OBJECTS:_medimport310_static>
-  $<TARGET_OBJECTS:_medimport320_static>
   ${medimporttop_SOURCES}
 )
 

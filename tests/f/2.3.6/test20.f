@@ -27,7 +27,8 @@ C
       include 'med.hf'
 C
 C
-      integer cret, fid, ncha, nmaa, mid, mid2
+      integer*8 fid, mid, mid2
+      integer cret, ncha, nmaa
       integer i, ncomp, type
       character*16  comp(3), unit(3)
       character*32  nom

@@ -28,7 +28,8 @@ C
 	include 'med.hf'
 C       
 C       
-	integer       cret, fid,i,j
+	integer*8     fid
+	integer       cret,i,j
 C       ** la dimension du maillage                         **
 	integer       mdim,nind,nmaa,type,quoi,rep,typmaa
 C       ** nom du maillage de longueur maxi MED_TAILLE_NOM  **

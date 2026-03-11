@@ -26,7 +26,8 @@ C
 C
 C     
       integer cret
-      integer fid
+      integer*8 fid
+
       character*64  fname, pname1, pname2
       parameter (fname="Unittest_MEDprofile_1.med")  
       parameter (pname1="Profile name1")

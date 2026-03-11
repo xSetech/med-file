@@ -28,7 +28,8 @@ C
 C
 C
       integer cret,ret
-      integer fid
+      integer*8 fid
+
       character*200 des
       integer hdfok, medok
       character*16 nomcoo(2)

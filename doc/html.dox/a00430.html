@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.9.1"/>
-<title>MED fichier: c/2.3.6/test13.c</title>
+<title>MED fichier: c/2.3.6/test26.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -36,7 +36,7 @@
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">c/2.3.6/test13.c</div>  </div>
+<div class="title">c/2.3.6/test26.c</div>  </div>
 </div><!--header-->
 <div class="contents">
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
@@ -56,16 +56,19 @@
 <div class="line"><span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
 <div class="line"><span class="comment"> */</span></div>
 <div class="line"></div>
+<div class="line"></div>
 <div class="line"><span class="comment">/******************************************************************************</span></div>
-<div class="line"><span class="comment"> * - Nom du fichier : test13.c</span></div>
+<div class="line"><span class="comment"> * - Nom du fichier : test26.c</span></div>
 <div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> * - Description : lecture des equivalences d&#39;un maillage MED.</span></div>
+<div class="line"><span class="comment"> * - Description : lecture de mailles de type MED_POLYEDRE</span></div>
+<div class="line"><span class="comment"> *                 dans le maillage MED du fichier test25.med </span></div>
 <div class="line"><span class="comment"> *</span></div>
 <div class="line"><span class="comment"> *****************************************************************************/</span></div>
 <div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00575.html">med.h</a>&gt;</span></div>
 <div class="line"><span class="preprocessor">#define MESGERR 1</span></div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00589.html">med_utils.h</a>&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a00589.html">med_utils.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
 <div class="line"></div>
 <div class="line"><span class="preprocessor">#ifdef DEF_LECT_ECR</span></div>
 <div class="line"><span class="preprocessor">#define MODE_ACCES MED_LECTURE_ECRITURE</span></div>
@@ -75,190 +78,191 @@
 <div class="line"><span class="preprocessor">#define MODE_ACCES MED_CREATION</span></div>
 <div class="line"><span class="preprocessor">#endif</span></div>
 <div class="line"></div>
-<div class="line"><span class="comment">/* On prend en compte tous les types de mailles concernees</span></div>
-<div class="line"><span class="comment"> *    par les equivalences */</span></div>
-<div class="line"><span class="preprocessor">#define MED_NBR_MAILLE_EQU 8</span></div>
-<div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00850_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)</div>
 <div class="line"></div>
 <div class="line"></div>
 <div class="line">{</div>
 <div class="line">  <a class="code" href="a00575_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret = 0;</div>
 <div class="line">  <a class="code" href="a00575_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
-<div class="line">  <span class="keywordtype">char</span> maa[MED_TAILLE_NOM+1];</div>
-<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> mdim;</div>
-<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nequ,ncor;</div>
-<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *cor;</div>
-<div class="line">  <span class="keywordtype">char</span> equ[MED_TAILLE_NOM+1];</div>
-<div class="line">  <span class="keywordtype">char</span> des[MED_TAILLE_DESC+1];</div>
-<div class="line">  med_geometrie_element <a name="a1"></a><a class="code" href="a00863_a23177e52deed15ecdc7cd7642dbc7ba6.html#a23177e52deed15ecdc7cd7642dbc7ba6">typmai</a>[MED_NBR_GEOMETRIE_MAILLE+1] = {<a name="a2"></a><a class="code" href="a00575_aae1e86a4a1fce025bdadecb5e3e4a705.html#aae1e86a4a1fce025bdadecb5e3e4a705">MED_POINT1</a>,<a name="a3"></a><a class="code" href="a00575_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>, </div>
-<div class="line">                                                              <a name="a4"></a><a class="code" href="a00575_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,<a name="a5"></a><a class="code" href="a00575_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,</div>
-<div class="line">                                                              <a name="a6"></a><a class="code" href="a00575_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,<a name="a7"></a><a class="code" href="a00575_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,</div>
-<div class="line">                                                              <a name="a8"></a><a class="code" href="a00575_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,MED_POLYGONE};</div>
-<div class="line">  med_geometrie_element <a name="a9"></a><a class="code" href="a00863_a4447d14196935d212b710dc4107d24fc.html#a4447d14196935d212b710dc4107d24fc">typfac</a>[MED_NBR_GEOMETRIE_FACE+1] = {<a class="code" href="a00575_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,<a class="code" href="a00575_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,</div>
-<div class="line">                                                            <a class="code" href="a00575_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,<a class="code" href="a00575_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,</div>
-<div class="line">                                                            MED_POLYGONE};</div>
-<div class="line">  med_geometrie_element <a name="a10"></a><a class="code" href="a00863_a53ebfab5f817eb092b89fc5883d08906.html#a53ebfab5f817eb092b89fc5883d08906">typare</a>[MED_NBR_GEOMETRIE_ARETE] = {<a class="code" href="a00575_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,<a class="code" href="a00575_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>};  </div>
-<div class="line">  <span class="keywordtype">int</span> i,j,k;</div>
+<div class="line">  <span class="keywordtype">char</span> maa[MED_TAILLE_NOM+1];  </div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmaa,i,mdim,npoly,j;</div>
+<div class="line">  <span class="keywordtype">char</span> desc[MED_TAILLE_DESC+1];  </div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> taille,nf,np;</div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> taille2,nf2,np2;</div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *conn, *conn2, *indexf, *indexf2, *num, *fam;</div>
+<div class="line">  <a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *indexp, *indexp2;</div>
+<div class="line">  <span class="keywordtype">char</span> *nom;</div>
+<div class="line">  <span class="keywordtype">char</span> tmp[MED_TAILLE_PNOM+1];</div>
+<div class="line">  <span class="keywordtype">int</span> ind1, ind2,k,nfaces,nnoeuds,l;</div>
 <div class="line">  med_maillage type;</div>
 <div class="line"></div>
-<div class="line">  <span class="keywordflow">if</span> (argc != 2) {</div>
-<div class="line">    <a name="a11"></a><a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Il faut passer un fichier MED en paramètre&quot;</span>);</div>
+<div class="line">  <span class="comment">/* Ouverture du fichier test25.med en lecture seule */</span></div>
+<div class="line">  fid = MEDouvrir(<span class="stringliteral">&quot;test25.med&quot;</span>,MED_LECTURE);</div>
+<div class="line">  <span class="keywordflow">if</span> (fid &lt; 0) {</div>
+<div class="line">    <a name="a1"></a><a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&#39;ouverture du fichier test25.med&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">return</span> -1;</div>
 <div class="line">  }</div>
+<div class="line">  printf(<span class="stringliteral">&quot;Ouverture du fichier test25.med \n&quot;</span>);</div>
 <div class="line"></div>
-<div class="line">  <span class="comment">/* Ouverture du fichier passe en argument en lecture seule */</span></div>
-<div class="line">  <span class="keywordflow">if</span> ((fid = MEDouvrir(argv[1],MED_LECTURE)) &lt; 0) {</div>
-<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&#39;ouverture du fichier : &quot;</span>); <a name="a12"></a><a class="code" href="a00589_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(argv[1]);</div>
+<div class="line">  <span class="comment">/* Lecture du nombre de maillages */</span></div>
+<div class="line">  nmaa = MEDnMaa(fid);</div>
+<div class="line">  <span class="keywordflow">if</span> (nmaa &lt; 0) {</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture du nombre de maillage&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">return</span> -1;</div>
 <div class="line">  }</div>
-<div class="line">  </div>
-<div class="line">  <span class="comment">/* Lecture des infos sur le premier maillage */</span></div>
-<div class="line">  <span class="keywordflow">if</span> (MEDmaaInfo(fid,1,maa,&amp;mdim,&amp;type,des) &lt; 0) {</div>
-<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture des infos sur le 1er maillage&quot;</span>); </div>
-<div class="line">    <span class="keywordflow">return</span> -1;</div>
-<div class="line">  }</div>
-<div class="line">  printf(<span class="stringliteral">&quot;Maillage de nom %s et de dimension &quot;</span><a name="a13"></a><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,maa,mdim);</div>
+<div class="line">  printf(<span class="stringliteral">&quot;Nombre de maillages = &quot;</span><a name="a2"></a><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot;\n&quot;</span>,nmaa);</div>
 <div class="line"></div>
-<div class="line">  <span class="comment">/* Lecture du nombre d&#39;equivalence */</span></div>
-<div class="line">  <span class="keywordflow">if</span> ((nequ = MEDnEquiv(fid,maa)) &lt; 0) {</div>
-<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre d&#39;equivalence&quot;</span>); </div>
-<div class="line">    <span class="keywordflow">return</span> -1;</div>
-<div class="line">  }</div>
-<div class="line">  printf(<span class="stringliteral">&quot;Nombre d&#39;equivalences : &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,nequ);</div>
-<div class="line"></div>
-<div class="line">  <span class="comment">/* Lecture de toutes les equivalences du maillage */</span></div>
-<div class="line">  <span class="keywordflow">if</span> (nequ &gt; 0)</div>
-<div class="line">    <span class="keywordflow">for</span> (i = 0;i&lt;nequ;i++) {</div>
-<div class="line">      printf(<span class="stringliteral">&quot;Equivalence numero : %d \n&quot;</span>,i+1);</div>
-<div class="line"></div>
-<div class="line">      <span class="comment">/* Lecture des infos sur l&#39;equivalence */</span></div>
-<div class="line">      <span class="keywordflow">if</span> (MEDequivInfo(fid,maa,i+1,equ,des) &lt; 0) {</div>
-<div class="line">        <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture de l&#39;equivalence d&#39;indice&quot;</span>);</div>
-<div class="line">        <a name="a14"></a><a class="code" href="a00589_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(i+1);</div>
+<div class="line">  <span class="keywordflow">for</span> (i=0;i&lt;nmaa;i++)</div>
+<div class="line">    <span class="keywordflow">if</span> (ret == 0) {</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Lecture des infos sur le maillage */</span></div>
+<div class="line">      <span class="keywordflow">if</span> (MEDmaaInfo(fid,i+1,maa,&amp;mdim,&amp;type,desc) &lt; 0) {</div>
+<div class="line">        <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture des infos sur le maillage&quot;</span>);</div>
 <div class="line">        <span class="keywordflow">return</span> -1;</div>
 <div class="line">      }</div>
-<div class="line">      printf(<span class="stringliteral">&quot;Nom de l&#39;equivalence: %s \n&quot;</span>,equ);</div>
-<div class="line">      printf(<span class="stringliteral">&quot;Description de l&#39;equivalence : %s \n&quot;</span>,des);</div>
-<div class="line"></div>
-<div class="line">      <span class="comment">/* Lecture des correspondances sur les differents types d&#39;entites */</span></div>
-<div class="line"></div>
-<div class="line">      <span class="comment">/* Les noeuds */</span></div>
-<div class="line">      <span class="keywordflow">if</span> ((ncor = MEDnCorres(fid,maa,equ,MED_NOEUD,0)) &lt; 0) {</div>
-<div class="line">        <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de correspondance sur les noeuds&quot;</span>);</div>
+<div class="line">      printf(<span class="stringliteral">&quot;maillage &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; de nom [%s] et de dimension : &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,i+1,maa,mdim);</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Combien de mailles polyedres en mode nodal */</span></div>
+<div class="line">      <span class="keywordflow">if</span> ((npoly = MEDnEntMaa(fid,maa,MED_CONN,MED_MAILLE,MED_POLYEDRE,MED_NOD)) &lt; 0) {</div>
+<div class="line">        <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture du nombre de maille MED_POLYEDRE en mode nodal&quot;</span>);</div>
 <div class="line">        <span class="keywordflow">return</span> -1;</div>
 <div class="line">      }</div>
-<div class="line">      printf(<span class="stringliteral">&quot;Il y a &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; correspondances sur les noeuds \n&quot;</span>,ncor);</div>
-<div class="line">      <span class="keywordflow">if</span> (ncor &gt; 0) {</div>
-<div class="line">        cor = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*ncor*2);</div>
-<div class="line">        <span class="keywordflow">if</span> (MEDequivLire(fid,maa,equ,cor,ncor,MED_NOEUD,0) &lt; 0) {</div>
-<div class="line">          <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des correspondances sur les noeuds&quot;</span>);</div>
+<div class="line">      printf(<span class="stringliteral">&quot;Nombre de mailles polyedres : &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,npoly); </div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Quelle taille pour le tableau des connectivites et d&#39;indexation </span></div>
+<div class="line"><span class="comment">         en mode MED_NOD */</span></div>
+<div class="line">      <span class="keywordflow">if</span> (MEDpolyedreInfo(fid,maa,MED_NOD,&amp;nf,&amp;taille) &lt; 0) {</div>
+<div class="line">        <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture des infos sur les polyedres&quot;</span>);</div>
+<div class="line">        <span class="keywordflow">return</span> -1;</div>
+<div class="line">      }</div>
+<div class="line">      printf(<span class="stringliteral">&quot;Taille a allouer pour la connectivite nodale des polyedres : &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,taille);</div>
+<div class="line">      printf(<span class="stringliteral">&quot;Taille a allouer pour le tableau d&#39;indexation des faces : &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,nf); </div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Quelle taille pour le tableau des connectivites et d&#39;indexation </span></div>
+<div class="line"><span class="comment">         en mode MED_DESC */</span></div>
+<div class="line">      <span class="keywordflow">if</span> (MEDpolyedreInfo(fid,maa,MED_DESC,&amp;nf2,&amp;taille2) &lt; 0) {</div>
+<div class="line">        <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des infos sur les polyedres&quot;</span>);</div>
+<div class="line">        <span class="keywordflow">return</span> -1;</div>
+<div class="line">      }</div>
+<div class="line">      printf(<span class="stringliteral">&quot;Taille a allouer pour la connectivite descendante des polyedres : &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,taille2);</div>
+<div class="line">      printf(<span class="stringliteral">&quot;Taille a allouer pour le tableau d&#39;indexation des types de faces : &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,nf2); </div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Allocation memoire : </span></div>
+<div class="line"><span class="comment">       *  - tableau indexp et indexp2 : npoly + 1</span></div>
+<div class="line"><span class="comment">       *  - tableau indexf et indexf2 : nf et nf2</span></div>
+<div class="line"><span class="comment">       *  - tableau des connectivites : consize</span></div>
+<div class="line"><span class="comment">       *  - tableaux numeros et numeros de familles : npoly</span></div>
+<div class="line"><span class="comment">       *  - tableau des noms : MED_TAILLE_PNOM*npoly + 1 </span></div>
+<div class="line"><span class="comment">       */</span></div>
+<div class="line">      indexp   = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*(npoly+1));</div>
+<div class="line">      indexp2  = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*(npoly+1));</div>
+<div class="line">      indexf   = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*nf);</div>
+<div class="line">      indexf2  = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*nf2);</div>
+<div class="line">      conn     = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*taille);</div>
+<div class="line">      conn2    = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*taille2);</div>
+<div class="line">      num      = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*npoly);</div>
+<div class="line">      fam      = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*npoly);</div>
+<div class="line">      nom      = (<span class="keywordtype">char</span> *) malloc(<span class="keyword">sizeof</span>(<span class="keywordtype">char</span>)*MED_TAILLE_PNOM*npoly+1);</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Lecture de la connectivite des mailles polyedres en mode nodal */</span></div>
+<div class="line">      <span class="keywordflow">if</span> (MEDpolyedreConnLire(fid,maa,indexp,npoly+1,indexf,nf,conn,MED_NOD) &lt; 0) {</div>
+<div class="line">        <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture de la connectivite nodale des polyedres&quot;</span>);</div>
+<div class="line">        ret = -1;</div>
+<div class="line">      }</div>
+<div class="line">      printf(<span class="stringliteral">&quot;Lecture de la connectivite des mailles MED_POLYEDRE en mode nodal \n&quot;</span>);</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Lecture de la connectivite des mailles polyedres en mode descendant */</span> </div>
+<div class="line">      <span class="keywordflow">if</span> (ret == 0) {</div>
+<div class="line">        <span class="keywordflow">if</span> (MEDpolyedreConnLire(fid,maa,indexp2,npoly+1,indexf2,nf2,conn2,MED_DESC) &lt; 0) {</div>
+<div class="line">          <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture de la connectivite descendante des polyedres&quot;</span>);</div>
 <div class="line">          ret = -1;</div>
 <div class="line">        }</div>
-<div class="line">        <span class="keywordflow">if</span> (ret == 0)</div>
-<div class="line">          <span class="keywordflow">for</span> (j=0;j&lt;ncor;j++)</div>
-<div class="line">            printf(<span class="stringliteral">&quot;Correspondance %d : &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; et &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,j+1,*(cor+2*j),</div>
-<div class="line">                   *(cor+2*j+1));</div>
-<div class="line">        free(cor);</div>
+<div class="line">        printf(<span class="stringliteral">&quot;Lecture de la connectivite des mailles MED_POLYEDRE en mode descendant \n&quot;</span>);</div>
 <div class="line">      }</div>
-<div class="line">            </div>
-<div class="line">      <span class="comment">/* Les mailles : on ne prend pas en compte les mailles 3D */</span></div>
-<div class="line">      <span class="keywordflow">if</span> (ret == 0)</div>
-<div class="line">        <span class="keywordflow">for</span> (j=0;j&lt;MED_NBR_MAILLE_EQU;j++) {</div>
-<div class="line"></div>
-<div class="line">          <span class="keywordflow">if</span> ((ncor = MEDnCorres(fid,maa,equ,MED_MAILLE,typmai[j])) &lt; 0) {</div>
-<div class="line">            <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de correspondance sur les mailles : &quot;</span>);</div>
-<div class="line">            <a class="code" href="a00589_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(typmai[j]);</div>
-<div class="line">            <span class="keywordflow">return</span> -1;</div>
-<div class="line">          }</div>
-<div class="line">          printf(<span class="stringliteral">&quot;Il y a &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; correspondances sur les mailles %d \n&quot;</span>,ncor,</div>
-<div class="line">                 typmai[j]);</div>
-<div class="line">          <span class="keywordflow">if</span> (ncor &gt; 0) {</div>
-<div class="line">            cor = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*ncor*2);</div>
-<div class="line">            <span class="keywordflow">if</span> (MEDequivLire(fid,maa,equ,cor,ncor,MED_MAILLE,</div>
-<div class="line">                             typmai[j]) &lt; 0) {</div>
-<div class="line">              <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des correspondances sur les mailles : &quot;</span>);</div>
-<div class="line">              <a class="code" href="a00589_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(typmai[j]);</div>
-<div class="line">              ret = -1;</div>
-<div class="line">            }</div>
-<div class="line">            <span class="keywordflow">if</span> (ret == 0)</div>
-<div class="line">              <span class="keywordflow">for</span> (k=0;k&lt;ncor;k++)</div>
-<div class="line">                printf(<span class="stringliteral">&quot;Correspondance %d : &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; et &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,k+1,*(cor+2*k),</div>
-<div class="line">                       *(cor+2*k+1));</div>
-<div class="line">            free(cor);</div>
-<div class="line">          }</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Lecture noms */</span></div>
+<div class="line">      <span class="keywordflow">if</span> (ret == 0) {</div>
+<div class="line">        <span class="keywordflow">if</span> (MEDnomLire(fid,maa,nom,npoly,MED_MAILLE,MED_POLYEDRE) &lt; 0) {</div>
+<div class="line">          <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture des noms des polyedres&quot;</span>);</div>
+<div class="line">          ret = -1;</div>
 <div class="line">        }</div>
-<div class="line"></div>
-<div class="line">      <span class="comment">/* Les faces */</span></div>
-<div class="line">      <span class="keywordflow">if</span> (ret == 0)</div>
-<div class="line">        <span class="keywordflow">for</span> (j=0;j&lt;MED_NBR_GEOMETRIE_FACE+1;j++) {</div>
-<div class="line">          <span class="keywordflow">if</span> ((ncor = MEDnCorres(fid,maa,equ,MED_FACE,typfac[j])) &lt; 0) {</div>
-<div class="line">            <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de correspondance sur les faces : &quot;</span>);</div>
-<div class="line">            <a class="code" href="a00589_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(typfac[j]);</div>
-<div class="line">            <span class="keywordflow">return</span> -1;</div>
-<div class="line">          }</div>
-<div class="line">          printf(<span class="stringliteral">&quot;Il y a %d correspondances sur les faces &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,ncor,</div>
-<div class="line">                 typfac[j]);</div>
-<div class="line">          <span class="keywordflow">if</span> (ncor &gt; 0) {</div>
-<div class="line">            cor = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*ncor*2);</div>
-<div class="line">            <span class="keywordflow">if</span> (MEDequivLire(fid,maa,equ,cor,ncor,MED_FACE,</div>
-<div class="line">                             typfac[j]) &lt; 0) {</div>
-<div class="line">              <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des correspondances sur les faces : &quot;</span>);</div>
-<div class="line">              <a class="code" href="a00589_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(typfac[j]);</div>
-<div class="line">              ret = -1;</div>
-<div class="line">            }</div>
-<div class="line">            <span class="keywordflow">if</span> (ret == 0)  </div>
-<div class="line">              <span class="keywordflow">for</span> (k=0;k&lt;ncor;k++)</div>
-<div class="line">                printf(<span class="stringliteral">&quot;Correspondance %d : &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; et &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,k+1,*(cor+2*k),</div>
-<div class="line">                       *(cor+2*k+1));</div>
-<div class="line">            free(cor);</div>
-<div class="line">          }</div>
+<div class="line">        printf(<span class="stringliteral">&quot;Lecture des noms des mailles MED_POLYEDRE \n&quot;</span>);</div>
+<div class="line">      }</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Lecture des numeros */</span></div>
+<div class="line">      <span class="keywordflow">if</span> (ret == 0) {</div>
+<div class="line">        <span class="keywordflow">if</span> (MEDnumLire(fid,maa,num,npoly,MED_MAILLE,MED_POLYEDRE) &lt; 0) {</div>
+<div class="line">          <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture des numeros des polyedres&quot;</span>);</div>
+<div class="line">          ret = -1;</div>
 <div class="line">        }</div>
-<div class="line"></div>
-<div class="line">      <span class="comment">/*  Les aretes */</span></div>
-<div class="line">      <span class="keywordflow">if</span> (ret == 0)</div>
-<div class="line">        <span class="keywordflow">for</span> (j=0;j&lt;MED_NBR_GEOMETRIE_ARETE;j++) {</div>
-<div class="line">          <span class="keywordflow">if</span> ((ncor = MEDnCorres(fid,maa,equ,MED_ARETE,typare[j])) &lt; 0) {</div>
-<div class="line">            <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de correspondance sur les aretes : &quot;</span>);</div>
-<div class="line">            <a class="code" href="a00589_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(typare[j]);</div>
-<div class="line">            <span class="keywordflow">return</span> -1;</div>
-<div class="line">          }</div>
-<div class="line">          printf(<span class="stringliteral">&quot;Il y a &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; correspondances sur les aretes %d \n&quot;</span>,ncor,</div>
-<div class="line">                 typare[j]);</div>
-<div class="line">          <span class="keywordflow">if</span> (ncor &gt; 0) {</div>
-<div class="line">            cor = (<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00575_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*ncor*2);</div>
-<div class="line">           <span class="keywordflow">if</span> (MEDequivLire(fid,maa,equ,cor,ncor,MED_ARETE,</div>
-<div class="line">                               typare[j]) &lt; 0) {</div>
-<div class="line">             <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des correspondances sur les faces : &quot;</span>);</div>
-<div class="line">             <a class="code" href="a00589_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(typare[j]);</div>
-<div class="line">             ret = -1;</div>
-<div class="line">           }</div>
-<div class="line">           <span class="keywordflow">if</span> (ret == 0)</div>
-<div class="line">             <span class="keywordflow">for</span> (k=0;k&lt;ncor;k++)</div>
-<div class="line">               printf(<span class="stringliteral">&quot;Correspondance %d : &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; et &quot;</span><a class="code" href="a00589_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,k+1,*(cor+2*k),</div>
-<div class="line">                      *(cor+2*k+1));</div>
-<div class="line">           free(cor);</div>
-<div class="line">          }</div>
+<div class="line">        printf(<span class="stringliteral">&quot;Lecture des numeros des mailles MED_POLYEDRE \n&quot;</span>);</div>
+<div class="line">      }</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* Lecture des numeros de familles */</span></div>
+<div class="line">      <span class="keywordflow">if</span> (ret == 0) {</div>
+<div class="line">        <span class="keywordflow">if</span> (MEDfamLire(fid,maa,fam,npoly,MED_MAILLE,MED_POLYEDRE) &lt; 0) {</div>
+<div class="line">          <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture des numeros de famille des polyedres&quot;</span>);</div>
+<div class="line">          ret = -1;</div>
 <div class="line">        }</div>
-<div class="line"></div>
-<div class="line">    }                       </div>
-<div class="line"></div>
+<div class="line">        printf(<span class="stringliteral">&quot;Lecture des numeros de familles des mailles MED_POLYEDRE \n&quot;</span>);</div>
+<div class="line">      }</div>
+<div class="line">      </div>
+<div class="line">      <span class="keywordflow">if</span> (ret == 0) {</div>
+<div class="line">        printf(<span class="stringliteral">&quot;Affichage des resultats \n&quot;</span>);</div>
+<div class="line">        <span class="keywordflow">for</span> (j=0;j&lt;npoly;j++) {</div>
+<div class="line">          printf(<span class="stringliteral">&quot;&gt;&gt; Maille MED_POLYEDRE &quot;</span>IFORMAT<span class="stringliteral">&quot; : \n&quot;</span>,j+1);</div>
+<div class="line">          printf(<span class="stringliteral">&quot;---- Connectivite nodale      ----- : \n&quot;</span>); </div>
+<div class="line">          nfaces  = *(indexp+j+1) - *(indexp+j);</div>
+<div class="line">          <span class="comment">/* ind1 = indice dans &quot;indexf&quot; pour acceder aux numeros des faces */</span></div>
+<div class="line">          ind1 = *(indexp+j) - 1;</div>
+<div class="line">          <span class="keywordflow">for</span> (k=0;k&lt;nfaces;k++) {</div>
+<div class="line">            <span class="comment">/* ind2 = indice dans &quot;conn&quot; pour acceder au premier noeud de la face */</span></div>
+<div class="line">            ind2 = *(indexf+ind1+k) - 1;</div>
+<div class="line">            nnoeuds = *(indexf+ind1+k+1) - *(indexf+ind1+k);</div>
+<div class="line">            printf(<span class="stringliteral">&quot;   - Face %d : [ &quot;</span>, k+1);</div>
+<div class="line">            <span class="keywordflow">for</span> (l=0;l&lt;nnoeuds;l++)</div>
+<div class="line">              printf(<span class="stringliteral">&quot; &quot;</span>IFORMAT<span class="stringliteral">&quot; &quot;</span>,*(conn+ind2+l));</div>
+<div class="line">            printf(<span class="stringliteral">&quot; ] \n&quot;</span>); </div>
+<div class="line">          }</div>
+<div class="line">          printf(<span class="stringliteral">&quot;---- Connectivite descendante ----- : \n&quot;</span>);</div>
+<div class="line">          nfaces  = *(indexp2+j+1) - *(indexp2+j);</div>
+<div class="line">          <span class="comment">/* ind1 = indice dans &quot;conn2&quot; pour acceder aux numeros des faces */</span></div>
+<div class="line">          ind1 = *(indexp2+j) - 1;</div>
+<div class="line">          <span class="keywordflow">for</span> (k=0;k&lt;nfaces;k++) </div>
+<div class="line">            printf(<span class="stringliteral">&quot;   - Face %d de numero : &quot;</span>IFORMAT<span class="stringliteral">&quot; et de type &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>, k+1,*(conn2+ind1+k),*(indexf2+ind1+k));</div>
+<div class="line">          strncpy(tmp,nom+j*MED_TAILLE_PNOM,MED_TAILLE_PNOM);</div>
+<div class="line">          tmp[MED_TAILLE_PNOM] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line">          printf(<span class="stringliteral">&quot;---- Nom                      ----- : %s \n&quot;</span>,tmp);</div>
+<div class="line">          printf(<span class="stringliteral">&quot;---- Numero                   ----- : &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,*(num+j));</div>
+<div class="line">          printf(<span class="stringliteral">&quot;---- Numero de famille        ----- : &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,*(fam+j));</div>
+<div class="line">        }</div>
+<div class="line">      }</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">/* liberation de la memoire */</span></div>
+<div class="line">      free(indexp);</div>
+<div class="line">      free(indexp2);</div>
+<div class="line">      free(indexf);</div>
+<div class="line">      free(indexf2);</div>
+<div class="line">      free(conn);</div>
+<div class="line">      free(conn2);</div>
+<div class="line">      free(num);</div>
+<div class="line">      free(fam);</div>
+<div class="line">      free(nom);</div>
+<div class="line">    }</div>
+<div class="line">  </div>
 <div class="line">  <span class="comment">/* Fermeture du fichier */</span></div>
 <div class="line">  <span class="keywordflow">if</span> (MEDfermer(fid) &lt; 0) {</div>
-<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier &quot;</span>);</div>
+<div class="line">    <a class="code" href="a00589_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a fermeture du fichier&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">return</span> -1;</div>
 <div class="line">  }</div>
-<div class="line"></div>
-<div class="line">  <span class="keywordflow">return</span> ret;</div>
+<div class="line">  printf(<span class="stringliteral">&quot;Fermeture du fichier \n&quot;</span>);</div>
+<div class="line">  </div>
+<div class="line">  <span class="keywordflow">return</span> ret; </div>
 <div class="line">}</div>
-<div class="line"></div>
-<div class="line"></div>
-<div class="line"></div>
-<div class="line"></div>
 </div><!-- fragment --> </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mardi 31 Octobre 2017 17:15:26 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Jeudi 5 Octobre 2017 11:36:46 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.9.1
 </small></address>

@@ -25,6 +25,7 @@
 med_err _MEDgetDatatype(med_internal_type * const datatype, const med_data_type meddatatype, med_connectivity_mode cmode )
 {
   med_err _ret=-1;
+  /*TODO : Remplacer par un tableau global const de pointeur const ! (plus de strcpy) */
   switch(meddatatype)
     {
     case MED_COORDINATE :

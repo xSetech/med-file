@@ -46,7 +46,7 @@ _MEDcheckVersion30(med_idt fid)
 /*   ISCRUTE(libversionMM  ); */
 /*   ISCRUTE(libversionMMR ); */
 
-  if (  (fileversionM != libversionM) || (fileversionMMR > libversionMM+9 ) ) {
+  if (  (fileversionM > libversionM) || (fileversionMMR > libversionMM+9 ) ) {
     fprintf(stderr,"MED%d library is only able to use MED file which version is such that :\n"
 	    "\t %d < version <= %d\n",(int) libversionMMR,(int)libversionM,(int)libversionMM+9);
     goto ERROR;

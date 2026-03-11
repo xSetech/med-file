@@ -29,7 +29,8 @@ C
 C
 C     
       integer cret
-      integer fid
+      integer*8 fid
+
 C
       character (MED_NAME_SIZE) mname
       character (MED_NAME_SIZE) fname

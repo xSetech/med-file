@@ -28,7 +28,8 @@ C
 C
 C
       integer cret
-      integer fid
+      integer*8 fid
+
       character *32 maa
       parameter (maa = "maillage_test19")
       character*200 des

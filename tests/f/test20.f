@@ -27,7 +27,8 @@ C
       include 'med.hf'
 C
 C
-      integer cret, fid, ncha, nmaa, mid, mid2
+      integer*8 fid, mid, mid2
+      integer cret, ncha, nmaa
       integer i, ncomp, type
       character*16  comp(3), unit(3), dtunit
       character*64  nomcha,nommaa
@@ -60,18 +61,18 @@ C     ** Montage du fichier test10-0.med (acces aux champs et maillages)
       endif      
       print *,'On monte les champs du fichier test10-0.med'
 C
-C     ** Lecture du nombre de champ apres montage
+C     ** Lecture du nombre de champs apres montage
       call mfdnfd(fid,ncha,cret)
       print *,cret
       if (cret .ne. 0 ) then
-         print *,'Erreur lecture du nombre de champ'
+         print *,'Erreur lecture du nombre de champs'
          call efexit(-1)
       endif      
       print *,'Nombre de champs dans test20-0.med apres montage : ',ncha
 C
 C     ** Acces a tous les champs de test10.med a travers le point de 
 C     ** montage
-C
+C  
       do 10 i = 1,ncha
 C
 C        ** Lecture du nombre de composante dans le champ

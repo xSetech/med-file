@@ -27,7 +27,8 @@
       include 'med.hf'
 !     
 !           
-      integer cret, ret, fid
+      integer*8 fid
+      integer   cret, ret
 
       integer nse2
       integer,     allocatable, dimension (:) :: se2

@@ -28,7 +28,8 @@ C
 C
 C
       integer cret,ret
-      integer fid
+      integer*8 fid
+
       character*200 des
 
 C  ** verifie que le fichier test1.med est au bon format **

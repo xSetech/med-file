@@ -25,7 +25,8 @@ program UsesCase_MEDfield_2
   include 'med.hf90'
 
   integer cret
-  integer fid
+  integer*8 fid
+
   character(64) :: mname
   ! field name
   character(64) :: finame = 'TEMPERATURE_FIELD'

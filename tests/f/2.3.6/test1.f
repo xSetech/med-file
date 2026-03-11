@@ -28,7 +28,8 @@ C
 C
 C     
       integer cret
-      integer fid
+      integer*8 fid
+
       character*200 des
       parameter (des = "Ceci est un courte description"
      1     // " du fichier test1.med")  

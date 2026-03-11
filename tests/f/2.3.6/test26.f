@@ -27,7 +27,8 @@ C
 	implicit none
 	include 'med.hf'
 C	
-	integer cret,fid,mdim,nmaa,npoly,i,j,k,l
+	integer*8 fid
+	integer cret,mdim,nmaa,npoly,i,j,k,l
 	integer nfaces, nnoeuds
 	integer ind1, ind2
 	character*32 maa

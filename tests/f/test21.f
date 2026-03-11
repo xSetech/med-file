@@ -26,7 +26,8 @@ C
       implicit none
       include 'med.hf'
 C
-      integer cret, fid
+      integer*8 fid
+      integer cret
       character*16 edtuni,dtunit1
       character*64 nom1, nom2
       character*200 desc1, desc2

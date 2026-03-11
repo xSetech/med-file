@@ -30,7 +30,8 @@ program test15
   include 'med.hf'
 !  
 !
-  integer  ret,cret, fid;
+  integer*8  fid
+  integer  ret,cret
   !  ** la dimension du maillage                        **
   integer mdim
   !  ** nom du maillage de longueur maxi MED_TAILLE_NOM **

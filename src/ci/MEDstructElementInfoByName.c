@@ -106,7 +106,7 @@ MEDstructElementInfoByName(const med_idt             fid,
   /*
    * Lecture  de l'attribut MED_NOM_NOM (nom du maillage support)
    */
-  /* TODO : Chercher plutôt ds le maillage support et supprimer les attributs NBM et NBN : .. A évaluer ...*/
+  /* Chercher plutôt ds le maillage support et supprimer les attributs NBM et NBN */
   if ( _MEDattrStringLire(_elemid,MED_NOM_NOM,MED_NAME_SIZE,supportmeshname) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,_path);
     SSCRUTE(MED_NOM_NOM);SSCRUTE(supportmeshname);

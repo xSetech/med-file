@@ -25,7 +25,8 @@ program UsesCase_MEDmesh_7
   include 'med.hf90'
 
   integer cret
-  integer fid
+  integer*8 fid
+
   ! mesh name
   character(MED_NAME_SIZE)  :: mname = "2D unstructured mesh"
   ! mesh description

@@ -28,7 +28,8 @@ program test13
   include 'med.hf'
 !
 !
-  integer      ret,cret,fid
+  integer*8    fid
+  integer      ret,cret
   character*32 maa
   integer      mdim,nequ,ncor
   integer, allocatable, dimension(:) :: cor

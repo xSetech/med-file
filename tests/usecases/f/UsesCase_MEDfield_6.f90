@@ -26,7 +26,8 @@ program UsesCase_MEDfield_6
   include 'med.hf90'
 
   integer cret
-  integer fid
+  integer*8 fid
+
   integer nfield, i, j
   character(64) :: mname
   ! field name

@@ -24,7 +24,8 @@ program UsesCase_MEDmesh_14
   include 'med.hf90'
 
   integer cret
-  integer fid
+  integer*8 fid
+
   
   ! mesh name
   character*64 mname

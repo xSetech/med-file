@@ -1,7 +1,11 @@
-Modifications dans la version 3.3.1 :
+Modifications dans la version 4.0.0alpha2 :
 
-- Correction d'une erreur générée à l'appel de MEDmeshnEntity dans mdump pour les éléments de structures
-- Correction : maj medimport
+- Portage HDF5-1.10 : med-4 est capable de lire les fichier med 3.y.z mais les bibliothèques med-3.y.z ne
+  peuvent pas relire des fichiers med-4
+- Med-4 ne ne peut pas être compilé avec hdf5-1.8
+- Mises à jour des tests Fortran pour utiliser le type integer*8 pour tous les fid (MEDfileOpen).
+  En effet avec hdf5-1.10 les identifiants sont passés en 64 bits.
+- Réintégration des derniers developements 3.3.0rc2
 
 Modifications dans la version 3.3.0 :
 
@@ -391,7 +395,7 @@ Le problème de la routine efmaai pour la lecture du type du maillage est corrigé
 - FT81 : Routines efgaue et efgaul
 Le problème de déclaration des paramètres des types géométriques et du mode de stockage des coordonnées est corrigé.
 
-- FT77 : Affichage des groupes dans mdump 
+- FT77 : Affichage des groupes dans mdump
 Ancien mode d'affichage de la numérotation : 0..(N-1).
 Nouveau mode d'affichage : 1..N
 

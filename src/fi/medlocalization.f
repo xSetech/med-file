@@ -24,8 +24,9 @@ c
       implicit none
       save
       character*(*) lname,giname, isname
-      real*8 ecoo(*), ipcoo(*), wght(*)
-      integer fid,cret,gtype,sdim,swm,nip
+      real*8    ecoo(*), ipcoo(*), wght(*)
+      integer*8 fid
+      integer   cret,gtype,sdim,swm,nip
       integer mlcflow
 c
       cret = mlcflow(fid,lname,len(lname),gtype,sdim,ecoo,swm,nip,
@@ -41,7 +42,8 @@ c     DEC$ ATTRIBUTES DLLEXPORT :: mlcnlc
 c
       implicit none
       save
-      integer fid,n,cret
+      integer*8 fid
+      integer  n,cret
       integer mlcfnlc
 c
       n = mlcfnlc(fid)
@@ -65,9 +67,10 @@ c
       save
 c
       character*(*) lname,giname, isname
-      integer fid, gtype, it, cret, sdim, nip
-      integer nsmc, sgtype
-      integer mlcflci
+      integer*8 fid
+      integer   gtype, it, cret, sdim, nip
+      integer    nsmc, sgtype
+      integer    mlcflci
 c
       cret = mlcflci(fid, it, lname, gtype, sdim, nip,
      &     giname, isname,nsmc,sgtype)
@@ -85,7 +88,8 @@ c
       save
 c
       character*(*) lname,giname, isname
-      integer fid, gtype, cret, sdim, nip
+      integer*8 fid
+      integer   gtype, cret, sdim, nip
       integer nsmc, sgtype
       integer mlcflni
 c
@@ -105,7 +109,8 @@ c
       save
       character*(*) lname
       real*8 ecoo(*), ipcoo(*), wght(*)
-      integer fid,cret,swm
+      integer*8 fid
+      integer   cret,swm
       integer mlcflor
 c
       cret = mlcflor(fid,lname,len(lname),swm,ecoo,ipcoo,wght)
