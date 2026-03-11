@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,10 +15,6 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-
-#ifndef MESGERR
-#define MESGERR 1
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
@@ -248,21 +244,13 @@ void MAJ_236_300_champs(med_idt fid)
 
     /*     ret = MED231champInfoEtRen(fid,i+1,nomcha,&typcha,comp,unit,ncomp); */
     ret = MEDfieldInfo(fid,i+1,nomcha,_meshname,&_local,&typcha,comp,unit,_dtunit,&_ncstp);
-    if ( ret < 0 ) {
-      MESSAGE("Erreur à la demande d'information sur les champs ");
-      exit(1);
-    }
-/*     SSCRUTE(nomcha); */
-/*     SSCRUTE(_meshname); */
-/*     SSCRUTE(_pathf); */
-/*     SSCRUTE(_pathi); */
+    MED_ERR_EXIT_IF(ret,MED_ERR_ACCESS,MED_ERR_FIELD,nomcha);
 
     /* creation du champ destination */
     MAJ_version(fid);
 
     EXIT_IF( H5Gmove(fid, _pathi, _pathtmp  ) < 0,"Switch to ",_pathtmp);
     _datasetexist=H5Lexists( fid, _pathf, H5P_DEFAULT );
-/*     ISCRUTE(_datasetexist); */
     if (_datasetexist ) { EXIT_IF( (H5Gmove(fid, _pathf, _pathi  ) < 0) ,"Switch to ",_pathi); }
 
     MED_ERR_EXIT_IF( MEDfieldCr(fid,nomcha,typcha,ncomp,comp,unit,_dtunit,_meshname ) < 0,
@@ -272,10 +260,8 @@ void MAJ_236_300_champs(med_idt fid)
 
     MAJ_version_num(fid,2,3,6);
 
-
     free(comp);
     free(unit);
-
 
     lret = MAJ_236_300_fieldOnEntity( fid, nomcha, _meshname, typcha, ncomp, MED_NODE,_ncstp, _pathi, _pathf);
     if (lret != 0) {
@@ -303,16 +289,11 @@ void MAJ_236_300_champs(med_idt fid)
     }
 
   }
-/*     SSCRUTE(_pathi); */
-/*     SSCRUTE(_pathf); */
   _datasetexist=H5Lexists( fid, _pathf, H5P_DEFAULT );
-/*   ISCRUTE(_datasetexist); */
 
   if (_datasetexist ) {
-/*     SSCRUTE(_pathi); */
-/*     SSCRUTE(_pathf); */
     EXIT_IF( (H5Ldelete(fid,_pathi, H5P_DEFAULT) < 0) ,"Delete ",_pathi);
-    EXIT_IF( (H5Gmove(fid, _pathf, _pathi  ) < 0) ,"Switch to ",_pathi);
+    EXIT_IF( (H5Gmove(fid, _pathf, _pathi  ) < 0) ,"Switch to ",_pathf);
   }
 
 

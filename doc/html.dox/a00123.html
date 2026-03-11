@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier famf.f</title>
+<title>MED fichier: c/2.3v3.0/test2.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,450 +16,96 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_e009f1b33cba7aaada627040ede2f0ec.html">fi</a>
-  </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier famf.f</h1>
-<p><a href="a00123_source.html">Aller au code source de ce fichier.</a></p>
-<table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00123.html#a111bfcaacbe8190cd1e9af056c7c5847">effamc</a> (fid, maa, fam, num, attid, attval, attdes, natt, gro, ngro, cret)</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00123.html#a1a79dd14d7a9e8da8c97a8d8921c83c2">effame</a> (fid, maa, fam, n, typent, typgeo, cret)</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00123.html#abb31c7068dca11d91058a1d25d113108">effaml</a> (fid, maa, fam, n, typent, typgeo, cret)</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00123.html#a6b9e9b45736d5f31f6a0b6a85e36bed2">effami</a> (fid, maa, ind, fam, num, attid, attval, attdes, natt, gro, ngro, cret)</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00123.html#a3633b68194fabdebe80acbf9ec5bfab3">efnfam</a> (fid, maa, n, cret)</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00123.html#a3c749f37ea4849dd50e266ac86dcd2cb">efngro</a> (fid, maa, ind, n, cret)</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00123.html#a998ad4b5177aacf9696d74a4d016ddc7">efnatt</a> (fid, maa, ind, n, cret)</td></tr>
-</table>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="a111bfcaacbe8190cd1e9af056c7c5847"></a><!-- doxytag: member="famf.f::effamc" ref="a111bfcaacbe8190cd1e9af056c7c5847" args="(fid, maa, fam, num, attid, attval, attdes, natt, gro, ngro, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine effamc </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>maa</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>fam</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>num</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>attid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>attval</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>attdes</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>natt</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *80:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>gro</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>ngro</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+<h1>c/2.3v3.0/test2.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="comment"> *  (at your option) any later version.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="comment"> */</span>
 
-<p>Définition à la ligne <a class="el" href="a00123_source.html#l00018">18</a> du fichier <a class="el" href="a00123_source.html">famf.f</a>.</p>
+<span class="comment">/******************************************************************************</span>
+<span class="comment"> * - Nom du fichier : test2.c</span>
+<span class="comment"> *</span>
+<span class="comment"> * - Description : exemples de creation de maillages MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *****************************************************************************/</span>
 
-</div>
-</div>
-<a class="anchor" id="a1a79dd14d7a9e8da8c97a8d8921c83c2"></a><!-- doxytag: member="famf.f::effame" ref="a1a79dd14d7a9e8da8c97a8d8921c83c2" args="(fid, maa, fam, n, typent, typgeo, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine effame </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>maa</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>fam</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>n</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>typent</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>typgeo</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+<span class="preprocessor">#include &lt;med.h&gt;</span>
+<span class="preprocessor">#define MESGERR 1</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
+<span class="preprocessor">#include &lt;string.h&gt;</span>
 
-<p>Définition à la ligne <a class="el" href="a00123_source.html#l00036">36</a> du fichier <a class="el" href="a00123_source.html">famf.f</a>.</p>
+<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_RDWR</span>
+<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_RDEXT</span>
+<span class="preprocessor"></span><span class="preprocessor">#else</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_CREAT</span>
+<span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<span class="preprocessor"></span>
+<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00750_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
 
-</div>
-</div>
-<a class="anchor" id="a6b9e9b45736d5f31f6a0b6a85e36bed2"></a><!-- doxytag: member="famf.f::effami" ref="a6b9e9b45736d5f31f6a0b6a85e36bed2" args="(fid, maa, ind, fam, num, attid, attval, attdes, natt, gro, ngro, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine effami </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>maa</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>ind</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>fam</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>num</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>attid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>attval</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>attdes</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>natt</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>gro</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>ngro</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+{
+  <a name="a1"></a><a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret=0;
+  <a name="a2"></a><a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid=0;
+  <span class="keywordtype">char</span> des[<a name="a3"></a><a class="code" href="a00321_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
+  <a class="code" href="a00321_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> hdfok=<a name="a4"></a><a class="code" href="a00321_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>, medok=<a class="code" href="a00321_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>;
 
-<p>Définition à la ligne <a class="el" href="a00123_source.html#l00064">64</a> du fichier <a class="el" href="a00123_source.html">famf.f</a>.</p>
 
-</div>
-</div>
-<a class="anchor" id="abb31c7068dca11d91058a1d25d113108"></a><!-- doxytag: member="famf.f::effaml" ref="abb31c7068dca11d91058a1d25d113108" args="(fid, maa, fam, n, typent, typgeo, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine effaml </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>maa</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>fam</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>n</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>typent</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>typgeo</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+  <span class="comment">/* Verification de la conformite du format med du fichier test1.med */</span>
+  ret = <a name="a5"></a><a class="code" href="a01005_gac3e0eb335c4d611cbbeaf7688050f054.html#gac3e0eb335c4d611cbbeaf7688050f054" title="Vérification de la compatibilité d&amp;#39;un fichier avec HDF et MED.">MEDfileCompatibility</a>(<span class="stringliteral">&quot;test1.med&quot;</span>,&amp;hdfok,&amp;medok);
+  <span class="keywordflow">if</span> (!hdfok) {
+    <a name="a6"></a><a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Format HDF non conforme ou fichier inexistant&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  <span class="keywordflow">if</span> (!medok) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Format MED non conforme ou fichier inexistant&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
 
-<p>Définition à la ligne <a class="el" href="a00123_source.html#l00050">50</a> du fichier <a class="el" href="a00123_source.html">famf.f</a>.</p>
+<span class="comment">/*   Ouverture en mode de lecture du fichier &quot;test1.med&quot;  */</span>
+  fid = <a name="a7"></a><a class="code" href="a01005_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;test1.med&quot;</span>,<a name="a8"></a><a class="code" href="a00321_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>);
+  <span class="keywordflow">if</span> (fid &lt; 0) {
+      <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ouverture du fichier test1.med en mode MED_LECTURE&quot;</span>);
+      <span class="keywordflow">return</span> -1;
+  }
 
-</div>
-</div>
-<a class="anchor" id="a998ad4b5177aacf9696d74a4d016ddc7"></a><!-- doxytag: member="famf.f::efnatt" ref="a998ad4b5177aacf9696d74a4d016ddc7" args="(fid, maa, ind, n, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine efnatt </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>maa</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>ind</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>n</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+<span class="comment">/*    Affiche de l&apos;en-tete du fichier  */</span>
+  ret = <a name="a9"></a><a class="code" href="a01005_ga9c728192b1e39a31a7da0005fb4a8a41.html#ga9c728192b1e39a31a7da0005fb4a8a41" title="Lecture d&amp;#39;un descripteur dans un fichier MED.">MEDfileCommentRd</a>(fid, des);
+  <span class="keywordflow">if</span> (ret == 0)
+    printf(<span class="stringliteral">&quot;En-tete du fichier test1.med : %s\n&quot;</span>,des);
+  <span class="keywordflow">else</span> {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture de l&apos;en-tete du fichier test1.med&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
 
-<p>Définition à la ligne <a class="el" href="a00123_source.html#l00121">121</a> du fichier <a class="el" href="a00123_source.html">famf.f</a>.</p>
+<span class="comment">/*   Fermeture du fichier test1.med */</span>
+  ret = <a name="a10"></a><a class="code" href="a01005_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid);
+  <span class="keywordflow">if</span> (ret &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier test1.med&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
 
-</div>
-</div>
-<a class="anchor" id="a3633b68194fabdebe80acbf9ec5bfab3"></a><!-- doxytag: member="famf.f::efnfam" ref="a3633b68194fabdebe80acbf9ec5bfab3" args="(fid, maa, n, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine efnfam </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>maa</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>n</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+  <span class="keywordflow">return</span> ret;
+}
 
-<p>Définition à la ligne <a class="el" href="a00123_source.html#l00081">81</a> du fichier <a class="el" href="a00123_source.html">famf.f</a>.</p>
 
-</div>
-</div>
-<a class="anchor" id="a3c749f37ea4849dd50e266ac86dcd2cb"></a><!-- doxytag: member="famf.f::efngro" ref="a3c749f37ea4849dd50e266ac86dcd2cb" args="(fid, maa, ind, n, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine efngro </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>maa</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>ind</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>n</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
 
-<p>Définition à la ligne <a class="el" href="a00123_source.html#l00101">101</a> du fichier <a class="el" href="a00123_source.html">famf.f</a>.</p>
 
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:31 2011 pour MED fichier par&nbsp;
+</pre></div> </div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -31,39 +31,57 @@
 void
 _MEDfield23nValue236(int dummy, ...)
 {
-  va_list params;
-  va_start(params,dummy);
 
-  const med_idt           fid                        = va_arg(params,const med_idt            );
-  const char * const      fieldname                  = va_arg(params,const char * const       );
-  const med_int           numdt                      = va_arg(params,const med_int            );
-  const med_int           numit                      = va_arg(params,const med_int            );
-  const med_entity_type   entitytype                 = va_arg(params,const med_entity_type    );
-  const med_geometry_type geotype                    = va_arg(params,const med_geometry_type  );
-  const char * const      meshname                   = va_arg(params,const char * const       );
-        char * const      profilename                = va_arg(params,char * const             );
-  const int               profileit                  = va_arg(params,const int                );
-  const med_storage_mode  storagemode                = va_arg(params,const med_storage_mode   );
-        med_int * const   profilesize                = va_arg(params,med_int * const          );
-	char * const      localizationname           = va_arg(params,char * const             );
-	med_int * const   nbofintegrationpoint       = va_arg(params,med_int * const          );
-        med_int *         fret                       = va_arg(params,        med_int *);
 
   med_int               _ret                 =-1;
-  med_int               _nbofprofile         = 0;
+  med_int               _nprofile         = 0;
   med_int               _n                   = 0;
-  med_int               _profilearraysize    = 0,_nbofvaluesperentity=0;
-  med_int               _nbofintegrationpoint= 0;
+  med_int               _profilearraysize    = 0,_nvaluesperentity=0;
+  med_int               _nintegrationpoint= 0;
   med_bool              _anyprofile          = MED_FALSE;
   med_geometrie_element _locgeotype          = 0;
   med_int               _intlocgeotype       = 0;
-  med_int               _nbofvaluesperentityfromloc=0;
+  med_int               _nvaluesperentityfromloc=0;
   int                   _dummy                     =0;
   char     _localizationname  [MED_TAILLE_NOM+1]                 = "";
   char     _tmpprofilename    [MED_NAME_SIZE+1]                  = "", *_profilename=0;
   char     _path              [MED_TAILLE_GAUSS+MED_TAILLE_NOM+1]= MED_GAUSS;
   char     _geotype           [MED_TAILLE_NOM_ENTITE+1]          = "";
   int      _meshit =-1;
+
+
+  MED_VARGS_DECL(const, med_idt           , , fid                        );
+  MED_VARGS_DECL(const, char * , const      , fieldname                  );
+  MED_VARGS_DECL(const, med_int           , , numdt                      );
+  MED_VARGS_DECL(const, med_int           , , numit                      );
+  MED_VARGS_DECL(const, med_entity_type   , , entitytype                 );
+  MED_VARGS_DECL(const, med_geometry_type , , geotype                    );
+  MED_VARGS_DECL(const, char * , const      , meshname                   );
+  MED_VARGS_DECL(, char *, const      , profilename                      );
+  MED_VARGS_DECL(const, int               , , profileit                  );
+  MED_VARGS_DECL(const, med_storage_mode  , , storagemode                );
+  MED_VARGS_DECL(, med_int *, const   , profilesize                      );
+  MED_VARGS_DECL(, char *, const      , localizationname                 );
+  MED_VARGS_DECL(, med_int *, const   , nintegrationpoint             );
+  MED_VARGS_DECL(, med_int *         ,, fret                             );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt           , , fid                        );
+  MED_VARGS_DEF(const, char * , const      , fieldname                  );
+  MED_VARGS_DEF(const, med_int           , , numdt                      );
+  MED_VARGS_DEF(const, med_int           , , numit                      );
+  MED_VARGS_DEF(const, med_entity_type   , , entitytype                 );
+  MED_VARGS_DEF(const, med_geometry_type , , geotype                    );
+  MED_VARGS_DEF(const, char * , const      , meshname                   );
+  MED_VARGS_DEF(, char *, const      , profilename                      );
+  MED_VARGS_DEF(const, int               , , profileit                  );
+  MED_VARGS_DEF(const, med_storage_mode  , , storagemode                );
+  MED_VARGS_DEF(, med_int *, const   , profilesize                      );
+  MED_VARGS_DEF(, char *, const      , localizationname                 );
+  MED_VARGS_DEF(, med_int *, const   , nintegrationpoint             );
+  MED_VARGS_DEF(, med_int *         ,, fret                             );
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -81,9 +99,9 @@ _MEDfield23nValue236(int dummy, ...)
    * Cette appel n'effectue pas l'appel à _MEDfieldComputingStepCheck236
    */
   _MEDfield23nProfile236(_dummy,fid,fieldname,numdt,numit,entitytype,geotype,
-			 _meshit,meshname,_tmpprofilename,_localizationname,&_nbofprofile );
+			 _meshit,meshname,_tmpprofilename,_localizationname,&_nprofile );
 
-  if ( _nbofprofile  < 0 ) {
+  if ( _nprofile  < 0 ) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDfieldnProfile236");
     goto ERROR;
   }
@@ -140,18 +158,18 @@ _MEDfield23nValue236(int dummy, ...)
 	MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_PARAMETER,_localizationname);
 	SSCRUTE(MED_NO_LOCALIZATION);ISCRUTE_int(entitytype);goto ERROR;
     }
-    _nbofvaluesperentityfromloc = geotype % 100;
+    _nvaluesperentityfromloc = geotype % 100;
   } else if (! strcmp(_localizationname,MED_GAUSS_ELNO)) {
     /* Les points de Gauss sont définis sur les noeuds de l'element (mot cle) */
     /* le nombre de points de Gauss est egal au nombre de noeuds de l'element */
-    _nbofvaluesperentityfromloc = geotype % 100;
+    _nvaluesperentityfromloc = geotype % 100;
   } else if ( strlen(_localizationname) ) {
 
     strcat(_path,_localizationname);
 
-    if ( _MEDattributeNumRdByName(fid, _path, MED_NOM_NBR,MED_INTERNAL_INT,(unsigned char *) &_nbofvaluesperentityfromloc) < 0 ) {
+    if ( _MEDattributeNumRdByName(fid, _path, MED_NOM_NBR,MED_INTERNAL_INT,(unsigned char *) &_nvaluesperentityfromloc) < 0 ) {
       MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE, MED_ERR_NAME_MSG );
-      SSCRUTE(MED_NOM_NBR);SSCRUTE(_path); ISCRUTE(_nbofvaluesperentityfromloc);goto ERROR;
+      SSCRUTE(MED_NOM_NBR);SSCRUTE(_path); ISCRUTE(_nvaluesperentityfromloc);goto ERROR;
     }
 
     if ( _MEDattributeNumRdByName(fid, _path, MED_NOM_GEO, MED_INTERNAL_INT,(unsigned char *) &_intlocgeotype) < 0 ) {
@@ -167,7 +185,7 @@ _MEDfield23nValue236(int dummy, ...)
     }
 
   } else {
-    _nbofvaluesperentityfromloc = 1;
+    _nvaluesperentityfromloc = 1;
   }
 
   /* Pour effectuer la vérification suivante (incohérence dans le fichier suite à une 
@@ -175,15 +193,15 @@ _MEDfield23nValue236(int dummy, ...)
      il faudrait lire l'attribut MED_NOM_NGA sur le maillage par défaut du champ*/
   /* Pour celà il faut soit developper une nouvelle routine soit utiliser MEDpasdetempsInfo mais qui
      est itérative*/
-/*   if ( _nbofvaluesperentityfromloc != _nbofvaluesperentity ) { */
+/*   if ( _nvaluesperentityfromloc != _nvaluesperentity ) { */
 /*     MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG); */
-/*     SSCRUTE(_localizationname);SSCRUTE(MED_NOM_GEO);ISCRUTE(_nbofvaluesperentityfromloc); */
-/*     ISCRUTE(_nbofvaluesperentity);goto ERROR; */
+/*     SSCRUTE(_localizationname);SSCRUTE(MED_NOM_GEO);ISCRUTE(_nvaluesperentityfromloc); */
+/*     ISCRUTE(_nvaluesperentity);goto ERROR; */
 /*   } */
 
-  *nbofintegrationpoint = _nbofvaluesperentityfromloc;
+  *nintegrationpoint = _nvaluesperentityfromloc;
 
-  _n/=_nbofvaluesperentityfromloc;
+  _n/=_nvaluesperentityfromloc;
 
   /*Rectification de la valeur 2.3.6 qui prend en compte le nombre de points d'intégration*/
   if (_anyprofile)

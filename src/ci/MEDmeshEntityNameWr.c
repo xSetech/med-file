@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -30,7 +30,7 @@
   \param numit \numit
   \param entitype \entitype
   \param geotype \geotype
-  \param nbofentity \nbofentity
+  \param nentity \nentity
   \param name \name
   \retval med_err \error
   \details \MEDmeshEntityNameWrDetails
@@ -42,7 +42,7 @@ med_err MEDmeshEntityNameWr(const med_idt              fid,
 			    const med_int              numit,
 			    const med_entity_type      entitype,
 			    const med_geometry_type    geotype,
-			    const med_int              nbofentity,
+			    const med_int              nentity,
 			    const  char* const         name)
 {
   med_err _ret = -1;
@@ -63,14 +63,14 @@ med_err MEDmeshEntityNameWr(const med_idt              fid,
 			   MED_NODAL,
 			   MED_UNDEF_PFLMODE,
 			   MED_SAME_PROFILE_INTERNAL,
-			   MED_FULL_INTERLACE,  /*Pas d'utilité ici, car nbofconstituent==1*/
+			   MED_FULL_INTERLACE,  /*Pas d'utilité ici, car nconstituent==1*/
 			   MED_ALL_CONSTITUENT,
 			   NULL,
-			   nbofentity,
+			   nentity,
 			   name);
   /* pour le read */
   /* ce n'est pas satisfaisant, essayer de gérer le problème en couche basse */
-  /*   value[MED_INTERNAL_SNOM*nbofentity]='\0'; */
+  /*   value[MED_INTERNAL_SNOM*nentity]='\0'; */
   return _ret;
 
 /*   Gestion des droits accès. --> dt, solution acceptable */

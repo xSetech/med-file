@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,9 +25,9 @@
 /**\ingroup MEDfilter
    \MEDfilterBrief
    \param fid \fid
-   \param nbofentity \nbofentity \nbofentityMEDfilterCm
-   \param nbofvaluesperentity \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param nbofconstituentpervalue \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nentity \nentity \nentityMEDfilterCm
+   \param nvaluesperentity \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param nconstituentpervalue \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param constituentselect \constituentselect \constituentselectMEDfilterEx
    \param storagemode \storagemode
    \param profilename \profilename
@@ -48,9 +48,9 @@ static  med_int  _withfilterarray (const med_int * const filterarray, int i)  { 
 static  med_int  _withprofilearray(const med_int * const profilearray,int i)  { return (profilearray[i]-1); }
 
 med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
-				    const med_int          nbofentity,
-				    const med_int          nbofvaluesperentity,
-				    const med_int          nbofconstituentpervalue,
+				    const med_int          nentity,
+				    const med_int          nvaluesperentity,
+				    const med_int          nconstituentpervalue,
 				    const med_int          constituentselect,
 				    const med_storage_mode storagemode,
 				    const char * const     profilename,
@@ -61,7 +61,7 @@ med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
   med_idt    _memspace[1]={0},_diskspace[1]={0};
   med_size   _memspacesize[1]={0},_diskspacesize[1]={0};
   med_int    profilearraysize=0;
-  med_int    _profilearraysize=0, *_profilearray=0,(*_profilearrayfunc)(const med_int * const, int)=0;;
+  med_int    _profilearraysize=0, *_profilearray=0,(*_profilearrayfunc)(const med_int * const, int)=0;
   med_int    _filterarraysize=0,(*_filterarrayfunc)(const med_int * const, int)=0;
   med_size   *_fltmem=NULL,*_pfldisk=NULL;
   med_size   _fltmemsize[1],_pfldisksize[1];
@@ -76,8 +76,8 @@ med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
     _dimutil  = 1;
   } else {
     _firstdim = 0;
-    _lastdim  = nbofconstituentpervalue;
-    _dimutil  = nbofconstituentpervalue;
+    _lastdim  = nconstituentpervalue;
+    _dimutil  = nconstituentpervalue;
   }
 
   /* Conditionne les traitements à l'existence d'un profil */
@@ -92,7 +92,7 @@ med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
     _profilearrayfunc = _withprofilearray;
   } else {
     _profilearrayfunc = _identity;
-    _profilearraysize = nbofentity;
+    _profilearraysize = nentity;
   }
 
 
@@ -105,11 +105,11 @@ med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
   }
 
   /*Dimensionement filtre interne et memspace */
-  _fltmemsize[0] = _filterarraysize*nbofvaluesperentity*_dimutil;
+  _fltmemsize[0] = _filterarraysize*nvaluesperentity*_dimutil;
   _fltmem        = (med_size *) malloc (sizeof(med_size)*_fltmemsize[0]);
 
-  _onedimallvaluesmemoffset  = nbofentity*nbofvaluesperentity;
-  _memspacesize[0]           = _onedimallvaluesmemoffset*nbofconstituentpervalue;
+  _onedimallvaluesmemoffset  = nentity*nvaluesperentity;
+  _memspacesize[0]           = _onedimallvaluesmemoffset*nconstituentpervalue;
 
   if ( (_memspace[0] = H5Screate_simple (1,_memspacesize, NULL)) <0) {
     MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_MEMSPACE,MED_ERR_SIZE_MSG);
@@ -122,8 +122,8 @@ med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
   _pfldisksize[0] = _fltmemsize[0];
   _pfldisk        = (med_size *) malloc (sizeof(med_size)*_pfldisksize[0]);
 
-  _onedimallvaluesdiskoffset = _profilearraysize*nbofvaluesperentity;
-  _diskspacesize[0]          = _onedimallvaluesdiskoffset*nbofconstituentpervalue;
+  _onedimallvaluesdiskoffset = _profilearraysize*nvaluesperentity;
+  _diskspacesize[0]          = _onedimallvaluesdiskoffset*nconstituentpervalue;
 
   if ( (_diskspace[0] = H5Screate_simple (1,_diskspacesize, NULL)) <0) {
     MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_DISKSPACE,MED_ERR_SIZE_MSG);
@@ -134,10 +134,10 @@ med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
   _index=0;
   for (_dim=_firstdim; _dim < _lastdim; ++_dim) {
     for (_i=0; _i < _filterarraysize; ++_i) {
-      for (_j=0; _j < nbofvaluesperentity; ++_j) {
+      for (_j=0; _j < nvaluesperentity; ++_j) {
 	_fltmem[_index] = _dim*_onedimallvaluesmemoffset +
-	  _profilearrayfunc(_profilearray,_filterarrayfunc(filterarray,_i))*nbofvaluesperentity+_j  ;
-	_pfldisk[_index] = _dim*_onedimallvaluesdiskoffset + _filterarrayfunc(filterarray,_i)*nbofvaluesperentity+_j;
+	  _profilearrayfunc(_profilearray,_filterarrayfunc(filterarray,_i))*nvaluesperentity+_j  ;
+	_pfldisk[_index] = _dim*_onedimallvaluesdiskoffset + _filterarrayfunc(filterarray,_i)*nvaluesperentity+_j;
 #ifdef _DEBUG_
 	printf("NoGlb :_fltmem[%d]=%llu -- _pfldisk[%d]=%llu \n",_index,_fltmem[_index],_index,_pfldisk[_index]);
 #endif
@@ -165,8 +165,8 @@ med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
   free(_pfldisk);      _pfldisk=NULL;
   free(_profilearray); _profilearray=NULL;
 
-  if ( _MEDsetFilter(1,_memspace, _diskspace, nbofentity,
-		     nbofvaluesperentity, nbofconstituentpervalue,
+  if ( _MEDsetFilter(1,_memspace, _diskspace, nentity,
+		     nvaluesperentity, nconstituentpervalue,
 		     constituentselect, MED_NO_INTERLACE,
 		     filterarraysize,profilearraysize,
 		     storagemode, profilename, filter ) <0) {

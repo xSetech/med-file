@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -34,17 +34,17 @@ int main (int argc, char **argv) {
   med_idt fid;
   med_int nmodels, nsmesh;
   int i,j,k;
-  char elementname[MED_NAME_SIZE+1]="";
-  char supportmeshname[MED_NAME_SIZE+1]="";
-  const char computmeshname[MED_NAME_SIZE+1]="COMPUT_MESH";
+  char       elementname    [MED_NAME_SIZE+1]="";
+  char       supportmeshname[MED_NAME_SIZE+1]="";
+  const char computmeshname [MED_NAME_SIZE+1]="COMPUT_MESH";
   med_geometry_type *geotype;
-  med_entity_type entitype;
-  med_int elementdim;
-  med_int nnode,ncell;
   med_geometry_type geocelltype;
+
+  med_entity_type entitype;
+  med_int elementdim,nnode,ncell;
   med_bool anyprofile=0;
   med_int nconstatt, *nvaratt;
-  char attname[MED_NAME_SIZE+1]="";
+  char attname    [MED_NAME_SIZE+1]="";
   char profilename[MED_NAME_SIZE+1]="";
   med_attribute_type atttype;
   med_int nattcomp;
@@ -54,21 +54,19 @@ int main (int argc, char **argv) {
   med_int size=0;
   med_int meshdim, spacedim;
   char description[MED_COMMENT_SIZE+1]="";
-  char axisname[3*MED_SNAME_SIZE+1]="";
-  char axisunit[3*MED_SNAME_SIZE+1]="";
+  char axisname   [3*MED_SNAME_SIZE+1]="";
+  char axisunit   [3*MED_SNAME_SIZE+1]="";
   med_axis_type axistype;
   med_float *coordinates;
-  med_bool coordinatechangement;
-  med_bool geotransformation;
-  med_int nseg2;
-  med_int *seg2connectivity;
+  med_bool coordinatechangement, geotransformation;
+  med_int nseg2, *seg2connectivity;
   med_int nentities=0;
   med_sorting_type sortingtype;
-  med_mesh_type meshtype;
+  med_mesh_type    meshtype;
   med_int nstep;
-  char dtunit[MED_SNAME_SIZE+1]="";
+  char dtunit  [MED_SNAME_SIZE+1]="";
   char unitname[2*MED_SNAME_SIZE+1]="";
-  char tmp[MED_NAME_SIZE+1]="";
+  char tmp     [MED_NAME_SIZE+1]="";
   int ret=-1;
 
   /* open file */
@@ -77,7 +75,7 @@ int main (int argc, char **argv) {
     MESSAGE("ERROR : file creation ...");
     goto ERROR;
   }
-
+ 
   /* STEP 1 */
 
   /* how many support mesh in the file ? */
@@ -96,7 +94,7 @@ int main (int argc, char **argv) {
     
     /* read how many nodes in the mesh */
     if ((nnode = MEDmeshnEntity(fid, supportmeshname, MED_NO_DT, MED_NO_IT, MED_NODE, MED_NONE,
-				MED_COORDINATE, MED_NO_CMODE,&coordinatechangement,
+				MED_COORDINATE, MED_NO_CMODE, &coordinatechangement,
 				&geotransformation)) < 0) {
       MESSAGE("ERROR : read number of nodes ...");
       goto ERROR;
@@ -119,7 +117,7 @@ int main (int argc, char **argv) {
      *     as cell elements in our support meshes 
      *     a real code working would check ...  */
     if ((nseg2 = MEDmeshnEntity(fid, supportmeshname, MED_NO_DT, MED_NO_IT, MED_CELL,MED_SEG2,
-			      MED_CONNECTIVITY, MED_NODAL, &coordinatechangement,
+				MED_CONNECTIVITY, MED_NODAL, &coordinatechangement,
 				&geotransformation)) < 0) {
       MESSAGE("ERROR : number of MED_SEG2 ...");
       goto ERROR;
@@ -140,9 +138,7 @@ int main (int argc, char **argv) {
     }
 
   }
-
   /* STEP 2 */
-
   /* how many struct element models ? */
   if ((nmodels =  MEDnStructElement(fid)) < 0) {
     MESSAGE("ERROR : read number of struct element models ...");
@@ -186,8 +182,8 @@ int main (int argc, char **argv) {
 	  if ( MEDstructElementConstAttRd(fid, elementname, attname, (unsigned char *)value ) < 0 ) {
 	    MESSAGE("ERROR : const attribute value ...");
 	    free(value);
-	    goto ERROR;	    
-	  } 
+	    goto ERROR;
+	  }
 
 	  free(value);
 
@@ -207,14 +203,6 @@ int main (int argc, char **argv) {
   if (MEDmeshInfoByName(fid, computmeshname, &spacedim, &meshdim, &meshtype, description, 
 			dtunit, &sortingtype, &nstep, &axistype, axisname, unitname) < 0) {
     MESSAGE("ERROR : mesh info ...");
-    goto ERROR;
-  }
-
-  /* read how many nodes in the mesh */
-  if ((nnode = MEDmeshnEntity(fid, computmeshname, MED_NO_DT, MED_NO_IT, MED_NODE, MED_NONE,
-			      MED_COORDINATE, MED_NO_CMODE,&coordinatechangement,
-			      &geotransformation)) < 0) {
-    MESSAGE("ERROR : number of nodes ...");
     goto ERROR;
   }
 
@@ -240,7 +228,7 @@ int main (int argc, char **argv) {
     for (j=0; j<*(nvaratt+i); j++) {
 
       /* read informations about each attribute */
-      if ( MEDstructElementVarAttInfo(fid, elementname, j+1, 
+      if ( MEDstructElementVarAttInfo(fid, elementname, j+1,
 				      attname, &atttype, &nattcomp) < 0) {
 	    MESSAGE("ERROR : var attribute information ...");
 	    goto ERROR;
@@ -248,9 +236,9 @@ int main (int argc, char **argv) {
 
       /* memory allocation */
       if (entitype == MED_NODE)
-	size = nnode*nattcomp*MEDstructElementAttSizeof(atttype);
+	size = nattcomp*nentities*MEDstructElementAttSizeof(atttype);
       else
-	size = ncell*nattcomp*MEDstructElementAttSizeof(atttype);
+	size = nattcomp*nentities*MEDstructElementAttSizeof(atttype);
       if ( atttype == MED_ATT_NAME) ++size;
       value = (unsigned char *) malloc(size);
 
@@ -261,6 +249,8 @@ int main (int argc, char **argv) {
 	free(value);
 	goto ERROR;
       }
+
+      /*TODO : Lire les connectivités des éléments de structures */
 
       free(value);
 

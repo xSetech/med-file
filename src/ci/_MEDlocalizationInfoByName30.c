@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -26,28 +26,42 @@
 void
 _MEDlocalizationInfoByName30(int dummy, ...) {
 
+
+  med_idt           _lzid =  0;
+  med_err           _ret  = -1;
+  char              _path[MED_TAILLE_GAUSS+MED_NAME_SIZE+1]=MED_GAUSS;
+  char              _sectiongeotypename[MED_TAILLE_NOM_ENTITE+1]="";
+  med_int           _intgeotype      = -1,_nsectiongeotype=0, _nsectionmeshcell=0;
+  med_entity_type   _sectionentitype = MED_CELL;
+  med_geometry_type _sectiongeotype  = MED_UNDEF_GEOTYPE;
+  med_data_type     _conorcoo        = MED_CONNECTIVITY;
+  med_bool          _chgt=MED_FALSE,_trsf=MED_FALSE;
+
+
+  MED_VARGS_DECL(const, med_idt                   , , fid                  );
+  MED_VARGS_DECL(const, char        * , const       , localizationname     );
+  MED_VARGS_DECL(, med_geometry_type *, const , geotype                    );
+  MED_VARGS_DECL(, med_int           *, const , spacedimension             );
+  MED_VARGS_DECL(, med_int           *, const , nipoint                 );
+  MED_VARGS_DECL(, char        *, const       , geointerpname              );
+  MED_VARGS_DECL(, char        *, const       , sectionmeshname            );
+  MED_VARGS_DECL(, med_int     *, const       , nsectionmeshcell           );
+  MED_VARGS_DECL(, med_geometry_type *, const , sectiongeotype             );
+  MED_VARGS_DECL(, med_err *                 ,, fret                       );
+
   va_list params;
   va_start(params,dummy);
 
-  const med_idt                   fid                  = va_arg(params,const med_idt                    );
-  const char        * const       localizationname     = va_arg(params,const char        * const        );
-        med_geometry_type * const geotype              = va_arg(params,      med_geometry_type * const  );
-        med_int           * const spacedimension       = va_arg(params,      med_int           * const  );
-        med_int           * const nbofipoint           = va_arg(params,      med_int           * const  );
-	char        * const       geointerpname        = va_arg(params,      char        * const        );
-	char        * const       sectionmeshname      = va_arg(params,      char        * const        );
-        med_int     * const       nsectionmeshcell     = va_arg(params,      med_int     * const        );
-        med_geometry_type * const sectiongeotype       = va_arg(params,      med_geometry_type * const  );
-        med_err *                 fret                 = va_arg(params, med_err *);
-
-  med_idt           _lzid=0;
-  med_err           _ret=-1;
-  char              _path[MED_TAILLE_GAUSS+MED_NAME_SIZE+1]=MED_GAUSS;
-  char              _sectionmeshname   [MED_NAME_SIZE+1]="";
-  char              _sectiongeotypename[MED_TAILLE_NOM_ENTITE+1]="";
-  med_int           _intgeotype     = -1,_nbofsectiongeotype=0, _nsectionmeshcell=0;
-  med_geometry_type _sectiongeotype =MED_UNDEF_GEOTYPE;
-  med_bool          _chgt=MED_FALSE,_trsf=MED_FALSE;
+  MED_VARGS_DEF(const, med_idt                   , , fid                  );
+  MED_VARGS_DEF(const, char        * , const       , localizationname     );
+  MED_VARGS_DEF(, med_geometry_type *, const , geotype                    );
+  MED_VARGS_DEF(, med_int           *, const , spacedimension             );
+  MED_VARGS_DEF(, med_int           *, const , nipoint                 );
+  MED_VARGS_DEF(, char        *, const       , geointerpname              );
+  MED_VARGS_DEF(, char        *, const       , sectionmeshname            );
+  MED_VARGS_DEF(, med_int     *, const       , nsectionmeshcell           );
+  MED_VARGS_DEF(, med_geometry_type *, const , sectiongeotype             );
+  MED_VARGS_DEF(, med_err *                 ,, fret                       );
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -67,9 +81,9 @@ _MEDlocalizationInfoByName30(int dummy, ...) {
   /*
    * Lecture de l'attribut MED_NOM_NBR
    */
-  if (_MEDattrEntierLire(_lzid,MED_NOM_NBR,nbofipoint) < 0) {
+  if (_MEDattrEntierLire(_lzid,MED_NOM_NBR,nipoint) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG);
-    SSCRUTE(_path);SSCRUTE(MED_NOM_NBR);ISCRUTE(*nbofipoint);
+    SSCRUTE(_path);SSCRUTE(MED_NOM_NBR);ISCRUTE(*nipoint);
     goto ERROR;
   }
 
@@ -106,38 +120,21 @@ _MEDlocalizationInfoByName30(int dummy, ...) {
     sectionmeshname[0]='\0';
   }
 
-  if ( strlen(sectionmeshname) && 
+  if ( strlen(sectionmeshname) &&
        ( _intgeotype > MED_STRUCT_GEO_INTERNAL) &&
        ( _intgeotype < MED_STRUCT_GEO_SUP_INTERNAL) ) {
 
-    if ( (_nbofsectiongeotype = MEDmeshnEntity(fid,sectionmeshname,MED_NO_DT,MED_NO_IT,
-					       MED_CELL,MED_ALL_GEOTYPE,MED_CONNECTIVITY,MED_NODAL,
-					       &_chgt,&_trsf) )  < 0) {
-      MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-      ISCRUTE(_nbofsectiongeotype);goto ERROR;
+    if ( _MEDgetSupportMeshNbOfEntities(fid,sectionmeshname,&_sectionentitype,
+					&_sectiongeotype,NULL,&_nsectionmeshcell) < 0) {
+      MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDgetSupportMeshNbOfEntities");
+      SSCRUTE(sectionmeshname);ISCRUTE_int(_sectionentitype);
+      ISCRUTE(_sectiongeotype);ISCRUTE(_nsectionmeshcell);goto ERROR;
     }
-
-    if ( (_nbofsectiongeotype != 1 ) ) {
-      MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_RANGE,""); ISCRUTE(_nbofsectiongeotype); goto ERROR;
-    }
-
-    if ( MEDmeshEntityInfo( fid,sectionmeshname,MED_NO_DT,MED_NO_IT,
-			    MED_CELL, 1, _sectiongeotypename, &_sectiongeotype ) < 0 ) {
-	  MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshEntityInfo");
-	  SSCRUTE(_sectiongeotypename);ISCRUTE_int(_sectiongeotype);goto ERROR;
-    }
-    *sectiongeotype= _sectiongeotype;
-
-    if ( (_nsectionmeshcell = MEDmeshnEntity(fid,_sectionmeshname,MED_NO_DT,MED_NO_IT,
-					   MED_CELL,_sectiongeotype,MED_CONNECTIVITY,MED_NODAL,
-					   &_chgt,&_trsf) )  < 0) {
-      MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-      ISCRUTE(_nsectionmeshcell);goto ERROR;
-    }
-    *nsectionmeshcell= _nsectionmeshcell;
   }
+  *sectiongeotype= _sectiongeotype;
+  *nsectionmeshcell= _nsectionmeshcell;
 
- 
+
   if ( _MEDattrStringLire(_lzid,MED_NOM_INM,MED_NAME_SIZE,geointerpname) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG);
     SSCRUTE(localizationname);SSCRUTE(MED_NOM_INM);SSCRUTE(geointerpname);

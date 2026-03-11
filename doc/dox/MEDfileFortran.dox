@@ -5,6 +5,7 @@
    \param name \filename
    \param access \accessmode
    \param cret \error
+   \see MEDfileOpen
    \details \MEDfileOpenDetails
 */
 
@@ -17,6 +18,7 @@
    \param com \comm
    \param info \info
    \param cret \error
+   \see MEDparfileOpen
    \details \MEDparfileOpenDetails
    \par Remarques
    \fidDes
@@ -28,6 +30,7 @@
    \brief \MEDfileCloseBrief
    \param fid \fid
    \param cret \error
+   \see MEDfileClose
    \details \MEDfileCloseDetails
 */
 
@@ -38,6 +41,7 @@
    \param fid \fid
    \param cmt \comment
    \param cret \error
+   \see MEDfileCommentWr
    \details \MEDfileCommentWrDetails
 */
 
@@ -47,6 +51,7 @@
    \param fid \fid
    \param cmt \comment
    \param cret \error
+   \see MEDfileCommentRd
    \details \MEDfileCommentRdDetails
 */
 
@@ -59,6 +64,7 @@
    \param minor \minor
    \param rel \release
    \param cret \error
+   \see MEDfileNumVersionRd
    \details \MEDfileNumVersionRdDetails
 */
 
@@ -68,6 +74,7 @@
    \param fid \fid
    \param version \medversion
    \param cret \error
+   \see MEDfileStrVersionRd
    \details \MEDfileStrVersionRdDetails
 */
 
@@ -79,6 +86,7 @@
    \param hdfok Indicateur booleen indiquant si le fichier est dans un format HDF compatible.
    \param medok Indicateur booleen indiquant si le fichier un fichier MED compatible.
    \param cret \error
+   \see MEDfileCompatibility
    \details \MEDfileCompatibilityDetails
 */
 
@@ -91,6 +99,7 @@
    \param class \medclass
    \param mid \mountId
    \param cret \error
+   \see MEDfileObjectsMount
    \details \MEDfileObjectsMountDetails
 */
 
@@ -102,6 +111,7 @@
    \param mid \mountId
    \param class \medclass
    \param cret \error
+   \see MEDfileObjectsUnmount
    \details \MEDfileObjectsUnmountDetails
 */
 

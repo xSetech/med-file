@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -31,14 +31,6 @@ void
 _MEDmeshnAxisByName236(int dummy, ...)
 {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt      fid       = va_arg(params, const med_idt ) ;
-  const char * const meshname  = va_arg(params, const char * const );
-  med_int *          fret      = va_arg(params, med_int *);
-
-
   med_err            _ret     = -1;
   med_int            _nmaa    =0;
   med_int            _meshdim =0, _spacedim=0;
@@ -47,10 +39,34 @@ _MEDmeshnAxisByName236(int dummy, ...)
   int                _it       =0;
   char               _desc    [MED_TAILLE_DESC+1]="";
 
+
+  MED_VARGS_DECL(const, med_idt      , , fid       );
+  MED_VARGS_DECL(const, char * , const , meshname  );
+  MED_VARGS_DECL(const, med_bool     , , isasupportmesh );
+  MED_VARGS_DECL(, med_int *          ,, fret      );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt      , , fid       );
+  MED_VARGS_DEF(const, char * , const , meshname  );
+  MED_VARGS_DEF(const, med_bool     , , isasupportmesh );
+  MED_VARGS_DEF(, med_int *          ,, fret      );
+
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
    */
   _MEDmodeErreurVerrouiller();
+
+  /*
+   * En 2.3, on ne traite que les maillages de calcul
+   * Dans le cas d'un maillage support => erreur
+   */
+  if (isasupportmesh) {
+    MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_PARAMETER,MED_ERR_MESH_MSG);
+    ISCRUTE(isasupportmesh);
+    goto ERROR;
+  }
 
   if ( strlen(meshname) > MED_TAILLE_NOM ) {
     MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_RANGE,MED_ERR_MESH_MSG);

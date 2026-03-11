@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@
   \param elementname \modelname
   \param constattname \constattname
   \param constatttype \constatttype
-  \param nbofcomponent \nbofcomponent
+  \param ncomponent \ncomponent
   \param sentitytype \sentitytype
   \param value \value
   \retval med_err \error
@@ -44,7 +44,7 @@ MEDstructElementConstAttWr(const med_idt                  fid,
 			   const char*              const elementname,
 			   const char*              const constattname,
 			   const med_attribute_type       constatttype,
-			   const med_int                  nbofcomponent,
+			   const med_int                  ncomponent,
 			   const med_entity_type          sentitytype,
 			   const void*              const value
 			   )
@@ -55,7 +55,7 @@ MEDstructElementConstAttWr(const med_idt                  fid,
 					  elementname,
 					  constattname,
 					  constatttype,
-					  nbofcomponent,
+					  ncomponent,
 					  sentitytype,
 					  MED_NO_PROFILE,
 					  value

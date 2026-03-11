@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -17,6 +17,7 @@ C
 
       subroutine msmcre(fid , maa , sdim , mdim , des, 
      &                  atype, aname, aunit, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: msmcre
 c
       implicit none
       save
@@ -26,8 +27,8 @@ c
       integer msmfcre
 c
       cret = msmfcre(fid, maa, len(maa), sdim, mdim,
-     &               des, len(des), atype, aname, len(aname),
-     &               aunit, len(aunit))
+     &               des, len(des), atype, aname, 16*sdim,
+     &               aunit, 16*sdim)
 c
       return
       end
@@ -35,6 +36,7 @@ c
 c
 c
       subroutine msmnsm( fid , n , cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: msmnsm
 c
       implicit none
       save
@@ -57,6 +59,7 @@ c
 c
       subroutine msmsni(fid, name, sdim, mdim, desc,
      &                  atype, aname, aunit, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: msmsni
 c
       implicit none
       save
@@ -75,6 +78,7 @@ c
 c
       subroutine msmsmi(fid, it, name, sdim, mdim, desc,
      &                  atype, aname, aunit, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: msmsmi
 c
       implicit none
       save
@@ -88,3 +92,46 @@ c
 c     
       return
       end
+c
+c
+c
+      subroutine msmnax( fid , it, naxis, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: msmnax
+c
+      implicit none
+      save
+c
+      integer fid,it,naxis,cret
+      integer msmfnax
+c
+      naxis =  msmfnax(fid,it)
+c     
+      if (naxis.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+      return
+      end
+c
+c
+c
+      subroutine  msmnan( fid , name, naxis, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: msmnan
+c
+      implicit none
+      save
+c
+      integer fid,naxis,cret
+      character *(*) name
+      integer msmfnan
+c
+      naxis = msmfnan(fid,name,len(name))
+c     
+      if (naxis.lt.0) then
+         cret = -1
+      else
+         cret = 0
+      endif
+      return
+      end     

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,21 +25,6 @@
 
 void _MEDsubdomainCorrespondenceRd30(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt            fid            = va_arg(params,const med_idt           );
-  const char * const       localmeshname  = va_arg(params,const char * const      );
-  const char * const       jointname      = va_arg(params,const char * const      );
-  const med_int            numdt          = va_arg(params,const med_int           );
-  const med_int            numit          = va_arg(params,const med_int           );
-  const med_entity_type    localentitype  = va_arg(params,const med_entity_type   );
-  const med_geometry_type  localgeotype   = va_arg(params,const med_geometry_type );
-  const med_entity_type    remoteentitype = va_arg(params,const med_entity_type   );
-  const med_geometry_type  remotegeotype  = va_arg(params,const med_geometry_type );
-  med_int * const          correspondence = va_arg(params,med_int * const         );
-  med_err *                fret           = va_arg(params,med_err *);
-
 
   med_idt            _root=0,_eqid=0,_meshid=0,_cstpid=0,_datagroup2=0;
   med_idt            _dataset=0;
@@ -55,6 +40,32 @@ void _MEDsubdomainCorrespondenceRd30(int dummy, ...) {
   med_geometry_type  _remotegeotype =MED_NONE;
   med_int            _nentity=0;
 
+  MED_VARGS_DECL(const, med_idt            , , fid            );
+  MED_VARGS_DECL(const, char * , const       , localmeshname  );
+  MED_VARGS_DECL(const, char * , const       , jointname      );
+  MED_VARGS_DECL(const, med_int            , , numdt          );
+  MED_VARGS_DECL(const, med_int            , , numit          );
+  MED_VARGS_DECL(const, med_entity_type    , , localentitype  );
+  MED_VARGS_DECL(const, med_geometry_type  , , localgeotype   );
+  MED_VARGS_DECL(const, med_entity_type    , , remoteentitype );
+  MED_VARGS_DECL(const, med_geometry_type  , , remotegeotype  );
+  MED_VARGS_DECL(, med_int *, const          , correspondence );
+  MED_VARGS_DECL(, med_err *                ,, fret           );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt            , , fid            );
+  MED_VARGS_DEF(const, char * , const       , localmeshname  );
+  MED_VARGS_DEF(const, char * , const       , jointname      );
+  MED_VARGS_DEF(const, med_int            , , numdt          );
+  MED_VARGS_DEF(const, med_int            , , numit          );
+  MED_VARGS_DEF(const, med_entity_type    , , localentitype  );
+  MED_VARGS_DEF(const, med_geometry_type  , , localgeotype   );
+  MED_VARGS_DEF(const, med_entity_type    , , remoteentitype );
+  MED_VARGS_DEF(const, med_geometry_type  , , remotegeotype  );
+  MED_VARGS_DEF(, med_int *, const          , correspondence );
+  MED_VARGS_DEF(, med_err *                ,, fret           );
   if ( localentitype == MED_NODE_ELEMENT ) _localgeotype=MED_NODE ;
 
   if ( localentitype  != MED_NODE ) _localgeotype=localgeotype ;
@@ -116,7 +127,7 @@ void _MEDsubdomainCorrespondenceRd30(int dummy, ...) {
     ISCRUTE_int(localentitype);SSCRUTE(jointname);goto ERROR;
   }
   if ( localentitype != MED_NODE ) {
-    if ( _MEDgetGeometryTypeName(_localgeotypename,localgeotype) < 0) {
+    if ( _MEDgetInternalGeometryTypeName(_localgeotypename,localgeotype) < 0) {
       MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
       ISCRUTE_int(localgeotype);SSCRUTE(jointname);goto ERROR;
     }
@@ -131,7 +142,7 @@ void _MEDsubdomainCorrespondenceRd30(int dummy, ...) {
     ISCRUTE_int(remoteentitype);SSCRUTE(jointname);goto ERROR;
   }
   if ( remoteentitype != MED_NODE ) {
-    if ( _MEDgetGeometryTypeName(_remotegeotypename,remotegeotype) < 0) {
+    if ( _MEDgetInternalGeometryTypeName(_remotegeotypename,remotegeotype) < 0) {
       MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
       ISCRUTE_int(remotegeotype);SSCRUTE(jointname);goto ERROR;
     }

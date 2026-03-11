@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,7 +39,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLCFLOW(med_idt *fid, char *lname, unsigned int bidon1, med_int *lnamelen,
+MLCFLOW(med_idt *fid, char *lname, unsigned int bidon1, med_int *lnamelen,
 		  med_int *gtype, med_int *sdim, med_float *ecoo,
 		  med_int *swm, med_int *nip, med_float *icoo,
 		  med_float *wght, char * giname, unsigned int bidon2, med_int *ginamelen,
@@ -88,7 +88,7 @@ nmlcflow(med_idt *fid, char *lname,med_int *lnamelen,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MLCFNLC(med_int *fid)
+MLCFNLC(med_int *fid)
 #else
 med_int 
 nmlcfnlc(med_int *fid)
@@ -105,7 +105,7 @@ nmlcfnlc(med_int *fid)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MLCFLCI(med_int *fid, med_int *it, char*lname, unsigned int bidon1, 
+MLCFLCI(med_int *fid, med_int *it, char*lname, unsigned int bidon1, 
 		  med_int *gtype, med_int *sdim, med_int nip, 
 		  char * giname, unsigned int bidon2,
 		  char * isname, unsigned int bidon3,
@@ -147,7 +147,7 @@ nmlcflci(med_int *fid, med_int *it, char *lname, med_int *gtype, med_int *sdim,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLCFLNI(med_int *fid, char*lname, unsigned int bidon1, med_int *lnamelen,
+MLCFLNI(med_int *fid, char*lname, unsigned int bidon1, med_int *lnamelen,
 		  med_int *gtype, med_int *sdim, med_int nip,
 		  char * giname, unsigned int bidon2,
 		  char * isname, unsigned int bidon3,
@@ -176,7 +176,7 @@ nmlcflni(med_int *fid, char *lname,  med_int *lnamelen, med_int *gtype, med_int 
 					     (med_int *) nip,
 					     _fs2,
 					     _fs3,
-					     (med_int *) nsmc,
+					     (med_int *) nsmc,	
 					     &_sgtype);
 
   _MEDcstringFree(_fn1);
@@ -193,7 +193,7 @@ nmlcflni(med_int *fid, char *lname,  med_int *lnamelen, med_int *gtype, med_int 
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLCFLOR(med_idt *fid, char *lname, unsigned int bidon1, med_int *lnamelen,
+MLCFLOR(med_idt *fid, char *lname, unsigned int bidon1, med_int *lnamelen,
 		  med_int *swm, med_float *ecoo, med_float *icoo, med_float *wght)
 #else
 med_int

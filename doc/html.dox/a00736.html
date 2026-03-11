@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier Test_MEDinterpBaseFunctionWr.c</title>
+<title>MED fichier: Référence du fichier resf_i.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,92 +16,34 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_ba46011aeafd781e3c350f50ac4ad407.html">tests</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_154b2e72a744367dcc25b5fbe06f8029.html">unittests</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_1a5702e19d14c25f91136afc95828210.html">c</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_d04aad517dcb1cbd602928ad588b1292.html">MEDinterp</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_e009f1b33cba7aaada627040ede2f0ec.html">fi</a>
   </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier Test_MEDinterpBaseFunctionWr.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00202_source.html">med_utils.h</a>&gt;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de Test_MEDinterpBaseFunctionWr.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a01451.jpg" border="0" usemap="#Test__MEDinterpBaseFunctionWr_8c_map" alt=""/></div>
-<map name="Test__MEDinterpBaseFunctionWr_8c_map" id="Test__MEDinterpBaseFunctionWr_8c">
-<area shape="rect" href="a00174.html" title="med.h" alt="" coords="107,80,165,107" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="248,80,339,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="88,155,184,181" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="184,229,299,256" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="296,155,397,181" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="421,155,504,181" /></map>
-</div>
-
+<h1>Référence du fichier resf_i.f</h1>
 <p><a href="a00736_source.html">Aller au code source de ce fichier.</a></p>
 <table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Macros</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&nbsp;&nbsp;&nbsp;1</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>&nbsp;&nbsp;&nbsp;MED_ACC_CREAT</td></tr>
 <tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a34ff0c1e1dd902feb6c9941ce8673d49.html#a34ff0c1e1dd902feb6c9941ce8673d49">efchac</a> (fid, cha, type, comp, unit, ncomp, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a> (fid, maa, cha, val, interlace, n, locname, numco, profil, pflmod, typent, typgeo, numdt, dtunit, dt, numo, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a3b97e7b9eff9c548b4a537843113f911.html#a3b97e7b9eff9c548b4a537843113f911">efchie</a> (fid, maa, cha, val, interlace, n, locname, numco, profil, pflmod, typent, typgeo, numdt, dtunit, dt, numo, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_aab215170c1156c010b88c013c5301e16.html#aab215170c1156c010b88c013c5301e16">efchal</a> (fid, maa, cha, val, interlace, numco, locname, profil, pflmod, typent, typgeo, numdt, numo, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_af9a215343f133c0e5cb2d7d56a0ecc62.html#af9a215343f133c0e5cb2d7d56a0ecc62">efchil</a> (fid, maa, cha, val, interlace, numco, locname, profil, pflmod, typent, typgeo, numdt, numo, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a9d9489dcc1ef5b06c28d5afdc95f9fa4.html#a9d9489dcc1ef5b06c28d5afdc95f9fa4">efchai</a> (fid, ind, cha, type, comp, unit, ncomp, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a20f9117ffed12c0001e92cfb6b98b0c0.html#a20f9117ffed12c0001e92cfb6b98b0c0">efncha</a> (fid, ind, n, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_adca2845661410911e7e854ff00b14770.html#adca2845661410911e7e854ff00b14770">efnval</a> (fid, cha, typent, typgeo, numdt, numo, maa, pflmod, n, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_ab70c4416b13bb6155379c69d778ca80b.html#ab70c4416b13bb6155379c69d778ca80b">efnpdt</a> (fid, cha, type, geo, n, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a8645600fee00965f9e70db1d100f420c.html#a8645600fee00965f9e70db1d100f420c">efpdti</a> (fid, cha, typent, typgeo, ind, ngauss, numdt, numo, dtunit, dt, maa, local, nmaa, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a22bbf659f7b40060093c7c682c9c56b2.html#a22bbf659f7b40060093c7c682c9c56b2">efnref</a> (fid, cha, typent, typgeo, numdt, numo, n, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a9033f52e09f96647179f08a5c4997bf5.html#a9033f52e09f96647179f08a5c4997bf5">efrefi</a> (fid, cha, typent, typgeo, indice, numdt, numo, maa, local, ngauss, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_ad6b6aaf4603cac91d4a564f992afeaa9.html#ad6b6aaf4603cac91d4a564f992afeaa9">efliee</a> (fid, lienval, maa, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_a7c8f84ba4c4cf9dfa810a9e524f4511d.html#a7c8f84ba4c4cf9dfa810a9e524f4511d">efnlie</a> (fid, n, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_aa8842349c284250c8602f790514702ae.html#aa8842349c284250c8602f790514702ae">efliei</a> (fid, indice, maa, n, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_ae8cc4ad9dd20e5a204d63bd837763c7d.html#ae8cc4ad9dd20e5a204d63bd837763c7d">efnvli</a> (fid, maa, n, cret)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00736_aa19145cee62565a4f66b53d1dc3df1c9.html#aa19145cee62565a4f66b53d1dc3df1c9">efliel</a> (fid, lienval, n, maa, cret)</td></tr>
 </table>
-<hr/><h2>Documentation des macros</h2>
-<a class="anchor" id="a8e315da8f14d473c025c8a1f6af2f979"></a><!-- doxytag: member="Test_MEDinterpBaseFunctionWr.c::MESGERR" ref="a8e315da8f14d473c025c8a1f6af2f979" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define MESGERR&nbsp;&nbsp;&nbsp;1</td>
-        </tr>
-      </table>
 </div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00736_source.html#l00019">19</a> du fichier <a class="el" href="a00736_source.html">Test_MEDinterpBaseFunctionWr.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="a29a43500a889d39744e184ece0d749be"></a><!-- doxytag: member="Test_MEDinterpBaseFunctionWr.c::MODE_ACCES" ref="a29a43500a889d39744e184ece0d749be" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define MODE_ACCES&nbsp;&nbsp;&nbsp;MED_ACC_CREAT</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00736_source.html#l00028">28</a> du fichier <a class="el" href="a00736_source.html">Test_MEDinterpBaseFunctionWr.c</a>.</p>
-
-</div>
-</div>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="a3c04138a5bfe5d72780bb7e82a18e627"></a><!-- doxytag: member="Test_MEDinterpBaseFunctionWr.c::main" ref="a3c04138a5bfe5d72780bb7e82a18e627" args="(int argc, char **argv)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int main </td>
-          <td>(</td>
-          <td class="paramtype">int&nbsp;</td>
-          <td class="paramname"> <em>argc</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char **&nbsp;</td>
-          <td class="paramname"> <em>argv</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00736_source.html#l00031">31</a> du fichier <a class="el" href="a00736_source.html">Test_MEDinterpBaseFunctionWr.c</a>.</p>
-
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:03 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:43 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

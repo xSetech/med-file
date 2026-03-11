@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,7 +27,7 @@
   \param fid             \fid
   \param interpname      \interpname
   \param basisfuncit     \basisfuncit
-  \retval \nbofcoef
+  \retval \ncoef
   \return \error
   \details \MEDinterpBaseFunctionCoefSizeDetails
   \see MEDinterpBaseFunctionRd
@@ -43,7 +43,7 @@ MEDinterpBaseFunctionCoefSize( const med_idt          fid,
   med_int           _ret=-1;
   char              _path[MED_TAILLE_INTERP+MED_NAME_SIZE+1]=MED_INTERP;
   char              _basisfuncname[MED_MAX_PARA+1]="";
-  med_int           _nbofcoef=0;
+  med_int           _ncoef=0;
   /*
    * On inhibe le gestionnaire d'erreur
    */
@@ -77,13 +77,13 @@ MEDinterpBaseFunctionCoefSize( const med_idt          fid,
   /*
    * Lecture de l'attribut MED_NOM_MCF
    */
-  if ( _MEDattrEntierLire(_bid,MED_NOM_MCF,&_nbofcoef) < 0 ) {
+  if ( _MEDattrEntierLire(_bid,MED_NOM_MCF,&_ncoef) < 0 ) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,_path);SSCRUTE(_basisfuncname);
-    SSCRUTE(MED_NOM_MCF);ISCRUTE(_nbofcoef);
+    SSCRUTE(MED_NOM_MCF);ISCRUTE(_ncoef);
     goto ERROR;
   }
 
-  _ret=_nbofcoef;
+  _ret=_ncoef;
 
  ERROR:
 

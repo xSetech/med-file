@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -48,7 +48,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MEQFCRE(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+MEQFCRE(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                   char *eq, unsigned int bidon2, med_int *lon2, char *desc,                        
 		  unsigned int bidon3, med_int *lon3)
 #else
@@ -81,7 +81,7 @@ med_int
 
 #ifdef PPRO_NT
 med_int
-__stdcall MEQFCOW(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+MEQFCOW(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
 		  char *eq, unsigned int bidon2, med_int *lon2, 
 		  med_int *numdt, med_int *numit,med_int *typ_ent,med_int *typ_geo,
 		  med_int *n, med_int *corr)
@@ -125,7 +125,7 @@ nmeqfcow(med_int *fid, char *maa, med_int *lon1,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MEQFNEQ(med_int *fid, char *maa, unsigned int bidon, med_int *lon1)
+MEQFNEQ(med_int *fid, char *maa, unsigned int bidon, med_int *lon1)
 #else
 med_int
 nmeqfneq(med_int *fid, char *maa,med_int *lon1)
@@ -152,7 +152,7 @@ nmeqfneq(med_int *fid, char *maa,med_int *lon1)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MEQFEQI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+MEQFEQI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                   med_int *ind, char *eq, unsigned int bidon2, 
 		  char *des,unsigned int bidon3, med_int *nstep, med_int *ncstcor)
 #else
@@ -190,7 +190,7 @@ nmeqfeqi(med_int *fid, char *maa,med_int *lon1,med_int *ind, char *eq,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MEQFCSZ(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+MEQFCSZ(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                   char *eq, unsigned int bidon2, med_int *lon2, 
 		  med_int *numdt, med_int *numit,
 	          med_int *typ_ent, med_int *typ_geo)
@@ -237,7 +237,7 @@ nmeqfcsz(med_int *fid, char *maa, med_int *lon1,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MEQFSZI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+MEQFSZI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                   char *eq, unsigned int bidon2, med_int *lon2, 
 		  med_int *numdt, med_int *numit, med_int *it,
 	          med_int *typ_ent, med_int *typ_geo, med_int *n)
@@ -283,7 +283,7 @@ nmeqfszi(med_int *fid, char *maa, med_int *lon1,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MEQFCOR(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+MEQFCOR(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
 		  char *eq, unsigned int bidon2, med_int *lon2, 
 		  med_int *numdt, med_int *numit,med_int *typ_ent,med_int *typ_geo,
 		  med_int *corr)
@@ -325,9 +325,9 @@ nmeqfcor(med_int *fid, char *maa, med_int *lon1,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MEQFCSI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
-                  med_int *ind, char *eq, unsigned int bidon2, med_int *lon2 
-		  med_int *csit, med_int *numdt, med_int *numit, med_int *ncor)
+MEQFCSI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+        med_int *ind, char *eq, unsigned int bidon2, med_int *lon2,
+		med_int *csit, med_int *numdt, med_int *numit, med_int *ncor)
 #else
 med_int 
 nmeqfcsi(med_int *fid, char *maa, med_int *lon1,

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,7 +39,7 @@ extern void f77ApiIsSet(void * obj);
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFOUVR (char *nom, unsigned int bidon, med_int * acces, 
+ EDFOUVR (char *nom, unsigned int bidon, med_int * acces, 
                    med_int *lon)
 #else
 med_int
@@ -69,7 +69,7 @@ nedfouvr (char *nom,med_int * acces,med_int *lon)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFFERM(med_int * fid)
+ EDFFERM(med_int * fid)
 #else
 med_int
 nedfferm(med_int * fid)
@@ -83,7 +83,7 @@ nedfferm(med_int * fid)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFLFDE(med_int *fid)
+ EDFLFDE(med_int *fid)
 #else
 med_int
 nedflfde (med_int *fid)
@@ -98,7 +98,7 @@ nedflfde (med_int *fid)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFFIEN(med_int *fid,med_int *quoi,char *str, unsigned int bidon1)
+ EDFFIEN(med_int *fid,med_int *quoi,char *str, unsigned int bidon1)
 #else
 med_int
 nedffien (med_int *fid,med_int *quoi,char *str)
@@ -124,7 +124,7 @@ nedffien (med_int *fid,med_int *quoi,char *str)
 
 #ifdef PPRO_NT
 int
-__stdcall EDFFIDE(med_int *fid,char *des, unsigned int bidon1,med_int *lon1)
+ EDFFIDE(med_int *fid,char *des, unsigned int bidon1,med_int *lon1)
 #else
 med_int
 nedffide(med_int *fid,char *des,med_int *lon1)
@@ -145,7 +145,7 @@ nedffide(med_int *fid,char *des,med_int *lon1)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFFOCO (char *nom, unsigned int bidon, med_int *lon)
+ EDFFOCO (char *nom, unsigned int bidon, med_int *lon)
 #else
 med_int
 nedffoco (char *nom,med_int *lon)
@@ -167,7 +167,7 @@ nedffoco (char *nom,med_int *lon)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFVECO (char *nom, unsigned int bidon, med_int *lon)
+ EDFVECO (char *nom, unsigned int bidon, med_int *lon)
 #else
 med_int
 nedfveco (char *nom,med_int *lon)
@@ -189,7 +189,7 @@ nedfveco (char *nom,med_int *lon)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFVELI (med_int *fid, med_int *maj, med_int *min, med_int *rel)
+ EDFVELI (med_int *fid, med_int *maj, med_int *min, med_int *rel)
 #else
 med_int
 nedfveli (med_int *fid, med_int *maj, med_int *min, med_int *rel)
@@ -204,7 +204,7 @@ nedfveli (med_int *fid, med_int *maj, med_int *min, med_int *rel)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFVEDO (med_int *maj, med_int *min, med_int *rel)
+ EDFVEDO (med_int *maj, med_int *min, med_int *rel)
 #else
 med_int
 nedfvedo (med_int *maj, med_int *min, med_int *rel)
@@ -221,7 +221,7 @@ nedfvedo (med_int *maj, med_int *min, med_int *rel)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFMONT (med_int *fid, char *acces, unsigned int bidon, med_int *lon, med_int *type)
+ EDFMONT (med_int *fid, char *acces, unsigned int bidon, med_int *lon, med_int *type)
 #else
 med_int
 nedfmont (med_int *fid, char *acces, med_int *lon, med_int *type)
@@ -244,7 +244,7 @@ nedfmont (med_int *fid, char *acces, med_int *lon, med_int *type)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFDEMO (med_int *fid, med_int *mid, med_int *type)
+ EDFDEMO (med_int *fid, med_int *mid, med_int *type)
 #else
 med_int
 nedfdemo (med_int *fid, med_int *mid, med_int *type)

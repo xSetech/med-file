@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,13 +39,13 @@ int main (int argc, char **argv)
   char              _interpname[MED_NAME_SIZE+1]="";
   med_geometry_type _geotype                    =MED_NONE;
   med_bool          _cellnodes                  =MED_FALSE;
-  med_int           _nbofbasisfunc              =0;
-  med_int           _nbofvariable               =0;
+  med_int           _nbasisfunc              =0;
+  med_int           _nvariable               =0;
   med_int           _maxdegree                  =0;
   med_int           _nmaxcoefficient            =0;
   int               _basisfuncit                =0;
   int               _powerit                    =0;
-  med_int           _nbofcoefficient            =0;
+  med_int           _ncoefficient            =0;
   med_int*          _power                      =NULL;
   med_float*        _coefficient                =NULL;
   int               _coefficientit              =0;
@@ -69,8 +69,8 @@ int main (int argc, char **argv)
 			       _interpname,
 			       &_geotype,
 			       &_cellnodes,
-			       &_nbofbasisfunc,
-			       &_nbofvariable,
+			       &_nbasisfunc,
+			       &_nvariable,
 			       &_maxdegree,
 			       &_nmaxcoefficient
 			       ) <0) ) {
@@ -82,41 +82,41 @@ int main (int argc, char **argv)
 	    _interpit,_interpname, _geotype);
 
     if ( _cellnodes )
-      if ( _nbofbasisfunc == (_geotype % 100) )
+      if ( _nbasisfunc == (_geotype % 100) )
 	fprintf(stdout,"\t Les noeuds de construction sont les noeuds de la maille de référence.\n");
       else {
 	MESSAGE("Erreur : le nombre de noeuds de construction "\
 		"est différent du nombre de noeuds de la maille de référence.\n");
-	ISCRUTE(_nbofbasisfunc); ISCRUTE(_geotype % 100);
+	ISCRUTE(_nbasisfunc); ISCRUTE(_geotype % 100);
       }
 
-    if ( _nbofvariable != (_geotype / 100) ) {
+    if ( _nvariable != (_geotype / 100) ) {
 	MESSAGE("Erreur : le nombre de variables  "\
 		"est différent de la dimension de l'espace de la maille de référence.\n");
-	ISCRUTE(_nbofvariable); ISCRUTE (_geotype / 100);
+	ISCRUTE(_nvariable); ISCRUTE (_geotype / 100);
     } else
-      fprintf(stdout,"\t Il y a  %d fonctions de base avec %d variables\n ",_nbofbasisfunc,_nbofvariable);
+      fprintf(stdout,"\t Il y a  %d fonctions de base avec %d variables\n ",_nbasisfunc,_nvariable);
     fprintf(stdout,"\t Le degré maximum des fonctions de base est %d et possèdent au maximum %d coefficients\n"
 	    ,_maxdegree,_nmaxcoefficient);
 
 
 
-    for ( _basisfuncit=1; _basisfuncit<= _nbofbasisfunc; ++_basisfuncit) {
+    for ( _basisfuncit=1; _basisfuncit<= _nbasisfunc; ++_basisfuncit) {
 
-      if ( (_nbofcoefficient = MEDinterpBaseFunctionCoefSize( _fid,
+      if ( (_ncoefficient = MEDinterpBaseFunctionCoefSize( _fid,
 							       _interpname,
 							       _basisfuncit) ) <0 ) {
 	MESSAGE("Erreur à la lecture du nombre de coefficients de la fonction de base n°");ISCRUTE(_basisfuncit);
 	goto ERROR;
       }
 
-      _coefficient = (med_float*) calloc(sizeof(med_float),_nbofcoefficient);
-      _power       = (med_int*)   calloc(sizeof(med_int),_nbofvariable*_nbofcoefficient);
+      _coefficient = (med_float*) calloc(sizeof(med_float),_ncoefficient);
+      _power       = (med_int*)   calloc(sizeof(med_int),_nvariable*_ncoefficient);
 
       if ( (_ret = MEDinterpBaseFunctionRd( _fid,
 					    _interpname,
 					    _basisfuncit,
-					    &_nbofcoefficient,
+					    &_ncoefficient,
 					    _power,
 					    _coefficient
 					    ) <0) ) {
@@ -124,11 +124,11 @@ int main (int argc, char **argv)
 	free(_coefficient);free(_power);goto ERROR;
       } else {
 	fprintf(stdout,"\n\t Tableau de coefficients de la fonctions de base n° %d :\n\t",_basisfuncit);
-	for ( _coefficientit=1; _coefficientit<= _nbofcoefficient; ++_coefficientit)
+	for ( _coefficientit=1; _coefficientit<= _ncoefficient; ++_coefficientit)
 	  fprintf(stdout," %4f ",_coefficient[_coefficientit]);
 
 	fprintf(stdout,"\n\t Tableau de puissances de la fonctions de base n° %d :\n\t",_basisfuncit);
-	for ( _powerit=1; _powerit<= _nbofvariable*_nbofcoefficient; ++_powerit)
+	for ( _powerit=1; _powerit<= _nvariable*_ncoefficient; ++_powerit)
 	  fprintf(stdout," %4d ",_power[_powerit]);
       }
       free(_coefficient);

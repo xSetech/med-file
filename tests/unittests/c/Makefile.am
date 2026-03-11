@@ -3,7 +3,7 @@ include $(top_srcdir)/config/automake.common
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no" 
 
-#TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool --mode=execute valgrind"
+#TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool\ --mode=execute\ valgrind"
 
 unittestsdir= $(bindir)/unittests
 

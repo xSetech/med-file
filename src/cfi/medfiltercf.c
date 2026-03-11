@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -38,7 +38,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFRFALL(med_int *nflt,unsigned char **flt)
+MFRFALL(med_int *nflt,unsigned char **flt)
 #else
 med_int
 nmfrfall(med_int* nflt,unsigned char** flt)
@@ -64,7 +64,7 @@ nmfrfall(med_int* nflt,unsigned char** flt)
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFRFDEA(med_int *nflt,unsigned char **flt)
+MFRFDEA(med_int *nflt,unsigned char **flt)
 #else
 med_int
 nmfrfdea(med_int* nflt,unsigned char** flt)
@@ -87,9 +87,9 @@ nmfrfdea(med_int* nflt,unsigned char** flt)
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFRFCRE(med_int *fid, med_int* nent, med_int *nvent, med_int *ncent,
-		  med_int *cs, med_int *swm, med_int *stm, char *pname, med_int *pnamelen, unsigned int bidon, 
-		  med_int *fltas, med_int *flta, unsigned char *flt)
+MFRFCRE(med_int *fid, med_int* nent, med_int *nvent, med_int *ncent,
+		  med_int *cs, med_int *swm, med_int *stm, char *pname, unsigned int bidon, med_int *pnamelen, 
+		  med_int *fltas, med_int *flta, unsigned char **flt)
 #else
 med_int
 nmfrfcre(med_int *fid, med_int* nent, med_int *nvent, med_int *ncent,
@@ -135,10 +135,10 @@ nmfrfcre(med_int *fid, med_int* nent, med_int *nvent, med_int *ncent,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFRFBLC(med_int *fid, med_int* nent, med_int *nvent, med_int *ncent,
-		  med_int *cs, med_int *swm, med_int *stm, char *pname, med_int *pnamelen, unsigned int bidon, 
+MFRFBLC(med_int *fid, med_int* nent, med_int *nvent, med_int *ncent,
+		  med_int *cs, med_int *swm, med_int *stm, char *pname, unsigned int bidon, med_int *pnamelen,  
 		  med_int *start, med_int *stride, med_int *count, med_int *bsize, med_int *lbsize,
-		  unsigned char *flt)
+		  unsigned char **flt)
 #else
 med_int
 nmfrfblc(med_int *fid, med_int* nent, med_int *nvent, med_int *ncent,

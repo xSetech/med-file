@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -101,9 +101,9 @@ int main (int argc, char **argv) {
     MESSAGE("ERROR : read fields values for MED_TRIA3 cells ...");
     free(tria3values);
     goto ERROR;
-  }  
+  }
   free(tria3values);
-  
+
   /* MED_QUAD4 */
   if ((nvalues = MEDfieldnValue(fid, fieldname, MED_NO_DT, MED_NO_IT, MED_CELL, 
 				MED_QUAD4)) < 0) {
@@ -121,14 +121,14 @@ int main (int argc, char **argv) {
     goto ERROR;
   }  
   free(quad4values);
-  
+
   ret=0;
  ERROR:
-   
+
   /* close file */
   if (MEDfileClose(fid) < 0) {
-    MESSAGE("ERROR : close file ...");             
-    ret=-1; 
+    MESSAGE("ERROR : close file ...");
+    ret=-1;
   } 
 
   return ret;

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,27 +29,11 @@
 
 
 void _MEDfieldValueAdvancedRd236(int dummy,...) {
-  va_list params;
-  va_start(params,dummy);
 
-  const med_idt               fid              = va_arg(params, const  med_idt);
-  const char * const          fieldname        = va_arg(params, const  char * const );
-  const med_int               numdt            = va_arg(params, const  med_int);
-  const med_int               numit            = va_arg(params, const  med_int);
-  const med_entity_type       entitytype       = va_arg(params, const  med_entity_type);
-  const med_geometry_type     geotype          = va_arg(params, const  med_geometry_type);
-  const char * const          meshname         = va_arg(params, const  char * const );
-  const med_storage_mode      storagemode      = va_arg(params, const  med_storage_mode);
-  const char * const          profilename      = va_arg(params, const  char * const );
-  const med_switch_mode       switchmode       = va_arg(params, const  med_switch_mode);
-  const med_int               componentselect  = va_arg(params, const  med_int);
-  const med_filter* const     filter           = va_arg(params, const  med_filter* const );
-  unsigned char* const        value            = va_arg(params,        unsigned char * const );
-  med_err *                   fret             = va_arg(params, med_err *);
 
   med_err               _ret=-1;
-/*   med_int               _nbofconstituentpervalue=0,_nbofvaluesperentityfromloc=0; */
-/*   med_int               _nbofvaluesperentity=0,_profilearraysize=0; */
+/*   med_int               _nconstituentpervalue=0,_nvaluesperentityfromloc=0; */
+/*   med_int               _nvaluesperentity=0,_profilearraysize=0; */
   med_bool              _filterparameterexist=MED_FALSE;
 
   char _localizationname   [MED_NAME_SIZE+1]=""; /*TODO DEFAULT? */
@@ -60,14 +44,47 @@ void _MEDfieldValueAdvancedRd236(int dummy,...) {
   med_filter                 _tmpfilter        = MED_FILTER_INIT;
   med_filter                 _paramfilter      = MED_FILTER_INIT;
 
+  MED_VARGS_DECL(const, med_idt               , , fid              );
+  MED_VARGS_DECL(const, char * , const          , fieldname        );
+  MED_VARGS_DECL(const, med_int               , , numdt            );
+  MED_VARGS_DECL(const, med_int               , , numit            );
+  MED_VARGS_DECL(const, med_entity_type       , , entitytype       );
+  MED_VARGS_DECL(const, med_geometry_type     , , geotype          );
+  MED_VARGS_DECL(const, char * , const          , meshname         );
+  MED_VARGS_DECL(const, med_storage_mode      , , storagemode      );
+  MED_VARGS_DECL(const, char * , const          , profilename      );
+  MED_VARGS_DECL(const, med_switch_mode       , , switchmode       );
+  MED_VARGS_DECL(const, med_int               , , componentselect  );
+  MED_VARGS_DECL(const, med_filter* , const     , filter           );
+  MED_VARGS_DECL(,unsigned char*, const         , value            );
+  MED_VARGS_DECL(, med_err *                   ,, fret             );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt               , , fid              );
+  MED_VARGS_DEF(const, char * , const          , fieldname        );
+  MED_VARGS_DEF(const, med_int               , , numdt            );
+  MED_VARGS_DEF(const, med_int               , , numit            );
+  MED_VARGS_DEF(const, med_entity_type       , , entitytype       );
+  MED_VARGS_DEF(const, med_geometry_type     , , geotype          );
+  MED_VARGS_DEF(const, char * , const          , meshname         );
+  MED_VARGS_DEF(const, med_storage_mode      , , storagemode      );
+  MED_VARGS_DEF(const, char * , const          , profilename      );
+  MED_VARGS_DEF(const, med_switch_mode       , , switchmode       );
+  MED_VARGS_DEF(const, med_int               , , componentselect  );
+  MED_VARGS_DEF(const, med_filter* , const     , filter           );
+  MED_VARGS_DEF(,unsigned char*, const         , value            );
+  MED_VARGS_DEF(, med_err *                   ,, fret             );
+
   if (filter) {
     _filter=(med_filter*)(filter); _filterparameterexist=MED_TRUE;
   }
   else {
     _filter=&_tmpfilter;
-/*   (*_filter).nbofentity              = nbofentity; */
-/*   (*_filter).nbofvaluesperentity     = nbofvaluesperentity; */
-/*   (*_filter).nbofconstituentpervalue = nbofconstituentpervalue; */
+/*   (*_filter).nentity              = nentity; */
+/*   (*_filter).nvaluesperentity     = nvaluesperentity; */
+/*   (*_filter).nconstituentpervalue = nconstituentpervalue; */
     (*_filter).constituentselect       = componentselect;
     (*_filter).switchmode              = switchmode;
     (*_filter).storagemode             = storagemode;
@@ -106,20 +123,20 @@ void _MEDfieldValueAdvancedRd236(int dummy,...) {
   }
 
 
-  /*Pour vérifier les paramètres nbofvaluesperentity et nbofconstituentpervalue, il faudrait 
+  /*Pour vérifier les paramètres nvaluesperentity et nconstituentpervalue, il faudrait 
    appeler _MEDfieldnValue236 mais qui effectue aussi un check */
-/*   if ( _nbofvaluesperentityfromloc != _nbofvaluesperentity ) { */
+/*   if ( _nvaluesperentityfromloc != _nvaluesperentity ) { */
 /*     MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG); */
-/*     SSCRUTE(_localizationname);SSCRUTE(MED_NOM_GEO);ISCRUTE(_nbofvaluesperentityfromloc); */
-/*     ISCRUTE(_nbofvaluesperentity);goto ERROR; */
+/*     SSCRUTE(_localizationname);SSCRUTE(MED_NOM_GEO);ISCRUTE(_nvaluesperentityfromloc); */
+/*     ISCRUTE(_nvaluesperentity);goto ERROR; */
 /*   } */
 
-/*   if (!_filterparameterexist) (*_filter).nbofvaluesperentity=_nbofvaluesperentity; */
+/*   if (!_filterparameterexist) (*_filter).nvaluesperentity=_nvaluesperentity; */
 
 #ifdef _DEBUG_
-    ISCRUTE((*_filter).nbofentity              );
-    ISCRUTE((*_filter).nbofvaluesperentity     );
-    ISCRUTE((*_filter).nbofconstituentpervalue );
+    ISCRUTE((*_filter).nentity              );
+    ISCRUTE((*_filter).nvaluesperentity     );
+    ISCRUTE((*_filter).nconstituentpervalue );
     ISCRUTE((*_filter).constituentselect       );
     ISCRUTE_int((*_filter).switchmode              );
     ISCRUTE((*_filter).filterarraysize         );
@@ -162,6 +179,4 @@ void _MEDfieldValueAdvancedRd236(int dummy,...) {
   return;
   }
   
-
-
 

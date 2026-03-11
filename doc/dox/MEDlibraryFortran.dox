@@ -2,6 +2,7 @@
    \fn subroutine mlbclo(integer cret)
    \brief \MEDlibraryCloseBrief
    \param cret \error
+   \see MEDlibraryClose
    \details \MEDlibraryCloseDetails
 */
 
@@ -11,6 +12,7 @@
    \brief \MEDlibraryStrVersionBrief
    \param version \medversion
    \param cret \error
+   \see MEDlibraryStrVersion
    \details \MEDlibraryStrVersionDetails
 */
 
@@ -19,6 +21,7 @@
    \brief \MEDlibraryHdfStrVersionBrief
    \param version \hdfversion
    \param cret \error
+   \see MEDlibraryHdfStrVersion
    \details \MEDlibraryHdfStrVersionDetails
 */
 
@@ -29,6 +32,7 @@
    \param minor \minor
    \param rel \release
    \param cret \error
+   \see MEDlibraryNumVersion
    \details \MEDlibraryNumVersionDetails
 */
 
@@ -39,6 +43,7 @@
    \param minor \minor
    \param rel \release
    \param cret \error
+   \see MEDlibraryHdfNumVersion
    \details \MEDlibraryHdfNumVersionDetails
 */
 

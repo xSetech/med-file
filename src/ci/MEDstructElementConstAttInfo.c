@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -30,7 +30,7 @@
   \param attit                 \attit
   \param constattname          \constattname
   \param constatttype          \constatttype
-  \param nbofcomponent         \nbofcomponent
+  \param ncomponent         \ncomponent
   \param sentitytype           \sentitytype
   \param profilename           \profilename
   \param profilesize           \profilesize
@@ -47,7 +47,7 @@ MEDstructElementConstAttInfo(const med_idt             fid,
 			     const int                 attit,
 			     char*               const constattname,
 			     med_attribute_type* const constatttype,
-			     med_int*            const nbofcomponent,
+			     med_int*            const ncomponent,
 			     med_entity_type*    const sentitytype,
 			     char*               const profilename,
 			     med_int*            const profilesize
@@ -79,7 +79,7 @@ MEDstructElementConstAttInfo(const med_idt             fid,
 					 modelname,
 					 constattname,
 					 constatttype,
-					 nbofcomponent,
+					 ncomponent,
 					 sentitytype,
 					 profilename,
 					 profilesize

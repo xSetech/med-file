@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,19 +29,26 @@
 
 void _MEDprofileRd236(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt         fid          = va_arg(params,const med_idt          );
-  const char    * const profilename  = va_arg(params,const char    * const  );
-        med_int * const profilearray = va_arg(params,      med_int * const  );
-        med_err *       fret         = va_arg(params,      med_err *);
 
   med_idt        _pfid=0;
   med_err        _ret=-1;
   char           _path[MED_TAILLE_PROFILS+MED_NAME_SIZE+1]=MED_PROFILS;
   med_filter     _filter        = MED_FILTER_INIT;
   med_int        _nentity=0;
+  
+  MED_VARGS_DECL(const, med_idt         , , fid          );
+  MED_VARGS_DECL(const, char    * , const , profilename  );
+  MED_VARGS_DECL(, med_int *, const , profilearray       );
+  MED_VARGS_DECL(, med_err *       ,, fret               );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt         , , fid          );
+  MED_VARGS_DEF(const, char    * , const , profilename  );
+  MED_VARGS_DEF(, med_int *, const , profilearray       );
+  MED_VARGS_DEF(, med_err *       ,, fret               );
+
 
   if ( MEDprofilLire( fid,profilearray, (char *) profilename) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDprofilLire");

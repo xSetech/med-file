@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -33,7 +33,7 @@
    \param profilename \profilename
    \param switchmode \switchmode
    \param dimselect \dimselect
-   \param nbofentity \nbofentity
+   \param nentity \nentity
    \param coordinate \coordinate
    \retval med_err \error
    \details \MEDmeshNodeCoordinateWithProfileWrDetails
@@ -52,7 +52,7 @@ med_err MEDmeshNodeCoordinateWithProfileWr(const med_idt               fid,
 					   const char * const          profilename,
 					   const med_switch_mode       switchmode,
 					   const med_int               dimselect,
-					   const med_int               nbofentity,
+					   const med_int               nentity,
 					   const med_float* const  coordinate)
 {
   med_err         _ret         = -1;
@@ -136,7 +136,7 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
 			    switchmode,
 			    dimselect,
 			    NULL,
-			    nbofentity,
+			    nentity,
 			    coordinate) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDmeshAdvancedWr");
       goto ERROR;

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@
   \param modelname             \modelname
   \param constattname          \constattname
   \param constatttype          \constatttype
-  \param nbofcomponent         \nbofcomponent
+  \param ncomponent         \ncomponent
   \param sentitytype           \sentitytype
   \param profilename           \profilename
   \param profilesize           \profilesize
@@ -45,7 +45,7 @@ MEDstructElementConstAttInfoByName(const med_idt             fid,
 				   const char*         const modelname,
 				   const char*         const constattname,
 				   med_attribute_type* const constatttype,
-				   med_int*            const nbofcomponent,
+				   med_int*            const ncomponent,
 				   med_entity_type*    const sentitytype,
 				   char*               const profilename,
 				   med_int*            const profilesize
@@ -84,9 +84,9 @@ MEDstructElementConstAttInfoByName(const med_idt             fid,
   /*
    * Lecture de l'attribut MED_NOM_NCO (nombre de composantes des valeurs de l'attribut.)
    */
-  if ( _MEDattrEntierLire(_attid,MED_NOM_NCO,nbofcomponent) < 0 ) {
+  if ( _MEDattrEntierLire(_attid,MED_NOM_NCO,ncomponent) < 0 ) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,_path);
-    SSCRUTE(MED_NOM_NCO);ISCRUTE(*nbofcomponent);
+    SSCRUTE(MED_NOM_NCO);ISCRUTE(*ncomponent);
     goto ERROR;
   }
 

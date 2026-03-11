@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,21 +28,6 @@
 void
 _MEDfield23nProfile236(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-
-  const med_idt           fid                     = va_arg(params, const med_idt           );
-  const char * const      fieldname               = va_arg(params, const char * const      );
-  const med_int           numdt                   = va_arg(params, const med_int           );
-  const med_int           numit                   = va_arg(params, const med_int           );
-  const med_entity_type   entitype                = va_arg(params, const med_entity_type   );
-  const med_geometry_type geotype                 = va_arg(params, const med_geometry_type );
-  const int               meshit                  = va_arg(params, const int               );
-        char * const      meshname                = va_arg(params,       char * const      );
-        char * const      defaultprofilename      = va_arg(params,       char * const      );
-        char * const      defaultlocalizationname = va_arg(params,       char * const      );
-        med_int *         fret                    = va_arg(params,       med_int *         );
 
   med_int  _ret=-1,_err=-1;
   med_idt  _gid=0,_datagroup1=0;
@@ -59,7 +44,37 @@ _MEDfield23nProfile236(int dummy, ...) {
   med_bool _checkmeshname    =MED_TRUE,  _samedefaultmeshname=MED_FALSE;
   char     _tmp1         [MED_TAILLE_NOM_ENTITE+1]="";
 /*   med_size _rank; */
-  int      _num = meshit -1;
+  int      _num;
+
+
+  MED_VARGS_DECL(const, med_idt           , , fid                     );
+  MED_VARGS_DECL(const, char * , const      , fieldname               );
+  MED_VARGS_DECL(const, med_int           , , numdt                   );
+  MED_VARGS_DECL(const, med_int           , , numit                   );
+  MED_VARGS_DECL(const, med_entity_type   , , entitype                );
+  MED_VARGS_DECL(const, med_geometry_type , , geotype                 );
+  MED_VARGS_DECL(const, int               , , meshit                  );
+  MED_VARGS_DECL(, char *, const      , meshname                      );
+  MED_VARGS_DECL(, char *, const      , defaultprofilename            );
+  MED_VARGS_DECL(, char *, const      , defaultlocalizationname       );
+  MED_VARGS_DECL(, med_int *         ,, fret                          );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt           , , fid                     );
+  MED_VARGS_DEF(const, char * , const      , fieldname               );
+  MED_VARGS_DEF(const, med_int           , , numdt                   );
+  MED_VARGS_DEF(const, med_int           , , numit                   );
+  MED_VARGS_DEF(const, med_entity_type   , , entitype                );
+  MED_VARGS_DEF(const, med_geometry_type , , geotype                 );
+  MED_VARGS_DEF(const, int               , , meshit                  );
+  MED_VARGS_DEF(, char *, const      , meshname                      );
+  MED_VARGS_DEF(, char *, const      , defaultprofilename            );
+  MED_VARGS_DEF(, char *, const      , defaultlocalizationname       );
+  MED_VARGS_DEF(, med_int *         ,, fret                          );
+
+  _num = meshit -1;
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5

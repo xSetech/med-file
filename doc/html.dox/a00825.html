@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Guide de référence du module fortran MEDprofile</title>
+<title>MED fichier: Référence du fichier test25.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,321 +16,30 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
+  <div class="navpath"><a class="el" href="dir_ba46011aeafd781e3c350f50ac4ad407.html">tests</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_9047ee22b6a97930d3fc27638d0ddb32.html">c</a>
+  </div>
 </div>
 <div class="contents">
-<h1>Guide de référence du module fortran MEDprofile</h1><table border="0" cellpadding="0" cellspacing="0">
+<h1>Référence du fichier test25.c</h1><code>#include &lt;<a class="el" href="a00321_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00349_source.html">med_utils.h</a>&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de test25.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a01700.jpg" border="0" usemap="#test25_8c_map" alt=""/></div>
+<map name="test25_8c_map" id="test25_8c">
+<area shape="rect" id="node3" href="a00321.html" title="med.h" alt="" coords="105,86,164,117"/><area shape="rect" id="node11" href="a00349.html" title="med_utils.h" alt="" coords="245,86,333,117"/><area shape="rect" id="node7" href="a00347.html" title="med_proto.h" alt="" coords="88,166,181,197"/><area shape="rect" id="node9" href="a00364.html" title="medC_win_dll.h" alt="" coords="183,246,295,277"/><area shape="rect" id="node15" href="a00337.html" title="med_exit_if.h" alt="" coords="293,166,392,197"/><area shape="rect" id="node18" href="a00335.html" title="med_err.h" alt="" coords="416,166,496,197"/></map>
+</div>
+
+<p><a href="a00825_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00825_a8e315da8f14d473c025c8a1f6af2f979.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&nbsp;&nbsp;&nbsp;1</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00825_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>&nbsp;&nbsp;&nbsp;MED_ACC_CREAT</td></tr>
 <tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00825.html#ga946e7c43a115f9a0357571ceaceda78a">mpfprw</a> (fid, pname, psize, profil, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet d'écrire un profil dans un fichier MED.  <a href="#ga946e7c43a115f9a0357571ceaceda78a"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00825.html#ga4bf5d21abc7cf050d0d1cba12ebb385f">mpfnpf</a> (fid, n, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire le nombre de profil dans un fichier MED.  <a href="#ga4bf5d21abc7cf050d0d1cba12ebb385f"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00825.html#gac4caf2428491261b2eee80bf56db70c7">mpfpfi</a> (fid, it, pname, psize, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur un profil dans un fichier MED.  <a href="#gac4caf2428491261b2eee80bf56db70c7"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00825.html#ga8337e08bd4acc8530a18b4de1407cff5">mpfpsn</a> (fid, pname, psize, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire la taille d'un profil dont on connait le nom.  <a href="#ga8337e08bd4acc8530a18b4de1407cff5"></a><br/></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00825.html#ga3c0b90345398a5d111b92e010144a87f">mpfprr</a> (fid, pname, profil, cret)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire un profil dans un fichier MED.  <a href="#ga3c0b90345398a5d111b92e010144a87f"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00825_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
 </table>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="ga4bf5d21abc7cf050d0d1cba12ebb385f"></a><!-- doxytag: member="medprofile.f::mpfnpf" ref="ga4bf5d21abc7cf050d0d1cba12ebb385f" args="(fid, n, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine mpfnpf </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>n</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
 </div>
-<div class="memdoc">
-
-<p>Cette routine permet de lire le nombre de profil dans un fichier MED. </p>
-<dl><dt><b>Paramètres:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>n</em>&nbsp;</td><td>Nombre de profil. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Cette routine permet de lire le nombre de profil dans un fichier MED. </p>
-<dl class="user"><dt><b>Remarques</b></dt><dd>Un profil est un tableau de numéros d'entités (numérotation MED relative à un type géométrique d'élément commence à 1. ) associés aux valeurs à traiter. Un profil permet de sélectionner les entités d'un maillage lors de la lecture ou l'écriture d'un champ ou d'un maillage. La définition d'un profil se fait selon les conventions suivantes : <ul>
-<li>Les numéros d'entité utilisés pour définir un profil sont ceux de la numérotation implicite (ordre d'apparition des entités par ordre croissant). </li>
-<li>Il s'agit d'une liste compacte : on ne met que les numéros représentatifs. Exemple : sur un maillage de 30 noeuds, si on a un champ portant sur les noeuds de numéros de référence 4, 5 et 12, le profil correspondant sera la liste (4,5,12). </li>
-</ul>
-</dd></dl>
-
-<p>Définition à la ligne <a class="el" href="a00518_source.html#l00036">36</a> du fichier <a class="el" href="a00518_source.html">medprofile.f</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="gac4caf2428491261b2eee80bf56db70c7"></a><!-- doxytag: member="medprofile.f::mpfpfi" ref="gac4caf2428491261b2eee80bf56db70c7" args="(fid, it, pname, psize, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine mpfpfi </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>it</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>pname</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>psize</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Cette routine permet de lire les informations sur un profil dans un fichier MED. </p>
-<dl><dt><b>Paramètres:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>it</em>&nbsp;</td><td>Itérateur sur le profil. La valeur initiale de l'itérateur est 1. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>pname</em>&nbsp;</td><td>Nom du profil utilisé (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> ) ou (<a class="el" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a> | <a class="el" href="a00174.html#a35f886ccd78c3f756148e02b768dae9c">MED_ALLENTITIES_PROFILE</a> ) s'il n'y a pas de profil. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>psize</em>&nbsp;</td><td>Taille du profil. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Cette routine permet de lire les informations sur un profil dans un fichier MED. L'accès au profil se fait via un itérateur. Les informations lues sont : le nom du profil ainsi que le nombre d'entités référencées dans le profil. </p>
-<dl class="user"><dt><b>Remarques</b></dt><dd>Un profil est un tableau de numéros d'entités (numérotation MED relative à un type géométrique d'élément commence à 1. ) associés aux valeurs à traiter. Un profil permet de sélectionner les entités d'un maillage lors de la lecture ou l'écriture d'un champ ou d'un maillage. La définition d'un profil se fait selon les conventions suivantes : <ul>
-<li>Les numéros d'entité utilisés pour définir un profil sont ceux de la numérotation implicite (ordre d'apparition des entités par ordre croissant). </li>
-<li>Il s'agit d'une liste compacte : on ne met que les numéros représentatifs. Exemple : sur un maillage de 30 noeuds, si on a un champ portant sur les noeuds de numéros de référence 4, 5 et 12, le profil correspondant sera la liste (4,5,12). </li>
-</ul>
-</dd></dl>
-
-<p>Définition à la ligne <a class="el" href="a00518_source.html#l00056">56</a> du fichier <a class="el" href="a00518_source.html">medprofile.f</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="ga3c0b90345398a5d111b92e010144a87f"></a><!-- doxytag: member="medprofile.f::mpfprr" ref="ga3c0b90345398a5d111b92e010144a87f" args="(fid, pname, profil, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine mpfprr </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character*(*)&nbsp;</td>
-          <td class="paramname"> <em>pname</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>profil</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Cette routine permet de lire un profil dans un fichier MED. </p>
-<dl><dt><b>Paramètres:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>pname</em>&nbsp;</td><td>Nom du profil utilisé (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> ) ou (<a class="el" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a> | <a class="el" href="a00174.html#a35f886ccd78c3f756148e02b768dae9c">MED_ALLENTITIES_PROFILE</a> ) s'il n'y a pas de profil. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>profil</em>&nbsp;</td><td>Tableau des numéros d'entités associées aux valeurs à traiter. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Cette routine permet de lire un profil dans un fichier MED. Un profil est identifié par un nom. </p>
-<dl class="user"><dt><b>Remarques</b></dt><dd>Un profil est un tableau de numéros d'entités (numérotation MED relative à un type géométrique d'élément commence à 1. ) associés aux valeurs à traiter. Un profil permet de sélectionner les entités d'un maillage lors de la lecture ou l'écriture d'un champ ou d'un maillage. La définition d'un profil se fait selon les conventions suivantes : <ul>
-<li>Les numéros d'entité utilisés pour définir un profil sont ceux de la numérotation implicite (ordre d'apparition des entités par ordre croissant). </li>
-<li>Il s'agit d'une liste compacte : on ne met que les numéros représentatifs. Exemple : sur un maillage de 30 noeuds, si on a un champ portant sur les noeuds de numéros de référence 4, 5 et 12, le profil correspondant sera la liste (4,5,12). </li>
-</ul>
-</dd></dl>
-
-<p>Définition à la ligne <a class="el" href="a00518_source.html#l00088">88</a> du fichier <a class="el" href="a00518_source.html">medprofile.f</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="ga946e7c43a115f9a0357571ceaceda78a"></a><!-- doxytag: member="medprofile.f::mpfprw" ref="ga946e7c43a115f9a0357571ceaceda78a" args="(fid, pname, psize, profil, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine mpfprw </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character*(*)&nbsp;</td>
-          <td class="paramname"> <em>pname</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>psize</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer:dimension(*)&nbsp;</td>
-          <td class="paramname"> <em>profil</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Cette routine permet d'écrire un profil dans un fichier MED. </p>
-<dl><dt><b>Paramètres:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>pname</em>&nbsp;</td><td>Nom du profil utilisé (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> ) ou (<a class="el" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a> | <a class="el" href="a00174.html#a35f886ccd78c3f756148e02b768dae9c">MED_ALLENTITIES_PROFILE</a> ) s'il n'y a pas de profil. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>psize</em>&nbsp;</td><td>Taille du profil. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>profil</em>&nbsp;</td><td>Tableau des numéros d'entités associées aux valeurs à traiter. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Cette routine permet d'écrire un profil dans un fichier MED. Un profil est identifié par un nom. </p>
-<dl class="user"><dt><b>Remarques</b></dt><dd>Un profil est un tableau de numéros d'entités (numérotation MED relative à un type géométrique d'élément commence à 1. ) associés aux valeurs à traiter. Un profil permet de sélectionner les entités d'un maillage lors de la lecture ou l'écriture d'un champ ou d'un maillage. La définition d'un profil se fait selon les conventions suivantes : <ul>
-<li>Les numéros d'entité utilisés pour définir un profil sont ceux de la numérotation implicite (ordre d'apparition des entités par ordre croissant). </li>
-<li>Il s'agit d'une liste compacte : on ne met que les numéros représentatifs. Exemple : sur un maillage de 30 noeuds, si on a un champ portant sur les noeuds de numéros de référence 4, 5 et 12, le profil correspondant sera la liste (4,5,12). </li>
-</ul>
-</dd></dl>
-
-<p>Définition à la ligne <a class="el" href="a00518_source.html#l00020">20</a> du fichier <a class="el" href="a00518_source.html">medprofile.f</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="ga8337e08bd4acc8530a18b4de1407cff5"></a><!-- doxytag: member="medprofile.f::mpfpsn" ref="ga8337e08bd4acc8530a18b4de1407cff5" args="(fid, pname, psize, cret)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine mpfpsn </td>
-          <td>(</td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">character *(*)&nbsp;</td>
-          <td class="paramname"> <em>pname</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>psize</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer&nbsp;</td>
-          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Cette routine permet de lire la taille d'un profil dont on connait le nom. </p>
-<dl><dt><b>Paramètres:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>pname</em>&nbsp;</td><td>Nom du profil utilisé (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> ) ou (<a class="el" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a> | <a class="el" href="a00174.html#a35f886ccd78c3f756148e02b768dae9c">MED_ALLENTITIES_PROFILE</a> ) s'il n'y a pas de profil. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>psize</em>&nbsp;</td><td>Taille du profil. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Cette routine permet de lire la taille d'un profil dont on connait le nom. </p>
-<dl class="user"><dt><b>Remarques</b></dt><dd>Un profil est un tableau de numéros d'entités (numérotation MED relative à un type géométrique d'élément commence à 1. ) associés aux valeurs à traiter. Un profil permet de sélectionner les entités d'un maillage lors de la lecture ou l'écriture d'un champ ou d'un maillage. La définition d'un profil se fait selon les conventions suivantes : <ul>
-<li>Les numéros d'entité utilisés pour définir un profil sont ceux de la numérotation implicite (ordre d'apparition des entités par ordre croissant). </li>
-<li>Il s'agit d'une liste compacte : on ne met que les numéros représentatifs. Exemple : sur un maillage de 30 noeuds, si on a un champ portant sur les noeuds de numéros de référence 4, 5 et 12, le profil correspondant sera la liste (4,5,12). </li>
-</ul>
-</dd></dl>
-
-<p>Définition à la ligne <a class="el" href="a00518_source.html#l00072">72</a> du fichier <a class="el" href="a00518_source.html">medprofile.f</a>.</p>
-
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:09 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:44 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

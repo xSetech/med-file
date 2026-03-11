@@ -4,7 +4,7 @@ include $(srcdir)/../config/medimport.common
 
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 
-AM_CPPFLAGS+=-I$(srcdir)/../include
+AM_CPPFLAGS+=-I$(srcdir)/../include -DMED_MESGERR_FOR_TOOLS
 
 noinst_LTLIBRARIES = libMaj236To300.la
 libMaj236To300_la_SOURCES   = \

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,16 +15,30 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "med_config.h"
 #include <med.h>
-#include <med_config.h>
 #include <med_outils.h>
 #include "MAJ_version.h"
 
 void MAJ_version_num(med_idt fid, const int majeur, const int mineur, const int release )
 {
+
+  static med_file_version _fileversion           = MED_FILE_VERSION_INIT;
+
+  _fileversion.majeur  = majeur ;
+  _fileversion.mineur  = mineur ;
+  _fileversion.release = release;
+
+  _MEDfileVersionSetCache(fid,_fileversion);
+
+}
+
+void MAJ_write_version_num(med_idt fid, const int majeur, const int mineur, const int release )
+{
   med_err ret;
   med_idt gid;
   med_int _majeur=majeur, _mineur=mineur, _release=release;
+
 
   gid = _MEDdatagroupOuvrir(fid,MED_INFOS);
   if (gid < 0)
@@ -38,6 +52,7 @@ void MAJ_version_num(med_idt fid, const int majeur, const int mineur, const int 
   EXIT_IF(ret < 0,"Ecrriture du numéro de release",NULL);
   ret = _MEDdatagroupFermer(gid);
   EXIT_IF(ret < 0,"Fermeture du groupe HDF MED_INFOS",NULL);
+
 }
 
 

@@ -5,6 +5,10 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 noinst_LTLIBRARIES = libci.la
 
 libci_la_SOURCES   = \
+MEDmeshEntityAttributeAdvancedWr.c \
+MEDmeshEntityAttributeAdvancedRd.c \
+MEDmeshGeotypeName.c \
+MEDmeshGeotypeParameter.c \
 MEDmeshNodeCoordinateTrsfWr.c \
 MEDmeshNodeCoordinateTrsfRd.c \
 MEDfieldInterpInfo.c \
@@ -81,6 +85,8 @@ MEDmeshInfo.c \
 MEDsupportMeshInfo.c \
 MEDnMesh.c \
 MEDnSupportMesh.c \
+MEDsupportMeshnAxis.c \
+MEDsupportMeshnAxisByName.c \
 MEDmeshGridTypeWr.c \
 MEDmeshGridTypeRd.c \
 MEDmeshGridIndexCoordinateWr.c \

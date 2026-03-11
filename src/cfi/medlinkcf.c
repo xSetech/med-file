@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -40,8 +40,8 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLNFLIW(med_idt *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
-		  char *lname, unsigned int bidon2, med_int *mnamelen)
+MLNFLIW(med_idt *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
+		  char *lname, unsigned int bidon2, med_int *lnamelen)
 #else
 med_int
 nmlnfliw(med_idt *fid, char *mname, med_int *mnamelen,
@@ -72,7 +72,7 @@ nmlnfliw(med_idt *fid, char *mname, med_int *mnamelen,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MLNFNLN(med_int *fid)
+MLNFNLN(med_int *fid)
 #else
 med_int 
 nmlnfnln(med_int *fid)
@@ -89,7 +89,7 @@ nmlnfnln(med_int *fid)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MLNFLNI(med_int *fid, med_int *it, char*mname, unsigned int bidon1, 
+MLNFLNI(med_int *fid, med_int *it, char*mname, unsigned int bidon1, 
 		  med_int *lsize)
 #else
 med_int
@@ -111,7 +111,7 @@ nmlnflni(med_int *fid, med_int *it, char*mname, med_int *lsize)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MLNFLAI(med_int *fid, char*mname, unsigned int bidon1, med_int *mnamelen, med_int *lsize)
+MLNFLAI(med_int *fid, char*mname, unsigned int bidon1, med_int *mnamelen, med_int *lsize)
 #else
 med_int
 nmlnflai(med_int *fid, char*mname, med_int *mnamelen, med_int *lsize)
@@ -137,11 +137,11 @@ nmlnflai(med_int *fid, char*mname, med_int *mnamelen, med_int *lsize)
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLNFLIR(med_idt *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
-		  char *lname)
+MLNFLIR(med_idt *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
+		  char *lname, unsigned int bidon2, med_int *lnamelen)
 #else
 med_int
-nmlnflir(med_idt *fid, char *mname, med_int *mnamelen, char *lname)
+nmlnflir(med_idt *fid, char *mname, med_int *mnamelen, char *lname, med_int *lnamelen)
 #endif
 {
   med_err _ret=0;
@@ -153,9 +153,10 @@ nmlnflir(med_idt *fid, char *mname, med_int *mnamelen, char *lname)
     return(-1);
 
   _size = MEDlinkInfoByName((const med_idt) *fid,_fn1);
-  _fn2 = (char *) malloc(sizeof(char)*_size+1);*_fn2='\0';
+  _fn2 = (char *) malloc(sizeof(char)*_size+1);
   if (!_fn2)
     return(-1);
+  *_fn2='\0';
 
 /*   ISCRUTE(_size); */
 /*   SSCRUTE(_fn2); */
@@ -164,7 +165,7 @@ nmlnflir(med_idt *fid, char *mname, med_int *mnamelen, char *lname)
 			     _fn1,
 			     _fn2);
 /*   SSCRUTE(_fn2); */
-  _MEDc2fString(_fn2,lname,_size);
+  _MEDc2fString(_fn2,lname,*lnamelen);
 
   _MEDcstringFree(_fn1);
   free(_fn2);

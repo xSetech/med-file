@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -26,23 +26,39 @@
 void
 _MEDlocalizationRd30(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt                 fid               = va_arg(params,const med_idt                  );
-  const char*            const  localizationname  = va_arg(params,const char*            const   );
-  const med_switch_mode         switchmode        = va_arg(params,const med_switch_mode          );
-        med_float*       const  elementcoordinate = va_arg(params,      med_float*       const   );
-        med_float*       const  ipointcoordinate  = va_arg(params,      med_float*       const   );
-        med_float*       const  weight            = va_arg(params,      med_float*       const   );
-  med_err *                     fret              = va_arg(params,      med_err *         );
 
   med_err _ret = -1;
   med_idt _lzid=0, _root=0;
-  med_int _nentity=0,_nbofipoint=0,_spacedimension=0;
+  med_int _nentity=0,_nipoint=0,_localizationspacedimension=0;
   med_int _intgeotype = -1;
   char    _path[MED_TAILLE_GAUSS+MED_NAME_SIZE+1]=MED_GAUSS;
   med_filter     _filter        = MED_FILTER_INIT;
+
+  char     _elempath[MED_TAILLE_STRCT+MED_NAME_SIZE+1]=MED_STRCT;
+  char     _supportmeshname[MED_NAME_SIZE+1]="";
+  med_bool _chgt=MED_FALSE,_trsf=MED_FALSE;
+  med_int  _nnodes=0;
+  med_int  _supportmeshspacedimension=0;
+  char     _meshpath[MED_TAILLE_SUP_MAA+MED_NAME_SIZE+1]=MED_SUP_MAA;
+
+  MED_VARGS_DECL(const, med_idt                 , , fid               );
+  MED_VARGS_DECL(const, char*            , const  , localizationname  );
+  MED_VARGS_DECL(const, med_switch_mode         , , switchmode        );
+  MED_VARGS_DECL(, med_float*      , const  , elementcoordinate       );
+  MED_VARGS_DECL(, med_float*      , const  , ipointcoordinate        );
+  MED_VARGS_DECL(, med_float*      , const  , weight                  );
+  MED_VARGS_DECL(, med_err *                     ,, fret              );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt                 , , fid               );
+  MED_VARGS_DEF(const, char*            , const  , localizationname  );
+  MED_VARGS_DEF(const, med_switch_mode         , , switchmode        );
+  MED_VARGS_DEF(, med_float*      , const  , elementcoordinate       );
+  MED_VARGS_DEF(, med_float*      , const  , ipointcoordinate        );
+  MED_VARGS_DEF(, med_float*      , const  , weight                  );
+  MED_VARGS_DEF(, med_err *                     ,, fret              );
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -78,11 +94,11 @@ _MEDlocalizationRd30(int dummy, ...) {
 
 
   /*
-   * On lit <nbofipoint> sous forme d'attribut
+   * On lit <nipoint> sous forme d'attribut
    */
-  if (_MEDattrEntierLire(_lzid,MED_NOM_NBR,&_nbofipoint) < 0) {
+  if (_MEDattrEntierLire(_lzid,MED_NOM_NBR,&_nipoint) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG);
-    SSCRUTE(localizationname);SSCRUTE(MED_NOM_NBR);ISCRUTE(_nbofipoint);
+    SSCRUTE(localizationname);SSCRUTE(MED_NOM_NBR);ISCRUTE(_nipoint);
     goto ERROR;
   }
 
@@ -90,8 +106,8 @@ _MEDlocalizationRd30(int dummy, ...) {
    * On lit <typgeo> sous forme d'attribut
    */
   /* sizeof(enum) tjrs = sizeof(int) en C, or
-     sur machines 64 bits par d�faut med_int==long,
-     du coup sur  machines 64 bits _MEDattributeIntWr utilise 
+     sur machines 64 bits par défaut med_int==long,
+     du coup sur  machines 64 bits _MEDattributeIntWr utilise
      le type hdf NATIVE_LONG, ce qui pose un probl�me qd on passe
      un enum.
   */
@@ -104,9 +120,9 @@ _MEDlocalizationRd30(int dummy, ...) {
   /*
    * On lit <spacedimension>
    */
-  if (_MEDattrEntierLire(_lzid,MED_NOM_DIM,&_spacedimension) < 0) {
+  if (_MEDattrEntierLire(_lzid,MED_NOM_DIM,&_localizationspacedimension) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG);
-    SSCRUTE(localizationname);SSCRUTE(MED_NOM_DIM);ISCRUTE(_spacedimension);
+    SSCRUTE(localizationname);SSCRUTE(MED_NOM_DIM);ISCRUTE(_localizationspacedimension);
     goto ERROR;
   };
 
@@ -119,7 +135,7 @@ _MEDlocalizationRd30(int dummy, ...) {
 
     _nentity = (_intgeotype%100);
 
-    if ( MEDfilterEntityCr(fid,_nentity, 1, _spacedimension, MED_ALL_CONSTITUENT,
+    if ( MEDfilterEntityCr(fid,_nentity, 1, _localizationspacedimension, MED_ALL_CONSTITUENT,
 			   switchmode,MED_UNDEF_PFLMODE,
 			   MED_NO_PROFILE, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);
@@ -136,14 +152,72 @@ _MEDlocalizationRd30(int dummy, ...) {
       MED_ERR_(_ret,MED_ERR_CLOSE,MED_ERR_FILTER,MED_ERR_LOCALIZATION_MSG); SSCRUTE(_path);
       goto ERROR;
     }
+    /*Localisation des points d'intégration sur élément de structure */
+  } else {
+
+    if ( MEDstructElementName(fid,(med_int) _intgeotype,&_elempath[strlen(_elempath)]) < 0) {
+      MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDstructElementName");
+      SSCRUTE(_elempath);goto ERROR;
+    }
+
+    /*
+     * Lecture  de l'attribut MED_NOM_NOM (nom du maillage support)
+     */
+    if ( _MEDattributeStringRdByName(fid,_elempath,MED_NOM_NOM, MED_NAME_SIZE,
+				     _supportmeshname) < 0) {
+      MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,_elempath);
+      SSCRUTE(MED_NOM_NOM);SSCRUTE(_supportmeshname);
+      goto ERROR;
+    }
+
+    /*
+     * Lecture du nombre de noeuds support
+     */
+    if (strlen(_supportmeshname)) {
+
+      strcat(_meshpath,_supportmeshname);
+      if ( _MEDattributeNumRdByName(fid, _meshpath ,MED_NOM_ESP,MED_INTERNAL_INT,
+				    (unsigned char *) &_supportmeshspacedimension) <0 ) {
+	MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,_meshpath);
+	SSCRUTE(MED_NOM_ESP);
+	goto ERROR;
+      }
+
+      /* La description des noeuds du modèle d'élément de structure de référence d'une localisation
+       doit être de la dimension de celle de l'espace du maillage support 
+       de définition de ce modèle d'élément */
+      if (_supportmeshspacedimension != _localizationspacedimension) {
+	MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_DIMENSION,"");
+	ISCRUTE(_localizationspacedimension);ISCRUTE(_supportmeshspacedimension);
+	goto ERROR;
+      }
+
+
+      if ( (_nnodes = MEDmeshnEntity(fid,_supportmeshname,MED_NO_DT,MED_NO_IT,
+				     MED_NODE,MED_NONE,MED_COORDINATE,MED_NO_CMODE,
+				     &_chgt,&_trsf) )  <= 0) {
+	MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
+	ISCRUTE(_nnodes);goto ERROR;
+      }
+
+      if ( MEDmeshNodeCoordinateRd(fid, _supportmeshname,
+				   MED_NO_DT, MED_NO_IT, MED_FULL_INTERLACE,
+				   elementcoordinate) <0) {
+	MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshNodeCoordinateRd");
+	goto ERROR;
+      }
+    } else {
+      /*TODO : générer des coordonnées pour MED_PARTICLE? */
+      _nnodes=1;
+    }
   }
 
   /*
-   * On stocke les points d'int�gration dans un dataset
+   * On lit les points d'intégration
    */
 
-  _nentity = _nbofipoint;
-  if ( MEDfilterEntityCr(fid,_nentity, 1, _spacedimension, MED_ALL_CONSTITUENT,
+  _nentity = _nipoint;
+  if ( MEDfilterEntityCr(fid,_nentity, 1, _localizationspacedimension, MED_ALL_CONSTITUENT,
 			 switchmode,MED_UNDEF_PFLMODE,
 			 MED_NO_PROFILE, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);
@@ -151,18 +225,18 @@ _MEDlocalizationRd30(int dummy, ...) {
   }
 
 #ifdef _DEBUG_
-    ISCRUTE((_filter).nbofentity              );
-    ISCRUTE((_filter).nbofvaluesperentity     );
-    ISCRUTE((_filter).nbofconstituentpervalue );
-    ISCRUTE((_filter).constituentselect       );
-    ISCRUTE_int((_filter).switchmode              );
-    ISCRUTE((_filter).filterarraysize         );
-    ISCRUTE((_filter).profilearraysize        );
-    ISCRUTE_int((_filter).storagemode             );
-    SSCRUTE((_filter).profilename             );
+  ISCRUTE((_filter).nentity              );
+  ISCRUTE((_filter).nvaluesperentity     );
+  ISCRUTE((_filter).nconstituentpervalue );
+  ISCRUTE((_filter).constituentselect       );
+  ISCRUTE_int((_filter).switchmode              );
+  ISCRUTE((_filter).filterarraysize         );
+  ISCRUTE((_filter).profilearraysize        );
+  ISCRUTE_int((_filter).storagemode             );
+  SSCRUTE((_filter).profilename             );
 #endif
 
-  if ( _MEDdatasetRd(_lzid,MED_NOM_GAU,MED_INTERNAL_FLOAT64,&_filter, 
+  if ( _MEDdatasetRd(_lzid,MED_NOM_GAU,MED_INTERNAL_FLOAT64,&_filter,
 		     (unsigned char *)  ipointcoordinate) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_DATASET,MED_NOM_GAU);SSCRUTE(_path);
     goto ERROR;
@@ -174,10 +248,10 @@ _MEDlocalizationRd30(int dummy, ...) {
   }
 
   /*
-   * On stocke les poids dans un dataset
+   * On lit les poids associés
    */
 
-  _nentity = _nbofipoint;
+  _nentity = _nipoint;
   if ( MEDfilterEntityCr(fid,_nentity, 1, 1, MED_ALL_CONSTITUENT,
 			 switchmode,MED_UNDEF_PFLMODE,
 			 MED_NO_PROFILE, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {

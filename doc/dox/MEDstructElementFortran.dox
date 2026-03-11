@@ -9,6 +9,7 @@
   \param sgtype \sgeotype
   \param etype \mgeotype
   \param cret  \error
+  \see MEDstructElementCr
   \details \MEDstructElementCrDetails
    \li   \MEDstructElementCrmodelnameCm
    \li   \MEDstructElementCrsupportmeshnameCm1
@@ -22,6 +23,7 @@
    \param fid \fid
    \param n \nStructElement
    \param cret  \error
+   \see MEDnStructElement
    \details \MEDnStructElementDetails
 */
 
@@ -36,13 +38,14 @@
   \param mdim              \modeldim
   \param smname       \supportmeshname
   \param setype           \sentitytype
-  \param snnode             \snbofnode
-  \param sncell             \snbofcell
+  \param snnode             \snnode
+  \param sncell             \sncell
   \param sgtype              \sgeotype
-  \param ncatt \nbofconstantattribute
+  \param ncatt \nconstantattribute
   \param ap            \anyprofile
-  \param nvatt \nbofvariableattribute
+  \param nvatt \nvariableattribute
   \param cret  \error
+  \see MEDstructElementInfo
   \details \MEDstructElementInfoDetails
 */
 
@@ -55,15 +58,16 @@
   \param mdim              \modeldim
   \param smname       \supportmeshname
   \param setype           \sentitytype
-  \param snnode             \snbofnode
-  \param sncell             \snbofcell
+  \param snnode             \snnode
+  \param sncell             \sncell
   \param sgtype              \sgeotype
-  \param ncatt \nbofconstantattribute
+  \param ncatt \nconstantattribute
   \param ap            \anyprofile
-  \param nvatt \nbofvariableattribute
+  \param nvatt \nvariableattribute
   \param cret  \error
   \return \error
 
+  \see MEDstructElementInfoByName
   \details \MEDstructElementInfoByNameDetails
 */
 
@@ -74,6 +78,7 @@
    \param mgtype \mgeotype
    \param mname \modelname
    \param cret  \error
+  \see MEDstructElementName
   \details \MEDstructElementNameDetails
 */
 
@@ -84,6 +89,7 @@
    \param mname \modelname
    \retval gtype \mgeotype
    \param cret  \error
+   \see MEDstructElementGeotype
    \details \MEDstructElementGeotypeDetails
 */
 
@@ -94,8 +100,9 @@
    \param mname           \modelname
    \param aname          \varattname
    \param atype          \varatttype
-   \param anc       \nbofcomponent
+   \param anc       \ncomponent
    \param cret  \error
+   \see MEDstructElementVarAttCr
    \details \MEDstructElementVarAttCrDetails
 */
 
@@ -107,8 +114,9 @@
   \param mname           \modelname
   \param aname          \varattname
   \param atype          \varatttype
-  \param anc       \nbofcomponent
+  \param anc       \ncomponent
   \param cret  \error
+  \see MEDstructElementVarAttInfoByName
   \details \MEDstructElementVarAttInfoByNameDetails
 */
 
@@ -121,8 +129,9 @@
   \param it               \attit
   \param aname          \varattname
   \param atype          \varatttype
-  \param anc       \nbofcomponent
+  \param anc       \ncomponent
   \param cret  \error
+  \see MEDstructElementVarAttInfo
   \details \MEDstructElementVarAttInfoDetails
 */
 
@@ -132,6 +141,7 @@
    \param atype          \atttype
    \param size \sizeofatttype
    \param cret  \error
+   \see MEDstructElementAttSizeof
    \details \MEDstructElementAttSizeofDetails
 */
 
@@ -142,10 +152,11 @@
   \param mname \elementname
   \param aname \constattname
   \param atype \constatttype
-  \param anc \nbofcomponent
+  \param anc \ncomponent
   \param setype \sentitytype
   \param val \value
   \param cret  \error
+  \see MEDstructElementConstAttWr
   \details \MEDstructElementConstAttWrDetails
   \remarks \MEDstructElementConstAttswitchCm
 */
@@ -157,10 +168,11 @@
   \param mname \elementname
   \param aname \constattname
   \param atype \constatttype
-  \param anc \nbofcomponent
+  \param anc \ncomponent
   \param setype \sentitytype
   \param val \value
   \param cret  \error
+  \see MEDstructElementConstAttWr
   \details \MEDstructElementConstAttWrDetails
   \remarks \MEDstructElementConstAttswitchCm
 */
@@ -173,10 +185,11 @@
   \param mname \elementname
   \param aname \constattname
   \param atype \constatttype
-  \param anc \nbofcomponent
+  \param anc \ncomponent
   \param setype \sentitytype
   \param val \value
   \param cret  \error
+  \see MEDstructElementConstAttWr
   \details \MEDstructElementConstAttWrDetails
   \remarks \MEDstructElementConstAttswitchCm
 */
@@ -188,11 +201,12 @@
   \param mname \elementname
   \param aname \constattname
   \param atype \constatttype
-  \param anc \nbofcomponent
+  \param anc \ncomponent
   \param setype \sentitytype
   \param pname \profilename
   \param val \value
   \param cret  \error
+  \see MEDstructElementConstAttWithProfileWr
   \details \MEDstructElementConstAttWithProfileWrDetails
   \remarks \MEDstructElementConstAttswitchCm
 */
@@ -204,11 +218,12 @@
   \param mname \elementname
   \param aname \constattname
   \param atype \constatttype
-  \param anc \nbofcomponent
+  \param anc \ncomponent
   \param setype \sentitytype
   \param pname \profilename
   \param val \value
   \param cret  \error
+  \see MEDstructElementConstAttWithProfileWr
   \details \MEDstructElementConstAttWithProfileWrDetails
   \remarks \MEDstructElementConstAttswitchCm
 */
@@ -221,11 +236,12 @@
   \param mname \elementname
   \param aname \constattname
   \param atype \constatttype
-  \param anc \nbofcomponent
+  \param anc \ncomponent
   \param setype \sentitytype
   \param pname \profilename
   \param val \value
   \param cret  \error
+  \see MEDstructElementConstAttWithProfileWr
   \details \MEDstructElementConstAttWithProfileWrDetails
   \remarks \MEDstructElementConstAttswitchCm
 */
@@ -237,11 +253,12 @@
   \param mname             \modelname
   \param aname          \constattname
   \param atype          \constatttype
-  \param anc         \nbofcomponent
+  \param anc         \ncomponent
   \param setype           \sentitytype
   \param pname           \profilename
   \param psize           \profilesize
   \param cret  \error
+  \see MEDstructElementConstAttInfoByName
   \details \MEDstructElementConstAttInfoByNameDetails
 */
 
@@ -253,11 +270,12 @@
   \param it                 \attit
   \param aname          \constattname
   \param atype          \constatttype
-  \param anc         \nbofcomponent
+  \param anc         \ncomponent
   \param setype           \sentitytype
   \param pname           \profilename
   \param psize           \profilesize
   \param cret  \error
+  \see MEDstructElementConstAttInfo
   \details \MEDstructElementConstAttInfoDetails
 */
 
@@ -269,6 +287,7 @@
    \param aname          \constattname
    \param val                 \value
    \param cret  \error
+   \see MEDstructElementConstAttRd
    \details \MEDstructElementConstAttRdDetails
    \remarks \MEDstructElementConstAttswitchCm
 */
@@ -281,6 +300,7 @@
    \param aname          \constattname
    \param val                 \value
    \param cret  \error
+   \see MEDstructElementConstAttRd
    \details \MEDstructElementConstAttRdDetails
    \remarks \MEDstructElementConstAttswitchCm
 */
@@ -294,6 +314,103 @@
    \param aname          \constattname
    \param val                 \value
    \param cret  \error
+   \see MEDstructElementConstAttRd
    \details \MEDstructElementConstAttRdDetails
    \remarks \MEDstructElementConstAttswitchCm
+*/
+
+/** \ingroup MEDstructElementFortran
+    \fn subroutine mmhraw(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, integer n, real*8:dimension(*) val, integer cret) 
+  \brief \MEDmeshStructElementVarAttWrBrief L'attribut est de type reel.
+  \param fid           \fid
+  \param name      \meshname
+  \param numdt         \numdt
+  \param numit         \numit
+  \param geotype       \mgeotype
+  \param aname    \varattname
+  \param n    \nentity
+  \param val         \value
+  \param cret  \error
+  \see MEDmeshStructElementVarAttWr
+  \details \MEDmeshStructElementVarAttWrDetails
+*/
+
+
+/** \ingroup MEDstructElementFortran
+    \fn subroutine mmhiaw(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, integer n, integer:dimension(*) val, integer cret) 
+  \brief \MEDmeshStructElementVarAttWrBrief L'attribut est de type entier.
+  \param fid           \fid
+  \param name      \meshname
+  \param numdt         \numdt
+  \param numit         \numit
+  \param geotype       \mgeotype
+  \param aname    \varattname
+  \param n    \nentity
+  \param val         \value
+  \param cret  \error
+  \see MEDmeshStructElementVarAttWr
+  \details \MEDmeshStructElementVarAttWrDetails
+*/
+
+/** \ingroup MEDstructElementFortran
+    \fn subroutine mmhsaw(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, integer n, character*(*) val, integer cret) 
+  \brief \MEDmeshStructElementVarAttWrBrief L'attribut est de type chaine de caractere.
+  \param fid           \fid
+  \param name      \meshname
+  \param numdt         \numdt
+  \param numit         \numit
+  \param geotype       \mgeotype
+  \param aname    \varattname
+  \param n    \nentity
+  \param val         \value
+  \param cret  \error
+  \see MEDmeshStructElementVarAttWr
+  \details \MEDmeshStructElementVarAttWrDetails
+*/
+
+
+/** \ingroup MEDstructElementFortran
+    \fn subroutine mmhrar(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, real*8:dimension(*) val, integer cret) 
+  \brief \MEDmeshStructElementVarAttRdBrief L'attribut est de type reel.
+  \param fid           \fid
+  \param name      \meshname
+  \param numdt         \numdt
+  \param numit         \numit
+  \param geotype       \mgeotype
+  \param aname    \varattname
+  \param val         \value
+  \param cret  \error
+  \see MEDmeshStructElementVarAttRd
+  \details \MEDmeshStructElementVarAttRdDetails
+*/
+
+
+/** \ingroup MEDstructElementFortran
+    \fn subroutine mmhiar(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, integer:dimension(*) val, integer cret) 
+  \brief \MEDmeshStructElementVarAttRdBrief L'attribut est de type entier.
+  \param fid           \fid
+  \param name      \meshname
+  \param numdt         \numdt
+  \param numit         \numit
+  \param geotype       \mgeotype
+  \param aname    \varattname
+  \param val         \value
+  \param cret  \error
+  \see MEDmeshStructElementVarAttRd
+  \details \MEDmeshStructElementVarAttRdDetails
+*/
+
+/** \ingroup MEDstructElementFortran
+    \fn subroutine mmhsar(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, character*(*) val, integer cret) 
+  \brief \MEDmeshStructElementVarAttRdBrief L'attribut est de type chaine de caractere.
+  \param fid           \fid
+  \param name      \meshname
+  \param numdt         \numdt
+  \param numit         \numit
+  \param geotype       \mgeotype
+  \param aname    \varattname
+  \param val         \value
+  \param cret  \error
+  \see MEDmeshStructElementVarAttRd
+  \details \MEDmeshStructElementVarAttRdDetails
 */

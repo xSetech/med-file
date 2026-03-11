@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,10 +15,6 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-
-#ifndef MESGERR
-#define MESGERR 1
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
@@ -65,7 +61,7 @@ int MAJ_236_300_string_datasets(med_idt fid,
 /*   SSCRUTE(_pathi); */
 
 
-  _itmpbuff = (char *) malloc(nsubstring*sizeof(char)*isubstringsize);
+  _itmpbuff = (char *) malloc(nsubstring*sizeof(char)*isubstringsize+1);
 
   if ( _MEDdatasetStringLire(_datagroup,(char*)datasetname,_itmpbuff) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_DATASET,_pathi);
@@ -82,7 +78,7 @@ int MAJ_236_300_string_datasets(med_idt fid,
   };
 
   if ( isubstringsize != fsubstringsize ) {
-    _ftmpbuff = (char *) malloc(nsubstring*sizeof(char)*fsubstringsize);
+    _ftmpbuff = (char *) malloc(nsubstring*sizeof(char)*fsubstringsize+1);
     _MED23v30stringConvert(_ftmpbuff,fsubstringsize,_itmpbuff,isubstringsize,nsubstring);
   } else
     _ftmpbuff  = _itmpbuff;

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de MEDinterpBaseFunctionRd.c</title>
+<title>MED fichier:  Fichier source de med_misc.h</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,13 +16,13 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcfa33514a0b2dc319c6500a3d06641e.html">ci</a>
+  <div class="navpath"><a class="el" href="dir_7abccaf6b5c2e0bef9ff951597fbc54a.html">include</a>
   </div>
 </div>
 <div class="contents">
-<h1>MEDinterpBaseFunctionRd.c</h1><a href="a00343.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
+<h1>med_misc.h</h1><a href="a00343.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
 <a name="l00002"></a>00002 <span class="comment"> *</span>
-<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2011  EDF R&amp;D, CEA/DEN</span>
+<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
 <a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
 <a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
 <a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
@@ -37,135 +37,149 @@
 <a name="l00015"></a>00015 <span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <a name="l00016"></a>00016 <span class="comment"> */</span>
 <a name="l00017"></a>00017 
-<a name="l00018"></a>00018 
-<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00174.html">med.h</a>&gt;</span>
-<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00187.html">med_config.h</a>&gt;</span>
-<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00198.html">med_outils.h</a>&gt;</span>
-<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;hdf5.h&gt;</span>
-<a name="l00023"></a>00023 <span class="preprocessor">#include &lt;string.h&gt;</span>
-<a name="l00024"></a>00024 
-<a name="l00040"></a>00040 <a class="code" href="a00173.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
-<a name="l00041"></a><a class="code" href="a00820.html#gaa2535292c0b869d259acf04978657ba8">00041</a> <a class="code" href="a00820.html#gaa2535292c0b869d259acf04978657ba8" title="Cette routine permet la lecture d&amp;#39;une fonction de base/forme de l&amp;#39;interpolation...">MEDinterpBaseFunctionRd</a>( <span class="keyword">const</span> <a class="code" href="a00173.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>          fid,
-<a name="l00042"></a>00042                          <span class="keyword">const</span> <span class="keywordtype">char</span>*      <span class="keyword">const</span> interpname,
-<a name="l00043"></a>00043                          <span class="keyword">const</span> <span class="keywordtype">int</span>              basisfuncit,
-<a name="l00044"></a>00044                                <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*         nbofcoef,
-<a name="l00045"></a>00045                                <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>*   <span class="keyword">const</span> power,
-<a name="l00046"></a>00046                                <a class="code" href="a00173.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>* <span class="keyword">const</span> coefficient)
-<a name="l00047"></a>00047 {
-<a name="l00048"></a>00048   <a class="code" href="a00173.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>           _interpid=0,_bid=0;
-<a name="l00049"></a>00049   <a class="code" href="a00173.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>           _ret=-1;
-<a name="l00050"></a>00050   <span class="keywordtype">char</span>              _path[<a class="code" href="a00198.html#ae83ed25c364ccecc4eee95b9181b538d">MED_TAILLE_INTERP</a>+<a class="code" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<a class="code" href="a00198.html#a9fae44a40d2643bd3e342bc3ccb7de4f">MED_INTERP</a>;
-<a name="l00051"></a>00051   <span class="keywordtype">char</span>              _basisfuncname[<a class="code" href="a00173.html#a5ad5e5ac777d6bc82bb6d4ad38d7af53">MED_MAX_PARA</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
-<a name="l00052"></a>00052   <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           _nbofvariable  =0;
-<a name="l00053"></a>00053   <a class="code" href="a00001.html" title="Filtre de sélection.">med_filter</a>        _filter        = <a class="code" href="a00174.html#a12fb4e45273e33fdbad01821ca0d3ea8">MED_FILTER_INIT</a>;
-<a name="l00054"></a>00054 
-<a name="l00055"></a>00055   <span class="comment">/*</span>
-<a name="l00056"></a>00056 <span class="comment">   * On inhibe le gestionnaire d&apos;erreur</span>
-<a name="l00057"></a>00057 <span class="comment">   */</span>
-<a name="l00058"></a>00058   <a class="code" href="a00191.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();
-<a name="l00059"></a>00059 
-<a name="l00060"></a>00060   <span class="keywordflow">if</span> (basisfuncit &lt; 1 ) {
-<a name="l00061"></a>00061     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#acd0fe131855d42614cfd4be148090790">MED_ERR_RANGE</a>,<a class="code" href="a00188.html#ab3d5932043d08e77c1bd4f5089be04bb">MED_ERR_PARAMETER</a>,<span class="stringliteral">&quot;&quot;</span>);
-<a name="l00062"></a>00062     <a class="code" href="a00201.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(basisfuncit);
-<a name="l00063"></a>00063     <span class="keywordflow">goto</span> ERROR;
-<a name="l00064"></a>00064   }
-<a name="l00065"></a>00065 
-<a name="l00066"></a>00066   <a class="code" href="a00201.html#ac74d790a13110c04d37e8c7c374e6822">NOFINALBLANK</a>(interpname,ERROR);
-<a name="l00067"></a>00067   strcat(_path,interpname);
-<a name="l00068"></a>00068   <span class="comment">/*</span>
-<a name="l00069"></a>00069 <span class="comment">   * Ouverture du DataGroup /INTERP/&lt;interpname&gt;</span>
-<a name="l00070"></a>00070 <span class="comment">   */</span>
-<a name="l00071"></a>00071   <span class="keywordflow">if</span> ((_interpid = <a class="code" href="a00192.html#a778c188d23dbbf5488cc9339ffb73938">_MEDdatagroupOpen</a>(fid,_path)) &lt; 0) {
-<a name="l00072"></a>00072     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a0bbda4699e6c5e9a9c3189b702e6f6e6">MED_ERR_OPEN</a>,<a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,interpname);
-<a name="l00073"></a>00073     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);<span class="keywordflow">goto</span> ERROR;
-<a name="l00074"></a>00074   }
-<a name="l00075"></a>00075 
-<a name="l00076"></a>00076   <span class="comment">/*</span>
-<a name="l00077"></a>00077 <span class="comment">   * Lecture de l&apos;attribut MED_NOM_NBV</span>
-<a name="l00078"></a>00078 <span class="comment">   */</span>
-<a name="l00079"></a>00079   <span class="keywordflow">if</span> ( <a class="code" href="a00191.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(_interpid,<a class="code" href="a00198.html#a76edb2c91b45248dd19f94932419d10c">MED_NOM_NBV</a>,&amp;_nbofvariable) &lt; 0 ) {
-<a name="l00080"></a>00080     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00188.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>,_path);
-<a name="l00081"></a>00081     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<a class="code" href="a00198.html#a76edb2c91b45248dd19f94932419d10c">MED_NOM_NBV</a>);<a class="code" href="a00201.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(_nbofvariable);
-<a name="l00082"></a>00082     <span class="keywordflow">goto</span> ERROR;
-<a name="l00083"></a>00083   }
-<a name="l00084"></a>00084 
-<a name="l00085"></a>00085 
-<a name="l00086"></a>00086   sprintf(_basisfuncname,<span class="stringliteral">&quot;%0*li&quot;</span>,<a class="code" href="a00173.html#a5ad5e5ac777d6bc82bb6d4ad38d7af53">MED_MAX_PARA</a>,(<span class="keywordtype">long</span> ) basisfuncit);
-<a name="l00087"></a>00087   <span class="comment">/*</span>
-<a name="l00088"></a>00088 <span class="comment">   * Ouverture du DataGroup /INTERP/&lt;interpname&gt;/&lt;basisfuncit&gt;</span>
-<a name="l00089"></a>00089 <span class="comment">   */</span>
-<a name="l00090"></a>00090   <span class="keywordflow">if</span> ((_bid = <a class="code" href="a00192.html#a778c188d23dbbf5488cc9339ffb73938">_MEDdatagroupOpen</a>(_interpid,_basisfuncname)) &lt; 0) {
-<a name="l00091"></a>00091     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a0bbda4699e6c5e9a9c3189b702e6f6e6">MED_ERR_OPEN</a>,<a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,_path);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_basisfuncname);
-<a name="l00092"></a>00092     <span class="keywordflow">goto</span> ERROR;
-<a name="l00093"></a>00093   }
-<a name="l00094"></a>00094 
-<a name="l00095"></a>00095   <span class="comment">/*</span>
-<a name="l00096"></a>00096 <span class="comment">   * Lecture de l&apos;attribut MED_NOM_MCF</span>
-<a name="l00097"></a>00097 <span class="comment">   */</span>
-<a name="l00098"></a>00098   <span class="keywordflow">if</span> ( <a class="code" href="a00191.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(_bid,<a class="code" href="a00198.html#a81d338ea1664db366bf3ebc76f745efe">MED_NOM_MCF</a>,nbofcoef) &lt; 0 ) {
-<a name="l00099"></a>00099     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00188.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>,_path);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_basisfuncname);
-<a name="l00100"></a>00100     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<a class="code" href="a00198.html#a81d338ea1664db366bf3ebc76f745efe">MED_NOM_MCF</a>);<a class="code" href="a00201.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(*nbofcoef);
-<a name="l00101"></a>00101     <span class="keywordflow">goto</span> ERROR;
-<a name="l00102"></a>00102   }
+<a name="l00018"></a>00018 <span class="preprocessor">#ifndef MED_MISC_H</span>
+<a name="l00019"></a>00019 <span class="preprocessor"></span><span class="preprocessor">#define MED_MISC_H</span>
+<a name="l00020"></a>00020 <span class="preprocessor"></span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00321.html">med.h</a>&gt;</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;stdarg.h&gt;</span>
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024 <span class="preprocessor">#ifdef __cplusplus</span>
+<a name="l00025"></a>00025 <span class="preprocessor"></span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {
+<a name="l00026"></a>00026 <span class="preprocessor">#endif</span>
+<a name="l00027"></a>00027 <span class="preprocessor"></span>
+<a name="l00028"></a>00028 <span class="comment">/* Type fonction MED pour le versionement des APIs */</span>
+<a name="l00029"></a><a class="code" href="a00343_aa896a5dd96c1794c04cfe5d0f174c4e1.html#aa896a5dd96c1794c04cfe5d0f174c4e1">00029</a> <span class="keyword">typedef</span> void (*<a class="code" href="a00342_aa896a5dd96c1794c04cfe5d0f174c4e1.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a>)(int,...) ;
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00032"></a>00032 <a class="code" href="a00342_aa896a5dd96c1794c04cfe5d0f174c4e1.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a>    <a class="code" href="a00343_a14c531f20e56872270a13d943ce41e58.html#a14c531f20e56872270a13d943ce41e58">_MEDversionedApi3</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> name, <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> majeur,
+<a name="l00033"></a>00033                                  <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> mineur, <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> release);
+<a name="l00034"></a>00034 
+<a name="l00035"></a>00035 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00036"></a>00036 <a class="code" href="a00321_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85">med_access_mode</a> <a class="code" href="a00342_a9041638d8648f7e5b2596000974d9e6e.html#a9041638d8648f7e5b2596000974d9e6e">_MEDmodeAcces</a> (<a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> oid);
+<a name="l00037"></a>00037 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00038"></a>00038 <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>         <a class="code" href="a00342_abf5ca3317c3654ea316a167e37ca5c55.html#abf5ca3317c3654ea316a167e37ca5c55">_MEDsetModeAcces</a>(<a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <a class="code" href="a00321_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85">med_access_mode</a> mode);
+<a name="l00039"></a>00039 
+<a name="l00040"></a>00040 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00041"></a>00041 <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>           <a class="code" href="a00343_a464230e11f8b5ec33b944e6649ad0c4c.html#a464230e11f8b5ec33b944e6649ad0c4c">_MEDfileVersionSetCache</a>(<span class="keyword">const</span> <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> oid,<span class="keyword">const</span> <a class="code" href="a00244.html" title="Structure d&amp;#39;acceuil du numéro de version MED d&amp;#39;un fichier.">med_file_version</a> v);
+<a name="l00042"></a>00042 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00043"></a>00043 <a class="code" href="a00244.html" title="Structure d&amp;#39;acceuil du numéro de version MED d&amp;#39;un fichier.">med_file_version</a>  <a class="code" href="a00343_aca7328ec48e37b658062ff83a4771667.html#aca7328ec48e37b658062ff83a4771667">_MEDfileVersion</a>(<span class="keyword">const</span> <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> oid);
+<a name="l00044"></a>00044 
+<a name="l00045"></a>00045 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00046"></a>00046 <a class="code" href="a00321_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> <a class="code" href="a00343_ad7c8ad0010725e9de76589982d97edef.html#ad7c8ad0010725e9de76589982d97edef">_MEDfieldChecked</a>(<span class="keyword">const</span> <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> oid,<span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> fieldname);
+<a name="l00047"></a>00047 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00048"></a>00048 <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00343_a27a6286e0f0becae3604abb9370834c7.html#a27a6286e0f0becae3604abb9370834c7">_MEDfieldCheckedSetCache</a>(<span class="keyword">const</span> <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>      oid,
+<a name="l00049"></a>00049                                  <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> fieldname,
+<a name="l00050"></a>00050                                  <span class="keyword">const</span> <a class="code" href="a00321_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a>         ischecked);
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052 <span class="comment">/* CHAINES DE CARACTERES FORTRAN =&gt; C */</span>
+<a name="l00053"></a>00053 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00054"></a>00054 <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00342_aeb99bd96bc13c689ab70befe05a84a88.html#aeb99bd96bc13c689ab70befe05a84a88">_MEDcstring</a>(<span class="keywordtype">char</span> *source, <span class="keywordtype">char</span> *dest);
+<a name="l00055"></a>00055 
+<a name="l00056"></a>00056 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00057"></a>00057 <span class="keywordtype">char</span> *<a class="code" href="a00342_a4094a59f2efada3124f69f9b3ae8f785.html#a4094a59f2efada3124f69f9b3ae8f785">_MED1cstring</a>(<span class="keywordtype">char</span> *chaine,<span class="keywordtype">int</span> longueur_reelle,<span class="keywordtype">int</span> longueur_fixee);
+<a name="l00058"></a>00058 
+<a name="l00059"></a>00059 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00060"></a>00060 <span class="keywordtype">char</span> *<a class="code" href="a00342_ad9fbdd2fe9e8a3ad492a674d3def67b7.html#ad9fbdd2fe9e8a3ad492a674d3def67b7">_MED2cstring</a>(<span class="keywordtype">char</span> *chaine, <span class="keywordtype">int</span> longueur);
+<a name="l00061"></a>00061 
+<a name="l00062"></a>00062 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00063"></a>00063 <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00342_a992df60eb088b3e3138a7c59596b8339.html#a992df60eb088b3e3138a7c59596b8339">_MEDcstringFree</a>(<span class="keywordtype">char</span> *chaine);
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00066"></a>00066 <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00342_acaf1de91642347cf35032cfab90afb1c.html#acaf1de91642347cf35032cfab90afb1c">_MEDfstring</a>(<span class="keywordtype">char</span> *chaine, <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> longueur_fixee);
+<a name="l00067"></a>00067 
+<a name="l00068"></a>00068 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00069"></a>00069 <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00343_a344607a42ba2ae584f8c86705b0eb1f7.html#a344607a42ba2ae584f8c86705b0eb1f7">_MEDc2fString</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *   <span class="keyword">const</span> chainec,
+<a name="l00070"></a>00070                             <span class="keywordtype">char</span> *   <span class="keyword">const</span> chainef,
+<a name="l00071"></a>00071                       <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>        longueur_buffer77);
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073 
+<a name="l00074"></a>00074 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00075"></a>00075 <a class="code" href="a00343_acae0c4fd73e7a11b7abc408395c6a387.html#acae0c4fd73e7a11b7abc408395c6a387">_MEDgetDatasetName</a>(<span class="keywordtype">char</span> * <span class="keyword">const</span> datasetname,
+<a name="l00076"></a>00076                    <span class="keyword">const</span> <a class="code" href="a00321_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61b">med_data_type</a> datatype,
+<a name="l00077"></a>00077                    <a class="code" href="a00321_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8">med_connectivity_mode</a> cmode );
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00080"></a>00080 <a class="code" href="a00343_ad568aede33eb3162ab718bd2fff6924a.html#ad568aede33eb3162ab718bd2fff6924a">_MEDgetDatasetParameter</a>(<span class="keyword">const</span> <a class="code" href="a00321_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61b">med_data_type</a>         meddatatype,
+<a name="l00081"></a>00081                         <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>               spacedim,
+<a name="l00082"></a>00082                         <span class="keyword">const</span> <a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>       entitytype,
+<a name="l00083"></a>00083                         <span class="keyword">const</span> <a class="code" href="a00321_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>     geotype,
+<a name="l00084"></a>00084                         <span class="keyword">const</span> <a class="code" href="a00321_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8">med_connectivity_mode</a> cmode,
+<a name="l00085"></a>00085                         <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>             nvalueperentity,
+<a name="l00086"></a>00086                         <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>             nconstituentpervalue);
+<a name="l00087"></a>00087 
+<a name="l00088"></a>00088 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00089"></a>00089 <a class="code" href="a00343_a7e52f3a5af1640ce50b804055951916b.html#a7e52f3a5af1640ce50b804055951916b">_MEDgetDatatype</a>(<a class="code" href="a00321_a9e37f31e6c445d096158e87f07911845.html#a9e37f31e6c445d096158e87f07911845">med_internal_type</a>  * <span class="keyword">const</span> datatype,
+<a name="l00090"></a>00090                 <span class="keyword">const</span> <a class="code" href="a00321_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61b">med_data_type</a>        meddatatype,
+<a name="l00091"></a>00091                 <a class="code" href="a00321_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8">med_connectivity_mode</a>      cmode );
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00094"></a>00094 <a class="code" href="a00343_ab4e1c31aadc6ddd644b12f7837dbc64e.html#ab4e1c31aadc6ddd644b12f7837dbc64e">_MEDgetEntityTypeName</a>(<span class="keywordtype">char</span> * <span class="keyword">const</span> entitytypename,
+<a name="l00095"></a>00095                       <span class="keyword">const</span> <a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entitytype);
+<a name="l00096"></a>00096 
+<a name="l00097"></a>00097 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00098"></a>00098 <a class="code" href="a00343_a49b71bd6c30ad84e77e2afe87bdf19b2.html#a49b71bd6c30ad84e77e2afe87bdf19b2">_MEDgetGeometricParameter</a>(<span class="keyword">const</span> <a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>       entitytype,
+<a name="l00099"></a>00099                           <span class="keyword">const</span> <a class="code" href="a00321_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>     geotype,
+<a name="l00100"></a>00100                           <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>             entdim,
+<a name="l00101"></a>00101                           <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>             nnodes,
+<a name="l00102"></a>00102                           <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>             nndes);
 <a name="l00103"></a>00103 
-<a name="l00104"></a>00104   <span class="comment">/*TODO : Créer un _MEDdatasetSimpleWr */</span>
-<a name="l00105"></a>00105   <span class="keywordflow">if</span> ( <a class="code" href="a00822.html#gae1f9417219e380997e6f2e7acf52701a">MEDfilterEntityCr</a>(fid, *nbofcoef, 1, 1, <a class="code" href="a00174.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,
-<a name="l00106"></a>00106                          <a class="code" href="a00173.html#a0ac861d71fe5e0be056a86f9212f1c6aa5c7f85d1c271fe5dbaf9e9f1d3211fea">MED_NO_INTERLACE</a>,<a class="code" href="a00174.html#a3f7b3a3c5ddcaba3fa1741a367503c8da1d61fac0ada3cd4e77ded20e1e0a26d1">MED_UNDEF_PFLMODE</a>,
-<a name="l00107"></a>00107                          <a class="code" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>, <a class="code" href="a00174.html#a8b92417867556c2e2e2d4fe488bafbe7">MED_UNDEF_SIZE</a>, NULL, &amp;_filter) &lt; 0 ) {
-<a name="l00108"></a>00108     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a92354d1153d9e053407f2f8c0dedbda7">MED_ERR_CREATE</a>,<a class="code" href="a00188.html#a2a30a97f3fd5a2961e657aeb19cccfb1">MED_ERR_FILTER</a>,<a class="code" href="a00188.html#aa1affd3ee23414745279fb205d22afd4">MED_ERR_INTERNAL_MSG</a>);
-<a name="l00109"></a>00109     <span class="keywordflow">goto</span> ERROR;
-<a name="l00110"></a>00110   }
+<a name="l00104"></a>00104 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00105"></a>00105 <a class="code" href="a00343_af82146b3229927829e37391f8843c051.html#af82146b3229927829e37391f8843c051">_MEDgetDynGeometricParameter</a>(<span class="keyword">const</span> <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid,
+<a name="l00106"></a>00106                              <span class="keyword">const</span> <a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>       entitytype,
+<a name="l00107"></a>00107                              <span class="keyword">const</span> <a class="code" href="a00321_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>     geotype,
+<a name="l00108"></a>00108                              <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>             entdim,
+<a name="l00109"></a>00109                              <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>             nnodes,
+<a name="l00110"></a>00110                              <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>             ncells);
 <a name="l00111"></a>00111 
-<a name="l00112"></a>00112   <span class="keywordflow">if</span> ( <a class="code" href="a00192.html#a0428c271f1105f07210713f474eb4193">_MEDdatasetRd</a>(_bid,<a class="code" href="a00198.html#a46843bfd692703cb652f352d2d5a44b4">MED_NOM_COE</a>,<a class="code" href="a00174.html#a9e37f31e6c445d096158e87f07911845ac06d7cc1284fe37323bc5e512231816e">MED_INTERNAL_FLOAT64</a>,&amp;_filter, (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> * <span class="keyword">const</span>) coefficient) &lt; 0) {
-<a name="l00113"></a>00113     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ada9ad358d137c53e288ff59d49e45541">MED_ERR_WRITE</a>,<a class="code" href="a00188.html#ae9cecfecbca4769bf789da4ed2c944be">MED_ERR_DATASET</a>,<a class="code" href="a00198.html#a46843bfd692703cb652f352d2d5a44b4">MED_NOM_COE</a>);
-<a name="l00114"></a>00114     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_basisfuncname);
-<a name="l00115"></a>00115     <span class="keywordflow">goto</span> ERROR;
-<a name="l00116"></a>00116   }
+<a name="l00112"></a>00112 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00113"></a>00113 <a class="code" href="a00343_abeddb06615d34bca74b0298c3a32ba2d.html#abeddb06615d34bca74b0298c3a32ba2d">_MEDgetInternalGeometryTypeName</a>(<span class="keywordtype">char</span> * <span class="keyword">const</span> geotypename,<a class="code" href="a00321_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype);
+<a name="l00114"></a>00114 
+<a name="l00115"></a>00115 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00116"></a>00116 <a class="code" href="a00343_aa33c79e8d914dd3b91fbd9803a9fe4e2.html#aa33c79e8d914dd3b91fbd9803a9fe4e2">_MEDgetExternalGeometryTypeName</a>(<span class="keywordtype">char</span> * <span class="keyword">const</span> geotypename,<a class="code" href="a00321_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype);
 <a name="l00117"></a>00117 
-<a name="l00118"></a>00118   <span class="keywordflow">if</span> ( <a class="code" href="a00822.html#ga5e48f17469f18350f3dd1d9bee49e1fb" title="Désalloue les ressources hdf détenues par un filtre.">MEDfilterClose</a>(&amp;_filter) &lt; 0 ) {
-<a name="l00119"></a>00119     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a444c5e2cb5b9f60b769909297300ac14">MED_ERR_CLOSE</a>,<a class="code" href="a00188.html#a2a30a97f3fd5a2961e657aeb19cccfb1">MED_ERR_FILTER</a>,<a class="code" href="a00188.html#a55befe5c0e7aab817a19a9a4f4feb040">MED_ERR_STRUCT_ELEMENT_MSG</a>);
-<a name="l00120"></a>00120     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);
-<a name="l00121"></a>00121     <span class="keywordflow">goto</span> ERROR;
-<a name="l00122"></a>00122   }
-<a name="l00123"></a>00123 
-<a name="l00124"></a>00124 
-<a name="l00125"></a>00125   <span class="keywordflow">if</span> ( <a class="code" href="a00822.html#gae1f9417219e380997e6f2e7acf52701a">MEDfilterEntityCr</a>(fid, (*nbofcoef)*_nbofvariable, 1, 1, <a class="code" href="a00174.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,
-<a name="l00126"></a>00126                          <a class="code" href="a00173.html#a0ac861d71fe5e0be056a86f9212f1c6aa5c7f85d1c271fe5dbaf9e9f1d3211fea">MED_NO_INTERLACE</a>,<a class="code" href="a00174.html#a3f7b3a3c5ddcaba3fa1741a367503c8da1d61fac0ada3cd4e77ded20e1e0a26d1">MED_UNDEF_PFLMODE</a>,
-<a name="l00127"></a>00127                          <a class="code" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>, <a class="code" href="a00174.html#a8b92417867556c2e2e2d4fe488bafbe7">MED_UNDEF_SIZE</a>, NULL, &amp;_filter) &lt; 0 ) {
-<a name="l00128"></a>00128     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a92354d1153d9e053407f2f8c0dedbda7">MED_ERR_CREATE</a>,<a class="code" href="a00188.html#a2a30a97f3fd5a2961e657aeb19cccfb1">MED_ERR_FILTER</a>,<a class="code" href="a00188.html#aa1affd3ee23414745279fb205d22afd4">MED_ERR_INTERNAL_MSG</a>);
-<a name="l00129"></a>00129     <span class="keywordflow">goto</span> ERROR;
-<a name="l00130"></a>00130   }
-<a name="l00131"></a>00131 
-<a name="l00132"></a>00132   <span class="keywordflow">if</span> ( <a class="code" href="a00192.html#a0428c271f1105f07210713f474eb4193">_MEDdatasetRd</a>(_bid,<a class="code" href="a00198.html#ae399c2522bf3d462118114291fa29abc">MED_NOM_POW</a>,<a class="code" href="a00174.html#a9e37f31e6c445d096158e87f07911845a272cd78f24373ef1d2519f359909838e">MED_INTERNAL_INT</a>,&amp;_filter, (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> * <span class="keyword">const</span>) power) &lt; 0) {
-<a name="l00133"></a>00133     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ada9ad358d137c53e288ff59d49e45541">MED_ERR_WRITE</a>,<a class="code" href="a00188.html#ae9cecfecbca4769bf789da4ed2c944be">MED_ERR_DATASET</a>,<a class="code" href="a00198.html#ae399c2522bf3d462118114291fa29abc">MED_NOM_POW</a>);
-<a name="l00134"></a>00134     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_basisfuncname);
-<a name="l00135"></a>00135     <span class="keywordflow">goto</span> ERROR;
-<a name="l00136"></a>00136   }
-<a name="l00137"></a>00137 
-<a name="l00138"></a>00138   <span class="keywordflow">if</span> ( <a class="code" href="a00822.html#ga5e48f17469f18350f3dd1d9bee49e1fb" title="Désalloue les ressources hdf détenues par un filtre.">MEDfilterClose</a>(&amp;_filter) &lt; 0 ) {
-<a name="l00139"></a>00139     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a444c5e2cb5b9f60b769909297300ac14">MED_ERR_CLOSE</a>,<a class="code" href="a00188.html#a2a30a97f3fd5a2961e657aeb19cccfb1">MED_ERR_FILTER</a>,<a class="code" href="a00188.html#a55befe5c0e7aab817a19a9a4f4feb040">MED_ERR_STRUCT_ELEMENT_MSG</a>);
-<a name="l00140"></a>00140     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);
-<a name="l00141"></a>00141     <span class="keywordflow">goto</span> ERROR;
-<a name="l00142"></a>00142   }
-<a name="l00143"></a>00143 
-<a name="l00144"></a>00144 
-<a name="l00145"></a>00145   _ret=0;
-<a name="l00146"></a>00146  ERROR:
+<a name="l00118"></a>00118 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00119"></a>00119 <a class="code" href="a00343_a9e173a6b4b4bdf444d62012d6c1fb4b0.html#a9e173a6b4b4bdf444d62012d6c1fb4b0">_MEDmeshtypeCompatibility</a>(<span class="keyword">const</span> <a class="code" href="a00321_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61b">med_data_type</a> meddatatype,
+<a name="l00120"></a>00120                           <span class="keyword">const</span> <a class="code" href="a00321_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1">med_mesh_type</a> meshtype );
+<a name="l00121"></a>00121 
+<a name="l00122"></a>00122 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00123"></a>00123 <a class="code" href="a00343_a0e4a5f055093a30a2d55fa5733d665a0.html#a0e4a5f055093a30a2d55fa5733d665a0">_MEDsetFilter</a>(<span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nspaces, <span class="keyword">const</span> <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>* <span class="keyword">const</span> memspace,
+<a name="l00124"></a>00124               <span class="keyword">const</span> <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> *<span class="keyword">const</span> diskspace, <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nentity,
+<a name="l00125"></a>00125               <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nvaluesperentity, <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nconstituentpervalue,
+<a name="l00126"></a>00126               <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> constituentselect, <span class="keyword">const</span> <a class="code" href="a00321_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> switchmode,
+<a name="l00127"></a>00127               <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> filterarraysize, <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> profilearraysize, <span class="keyword">const</span> <a class="code" href="a00321_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a> storagemode,
+<a name="l00128"></a>00128               <span class="keyword">const</span> <span class="keywordtype">char</span>* <span class="keyword">const</span> profilename, <a class="code" href="a00245.html" title="Filtre de sélection.">med_filter</a>* <span class="keyword">const</span> filter);
+<a name="l00129"></a>00129 
+<a name="l00130"></a>00130 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00131"></a>00131 <a class="code" href="a00343_a02375afd4bb9afe51c45df39d321a252.html#a02375afd4bb9afe51c45df39d321a252">_MEDcheckVersion30</a>(<a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid);
+<a name="l00132"></a>00132 
+<a name="l00133"></a>00133 <span class="comment">/*From C++*/</span>
+<a name="l00134"></a>00134 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>
+<a name="l00135"></a>00135 <a class="code" href="a00346_a86c364582d2209692bdbb5669c6bdf47.html#a86c364582d2209692bdbb5669c6bdf47">MEDversionLire</a>(<a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *majeur, <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *mineur, <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *release);
+<a name="l00136"></a>00136 
+<a name="l00137"></a>00137 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00138"></a>00138 <a class="code" href="a00321_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00343_aab891e0bf8ad55b3d5fe84be500ad300.html#aab891e0bf8ad55b3d5fe84be500ad300">MEDgetGeometryTypeFromName</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> keycharpart);
+<a name="l00139"></a>00139 
+<a name="l00140"></a>00140 <span class="keyword">extern</span> <a class="code" href="a00363_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a>
+<a name="l00141"></a>00141 <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00343_a56cb602268e80f61534161f8cf064662.html#a56cb602268e80f61534161f8cf064662">_MEDgetSupportMeshNbOfEntities</a>(<a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>                   fid,
+<a name="l00142"></a>00142                                        <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span>        smeshname,
+<a name="l00143"></a>00143                                        <a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> * <span class="keyword">const</span>   smeshentitype,
+<a name="l00144"></a>00144                                        <a class="code" href="a00321_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> * <span class="keyword">const</span> smeshgeotype,
+<a name="l00145"></a>00145                                        <span class="keywordtype">char</span> * <span class="keyword">const</span>              smeshgeotypename,
+<a name="l00146"></a>00146                                        <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>           smeshnentity);
 <a name="l00147"></a>00147 
-<a name="l00148"></a>00148   <span class="keywordflow">if</span> (_interpid&gt;0)            <span class="keywordflow">if</span> (<a class="code" href="a00191.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(_interpid) &lt; 0) {
-<a name="l00149"></a>00149     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a444c5e2cb5b9f60b769909297300ac14">MED_ERR_CLOSE</a>,<a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,_path);
-<a name="l00150"></a>00150     <a class="code" href="a00201.html#a842c3eacac6f6ea4c36848cd7cd955c2">ISCRUTE_id</a>(_interpid);
-<a name="l00151"></a>00151   }
+<a name="l00148"></a>00148 <span class="comment">/* Gestion des messages d&apos;erreur */</span>
+<a name="l00149"></a>00149 <span class="comment">/* extern MEDC_EXPORT */</span>
+<a name="l00150"></a>00150 <span class="comment">/* void exit_if(char * fichier,int ligne, int condition,char * message, char * arg); */</span>
+<a name="l00151"></a>00151 <span class="preprocessor">#include &lt;<a class="code" href="a00337.html">med_exit_if.h</a>&gt;</span>
 <a name="l00152"></a>00152 
-<a name="l00153"></a>00153   <span class="keywordflow">if</span> (_bid&gt;0)            <span class="keywordflow">if</span> (<a class="code" href="a00191.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(_bid) &lt; 0) {
-<a name="l00154"></a>00154     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a444c5e2cb5b9f60b769909297300ac14">MED_ERR_CLOSE</a>,<a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,_basisfuncname);
-<a name="l00155"></a>00155     <a class="code" href="a00201.html#a842c3eacac6f6ea4c36848cd7cd955c2">ISCRUTE_id</a>(_bid);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);
-<a name="l00156"></a>00156   }
-<a name="l00157"></a>00157 
-<a name="l00158"></a>00158   <span class="keywordflow">return</span> _ret;
-<a name="l00159"></a>00159 }
+<a name="l00153"></a>00153 <span class="preprocessor">#ifdef __cplusplus</span>
+<a name="l00154"></a>00154 <span class="preprocessor"></span>}
+<a name="l00155"></a>00155 <span class="preprocessor">#endif</span>
+<a name="l00156"></a>00156 <span class="preprocessor"></span>
+<a name="l00157"></a>00157 <span class="preprocessor">#endif </span><span class="comment">/* MED_MISC_H */</span>
+<a name="l00158"></a>00158 
 </pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:23 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:34 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

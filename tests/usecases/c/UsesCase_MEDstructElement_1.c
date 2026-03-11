@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -81,16 +81,15 @@ int main (int argc, char **argv) {
 				    110., 20., 20.,
 				    120., 20., 20.
   };
-  const med_int meshseg2connectivity[12] = {  6,7,
-					      7,8,
-					      8,9,
-					      9,10,
-					      10,11,
-					      11,12 };
+  const med_int beamconnectivity[12] = {  6,7,
+					  7,8,
+					  8,9,
+					  9,10,
+					  10,11,
+					  11,12 };
   med_int nentity;
   const med_int labels[3] = { 1, 2, 3 }; /* nodes numbers */
   const med_int ballconnectivity[2] = { 4, 5 }; /* nodes numbers */
-  const med_int beamconnectivity[6] = { 1, 2, 3, 4, 5, 6}; /* cells numbers */
   const med_float balldiameter[2] = { 2.0, 5.8 };
   const med_int nquad4=4;
   const med_int beamsectionconnectivity[4*4] = { 4,5,2,1,
@@ -150,7 +149,7 @@ int main (int argc, char **argv) {
 		       MED_CARTESIAN, axisname, unitname) < 0) {
     MESSAGE("ERROR : creating a support mesh ...");
     goto ERROR;
-  }  
+  }
 
   nnode = 9;
   if (MEDmeshNodeCoordinateWr(fid, beamsectionname, MED_NO_DT, MED_NO_IT, 0.0,
@@ -195,7 +194,7 @@ int main (int argc, char **argv) {
   }
 
 
-  /* a beam */
+  /* A beam */
   strcpy(elementname,MED_BEAM_NAME);
   if ((geotype = MEDstructElementCr(fid, elementname, elementdim, beamsupportname,
 				    MED_CELL,MED_SEG2)) < 0) {
@@ -215,13 +214,13 @@ int main (int argc, char **argv) {
   /* create the profile */
     if (MEDprofileWr(fid, profilename, profilesize, profile ) < 0) {
     MESSAGE("ERROR : create profile ...");
-    goto ERROR; 
+    goto ERROR;
   }
   /* write the constant attribute */
-  if (MEDstructElementConstAttWithProfileWr(fid, 
+  if (MEDstructElementConstAttWithProfileWr(fid,
 					    elementname,
-					    "BEAM_EXTREMITIES_LABELS", 
-					    MED_ATT_NAME, 
+					    "BEAM_EXTREMITIES_LABELS",
+					    MED_ATT_NAME,
 					    ncomp,
 					    MED_CELL,
 					    profilename,
@@ -248,15 +247,16 @@ int main (int argc, char **argv) {
     goto ERROR;
   }
 
-  /* mesh BEAM_MODEL struct element mesh support connectivity write */
+  /* 1 beam */
   nentity = 1;
   SSCRUTE(elementname);
   geotype = MEDstructElementGeotype(fid,elementname);
   ISCRUTE(geotype);
-  if (MEDmeshElementConnectivityWr(fid, computmeshname, MED_NO_DT, MED_NO_IT, 0.0, 
-				   MED_STRUCT_ELEMENT, geotype , MED_NODAL, MED_FULL_INTERLACE,
-				   nentity, meshseg2connectivity) < 0) {
-    MESSAGE("ERROR : writing beams model mesh support connectivity ...");
+
+  if (MEDmeshElementConnectivityWr(fid,computmeshname, MED_NO_DT, MED_NO_IT, MED_UNDEF_DT,
+				   MED_STRUCT_ELEMENT, geotype, MED_NODAL,
+				   MED_FULL_INTERLACE, nentity, beamconnectivity) < 0 ) {
+    MESSAGE("ERROR : beam connectivity ...");
     goto ERROR;
   }
 
@@ -304,17 +304,6 @@ int main (int argc, char **argv) {
     goto ERROR;
   }
 
-  /* 1 beam */
-  strcpy(elementname,MED_BEAM_NAME);
-  nentity = 1;
-  geotype = MEDstructElementGeotype(fid,elementname);
-
-  if (MEDmeshElementConnectivityWr(fid,computmeshname, MED_NO_DT, MED_NO_IT, MED_UNDEF_DT,
-				   MED_STRUCT_ELEMENT, geotype, MED_NODAL,
-				   MED_FULL_INTERLACE, nentity, beamconnectivity) < 0 ) {
-    MESSAGE("ERROR : beam connectivity ...");
-    goto ERROR;
-  }
 
   ret=0;
  ERROR:

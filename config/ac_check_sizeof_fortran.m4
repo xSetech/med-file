@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -37,6 +37,7 @@ AC_DEFUN([AC_CHECK_SIZEOF_FORTRAN], [
 #       include <stdio.h>
 #         define CSIZE F77_FUNC(csize,CSIZE)
 #         define FSIZE F77_FUNC(fsize,FSIZE)
+	void FSIZE();
         static long size_val;
         /* Called by Fortran */
         void CSIZE (i1p, i2p)

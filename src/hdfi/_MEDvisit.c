@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -35,10 +35,10 @@ _MEDvisit(const med_idt fid, const char * const srcpath, const char * const dstp
 
   visitordatas _data;
 
+  med_access_mode MED_ACCESS_MODE;
+
   _data.srcpath=(char*)srcpath;
   _data.dstpath=(char*)dstpath;
-
-  med_access_mode MED_ACCESS_MODE;
 
   if ( (MED_ACCESS_MODE = _MEDmodeAcces(fid) ) == MED_ACC_UNDEF ) {
     MESSAGE("Impossible de déterminer le mode d'acces au fichier ");

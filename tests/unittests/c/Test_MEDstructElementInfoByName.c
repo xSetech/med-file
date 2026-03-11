@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -40,12 +40,12 @@ int main (int argc, char **argv)
   med_int         _elementdim1=3;
   char            _supportmeshname1[MED_NAME_SIZE+1]="";
   med_entity_type _entitytype1=MED_UNDEF_ENTITY_TYPE;
-  med_int         _nbofnode1=0;
-  med_int         _nbofcell1=0;
+  med_int         _nnode1=0;
+  med_int         _ncell1=0;
   med_int         _geocelltype1=MED_NONE;
-  med_int         _nbofconstantatribute1=0;
+  med_int         _nconstantatribute1=0;
   med_bool        _anyprofile1=0;
-  med_int         _nbofvariableattribute1=0;
+  med_int         _nvariableattribute1=0;
 
 
   /* Ouverture en mode lecture du fichier Test_MEDstructuElement.med */
@@ -62,22 +62,22 @@ int main (int argc, char **argv)
 			       &_elementdim1,
 			       _supportmeshname1,
 			       &_entitytype1,
-			       &_nbofnode1,
-			       &_nbofcell1,
+			       &_nnode1,
+			       &_ncell1,
 			       &_geocelltype1,
-			       &_nbofconstantatribute1,
+			       &_nconstantatribute1,
 			       &_anyprofile1,
-			       &_nbofvariableattribute1
+			       &_nvariableattribute1
 			       )
     ) return -1;
 
   fprintf(stdout,"Elément de structure |%s| de type géométrique n° %d et de dimension %d\n",_elementname1,_geotype,_elementdim1);
   if ( strlen(_supportmeshname1) ) {
     fprintf(stdout,"\t Maillage support de nom |%s|",_supportmeshname1);
-    if (_nbofcell1)
-      fprintf(stdout," avec %d mailles de type %d et ",_nbofcell1,_geocelltype1);
-    if (_nbofnode1)
-      fprintf(stdout," avec %d noeuds\n",_nbofnode1);
+    if (_ncell1)
+      fprintf(stdout," avec %d mailles de type %d et ",_ncell1,_geocelltype1);
+    if (_nnode1)
+      fprintf(stdout," avec %d noeuds\n",_nnode1);
     else {
       fprintf(stderr,"\n Erreur : les noeuds doivent être définis s'il existe un maillage support\n");
     }

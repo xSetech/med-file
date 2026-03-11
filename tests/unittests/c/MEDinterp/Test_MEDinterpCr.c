@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -46,8 +46,8 @@ int main (int argc, char **argv)
   const char         _interpname1[]   ="interpname1";
   med_geometry_type  _geotype1        =MED_TRIA3;
   med_bool           _cellnodes1      =MED_TRUE;
-/*   med_int            _nbofbasisfunc1  =3; */
-  med_int            _nbofvariable1   =2;
+/*   med_int            _nbasisfunc1  =3; */
+  med_int            _nvariable1   =2;
   med_int            _maxdegree1      =1;
   med_int            _nmaxcoefficient1=3;
 
@@ -62,7 +62,7 @@ int main (int argc, char **argv)
 			   _interpname1,
 			   _geotype1,
 			   _cellnodes1,
-			   _nbofvariable1,
+			   _nvariable1,
 			   _maxdegree1,
 			   _nmaxcoefficient1
 			   ) <0) ) {

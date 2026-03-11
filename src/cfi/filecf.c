@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -51,8 +51,8 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFOPE(const char const *name,
-		  const unsigned int bidon, 
+MFIFOPE(const char const *name,
+		const unsigned int bidon,
 		  const int const *access, 
 		  const med_int const *len)
 #else
@@ -67,8 +67,8 @@ nmfifope (const char const *name,
   med_access_mode _access;
 
   /* Cette méthode a pour unique but de forcer la construction
-   de l'objet MedVersionedApiF et donc la mise à jour de MedVersionedApi
-  avec les APis fortran. Certains compilateurs suppriment le symbole MedVersionedApiF
+   de l'objet MedVersionedApi3F et donc la mise à jour de MedVersionedApi3
+  avec les APis fortran. Certains compilateurs suppriment le symbole MedVersionedApi3F
   croyant qu'il nest pas utilisé et la mise à jour de MedVersionedApi n'est
   alors pas effectuée.*/
   f77Api3IsSet(MedVersionedApi3F);
@@ -89,7 +89,7 @@ nmfifope (const char const *name,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFCLO(med_int *fid)
+MFIFCLO(med_int *fid)
 #else
 med_int
 nmfifclo(med_int *fid)
@@ -106,7 +106,7 @@ nmfifclo(med_int *fid)
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFCOW(const med_int const *fid,
+MFIFCOW(const med_int const *fid,
 		  const char const *comment,
 		  const unsigned int bidon,
 		  const med_int *commentlen)
@@ -135,7 +135,7 @@ nmfifcow(const med_int const *fid,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFCOR(const med_int const *fid,
+MFIFCOR(const med_int const *fid,
 		  char const *comment,
 		  const unsigned int bidon,
 		  const med_int *commentlen)
@@ -160,7 +160,7 @@ nmfifcor(const med_int const *fid,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFNVR(const med_int const *fid,
+MFIFNVR(const med_int const *fid,
 		  med_int* const major, 
 		  med_int* const minor, 
 		  med_int* const release)
@@ -183,7 +183,7 @@ nmfifnvr(const med_int const *fid,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFSVR(const med_int const *fid,
+MFIFSVR(const med_int const *fid,
 		  char* const medversion, 
 		  const unsigned int bidon, 
 		  const med_int const *len)
@@ -207,11 +207,11 @@ nmfifsvr(const med_int const *fid,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFCOM(const char const *name,
-		  const med_int const *len,
-		  med_int const *hdfok,
-		  med_int const *medok)
-)
+MFIFCOM(const char const *name,
+		    const unsigned int bidon,
+		    const med_int const *len,
+		    med_int *hdfok,
+		    med_int *medok)
 #else
 med_int
 nmfifcom(const char const *name,
@@ -241,7 +241,7 @@ nmfifcom(const char const *name,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFOMN (med_int  *fid,
+MFIFOMN (med_int  *fid,
 		   char *fname,
 		   unsigned int bidon,
 		   med_int *len,
@@ -271,7 +271,7 @@ nmfifomn(med_int  *fid,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFIFOUN (const med_int const *fid,
+MFIFOUN (const med_int const *fid,
 		   med_int const *mid,
 		   const med_int const *class)
 #else

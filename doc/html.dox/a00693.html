@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier test30.c</title>
+<title>MED fichier: Référence du fichier MEDstructElementConstAttRd.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,157 +16,31 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_ba46011aeafd781e3c350f50ac4ad407.html">tests</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_9047ee22b6a97930d3fc27638d0ddb32.html">c</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcfa33514a0b2dc319c6500a3d06641e.html">ci</a>
   </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier test30.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00202_source.html">med_utils.h</a>&gt;</code><br/>
+<h1>Référence du fichier MEDstructElementConstAttRd.c</h1><code>#include &lt;<a class="el" href="a00321_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00334_source.html">med_config.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00345_source.html">med_outils.h</a>&gt;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
+<code>#include &lt;stdlib.h&gt;</code><br/>
 <div class="dynheader">
-Graphe des dépendances par inclusion de test30.c:</div>
+Graphe des dépendances par inclusion de MEDstructElementConstAttRd.c:</div>
 <div class="dynsection">
-<div class="center"><img src="a01428.jpg" border="0" usemap="#test30_8c_map" alt=""/></div>
-<map name="test30_8c_map" id="test30_8c">
-<area shape="rect" href="a00174.html" title="med.h" alt="" coords="107,80,165,107" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="248,80,339,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="88,155,184,181" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="184,229,299,256" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="296,155,397,181" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="421,155,504,181" /></map>
+<div class="center"><img src="a01619.jpg" border="0" usemap="#MEDstructElementConstAttRd_8c_map" alt=""/></div>
+<map name="MEDstructElementConstAttRd_8c_map" id="MEDstructElementConstAttRd_8c">
+<area shape="rect" id="node3" href="a00321.html" title="med.h" alt="" coords="220,246,279,277"/><area shape="rect" id="node11" href="a00334.html" title="med_config.h" alt="" coords="5,246,104,277"/><area shape="rect" id="node13" href="a00345.html" title="med_outils.h" alt="" coords="311,86,407,117"/><area shape="rect" id="node7" href="a00347.html" title="med_proto.h" alt="" coords="305,326,399,357"/><area shape="rect" id="node9" href="a00364.html" title="medC_win_dll.h" alt="" coords="340,406,452,437"/><area shape="rect" id="node16" href="a00350.html" title="med_vargs.h" alt="" coords="75,166,171,197"/><area shape="rect" id="node21" href="a00343.html" title="med_misc.h" alt="" coords="355,166,448,197"/><area shape="rect" id="node29" href="a00339.html" title="med_hdfi.h" alt="" coords="195,166,280,197"/><area shape="rect" id="node32" href="a00349.html" title="med_utils.h" alt="" coords="472,166,560,197"/><area shape="rect" id="node26" href="a00337.html" title="med_exit_if.h" alt="" coords="396,246,495,277"/><area shape="rect" id="node37" href="a00335.html" title="med_err.h" alt="" coords="519,246,599,277"/></map>
 </div>
 
 <p><a href="a00693_source.html">Aller au code source de ce fichier.</a></p>
 <table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Macros</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00693.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&nbsp;&nbsp;&nbsp;1</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00693.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>&nbsp;&nbsp;&nbsp;MED_ACC_CREAT</td></tr>
 <tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00693.html#adbe76246e7c3ca09dee31c238d3ce028">afficheCorres</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, char *maa, char *jnt, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> typ_ent_local, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> typ_geo_local, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> typ_ent_distant, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> typ_geo_distant, char *type)</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00693.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00321_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01014_gad1ed6ae520fcf95a45b6496b32a7a530.html#gad1ed6ae520fcf95a45b6496b32a7a530">MEDstructElementConstAttRd</a> (const <a class="el" href="a00321_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const char *const constattname, void *const value)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine lit la valeur d'un attribut caractéristique constant d'un modèle d'éléments de structure.  <a href="a01014_gad1ed6ae520fcf95a45b6496b32a7a530.html#gad1ed6ae520fcf95a45b6496b32a7a530"></a><br/></td></tr>
 </table>
-<hr/><h2>Documentation des macros</h2>
-<a class="anchor" id="a8e315da8f14d473c025c8a1f6af2f979"></a><!-- doxytag: member="test30.c::MESGERR" ref="a8e315da8f14d473c025c8a1f6af2f979" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define MESGERR&nbsp;&nbsp;&nbsp;1</td>
-        </tr>
-      </table>
 </div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00693_source.html#l00026">26</a> du fichier <a class="el" href="a00693_source.html">test30.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="a29a43500a889d39744e184ece0d749be"></a><!-- doxytag: member="test30.c::MODE_ACCES" ref="a29a43500a889d39744e184ece0d749be" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define MODE_ACCES&nbsp;&nbsp;&nbsp;MED_ACC_CREAT</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00693_source.html#l00034">34</a> du fichier <a class="el" href="a00693_source.html">test30.c</a>.</p>
-
-</div>
-</div>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="adbe76246e7c3ca09dee31c238d3ce028"></a><!-- doxytag: member="test30.c::afficheCorres" ref="adbe76246e7c3ca09dee31c238d3ce028" args="(med_idt fid, char *maa, char *jnt, med_entity_type typ_ent_local, med_geometry_type typ_geo_local, med_entity_type typ_ent_distant, med_geometry_type typ_geo_distant, char *type)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int afficheCorres </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *&nbsp;</td>
-          <td class="paramname"> <em>maa</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *&nbsp;</td>
-          <td class="paramname"> <em>jnt</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
-          <td class="paramname"> <em>typ_ent_local</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
-          <td class="paramname"> <em>typ_geo_local</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
-          <td class="paramname"> <em>typ_ent_distant</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
-          <td class="paramname"> <em>typ_geo_distant</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *&nbsp;</td>
-          <td class="paramname"> <em>type</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00693_source.html#l00168">168</a> du fichier <a class="el" href="a00693_source.html">test30.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="a3c04138a5bfe5d72780bb7e82a18e627"></a><!-- doxytag: member="test30.c::main" ref="a3c04138a5bfe5d72780bb7e82a18e627" args="(int argc, char **argv)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int main </td>
-          <td>(</td>
-          <td class="paramtype">int&nbsp;</td>
-          <td class="paramname"> <em>argc</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char **&nbsp;</td>
-          <td class="paramname"> <em>argv</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00693_source.html#l00042">42</a> du fichier <a class="el" href="a00693_source.html">test30.c</a>.</p>
-
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:02 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:43 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

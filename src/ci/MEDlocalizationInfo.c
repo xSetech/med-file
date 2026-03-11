@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -22,14 +22,14 @@
   \param localizationname \localizationname
   \param geotype \geotype
   \param spacedimension \spacedimension
-  \param nbofipoint \nbofipoint
+  \param nipoint \nipoint
   \param geointerpname        \geointerpname
   \param sectionmeshname \sectionmeshname
   \param nsectionmeshcell \nsectionmeshcell
   \param sectiongeotype \sectiongeotype
   \retval med_err  \error
   \details \MEDlocalizationInfoDetails
-  \par Défintion
+  \par Définition
   \MEDlocalizationDef
   \remarks
   \MEDlocalizationRem
@@ -48,7 +48,7 @@ MEDlocalizationInfo(const med_idt             fid,
 		    char              * const localizationname,
 		    med_geometry_type * const geotype,
 		    med_int           * const spacedimension,
-		    med_int           * const nbofipoint,
+		    med_int           * const nipoint,
 		    char *              const geointerpname,
 		    char *              const sectionmeshname,
 		    med_int           * const nsectionmeshcell,
@@ -73,7 +73,7 @@ MEDlocalizationInfo(const med_idt             fid,
   }
 
   if ( MEDlocalizationInfoByName(fid, localizationname, geotype, spacedimension,
-				 nbofipoint,geointerpname, 
+				 nipoint,geointerpname, 
 				 sectionmeshname, nsectionmeshcell,sectiongeotype ) < 0) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDlocalizationInfoByName");
     SSCRUTE(localizationname);

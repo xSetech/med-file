@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -44,7 +44,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MIPFCRE(med_int *fid,
+MIPFCRE(med_int *fid,
                   char *name,  unsigned int bidon1, med_int *lon1,
 		  med_int *gtype, med_int *cnode, med_int *nvar,
 		  med_int *mdeg, med_int *nmaxc)
@@ -82,7 +82,7 @@ nmipfcre(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MIPFBFW(med_int *fid,
+MIPFBFW(med_int *fid,
                   char *name,  unsigned int bidon1, med_int *lon1,
 		  med_int *it, med_int *nc, med_int *pw, med_float *co)
 #else
@@ -115,7 +115,7 @@ nmipfbfw(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MIPFBFR(med_int *fid,
+MIPFBFR(med_int *fid,
                   char *name,  unsigned int bidon1, med_int *lon1,
 		  med_int *it, med_int *nc, med_int *pw, med_float *co)
 #else
@@ -149,7 +149,7 @@ nmipfbfr(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MIPFNIP(med_int *fid)
+MIPFNIP(med_int *fid)
 #else
 med_int 
 nmipfnip(med_int *fid)
@@ -166,7 +166,7 @@ nmipfnip(med_int *fid)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MIPFIIN(med_int *fid,
+MIPFIIN(med_int *fid,
                   char *name,  unsigned int bidon1, med_int *lon1,
 		  med_int *gtype, med_int *cnode, med_int *nbf, med_int *nvar,
 		  med_int *mdeg, med_int *nmaxc)
@@ -209,7 +209,7 @@ nmipfiin(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MIPFIPI(med_int *fid, med_int *it,
+MIPFIPI(med_int *fid, med_int *it,
                   char *name,  unsigned int bidon1,
 		  med_int *gtype, med_int *cnode, med_int *nbf, med_int *nvar,
 		  med_int *mdeg, med_int *nmaxc)
@@ -246,7 +246,7 @@ nmipfipi(med_int *fid, med_int *it, char *name,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MIPFCSZ(med_int *fid, 
+MIPFCSZ(med_int *fid, 
                   char *name,  unsigned int bidon1, med_int *lon1,
 		  med_int *it)
 #else

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -44,7 +44,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int
-__stdcall MFAFCRE(med_int *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
+MFAFCRE(med_int *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
 		  char *fname, unsigned int bidon2, med_int *fnamelen,
 		  med_int *fnum, med_int *ng, char* gname, unsigned int bidon3,
 		  med_int *gnamelen)
@@ -88,7 +88,7 @@ nmfafcre(med_int *fid, char *mname, med_int *mnamelen,
 
 #ifdef PPRO_NT
 int
-__stdcall MFAFNFA(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen)
+MFAFNFA(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen)
 #else
 med_int
 nmfafnfa(med_int *fid, char *mname, med_int *mnamelen)
@@ -114,7 +114,7 @@ nmfafnfa(med_int *fid, char *mname, med_int *mnamelen)
 
 #ifdef PPRO_NT
 int
-__stdcall MFAFNFG(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen, med_int *it)
+MFAFNFG(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen, med_int *it)
 #else
 med_int
 nmfafnfg(med_int *fid, char *mname, med_int *mnamelen, med_int *it)
@@ -140,7 +140,7 @@ nmfafnfg(med_int *fid, char *mname, med_int *mnamelen, med_int *it)
 
 #ifdef  PPRO_NT
 int
-__stdcall MFAFFAI(med_int *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
+MFAFFAI(med_int *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
                   med_int *it, char *fname, unsigned int bidon2,
 	          med_int *fnum, char *gname , int unsigned bidon4)
 #else
@@ -191,7 +191,7 @@ nmfaffai(med_int *fid, char *mname,med_int *mnamelen,
 
 #ifdef PPRO_NT
 int
-__stdcall MFAFONA(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen, med_int *it)
+MFAFONA(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen, med_int *it)
 #else
 med_int
 nmfafona(med_int *fid, char *mname, med_int *mnamelen, med_int *it)
@@ -217,7 +217,7 @@ nmfafona(med_int *fid, char *mname, med_int *mnamelen, med_int *it)
 
 #ifdef  PPRO_NT
 int
-__stdcall MFAFOFI(med_int *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
+MFAFOFI(med_int *fid, char *mname, unsigned int bidon1, med_int *mnamelen,
                   med_int *it, char *fname, unsigned int bidon2,
 		  med_int *attr_ident, med_int *attr_val,
 	          char *attr_desc, unsigned int bidon3,
@@ -274,6 +274,6 @@ nmfafofi(med_int *fid, char *mname,med_int *mnamelen,
 
   _MEDcstringFree(_fn1);
   free(_fs2);
-
+  free(_fn4);
   return(_ret);
 }

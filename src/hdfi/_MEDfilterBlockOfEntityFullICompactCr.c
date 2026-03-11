@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,9 +25,9 @@
 /**\ingroup MEDfilter
    \MEDfilterBlockOfEntityBrief
    \param fid \fid
-   \param nbofentity \nbofentity \nbofentityMEDfilterCm
-   \param nbofvaluesperentity \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param nbofconstituentpervalue \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nentity \nentity \nentityMEDfilterCm
+   \param nvaluesperentity \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param nconstituentpervalue \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param constituentselect \constituentselect \constituentselectMEDfilterEx
    \param storagemode \storagemode
    \param profilename \profilename
@@ -45,9 +45,9 @@
 */
 
 med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
-					     const med_int          nbofentity,
-					     const med_int          nbofvaluesperentity,
-					     const med_int          nbofconstituentpervalue,
+					     const med_int          nentity,
+					     const med_int          nvaluesperentity,
+					     const med_int          nconstituentpervalue,
 					     const med_int          constituentselect,
 					     const med_storage_mode storagemode,
 					     const char * const     profilename,
@@ -70,7 +70,7 @@ med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
   med_size   _memblocksize[1] ={0}, _memlastblocksize[1]={0}, _blocksize[1]={0} ;
   med_size   _fileblocksize[1]={0}, _filelastblocksize[1]={0};
   med_size   _onedimallvaluesfileoffset=0,_oneentitymemoffset=0;
-  med_size   _nbofconstituentpervalue[1]={0};
+  med_size   _nconstituentpervalue[1]={0};
   med_err    _ret=-1;
   int        _dim=0, _firstdim=0, _dimutil=0, _lastdim=0,_index=0 ;
   int        _anyprofil=0,_anylastblock=0;
@@ -82,8 +82,8 @@ med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
     _dimutil  = 1;
   } else {
     _firstdim = 0;
-    _lastdim  = nbofconstituentpervalue;
-    _dimutil  = nbofconstituentpervalue;
+    _lastdim  = nconstituentpervalue;
+    _dimutil  = nconstituentpervalue;
   }
 
   /* Conditionne les traitements à l'existence d'un profil */
@@ -91,7 +91,7 @@ med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
     profilearraysize = MEDprofileSizeByName(fid,profilename);
     _profilearraysize=profilearraysize;
   } else {
-    _profilearraysize = nbofentity;
+    _profilearraysize = nentity;
   }
 
   if ( (count < 1 ) || ( blocksize < 1 ) ) {
@@ -112,7 +112,7 @@ med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
     goto SAVEFILTER;
   }
 
-  _nbofconstituentpervalue[0] = nbofconstituentpervalue;
+  _nconstituentpervalue[0] = nconstituentpervalue;
   if ( (count > 1) && (lastblocksize != blocksize) && lastblocksize ) /*Tester ou non si lastblocksize est bien > blocksize */
     {--_count;_anylastblock=1;_countmemlastblock[0]=1;_countfilelastblock[0]=1;}
 /*   ISCRUTE(_start); */
@@ -121,17 +121,17 @@ med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
 /*   ISCRUTE(_countfilelastblock[0]); */
 
 
-  _oneentitymemoffset    = nbofvaluesperentity*nbofconstituentpervalue;
-  _blocksize         [0] = blocksize*nbofvaluesperentity; /*!*nbofconstituentpervalue car on sélectionne par constituent*/
+  _oneentitymemoffset    = nvaluesperentity*nconstituentpervalue;
+  _blocksize         [0] = blocksize*nvaluesperentity; /*!*nconstituentpervalue car on sélectionne par constituent*/
   _memblocksize      [0] = 1;
   _memspacesize      [0] = blocksize*_oneentitymemoffset*_count + _anylastblock*_oneentitymemoffset*lastblocksize;
-  _stridemem         [0] = nbofconstituentpervalue;
+  _stridemem         [0] = nconstituentpervalue;
   _countmem          [0] = _count*_blocksize[0];
-  _countmemlastblock [0] *= lastblocksize*nbofvaluesperentity;
+  _countmemlastblock [0] *= lastblocksize*nvaluesperentity;
 
-  _onedimallvaluesfileoffset = _profilearraysize*nbofvaluesperentity;
-  _filespacesize     [0]     = _onedimallvaluesfileoffset*nbofconstituentpervalue;
-  _stridefile        [0]     = stride*nbofvaluesperentity;
+  _onedimallvaluesfileoffset = _profilearraysize*nvaluesperentity;
+  _filespacesize     [0]     = _onedimallvaluesfileoffset*nconstituentpervalue;
+  _stridefile        [0]     = stride*nvaluesperentity;
   _filelastblocksize [0]     = _countmemlastblock[0];
 
 /*   ISCRUTE(_oneentitymemoffset    ); */
@@ -195,7 +195,7 @@ med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
     }
 
     /*File: Blocks selection of one constituent*/
-    _startfile[0] = _dim*_onedimallvaluesfileoffset+_start*nbofvaluesperentity;
+    _startfile[0] = _dim*_onedimallvaluesfileoffset+_start*nvaluesperentity;
     if ( H5Sselect_hyperslab (_filespace[_index], H5S_SELECT_SET, _startfile,_stridefile ,
 			      &_count, _blocksize ) <0) {
       MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILESPACE,MED_ERR_ID_MSG);
@@ -218,7 +218,7 @@ med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
     if (_index > MED_MAX_FILTER_SPACES) {
       MED_ERR_(_ret,MED_ERR_RANGE,MED_ERR_PARAMETER,"");
       ISCRUTE_int(_index);
-      ISCRUTE(nbofconstituentpervalue);
+      ISCRUTE(nconstituentpervalue);
       ISCRUTE_int(MED_MAX_FILTER_SPACES);
       goto ERROR;
     } else
@@ -226,8 +226,8 @@ med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
   }
 
  SAVEFILTER:
-  if (  _MEDsetFilter(_dimutil,_memspace, _filespace, nbofentity,
-		      nbofvaluesperentity, nbofconstituentpervalue,
+  if (  _MEDsetFilter(_dimutil,_memspace, _filespace, nentity,
+		      nvaluesperentity, nconstituentpervalue,
 		      constituentselect, MED_FULL_INTERLACE,
 		      MED_NO_FILTER_SIZE,profilearraysize,
 		      storagemode, profilename, filter ) <0) {

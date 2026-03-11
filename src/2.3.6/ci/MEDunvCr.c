@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -43,7 +43,7 @@
 #endif
 
 #ifndef HAVE_UNISTD_H
-#error "unistd.h reuired."
+#error "unistd.h required."
 #endif
 
 # include <unistd.h>
@@ -84,14 +84,14 @@ if (MEDcheckVersion(fid) < 0) return -1;
    */
   strcpy(chemin,MED_MAA);
   strcat(chemin,maa);
-  if ((maaid = _MEDdatagroupOuvrir(fid,chemin)) < 0) goto ERROR;
+  if ((maaid = _MEDdatagroupOuvrir(fid,chemin)) < 0) goto ERROR_;
 
   /*
    * Creation/Ecriture de l'attribut nom universel 
    */
 
 #ifdef PPRO_NT
-  if ( GetUserName(lpBuffer,&nSize) == 0 ) goto ERROR;
+  if ( GetUserName(lpBuffer,&nSize) == 0 ) goto ERROR_;
   if ( nSize > MED_TAILLE_NOM ) nSize = MED_TAILLE_NOM;
   strncpy(nomu,lpBuffer,nSize);
   strcat(nomu," ");
@@ -99,19 +99,19 @@ if (MEDcheckVersion(fid) < 0) return -1;
   strcat(nomu,ctime(&temps));
   ftime(&tp);
   nSize = strlen(nomu)-1;
-  if ( sprintf(&nomu[nSize]," %hu",tp.millitm) < 0 ) goto ERROR;
+  if ( sprintf(&nomu[nSize]," %hu",tp.millitm) < 0 ) goto ERROR_;
 #else
 #if defined(HAVE_GETPWUID) && defined(HAVE_GETEUID)
   mypasswd=getpwuid(geteuid());
   if ( mypasswd == NULL ) {
     MESSAGE("Impossible d'obtenir le nom de l'utilisateur effectif");
-    goto ERROR;
+    goto ERROR_;
   }
   strcat(nomu,mypasswd->pw_name);
 #elif defined(HAVE_CUSERID)
   if ( !cuserid(nomu) ) {
    MESSAGE("Impossible d'obtenir le nom de l'utilisateur effectif");
-   goto ERROR;
+   goto ERROR_;
   }
 #else
 #error "There is no ( getpwuid && geteuid) nor cuserid"
@@ -119,20 +119,20 @@ if (MEDcheckVersion(fid) < 0) return -1;
   strcat(nomu," ");
   temps=time(&temps);
   strcat(nomu,ctime(&temps));
-  if ( gettimeofday(&tp,NULL) < 0 ) goto ERROR;
+  if ( gettimeofday(&tp,NULL) < 0 ) goto ERROR_;
   if ( sprintf(&nomu[strlen(nomu)-1]," %li",tp.tv_usec) < 0 ) {
    MESSAGE("Erreur à la construction du nom universel.");
-   goto ERROR;
+   goto ERROR_;
   }
 #endif
   if ((ret = _MEDattrStringEcrire(maaid,MED_NOM_UNV,MED_TAILLE_LNOM,nomu)) < 0) 
-   goto ERROR; 
+   goto ERROR_; 
 
   /* 
    * Nettoyages divers
    */
 ret = 0;
-ERROR:
+ERROR_:
   if ( maaid > 0) if (_MEDdatagroupFermer(maaid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
     ISCRUTE_int(maaid); ret = -1;

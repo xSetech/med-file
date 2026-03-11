@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -55,6 +55,7 @@ MED_GET_GEOTYPE_FROM_NAME::MED_GET_GEOTYPE_FROM_NAME() : map<string,med_geometry
   table["P13"] = MED_PYRA13;
   table["POG"] = MED_POLYGON;
   table["POE"] = MED_POLYHEDRON;
+
 }
 
 
@@ -63,6 +64,7 @@ med_geometry_type MED_GET_GEOTYPE_FROM_NAME::operator[]( const string & c ) cons
   map<string,med_geometry_type > &table = (map<string, med_geometry_type >&)*this ;
 
   map<string,med_geometry_type >::iterator it = table.find( c );
+
   if ( it == table.end() ) return (med_geometry_type) 0;
   return (*it).second;
 }

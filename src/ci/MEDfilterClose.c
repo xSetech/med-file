@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,12 +39,12 @@ med_err MEDfilterClose(  med_filter * const filter ) {
   med_idt _memspace[MED_MAX_FILTER_SPACES]=MED_MAX_FILTER_SPACES_INIT;
   med_idt _diskspace[MED_MAX_FILTER_SPACES]=MED_MAX_FILTER_SPACES_INIT;
 
-  for (_i=0; _i < (*filter).nbofspaces; ++_i) {
+  for (_i=0; _i < (*filter).nspaces; ++_i) {
     if ( H5Sclose((*filter).memspace[_i]) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CLOSE,MED_ERR_DATASPACE, MED_ERR_ID_MSG );
       ISCRUTE_id((*filter).memspace[_i]);
       ISCRUTE_int(_i);
-      ISCRUTE((*filter).nbofspaces);
+      ISCRUTE((*filter).nspaces);
       goto ERROR;
     } else
       (*filter).memspace[_i]=0;
@@ -53,14 +53,14 @@ med_err MEDfilterClose(  med_filter * const filter ) {
       MED_ERR_(_ret,MED_ERR_CLOSE,MED_ERR_DATASPACE, MED_ERR_ID_MSG );
       ISCRUTE_id((*filter).diskspace[_i]);
       ISCRUTE_int(_i);
-      ISCRUTE((*filter).nbofspaces);
+      ISCRUTE((*filter).nspaces);
       goto ERROR;
     } else
       (*filter).diskspace[_i]=0;
   }
 
 
-  (*filter).nbofspaces=0;
+  (*filter).nspaces=0;
   /*Le champ filterarray23v30 est uniquement utilisé dans _MEDfilterEntityCr236
     pour les besoins de _MEDmeshAdvancedRd236, il n'est donc pas intégré
     à la signature des MED*Filter. */
@@ -76,7 +76,7 @@ med_err MEDfilterClose(  med_filter * const filter ) {
     MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_FILTER,"");
     goto ERROR;
   }
-  (*filter).nbofspaces=0;
+  (*filter).nspaces=0;
 
   _ret = 0;
  ERROR:

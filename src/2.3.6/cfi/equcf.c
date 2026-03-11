@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,7 +32,7 @@
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFEQUC (med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+ EDFEQUC (med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                    char *eq, unsigned int bidon2, med_int *lon2, char *desc,                        unsigned int bidon3, med_int *lon3)
 #else
 med_int 
@@ -62,7 +62,7 @@ nedfequc (med_int *fid, char *maa,med_int *lon1,char *eq,med_int *lon2,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFEQUE (med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+ EDFEQUE (med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                    char *eq, unsigned int bidon2, med_int *lon2, med_int *corr,
                    med_int *n, med_int *typ_ent, 
                    med_int *typ_geo)
@@ -95,7 +95,7 @@ nedfeque (med_int *fid, char *maa,med_int *lon1, char *eq,med_int *lon2,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFEQUL (med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+ EDFEQUL (med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                    char *eq, unsigned int bidon2, med_int *lon2, 
 	           med_int *corr, med_int *n, med_int *typ_ent, 
                    med_int *typ_geo)
@@ -128,7 +128,7 @@ nedfequl (med_int *fid, char *maa,med_int *lon1, char *eq,med_int *lon2,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFNCOR(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+ EDFNCOR(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                   char *eq, unsigned int bidon2, med_int *lon2, 
 	          med_int *typ_ent, med_int *typ_geo)
 #else
@@ -159,7 +159,7 @@ nedfncor(med_int *fid, char *maa,med_int *lon1, char *eq, med_int *lon2,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFNEQU(med_int *fid, char *maa, unsigned int bidon, med_int *lon1)
+ EDFNEQU(med_int *fid, char *maa, unsigned int bidon, med_int *lon1)
 #else
 med_int
 nedfnequ(med_int *fid, char *maa,med_int *lon1)
@@ -184,7 +184,7 @@ nedfnequ(med_int *fid, char *maa,med_int *lon1)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFEQUI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+ EDFEQUI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                   med_int *ind, char *eq, unsigned int bidon2, char *des,                          unsigned int bidon3)
 #else
 med_int 

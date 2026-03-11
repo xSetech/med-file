@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -52,7 +52,7 @@ MEDstructElementConstAttRd(
   med_int            _intentitytype = 0;
   med_int            _nentity       = 0;
   med_attribute_type _constatttype  = MED_ATT_UNDEF;
-  med_int            _nbofcomponent = 0;
+  med_int            _ncomponent = 0;
   med_entity_type    _entitytype    = MED_UNDEF_ENTITY_TYPE;
   char               _supportmeshname[MED_NAME_SIZE+1]="";
   char               _profilename    [MED_NAME_SIZE+1]="";
@@ -102,7 +102,7 @@ MEDstructElementConstAttRd(
 					 modelname,
 					 constattname,
 					 &_constatttype,
-					 &_nbofcomponent,
+					 &_ncomponent,
 					 &_entitytype,
 					 _profilename,
 					 &_profilesize
@@ -144,7 +144,7 @@ MEDstructElementConstAttRd(
   } else
     _nentity = 1;
 
-  if ( MEDfilterEntityCr(fid, _nentity, 1, _nbofcomponent, MED_ALL_CONSTITUENT,
+  if ( MEDfilterEntityCr(fid, _nentity, 1, _ncomponent, MED_ALL_CONSTITUENT,
 			 MED_FULL_INTERLACE,MED_COMPACT_PFLMODE,
 			 _profilename, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);

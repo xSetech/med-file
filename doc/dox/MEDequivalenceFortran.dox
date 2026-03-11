@@ -6,6 +6,7 @@
    \param eq \equivname
    \param des \description
    \param cret \error
+   \see MEDequivalenceCr
    \details \MEDequivalenceCrDetails
 */
 
@@ -23,6 +24,7 @@
    \param n \nentity
    \param corr \correspondence
    \param cret \error
+   \see MEDequivalenceCorrespondenceWr
    \details \MEDequivalenceCorrespondenceWrDetails
 */
 
@@ -34,6 +36,7 @@
    \param maa \meshname
    \param n \nequiv
    \param cret \error
+   \see MEDnEquivalence
    \details \MEDnEquivalenceDetails
 */
 
@@ -50,6 +53,7 @@
    \param nstep \nstep
    \param nctcor \nocstpncorrespondence
    \param cret \error
+   \see MEDequivalenceInfo
    \details \MEDequivalenceInfoDetails
 */
 
@@ -66,6 +70,7 @@
    \param typgeo \geotype
    \param n \nentity
    \param cret \error
+   \see MEDequivalenceCorrespondenceSize
    \details \MEDequivalenceCorrespondenceSizeDetails
 */
 
@@ -83,6 +88,7 @@
    \param typgeo \geotype
    \param n \nentity
    \param cret \error
+   \see MEDequivalenceCorrespondenceSizeInfo
    \details \MEDequivalenceCorrespondenceSizeInfoDetails
 */
 
@@ -99,6 +105,7 @@
    \param typgeo \geotype
    \param corr \correspondence
    \param cret \error
+   \see MEDequivalenceCorrespondenceRd
    \details \MEDequivalenceCorrespondenceRdDetails
 */
 
@@ -113,5 +120,6 @@
    \param numit \numit
    \param ncor \nocstpncorrespondence
    \param cret \error
+   \see MEDequivalenceComputingStepInfo
    \details \MEDequivalenceComputingStepInfoDetails
 */

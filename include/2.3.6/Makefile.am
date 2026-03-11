@@ -21,3 +21,5 @@ med_config.h: Makefile
 
 CLEANFILES = med_config.h med.h med_utils.h 
 MAINTAINERCLEANFILES = med_config.h.in Makefile.in
+EXTRA_DIST=CMakeLists.txt
+

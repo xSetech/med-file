@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -52,9 +52,9 @@ med_err MEDfieldValueAdvancedRd(const med_idt              fid,
   MedFuncType func;
 
  
-/*   ISCRUTE((*filter).nbofentity              ); */
-/*   ISCRUTE((*filter).nbofvaluesperentity     ); */
-/*   ISCRUTE((*filter).nbofconstituentpervalue ); */
+/*   ISCRUTE((*filter).nentity              ); */
+/*   ISCRUTE((*filter).nvaluesperentity     ); */
+/*   ISCRUTE((*filter).nconstituentpervalue ); */
 /*   ISCRUTE((*filter).constituentselect       ); */
 /*   ISCRUTE((*filter).switchmode              ); */
 /*   ISCRUTE((*filter).filterarraysize         ); */
@@ -62,7 +62,7 @@ med_err MEDfieldValueAdvancedRd(const med_idt              fid,
 /*   ISCRUTE((*filter).profilemode             ); */
 /*   SSCRUTE((*filter).profilename             ); */
 
-  MEDversionLire(fid, &majeur, &mineur, &release);
+  MEDfileNumVersionRd(fid, &majeur, &mineur, &release);
 
   func = _MEDversionedApi3(name,majeur,mineur,release);
   if ( func != (MedFuncType) NULL )

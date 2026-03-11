@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -251,7 +251,7 @@ _MEDmeshAdvancedWr(const med_idt               fid,
 		   const med_switch_mode       switchmode,
 		   const med_int               dimselect,
 		   const med_filter * const    filter,
-		   const med_int               nbofentity,
+		   const med_int               nentity,
 		   const void * const          value);
 /*fin interne */
 
@@ -273,7 +273,7 @@ MEDmeshNodeCoordinateWithProfileWr(const med_idt               fid,
 				   const char * const          profilename,
 				   const med_switch_mode       switchmode,
 				   const med_int               dimselect,
-				   const med_int               nbofentity,
+				   const med_int               nentity,
 				   const med_float* const      coordinates);
 MEDC_EXPORT med_err
 MEDmeshNodeCoordinateWr(const med_idt               fid,
@@ -282,7 +282,7 @@ MEDmeshNodeCoordinateWr(const med_idt               fid,
 				   const med_int               numit,
 				   const med_float             dt,
 				   const med_switch_mode       switchmode,
-				   const med_int               nbofentity,
+				   const med_int               nentity,
 				   const med_float* const  coordinates);
 
 MEDC_EXPORT med_err
@@ -308,7 +308,7 @@ MEDmeshElementConnectivityWr(const med_idt               fid,
 			     const med_geometry_type     geotype,
 			     const med_connectivity_mode cmode,
 			     const med_switch_mode       switchmode,
-			     const med_int               nbofentity,
+			     const med_int               nentity,
 			     const med_int* const  connectivity);
 
 MEDC_EXPORT med_err
@@ -335,7 +335,7 @@ MEDmeshElementConnectivityWithProfileWr(const med_idt               fid,
 					const char * const          profilename,
 					const med_switch_mode       switchmode,
 					const med_int               dimselect,
-					const med_int               nbofentity,
+					const med_int               nentity,
 					const med_int* const  connectivity);
 /*routine interne*/
 MEDC_EXPORT med_err
@@ -413,7 +413,7 @@ MEDmeshElementConnectivityWithProfileRd(const med_idt               fid,
 					const char * const          profilename,
 					const med_switch_mode       switchmode,
 					const med_int               dimselect,
-					const med_int               nbofentity,
+					const med_int               nentity,
 					med_int* const  connectivity);
 /*Routine interne*/
 MEDC_EXPORT med_int
@@ -477,7 +477,7 @@ MEDmeshEntityNameWr(const med_idt               fid,
 		    const med_int               numit,
 		    const med_entity_type       entitype,
 		    const med_geometry_type     geotype,
-		    const med_int               nbofentity,
+		    const med_int               nentity,
 		    const char* const           value);
 
 MEDC_EXPORT med_err
@@ -496,7 +496,7 @@ MEDmeshEntityNumberWr(const med_idt               fid,
 		      const med_int               numit,
 		      const med_entity_type       entitype,
 		      const med_geometry_type     geotype,
-		      const med_int               nbofentity,
+		      const med_int               nentity,
 		      const med_int * const       value);
 
 MEDC_EXPORT med_err
@@ -515,7 +515,7 @@ MEDmeshEntityFamilyNumberWr(const med_idt               fid,
 			    const med_int               numit,
 			    const med_entity_type       entitype,
 			    const med_geometry_type     geotype,
-			    const med_int               nbofentity,
+			    const med_int               nentity,
 			    const med_int * const       value);
 MEDC_EXPORT med_err
 MEDmeshEntityFamilyNumberRd(const med_idt               fid,
@@ -525,6 +525,28 @@ MEDmeshEntityFamilyNumberRd(const med_idt               fid,
 			    const med_entity_type       entitype,
 			    const med_geometry_type     geotype,
 			    med_int * const             number);
+
+MEDC_EXPORT med_err
+MEDmeshEntityAttributeAdvancedRd(const med_idt               fid,
+				 const char*  const          meshname,
+				 const med_data_type         datatype,
+				 const med_int               numdt,
+				 const med_int               numit,
+				 const med_entity_type       entitype,
+				 const med_geometry_type     geotype,
+				 const med_filter * const    filter,
+				 void * const                attval);
+
+MEDC_EXPORT med_err
+MEDmeshEntityAttributeAdvancedWr(const med_idt               fid,
+				 const char*  const          meshname,
+				 const med_data_type         datatype,
+				 const med_int               numdt,
+				 const med_int               numit,
+				 const med_entity_type       entitype,
+				 const med_geometry_type     geotype,
+				 const med_filter * const    filter,
+				 const void * const          attval);
 
 MEDC_EXPORT med_err
 MEDmeshPolygonWr(const med_idt               fid,
@@ -572,12 +594,23 @@ MEDmeshPolyhedronWr(const med_idt               fid,
 		    const med_int               nodeindexsize,
 		    const med_int * const       nodeindex,
 		    const med_int * const       connectivity );
+
+MEDC_EXPORT med_err
+MEDmeshGeotypeName(const med_idt                 fid,
+		   const med_geometry_type       geotype,
+		   char *                  const geotypename);
+MEDC_EXPORT med_err
+MEDmeshGeotypeParameter(const med_idt                 fid,
+			const med_geometry_type       geotype,
+			med_int *               const geodim,
+			med_int *               const nnodes);
+
 /*FIELD*/
 MEDC_EXPORT med_err
 MEDfieldCr( const med_idt fid,
 	    const char * const fieldname,
 	    const med_field_type fieldtype,
-	    const med_int nbofcomponent,
+	    const med_int ncomponent,
 	    const char * const componentname,
 	    const char * const componentunit,
 	    const char * const dtunit,
@@ -608,7 +641,7 @@ MEDfieldValueWithProfileWr(const med_idt              fid,
 			   const char * const         localizationname,
 			   const med_switch_mode      switchmode,
 			   const med_int              componentselect,
-			   const med_int              nbofentity,
+			   const med_int              nentity,
 			   const unsigned char* const value);
 
 MEDC_EXPORT med_err
@@ -621,7 +654,7 @@ MEDfieldValueWr(const med_idt              fid,
 		const med_geometry_type    geotype,
 		const med_switch_mode      switchmode,
 		const med_int              componentselect,
-		const med_int              nbofentity,
+		const med_int              nentity,
 		const unsigned char* const value);
 
 MEDC_EXPORT med_err
@@ -683,7 +716,7 @@ MEDC_EXPORT med_err
 MEDfieldInfo(const med_idt fid,const int ind, char * const fieldname,
 	     char * const meshname, med_bool * const localmesh,
 	     med_field_type * const fieldtype, char * const componentname,
-	     char * const componentunit, char * const dtunit, med_int * const nbofcstp);
+	     char * const componentunit, char * const dtunit, med_int * const ncstp);
 
 MEDC_EXPORT med_err
 MEDfieldComputingStepInfo(const med_idt fid,
@@ -735,35 +768,35 @@ MEDC_EXPORT med_err
 MEDfieldInfoByName(const med_idt fid,const char * const fieldname,
 		   char * const meshname, med_bool * const localmesh,
 		   med_field_type * const fieldtype, char * const componentname,
-		   char * const componentunit, char * const dtunit, med_int * const nbofcstp);
+		   char * const componentunit, char * const dtunit, med_int * const ncstp);
 /*routine interne*/
 MEDC_EXPORT med_int
 _MEDfieldnValue(const med_idt fid, const char * const fieldname,const med_int numdt,const med_int numit,
 		const med_entity_type entitype, const med_geometry_type geotype,
 		char * const profilename, const  int profileit,
 		const med_storage_mode storagemode,med_int * const profilesize,
-		char * const localizationname, med_int * const nbofintegrationpoint);
+		char * const localizationname, med_int * const nintegrationpoint);
 
 MEDC_EXPORT med_int
 _MEDfield23nValue(const med_idt fid, const char * const fieldname,const med_int numdt,const med_int numit,
 		const med_entity_type entitype, const med_geometry_type geotype, const char * const meshname,
 		char * const profilename, const  int profileit,
 		const med_storage_mode storagemode,med_int * const profilesize,
-		char * const localizationname, med_int * const nbofintegrationpoint);
+		char * const localizationname, med_int * const nintegrationpoint);
 
 
 MEDC_EXPORT med_int
 MEDfieldnValueWithProfileByName(const med_idt fid, const char * const fieldname,const med_int numdt,const med_int numit,
 				const med_entity_type entitype, const med_geometry_type geotype, const char * const profilename,
 				const med_storage_mode storagemode,med_int * const profilesize,
-				char * const localizationname, med_int * const nbofintegrationpoint);
+				char * const localizationname, med_int * const nintegrationpoint);
 
 MEDC_EXPORT med_int
 MEDfieldnValueWithProfile(const med_idt fid, const char * const fieldname,const med_int numdt,const med_int numit,
 			  const med_entity_type entitype, const med_geometry_type geotype,
 			  const int profileit,
 			  const med_storage_mode storagemode,char * const profilename ,med_int * const profilesize,
-			  char * const localizationname, med_int * const nbofintegrationpoint);
+			  char * const localizationname, med_int * const nintegrationpoint);
 
 MEDC_EXPORT med_int
 MEDfieldnValue(const med_idt fid, const char * const fieldname,const med_int numdt,const med_int numit,
@@ -774,7 +807,7 @@ MEDfield23nValueWithProfile(const med_idt fid, const char * const fieldname,cons
 			    const med_entity_type entitype, const med_geometry_type geotype,const char * const meshname,
 			    const int profileit,
 			    const med_storage_mode storagemode,char * const profilename ,med_int * const profilesize,
-			    char * const localizationname, med_int * const nbofintegrationpoint);
+			    char * const localizationname, med_int * const nintegrationpoint);
 
 MEDC_EXPORT med_int
 MEDfieldnProfile(const med_idt fid,const char * const fieldname,
@@ -1040,7 +1073,7 @@ med_err MEDmeshGlobalNumberWr(const med_idt               fid,
 			      const med_int               numit,
 			      const med_entity_type       entitytype,
 			      const med_geometry_type     geotype,
-			      const med_int               nbofentity,
+			      const med_int               nentity,
 			      const med_int * const       number);
 MEDC_EXPORT
 med_err MEDmeshGlobalNumberRd(const med_idt               fid,
@@ -1059,7 +1092,7 @@ med_err MEDmeshNodeWr(const med_idt                  fid,
 		      const med_int                  numit,
 		      const med_float                dt,
 		      const med_switch_mode          switchmode,
-		      const med_int                  nbofentity,
+		      const med_int                  nentity,
 		      const med_float       * const  coordinate,
 		      const med_bool                 withnodename,
 		      const char            * const  nodename,
@@ -1092,7 +1125,7 @@ med_err MEDmeshElementWr(const med_idt                  fid,
 			 const med_geometry_type        geotype,
 			 const med_connectivity_mode    cmode,
 			 const med_switch_mode          switchmode,
-			 const med_int                  nbofentity,
+			 const med_int                  nentity,
 			 const med_int         * const  connectivity,
 			 const med_bool                 withelementname,
 			 const char            * const  elementname,
@@ -1144,9 +1177,9 @@ MEDprofileRd(const med_idt      fid,
 
 MEDC_EXPORT med_err
 MEDfilterEntityCr(const med_idt fid,
-		  const med_int nbofentity,
-		  const med_int nbofvaluesperentity,
-		  const med_int nbofconstituentpervalue,
+		  const med_int nentity,
+		  const med_int nvaluesperentity,
+		  const med_int nconstituentpervalue,
 		  const med_int constituentselect,
 		  const med_switch_mode switchmode,
 		  const med_storage_mode storagemode,
@@ -1156,9 +1189,9 @@ MEDfilterEntityCr(const med_idt fid,
 
 MEDC_EXPORT med_err
 MEDfilterBlockOfEntityCr(const med_idt          fid,
-			 const med_int          nbofentity,
-			 const med_int          nbofvaluesperentity,
-			 const med_int          nbofconstituentpervalue,
+			 const med_int          nentity,
+			 const med_int          nvaluesperentity,
+			 const med_int          nconstituentpervalue,
 			 const med_int          constituentselect,
 			 const med_switch_mode  switchmode,
 			 const med_storage_mode storagemode,
@@ -1188,7 +1221,7 @@ MEDlocalizationWr(const med_idt fid,
 		  const med_int spacedimension,
 		  const med_float* const elementcoordinate,
 		  const med_switch_mode switchmode,
-		  const med_int nbofipoint,
+		  const med_int nipoint,
 		  const med_float* const ipointcoordinate,
 		  const med_float* const weight,
 		  const char *     const  geointerpname,
@@ -1212,7 +1245,7 @@ MEDlocalizationInfo(const med_idt             fid,
 		    char              * const localizationname,
 		    med_geometry_type * const geotype,
 		    med_int           * const spacedimension,
-		    med_int           * const nbofipoint,
+		    med_int           * const nipoint,
 		    char *              const geointerpname,
 		    char *              const sectionmeshname,
 		    med_int           * const nsectionmeshcell,
@@ -1223,7 +1256,7 @@ MEDlocalizationInfoByName(const med_idt             fid,
 			  const char        * const localizationname,
 			  med_geometry_type * const geotype,
 			  med_int           * const spacedimension,
-			  med_int           * const nbofipoint,
+			  med_int           * const nipoint,
 			  char *              const geointerpname,
 			  char *              const sectionmeshname,
 			  med_int           * const nsectionmeshcell,
@@ -1274,7 +1307,7 @@ MEDstructElementConstAttWithProfileWr(const med_idt                  fid,
 				      const char*              const modelname,
 				      const char*              const constattname,
 				      const med_attribute_type       constatttype,
-				      const med_int                  nbofcomponent,
+				      const med_int                  ncomponent,
 				      const med_entity_type          sentitytype,
 				      const char*              const profilename,
 				      const void*              const value
@@ -1285,7 +1318,7 @@ MEDstructElementConstAttWr(const med_idt                  fid,
 			   const char*              const modelname,
 			   const char*              const constattname,
 			   const med_attribute_type       constatttype,
-			   const med_int                  nbofcomponent,
+			   const med_int                  ncomponent,
 			   const med_entity_type          sentitytype,
 			   const void*              const value
 			   );
@@ -1297,12 +1330,12 @@ MEDstructElementInfoByName(const med_idt             fid,
 			   med_int*            const modeldim,
 			   char*               const supportmeshname,
 			   med_entity_type*    const sentitytype,
-			   med_int*            const snbofnode,
-			   med_int*            const snbofcell,
+			   med_int*            const snnode,
+			   med_int*            const sncell,
 			   med_geometry_type*  const sgeotype,
-			   med_int*            const nbofconstantatribute,
+			   med_int*            const nconstantatribute,
 			   med_bool*           const anyprofile,
-			   med_int*            const nbofvariableattribute
+			   med_int*            const nvariableattribute
 			   );
 
 MEDC_EXPORT med_err
@@ -1313,12 +1346,12 @@ MEDstructElementInfo(const med_idt             fid,
 		     med_int*            const modeldim,
 		     char*               const supportmeshname,
 		     med_entity_type*    const sentitytype,
-		     med_int*            const snbofnode,
-		     med_int*            const snbofcell,
+		     med_int*            const snnode,
+		     med_int*            const sncell,
 		     med_geometry_type*  const sgeotype,
-		     med_int*            const nbofconstantattribute,
+		     med_int*            const nconstantattribute,
 		     med_bool*           const anyprofile,
-		     med_int*            const nbofvariableattribute
+		     med_int*            const nvariableattribute
 		     );
 
 MEDC_EXPORT med_err
@@ -1326,7 +1359,7 @@ MEDstructElementConstAttInfoByName(const med_idt             fid,
 				   const char*         const modelname,
 				   const char*         const constattname,
 				   med_attribute_type* const constatttype,
-				   med_int*            const nbofcomponent,
+				   med_int*            const ncomponent,
 				   med_entity_type*    const sentitytype,
 				   char*               const profilename,
 				   med_int*            const profilesize
@@ -1337,7 +1370,7 @@ MEDstructElementConstAttInfo(const med_idt             fid,
 			     const int                 attit,
 			     char*               const constattname,
 			     med_attribute_type* const constatttype,
-			     med_int*            const nbofcomponent,
+			     med_int*            const ncomponent,
 			     med_entity_type*    const sentitytype,
 			     char*               const profilename,
 			     med_int*            const profilesize
@@ -1358,7 +1391,7 @@ MEDstructElementVarAttCr(const med_idt                  fid,
 			 const char*              const modelname,
 			 const char*              const varattname,
 			 const med_attribute_type       varatttype,
-			 const med_int                  nbofcomponent
+			 const med_int                  ncomponent
 			 );
 
 MEDC_EXPORT med_err
@@ -1366,7 +1399,7 @@ MEDstructElementVarAttInfoByName(const med_idt                   fid,
 				 const char*               const modelname,
 				 const char*               const varattname,
 				       med_attribute_type* const varatttype,
-				       med_int*            const nbofcomponent
+				       med_int*            const ncomponent
 				 );
 
 MEDC_EXPORT med_err
@@ -1375,7 +1408,7 @@ MEDstructElementVarAttInfo(const med_idt                   fid,
 			   const int                       attit,
 			         char*               const varattname,
 			         med_attribute_type* const varatttype,
-			         med_int*            const nbofcomponent
+			         med_int*            const ncomponent
 			   );
 
 MEDC_EXPORT med_err
@@ -1385,7 +1418,7 @@ MEDmeshStructElementVarAttWr(const med_idt                  fid,
 			     const med_int                  numit,
 			     const med_geometry_type        mgeotype,
 			     const char*              const varattname,
-			     const med_int                  nbofentity,
+			     const med_int                  nentity,
 			     const void*              const value
 			     );
 MEDC_EXPORT med_err
@@ -1446,6 +1479,13 @@ MEDsupportMeshInfo(const med_idt            fid,
 
 MEDC_EXPORT med_int
 MEDnSupportMesh(const med_idt fid);
+
+MEDC_EXPORT med_int
+MEDsupportMeshnAxis(const med_idt fid, const int meshit);
+
+MEDC_EXPORT med_int
+MEDsupportMeshnAxisByName(const med_idt fid, const char * const meshname);
+
 
 MEDC_EXPORT med_idt
 _MEDmeshDatagroupOpen(const med_idt               fid,
@@ -1514,7 +1554,7 @@ MEDinterpCr(const med_idt                 fid,
 	    const char*             const interpname,
 	    const med_geometry_type       geotype,
 	    const med_bool                cellnodes,
-	    const med_int                 nbofvariable,
+	    const med_int                 nvariable,
 	    const med_int                 maxdegree,
 	    const med_int                 nmaxcoef
 	    );
@@ -1523,7 +1563,7 @@ MEDC_EXPORT med_err
 MEDinterpBaseFunctionWr( const med_idt          fid,
 			 const char*      const interpname,
 			 const med_int          basisfuncit,
-			 const med_int          nbofcoef,
+			 const med_int          ncoef,
 			 const med_int*   const power,
 			 const med_float* const coefficient);
 
@@ -1536,8 +1576,8 @@ MEDinterpInfo(const med_idt                 fid,
 	            char*              const interpname,
 	            med_geometry_type* const geotype,
 	            med_bool*          const cellnode,
-	            med_int*           const nbofbasisfunc,
-	            med_int*           const nbofvariable,
+	            med_int*           const nbasisfunc,
+	            med_int*           const nvariable,
 	            med_int*           const maxdegree,
 	            med_int*           const nmaxcoef
 	      );
@@ -1547,8 +1587,8 @@ MEDinterpInfoByName(const med_idt                   fid,
 		    const char*               const interpname,
 		           med_geometry_type*       geotype,
 		           med_bool*          const cellnode,
-		           med_int*           const nbofbasisfunc,
-		           med_int*           const nbofvariable,
+		           med_int*           const nbasisfunc,
+		           med_int*           const nvariable,
 		           med_int*           const maxdegree,
 		           med_int*           const nmaxcoef
 		    );
@@ -1557,7 +1597,7 @@ MEDC_EXPORT med_err
 MEDinterpBaseFunctionRd( const med_idt          fid,
 			 const char*      const interpname,
 			 const int              basisfuncit,
-			       med_int*         nbofcoef,
+			       med_int*         ncoef,
 			       med_int*   const power,
 			 med_float* const coefficient);
 

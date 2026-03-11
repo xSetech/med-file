@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,6 +24,7 @@
 #endif
 
 extern void MAJ_version_num(med_idt fid, const int majeur, const int mineur, const int release );
+extern void MAJ_write_version_num(med_idt fid, const int majeur, const int mineur, const int release );
 extern void MAJ_version(med_idt fid);
 
 #endif

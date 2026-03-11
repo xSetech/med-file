@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -38,23 +38,37 @@ void _MEDmeshInfoByName30(int dummy, ...) {
 
   med_err  _ret=-1;
 
+
+  MED_VARGS_DECL(, med_idt                    ,, fid         );
+  MED_VARGS_DECL(, char *            , const   , meshname    );
+  MED_VARGS_DECL(, med_int *         , const   , spacedim    );
+  MED_VARGS_DECL(, med_int *         , const   , meshdim     );
+  MED_VARGS_DECL(, med_mesh_type *   , const   , meshtype    );
+  MED_VARGS_DECL(, char *            , const   , description );
+  MED_VARGS_DECL(, char *            , const   , dtunit      );
+  MED_VARGS_DECL(, med_sorting_type *, const   , sortingtype );
+  MED_VARGS_DECL(, med_int *         , const   , nstep       );
+  MED_VARGS_DECL(, med_axis_type *   , const   , axistype    );
+  MED_VARGS_DECL(, char *            , const   , axisname    );
+  MED_VARGS_DECL(, char *            , const   , axisunit    );
+  MED_VARGS_DECL(, med_err *                  ,, fret        );
+
   va_list params;
   va_start(params,dummy);
 
-  med_idt                    fid         = va_arg(params,med_idt);
-  char *             const   meshname    = va_arg(params, char *             const);
-  med_int *          const   spacedim    = va_arg(params, med_int *          const);
-  med_int *          const   meshdim     = va_arg(params, med_int *          const);
-  med_mesh_type *    const   meshtype    = va_arg(params, med_mesh_type *    const);
-  char *             const   description = va_arg(params, char *             const);
-  char *             const   dtunit      = va_arg(params, char *             const);
-  med_sorting_type * const   sortingtype = va_arg(params, med_sorting_type * const);
-  med_int *          const   nstep       = va_arg(params, med_int *          const);
-  med_axis_type *    const   axistype    = va_arg(params, med_axis_type *    const);
-  char *             const   axisname    = va_arg(params, char *             const);
-  char *             const   axisunit    = va_arg(params,  char *            const);
-  med_err *                  fret        = va_arg(params,med_err *);
-
+  MED_VARGS_DEF(, med_idt                    ,, fid         );
+  MED_VARGS_DEF(, char *            , const   , meshname    );
+  MED_VARGS_DEF(, med_int *         , const   , spacedim    );
+  MED_VARGS_DEF(, med_int *         , const   , meshdim     );
+  MED_VARGS_DEF(, med_mesh_type *   , const   , meshtype    );
+  MED_VARGS_DEF(, char *            , const   , description );
+  MED_VARGS_DEF(, char *            , const   , dtunit      );
+  MED_VARGS_DEF(, med_sorting_type *, const   , sortingtype );
+  MED_VARGS_DEF(, med_int *         , const   , nstep       );
+  MED_VARGS_DEF(, med_axis_type *   , const   , axistype    );
+  MED_VARGS_DEF(, char *            , const   , axisname    );
+  MED_VARGS_DEF(, char *            , const   , axisunit    );
+  MED_VARGS_DEF(, med_err *                  ,, fret        );
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5

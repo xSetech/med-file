@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -33,7 +33,7 @@
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFFAMC(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+ EDFFAMC(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                   char *fam, unsigned int bidon2, med_int *lon2, 
 	          med_int *num, med_int *attr_ident, med_int *attr_val,
                   char *attr_desc, unsigned int bidon3, 
@@ -69,7 +69,7 @@ nedffamc(med_int *fid,char *maa,med_int *lon1,char *fam,med_int *lon2,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFFAME (med_int *fid, char *maa, unsigned int bidon, med_int *lon1,
+ EDFFAME (med_int *fid, char *maa, unsigned int bidon, med_int *lon1,
                    med_int *fam, med_int *n, med_int *type_ent,
                    med_int *type_geo)
 #else
@@ -98,7 +98,7 @@ nedffame(med_int *fid,char *maa,med_int *lon1,med_int *fam,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFFAML(med_int *fid, char *maa, unsigned int bidon, med_int *lon1,
+ EDFFAML(med_int *fid, char *maa, unsigned int bidon, med_int *lon1,
                   med_int *fam, med_int *n, med_int *type_ent,
                   med_int *type_geo)
 #else
@@ -126,7 +126,7 @@ nedffaml(med_int *fid, char *maa, med_int *lon1, med_int *fam,
 
 #ifdef  PPRO_NT
 int
-__stdcall EDFFAMI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
+ EDFFAMI(med_int *fid, char *maa, unsigned int bidon1, med_int *lon1,
                   med_int *ind, char *fam, unsigned int bidon2, med_int *num,
                   med_int *attr_ident, med_int *attr_val, 
 	          char *attr_desc, int unsigned bidon3, med_int *n_attr,
@@ -187,7 +187,7 @@ nedffami(med_int *fid, char *maa,med_int *lon1,med_int *ind,
 
 #ifdef PPRO_NT
 int
-__stdcall EDFNFAM(med_int *fid, char *maa, unsigned int bidon, med_int *lon1)
+ EDFNFAM(med_int *fid, char *maa, unsigned int bidon, med_int *lon1)
 #else
 med_int
 nedfnfam(med_int *fid,char *maa,med_int *lon1)
@@ -209,7 +209,7 @@ nedfnfam(med_int *fid,char *maa,med_int *lon1)
 
 #ifdef PPRO_NT
 int
-__stdcall EDFNGRO(med_int *fid, char *maa, unsigned int bidon, med_int *lon1, med_int *indice)
+ EDFNGRO(med_int *fid, char *maa, unsigned int bidon, med_int *lon1, med_int *indice)
 #else
 med_int
 nedfngro(med_int *fid,char *maa,med_int *lon1,med_int *indice)
@@ -232,7 +232,7 @@ nedfngro(med_int *fid,char *maa,med_int *lon1,med_int *indice)
 
 #ifdef PPRO_NT
 int
-__stdcall EDFNATT(med_int *fid, char *maa, unsigned int bidon, med_int *lon1, med_int *indice)
+ EDFNATT(med_int *fid, char *maa, unsigned int bidon, med_int *lon1, med_int *indice)
 #else
 med_int
 nedfnatt(med_int *fid,char *maa,med_int *lon1,med_int *indice)

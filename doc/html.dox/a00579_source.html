@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de resf.f</title>
+<title>MED fichier:  Fichier source de MEDmeshNodeCoordinateRd.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,427 +16,62 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_e009f1b33cba7aaada627040ede2f0ec.html">fi</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcfa33514a0b2dc319c6500a3d06641e.html">ci</a>
   </div>
 </div>
 <div class="contents">
-<h1>resf.f</h1><a href="a00579.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
-<a name="l00002"></a>00002 <span class="comment">C*</span>
-<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2011  EDF R&amp;D, CEA/DEN</span>
-<a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
-<a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
-<a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
-<a name="l00007"></a>00007 <span class="comment">C*  (at your option) any later version.</span>
-<a name="l00008"></a>00008 <span class="comment">C*</span>
-<a name="l00009"></a>00009 <span class="comment">C*  MED is distributed in the hope that it will be useful,</span>
-<a name="l00010"></a>00010 <span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<a name="l00011"></a>00011 <span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<a name="l00012"></a>00012 <span class="comment">C*  GNU Lesser General Public License for more details.</span>
-<a name="l00013"></a>00013 <span class="comment">C*</span>
-<a name="l00014"></a>00014 <span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span>
-<a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<a name="l00016"></a>00016 <span class="comment">C*</span>
+<h1>MEDmeshNodeCoordinateRd.c</h1><a href="a00579.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
+<a name="l00002"></a>00002 <span class="comment"> *</span>
+<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<a name="l00007"></a>00007 <span class="comment"> *  (at your option) any later version.</span>
+<a name="l00008"></a>00008 <span class="comment"> *</span>
+<a name="l00009"></a>00009 <span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<a name="l00010"></a>00010 <span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<a name="l00011"></a>00011 <span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<a name="l00012"></a>00012 <span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<a name="l00013"></a>00013 <span class="comment"> *</span>
+<a name="l00014"></a>00014 <span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<a name="l00015"></a>00015 <span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<a name="l00016"></a>00016 <span class="comment"> */</span>
 <a name="l00017"></a>00017 
-<a name="l00018"></a><a class="code" href="a00579.html#a34ff0c1e1dd902feb6c9941ce8673d49">00018</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a34ff0c1e1dd902feb6c9941ce8673d49">efchac</a>(fid,cha,type,comp,unit,ncomp,cret)
-<a name="l00019"></a>00019 <span class="comment">c</span>
-<a name="l00020"></a>00020       <span class="keyword">implicit none</span>
-<a name="l00021"></a>00021       <span class="keywordtype">save</span>
-<a name="l00022"></a>00022 <span class="comment">c      </span>
-<a name="l00023"></a>00023       <span class="keywordtype">character *(*)</span> cha,comp,unit
-<a name="l00024"></a>00024       <span class="keywordtype">integer</span> fid, ncomp, cret, type
-<a name="l00025"></a>00025       <span class="keywordtype">integer</span> edfchac
-<a name="l00026"></a>00026 <span class="comment">c</span>
-<a name="l00027"></a>00027       cret = edfchac (fid, cha,len(cha),type, comp,16*ncomp,
-<a name="l00028"></a>00028      1     unit, 16*ncomp, ncomp)
-<a name="l00029"></a>00029 <span class="comment">c      </span>
-<a name="l00030"></a>00030       return
-<a name="l00031"></a>00031 <span class="keyword">      end</span>
-<a name="l00032"></a>00032 <span class="comment">c</span>
-<a name="l00033"></a>00033 <span class="comment">c</span>
-<a name="l00034"></a>00034 <span class="comment">c</span>
-<a name="l00035"></a><a class="code" href="a00579.html#a9dd35932e7b99a5dec1151bdd6929085">00035</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa,cha,val,interlace,n,locname,numco,
-<a name="l00036"></a>00036      1                  profil,pflmod,typent,typgeo,numdt,dtunit,
-<a name="l00037"></a>00037      1                  dt,numo,cret)
-<a name="l00038"></a>00038 <span class="comment">c</span>
-<a name="l00039"></a>00039       <span class="keyword">implicit none</span>
-<a name="l00040"></a>00040       <span class="keywordtype">save</span>
-<a name="l00041"></a>00041 <span class="comment">c      </span>
-<a name="l00042"></a>00042       <span class="keywordtype">character *(*)</span> cha,maa,profil,locname
-<a name="l00043"></a>00043       <span class="keywordtype">character*(*)</span> dtunit
-<a name="l00044"></a>00044       <span class="keywordtype">integer</span> fid,val(*)
-<a name="l00045"></a>00045       <span class="keywordtype">integer</span> n,pflmod,typent,typgeo,cret
-<a name="l00046"></a>00046       <span class="keywordtype">integer</span> interlace,numco,numdt,numo
-<a name="l00047"></a>00047       <span class="keywordtype">real*8</span> dt
-<a name="l00048"></a>00048       <span class="keywordtype">integer</span> edfchae
-<a name="l00049"></a>00049 <span class="comment">c</span>
-<a name="l00050"></a>00050       cret = edfchae(fid,maa,len(maa),cha,len(cha),val,
-<a name="l00051"></a>00051      1     interlace,n,locname,len(locname),numco,
-<a name="l00052"></a>00052      1     profil,len(profil),pflmod,
-<a name="l00053"></a>00053      1     typent,typgeo,numdt,dtunit,len(dtunit),
-<a name="l00054"></a>00054      1     dt,numo)
-<a name="l00055"></a>00055 <span class="comment">c      </span>
-<a name="l00056"></a>00056       return
-<a name="l00057"></a>00057 <span class="keyword">      end</span>
-<a name="l00058"></a>00058 <span class="comment">c</span>
-<a name="l00059"></a>00059 <span class="comment">c     Ecriture des champs en differenciant ENTIERS et REELS</span>
-<a name="l00060"></a>00060 <span class="comment">c</span>
-<a name="l00061"></a><a class="code" href="a00579.html#a3b97e7b9eff9c548b4a537843113f911">00061</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a3b97e7b9eff9c548b4a537843113f911">efchie</a>(fid,maa,cha,val,interlace,n,locname,numco,
-<a name="l00062"></a>00062      1                  profil,pflmod,typent,typgeo,numdt,dtunit,
-<a name="l00063"></a>00063      1                  dt,numo,cret)
-<a name="l00064"></a>00064 <span class="comment">c</span>
-<a name="l00065"></a>00065       <span class="keyword">implicit none</span>
-<a name="l00066"></a>00066       <span class="keywordtype">save</span>
-<a name="l00067"></a>00067 <span class="comment">c      </span>
-<a name="l00068"></a>00068       <span class="keywordtype">character *(*)</span> cha,maa,profil,locname
-<a name="l00069"></a>00069       <span class="keywordtype">character*(*)</span> dtunit
-<a name="l00070"></a>00070       <span class="keywordtype">integer</span> fid,val(*),n,pflmod,typent,typgeo,cret
-<a name="l00071"></a>00071       <span class="keywordtype">integer</span> interlace,numco,numdt,numo
-<a name="l00072"></a>00072       <span class="keywordtype">real*8</span> dt
-<a name="l00073"></a>00073       <span class="keywordtype">integer</span> edfchae
-<a name="l00074"></a>00074 <span class="comment">c</span>
-<a name="l00075"></a>00075       cret = edfchae(fid,maa,len(maa),cha,len(cha),val,
-<a name="l00076"></a>00076      1     interlace,n,locname,len(locname),numco,
-<a name="l00077"></a>00077      1     profil,len(profil),pflmod,
-<a name="l00078"></a>00078      1     typent,typgeo,numdt,dtunit,len(dtunit),
-<a name="l00079"></a>00079      1     dt,numo)
-<a name="l00080"></a>00080 <span class="comment">c      </span>
-<a name="l00081"></a>00081       return
-<a name="l00082"></a>00082 <span class="keyword">      end</span>
-<a name="l00083"></a>00083 <span class="comment">c</span>
-<a name="l00084"></a>00084 <span class="comment">c    </span>
-<a name="l00085"></a>00085 <span class="comment">c     </span>
-<a name="l00086"></a><a class="code" href="a00579.html#a259332cb5c6dc7b2f402380fcf7c50c4">00086</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a259332cb5c6dc7b2f402380fcf7c50c4">efchre</a>(fid,maa,cha,val,interlace,n,locname,numco,
-<a name="l00087"></a>00087      1                  profil,pflmod,typent,typgeo,numdt,dtunit,
-<a name="l00088"></a>00088      1                  dt,numo,cret)
-<a name="l00089"></a>00089 <span class="comment">c</span>
-<a name="l00090"></a>00090       <span class="keyword">implicit none</span>
-<a name="l00091"></a>00091       <span class="keywordtype">save</span>
-<a name="l00092"></a>00092 <span class="comment">c      </span>
-<a name="l00093"></a>00093       <span class="keywordtype">character *(*)</span> cha,maa,profil,locname
-<a name="l00094"></a>00094       <span class="keywordtype">character*(*)</span> dtunit
-<a name="l00095"></a>00095       <span class="keywordtype">integer</span> fid,n,pflmod,typent,typgeo,cret
-<a name="l00096"></a>00096       <span class="keywordtype">integer</span> interlace,numco,numdt,numo
-<a name="l00097"></a>00097       <span class="keywordtype">real*8</span> dt
-<a name="l00098"></a>00098       <span class="keywordtype">real*8</span> val(*)
-<a name="l00099"></a>00099       <span class="keywordtype">integer</span> edfchae
-<a name="l00100"></a>00100 <span class="comment">c</span>
-<a name="l00101"></a>00101       cret = edfchae(fid,maa,len(maa),cha,len(cha),val,
-<a name="l00102"></a>00102      1     interlace,n,locname,len(locname),numco,
-<a name="l00103"></a>00103      1     profil,len(profil),pflmod,
-<a name="l00104"></a>00104      1     typent,typgeo,numdt,dtunit,len(dtunit),
-<a name="l00105"></a>00105      1     dt,numo)
-<a name="l00106"></a>00106 <span class="comment">c      </span>
-<a name="l00107"></a>00107       return
-<a name="l00108"></a>00108 <span class="keyword">      end</span>
-<a name="l00109"></a>00109 <span class="comment">c</span>
-<a name="l00110"></a>00110 <span class="comment">c</span>
-<a name="l00111"></a>00111 <span class="comment">c</span>
-<a name="l00112"></a><a class="code" href="a00579.html#aab215170c1156c010b88c013c5301e16">00112</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#aab215170c1156c010b88c013c5301e16">efchal</a>(fid,maa,cha,val,
-<a name="l00113"></a>00113      1                  interlace,numco,locname,
-<a name="l00114"></a>00114      1                  profil,pflmod,
-<a name="l00115"></a>00115      1                  typent,typgeo,
-<a name="l00116"></a>00116      1                  numdt, numo,cret)
-<a name="l00117"></a>00117 <span class="comment">c</span>
-<a name="l00118"></a>00118       <span class="keyword">implicit none</span>
-<a name="l00119"></a>00119       <span class="keywordtype">save</span>
-<a name="l00120"></a>00120 <span class="comment">c      </span>
-<a name="l00121"></a>00121       <span class="keywordtype">character *(*)</span> cha,maa,locname,profil
-<a name="l00122"></a>00122       <span class="keywordtype">integer</span> fid,val(*),pflmod,typent,typgeo,cret
-<a name="l00123"></a>00123       <span class="keywordtype">integer</span> interlace,numco,numdt,numo
-<a name="l00124"></a>00124       <span class="keywordtype">integer</span> edfchal
-<a name="l00125"></a>00125 <span class="comment">c</span>
-<a name="l00126"></a>00126       cret = edfchal(fid,maa,len(maa),cha,len(cha),val,
-<a name="l00127"></a>00127      1     interlace,numco,locname,profil,pflmod,
-<a name="l00128"></a>00128      1     typent,typgeo,numdt,numo)
-<a name="l00129"></a>00129 <span class="comment">c      </span>
-<a name="l00130"></a>00130       return
-<a name="l00131"></a>00131 <span class="keyword">      end</span>
-<a name="l00132"></a>00132 <span class="comment">c      </span>
-<a name="l00133"></a>00133 <span class="comment">c</span>
-<a name="l00134"></a>00134 <span class="comment">c     Lecture des champs en distinguant les reels et les entiers</span>
-<a name="l00135"></a>00135 <span class="comment">c     </span>
-<a name="l00136"></a><a class="code" href="a00579.html#af9a215343f133c0e5cb2d7d56a0ecc62">00136</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#af9a215343f133c0e5cb2d7d56a0ecc62">efchil</a>(fid,maa,cha,val,
-<a name="l00137"></a>00137      1                  interlace,numco,locname,
-<a name="l00138"></a>00138      1                  profil,pflmod,
-<a name="l00139"></a>00139      1                  typent,typgeo,
-<a name="l00140"></a>00140      1                  numdt, numo,cret)
-<a name="l00141"></a>00141 <span class="comment">c</span>
-<a name="l00142"></a>00142       <span class="keyword">implicit none</span>
-<a name="l00143"></a>00143       <span class="keywordtype">save</span>
-<a name="l00144"></a>00144 <span class="comment">c      </span>
-<a name="l00145"></a>00145       <span class="keywordtype">character *(*)</span> cha,maa,locname,profil
-<a name="l00146"></a>00146       <span class="keywordtype">integer</span> fid,val(*),typent,typgeo,cret,pflmod
-<a name="l00147"></a>00147       <span class="keywordtype">integer</span> interlace,numco,numdt,numo
-<a name="l00148"></a>00148       <span class="keywordtype">integer</span> edfchal
-<a name="l00149"></a>00149 <span class="comment">c</span>
-<a name="l00150"></a>00150       cret = edfchal(fid,maa,len(maa),cha,len(cha),val,
-<a name="l00151"></a>00151      1     interlace,numco,locname,profil,pflmod,
-<a name="l00152"></a>00152      1     typent,typgeo,numdt,numo)
-<a name="l00153"></a>00153 <span class="comment">c      </span>
-<a name="l00154"></a>00154       return
-<a name="l00155"></a>00155 <span class="keyword">      end</span>
-<a name="l00156"></a>00156 <span class="comment">c</span>
-<a name="l00157"></a>00157 <span class="comment">c</span>
-<a name="l00158"></a>00158 <span class="comment">c</span>
-<a name="l00159"></a><a class="code" href="a00579.html#a2a4d9ed9a168c712803f9738eea2cde7">00159</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a2a4d9ed9a168c712803f9738eea2cde7">efchrl</a>(fid,maa,cha,val,
-<a name="l00160"></a>00160      1                  interlace,numco,locname,profil,pflmod,
-<a name="l00161"></a>00161      1                  typent,typgeo,
-<a name="l00162"></a>00162      1                  numdt, numo,cret)
-<a name="l00163"></a>00163 <span class="comment">c</span>
-<a name="l00164"></a>00164       <span class="keyword">implicit none</span>
-<a name="l00165"></a>00165       <span class="keywordtype">save</span>
-<a name="l00166"></a>00166 <span class="comment">c      </span>
-<a name="l00167"></a>00167       <span class="keywordtype">character *(*)</span> cha,maa,locname,profil
-<a name="l00168"></a>00168       <span class="keywordtype">integer</span> fid,typent,typgeo,cret
-<a name="l00169"></a>00169       <span class="keywordtype">integer</span> interlace,numco,numdt,numo,pflmod
-<a name="l00170"></a>00170       <span class="keywordtype">integer</span> edfchal
-<a name="l00171"></a>00171       <span class="keywordtype">real*8</span> val(*)
-<a name="l00172"></a>00172 <span class="comment">c</span>
-<a name="l00173"></a>00173       cret = edfchal(fid,maa,len(maa),cha,len(cha),val,
-<a name="l00174"></a>00174      1     interlace,numco,locname,profil,pflmod,
-<a name="l00175"></a>00175      1     typent,typgeo,numdt,numo)
-<a name="l00176"></a>00176 <span class="comment">c      </span>
-<a name="l00177"></a>00177       return
-<a name="l00178"></a>00178 <span class="keyword">      end</span>
-<a name="l00179"></a>00179 <span class="comment">c</span>
-<a name="l00180"></a>00180 <span class="comment">c</span>
-<a name="l00181"></a>00181 <span class="comment">c</span>
-<a name="l00182"></a><a class="code" href="a00579.html#a9d9489dcc1ef5b06c28d5afdc95f9fa4">00182</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a9d9489dcc1ef5b06c28d5afdc95f9fa4">efchai</a>(fid,ind,cha,type,comp,unit,ncomp,cret)
-<a name="l00183"></a>00183 <span class="comment">c</span>
-<a name="l00184"></a>00184       <span class="keyword">implicit none</span>
-<a name="l00185"></a>00185       <span class="keywordtype">save</span>
-<a name="l00186"></a>00186 <span class="comment">c      </span>
-<a name="l00187"></a>00187       <span class="keywordtype">character *(*)</span> cha,comp,unit
-<a name="l00188"></a>00188       <span class="keywordtype">integer</span> fid,ind,type,ncomp,cret
-<a name="l00189"></a>00189       <span class="keywordtype">integer</span> edfchai
-<a name="l00190"></a>00190 <span class="comment">c</span>
-<a name="l00191"></a>00191       cret = edfchai(fid,ind,cha,type,
-<a name="l00192"></a>00192      1     comp,unit,ncomp)
-<a name="l00193"></a>00193 <span class="comment">c      </span>
-<a name="l00194"></a>00194       return
-<a name="l00195"></a>00195 <span class="keyword">      end</span>
-<a name="l00196"></a>00196 <span class="comment">c</span>
-<a name="l00197"></a><a class="code" href="a00579.html#a20f9117ffed12c0001e92cfb6b98b0c0">00197</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a20f9117ffed12c0001e92cfb6b98b0c0">efncha</a>(fid,ind,n,cret)
-<a name="l00198"></a>00198 <span class="comment">c</span>
-<a name="l00199"></a>00199       <span class="keyword">implicit none</span>
-<a name="l00200"></a>00200       <span class="keywordtype">save</span>
-<a name="l00201"></a>00201 <span class="comment">c      </span>
-<a name="l00202"></a>00202       <span class="keywordtype">integer</span> fid,ind,cret,n
-<a name="l00203"></a>00203       <span class="keywordtype">integer</span> edfncha
-<a name="l00204"></a>00204 <span class="comment">c</span>
-<a name="l00205"></a>00205       n = edfncha(fid,ind)
-<a name="l00206"></a>00206       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
-<a name="l00207"></a>00207          cret = -1
-<a name="l00208"></a>00208       <span class="keyword">else</span>
-<a name="l00209"></a>00209          cret = 0
-<a name="l00210"></a>00210       <span class="keyword">endif</span>
-<a name="l00211"></a>00211 <span class="comment">c</span>
-<a name="l00212"></a>00212       return
-<a name="l00213"></a>00213 <span class="keyword">      end</span>
-<a name="l00214"></a>00214 <span class="comment">c</span>
-<a name="l00215"></a>00215 
-<a name="l00216"></a><a class="code" href="a00579.html#adca2845661410911e7e854ff00b14770">00216</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#adca2845661410911e7e854ff00b14770">efnval</a>(fid,cha,typent,typgeo,numdt,numo,maa,pflmod,
-<a name="l00217"></a>00217      1     n,cret)
-<a name="l00218"></a>00218 <span class="comment">c</span>
-<a name="l00219"></a>00219       <span class="keyword">implicit none</span>
-<a name="l00220"></a>00220       <span class="keywordtype">save</span>
-<a name="l00221"></a>00221 <span class="comment">c      </span>
-<a name="l00222"></a>00222       <span class="keywordtype">integer</span> fid,typent,typgeo,n,cret
-<a name="l00223"></a>00223       <span class="keywordtype">integer</span> numdt, numo, pflmod
-<a name="l00224"></a>00224       <span class="keywordtype">character *(*)</span> cha, maa
-<a name="l00225"></a>00225       <span class="keywordtype">integer</span> edfnval
-<a name="l00226"></a>00226 <span class="comment">c</span>
-<a name="l00227"></a>00227       n = edfnval(fid,cha,len(cha),typent,typgeo,
-<a name="l00228"></a>00228      1            numdt,numo,maa,len(maa),pflmod)
-<a name="l00229"></a>00229       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
-<a name="l00230"></a>00230          cret = -1
-<a name="l00231"></a>00231       <span class="keyword">else</span>
-<a name="l00232"></a>00232          cret = 0
-<a name="l00233"></a>00233       <span class="keyword">endif</span>
-<a name="l00234"></a>00234 <span class="comment">c</span>
-<a name="l00235"></a>00235       return
-<a name="l00236"></a>00236 <span class="keyword">      end</span>
-<a name="l00237"></a>00237 <span class="comment">c</span>
-<a name="l00238"></a>00238 
-<a name="l00239"></a>00239 <span class="comment">C Nouvelles routines pour MED V2.1</span>
-<a name="l00240"></a>00240 
-<a name="l00241"></a>00241 
-<a name="l00242"></a><a class="code" href="a00579.html#ab70c4416b13bb6155379c69d778ca80b">00242</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#ab70c4416b13bb6155379c69d778ca80b">efnpdt</a>(fid,cha,type,geo,n,cret)
-<a name="l00243"></a>00243 <span class="comment">c</span>
-<a name="l00244"></a>00244       <span class="keyword">implicit none</span>
-<a name="l00245"></a>00245       <span class="keywordtype">save</span>
-<a name="l00246"></a>00246 <span class="comment">c      </span>
-<a name="l00247"></a>00247       <span class="keywordtype">integer</span> fid,type,geo,n,cret
-<a name="l00248"></a>00248       <span class="keywordtype">character*32</span> cha
-<a name="l00249"></a>00249       <span class="keywordtype">integer</span> edfnpdt
-<a name="l00250"></a>00250 <span class="comment">c</span>
-<a name="l00251"></a>00251       n = edfnpdt(fid,cha,len(cha),type,geo)
-<a name="l00252"></a>00252 <span class="comment">c</span>
-<a name="l00253"></a>00253       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
-<a name="l00254"></a>00254          cret = -1
-<a name="l00255"></a>00255       <span class="keyword">else</span>
-<a name="l00256"></a>00256          cret = 0
-<a name="l00257"></a>00257       <span class="keyword">endif</span>
-<a name="l00258"></a>00258 <span class="comment">c</span>
-<a name="l00259"></a>00259       return
-<a name="l00260"></a>00260 <span class="keyword">      end</span>
-<a name="l00261"></a>00261 <span class="comment">c</span>
-<a name="l00262"></a>00262 
-<a name="l00263"></a><a class="code" href="a00579.html#a8645600fee00965f9e70db1d100f420c">00263</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a8645600fee00965f9e70db1d100f420c">efpdti</a>(fid,cha,typent,typgeo,ind,ngauss,
-<a name="l00264"></a>00264      1                  numdt,numo,dtunit,dt,maa,local,nmaa,cret)
-<a name="l00265"></a>00265 <span class="comment">c</span>
-<a name="l00266"></a>00266       <span class="keyword">implicit none</span>
-<a name="l00267"></a>00267       <span class="keywordtype">save</span>
-<a name="l00268"></a>00268 <span class="comment">c      </span>
-<a name="l00269"></a>00269       <span class="keywordtype">integer</span> fid,typent,typgeo,ind,ngauss,numdt,numo,nmaa,cret
-<a name="l00270"></a>00270       <span class="keywordtype">character*32</span> cha,maa
-<a name="l00271"></a>00271       <span class="keywordtype">character*16</span> dtunit
-<a name="l00272"></a>00272       <span class="keywordtype">real*8</span> dt
-<a name="l00273"></a>00273       <span class="keywordtype">logical</span> local
-<a name="l00274"></a>00274       <span class="keywordtype">integer</span> edfpdti
-<a name="l00275"></a>00275 <span class="comment">c</span>
-<a name="l00276"></a>00276       cret = edfpdti(fid,cha,len(cha),typent,typgeo,ind,
-<a name="l00277"></a>00277      1               ngauss,numdt,numo,dtunit,dt,maa,local,nmaa)
-<a name="l00278"></a>00278 <span class="comment">c</span>
-<a name="l00279"></a>00279       return
-<a name="l00280"></a>00280 <span class="keyword">      end</span>
-<a name="l00281"></a>00281 <span class="comment">c</span>
-<a name="l00282"></a>00282 <span class="comment">c     NOUVELLE ROUTINE MED2.2</span>
-<a name="l00283"></a>00283 
-<a name="l00284"></a><a class="code" href="a00579.html#a22bbf659f7b40060093c7c682c9c56b2">00284</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a22bbf659f7b40060093c7c682c9c56b2">efnref</a>(fid,cha,typent,typgeo,numdt,numo,n,cret)
-<a name="l00285"></a>00285 <span class="comment">c</span>
-<a name="l00286"></a>00286       <span class="keyword">implicit none</span>
-<a name="l00287"></a>00287       <span class="keywordtype">save</span>
-<a name="l00288"></a>00288 <span class="comment">c</span>
-<a name="l00289"></a>00289       <span class="keywordtype">integer</span> fid,typent,typgeo,n,cret
-<a name="l00290"></a>00290       <span class="keywordtype">integer</span> numdt, numo
-<a name="l00291"></a>00291       <span class="keywordtype">character *(*)</span> cha
-<a name="l00292"></a>00292       <span class="keywordtype">integer</span> edfnref
-<a name="l00293"></a>00293 
-<a name="l00294"></a>00294       n = edfnref(fid,cha,len(cha),typent,typgeo,
-<a name="l00295"></a>00295      1            numdt,numo)
-<a name="l00296"></a>00296 
-<a name="l00297"></a>00297       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
-<a name="l00298"></a>00298          cret = -1
-<a name="l00299"></a>00299       <span class="keyword">else</span>
-<a name="l00300"></a>00300          cret = 0
-<a name="l00301"></a>00301       <span class="keyword">endif</span>
-<a name="l00302"></a>00302 <span class="comment">c</span>
-<a name="l00303"></a>00303       return
-<a name="l00304"></a>00304 <span class="keyword">      end</span>
-<a name="l00305"></a>00305 <span class="comment">c</span>
-<a name="l00306"></a>00306 
-<a name="l00307"></a><a class="code" href="a00579.html#a9033f52e09f96647179f08a5c4997bf5">00307</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a9033f52e09f96647179f08a5c4997bf5">efrefi</a>(fid,cha, typent, typgeo, indice, numdt, numo,
-<a name="l00308"></a>00308      1                  maa, local, ngauss, cret)
-<a name="l00309"></a>00309 <span class="comment">c</span>
-<a name="l00310"></a>00310       <span class="keyword">implicit none</span>
-<a name="l00311"></a>00311       <span class="keywordtype">save</span>
-<a name="l00312"></a>00312 <span class="comment">c</span>
-<a name="l00313"></a>00313       <span class="keywordtype">integer</span> fid,typent,typgeo,indice,n,cret
-<a name="l00314"></a>00314       <span class="keywordtype">integer</span> numdt, numo, ngauss
-<a name="l00315"></a>00315       <span class="keywordtype">character *(*)</span> cha, maa
-<a name="l00316"></a>00316       <span class="keywordtype">logical</span> local
-<a name="l00317"></a>00317       <span class="keywordtype">integer</span> edfrefi
-<a name="l00318"></a>00318 
-<a name="l00319"></a>00319       n = edfrefi(fid,cha,len(cha),typent,typgeo,indice,
-<a name="l00320"></a>00320      1            numdt,numo,maa,local,ngauss)
-<a name="l00321"></a>00321 
-<a name="l00322"></a>00322       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
-<a name="l00323"></a>00323          cret = -1
-<a name="l00324"></a>00324       <span class="keyword">else</span>
-<a name="l00325"></a>00325          cret = 0
-<a name="l00326"></a>00326       <span class="keyword">endif</span>
-<a name="l00327"></a>00327 <span class="comment">c</span>
-<a name="l00328"></a>00328       return
-<a name="l00329"></a>00329 <span class="keyword">      end</span>
-<a name="l00330"></a>00330 <span class="comment">c</span>
-<a name="l00331"></a>00331 
-<a name="l00332"></a><a class="code" href="a00579.html#ad6b6aaf4603cac91d4a564f992afeaa9">00332</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#ad6b6aaf4603cac91d4a564f992afeaa9">efliee</a>(fid,lienval,maa,cret)
-<a name="l00333"></a>00333       <span class="keywordtype">integer</span> fid,cret
-<a name="l00334"></a>00334       <span class="keywordtype">character *(*)</span> lienval, maa
-<a name="l00335"></a>00335       <span class="keywordtype">integer</span>   edfliee
-<a name="l00336"></a>00336 
-<a name="l00337"></a>00337 <span class="comment">c     </span>
-<a name="l00338"></a>00338       cret = edfliee(fid,lienval,len(lienval),maa,len(maa))
-<a name="l00339"></a>00339 <span class="comment">c     </span>
-<a name="l00340"></a>00340       return
-<a name="l00341"></a>00341 <span class="keyword">      end</span>
-<a name="l00342"></a>00342 <span class="comment">c</span>
-<a name="l00343"></a>00343 
-<a name="l00344"></a>00344 
-<a name="l00345"></a><a class="code" href="a00579.html#a7c8f84ba4c4cf9dfa810a9e524f4511d">00345</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#a7c8f84ba4c4cf9dfa810a9e524f4511d">efnlie</a>(fid,n,cret)
-<a name="l00346"></a>00346 <span class="comment">c</span>
-<a name="l00347"></a>00347       <span class="keyword">implicit none</span>
-<a name="l00348"></a>00348       <span class="keywordtype">save</span>
-<a name="l00349"></a>00349 <span class="comment">c      </span>
-<a name="l00350"></a>00350       <span class="keywordtype">integer</span> fid,cret,n
-<a name="l00351"></a>00351       <span class="keywordtype">integer</span> edfnlie
-<a name="l00352"></a>00352 <span class="comment">c</span>
-<a name="l00353"></a>00353       n = edfnlie(fid)
-<a name="l00354"></a>00354 <span class="comment">c</span>
-<a name="l00355"></a>00355       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
-<a name="l00356"></a>00356          cret = -1
-<a name="l00357"></a>00357       <span class="keyword">else</span>
-<a name="l00358"></a>00358          cret = 0
-<a name="l00359"></a>00359       <span class="keyword">endif</span>
-<a name="l00360"></a>00360 <span class="comment">c</span>
-<a name="l00361"></a>00361       return
-<a name="l00362"></a>00362 <span class="keyword">      end</span>
-<a name="l00363"></a>00363 
-<a name="l00364"></a><a class="code" href="a00579.html#aa8842349c284250c8602f790514702ae">00364</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#aa8842349c284250c8602f790514702ae">efliei</a>( fid , indice , maa , n , cret)
-<a name="l00365"></a>00365 <span class="comment">c</span>
-<a name="l00366"></a>00366       <span class="keyword">implicit none</span>
-<a name="l00367"></a>00367       <span class="keywordtype">save</span>
-<a name="l00368"></a>00368 <span class="comment">c</span>
-<a name="l00369"></a>00369       <span class="keywordtype">integer</span> fid,n,cret,indice
-<a name="l00370"></a>00370       <span class="keywordtype">character *(*)</span> maa
-<a name="l00371"></a>00371       <span class="keywordtype">integer</span> edfliei
-<a name="l00372"></a>00372 <span class="comment">c</span>
-<a name="l00373"></a>00373       maa = <span class="stringliteral">&apos; &apos;</span> 
-<a name="l00374"></a>00374 <span class="comment">c</span>
-<a name="l00375"></a>00375       cret = edfliei (fid,indice,maa,n)
-<a name="l00376"></a>00376 <span class="comment">c     </span>
-<a name="l00377"></a>00377       return
-<a name="l00378"></a>00378 <span class="keyword">      end</span>
-<a name="l00379"></a>00379 
-<a name="l00380"></a><a class="code" href="a00579.html#ae8cc4ad9dd20e5a204d63bd837763c7d">00380</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#ae8cc4ad9dd20e5a204d63bd837763c7d">efnvli</a>(fid,maa,n,cret)
-<a name="l00381"></a>00381 <span class="comment">c</span>
-<a name="l00382"></a>00382       <span class="keyword">implicit none</span>
-<a name="l00383"></a>00383       <span class="keywordtype">save</span>
-<a name="l00384"></a>00384 <span class="comment">c      </span>
-<a name="l00385"></a>00385       <span class="keywordtype">integer</span> fid,cret,n
-<a name="l00386"></a>00386       <span class="keywordtype">character *(*)</span> maa
-<a name="l00387"></a>00387       <span class="keywordtype">integer</span> edfnvli
-<a name="l00388"></a>00388 <span class="comment">c</span>
-<a name="l00389"></a>00389       n = edfnvli(fid,maa,len(maa))
-<a name="l00390"></a>00390 <span class="comment">c</span>
-<a name="l00391"></a>00391       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
-<a name="l00392"></a>00392          cret = -1
-<a name="l00393"></a>00393       <span class="keyword">else</span>
-<a name="l00394"></a>00394          cret = 0
-<a name="l00395"></a>00395       <span class="keyword">endif</span>
-<a name="l00396"></a>00396 <span class="comment">c</span>
-<a name="l00397"></a>00397       return
-<a name="l00398"></a>00398 <span class="keyword">      end</span>
-<a name="l00399"></a>00399 <span class="comment">c</span>
-<a name="l00400"></a>00400 
-<a name="l00401"></a><a class="code" href="a00579.html#aa19145cee62565a4f66b53d1dc3df1c9">00401</a>       <span class="keyword">subroutine </span><a class="code" href="a00579.html#aa19145cee62565a4f66b53d1dc3df1c9">efliel</a>(fid,lienval,n,maa,cret)
-<a name="l00402"></a>00402 <span class="comment">c</span>
-<a name="l00403"></a>00403       <span class="keyword">implicit none</span>
-<a name="l00404"></a>00404       <span class="keywordtype">save</span>
-<a name="l00405"></a>00405 <span class="comment">c      </span>
-<a name="l00406"></a>00406       <span class="keywordtype">integer</span> fid,n,cret
-<a name="l00407"></a>00407       <span class="keywordtype">character *(*)</span> maa,lienval
-<a name="l00408"></a>00408       <span class="keywordtype">integer</span> edfliel
-<a name="l00409"></a>00409 <span class="comment">c</span>
-<a name="l00410"></a>00410       cret = edfliel(fid,lienval,n,maa,len(maa))
-<a name="l00411"></a>00411 <span class="comment">c     </span>
-<a name="l00412"></a>00412       return
-<a name="l00413"></a>00413 <span class="keyword">      end</span>
-<a name="l00414"></a>00414 <span class="comment">c</span>
-<a name="l00415"></a>00415 
+<a name="l00018"></a>00018 
+<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00321.html">med.h</a>&gt;</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00334.html">med_config.h</a>&gt;</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00345.html">med_outils.h</a>&gt;</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;string.h&gt;</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#include &lt;stdlib.h&gt;</span>
+<a name="l00024"></a>00024 
+<a name="l00037"></a><a class="code" href="a01011_ga392a4bd4e6d340020755de7353f8a528.html#ga392a4bd4e6d340020755de7353f8a528">00037</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a01011_ga392a4bd4e6d340020755de7353f8a528.html#ga392a4bd4e6d340020755de7353f8a528" title="Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds...">MEDmeshNodeCoordinateRd</a>(<span class="keyword">const</span> <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>               fid,
+<a name="l00038"></a>00038                                 <span class="keyword">const</span> <span class="keywordtype">char</span>*  <span class="keyword">const</span>          meshname,
+<a name="l00039"></a>00039                                 <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>               numdt,
+<a name="l00040"></a>00040                                 <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>               numit,
+<a name="l00041"></a>00041                                 <span class="keyword">const</span> <a class="code" href="a00321_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a>       switchmode,
+<a name="l00042"></a>00042                                 <a class="code" href="a00320_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>* <span class="keyword">const</span>  coordinate)
+<a name="l00043"></a>00043 {
+<a name="l00044"></a>00044 
+<a name="l00045"></a>00045  <span class="keywordflow">return</span> <a class="code" href="a00347_a3a8534dc3ffca8066d41c093c9cdff1c.html#a3a8534dc3ffca8066d41c093c9cdff1c">_MEDmeshAdvancedRd</a>(fid,
+<a name="l00046"></a>00046                            meshname,
+<a name="l00047"></a>00047                            <a class="code" href="a00321_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bad78949eab3c743083dfbf687c92bbdcb">MED_COORDINATE</a>,
+<a name="l00048"></a>00048                            <a class="code" href="a00321_afd1f2684a3484575283e2a46f2d809da.html#afd1f2684a3484575283e2a46f2d809da">MED_NO_NAME</a>,
+<a name="l00049"></a>00049                            <a class="code" href="a00321_a9e37f31e6c445d096158e87f07911845.html#a9e37f31e6c445d096158e87f07911845add3ec0417c553b134af5b4c3ea76753c">MED_INTERNAL_UNDEF</a>,
+<a name="l00050"></a>00050                            numdt,
+<a name="l00051"></a>00051                            numit,
+<a name="l00052"></a>00052                            <a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>,
+<a name="l00053"></a>00053                            <a class="code" href="a00321_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>,
+<a name="l00054"></a>00054                            <a class="code" href="a00321_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a2b1e772016688b78b808e96a44d1ee02">MED_NO_CMODE</a>,
+<a name="l00055"></a>00055                            <a class="code" href="a00321_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8da1d61fac0ada3cd4e77ded20e1e0a26d1">MED_UNDEF_PFLMODE</a>,
+<a name="l00056"></a>00056                            <a class="code" href="a00321_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>,
+<a name="l00057"></a>00057                            switchmode,
+<a name="l00058"></a>00058                            <a class="code" href="a00321_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,
+<a name="l00059"></a>00059                            NULL,
+<a name="l00060"></a>00060                            (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> * <span class="keyword">const</span>) coordinate);
+<a name="l00061"></a>00061 
+<a name="l00062"></a>00062 }
 </pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:23 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:34 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

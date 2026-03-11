@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,7 @@
   \param fid \fid
   \param fieldname \fieldname
   \param fieldtype \fieldtype
-  \param nbofcomponent \nbofcomponent
+  \param ncomponent \ncomponent
   \param componentname \componentname
   \param componentunit \componentunit
   \param dtunit \dtunit
@@ -41,7 +41,7 @@ med_err
 MEDfieldCr( const med_idt fid,
 	    const char * const fieldname,
 	    const med_field_type fieldtype,
-	    const med_int nbofcomponent,
+	    const med_int ncomponent,
 	    const char * const componentname,
 	    const char * const componentunit,
 	    const char * const dtunit,
@@ -90,10 +90,10 @@ MEDfieldCr( const med_idt fid,
   /*
    * Les infos sur les composantes du champ
    */
-  if ( _MEDattributeIntWr(_datagroup1,MED_NOM_NCO,&nbofcomponent) < 0 ) {
+  if ( _MEDattributeIntWr(_datagroup1,MED_NOM_NCO,&ncomponent) < 0 ) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);SSCRUTE(_datagroupname1);SSCRUTE(MED_NOM_NCO);
-    ISCRUTE(nbofcomponent);goto ERROR;
+    ISCRUTE(ncomponent);goto ERROR;
   }
   if ( _MEDattributeIntWr(_datagroup1,MED_NOM_TYP,&_fieldtype) < 0) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_ERR_FIELD_MSG);
@@ -101,13 +101,13 @@ MEDfieldCr( const med_idt fid,
     ISCRUTE(_fieldtype);goto ERROR;
   }
   if ( _MEDattributeStringWr(_datagroup1,MED_NOM_NOM,
-			    MED_SNAME_SIZE*nbofcomponent,componentname) < 0) {
+			    MED_SNAME_SIZE*ncomponent,componentname) < 0) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);SSCRUTE(_datagroupname1);SSCRUTE(MED_NOM_NOM);
     SSCRUTE(componentname);goto ERROR;
   }
   if ( _MEDattributeStringWr(_datagroup1,MED_NOM_UNI,
-			    MED_SNAME_SIZE*nbofcomponent,componentunit) < 0) {
+			    MED_SNAME_SIZE*ncomponent,componentunit) < 0) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);SSCRUTE(_datagroupname1);SSCRUTE(MED_NOM_UNI);
     SSCRUTE(componentunit);goto ERROR;

@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -107,12 +107,12 @@ program test30
    call efferm (fid,cret)
    print '(I2)',cret
    
-   call flush(6)
+!   call flush(6)
 
 
 !  ** Code retour
    call efexit(cret)
-   
+
  end program test30
 	
 
@@ -138,8 +138,8 @@ program test30
       print '(A,I4,A,I4,A,I4,A,I4,A)','correspondance entre les types : (',entlcl,'/',geolcl,') et (',entdst,'/',geodst,')'
       print '(A,I4)','nombre de type de couples d''entite en regard ',ncor
 
-      call flush(6)
-      
+!      call flush(6)
+
       allocate(cortab(ncor*2),STAT=ret)
       call efjntl(fid,maa,jnt,cortab,ncor,entlcl,geolcl,entdst,geodst,cret)
       do j=0,(ncor-1)

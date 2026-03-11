@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,8 +15,6 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-
-#define MED_HAVE_MPI
 
 #include <med.h>
 #include <med_config.h>
@@ -59,7 +57,6 @@ MEDparFileOpen(const char* const filename,
    * On inhibe le gestionnaire d'erreur HDF
    */
   _MEDmodeErreurVerrouiller();
-
   /*
    * On ouvre le fichier MED sous HDF
    */
@@ -119,6 +116,10 @@ MEDparFileOpen(const char* const filename,
       goto ERROR;
     }
 
+  if (_MEDcheckVersion30(_fid) < 0) {
+    MEDfileClose(_fid);
+    _fid=-1;goto ERROR;
+  }
 
  ERROR:
 

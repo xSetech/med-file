@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,9 +25,9 @@
 /**\ingroup MEDfilter
    \MEDselectAllEntitiesNoIBrief
    \param fid \fid
-   \param nbofentity \nbofentity \nbofentityMEDfilterCm
-   \param nbofvaluesperentity \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param nbofconstituentpervalue \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nentity \nentity \nentityMEDfilterCm
+   \param nvaluesperentity \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param nconstituentpervalue \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param constituentselect \constituentselect \constituentselectMEDfilterEx \relativenumbering
    \retval \filter \filterMEDfilterCm
    \return \error
@@ -38,9 +38,9 @@
 */
 
 med_err _MEDselectAllEntitiesNoI(const med_idt          fid,
-				 const med_int          nbofentity,
-				 const med_int          nbofvaluesperentity,
-				 const med_int          nbofconstituentpervalue,
+				 const med_int          nentity,
+				 const med_int          nvaluesperentity,
+				 const med_int          nconstituentpervalue,
 				 const med_int          constituentselect,
 				 med_filter*    const   filter) {
 
@@ -52,14 +52,14 @@ med_err _MEDselectAllEntitiesNoI(const med_idt          fid,
   med_size   _profilearraysize[1]={0};
 
   /*TODO : propager cette modif aux autres filtres*/
-  if ( ! nbofentity) {
+  if ( ! nentity) {
     _memspace[0]  = H5Screate(H5S_NULL);
     _diskspace[0] = H5Screate(H5S_NULL);
     goto _CREATE_FILTER;
   }
 
-  _onedimallvaluesdiskoffset[0] = nbofentity*nbofvaluesperentity;
-  _memspacesize[0]  = _onedimallvaluesdiskoffset[0]*nbofconstituentpervalue;
+  _onedimallvaluesdiskoffset[0] = nentity*nvaluesperentity;
+  _memspacesize[0]  = _onedimallvaluesdiskoffset[0]*nconstituentpervalue;
   _diskspacesize[0] = _memspacesize[0];
 
   if ( (_memspace[0] = H5Screate_simple (1, _memspacesize, NULL)) <0) {
@@ -96,8 +96,8 @@ med_err _MEDselectAllEntitiesNoI(const med_idt          fid,
   }
 
  _CREATE_FILTER:
-  if ( _MEDsetFilter(1,_memspace, _diskspace, nbofentity,
-		     nbofvaluesperentity, nbofconstituentpervalue,
+  if ( _MEDsetFilter(1,_memspace, _diskspace, nentity,
+		     nvaluesperentity, nconstituentpervalue,
 		     constituentselect, MED_NO_INTERLACE,
 		     MED_NO_FILTER_SIZE, MED_NO_PROFILE_SIZE,
 		     MED_UNDEF_PFLMODE, MED_NO_PROFILE, filter ) <0) {

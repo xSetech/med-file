@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -43,7 +43,7 @@
 #endif
 
 #ifndef HAVE_UNISTD_H
-#error "unistd.h reuired."
+#error "unistd.h required."
 #endif
 
 # include <unistd.h>
@@ -87,17 +87,17 @@ MEDmeshUniversalNameWr(const med_idt fid,
    * On inhibe le gestionnaire d'erreur
    */
   _MEDmodeErreurVerrouiller();
- if (_MEDcheckVersion30(fid) < 0) goto ERROR;
+ if (_MEDcheckVersion30(fid) < 0) goto ERROR_;
 
   if ( (_MED_ACCESS_MODE = _MEDmodeAcces(fid) ) == MED_ACC_UNDEF ) {
     MED_ERR_(_ret,MED_ERR_UNRECOGNIZED,MED_ERR_ACCESSMODE,MED_ERR_FILE_MSG);
-    goto ERROR;
+    goto ERROR_;
   }
 
   if ( _MED_ACCESS_MODE == MED_ACC_RDONLY) {
     MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_ACCESSMODE,MED_ERR_FILE_MSG);
     ISCRUTE_int(_MED_ACCESS_MODE);
-    goto ERROR;
+    goto ERROR_;
   }
 
   /*
@@ -106,7 +106,7 @@ MEDmeshUniversalNameWr(const med_idt fid,
   strcat(_path,meshname);
   if ((_meshid = _MEDdatagroupOuvrir(fid,_path)) < 0) {
     MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,_path);
-    ISCRUTE_id(_meshid);goto ERROR;
+    ISCRUTE_id(_meshid);goto ERROR_;
   }
 
   /*
@@ -115,7 +115,7 @@ MEDmeshUniversalNameWr(const med_idt fid,
 
 #ifdef PPRO_NT
 
-  if ( GetUserName(_lpBuffer,&_nSize) == 0 ) goto ERROR;
+  if ( GetUserName(_lpBuffer,&_nSize) == 0 ) goto ERROR_;
   if ( _nSize > MED_NAME_SIZE ) _nSize = MED_NAME_SIZE;
   strncpy(_unvname,_lpBuffer,_nSize);
   strcat(_unvname," ");
@@ -123,20 +123,20 @@ MEDmeshUniversalNameWr(const med_idt fid,
   strcat(_unvname,ctime(&_time));
   ftime(&_tp);
   _nSize = strlen(_unvname)-1;
-  if ( sprintf(&_unvname[_nSize]," %hu",_tp.millitm) < 0 ) goto ERROR;
+  if ( sprintf(&_unvname[_nSize]," %hu",_tp.millitm) < 0 ) goto ERROR_;
 
 #else
 #if defined(HAVE_GETPWUID) && defined(HAVE_GETEUID)
   mypasswd=getpwuid(geteuid());
   if ( mypasswd == NULL ) {
     MESSAGE("Impossible d'obtenir le nom de l'utilisateur effectif");
-    goto ERROR;
+    goto ERROR_;
   }
   strcat(_unvname,mypasswd->pw_name);
 #elif defined(HAVE_CUSERID)
   if ( !cuserid(_unvname) ) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"cuserid");
-    SSCRUTE(_path); goto ERROR;
+    SSCRUTE(_path); goto ERROR_;
   }
 #else
 #error "There is no ( getpwuid && geteuid) nor cuserid"
@@ -146,22 +146,22 @@ MEDmeshUniversalNameWr(const med_idt fid,
   strcat(_unvname,ctime(&_time));
   if ( gettimeofday(&_tp,NULL) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"gettimeofday");
-    SSCRUTE(_path); goto ERROR;
+    SSCRUTE(_path); goto ERROR_;
   }
   if ( sprintf(&_unvname[strlen(_unvname)-1]," %li",_tp.tv_usec) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"sprintf");
-    SSCRUTE(_path); goto ERROR;
+    SSCRUTE(_path); goto ERROR_;
   }
 #endif
 
   if ( _MEDattributeStringWr(_meshid,MED_NOM_UNV,MED_LNAME_SIZE,_unvname) < 0) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_ERR_MESH_MSG);
     SSCRUTE(meshname);SSCRUTE(MED_NOM_UNI);
-    SSCRUTE(_unvname);goto ERROR;
+    SSCRUTE(_unvname);goto ERROR_;
   }
 
   _ret = 0;
- ERROR:
+ ERROR_:
 
   if (_meshid>0)            if (_MEDdatagroupFermer(_meshid) < 0) {
     MED_ERR_(_ret,MED_ERR_CLOSE,MED_ERR_DATAGROUP,_path);

@@ -7,17 +7,19 @@
    \param sdim \spacedimension
    \param ecoo \elementcoordinate
    \param swm \switchmode
-   \param nip \nbofipoint
+   \param nip \nipoint
    \param ipcoo \ipointcoordinate
    \param wght \weight
    \param giname \geointerpname
    \param isname \sectionmeshname
    \param cret \error
+   \see MEDlocalizationWr
    \details \MEDlocalizationWrDetails
-   \par D�fintion
+   \par Définition
    \MEDlocalizationDef
    \remarks
    \MEDlocalizationRem
+   \MEDlocalizationWrRem
 */
 
 
@@ -25,8 +27,9 @@
    \fn subroutine mlcnlc(integer fid, integer n, integer cret)
    \brief \MEDnLocalizationBrief
    \param fid \fid
-   \param n \nboflocalization
+   \param n \nlocalization
    \param cret \error
+   \see MEDnLocalization
    \details \MEDnLocalizationDetails
    \par Remarques
    \MEDlocalizationDef
@@ -41,14 +44,15 @@
    \param lname \localizationname
    \param gtype \geotype
    \param sdim \spacedimension
-   \param nip \nbofipoint
+   \param nip \nipoint
    \param giname \geointerpname
    \param isname \sectionmeshname
    \param nsmc \nsectionmeshcell
    \param sgtype \sectiongeotype
    \param cret \error
+   \see MEDlocalizationInfo
    \details \MEDlocalizationInfoDetails
-   \par Défintion
+   \par Définition
    \MEDlocalizationDef
    \remarks
    \MEDlocalizationRem
@@ -61,14 +65,15 @@
    \param lname \localizationname
    \param gtype \geotype
    \param sdim \spacedimension
-   \param nip \nbofipoint
+   \param nip \nipoint
    \param giname \geointerpname
    \param isname \sectionmeshname
    \param nsmc \nsectionmeshcell
    \param sgtype \sectiongeotype
    \param cret \error
+   \see MEDlocalizationInfoByName
    \details \MEDlocalizationInfoByNameDetails
-   \par Défintion
+   \par Définition
    \MEDlocalizationDef
    \remarks
    \MEDlocalizationRem
@@ -85,10 +90,14 @@
    \param ipcoo \ipointcoordinate
    \param wght \weight
    \param cret \error
+   \see MEDlocalizationRd
    \details \MEDlocalizationRdDetails
-   \par Remarques
+   \par Définition
    \MEDlocalizationDef
-*/
+   \remarks
+   \MEDlocalizationRem
+   \MEDlocalizationRdRem
+ */
 
 
 

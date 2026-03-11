@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -40,7 +40,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int
-__stdcall MPFFPRW(med_idt *fid, char *pname, unsigned int bidon1, med_int *pnamelen,
+MPFFPRW(med_idt *fid, char *pname, unsigned int bidon1, med_int *pnamelen,
 		  med_int *psize, med_int *profil)
 #else
 med_int
@@ -67,7 +67,7 @@ nmpffprw(med_idt *fid, char *pname, med_int *pnamelen, med_int *psize, med_int *
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MPFFNPF(med_int *fid)
+MPFFNPF(med_int *fid)
 #else
 med_int 
 nmpffnpf(med_int *fid)
@@ -84,7 +84,7 @@ nmpffnpf(med_int *fid)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MPFFPFI(med_int *fid, med_int *it, char*pname, unsigned int bidon1, 
+MPFFPFI(med_int *fid, med_int *it, char*pname, unsigned int bidon1, 
 		  med_int *psize)
 #else
 med_int 
@@ -107,7 +107,7 @@ nmpffpfi(med_int *fid, med_int *it, char*pname, med_int *psize)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MPFFPSN(med_int *fid, char*pname, unsigned int bidon1, med_int *pnamelen, 
+MPFFPSN(med_int *fid, char*pname, unsigned int bidon1, med_int *pnamelen, 
 		  med_int *psize)
 #else
 med_int 
@@ -138,7 +138,7 @@ nmpffpsn(med_int *fid, char*pname, med_int *pnamelen, med_int *psize)
 
 #ifdef PPRO_NT
 med_int
-__stdcall MPFFPRR(med_idt *fid, char *pname, unsigned int bidon1, med_int *pnamelen,
+MPFFPRR(med_idt *fid, char *pname, unsigned int bidon1, med_int *pnamelen,
 		  med_int *profil)
 #else
 med_int

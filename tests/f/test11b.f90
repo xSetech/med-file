@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -26,7 +26,7 @@
 program test11
 
   implicit none
-  include 'med.hf'
+  include 'med.hf90'
 
 
   integer       cret,ret,lret,retmem, fid
@@ -271,7 +271,7 @@ end program test11
 
 integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage, ncst)
   implicit none
-  include 'med.hf'
+  include 'med.hf90'
 
   integer      ::fid,typcha,ncomp,entite,stockage, ncst
   character(LEN=*)  nomcha

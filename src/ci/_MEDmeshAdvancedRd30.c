@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,27 +24,6 @@
 
 void _MEDmeshAdvancedRd30(int dummy, ...)
 {
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt               fid         = va_arg(params, const med_idt               );
-  const char*  const          meshname 	  = va_arg(params, const char*  const          );
-  const med_data_type         meddatatype = va_arg(params, const med_data_type         );
-  const char*  const          datasetname = va_arg(params, const char*  const          );
-  const med_internal_type     datatype 	  = va_arg(params, const med_internal_type     );
-  const med_int               numdt 	  = va_arg(params, const med_int               );
-  const med_int               numit 	  = va_arg(params, const med_int               );
-  const med_entity_type       entitytype  = va_arg(params, const med_entity_type       );
-  const med_geometry_type     geotype 	  = va_arg(params, const med_geometry_type     );
-  const med_connectivity_mode cmode 	  = va_arg(params, const med_connectivity_mode );
-  const med_storage_mode      storagemode = va_arg(params, const med_storage_mode      );
-  const char * const          profilename = va_arg(params, const char * const          );
-  const med_switch_mode       switchmode  = va_arg(params, const med_switch_mode       );
-  const med_int               dimselect   = va_arg(params, const med_int               );
-  const med_filter * const    filter 	  = va_arg(params, const med_filter * const    );
-  unsigned char* const        value	  = va_arg(params,       unsigned char* const  );
-  med_err *                   fret        = va_arg(params,        med_err *);
-
   med_access_mode       _MED_ACCESS_MODE;
   med_err               _ret=-1;
   med_idt               _meshid=0, _elemid=0;
@@ -66,15 +45,15 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
   med_filter *          _filter           = NULL;
   med_filter            _tmpfilter        = MED_FILTER_INIT;
   med_filter            _paramfilter      = MED_FILTER_INIT;
-  med_int               _nbofconstituentpervalue=0,_spacedim=0;
+  med_int               _nconstituentpervalue=0,_spacedim=0;
   med_sorting_type      _sortingtype=0;
   med_int               _intsortingtype=0;
   med_int               _false=0,_true=1,_true_or_false=_false;
 /*   med_int               _profilearraysize=0; */
   char                  _MED_NO_PROFILE_INTERNAL[]=MED_NO_PROFILE_INTERNAL;
   char *                _tmpprofilename=_MED_NO_PROFILE_INTERNAL;
-  med_internal_type     _datatype=datatype;
-  med_int               _nbofvalueperentity=0;
+  med_internal_type     _datatype;
+  med_int               _nvalueperentity=0;
   med_int               _intmeshtype=0;
   med_geometry_type     _sgeotype      = MED_NONE;
   med_int               _medintsgeotype= 0;
@@ -84,14 +63,56 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
   med_bool              _datasetexist=MED_FALSE,_isasoftlink=MED_FALSE;
 
 
+  MED_VARGS_DECL(const, med_idt               , , fid         );
+  MED_VARGS_DECL(const, char*  , const          , meshname    );
+  MED_VARGS_DECL(const, med_data_type         , , meddatatype );
+  MED_VARGS_DECL(const, char*  , const          , datasetname );
+  MED_VARGS_DECL(const, med_internal_type     , , datatype    );
+  MED_VARGS_DECL(const, med_int               , , numdt       );
+  MED_VARGS_DECL(const, med_int               , , numit       );
+  MED_VARGS_DECL(const, med_entity_type       , , entitytype  );
+  MED_VARGS_DECL(const, med_geometry_type     , , geotype     );
+  MED_VARGS_DECL(const, med_connectivity_mode , , cmode       );
+  MED_VARGS_DECL(const, med_storage_mode      , , storagemode );
+  MED_VARGS_DECL(const, char * , const          , profilename );
+  MED_VARGS_DECL(const, med_switch_mode       , , switchmode  );
+  MED_VARGS_DECL(const, med_int               , , dimselect   );
+  MED_VARGS_DECL(const, med_filter * , const    , filter      );
+  MED_VARGS_DECL(,unsigned char*, const         , value       );
+  MED_VARGS_DECL(, med_err *                   ,, fret        );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt               , , fid         );
+  MED_VARGS_DEF(const, char*  , const          , meshname    );
+  MED_VARGS_DEF(const, med_data_type         , , meddatatype );
+  MED_VARGS_DEF(const, char*  , const          , datasetname );
+  MED_VARGS_DEF(const, med_internal_type     , , datatype    );
+  MED_VARGS_DEF(const, med_int               , , numdt       );
+  MED_VARGS_DEF(const, med_int               , , numit       );
+  MED_VARGS_DEF(const, med_entity_type       , , entitytype  );
+  MED_VARGS_DEF(const, med_geometry_type     , , geotype     );
+  MED_VARGS_DEF(const, med_connectivity_mode , , cmode       );
+  MED_VARGS_DEF(const, med_storage_mode      , , storagemode );
+  MED_VARGS_DEF(const, char * , const          , profilename );
+  MED_VARGS_DEF(const, med_switch_mode       , , switchmode  );
+  MED_VARGS_DEF(const, med_int               , , dimselect   );
+  MED_VARGS_DEF(const, med_filter * , const    , filter      );
+  MED_VARGS_DEF(,unsigned char*, const         , value       );
+  MED_VARGS_DEF(, med_err *                   ,, fret        );
+
+  _datatype=datatype;
+
+
   if (filter) {
     _filter=(med_filter*)(filter); _filterparameterexist=MED_TRUE;
   }
   else {
     _filter=&_tmpfilter;
-/*     (*_filter).nbofentity              = nbofentity; */
-    (*_filter).nbofvaluesperentity     = 1;
-/*   (*_filter).nbofconstituentpervalue = nbofconstituentpervalue; */
+/*     (*_filter).nentity              = nentity; */
+    (*_filter).nvaluesperentity     = 1;
+/*   (*_filter).nconstituentpervalue = nconstituentpervalue; */
     (*_filter).constituentselect       = dimselect;
     (*_filter).switchmode              = switchmode;
     (*_filter).storagemode             = storagemode;
@@ -172,21 +193,19 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
       _sgeotype = _medintsgeotype;
 
       if (strlen(_supportmeshname) )
-	if ( (_nbofvalueperentity = MEDmeshnEntity(fid,_supportmeshname,MED_NO_DT,MED_NO_IT,
+	if ( (_nvalueperentity = MEDmeshnEntity(fid,_supportmeshname,MED_NO_DT,MED_NO_IT,
 						   MED_CELL,_sgeotype,MED_CONNECTIVITY,MED_NODAL,
 						   &_chgt,&_trsf) )  < 0) {
 	  MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-	  ISCRUTE(_nbofvalueperentity);goto ERROR;
+	  ISCRUTE(_nvalueperentity);goto ERROR;
 	}
 
-      if (!_nbofvalueperentity) _nbofvalueperentity=1;
-
-     /*
-       * REM : Les routines ayant besoin du nombre de noeuds sont implémentées
-       spécifiquement.
-      */
-
-      if (!_nbofconstituentpervalue) _nbofconstituentpervalue=1;
+      if (_nvalueperentity ) {
+	if (!_nconstituentpervalue) _nconstituentpervalue=_sgeotype%100;
+      } else {
+	_nvalueperentity=1;
+	if (!_nconstituentpervalue) _nconstituentpervalue=1;
+      }
 
     }
   }
@@ -196,13 +215,13 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
 					  _geotypename,
 					  datasetname,
 					  (med_attribute_type* const) &_datatype,
-					  &_nbofconstituentpervalue
+					  &_nconstituentpervalue
 					  ) < 0) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDstructElementVarAttInfoByName");
       ISCRUTE_int(geotype);SSCRUTE(datasetname);
-      ISCRUTE_int(_datatype);ISCRUTE(_nbofconstituentpervalue);goto ERROR;
+      ISCRUTE_int(_datatype);ISCRUTE(_nconstituentpervalue);goto ERROR;
     }
-    _nbofvalueperentity=1;
+    _nvalueperentity=1;
   }
 
   /* FIN TODO*/
@@ -237,28 +256,28 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
       ISCRUTE_int(meddatatype);ISCRUTE(_intmeshtype);goto ERROR;
     }
 
-  if ( ! (_nbofvalueperentity && _nbofconstituentpervalue) )
+  if ( ! (_nvalueperentity && _nconstituentpervalue) )
     if ( _MEDgetDatasetParameter( meddatatype, _spacedim, entitytype, geotype, cmode,
-				  &_nbofvalueperentity,&_nbofconstituentpervalue) < 0 ) {
+				  &_nvalueperentity,&_nconstituentpervalue) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDgetDatasetParameter");
-      ISCRUTE_int(meddatatype);ISCRUTE_int(cmode);ISCRUTE(_nbofvalueperentity);
-      ISCRUTE(_nbofconstituentpervalue);goto ERROR;
+      ISCRUTE_int(meddatatype);ISCRUTE_int(cmode);ISCRUTE(_nvalueperentity);
+      ISCRUTE(_nconstituentpervalue);goto ERROR;
     }
 
   if (_filterparameterexist) {
-    if ((*_filter).nbofconstituentpervalue != _nbofconstituentpervalue ) {
+    if ((*_filter).nconstituentpervalue != _nconstituentpervalue ) {
       MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_ATTRIBUTE,MED_ERR_VALUE_MSG);
-      ISCRUTE((*_filter).nbofconstituentpervalue); ISCRUTE(_nbofconstituentpervalue );
+      ISCRUTE((*_filter).nconstituentpervalue); ISCRUTE(_nconstituentpervalue );
       goto ERROR;
     }
-    if ((*_filter).nbofvaluesperentity != _nbofvalueperentity ) {
+    if ((*_filter).nvaluesperentity != _nvalueperentity ) {
       MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_ATTRIBUTE,MED_ERR_VALUE_MSG);
-      ISCRUTE((*_filter).nbofvaluesperentity); ISCRUTE(_nbofvalueperentity );
+      ISCRUTE((*_filter).nvaluesperentity); ISCRUTE(_nvalueperentity );
       goto ERROR;
     }
   } else {
-    (*_filter).nbofconstituentpervalue = _nbofconstituentpervalue;
-    (*_filter).nbofvaluesperentity     = _nbofvalueperentity;
+    (*_filter).nconstituentpervalue = _nconstituentpervalue;
+    (*_filter).nvaluesperentity     = _nvalueperentity;
   }
 
   /*
@@ -304,7 +323,7 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
     if (strlen(_geotypename))
       strncpy(_datagroupname3,_geotypename,MED_NAME_SIZE+1);
     else
-      if ( _MEDgetGeometryTypeName(_datagroupname3,geotype) < 0) {
+      if ( _MEDgetInternalGeometryTypeName(_datagroupname3,geotype) < 0) {
 	MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
 	ISCRUTE_int(geotype);SSCRUTE(meshname);ISCRUTE(numit);ISCRUTE(numdt);
 	SSCRUTE(_datagroupname2);goto ERROR;
@@ -392,19 +411,19 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
     goto ERROR;
   }
 
-  if ( _MEDattrEntierLire(_dataset,MED_NOM_NBR,&((*_filter).nbofentity)) < 0) {
+  if ( _MEDattrEntierLire(_dataset,MED_NOM_NBR,&((*_filter).nentity)) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_MESH_MSG);
     SSCRUTE(meshname);ISCRUTE(numit);ISCRUTE(numdt);SSCRUTE(_datagroupname2);SSCRUTE(_datagroupname3);
-    SSCRUTE(MED_NOM_NBR);ISCRUTE((*_filter).nbofentity);goto ERROR;
+    SSCRUTE(MED_NOM_NBR);ISCRUTE((*_filter).nentity);goto ERROR;
   }
 
 
   if (!_filterparameterexist) {
 
 #if _DEBUG_
-    ISCRUTE((*_filter).nbofentity              );
-    ISCRUTE((*_filter).nbofvaluesperentity     );
-    ISCRUTE((*_filter).nbofconstituentpervalue );
+    ISCRUTE((*_filter).nentity              );
+    ISCRUTE((*_filter).nvaluesperentity     );
+    ISCRUTE((*_filter).nconstituentpervalue );
     ISCRUTE((*_filter).constituentselect       );
     ISCRUTE_int((*_filter).switchmode              );
     ISCRUTE((*_filter).filterarraysize         );
@@ -413,8 +432,8 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
     SSCRUTE((*_filter).profilename             );
 #endif
 
-    if ( MEDfilterEntityCr(fid, (*_filter).nbofentity,         (*_filter).nbofvaluesperentity,
-			   (*_filter).nbofconstituentpervalue, (*_filter).constituentselect,
+    if ( MEDfilterEntityCr(fid, (*_filter).nentity,         (*_filter).nvaluesperentity,
+			   (*_filter).nconstituentpervalue, (*_filter).constituentselect,
 			   (*_filter).switchmode,              (*_filter).storagemode,
 			   (*_filter).profilename, MED_UNDEF_SIZE, NULL, &_paramfilter) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);
@@ -423,9 +442,9 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
     _filter = &_paramfilter;
   }
 #if _DEBUG_
-  ISCRUTE((*_filter).nbofentity              );
-  ISCRUTE((*_filter).nbofvaluesperentity     );
-  ISCRUTE((*_filter).nbofconstituentpervalue );
+  ISCRUTE((*_filter).nentity              );
+  ISCRUTE((*_filter).nvaluesperentity     );
+  ISCRUTE((*_filter).nconstituentpervalue );
   ISCRUTE((*_filter).constituentselect       );
   ISCRUTE_int((*_filter).switchmode              );
   ISCRUTE((*_filter).filterarraysize         );

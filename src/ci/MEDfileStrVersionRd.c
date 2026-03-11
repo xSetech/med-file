@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -36,39 +36,23 @@ MEDfileStrVersionRd(const med_idt fid,
 		    char* const medversion)
 {
   med_err _ret = -1;
-  med_idt _id=0;
-  med_int _major;
-  med_int _minor;
-  med_int _release;
+
+  med_int major;
+  med_int minor;
+  med_int release;
 
   int _intmajor;
   int _intminor;
   int _intrelease;
 
-  /* We read the hdf attributes in the MED_INFOS hdf group */
-  if ((_id = _MEDdatagroupOuvrir(fid,MED_INFOS)) < 0) {
-    MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_INFOS);
+  if (  MEDfileNumVersionRd(fid,&major,&minor,&release) < 0 ) {
+    MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDfileNumVersionRd");
     goto ERROR;
   }
 
-  if (_MEDattrEntierLire(_id,MED_MAJOR_NAME,&_major) < 0) {
-    MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_MAJOR_NAME);
-    goto ERROR;
-  }
-
-  if (_MEDattrEntierLire(_id,MED_MINOR_NAME,&_minor) < 0) {
-    MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_MINOR_NAME);
-    goto ERROR;
-  }
-
-  if (_MEDattrEntierLire(_id,MED_RELEASE_NAME,&_release) < 0) {
-    MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_RELEASE_NAME);
-    goto ERROR;
-  }
-
-  _intmajor  = (int)  _major;
-  _intminor  = (int)  _minor;
-  _intrelease= (int)  _release;
+  _intmajor  = (int)  major;
+  _intminor  = (int)  minor;
+  _intrelease= (int)  release;
 
   if (medversion)
     sprintf(medversion,"MED-%d.%d.%d",_intmajor,_intminor,_intrelease);
@@ -77,11 +61,5 @@ MEDfileStrVersionRd(const med_idt fid,
   ERROR :
 
   /* the hdf group is closed  */
-  if (_id > 0)
-    if (_MEDdatagroupFermer(_id) < 0) {
-      MED_ERR_(_ret,MED_ERR_CLOSE,MED_ERR_DATAGROUP,"");
-      _ret = -1;
-    }
-
   return _ret;
 }

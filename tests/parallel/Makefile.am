@@ -62,4 +62,4 @@ CLEANFILES = \
 ./filterBlockOfentities.dump\
 ./filterBlockOfentities.out
 
-SUBDIRS = dumps.ref . 
+SUBDIRS = dumps.ref . f

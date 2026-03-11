@@ -10,6 +10,7 @@
    \param aname    \axisname
    \param aunit    \axisunit
    \param cret \error
+   \see MEDsupportMeshCr
    \details \MEDsupportMeshCrDetails
 */
 
@@ -19,6 +20,7 @@
    \param fid      \fid
    \param n \nmesh
    \param cret \error
+  \see MEDnSupportMesh
   \details \MEDnSupportMeshDetails
 */
 
@@ -34,6 +36,7 @@
   \param aname \axisname
   \param aunit \axisunit
   \param cret \error
+  \see MEDsupportMeshInfoByName
   \details \MEDsupportMeshInfoByNameDetails
 */
 
@@ -50,11 +53,32 @@
   \param aname \axisname
   \param aunit \axisunit
   \param cret \error
+  \see MEDsupportMeshInfo
   \details \MEDsupportMeshInfoDetails
 */
 
 
+/**\ingroup MEDsupportFortran
+   \fn subroutine  msmnax(integer fid, integer it, integer naxis, integer cret)
+   \brief \MEDsupportMeshnAxisBrief
+   \param fid \fid
+   \param it \meshit
+   \param naxis \naxis
+   \param cret \error
+   \see MEDsupportMeshnAxis
+   \details \MEDsupportMeshnAxisDetails
+*/
 
+/**\ingroup MEDsupportFortran
+   \fn subroutine   msmnan(integer fid, character*(*) name, integer naxis, integer cret)
+   \brief \MEDsupportMeshnAxisByNameBrief
+   \param fid \fid
+   \param name \meshname
+   \param naxis \naxis
+   \param cret \error
+   \see MEDsupportMeshnAxisByName
+   \details \MEDsupportMeshnAxisByNameDetails
+*/
 
 
 

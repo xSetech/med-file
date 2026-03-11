@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@
   \param modelname \modelname
   \param constattname \constattname
   \param constatttype \constatttype
-  \param nbofcomponent \nbofcomponent
+  \param ncomponent \ncomponent
   \param sentitytype \sentitytype
   \param profilename \profilename
   \param value \value
@@ -45,7 +45,7 @@ MEDstructElementConstAttWithProfileWr(const med_idt                  fid,
 				      const char*              const modelname,
 				      const char*              const constattname,
 				      const med_attribute_type       constatttype,
-				      const med_int                  nbofcomponent,
+				      const med_int                  ncomponent,
 				      const med_entity_type          sentitytype,
 				      const char*              const profilename,
 				      const void*              const value
@@ -165,9 +165,9 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
   /*
    * Creation/Ecriture de l'attribut MED_NOM_NCO (nombre de composantes des valeurs de l'attribut.)
    */
-  if ( _MEDattributeIntWr(_attid,MED_NOM_NCO,&nbofcomponent) < 0 ) {
+  if ( _MEDattributeIntWr(_attid,MED_NOM_NCO,&ncomponent) < 0 ) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,_path);
-    SSCRUTE(MED_NOM_NCO);ISCRUTE(nbofcomponent);
+    SSCRUTE(MED_NOM_NCO);ISCRUTE(ncomponent);
     goto ERROR;
   }
 
@@ -200,7 +200,7 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
     goto ERROR;
   }
 
-  if ( MEDfilterEntityCr(fid, _nentity, 1, nbofcomponent, MED_ALL_CONSTITUENT,
+  if ( MEDfilterEntityCr(fid, _nentity, 1, ncomponent, MED_ALL_CONSTITUENT,
 			 MED_FULL_INTERLACE,MED_COMPACT_PFLMODE,
 			 profilename, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);

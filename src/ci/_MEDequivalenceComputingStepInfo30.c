@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,25 +24,37 @@
 
 void _MEDequivalenceComputingStepInfo30(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt      fid                    = va_arg(params,const med_idt       );
-  const char * const meshname               = va_arg(params,const char * const  );
-  const char * const equivname              = va_arg(params,const char * const  );
-  const int          csit                   = va_arg(params,const int           );
-  med_int * const    numdt                  = va_arg(params,med_int * const     );
-  med_int * const    numit                  = va_arg(params,med_int * const     );
-  med_int * const    nocstpncorrespondence  = va_arg(params,med_int * const     );
-  med_err *                  fret          = va_arg(params,        med_err*     );
-
 
   med_err  _ret=-1,_err=-1;
   med_idt  _eqid=0,_datagroup1=0;
-  int      _num = csit -1;
+  int      _num;
   char     _cstppath[MED_TAILLE_EQS+2*MED_NAME_SIZE+2+2*MED_MAX_PARA+1]=MED_EQS;
   char     _cstpname[2*MED_MAX_PARA+1]="";
   med_size _ncorrespondence=0;
+
+  MED_VARGS_DECL(const, med_idt      , , fid                    );
+  MED_VARGS_DECL(const, char * , const , meshname               );
+  MED_VARGS_DECL(const, char * , const , equivname              );
+  MED_VARGS_DECL(const, int          , , csit                   );
+  MED_VARGS_DECL(, med_int *, const    , numdt                  );
+  MED_VARGS_DECL(, med_int *, const    , numit                  );
+  MED_VARGS_DECL(, med_int *, const    , nocstpncorrespondence  );
+  MED_VARGS_DECL(, med_err *                  ,, fret          );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt      , , fid                    );
+  MED_VARGS_DEF(const, char * , const , meshname               );
+  MED_VARGS_DEF(const, char * , const , equivname              );
+  MED_VARGS_DEF(const, int          , , csit                   );
+  MED_VARGS_DEF(, med_int *, const    , numdt                  );
+  MED_VARGS_DEF(, med_int *, const    , numit                  );
+  MED_VARGS_DEF(, med_int *, const    , nocstpncorrespondence  );
+  MED_VARGS_DEF(, med_err *                  ,, fret          );
+
+  _num = csit -1;
+
   /*
    * On inhibe le gestionnaire d'erreur
    */

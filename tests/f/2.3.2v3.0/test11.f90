@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -26,7 +26,7 @@
 program test11
 
   implicit none
-  include 'med.hf'
+  include 'med.hf90'
 
 
   integer       cret,ret,lret,retmem, fid
@@ -276,7 +276,7 @@ end program test11
 
 integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage, ncst)
   implicit none
-  include 'med.hf'
+  include 'med.hf90'
 
   integer      ::fid,typcha,ncomp,entite,stockage, ncst
   character(LEN=*)  nomcha
@@ -435,11 +435,11 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage, ncst)
            !write(*,'(5X,A,I5,A)')  'Il y a ', nent ,' valeurs a lire '
            
            write(*,'(5X,A,I2,A,I2,A,I2,A,E10.5,A)')  'Séquence de calcul n° ',l,' (',numdt,',',numo,'), dt=(',dt,')'
-           write(*,'(5X,A,I5,A,I2,A,A,A,A,A,A,A,I2,A,A,A)') &
+           write(*,'(5X,A,I5,A,I2,A,A,A,A,A,A,I2,A,A)') &
                 & 'Il y a ',nent,' valeurs en mode ',USER_MODE, &
                 & '. Chaque entite ',TRIM(FMED_ENTITE_MAILLAGE_AFF(entite)), &
                 & ' de type geometrique ',TRIM(AFF(k)),' associes au profil |',&
-                & TRIM(pflname),'| a ',ngauss,' valeur(s) par entité, et une localization de nom |',TRIM(locname),'|'
+                & TRIM(pflname)//'| a ',ngauss,' valeur(s) par entité, et une localization de nom |',TRIM(locname)//'|'
 
            ! **Lecture des valeurs du champ **
            if (typcha .eq. MED_FLOAT64) then

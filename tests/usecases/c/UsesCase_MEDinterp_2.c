@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,13 +32,13 @@ int main (int argc, char **argv) {
   const char interpname[MED_NAME_SIZE+1] = "MED_TRIA3 interpolation family";
   med_geometry_type geotype                    =MED_NONE;
   med_bool          cellnodes                  =MED_FALSE;
-  med_int           nbofbasisfunc              =0;
-  med_int           nbofvariable               =0;
+  med_int           nbasisfunc              =0;
+  med_int           nvariable               =0;
   med_int           maxdegree                  =0;
   med_int           nmaxcoefficient            =0;
   int               basisfuncit                =0;
   int               powerit                    =0;
-  med_int           nbofcoefficient            =0;
+  med_int           ncoefficient            =0;
   med_int*          power                      =NULL;
   med_float*        coefficient                =NULL;
   int               coefficientit              =0;
@@ -53,24 +53,24 @@ int main (int argc, char **argv) {
   }
  
   /* with direct access by the family name */
-  if (MEDinterpInfoByName(fid,interpname,&geotype,&cellnodes,&nbofbasisfunc,
-			  &nbofvariable,&maxdegree,&nmaxcoefficient) < 0) {
+  if (MEDinterpInfoByName(fid,interpname,&geotype,&cellnodes,&nbasisfunc,
+			  &nvariable,&maxdegree,&nmaxcoefficient) < 0) {
     MESSAGE("ERROR : interpolation function information ...");
     goto ERROR;
   }
 
   /* read each basis function */
-  for ( basisfuncit=1; basisfuncit<= nbofbasisfunc; ++basisfuncit) {
+  for ( basisfuncit=1; basisfuncit<= nbasisfunc; ++basisfuncit) {
 
-    if ((nbofcoefficient = MEDinterpBaseFunctionCoefSize(fid,interpname,basisfuncit) ) <0 ) {
+    if ((ncoefficient = MEDinterpBaseFunctionCoefSize(fid,interpname,basisfuncit) ) <0 ) {
       MESSAGE("ERROR : read number of coefficient in the base function ...");
       goto ERROR;
     }
 
-    coefficient = (med_float*) calloc(sizeof(med_float),nbofcoefficient);
-    power       = (med_int*)   calloc(sizeof(med_int),nbofvariable*nbofcoefficient);
+    coefficient = (med_float*) calloc(sizeof(med_float),ncoefficient);
+    power       = (med_int*)   calloc(sizeof(med_int),nvariable*ncoefficient);
     
-    if (MEDinterpBaseFunctionRd(fid,interpname,basisfuncit,&nbofcoefficient,power,coefficient) < 0) {
+    if (MEDinterpBaseFunctionRd(fid,interpname,basisfuncit,&ncoefficient,power,coefficient) < 0) {
       MESSAGE("ERROR : read base function ...");
       free(coefficient); free(power);
       goto ERROR;

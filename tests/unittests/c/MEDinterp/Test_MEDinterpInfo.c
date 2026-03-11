@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,8 +39,8 @@ int main (int argc, char **argv)
   char              _interpname[MED_NAME_SIZE+1]="";
   med_geometry_type _geotype                    =MED_NONE;
   med_bool          _cellnodes                  =MED_FALSE;
-  med_int           _nbofbasisfunc              =0;
-  med_int           _nbofvariable               =0;
+  med_int           _nbasisfunc              =0;
+  med_int           _nvariable               =0;
   med_int           _maxdegree                  =0;
   med_int           _nmaxcoefficient            =0;
 
@@ -63,8 +63,8 @@ int main (int argc, char **argv)
 			       _interpname,
 			       &_geotype,
 			       &_cellnodes,
-			       &_nbofbasisfunc,
-			       &_nbofvariable,
+			       &_nbasisfunc,
+			       &_nvariable,
 			       &_maxdegree,
 			       &_nmaxcoefficient
 			       ) <0) ) {
@@ -76,20 +76,20 @@ int main (int argc, char **argv)
 	    _interpit,_interpname, _geotype);
 
     if ( _cellnodes )
-      if ( _nbofbasisfunc == (_geotype % 100) )
+      if ( _nbasisfunc == (_geotype % 100) )
 	fprintf(stdout,"\t Les noeuds de construction sont les noeuds de la maille de référence.\n");
       else {
 	MESSAGE("Erreur : le nombre de noeuds de construction "\
 		"est différent du nombre de noeuds de la maille de référence.\n");
-	ISCRUTE(_nbofbasisfunc); ISCRUTE(_geotype % 100);
+	ISCRUTE(_nbasisfunc); ISCRUTE(_geotype % 100);
       }
 
-    if ( _nbofvariable != (_geotype / 100) ) {
+    if ( _nvariable != (_geotype / 100) ) {
 	MESSAGE("Erreur : le nombre de variables  "\
 		"est différent de la dimension de l'espace de la maille de référence.\n");
-	ISCRUTE(_nbofvariable); ISCRUTE (_geotype / 100);
+	ISCRUTE(_nvariable); ISCRUTE (_geotype / 100);
     } else
-      fprintf(stdout,"\t Il y a  %d fonctions de base avec %d variables\n ",_nbofbasisfunc,_nbofvariable);
+      fprintf(stdout,"\t Il y a  %d fonctions de base avec %d variables\n ",_nbasisfunc,_nvariable);
     fprintf(stdout,"\t Le degré maximum des fonctions de base est %d et possèdent au maximum %d coefficients\n"
 	    ,_maxdegree,_nmaxcoefficient);
 

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,18 +25,6 @@
 void
 _MEDmeshEntityInfo30(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt                   fid         = va_arg(params,const med_idt                    );
-  const char *              const meshname    = va_arg(params,const char *              const  );
-  const med_int                   numdt       = va_arg(params,const med_int                    );
-  const med_int                   numit       = va_arg(params,const med_int                    );
-  const med_entity_type           entitype    = va_arg(params,const med_entity_type            );
-  const int                       geotypeit   = va_arg(params,const int                        );
-        char              * const geotypename = va_arg(params,      char              * const  );
-        med_geometry_type * const geotype     = va_arg(params,      med_geometry_type * const  );
-        med_err  *                fret        = va_arg(params, med_err *);
 
   med_access_mode       _MED_ACCESS_MODE;
   med_int               _ret=-1;
@@ -50,8 +38,34 @@ _MEDmeshEntityInfo30(int dummy, ...) {
   med_int               _intsortingtype=0;
 
   int                   _intgeotype = 0;
-  int                   _num        = geotypeit -1;
+  int                   _num;
   med_bool              _isasupportmesh = MED_FALSE;
+
+  MED_VARGS_DECL(const, med_idt                   , , fid         );
+  MED_VARGS_DECL(const, char *              , const , meshname    );
+  MED_VARGS_DECL(const, med_int                   , , numdt       );
+  MED_VARGS_DECL(const, med_int                   , , numit       );
+  MED_VARGS_DECL(const, med_entity_type           , , entitype    );
+  MED_VARGS_DECL(const, int                       , , geotypeit   );
+  MED_VARGS_DECL(, char              *, const , geotypename       );
+  MED_VARGS_DECL(, med_geometry_type *, const , geotype           );
+  MED_VARGS_DECL(, med_err  *                ,, fret              );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt                   , , fid         );
+  MED_VARGS_DEF(const, char *              , const , meshname    );
+  MED_VARGS_DEF(const, med_int                   , , numdt       );
+  MED_VARGS_DEF(const, med_int                   , , numit       );
+  MED_VARGS_DEF(const, med_entity_type           , , entitype    );
+  MED_VARGS_DEF(const, int                       , , geotypeit   );
+  MED_VARGS_DEF(, char              *, const , geotypename       );
+  MED_VARGS_DEF(, med_geometry_type *, const , geotype           );
+  MED_VARGS_DEF(, med_err  *                ,, fret              );
+
+  _num        = geotypeit -1;
+
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
    */
@@ -104,10 +118,9 @@ _MEDmeshEntityInfo30(int dummy, ...) {
   }
 
   if ( entitype == MED_NODE ) {
-    MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_ENTITY,"");
-    ISCRUTE_int(entitype);
-    goto ERROR;
-
+    *geotype     = MED_NO_GEOTYPE;
+    *geotypename = '\0';
+    goto SORTIE;
   } else {
 
     /*
@@ -136,7 +149,7 @@ _MEDmeshEntityInfo30(int dummy, ...) {
     *geotype = (med_geometry_type) _intgeotype;
 
   }
-
+ SORTIE:
   _ret = 0;
 
  ERROR:

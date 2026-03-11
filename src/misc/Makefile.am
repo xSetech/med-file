@@ -15,13 +15,20 @@ MEDfstring.c _MEDc2fString.c  MEDexitIf.c
 libmisc_la_SOURCES +=   MEDversionedApi3.cxx MEDgetGeometryTypeFromName.cxx \
 			MEDversionedApi3C.c \
 			MEDmodeAcces.cxx MEDmodeAccesC.c \
-			MEDerreur.cxx
+			MEDfileVersion.cxx MEDfieldChecked.cxx MEDerreur.cxx
 
-libmisc_la_SOURCES += _MEDgetGeometricParameter.c \
+libmisc_la_SOURCES += \
+_MEDgetGeometricParameter.c \
+_MEDgetDynGeometricParameter.c \
 _MEDgetDatasetName.c \
 _MEDgetDatasetParameter.c \
 _MEDgetDatatype.c \
 _MEDmeshtypeCompatibility.c \
 _MEDgetEntityTypeName.c \
-_MEDgetGeometryTypeName.c \
-_MEDcheckVersion30.c
+_MEDgetInternalGeometryTypeName.c \
+_MEDgetExternalGeometryTypeName.c \
+_MEDcheckVersion30.c \
+_MED23v30stringConvert.c \
+_MEDgetSupportMeshNbOfEntities.c
+
+

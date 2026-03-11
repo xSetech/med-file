@@ -6,6 +6,7 @@
    \param psize \profilesize
    \param profil \profilearray 
    \param cret \error
+   \see MEDprofileWr
    \details \MEDprofileWrDetails
    \par Remarques
    \MEDprofileDef
@@ -17,6 +18,7 @@
    \param fid \fid
    \param n \nProfile
    \param cret \error
+   \see MEDnProfile
    \details \MEDnProfileDetails
    \par Remarques
    \MEDprofileDef
@@ -30,6 +32,7 @@
    \param pname \profilename
    \param psize \profilesize
    \param cret \error
+   \see MEDprofileInfo
    \details \MEDprofileInfoDetails
    \par Remarques
    \MEDprofileDef
@@ -43,6 +46,7 @@
    \param pname \profilename
    \param psize \profilesize
    \param cret \error
+   \see MEDprofileSizeByName
    \details \MEDprofileSizeByNameDetails
    \par Remarques
    \MEDprofileDef
@@ -55,6 +59,7 @@
    \param pname \profilename
    \param profil \profilearray
    \param cret \error
+   \see MEDprofileRd
    \details \MEDprofileRdDetails
    \par Remarques
    \MEDprofileDef

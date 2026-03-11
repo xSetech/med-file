@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -36,7 +36,7 @@
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFSCAC(med_int *fid,char *scalaire, unsigned int bidon1, 
+ EDFSCAC(med_int *fid,char *scalaire, unsigned int bidon1, 
                   med_int *lon1,med_int *data_type, char *desc, 
                   unsigned int bidon2, med_int *lon2)
 #else
@@ -67,7 +67,7 @@ nedfscac(med_int *fid,char *scalaire,med_int *lon1,med_int *data_type,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFSCEE(med_int *fid, 
+ EDFSCEE(med_int *fid, 
 		  char *scalaire, unsigned int bidon1, med_int *lon1, med_int *val,
 		  med_int *numdt, char *dt_unit, unsigned int bidon2, med_int *lon2, 
 		  med_float *dt, med_int *numo) 
@@ -101,7 +101,7 @@ nedfscee(med_int *fid,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFSCFE(med_int *fid, 
+ EDFSCFE(med_int *fid, 
 		  char *scalaire, unsigned int bidon1, med_int *lon1, med_float *val,
 		  med_int *numdt, char *dt_unit, unsigned int bidon2, med_int *lon2, 
 		  med_float *dt, med_int *numo) 
@@ -135,7 +135,7 @@ nedfscfe(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFNSCA(med_int *fid)
+ EDFNSCA(med_int *fid)
 #else
   med_int 
 nedfnsca(med_int *fid)
@@ -151,7 +151,7 @@ nedfnsca(med_int *fid)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFSCAI(med_int *fid, med_int *ind, char *scalaire, unsigned int bidon1,
+ EDFSCAI(med_int *fid, med_int *ind, char *scalaire, unsigned int bidon1,
                   med_int *data_type, char *desc, unsigned int bidon2)
 #else
   med_int 
@@ -186,7 +186,7 @@ nedfscai(med_int *fid,med_int *ind,char *scalaire,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFNSPD(med_int *fid,char *scalaire, unsigned int bidon1, med_int *lon1)
+ EDFNSPD(med_int *fid,char *scalaire, unsigned int bidon1, med_int *lon1)
 #else
   med_int 
 nedfnspd(med_int *fid,char *scalaire, med_int *lon1)
@@ -210,7 +210,7 @@ nedfnspd(med_int *fid,char *scalaire, med_int *lon1)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFSPDI(med_int *fid, char *scalaire, unsigned int bidon1, med_int *lon1,
+ EDFSPDI(med_int *fid, char *scalaire, unsigned int bidon1, med_int *lon1,
 		  med_int *indice,med_int *numdt, char *dt_unit, unsigned int bidon2,
 		  med_float *dt, med_int *numo)
 #else
@@ -242,7 +242,7 @@ nedfspdi(med_int *fid,char *scalaire, med_int *lon1,med_int *indice,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFSCEL(med_int *fid, 
+ EDFSCEL(med_int *fid, 
 		  char *scalaire, unsigned int bidon1, med_int *lon1, med_int *val,
 		  med_int *numdt,med_int *numo) 
 #else
@@ -271,7 +271,7 @@ nedfscel(med_int *fid,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFSCFL(med_int *fid, 
+ EDFSCFL(med_int *fid, 
 		  char *scalaire, unsigned int bidon1, med_int *lon1, med_float *val,
 		  med_int *numdt,med_int *numo) 
 #else

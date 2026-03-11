@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,19 +29,24 @@ void
 _MEDmeshUniversalNameRd30(int dummy, ...)
 {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt      fid       = va_arg(params, const med_idt ) ;
-  const char * const meshname  = va_arg(params, const char * const );
-        char * const univname  = va_arg(params,       char * const );
-	med_err *    fret      = va_arg(params, med_err *);
-
 
   med_err _ret=-1;
   med_idt _meshid;
   char    _path [MED_TAILLE_MAA+MED_NAME_SIZE+1]=MED_MAA;
 
+
+  MED_VARGS_DECL(const, med_idt      , , fid       );
+  MED_VARGS_DECL(const, char * , const , meshname  );
+  MED_VARGS_DECL(, char *, const , univname        );
+  MED_VARGS_DECL(, med_err *    ,, fret            );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt      , , fid       );
+  MED_VARGS_DEF(const, char * , const , meshname  );
+  MED_VARGS_DEF(, char *, const , univname        );
+  MED_VARGS_DEF(, med_err *    ,, fret            );
 
   /*
    * On inhibe le gestionnaire d'erreur

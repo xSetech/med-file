@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -15,7 +15,9 @@ C*  You should have received a copy of the GNU Lesser General Public License
 C*  along with MED.  If not, see <http://www.gnu.org/licenses/>.
 C*
 
+
       subroutine mfiope(fid, name, access, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfiope
 c
       implicit none
       save
@@ -37,6 +39,7 @@ c
 
 
       subroutine mficlo(fid, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mficlo
 c
       implicit none
       save
@@ -52,6 +55,7 @@ c
 
 
       subroutine mficow(fid,cmt,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mficow
 c
       implicit none
       save
@@ -67,6 +71,7 @@ c
 
 
       subroutine mficor(fid,cmt,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mficor 
 c
       implicit none
       save
@@ -83,6 +88,7 @@ c
 
 
       subroutine  mfinvr(fid,major,minor,rel,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfinvr
 c
       implicit none
       save
@@ -98,6 +104,7 @@ c
 
 
       subroutine mfisvr(fid,version,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfisvr
 c
       implicit none
       save
@@ -115,6 +122,7 @@ c
 c
 c
       subroutine mficom(fname,hdfok,medok,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mficom
 c
       implicit none
       save
@@ -131,6 +139,7 @@ c
 
 
       subroutine mfiomn(fid, fname, class, mid, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfiomn
 c
       implicit none
       save
@@ -153,6 +162,7 @@ c
 c
 c
       subroutine mfioun(fid, mid, class, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfioun
 c
       implicit none
       save

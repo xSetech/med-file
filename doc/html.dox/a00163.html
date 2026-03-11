@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MAJ_236_300_entites.c</title>
+<title>MED fichier: c/2.3.6/test3.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,78 +16,125 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_a46d7e16343b264a6f70ad9d6544d474.html">medimport</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_c61f7ac308242b81179c815928c57e7c.html">2.3.6</a>
-  </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier MAJ_236_300_entites.c</h1><code>#include &quot;<a class="el" href="a00187_source.html">med_config.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00198_source.html">med_outils.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00204_source.html">med_versioned.h</a>&quot;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<code>#include &quot;<a class="el" href="a00160_source.html">MAJ_236_300.h</a>&quot;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de MAJ_236_300_entites.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a00973.jpg" border="0" usemap="#MAJ__236__300__entites_8c_map" alt=""/></div>
-<map name="MAJ__236__300__entites_8c_map" id="MAJ__236__300__entites_8c">
-<area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="1187,230,1288,256" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="263,80,359,107" /><area shape="rect" href="a00204.html" title="med_versioned.h" alt="" coords="944,80,1067,107" /><area shape="rect" href="a00160.html" title="MAJ_236_300.h" alt="" coords="1420,80,1538,107" /><area shape="rect" href="a00174.html" title="med.h" alt="" coords="283,230,342,256" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="423,155,516,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="215,155,303,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="50,155,140,182" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="264,304,360,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="575,379,690,406" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="419,230,520,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="6,230,88,256" /><area shape="rect" href="a00211.html" title="med_versioned_proto_en.h" alt="" coords="540,155,724,182" /><area shape="rect" href="a00210.html" title="med_versioned_proto.h" alt="" coords="924,155,1087,182" /><area shape="rect" href="a00208.html" title="med_versioned_hdfi.h" alt="" coords="748,155,900,182" /><area shape="rect" href="a00206.html" title="med_versioned_cfi.h" alt="" coords="1111,155,1255,182" /></map>
-</div>
+<h1>c/2.3.6/test3.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="comment"> *  (at your option) any later version.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="comment"> */</span>
 
-<p><a href="a00163_source.html">Aller au code source de ce fichier.</a></p>
-<table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00163.html#a8fec5304760d1f7f7a6ecb0dcfb8a674">MAJ_236_300_entites</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, char *const _pathi, char *const _pathf, const char *const meshname, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> enttype)</td></tr>
-</table>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="a8fec5304760d1f7f7a6ecb0dcfb8a674"></a><!-- doxytag: member="MAJ_236_300_entites.c::MAJ_236_300_entites" ref="a8fec5304760d1f7f7a6ecb0dcfb8a674" args="(med_idt fid, char *const _pathi, char *const _pathf, const char *const meshname, const med_entity_type enttype)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int MAJ_236_300_entites </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *const &nbsp;</td>
-          <td class="paramname"> <em>_pathi</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *const &nbsp;</td>
-          <td class="paramname"> <em>_pathf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *const &nbsp;</td>
-          <td class="paramname"> <em>meshname</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
-          <td class="paramname"> <em>enttype</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
 
-<p>Définition à la ligne <a class="el" href="a00163_source.html#l00031">31</a> du fichier <a class="el" href="a00163_source.html">MAJ_236_300_entites.c</a>.</p>
+<span class="comment">/******************************************************************************</span>
+<span class="comment"> * - Nom du fichier : test3.c</span>
+<span class="comment"> *</span>
+<span class="comment"> * - Description : lecture des informations sur les maillages d&apos;un fichier MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *****************************************************************************/</span>
 
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:33 2011 pour MED fichier par&nbsp;
+<span class="preprocessor">#include &lt;med.h&gt;</span>
+<span class="preprocessor">#define MESGERR 1</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &quot;med_utils.h&quot;</span>
+<span class="preprocessor">#include &lt;string.h&gt;</span>
+
+<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_ECRITURE</span>
+<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#else</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_CREATION</span>
+<span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<span class="preprocessor"></span>
+<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00750_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+
+
+{
+  <a name="a1"></a><a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret = 0;
+  <a name="a2"></a><a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
+  <a name="a3"></a><a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nmaa,i,mdim,edim;
+  <span class="keywordtype">char</span> maa[<a name="a4"></a><a class="code" href="a00320_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
+  <span class="keywordtype">char</span> nomu[<a name="a5"></a><a class="code" href="a00320_a33da0ce26e6140524104f6c3983738f9.html#a33da0ce26e6140524104f6c3983738f9">MED_TAILLE_LNOM</a>+1];
+  <span class="keywordtype">char</span> desc[<a name="a6"></a><a class="code" href="a00320_aecfdcbb63702f8a9b97643d05cc63888.html#aecfdcbb63702f8a9b97643d05cc63888">MED_TAILLE_DESC</a>+1];
+  <a class="code" href="a00320_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005a">med_maillage</a> type;
+  <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> inomu;
+
+  <span class="comment">/* Ouverture du fichier &quot;test2.med&quot; en lecture seule */</span>
+  fid = <a name="a7"></a><a class="code" href="a00346_ae0cab324e1ab23d9cf780427f0ad561b.html#ae0cab324e1ab23d9cf780427f0ad561b">MEDouvrir</a>(<span class="stringliteral">&quot;test2.med&quot;</span>,<a name="a8"></a><a class="code" href="a00320_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a1e1c70755b1014521efa67ec9e0eff9b">MED_LECTURE</a>);
+  <span class="keywordflow">if</span> (fid &lt; 0) {
+    <a name="a9"></a><a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ouverture du fichier test2.med&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+
+  <span class="comment">/* Lecture du nombre de maillage dans le fichier */</span>
+  nmaa = <a name="a10"></a><a class="code" href="a00346_a39250fcb827c6d1ce1e40c8acfcc94b9.html#a39250fcb827c6d1ce1e40c8acfcc94b9">MEDnMaa</a>(fid);
+  <span class="keywordflow">if</span> (nmaa &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de maillage&quot;</span>);
+    ret = -1;
+  } 
+  <span class="keywordflow">if</span> (ret == 0)
+    printf(<span class="stringliteral">&quot;- Nombre de maillage dans test2.med = &quot;</span><a name="a11"></a><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot;\n&quot;</span>,nmaa);
+
+  <span class="comment">/* Boucle sur tous les maillages, pour chaque maillage, on lit :</span>
+<span class="comment">     - Le nom.</span>
+<span class="comment">     - Le type</span>
+<span class="comment">     - La dimension</span>
+<span class="comment">     - La description</span>
+<span class="comment">     - La dimension de l&apos;espace si elle existe</span>
+<span class="comment">     - Le nom universel s&apos;il existe </span>
+<span class="comment">     */</span>
+  <span class="keywordflow">if</span> (ret == 0)
+    <span class="keywordflow">for</span> (i=0;i&lt;nmaa;i++) {
+      <span class="comment">/* lecture des informations */</span>
+      <span class="keywordflow">if</span> (<a name="a12"></a><a class="code" href="a00346_ae3f79506613f66c077578ff43d3ea4d5.html#ae3f79506613f66c077578ff43d3ea4d5">MEDmaaInfo</a>(fid,i+1,maa,&amp;mdim,&amp;type,desc) &lt; 0) {
+        <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des informations du maillage :&quot;</span>); <a name="a13"></a><a class="code" href="a00348_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa);
+        ret = -1;
+      }
+      <span class="comment">/* lecture de la dimension de l&apos;espace */</span>
+      edim = <a name="a14"></a><a class="code" href="a00346_a554ad04fe390b819b20ee9f40cc18a27.html#a554ad04fe390b819b20ee9f40cc18a27">MEDdimEspaceLire</a>(fid,maa);
+      <span class="comment">/* lecture du nom universel */</span>
+      inomu = <a name="a15"></a><a class="code" href="a00346_a5a8fc2989dcdd6405d55cc55de27f151.html#a5a8fc2989dcdd6405d55cc55de27f151">MEDunvLire</a>(fid,maa,nomu);
+      <span class="comment">/* affichage des donnees lues */</span>
+      <span class="keywordflow">if</span> (inomu &lt; 0)
+        printf(<span class="stringliteral">&quot;maillage &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; de nom %s, de dimension &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,i+1,maa,mdim);
+      <span class="keywordflow">else</span>
+        printf(<span class="stringliteral">&quot;maillage &quot;</span>IFORMAT<span class="stringliteral">&quot; de nom %s, de dimension &quot;</span>IFORMAT<span class="stringliteral">&quot; et de nom univ. %s\n&quot;</span>,i+1,maa,mdim,nomu);  
+      <span class="keywordflow">if</span> (edim &gt; 0)
+        printf(<span class="stringliteral">&quot;La dimension de l&apos;espace est &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,edim);
+      <span class="keywordflow">else</span>
+        printf(<span class="stringliteral">&quot;La dimension de l&apos;espace est &quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,mdim);
+      <span class="keywordflow">if</span> (type == <a name="a16"></a><a class="code" href="a00320_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aae2e520044d9b571a6c5081e7493e2794">MED_STRUCTURE</a>)
+        printf(<span class="stringliteral">&quot;Il s&apos;agit d&apos;un maillage structure \n&quot;</span>);
+      <span class="keywordflow">else</span>
+        printf(<span class="stringliteral">&quot;Il s&apos;agit d&apos;un maillage non structure \n&quot;</span>);
+      printf(<span class="stringliteral">&quot;Description associee au maillage : %s \n\n&quot;</span>,desc);
+    }
+
+  <span class="comment">/* Fermeture du fichier */</span>
+  ret = <a name="a17"></a><a class="code" href="a00346_ac4f893f1942397b74f4fb57f5ff99ca6.html#ac4f893f1942397b74f4fb57f5ff99ca6">MEDfermer</a>(fid);
+  <span class="keywordflow">if</span> (ret &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier test2.med&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  
+  <span class="keywordflow">return</span> ret;
+}
+
+
+
+
+</pre></div> </div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

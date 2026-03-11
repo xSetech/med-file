@@ -140,4 +140,11 @@ CLEANFILES = \
 ./test6.dump\
 ./test8.dump
 
-SUBDIRS = dumps.ref . 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
+if ENABLE_API23
+SUBDIRS          = dumps.ref . 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
+else
+SUBDIRS          = dumps.ref .
+endif
+
+EXTRA_DIST+=CMakeLists.txt
+

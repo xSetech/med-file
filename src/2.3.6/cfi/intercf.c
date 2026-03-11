@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,7 +32,7 @@
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFNENT(med_int *fid,char *maa, unsigned int bidon1,
+ EDFNENT(med_int *fid,char *maa, unsigned int bidon1,
                   med_int *lon1, med_int *typ_ent, 
                   med_int *typ_con)
 #else
@@ -61,7 +61,7 @@ nedfnent(med_int *fid,char *maa, med_int *lon1, med_int *typ_ent,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFNOEL(med_int *fid,char *maa,unsigned int bidon1,
+ EDFNOEL(med_int *fid,char *maa,unsigned int bidon1,
                   med_int *lon1, med_int *mdim, med_float *coo,
 	          med_int *modcoo,
 	          med_int *rep, char *nomcoo, unsigned int bidon2, 
@@ -116,7 +116,7 @@ nedfnoel(med_int *fid,char *maa,med_int *lon1,med_int *mdim,med_float *coo,
  
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFNOEE(med_int *fid, char *maa, unsigned int bidon1, 
+ EDFNOEE(med_int *fid, char *maa, unsigned int bidon1, 
                   med_int *lon1, med_int *mdim, med_float *coo,
 	          med_int *modcoo,
 	          med_int *rep, char *nomcoo, unsigned int bidon2, 
@@ -164,7 +164,7 @@ nedfnoee(med_int *fid,char *maa,med_int *lon1,med_int *mdim,med_float *coo,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFELEE(med_int *fid, char *maa, unsigned int bidon1,
+ EDFELEE(med_int *fid, char *maa, unsigned int bidon1,
                   med_int*lon1, med_int*mdim, med_int*conn,med_int *mode_switch,
 	          char*nom, unsigned int bidon2, med_int*lon2, med_int*inom,
 	          med_int *num, med_int*inum, med_int*fam, med_int*nele,
@@ -205,7 +205,7 @@ nedfelee(med_int *fid,char *maa,med_int*lon1,med_int*mdim,med_int*conn,med_int *
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFELEL(med_int *fid,char *maa, unsigned int bidon1,
+ EDFELEL(med_int *fid,char *maa, unsigned int bidon1,
                   med_int*lon1, med_int*mdim, med_int*conn,med_int *mode_switch,
 	          char*nom, unsigned int bidon2, med_int*inom,
 	          med_int *num, med_int*inum, med_int*fam, med_int*nele,
@@ -252,7 +252,7 @@ nedfelel(med_int *fid,char *maa,med_int*lon1,med_int*mdim,med_int*conn,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFG2FC(med_int *fid, char *maa, unsigned int bidon1,med_int *lon1, 
+ EDFG2FC(med_int *fid, char *maa, unsigned int bidon1,med_int *lon1, 
 		  char *groupes, unsigned int bidon2,med_int *lon2, 
 		  med_int *index, med_int *ngroup,med_int *entites,
 		  med_int *nent, med_int *type_ent,med_int *type_geo,

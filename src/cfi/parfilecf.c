@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,7 +39,7 @@ extern void f77Api3IsSet(void * obj);
 
 #ifdef PPRO_NT
 med_int
-__stdcall MPFFOPE(const char const *name,
+MPFFOPE(const char const *name,
 		  const unsigned int bidon,
 		  const med_int const *access,
 		  const med_int const *len,
@@ -74,8 +74,15 @@ nmpffope (const char const *name,
   if (!_fn)
 	return(-1);
   _access = (med_access_mode) *access;
+/*   ISCRUTE(*com); */
+/*   ISCRUTE(_comm); */
+/*   ISCRUTE(*info); */
+/*   ISCRUTE(_info); */
+/*   SSCRUTE(_fn); */
+/*   ISCRUTE_int(_access); */
 
   _ret = (med_int) MEDparFileOpen(_fn, _access, _comm, _info);
+/*   ISCRUTE(_ret); */
 
   _MEDcstringFree(_fn);
 

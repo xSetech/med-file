@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,26 +25,41 @@
 void _MEDfilterEntityCr236(int dummy, ...)
 {
 
+  med_err           _ret=-1;
+  med_int           _profilearraysize=0;
+  med_storage_mode  _storagemode;
+  int               _i = 0;
+
+  MED_VARGS_DECL(const, med_idt           , , fid                     );
+  MED_VARGS_DECL(const, med_int           , , nentity              );
+  MED_VARGS_DECL(const, med_int           , , nvaluesperentity     );
+  MED_VARGS_DECL(const, med_int           , , nconstituentpervalue );
+  MED_VARGS_DECL(const, med_int           , , constituentselect       );
+  MED_VARGS_DECL(const, med_switch_mode   , , switchmode              );
+  MED_VARGS_DECL(const, med_storage_mode  , , storagemode             );
+  MED_VARGS_DECL(const, char * , const      , profilename             );
+  MED_VARGS_DECL(const, med_int           , , filterarraysize         );
+  MED_VARGS_DECL(const, med_int *         , , filterarray             );
+  MED_VARGS_DECL(, med_filter*, const       , filter                  );
+  MED_VARGS_DECL(, med_err *               ,, fret                    );
+
   va_list params;
   va_start(params,dummy);
 
-  const med_idt           fid                     = va_arg(params,const med_idt           );
-  const med_int           nbofentity              = va_arg(params,const med_int           );
-  const med_int           nbofvaluesperentity     = va_arg(params,const med_int           );
-  const med_int           nbofconstituentpervalue = va_arg(params,const med_int           );
-  const med_int           constituentselect       = va_arg(params,const med_int           );
-  const med_switch_mode   switchmode              = va_arg(params,const med_switch_mode   );
-  const med_storage_mode  storagemode             = va_arg(params,const med_storage_mode  );
-  const char * const      profilename             = va_arg(params,const char * const      );
-  const med_int           filterarraysize         = va_arg(params,const med_int           );
-  const med_int *         filterarray             = va_arg(params,const med_int *         );
-  med_filter* const       filter                  = va_arg(params,      med_filter* const );
-  med_err *               fret                    = va_arg(params,      med_err *         );
+  MED_VARGS_DEF(const, med_idt           , , fid                     );
+  MED_VARGS_DEF(const, med_int           , , nentity              );
+  MED_VARGS_DEF(const, med_int           , , nvaluesperentity     );
+  MED_VARGS_DEF(const, med_int           , , nconstituentpervalue );
+  MED_VARGS_DEF(const, med_int           , , constituentselect       );
+  MED_VARGS_DEF(const, med_switch_mode   , , switchmode              );
+  MED_VARGS_DEF(const, med_storage_mode  , , storagemode             );
+  MED_VARGS_DEF(const, char * , const      , profilename             );
+  MED_VARGS_DEF(const, med_int           , , filterarraysize         );
+  MED_VARGS_DEF(const, med_int *         , , filterarray             );
+  MED_VARGS_DEF(, med_filter*, const       , filter                  );
+  MED_VARGS_DEF(, med_err *               ,, fret                    );
 
-  med_err           _ret=-1;
-  med_int           _profilearraysize=0;
-  med_storage_mode  _storagemode=storagemode;
-  int               _i = 0;
+  _storagemode=storagemode;
 
   NOFINALBLANK(profilename,ERROR);
 
@@ -70,26 +85,26 @@ void _MEDfilterEntityCr236(int dummy, ...)
     }
   }
 
-  /* Verify constituentselect is between [0, nbofconstituentpervalue] ( 0 is MED_ALL_CONSTITUENT ) */
-  if ( constituentselect > nbofconstituentpervalue) {
+  /* Verify constituentselect is between [0, nconstituentpervalue] ( 0 is MED_ALL_CONSTITUENT ) */
+  if ( constituentselect > nconstituentpervalue) {
     MED_ERR_(_ret,MED_ERR_RANGE,MED_ERR_FILTER,MED_ERR_VALUE_MSG);ISCRUTE(constituentselect);
-    ISCRUTE(nbofconstituentpervalue);
+    ISCRUTE(nconstituentpervalue);
     goto ERROR;
   }
 
-  /* Verify nbofvaluesperentity > 0 */
-  if ( nbofvaluesperentity  < 1 ) {
+  /* Verify nvaluesperentity > 0 */
+  if ( nvaluesperentity  < 1 ) {
     MED_ERR_(_ret,MED_ERR_RANGE,MED_ERR_FILTER,MED_ERR_VALUE_MSG);
-    ISCRUTE(nbofvaluesperentity);
+    ISCRUTE(nvaluesperentity);
     goto ERROR;
   }
 
   if (  _MEDsetFilter(0,
 		      NULL,
 		      NULL,
-		      nbofentity,
-		      nbofvaluesperentity,
-		      nbofconstituentpervalue,
+		      nentity,
+		      nvaluesperentity,
+		      nconstituentpervalue,
 		      constituentselect,
 		      switchmode,
 		      filterarraysize,

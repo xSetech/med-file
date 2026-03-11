@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -16,7 +16,6 @@
  */
 
 
-
 #include <med.h>
 #include <med_config.h>
 #include <med_outils.h>
@@ -29,24 +28,39 @@
 
 void _MEDsubdomainCorrespondenceSizeInfo236(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt              fid            = va_arg(params,const med_idt               );
-  const char * const         meshname       = va_arg(params,const char * const          );
-  const char * const         jointname      = va_arg(params,const char * const          );
-  const med_int              numdt          = va_arg(params,const med_int               );
-  const med_int              numit          = va_arg(params,const med_int               );
-  const int                  corit          = va_arg(params,const int                   );
-  med_entity_type   * const  localentitype  = va_arg(params,med_entity_type   * const   );
-  med_geometry_type * const  localgeotype   = va_arg(params,med_geometry_type * const   );
-  med_entity_type   * const  remoteentitype = va_arg(params,med_entity_type   * const   );
-  med_geometry_type * const  remotegeotype  = va_arg(params,med_geometry_type * const   );
-  med_int * const            nentitycor     = va_arg(params,med_int * const             );
-  med_err *                  fret           = va_arg(params,med_err *);
 
   med_err  _ret=-1;
   med_int  _nentitycor=0;
+
+
+  MED_VARGS_DECL(const, med_idt              , , fid            );
+  MED_VARGS_DECL(const, char * , const         , meshname       );
+  MED_VARGS_DECL(const, char * , const         , jointname      );
+  MED_VARGS_DECL(const, med_int              , , numdt          );
+  MED_VARGS_DECL(const, med_int              , , numit          );
+  MED_VARGS_DECL(const, int                  , , corit          );
+  MED_VARGS_DECL(, med_entity_type   *, const  , localentitype  );
+  MED_VARGS_DECL(, med_geometry_type *, const  , localgeotype   );
+  MED_VARGS_DECL(, med_entity_type   *, const  , remoteentitype );
+  MED_VARGS_DECL(, med_geometry_type *, const  , remotegeotype  );
+  MED_VARGS_DECL(, med_int *, const            , nentitycor     );
+  MED_VARGS_DECL(, med_err *                  ,, fret           );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt              , , fid            );
+  MED_VARGS_DEF(const, char * , const         , meshname       );
+  MED_VARGS_DEF(const, char * , const         , jointname      );
+  MED_VARGS_DEF(const, med_int              , , numdt          );
+  MED_VARGS_DEF(const, med_int              , , numit          );
+  MED_VARGS_DEF(const, int                  , , corit          );
+  MED_VARGS_DEF(, med_entity_type   *, const  , localentitype  );
+  MED_VARGS_DEF(, med_geometry_type *, const  , localgeotype   );
+  MED_VARGS_DEF(, med_entity_type   *, const  , remoteentitype );
+  MED_VARGS_DEF(, med_geometry_type *, const  , remotegeotype  );
+  MED_VARGS_DEF(, med_int *, const            , nentitycor     );
+  MED_VARGS_DEF(, med_err *                  ,, fret           );
 
   /*
    * On inhibe le gestionnaire d'erreur

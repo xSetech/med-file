@@ -14,6 +14,7 @@
    \param aname \axisname
    \param aunit \axisunit
    \param cret \error
+   \see MEDmeshCr
    \details \MEDmeshCrDetails
 */
 
@@ -24,6 +25,7 @@
    \param fid \fid
    \param n \nmesh
    \param cret \error
+   \see MEDnMesh
    \details \MEDnMeshDetails
 */
 
@@ -35,6 +37,7 @@
    \param it \meshit
    \param naxis \naxis
    \param cret \error
+   \see MEDmeshnAxis
    \details \MEDmeshnAxisDetails
 */
 
@@ -46,6 +49,7 @@
    \param name \meshname
    \param naxis \naxis
    \param cret \error
+   \see MEDmeshnAxisByName
    \details \MEDmeshnAxisByNameDetails
 */
 
@@ -67,6 +71,7 @@
    \param aname \axisname
    \param aunit \axisunit
    \param cret \error
+   \see MEDmeshInfo
    \details \MEDmeshInfoDetails
 */
 
@@ -87,6 +92,7 @@
    \param aname \axisname
    \param aunit \axisunit
    \param cret \error
+   \see MEDmeshInfoByName
    \details \MEDmeshInfoByNameDetails
 */
 
@@ -97,6 +103,7 @@
    \param fid \fid
    \param name \meshname
    \param cret \error
+   \see MEDmeshUniversalNameWr
    \details \MEDmeshUniversalNameWrDetails
 */
 
@@ -121,6 +128,7 @@
    \param nvn \verticesnodes
    \param nnc \cellmaxnodes
    \param cret \error
+   \see MEDmeshAttributeWr
    \details \MEDmeshAttributeWrDetails
 */
 
@@ -134,6 +142,7 @@
    \param nvn \verticesnodes
    \param nnc \cellmaxnodes
    \param cret \error
+   \see MEDmeshAttributeRd
    \details \MEDmeshAttributeRdDetails
 */
 
@@ -145,6 +154,7 @@
    \param name \meshname
    \param gtype \gridtype
    \param cret \error
+   \see MEDmeshGridTypeWr
    \details \MEDmeshGridTypeWrDetails
    \see mmhcre
 */
@@ -157,6 +167,7 @@
    \param name \meshname
    \param gtype \gridtype
    \param cret \error
+   \see MEDmeshGridTypeRd
    \details \MEDmeshGridTypeRdDetails
 */
 
@@ -171,6 +182,7 @@
    \param dt \dt
    \param st \gridstruct
    \param cret \error
+   \see MEDmeshGridStructWr
    \details \MEDmeshGridStructWrDetails
 */
 
@@ -186,6 +198,7 @@
    \param size \indexsize
    \param index \gridindex
    \param cret \error
+   \see MEDmeshGridIndexCoordinateWr
    \details \MEDmeshGridIndexCoordinateWrDetails
    \remarks \li
    \MEDmeshGridIndexCoordinateWrRem
@@ -201,6 +214,7 @@
    \param numit \numit
    \param st \gridstruct
    \param cret \error
+   \see MEDmeshGridStructRd
    \details \MEDmeshGridStructRdDetails
 */
 
@@ -214,6 +228,7 @@
    \param axis \axis
    \param index \gridindex
    \param cret \error
+   \see MEDmeshGridIndexCoordinateRd
    \details \MEDmeshGridIndexCoordinateRdDetails
 */
 
@@ -226,9 +241,10 @@
    \param numit \numit
    \param dt \dt
    \param swm \switchmode
-   \param n \nbofentity
+   \param n \nentity
    \param coo \coordinate
    \param cret \error
+   \see MEDmeshNodeCoordinateWr
    \details \MEDmeshNodeCoordinateWrDetails
    \remarks \li
    \MEDmeshNodeCoordinateWrgridRem1
@@ -249,9 +265,10 @@
    \param pname \profilename
    \param swm \switchmode
    \param dim \dimselect
-   \param n \nbofentity
+   \param n \nentity
    \param coo \coordinate
    \param cret \error
+   \see MEDmeshNodeCoordinateWithProfileWr
    \details \MEDmeshNodeCoordinateWithProfileWrDetails
    \remarks \li
    \MEDmeshNodeCoordinateWrnogridRem
@@ -270,6 +287,7 @@
    \param flt \filter
    \param coo \coordinate
    \param cret \error
+   \see MEDmeshNodeCoordinateAdvancedWr
    \details \MEDmeshNodeCoordinateAdvancedWrDetails
    \remarks \li
    \MEDmeshNodeCoordinateWrnogridRem
@@ -288,6 +306,7 @@
    \param swm \switchmode
    \param coo \coordinate
    \param cret \error
+   \see MEDmeshNodeCoordinateRd
    \details \MEDmeshNodeCoordinateRdDetails
 */
 
@@ -304,6 +323,7 @@
    \param dim \dimselect
    \param coo \coordinate
    \param cret \error
+   \see MEDmeshNodeCoordinateWithProfileRd
    \details \MEDmeshNodeCoordinateWithProfileRdDetails
 */
 
@@ -317,6 +337,7 @@
    \param flt \filter
    \param coo \coordinate
    \param cret \error
+   \see MEDmeshNodeCoordinateAdvancedRd
    \details \MEDmeshNodeCoordinateAdvancedRdDetails
 */
 
@@ -331,9 +352,10 @@
    \param numit \numit
    \param entype \entitype
    \param geotype \geotype
-   \param n \nbofentity
+   \param n \nentity
    \param num \number
    \param cret \error
+   \see MEDmeshEntityNumberWr
    \details \MEDmeshEntityNumberWrDetails
 */
 
@@ -349,6 +371,7 @@
    \param geotype \geotype
    \param num \number
    \param cret \error
+   \see MEDmeshEntityNumberRd
    \details \MEDmeshEntityNumberRdDetails
 */
 
@@ -362,9 +385,10 @@
    \param numit \numit
    \param entype \entitype
    \param geotype \geotype
-   \param n \nbofentity
+   \param n \nentity
    \param num \number
    \param cret \error
+   \see MEDmeshEntityFamilyNumberWr
    \details \MEDmeshEntityFamilyNumberWrDetails
 */
 
@@ -380,6 +404,7 @@
    \param geotype \geotype
    \param num \number
    \param cret \error
+   \see MEDmeshEntityFamilyNumberRd
    \details \MEDmeshEntityFamilyNumberRdDetails
 */
 
@@ -393,9 +418,10 @@
    \param numit \numit
    \param entype \entitype
    \param geotype \geotype
-   \param n \nbofentity
+   \param n \nentity
    \param ename \name
    \param cret \error
+   \see MEDmeshEntityNameWr
    \details \MEDmeshEntityNameWrDetails
 */
 
@@ -410,6 +436,7 @@
    \param geotype \geotype
    \param ename \name
    \param cret \error
+   \see MEDmeshEntityNameRd
    \details \MEDmeshEntityNameRdDetails
 */
 
@@ -429,6 +456,7 @@
    \param tsf \transformation
    \param n \nent
    \param cret \error
+   \see MEDmeshnEntity
    \details \MEDmeshnEntityDetails
    \remarks
    \htmlinclude MEDmeshnEntity.html
@@ -453,6 +481,7 @@
    \param tsf \transformation
    \param n \nent
    \param cret \error
+   \see MEDmeshnEntityWithProfile
    \details \MEDmeshnEntityWithProfileDetails
    \remarks
    \htmlinclude MEDmeshnEntity.html
@@ -471,9 +500,10 @@
    \param geotype \geotype
    \param cmode \cmode
    \param swm \switchmode
-   \param n \nbofentity
+   \param n \nentity
    \param con \connectivity
    \param cret \error
+   \see MEDmeshElementConnectivityWr
    \details \MEDmeshElementConnectivityWrDetails
 */
 
@@ -491,6 +521,7 @@
    \param swm \switchmode
    \param con \connectivity
    \param cret \error
+   \see MEDmeshElementConnectivityRd
    \details \MEDmeshElementConnectivityRdDetails
 */
 
@@ -510,9 +541,10 @@
    \param pname \profilename
    \param swm \switchmode
    \param dim \dimselect
-   \param n \nbofentity
+   \param n \nentity
    \param con \connectivity
    \param cret \error
+   \see MEDmeshElementConnectivityWithProfileWr
    \details \MEDmeshElementConnectivityWithProfileWrDetails
 */
 
@@ -531,6 +563,7 @@
    \param flt \filter
    \param con \connectivity
    \param cret \error
+   \see MEDmeshElementConnectivityAdvancedWr
    \details \MEDmeshElementConnectivityAdvancedWrDetails
 */
 
@@ -549,9 +582,10 @@
    \param pname \profilename
    \param swm \switchmode
    \param dim \dimselect
-   \param n \nbofentity
+   \param n \nentity
    \param con \connectivity
    \param cret \error
+   \see MEDmeshElementConnectivityWithProfileRd
    \details \MEDmeshElementConnectivityWithProfileRdDetails
 */
 
@@ -568,6 +602,7 @@
    \param flt \filter
    \param con \connectivity
    \param cret \error
+   \see MEDmeshElementConnectivityAdvancedRd
    \details \MEDmeshElementConnectivityAdvancedRdDetails
 */
 
@@ -581,7 +616,7 @@
    \param numit \numit
    \param dt \dt
    \param swm \switchmode
-   \param n \nbofentity
+   \param n \nentity
    \param coo \coordinate
    \param iname \withnodename
    \param nname \nodename
@@ -590,6 +625,7 @@
    \param ifam \withfamnumber
    \param fam \famnumber
    \param cret \error
+   \see MEDmeshNodeWr
    \details \MEDmeshNodeWrDetails
 */
 
@@ -610,6 +646,7 @@
    \param ifam \withfamnumber
    \param fam \famnumber
    \param cret \error
+   \see MEDmeshNodeRd
    \details \MEDmeshNodeRdDetails
 */
 
@@ -626,7 +663,7 @@
    \param geotype \geotype
    \param cmode \cmode
    \param swm \switchmode
-   \param n \nbofentity
+   \param n \nentity
    \param con \connectivity
    \param iname \withnodename
    \param nname \nodename
@@ -635,6 +672,7 @@
    \param ifam \withfamnumber
    \param fam \famnumber
    \param cret \error
+   \see MEDmeshElementWr
    \details \MEDmeshElementWrDetails
 */
 
@@ -657,6 +695,7 @@
    \param ifam \withfamnumber
    \param fam \famnumber
    \param cret \error
+   \see MEDmeshElementRd
    \details \MEDmeshElementRdDetails
 */
 
@@ -674,6 +713,7 @@
     \param index \polyindex
     \param con \connectivity
     \param cret \error
+    \see MEDmeshPolygonWr
     \details \MEDmeshPolygonWrDetails
 */
 
@@ -690,6 +730,7 @@
     \param index \polyindex
     \param con \connectivity
     \param cret \error
+    \see MEDmeshPolygonRd
     \details \MEDmeshPolygonRdDetails
 */
 
@@ -710,6 +751,7 @@
     \param nindex \nodeindex
     \param con \connectivity
     \param cret \error
+    \see MEDmeshPolyhedronWr
     \details \MEDmeshPolyhedronWrDetails
 */
 
@@ -727,6 +769,7 @@
     \param nindex \nodeindex
     \param con \connectivity
     \param cret \error
+    \see MEDmeshPolyhedronRd
     \details \MEDmeshPolyhedronRdDetails
 */
 
@@ -740,9 +783,10 @@
    \param numit \numit
    \param entype \entitype
    \param geotype \geotype
-   \param n \nbofentity
+   \param n \nentity
    \param num \number
    \param cret \error
+   \see MEDmeshGlobalNumberWr
    \details \MEDmeshGlobalNumberWrDetails
 */
 
@@ -758,6 +802,7 @@
    \param geotype \geotype
    \param num \number
    \param cret \error
+   \see MEDmeshGlobalNumberRd
    \details \MEDmeshGlobalNumberRdDetails
 */
 
@@ -773,6 +818,7 @@
     \param numit2 \numit2
     \param dt2 \dt2
     \param cret \error
+    \see MEDmeshComputationStepCr
     \details \MEDmeshComputationStepCrDetails
 */
 
@@ -787,6 +833,7 @@
     \param numit \numit
     \param dt \dt
     \param cret \error
+    \see MEDmeshComputationStepInfo
     \details \MEDmeshComputationStepInfoDetails
 */
 
@@ -800,6 +847,7 @@
     \param numit \numit
     \param dt \dt
     \param cret \error
+    \see MEDmeshComputationStepDtRd
     \details \MEDmeshComputationStepDtRdDetails
 */
 
@@ -811,99 +859,10 @@
     \param name \meshname
     \param stype \sortingtype
     \param cret \error
+    \see MEDmeshSortingTypeRd
     \details \MEDmeshSortingTypeRdDetails
 */
 
-
-/** \ingroup MEDmeshFortran
-    \fn subroutine mmhraw(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, integer n, real*8:dimension(*) val, integer cret) 
-  \brief \MEDmeshStructElementVarAttWrBrief L'attribut est de type reel.
-  \param fid           \fid
-  \param name      \meshname
-  \param numdt         \numdt
-  \param numit         \numit
-  \param geotype       \mgeotype
-  \param aname    \varattname
-  \param n    \nbofentity
-  \param val         \value
-  \param cret  \error
-  \details \MEDmeshStructElementVarAttWrDetails
-*/
-
-
-/** \ingroup MEDmeshFortran
-    \fn subroutine mmhiaw(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, integer n, integer:dimension(*) val, integer cret) 
-  \brief \MEDmeshStructElementVarAttWrBrief L'attribut est de type entier.
-  \param fid           \fid
-  \param name      \meshname
-  \param numdt         \numdt
-  \param numit         \numit
-  \param geotype       \mgeotype
-  \param aname    \varattname
-  \param n    \nbofentity
-  \param val         \value
-  \param cret  \error
-  \details \MEDmeshStructElementVarAttWrDetails
-*/
-
-/** \ingroup MEDmeshFortran
-    \fn subroutine mmhsaw(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, integer n, character*(*) val, integer cret) 
-  \brief \MEDmeshStructElementVarAttWrBrief L'attribut est de type chaine de caractere.
-  \param fid           \fid
-  \param name      \meshname
-  \param numdt         \numdt
-  \param numit         \numit
-  \param geotype       \mgeotype
-  \param aname    \varattname
-  \param n    \nbofentity
-  \param val         \value
-  \param cret  \error
-  \details \MEDmeshStructElementVarAttWrDetails
-*/
-
-
-/** \ingroup MEDmeshFortran
-    \fn subroutine mmhrar(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, real*8:dimension(*) val, integer cret) 
-  \brief \MEDmeshStructElementVarAttRdBrief L'attribut est de type reel.
-  \param fid           \fid
-  \param name      \meshname
-  \param numdt         \numdt
-  \param numit         \numit
-  \param geotype       \mgeotype
-  \param aname    \varattname
-  \param val         \value
-  \param cret  \error
-  \details \MEDmeshStructElementVarAttRdDetails
-*/
-
-
-/** \ingroup MEDmeshFortran
-    \fn subroutine mmhiar(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, integer:dimension(*) val, integer cret) 
-  \brief \MEDmeshStructElementVarAttRdBrief L'attribut est de type entier.
-  \param fid           \fid
-  \param name      \meshname
-  \param numdt         \numdt
-  \param numit         \numit
-  \param geotype       \mgeotype
-  \param aname    \varattname
-  \param val         \value
-  \param cret  \error
-  \details \MEDmeshStructElementVarAttRdDetails
-*/
-
-/** \ingroup MEDmeshFortran
-    \fn subroutine mmhsar(integer fid, character*(*) name, integer numdt, integer numit, integer geotype, character*(*) aname, character*(*) val, integer cret) 
-  \brief \MEDmeshStructElementVarAttRdBrief L'attribut est de type chaine de caractere.
-  \param fid           \fid
-  \param name      \meshname
-  \param numdt         \numdt
-  \param numit         \numit
-  \param geotype       \mgeotype
-  \param aname    \varattname
-  \param val         \value
-  \param cret  \error
-  \details \MEDmeshStructElementVarAttRdDetails
-*/
 
 /** \ingroup MEDmeshFortran
    \fn subroutine mmheni(integer fid, character*(*) name, integer numdt, integer numit, integer entype, integer it, character*(*) geoname, integer geotype, integer cret)
@@ -917,6 +876,7 @@
   \param geoname \geotypename
   \param geotype \geotype
   \param cret  \error
+  \see MEDmeshEntityInfo
   \details \MEDmeshEntityInfoDetails
 */
 
@@ -931,6 +891,7 @@
    \param dt \dt
    \param tsf \coordinatetrsf
    \param cret  \error
+   \see MEDmeshNodeCoordinateTrsfWr
    \details \MEDmeshNodeCoordinateTrsfWrDetails
    \remarks
    \li \MEDmeshNodeCoordinateTrsfRm1
@@ -947,9 +908,56 @@
    \param numit \numit
    \param tsf \coordinatetrsf
    \param cret  \error
+   \see MEDmeshNodeCoordinateTrsfRd
    \details \MEDmeshNodeCoordinateTrsfRdDetails
    \remarks
    \li \MEDmeshNodeCoordinateTrsfRm1
    \li \MEDmeshNodeCoordinateTrsfRm2
    \li \MEDmeshNodeCoordinateTrsfRm3
 */
+
+
+
+
+/** \ingroup MEDmeshFortran
+   \fn subroutine  mmhaaw(integer fid , character*(*) mname, integer dtype, integer numdt, integer numit,  integer entype, integer geotype, integer*8:dimension(*) flt, integer:dimension(*) val, integer cret)
+  \brief \MEDmeshEntityAttributeAdvancedWrBrief
+  \param fid \fid
+  \param mname \meshname
+  \param dtype \datatype
+  \param numdt \numdt
+  \param numit \numit
+  \param entype \entitype
+  \param geotype \geotype
+  \param flt \filter
+  \param val \attributevalue
+  \param cret  \error
+  \details \MEDmeshEntityAttributeAdvancedWrDetails
+  \remarks
+  \MEDmeshEntityAttributeAdvancedWrRem
+*/
+
+
+/** \ingroup MEDmeshFortran
+   \fn subroutine  mmhaar(integer fid , character*(*) mname, integer dtype, integer numdt, integer numit,  integer entype, integer geotype, integer*8:dimension(*) flt, integer:dimension(*) val, integer cret)
+  \brief \MEDmeshEntityAttributeAdvancedRdBrief
+  \param fid \fid
+  \param mname \meshname
+  \param dtype \datatype
+  \param numdt \numdt
+  \param numit \numit
+  \param entype \entitype
+  \param geotype \geotype
+  \param flt \filter
+  \param val \attributevalue
+  \param cret  \error
+  \details \MEDmeshEntityAttributeAdvancedRdDetails
+  \remarks
+  \MEDmeshEntityAttributeAdvancedRdRem
+*/
+
+
+
+
+
+

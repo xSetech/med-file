@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,9 +25,9 @@
 /**\ingroup MEDfilter
    \MEDfilterBlockOfEntityBrief
    \param fid \fid
-   \param nbofentity \nbofentity \nbofentityMEDfilterCm
-   \param nbofvaluesperentity \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param nbofconstituentpervalue \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nentity \nentity \nentityMEDfilterCm
+   \param nvaluesperentity \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param nconstituentpervalue \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param constituentselect \constituentselect \constituentselectMEDfilterEx
    \param storagemode \storagemode
    \param profilename \profilename
@@ -45,9 +45,9 @@
 */
 
 med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
-					   const med_int          nbofentity,
-					   const med_int          nbofvaluesperentity,
-					   const med_int          nbofconstituentpervalue,
+					   const med_int          nentity,
+					   const med_int          nvaluesperentity,
+					   const med_int          nconstituentpervalue,
 					   const med_int          constituentselect,
 					   const med_storage_mode storagemode,
 					   const char * const     profilename,
@@ -68,7 +68,7 @@ med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
   med_size   _onedimallvaluesfileoffset=0;
   med_err    _ret=-1;
   int        _dim=0, _firstdim=0, _dimutil=0, _lastdim=0,_index=0 ;
-  med_size   _nbofconstituentpervalue[1]={0},_anylastblock[1]={0};
+  med_size   _nconstituentpervalue[1]={0},_anylastblock[1]={0};
 
   /*   if ( constituentselect != MED_ALL_CONSTITUENT) { */
   /*       MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_PARAMETER,MED_ERR_VALUE_MSG); */
@@ -83,8 +83,8 @@ med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
     _dimutil  = 1;
   } else {
     _firstdim = 0;
-    _lastdim  = nbofconstituentpervalue;
-    _dimutil  = nbofconstituentpervalue;
+    _lastdim  = nconstituentpervalue;
+    _dimutil  = nconstituentpervalue;
   }
 
   /*Pas de gestion de profil possible dans ce mode GLOBAL */
@@ -112,7 +112,7 @@ med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
   }
 
 
-  _nbofconstituentpervalue[0] = nbofconstituentpervalue;
+  _nconstituentpervalue[0] = nconstituentpervalue;
   /*Trigger the specific lastblock selection */
   if ( (count > 1) && (lastblocksize != blocksize) && lastblocksize ) /*Tester ou non si lastblocksize est bien > blocksize */
     {--_count;_anylastblock[0]=1;}
@@ -120,12 +120,12 @@ med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
 /*   ISCRUTE(_count); */
 /*   ISCRUTE(_anylastblock[0]); */
 
-  _onedimallvaluesfileoffset = nbofentity*nbofvaluesperentity;
-  _memspacesize [0]  = _onedimallvaluesfileoffset*nbofconstituentpervalue;
+  _onedimallvaluesfileoffset = nentity*nvaluesperentity;
+  _memspacesize [0]  = _onedimallvaluesfileoffset*nconstituentpervalue;
   _filespacesize[0] = _memspacesize[0];
-  _blocksize    [0] = blocksize*nbofvaluesperentity;
-  _stride       [0] = stride*nbofvaluesperentity;
-  _memlastblocksize   [0] = lastblocksize*nbofvaluesperentity;
+  _blocksize    [0] = blocksize*nvaluesperentity;
+  _stride       [0] = stride*nvaluesperentity;
+  _memlastblocksize   [0] = lastblocksize*nvaluesperentity;
 
 /* ISCRUTE(_blocksize    [0] ); */
 /* ISCRUTE(_stride       [0] ); */
@@ -140,7 +140,7 @@ med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
       goto ERROR;
     }
 
-    _startmem [0] = _start*nbofvaluesperentity + _dim*_onedimallvaluesfileoffset;
+    _startmem [0] = _start*nvaluesperentity + _dim*_onedimallvaluesfileoffset;
 /*     ISCRUTE(_startmem [0] ); */
     if ( H5Sselect_hyperslab (_memspace[_index], H5S_SELECT_SET, _startmem, _stride,
 			      &_count, _blocksize) <0 ) {
@@ -171,7 +171,7 @@ med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
     if (_index > MED_MAX_FILTER_SPACES) {
       MED_ERR_(_ret,MED_ERR_RANGE,MED_ERR_PARAMETER,"");
       ISCRUTE_int(_index);
-      ISCRUTE(nbofconstituentpervalue);
+      ISCRUTE(nconstituentpervalue);
       ISCRUTE_int(MED_MAX_FILTER_SPACES);
       goto ERROR;
     } else
@@ -179,8 +179,8 @@ med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
   }
 
  SAVEFILTER:
-  if ( _MEDsetFilter(_dimutil,_memspace, _filespace, nbofentity,
-		     nbofvaluesperentity, nbofconstituentpervalue,
+  if ( _MEDsetFilter(_dimutil,_memspace, _filespace, nentity,
+		     nvaluesperentity, nconstituentpervalue,
 		     constituentselect, MED_NO_INTERLACE,
 		     MED_NO_FILTER_SIZE, MED_NO_PROFILE_SIZE,
 		     MED_UNDEF_PFLMODE, MED_NO_PROFILE, filter ) <0) {

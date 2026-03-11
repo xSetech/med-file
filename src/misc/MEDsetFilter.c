@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,12 +24,12 @@
 /**\ingroup MEDfilter
  */
 
-med_err  _MEDsetFilter(const med_int   nbofspaces,
+med_err  _MEDsetFilter(const med_int   nspaces,
 		       const med_idt*  const memspace,
 		       const med_idt*  const diskspace,
-		       const med_int   nbofentity,
-		       const med_int   nbofvaluesperentity,
-		       const med_int   nbofconstituentpervalue,
+		       const med_int   nentity,
+		       const med_int   nvaluesperentity,
+		       const med_int   nconstituentpervalue,
 		       const med_int   constituentselect,
 		       const med_switch_mode switchmode,
 		       const med_int   filterarraysize,
@@ -41,9 +41,9 @@ med_err  _MEDsetFilter(const med_int   nbofspaces,
   med_err    _ret=-1;
   int        _i=0;
 
-  if ( (*filter).nbofspaces > 0 ) {
+  if ( (*filter).nspaces > 0 ) {
     MED_ERR_(_ret,MED_ERR_NOTNULL,MED_ERR_FILTER,"");
-    ISCRUTE((*filter).nbofspaces);
+    ISCRUTE((*filter).nspaces);
     goto ERROR;
   }
 
@@ -59,7 +59,7 @@ med_err  _MEDsetFilter(const med_int   nbofspaces,
     goto ERROR;
   }
 
-  if ( nbofspaces > MED_MAX_FILTER_SPACES ) {
+  if ( nspaces > MED_MAX_FILTER_SPACES ) {
     MESSAGE("Impossible de créer un filtre avec un nombre de memspace supérieur à : ");
     ISCRUTE_int(MED_MAX_FILTER_SPACES);
     goto ERROR;
@@ -75,14 +75,14 @@ med_err  _MEDsetFilter(const med_int   nbofspaces,
   }
 
 
-  (*filter).nbofspaces              = nbofspaces;
-  for (_i=0; _i < nbofspaces; ++_i) {
+  (*filter).nspaces              = nspaces;
+  for (_i=0; _i < nspaces; ++_i) {
     (*filter).memspace[_i]          = memspace[_i];
     (*filter).diskspace[_i]         = diskspace[_i];
   }
-  (*filter).nbofentity              = nbofentity;
-  (*filter).nbofvaluesperentity     = nbofvaluesperentity;
-  (*filter).nbofconstituentpervalue = nbofconstituentpervalue;
+  (*filter).nentity              = nentity;
+  (*filter).nvaluesperentity     = nvaluesperentity;
+  (*filter).nconstituentpervalue = nconstituentpervalue;
   (*filter).constituentselect       = constituentselect;
   (*filter).switchmode              = switchmode;
   (*filter).filterarraysize         = filterarraysize;
@@ -94,9 +94,9 @@ med_err  _MEDsetFilter(const med_int   nbofspaces,
   (*filter).storagemode             = storagemode;
   strcpy((*filter).profilename,profilename);
 
-/*   ISCRUTE((*filter).nbofentity              ); */
-/*   ISCRUTE((*filter).nbofvaluesperentity     ); */
-/*   ISCRUTE((*filter).nbofconstituentpervalue ); */
+/*   ISCRUTE((*filter).nentity              ); */
+/*   ISCRUTE((*filter).nvaluesperentity     ); */
+/*   ISCRUTE((*filter).nconstituentpervalue ); */
 /*   ISCRUTE((*filter).constituentselect       ); */
 /*   ISCRUTE((*filter).switchmode              ); */
 /*   ISCRUTE((*filter).filterarraysize         ); */

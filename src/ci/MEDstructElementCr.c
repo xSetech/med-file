@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -65,7 +65,7 @@ MEDstructElementCr(const med_idt                 fid,
   med_int           _medintstgeotype = 0;
   med_int           _medintsgeotype  = sgeotype;
   med_int           _intentitytype   = sentitytype;
-  med_int           _nbofnode=0,_nbofcell=0;
+  med_int           _nnode=0,_ncell=0;
   med_bool          _chgt=MED_FALSE,_trsf=MED_FALSE;
 
 /*   char           _entitytypename[MED_TAILLE_NOM_ENTITE+1]=""; */
@@ -157,25 +157,25 @@ MEDstructElementCr(const med_idt                 fid,
     S'il n'y a pas de maillage support : 1
   */
   if (strlen(supportmeshname)) {
-    if ( (_nbofnode = MEDmeshnEntity(fid,supportmeshname,MED_NO_DT,MED_NO_IT,
+    if ( (_nnode = MEDmeshnEntity(fid,supportmeshname,MED_NO_DT,MED_NO_IT,
 				     MED_NODE,MED_NONE,MED_COORDINATE,MED_NO_CMODE,
 				     &_chgt,&_trsf) )  <= 0) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-      ISCRUTE(_nbofnode);goto ERROR;
+      ISCRUTE(_nnode);goto ERROR;
     }
   } else {
-    _nbofnode=1;
+    _nnode=1;
   }
 
   if (strlen(supportmeshname)) {
-    if ( (_nbofcell = MEDmeshnEntity(fid,supportmeshname,MED_NO_DT,MED_NO_IT,
+    if ( (_ncell = MEDmeshnEntity(fid,supportmeshname,MED_NO_DT,MED_NO_IT,
 				     MED_CELL,sgeotype,MED_CONNECTIVITY,MED_NODAL,
 				     &_chgt,&_trsf) )  < 0) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-      ISCRUTE(_nbofcell);goto ERROR;
+      ISCRUTE(_ncell);goto ERROR;
     }
   } else {
-    _nbofcell=0;
+    _ncell=0;
   }
 
   /*
@@ -191,18 +191,18 @@ MEDstructElementCr(const med_idt                 fid,
   /*
    * Creation/Ecriture de l'attribut MED_NOM_NAV (nombre d'attributs variables associ�s � un �l�ment de structure)
    */
-/*   if ( _MEDattributeIntWr(_elemid,MED_NOM_NAV,&nbofvariableattribute) < 0 ) { */
+/*   if ( _MEDattributeIntWr(_elemid,MED_NOM_NAV,&nvariableattribute) < 0 ) { */
 /*     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,_path); */
-/*     SSCRUTE(MED_NOM_NAV);ISCRUTE(nbofvariableattribute); */
+/*     SSCRUTE(MED_NOM_NAV);ISCRUTE(nvariableattribute); */
 /*     goto ERROR; */
 /*   } */
 
   /*
    * Creation/Ecriture de l'attribut MED_NOM_NAC (nombre d'attributs constant associ�s � un �l�ment de structure)
    */
-/*   if ( _MEDattributeIntWr(_elemid,MED_NOM_NAC,&nbofconstattribute) < 0 ) { */
+/*   if ( _MEDattributeIntWr(_elemid,MED_NOM_NAC,&nconstattribute) < 0 ) { */
 /*     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,_path); */
-/*     SSCRUTE(MED_NOM_NAC);ISCRUTE(nbofconstattribute); */
+/*     SSCRUTE(MED_NOM_NAC);ISCRUTE(nconstattribute); */
 /*     goto ERROR; */
 /*   } */
 

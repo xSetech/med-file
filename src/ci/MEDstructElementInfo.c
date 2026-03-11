@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,12 +32,12 @@
   \param modeldim              \modeldim
   \param supportmeshname       \supportmeshname
   \param sentitytype           \sentitytype
-  \param snbofnode             \snbofnode
-  \param snbofcell             \snbofcell
+  \param snnode             \snnode
+  \param sncell             \sncell
   \param sgeotype              \sgeotype
-  \param nbofconstantattribute \nbofconstantattribute
+  \param nconstantattribute \nconstantattribute
   \param anyprofile            \anyprofile
-  \param nbofvariableattribute \nbofvariableattribute
+  \param nvariableattribute \nvariableattribute
 
   \return \error
 
@@ -54,12 +54,12 @@ MEDstructElementInfo(const med_idt             fid,
 		     med_int*            const modeldim,
 		     char*               const supportmeshname,
 		     med_entity_type*    const sentitytype,
-		     med_int*            const snbofnode,
-		     med_int*            const snbofcell,
+		     med_int*            const snnode,
+		     med_int*            const sncell,
 		     med_geometry_type*  const sgeotype,
-		     med_int*            const nbofconstantattribute,
+		     med_int*            const nconstantattribute,
 		     med_bool*           const anyprofile,
-		     med_int*            const nbofvariableattribute
+		     med_int*            const nvariableattribute
 			   )
 {
 
@@ -73,7 +73,7 @@ MEDstructElementInfo(const med_idt             fid,
   _MEDmodeErreurVerrouiller();
 
   /*
-   * On recupere le nom du champ
+   * On recupere le nom de l'élément de structure
    */
   if ( _MEDobjectGetName(fid, _path ,_num, modelname) < 0 ) {
     MED_ERR_(_ret,MED_ERR_ACCESS,MED_ERR_DATAGROUP,_path);ISCRUTE_int(mit);
@@ -88,12 +88,12 @@ MEDstructElementInfo(const med_idt             fid,
 				 modeldim,
 				 supportmeshname,
 				 sentitytype,
-				 snbofnode,
-				 snbofcell,
+				 snnode,
+				 sncell,
 				 sgeotype,
-				 nbofconstantattribute,
+				 nconstantattribute,
 				 anyprofile,
-				 nbofvariableattribute
+				 nvariableattribute
 				 ) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,MED_ERR_STRUCT_MSG);
     SSCRUTE(modelname);SSCRUTE(_path);SSCRUTE("MEDstructElementInfoByName");

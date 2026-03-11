@@ -1,12 +1,5 @@
 <map id="G" name="G">
-<area shape="rect" href="$a00174.html" title="med.h" alt="" coords="135,230,193,256" />
-<area shape="rect" href="$a00187.html" title="med_config.h" alt="" coords="131,80,232,107" />
-<area shape="rect" href="$a00198.html" title="med_outils.h" alt="" coords="256,80,352,107" />
-<area shape="rect" href="$a00200.html" title="med_proto.h" alt="" coords="223,304,319,331" />
-<area shape="rect" href="$a00216.html" title="medC_win_dll.h" alt="" coords="257,379,372,406" />
-<area shape="rect" href="$a00196.html" title="med_misc.h" alt="" coords="315,155,408,182" />
-<area shape="rect" href="$a00192.html" title="med_hdfi.h" alt="" coords="203,155,291,182" />
-<area shape="rect" href="$a00202.html" title="med_utils.h" alt="" coords="432,155,523,182" />
-<area shape="rect" href="$a00190.html" title="med_exit_if.h" alt="" coords="311,230,412,256" />
-<area shape="rect" href="$a00188.html" title="med_err.h" alt="" coords="436,230,519,256" />
+<area shape="rect" id="node3" href="$a00298.html" title="MAJ_21_22_champs.c" alt="" coords="5,86,160,117"/>
+<area shape="rect" id="node5" href="$a00299.html" title="MAJ_21_22_elements_maillage.c" alt="" coords="184,86,400,117"/>
+<area shape="rect" id="node7" href="$a00303.html" title="MAJ_21_22_noeuds_maillage.c" alt="" coords="424,86,629,117"/>
 </map>

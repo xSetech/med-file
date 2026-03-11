@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -44,7 +44,7 @@ med_err _MEDattributeStringWrByName(med_idt pid,
   _valsize=strlen(val);
   if (_valsize > attsize) {
     MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_ATTRIBUTE, attname );
-    ISCRUTE_size(_valsize);ISCRUTE(attsize);goto ERROR;
+    ISCRUTE_size(_valsize);ISCRUTE_size(attsize);goto ERROR;
   }
 
   if ((aid = H5Screate(H5S_SCALAR)) < 0){

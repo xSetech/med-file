@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -31,12 +31,12 @@
   \param modeldim              \modeldim
   \param supportmeshname       \supportmeshname
   \param sentitytype           \sentitytype
-  \param snbofnode             \snbofnode
-  \param snbofcell             \snbofcell
+  \param snnode             \snnode
+  \param sncell             \sncell
   \param sgeotype              \sgeotype
-  \param nbofconstantattribute \nbofconstantattribute
+  \param nconstantattribute \nconstantattribute
   \param anyprofile            \anyprofile
-  \param nbofvariableattribute \nbofvariableattribute
+  \param nvariableattribute \nvariableattribute
 
   \return \error
 
@@ -52,12 +52,12 @@ MEDstructElementInfoByName(const med_idt             fid,
 			   med_int*            const modeldim,
 			   char*               const supportmeshname,
 			   med_entity_type*    const sentitytype,
-			   med_int*            const snbofnode,
-			   med_int*            const snbofcell,
+			   med_int*            const snnode,
+			   med_int*            const sncell,
 			   med_geometry_type*  const sgeotype,
-			   med_int*            const nbofconstantattribute,
+			   med_int*            const nconstantattribute,
 			   med_bool*           const anyprofile,
-			   med_int*            const nbofvariableattribute
+			   med_int*            const nvariableattribute
 			   )
 {
 
@@ -114,7 +114,7 @@ MEDstructElementInfoByName(const med_idt             fid,
   }
 
   /*
-   * LEcture de l'attribut MED_NOM_ENT (type d'entité support)
+   * Lecture de l'attribut MED_NOM_ENT (type d'entité support)
    */
   if ( _MEDattrEntierLire(_elemid,MED_NOM_ENT,&_intentitytype) < 0 ) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,_path);
@@ -138,28 +138,28 @@ MEDstructElementInfoByName(const med_idt             fid,
    * Lecture du nombre de noeuds support
    */
   if (strlen(supportmeshname)) {
-    if ( (*snbofnode = MEDmeshnEntity(fid,supportmeshname,MED_NO_DT,MED_NO_IT,
+    if ( (*snnode = MEDmeshnEntity(fid,supportmeshname,MED_NO_DT,MED_NO_IT,
 				     MED_NODE,MED_NONE,MED_COORDINATE,MED_NO_CMODE,
 				     &_chgt,&_trsf) )  <= 0) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-      ISCRUTE(*snbofnode);goto ERROR;
+      ISCRUTE(*snnode);goto ERROR;
     }
   } else {
-    *snbofnode=1;
+    *snnode=1;
   }
   /*
    * Lecture du nombre de mailles support
    */
 
   if (strlen(supportmeshname)) {
-    if ( (*snbofcell = MEDmeshnEntity(fid,supportmeshname,MED_NO_DT,MED_NO_IT,
+    if ( (*sncell = MEDmeshnEntity(fid,supportmeshname,MED_NO_DT,MED_NO_IT,
 				     MED_CELL,*sgeotype,MED_CONNECTIVITY,MED_NODAL,
 				     &_chgt,&_trsf) )  < 0) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-      ISCRUTE(*snbofcell);goto ERROR;
+      ISCRUTE(*sncell);goto ERROR;
     }
   } else {
-    *snbofcell=0;
+    *sncell=0;
   }
 
 
@@ -179,18 +179,18 @@ MEDstructElementInfoByName(const med_idt             fid,
     }
     *anyprofile=_intanyprofile;
 
-    *nbofconstantattribute = (med_int) _tmpn;
+    *nconstantattribute = (med_int) _tmpn;
 
   } else {
     *anyprofile = MED_FALSE;
-    *nbofconstantattribute = 0;
+    *nconstantattribute = 0;
   }
 
   _MEDnObjects(_elemid,MED_VARATR_NOM,&_tmpn);
   if ( _tmpn > 0)
-    *nbofvariableattribute = (med_int) _tmpn;
+    *nvariableattribute = (med_int) _tmpn;
   else
-    *nbofvariableattribute = (med_int) 0;
+    *nvariableattribute = (med_int) 0;
 
   _ret=0;
 

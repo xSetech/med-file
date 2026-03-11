@@ -2,9 +2,9 @@
    \fn subroutine mfrcre(integer fid, integer nent, integer nvent, integer ncent, integer cs, integer swm, integer stm, character*(*) pname, integer fltas, integer:dimension(*) flta, integer*8 flt, integer cret)
    \brief \MEDfilterBrief
    \param fid \fid
-   \param nent \nbofentity \nbofentityMEDfilterCm
-   \param nvent \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param ncent \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nent \nentity \nentityMEDfilterCm
+   \param nvent \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param ncent \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param cs \constituentselect \constituentselectMEDfilterEx
    \param swm \switchmode
    \param stm \storagemode
@@ -13,6 +13,7 @@
    \param flta \filterarray
    \param flt \filter \filterMEDfilterCm
    \param cret \error
+   \see MEDfilter
    \details \MEDfilterDetails
    \par Remarques
    \MEDfilterNote
@@ -25,6 +26,7 @@
    \param nflt \nfilter
    \param flt \filterMEDfilterCm
    \param cret \error
+   \see MEDfilterAllocate
    \details \MEDfilterAllocateDetails
    \par Remarques
    \MEDfilterNote
@@ -37,6 +39,7 @@
    \param nflt \nfilter
    \param flt \filter
    \param cret \error
+   \see MEDfilterDeAllocate
    \details \MEDfilterDeAllocateDetails
    \par Remarques
    \MEDfilterNote
@@ -49,9 +52,9 @@
    \fn subroutine mfrblc(integer fid, integer nent, integer nvent, integer ncent, integer cs, integer swm, integer stm, character*(*) pname, integer start, integer stride, integer count, integer bsize, integer lbsize, integer*8 flt, integer cret)
    \brief \MEDfilterBlockOfEntityBrief
    \param fid \fid
-   \param nent \nbofentity \nbofentityMEDfilterCm
-   \param nvent \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param ncent \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nent \nentity \nentityMEDfilterCm
+   \param nvent \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param ncent \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param cs \constituentselect \constituentselectMEDfilterEx
    \param swm \switchmode
    \param stm \storagemode
@@ -63,6 +66,7 @@
    \param lbsize \lastblocksize
    \param flt \filter \filterMEDfilterCm
    \param cret \error
+   \see MEDfilterBlockOfEntity
    \details \MEDfilterBlockOfEntityDetails
    \par Remarques
    \MEDfilterNote

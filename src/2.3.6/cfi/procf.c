@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,7 +32,7 @@
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFPROI(med_int *fid, med_int *indice, char *pro, 
+EDFPROI(med_int *fid, med_int *indice, char *pro, 
                   unsigned int bidon, med_int *n)
 #else
 med_int
@@ -54,7 +54,7 @@ nedfproi(med_int *fid,med_int *indice, char *pro,med_int *n)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFNPRO(med_int *fid)
+ EDFNPRO(med_int *fid)
 #else
 med_int 
 nedfnpro(med_int *fid)
@@ -70,7 +70,7 @@ nedfnpro(med_int *fid)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFPFLE(med_int *fid, med_int *pflval, med_int *n, char *nom, 
+ EDFPFLE(med_int *fid, med_int *pflval, med_int *n, char *nom, 
 		  unsigned int bidon1, med_int *lon1)
 #else
 med_int 
@@ -99,7 +99,7 @@ nedfpfle(med_int *fid, med_int *pflval, med_int *n,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFNPFL(med_int *fid,char *nom, unsigned int bidon1, med_int *lon1)
+ EDFNPFL(med_int *fid,char *nom, unsigned int bidon1, med_int *lon1)
 #else
 med_int 
 nedfnpfl(med_int *fid,char *nom, med_int *lon1)
@@ -123,7 +123,7 @@ nedfnpfl(med_int *fid,char *nom, med_int *lon1)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFPFLL(med_int *fid, med_int *pflval,char *nom, 
+ EDFPFLL(med_int *fid, med_int *pflval,char *nom, 
 		  unsigned int bidon1, med_int *lon1)
 #else
 med_int 

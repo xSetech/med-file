@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,6 +24,8 @@
 #include <2.3.6/med23v30_proto.h>
 #include "2.3.6/med23v30_misc.h"
 
+#include "med_versioned.h"
+
 #include <string.h>
 #include <stdlib.h>
 
@@ -31,27 +33,9 @@ void
 _MEDmeshnEntity236(int dummy, ...)
 {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt                fid           = va_arg(params, const med_idt               );
-  const char * const           meshname      = va_arg(params, const char * const          );
-  const med_int                numdt         = va_arg(params, const med_int               );
-  const med_int                numit         = va_arg(params, const med_int               );
-  const med_entity_type        entitytype    = va_arg(params, const med_entity_type       );
-  const med_geometry_type      geotype       = va_arg(params, const med_geometry_type     );
-  const med_data_type          meddatatype   = va_arg(params, const med_data_type         );
-  const med_connectivity_mode  cmode         = va_arg(params, const med_connectivity_mode );
-  const med_storage_mode       storagemode   = va_arg(params, const med_storage_mode      );
-        char     * const       profilename   = va_arg(params, char * const                );
-        med_int  * const       profilesize   = va_arg(params, med_int * const             );
-        med_bool * const       changement    = va_arg(params, med_bool * const            );
-        med_bool * const       transformation= va_arg(params, med_bool * const            );
-        med_int  *             fret          = va_arg(params, med_int *);
-
    med_int          _ret=-1,_n=0,_tmpn=0;
    med_size         _nn =0;
-   med_data_type    _meddatatype = meddatatype;
+   med_data_type    _meddatatype;
    med_int          _nfaces=0;
    char             _meshpath[MED_TAILLE_MAA+MED_TAILLE_NOM+1]=MED_MAA;
    med_idt          _meshid=0,_datagroup1=0;
@@ -61,6 +45,41 @@ _MEDmeshnEntity236(int dummy, ...)
    med_bool         _isasoftlink   =MED_FALSE;
    int              _cmodeit=0, _ncmode=1;
    med_connectivite _cmode[2] = { MED_NO_CMODE, MED_NO_CMODE };
+ 
+  MED_VARGS_DECL(const, med_idt                , , fid           );
+  MED_VARGS_DECL(const, char * , const           , meshname      );
+  MED_VARGS_DECL(const, med_int                , , numdt         );
+  MED_VARGS_DECL(const, med_int                , , numit         );
+  MED_VARGS_DECL(const, med_entity_type        , , entitytype    );
+  MED_VARGS_DECL(const, med_geometry_type      , , geotype       );
+  MED_VARGS_DECL(const, med_data_type          , , meddatatype   );
+  MED_VARGS_DECL(const, med_connectivity_mode  , , cmode         );
+  MED_VARGS_DECL(const, med_storage_mode       , , storagemode   );
+  MED_VARGS_DECL(, char     *, const       , profilename         );
+  MED_VARGS_DECL(, med_int  *, const       , profilesize         );
+  MED_VARGS_DECL(, med_bool *, const       , changement          );
+  MED_VARGS_DECL(, med_bool *, const       , transformation      );
+  MED_VARGS_DECL(, med_int  *             ,, fret                );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt                , , fid           );
+  MED_VARGS_DEF(const, char * , const           , meshname      );
+  MED_VARGS_DEF(const, med_int                , , numdt         );
+  MED_VARGS_DEF(const, med_int                , , numit         );
+  MED_VARGS_DEF(const, med_entity_type        , , entitytype    );
+  MED_VARGS_DEF(const, med_geometry_type      , , geotype       );
+  MED_VARGS_DEF(const, med_data_type          , , meddatatype   );
+  MED_VARGS_DEF(const, med_connectivity_mode  , , cmode         );
+  MED_VARGS_DEF(const, med_storage_mode       , , storagemode   );
+  MED_VARGS_DEF(, char     *, const       , profilename         );
+  MED_VARGS_DEF(, med_int  *, const       , profilesize         );
+  MED_VARGS_DEF(, med_bool *, const       , changement          );
+  MED_VARGS_DEF(, med_bool *, const       , transformation      );
+  MED_VARGS_DEF(, med_int  *             ,, fret                );
+
+  _meddatatype=meddatatype;
    
  
   if ( (numdt != MED_NO_DT) || (numit != MED_NO_IT) ) {

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,6 +24,7 @@
 #include <2.3.6/med23v30.h>
 #include <2.3.6/med23v30_proto.h>
 #include "2.3.6/med23v30_misc.h"
+
 /*
  * PARAMETRES D'ENTREE:
  *
@@ -34,7 +35,7 @@
  * En vérifiant checkmeshname && checkmultiplemesh on s'assure qu'il y a 1 et 1 seul même maillage
  * pour tous les (entitytype,geotype) et seqnum.
  *
- * PARAMETRES D'ENTREE:
+ * PARAMETRES DE SORTIE :
  *
  * - npcst : indique le nombre de séquences de calcul utilisés par le champ <fieldname>
  *
@@ -59,6 +60,8 @@ med_err _MEDfieldComputingStepCheck236(med_idt fid, const char * const fieldname
   med_size  _i=0,_n=0;
   med_size  _prevnseq=0,_nseq =0;
   med_string_itdatas _itdatas;
+
+  if( _MEDfieldChecked(fid,fieldname) ) goto SORTIE;
 
   /*
    * On construit le nom du datagroup
@@ -171,6 +174,10 @@ med_err _MEDfieldComputingStepCheck236(med_idt fid, const char * const fieldname
   if (checkmeshname) _MEDcheckAttributeStringFin(&_itdatas);
 
   *ncpst = _nseq;
+
+  _MEDfieldCheckedSetCache(fid, fieldname,MED_TRUE);
+
+ SORTIE:
 
  _ret = 0;
 

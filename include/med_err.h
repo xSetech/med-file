@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -121,6 +121,8 @@
 #define MED_ERR_INTERP -41
 #define MED_ERR_MESHTYPE -42
 #define MED_ERR_CORRESPONDENCE -43
+#define MED_ERR_DIMENSION -44
+#define MED_ERR_FILEVERSION -45
 
 #define MED_ERR_FILE_MSG "du fichier "
 #define MED_ERR_MESH_MSG "du maillage "
@@ -166,6 +168,8 @@
 #define MED_ERR_PARAM_MSG "du parametre "
 #define MED_ERR_MESHTYPE_MSG "du type de maillage"
 #define MED_ERR_CORRESPONDENCE_MSG "de la correspondance "
+#define MED_ERR_DIMENSION_MSG "de dimension"
+#define MED_ERR_FILEVERSION_MSG "de version de fichier"
 
 /*COMPLEMENTS*/
 #define MED_ERR_VALUE_MSG "de valeur "
@@ -178,7 +182,7 @@
 #define MED_ERR_PARALLEL_MSG "en parallelisme "
 #define MED_ERR_ACCESS2_MSG "du mode d'accès "
 #define MED_ERR_FORBIDDEN_MSG "interdit(e) "
-#define MED_ERR_TYPEOF_MSG "de type de "
+#define MED_ERR_TYPEOF_MSG "de type "
 #define MED_ERR_NAME_MSG "de nom "
 #define MED_ERR_INTERNAL_MSG "interne "
 #define MED_ERR_NBR_MSG "nombre de "

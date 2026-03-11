@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@
   \param modelname           \modelname
   \param varattname          \varattname
   \param varatttype          \varatttype
-  \param nbofcomponent       \nbofcomponent
+  \param ncomponent       \ncomponent
 
   \return \error
 
@@ -43,7 +43,7 @@ MEDstructElementVarAttCr(const med_idt                  fid,
 			 const char*              const modelname,
 			 const char*              const varattname,
 			 const med_attribute_type       varatttype,
-			 const med_int                  nbofcomponent
+			 const med_int                  ncomponent
 			 )
 {
   med_access_mode   _MED_ACCESS_MODE;
@@ -67,6 +67,12 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
 
   NOFINALBLANK(modelname,ERROR);
   NOFINALBLANK(varattname,ERROR);
+
+  if ( _medintvaratttype == MED_ATT_UNDEF ) {
+    MED_ERR_(_ret,MED_ERR_INVALID, MED_ERR_PARAMETER, MED_ERR_TYPEOF_MSG MED_ERR_ATTRIBUTE);
+    SSCRUTE(MED_NOM_ATT);SSCRUTE(varattname);ISCRUTE_int(varatttype);
+    goto ERROR;
+  }
 
   strcat(_path,modelname);
 
@@ -110,9 +116,9 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
   /*
    * Creation/Ecriture de l'attribut MED_NOM_NCO (nombre de composantes des valeurs de l'attribut.)
    */
-  if ( _MEDattributeIntWr(_attid,MED_NOM_NCO,&nbofcomponent) < 0 ) {
+  if ( _MEDattributeIntWr(_attid,MED_NOM_NCO,&ncomponent) < 0 ) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,_path);
-    SSCRUTE(MED_NOM_NCO);ISCRUTE(nbofcomponent);
+    SSCRUTE(MED_NOM_NCO);ISCRUTE(ncomponent);
     goto ERROR;
   }
 

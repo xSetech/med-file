@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de test18.f</title>
+<title>MED fichier:  Fichier source de MEDnomDataset.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,119 +16,100 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_ba46011aeafd781e3c350f50ac4ad407.html">tests</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_48518ce8883b67c206b2fcc1b28260ff.html">f</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcb3b960810a84a587e27d964e2d71be.html">misc</a>
   </div>
 </div>
 <div class="contents">
-<h1>test18.f</h1><a href="a00632.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
-<a name="l00002"></a>00002 <span class="comment">C*</span>
-<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2011  EDF R&amp;D, CEA/DEN</span>
-<a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
-<a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
-<a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
-<a name="l00007"></a>00007 <span class="comment">C*  (at your option) any later version.</span>
-<a name="l00008"></a>00008 <span class="comment">C*</span>
-<a name="l00009"></a>00009 <span class="comment">C*  MED is distributed in the hope that it will be useful,</span>
-<a name="l00010"></a>00010 <span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<a name="l00011"></a>00011 <span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<a name="l00012"></a>00012 <span class="comment">C*  GNU Lesser General Public License for more details.</span>
-<a name="l00013"></a>00013 <span class="comment">C*</span>
-<a name="l00014"></a>00014 <span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span>
-<a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<a name="l00016"></a>00016 <span class="comment">C*</span>
+<h1>MEDnomDataset.c</h1><a href="a00632.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
+<a name="l00002"></a>00002 <span class="comment"> *</span>
+<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<a name="l00007"></a>00007 <span class="comment"> *  (at your option) any later version.</span>
+<a name="l00008"></a>00008 <span class="comment"> *</span>
+<a name="l00009"></a>00009 <span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<a name="l00010"></a>00010 <span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<a name="l00011"></a>00011 <span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<a name="l00012"></a>00012 <span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<a name="l00013"></a>00013 <span class="comment"> *</span>
+<a name="l00014"></a>00014 <span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<a name="l00015"></a>00015 <span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<a name="l00016"></a>00016 <span class="comment"> */</span>
 <a name="l00017"></a>00017 
 <a name="l00018"></a>00018 
-<a name="l00019"></a>00019 <span class="comment">C ******************************************************************************</span>
-<a name="l00020"></a>00020 <span class="comment">C * - Nom du fichier : test18.f</span>
-<a name="l00021"></a>00021 <span class="comment">C *</span>
-<a name="l00022"></a>00022 <span class="comment">C * - Description : routines de test de la conformite d&apos;une fichier MED.</span>
-<a name="l00023"></a>00023 <span class="comment">C *</span>
-<a name="l00024"></a>00024 <span class="comment">C ******************************************************************************</span>
-<a name="l00025"></a><a class="code" href="a00632.html#a541d07adabba751cbeca16d5e6fd8a10">00025</a>       <span class="keyword">program</span> <a class="code" href="a00631.html#a541d07adabba751cbeca16d5e6fd8a10">test18</a>
-<a name="l00026"></a>00026 <span class="comment">C     </span>
-<a name="l00027"></a>00027       <span class="keyword">implicit none</span>
-<a name="l00028"></a>00028       include <span class="stringliteral">&apos;med.hf&apos;</span>
-<a name="l00029"></a>00029 <span class="comment">C</span>
-<a name="l00030"></a>00030 <span class="comment">C</span>
-<a name="l00031"></a>00031       <span class="keywordtype">integer</span>      fid
-<a name="l00032"></a>00032       <span class="keywordtype">integer</span>      cret
-<a name="l00033"></a>00033       <span class="keywordtype">integer</span>      maj,min,rel
-<a name="l00034"></a>00034       <span class="keywordtype">integer</span> hdfok, medok
-<a name="l00035"></a>00035       
-<a name="l00036"></a>00036 <span class="comment">C **  Creation du fichier test18.med</span>
-<a name="l00037"></a>00037       call <a class="code" href="a00824.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&apos;test18.med&apos;</span>,<a class="code" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85ab53f10a6b700d1087d7a50710fe29f00">MED_ACC_RDWR</a>, cret)
-<a name="l00038"></a>00038       print *,cret
-<a name="l00039"></a>00039       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00040"></a>00040          print *,<span class="stringliteral">&apos;Erreur creation du fichier&apos;</span>
-<a name="l00041"></a>00041          call <a class="code" href="a00118.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00042"></a>00042       <span class="keyword">endif</span>      
-<a name="l00043"></a>00043       print *,<span class="stringliteral">&apos;- Creation du fichier&apos;</span>
-<a name="l00044"></a>00044 
-<a name="l00045"></a>00045 <span class="comment">C **  Fermeture du fichier</span>
-<a name="l00046"></a>00046       call <a class="code" href="a00824.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
-<a name="l00047"></a>00047       print *,cret
-<a name="l00048"></a>00048       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00049"></a>00049          print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
-<a name="l00050"></a>00050          call <a class="code" href="a00118.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00051"></a>00051       <span class="keyword">endif</span>      
-<a name="l00052"></a>00052       print *,<span class="stringliteral">&apos;- Fermeture du fichier&apos;</span>
+<a name="l00019"></a>00019 
+<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00321.html">med.h</a>&gt;</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00334.html">med_config.h</a>&gt;</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;<a class="code" href="a00345.html">med_outils.h</a>&gt;</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#include &lt;string.h&gt;</span>
+<a name="l00024"></a>00024 
+<a name="l00025"></a>00025 <span class="comment">/*</span>
+<a name="l00026"></a>00026 <span class="comment"> * - Nom de la fonction : _MEDnomDataset</span>
+<a name="l00027"></a>00027 <span class="comment"> * - Description : fournit un nom de dataset</span>
+<a name="l00028"></a>00028 <span class="comment"> * - Parametres :</span>
+<a name="l00029"></a>00029 <span class="comment"> *     - nom_dataset (OUT) : le nom du data set</span>
+<a name="l00030"></a>00030 <span class="comment"> *     - quoi (IN)         : le type de table MED</span>
+<a name="l00031"></a>00031 <span class="comment"> *     - type_conn (IN)    : le type de connectivite</span>
+<a name="l00032"></a>00032 <span class="comment"> * - Resultat : 0 en cas de succes, -1 sinon</span>
+<a name="l00033"></a>00033 <span class="comment"> */</span> 
+<a name="l00034"></a><a class="code" href="a00632_a450ab6be286fa19a112e4c1fe4712a95.html#a450ab6be286fa19a112e4c1fe4712a95">00034</a> <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a class="code" href="a00342_a817ea5513d986c4d9a6b45ddd6ba3bd8.html#a817ea5513d986c4d9a6b45ddd6ba3bd8">_MEDnomDataset</a>(<span class="keywordtype">char</span> *nom_dataset,<a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090dd">med_table</a> quoi,<a class="code" href="a00320_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8">med_connectivite</a> type_conn)
+<a name="l00035"></a>00035 {
+<a name="l00036"></a>00036   <span class="keywordflow">switch</span>(quoi)
+<a name="l00037"></a>00037     {
+<a name="l00038"></a>00038     <span class="keywordflow">case</span> <a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090ddad43fad674e69c95d9e5e90b031ddc346">MED_COOR</a> :
+<a name="l00039"></a>00039       strcpy(nom_dataset,<a class="code" href="a00344_a57c0261a60b02e092702a75de824f39f.html#a57c0261a60b02e092702a75de824f39f">MED_NOM_COO</a>);
+<a name="l00040"></a>00040       <span class="keywordflow">break</span>;
+<a name="l00041"></a>00041 
+<a name="l00042"></a>00042     <span class="keywordflow">case</span> <a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090ddaf4a4591f785a9557a2f9473d2a5c2085">MED_COOR_IND1</a> : 
+<a name="l00043"></a>00043       strcpy(nom_dataset,<a class="code" href="a00344_ac0c677861066182821b2c77bfe512ab0.html#ac0c677861066182821b2c77bfe512ab0">MED_NOM_IN1</a>);
+<a name="l00044"></a>00044       <span class="keywordflow">break</span>;
+<a name="l00045"></a>00045 
+<a name="l00046"></a>00046     <span class="keywordflow">case</span> <a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090dda8bc4ac5d6c2bad18f794e6bdb915d793">MED_COOR_IND2</a> : 
+<a name="l00047"></a>00047       strcpy(nom_dataset,<a class="code" href="a00344_a02493b5739cb499e6e0b65857439ec29.html#a02493b5739cb499e6e0b65857439ec29">MED_NOM_IN2</a>);
+<a name="l00048"></a>00048       <span class="keywordflow">break</span>;
+<a name="l00049"></a>00049 
+<a name="l00050"></a>00050     <span class="keywordflow">case</span> <a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090ddaef663fba6318e17191a59a3b48987106">MED_COOR_IND3</a> : 
+<a name="l00051"></a>00051       strcpy(nom_dataset,<a class="code" href="a00344_a9775636faa2abec18d3d8c1eab1697f9.html#a9775636faa2abec18d3d8c1eab1697f9">MED_NOM_IN3</a>);
+<a name="l00052"></a>00052       <span class="keywordflow">break</span>;
 <a name="l00053"></a>00053 
-<a name="l00054"></a>00054 <span class="comment">C ** Quelle version de la bibliotheque est utilisee ? **</span>
-<a name="l00055"></a>00055       call <a class="code" href="a00823.html#gab23f8ebbdcbb04c2ef726fe03818f7f4">mlbnuv</a>(maj,min,rel,cret)
-<a name="l00056"></a>00056       print *,cret
-<a name="l00057"></a>00057       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00058"></a>00058          print *,<span class="stringliteral">&apos;Erreur lecture version med&apos;</span>
-<a name="l00059"></a>00059          call <a class="code" href="a00118.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00060"></a>00060       <span class="keyword">endif</span>      
-<a name="l00061"></a>00061       print *,<span class="stringliteral">&apos;- Version MED utilisee : &apos;</span>,maj,<span class="stringliteral">&apos;.&apos;</span>,min,<span class="stringliteral">&apos;.&apos;</span>,rel
-<a name="l00062"></a>00062  
-<a name="l00063"></a>00063 <span class="comment">C ** Conformite du format HDF  **</span>
-<a name="l00064"></a>00064       call <a class="code" href="a00824.html#gafe8966708bfc658ffa1b8b83550624c1">mficom</a>(<span class="stringliteral">&apos;test18.med&apos;</span>,hdfok, medok,cret)
-<a name="l00065"></a>00065       print *,cret
-<a name="l00066"></a>00066       <span class="keyword">if</span> (hdfok .eq. 1) <span class="keyword">then</span>
-<a name="l00067"></a>00067          print *,<span class="stringliteral">&apos;- Format HDF conforme&apos;</span>
-<a name="l00068"></a>00068       <span class="keyword">else</span>
-<a name="l00069"></a>00069          print *,<span class="stringliteral">&apos;- Format HDF non conforme&apos;</span>
-<a name="l00070"></a>00070          call <a class="code" href="a00118.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00071"></a>00071       <span class="keyword">endif</span>   
-<a name="l00072"></a>00072       <span class="keyword">if</span> (medok .eq. 1) <span class="keyword">then</span>
-<a name="l00073"></a>00073          print *,<span class="stringliteral">&apos;- Version MED du fichier conforme&apos;</span>
-<a name="l00074"></a>00074       <span class="keyword">else</span>
-<a name="l00075"></a>00075          print *,<span class="stringliteral">&apos;- Version MED du fichier non conforme&apos;</span>
-<a name="l00076"></a>00076          call <a class="code" href="a00118.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00077"></a>00077       <span class="keyword">endif</span>           
-<a name="l00078"></a>00078 
-<a name="l00079"></a>00079 <span class="comment">C **  Ouverture du fichier test18.med en lecture seule</span>
-<a name="l00080"></a>00080       call <a class="code" href="a00824.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&apos;test18.med&apos;</span>,<a class="code" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>, cret)
-<a name="l00081"></a>00081       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00082"></a>00082          print *,<span class="stringliteral">&apos;Erreur ouverture du fichier&apos;</span>
-<a name="l00083"></a>00083          call <a class="code" href="a00118.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00084"></a>00084       <span class="keyword">endif</span>      
-<a name="l00085"></a>00085       print *,<span class="stringliteral">&apos;- Ouverture du fichier&apos;</span>
-<a name="l00086"></a>00086 
-<a name="l00087"></a>00087 <span class="comment">C **  Lecture de la version de MED utilisee pour creer le fichier ? **</span>
-<a name="l00088"></a>00088       call  <a class="code" href="a00824.html#ga52a5889f86eb89357c467bcf14259cc9">mfinvr</a>(fid,maj,min,rel,cret)
-<a name="l00089"></a>00089       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00090"></a>00090          print *,<span class="stringliteral">&apos;Erreur lecture version med du fichier&apos;</span>
-<a name="l00091"></a>00091          call <a class="code" href="a00118.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00092"></a>00092       <span class="keyword">endif</span>      
-<a name="l00093"></a>00093       print *,cret
-<a name="l00094"></a>00094       print *,<span class="stringliteral">&apos;- Fichier cree avec MED V&apos;</span>,maj,<span class="stringliteral">&apos;.&apos;</span>,min,<span class="stringliteral">&apos;.&apos;</span>,rel
-<a name="l00095"></a>00095          
-<a name="l00096"></a>00096 <span class="comment">C **  Fermeture du fichier</span>
-<a name="l00097"></a>00097       call <a class="code" href="a00824.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
-<a name="l00098"></a>00098       print *,cret
-<a name="l00099"></a>00099       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00100"></a>00100          print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
-<a name="l00101"></a>00101          call <a class="code" href="a00118.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00102"></a>00102       <span class="keyword">endif</span>      
-<a name="l00103"></a>00103       print *,<span class="stringliteral">&apos;- Fermeture du fichier&apos;</span>
-<a name="l00104"></a>00104 <span class="comment">C </span>
-<a name="l00105"></a>00105 <span class="keyword">      end </span>
-<a name="l00106"></a>00106 
-<a name="l00107"></a>00107 
+<a name="l00054"></a>00054     <span class="keywordflow">case</span> <a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090dda751a7422f01f8e54ff3bf92efa72b41e">MED_CONN</a> :
+<a name="l00055"></a>00055       <span class="keywordflow">switch</span>(type_conn)
+<a name="l00056"></a>00056         {
+<a name="l00057"></a>00057         <span class="keywordflow">case</span> <a class="code" href="a00320_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8a449a0f7250ce28c300f1a580047a6bd7">MED_NOD</a> :
+<a name="l00058"></a>00058           strcpy(nom_dataset,<a class="code" href="a00344_a3fe347f641684d1e70232502bf4ea613.html#a3fe347f641684d1e70232502bf4ea613">MED_NOM_NOD</a>);
+<a name="l00059"></a>00059           <span class="keywordflow">break</span>;
+<a name="l00060"></a>00060 
+<a name="l00061"></a>00061         <span class="keywordflow">case</span> <a class="code" href="a00320_a00d5b148b07dc761d3c5cbb130ae26a8.html#a00d5b148b07dc761d3c5cbb130ae26a8aee0e5af9374ad7ec7ef8e556242a42cc">MED_DESC</a> :
+<a name="l00062"></a>00062           strcpy(nom_dataset,<a class="code" href="a00344_a189acf72a03ccd9f2f2924b91e65c93e.html#a189acf72a03ccd9f2f2924b91e65c93e">MED_NOM_DES</a>);
+<a name="l00063"></a>00063           <span class="keywordflow">break</span>;
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065         <span class="keywordflow">default</span> :
+<a name="l00066"></a>00066           <span class="keywordflow">return</span> -1;
+<a name="l00067"></a>00067         }
+<a name="l00068"></a>00068       <span class="keywordflow">break</span>;
+<a name="l00069"></a>00069 
+<a name="l00070"></a>00070     <span class="keywordflow">case</span> <a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090dda03049e4acd380446ff03cc2d7a08caf8">MED_NOM</a> :
+<a name="l00071"></a>00071       strcpy(nom_dataset,<a class="code" href="a00344_a4508ac800b43e951688ab10dfefb2fca.html#a4508ac800b43e951688ab10dfefb2fca">MED_NOM_NOM</a>);
+<a name="l00072"></a>00072       <span class="keywordflow">break</span>;
+<a name="l00073"></a>00073 
+<a name="l00074"></a>00074     <span class="keywordflow">case</span> <a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090ddaa227bdd3335cf7885917254ee830d543">MED_NUM</a> :
+<a name="l00075"></a>00075       strcpy(nom_dataset,<a class="code" href="a00344_a0909928ee0d42dcc5d7c5ded09d1fd7c.html#a0909928ee0d42dcc5d7c5ded09d1fd7c">MED_NOM_NUM</a>);
+<a name="l00076"></a>00076       <span class="keywordflow">break</span>;
+<a name="l00077"></a>00077 
+<a name="l00078"></a>00078     <span class="keywordflow">case</span> <a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090ddad1d0b53df9824d12d931348a7ada348e">MED_FAM</a> :
+<a name="l00079"></a>00079       strcpy(nom_dataset,<a class="code" href="a00344_a2d47250778596477e8ebe6208401f549.html#a2d47250778596477e8ebe6208401f549">MED_NOM_FAM</a>);
+<a name="l00080"></a>00080       <span class="keywordflow">break</span>;
+<a name="l00081"></a>00081 
+<a name="l00082"></a>00082     <span class="keywordflow">default</span> :
+<a name="l00083"></a>00083       <span class="keywordflow">return</span> -1;
+<a name="l00084"></a>00084     }
+<a name="l00085"></a>00085 
+<a name="l00086"></a>00086   <span class="keywordflow">return</span> 0;
+<a name="l00087"></a>00087 }
+<a name="l00088"></a>00088 
 </pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:24 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:34 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

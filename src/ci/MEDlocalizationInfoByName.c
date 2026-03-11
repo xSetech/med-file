@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@
   \param localizationname \localizationname
   \param geotype \geotype
   \param spacedimension \spacedimension
-  \param nbofipoint \nbofipoint
+  \param nipoint \nipoint
   \param geointerpname        \geointerpname
   \param sectionmeshname \sectionmeshname
   \param nsectionmeshcell \nsectionmeshcell
@@ -47,7 +47,7 @@ MEDlocalizationInfoByName(const med_idt             fid,
 			  const char        * const localizationname,
 			  med_geometry_type * const geotype,
 			  med_int           * const spacedimension,
-			  med_int           * const nbofipoint,
+			  med_int           * const nipoint,
 			  char *              const geointerpname,
 			  char *              const sectionmeshname,
 			  med_int           * const nsectionmeshcell,
@@ -59,7 +59,7 @@ MEDlocalizationInfoByName(const med_idt             fid,
   med_int majeur, mineur, release;
   MedFuncType func;
 
-  MEDversionLire(fid, &majeur, &mineur, &release);
+  MEDfileNumVersionRd(fid, &majeur, &mineur, &release);
   func = _MEDversionedApi3(name,majeur,mineur,release);
   if ( func != (MedFuncType) NULL )
     func (dummy,
@@ -67,7 +67,7 @@ MEDlocalizationInfoByName(const med_idt             fid,
 	  localizationname,
 	  geotype,
 	  spacedimension,
-	  nbofipoint,
+	  nipoint,
 	  geointerpname,
 	  sectionmeshname,
 	  nsectionmeshcell,

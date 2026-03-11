@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,8 +29,8 @@
   \param interpname    \interpname
   \param geotype       \geotype
   \param cellnode      \cellnode
-  \param nbofbasisfunc \nbofbasisfunc
-  \param nbofvariable  \nbofvariable
+  \param nbasisfunc \nbasisfunc
+  \param nvariable  \nvariable
   \param maxdegree     \maxdegree
   \param nmaxcoef      \nmaxcoef
 
@@ -45,8 +45,8 @@ MEDinterpInfo(const med_idt                 fid,
 	            char*              const interpname,
 	            med_geometry_type* const geotype,
 	            med_bool*          const cellnode,
-	            med_int*           const nbofbasisfunc,
-	            med_int*           const nbofvariable,
+	            med_int*           const nbasisfunc,
+	            med_int*           const nvariable,
 	            med_int*           const maxdegree,
 	            med_int*           const nmaxcoef
 	      )
@@ -73,8 +73,8 @@ MEDinterpInfo(const med_idt                 fid,
 			    interpname,
 			    geotype,
 			    cellnode,
-			    nbofbasisfunc,
-			    nbofvariable,
+			    nbasisfunc,
+			    nvariable,
 			    maxdegree,
 			    nmaxcoef
 			    )    < 0 ) {

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -30,23 +30,33 @@
 void
 _MEDlocalizationRd236(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt                 fid               = va_arg(params,const med_idt                  );
-  const char*            const  localizationname  = va_arg(params,const char*            const   );
-  const med_switch_mode         switchmode        = va_arg(params,const med_switch_mode          );
-        med_float*       const  elementcoordinate = va_arg(params,      med_float*       const   );
-        med_float*       const  ipointcoordinate  = va_arg(params,      med_float*       const   );
-        med_float*       const  weight            = va_arg(params,      med_float*       const   );
-  med_err *                     fret              = va_arg(params,      med_err *         );
 
   med_err _ret = -1;
   med_idt _lzid=0, _root=0;
-  med_int _nentity=0,_nbofipoint=0,_spacedimension=0;
+  med_int _nentity=0,_nipoint=0,_spacedimension=0;
   med_int _intgeotype = -1;
   char    _path[MED_TAILLE_GAUSS+MED_NAME_SIZE+1]=MED_GAUSS;
   med_filter     _filter        = MED_FILTER_INIT;
+
+
+  MED_VARGS_DECL(const, med_idt                 , , fid               );
+  MED_VARGS_DECL(const, char*            , const  , localizationname  );
+  MED_VARGS_DECL(const, med_switch_mode         , , switchmode        );
+  MED_VARGS_DECL(, med_float*      , const  , elementcoordinate       );
+  MED_VARGS_DECL(, med_float*      , const  , ipointcoordinate        );
+  MED_VARGS_DECL(, med_float*      , const  , weight                  );
+  MED_VARGS_DECL(, med_err *                     ,, fret              );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt                 , , fid               );
+  MED_VARGS_DEF(const, char*            , const  , localizationname  );
+  MED_VARGS_DEF(const, med_switch_mode         , , switchmode        );
+  MED_VARGS_DEF(, med_float*      , const  , elementcoordinate       );
+  MED_VARGS_DEF(, med_float*      , const  , ipointcoordinate        );
+  MED_VARGS_DEF(, med_float*      , const  , weight                  );
+  MED_VARGS_DEF(, med_err *                     ,, fret              );
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,29 +28,42 @@
 void
 _MEDfieldInfoByName236(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt          fid           = va_arg(params,  const med_idt                 );
-  const char * const     fieldname     = va_arg(params,  const char * const            );
-  char * const           meshname      = va_arg(params,        char * const            );
-  med_bool * const       localmesh     = va_arg(params,        med_bool * const        );
-  med_field_type * const fieldtype     = va_arg(params,        med_field_type * const  );
-  char * const           componentname = va_arg(params,        char * const            );
-  char * const           componentunit = va_arg(params,        char * const            );
-  char * const           dtunit        = va_arg(params,        char * const            );
-  med_int * const        nbofcstp      = va_arg(params,        med_int * const         );
-  med_err *              fret          = va_arg(params,        med_err*                );
 
   med_err  _ret=-1,_err=-1;
   med_idt  _fieldgid=0,_meshgid=0,_linkgid=0;
   char     _fieldpath[MED_TAILLE_CHA+MED_TAILLE_NOM+1]=MED_CHA;
   char     _meshpath [MED_TAILLE_MAA+MED_TAILLE_NOM+1]=MED_MAA;
   char     _linkpath [MED_TAILLE_LIENS+MED_TAILLE_NOM+1]=MED_LIENS;
-  med_size _nbofcstp=0;
+  med_size _ncstp=0;
   med_int  _n=0;
   med_int  _intfieldtype=0;
   char     _meshrefpath236[(2*MED_TAILLE_NOM_ENTITE+1)+1+ (2*MED_MAX_PARA)+1]="";
+
+
+  MED_VARGS_DECL(const, med_idt          , , fid           );
+  MED_VARGS_DECL(const, char * , const     , fieldname     );
+  MED_VARGS_DECL(, char *, const           , meshname      );
+  MED_VARGS_DECL(, med_bool *, const       , localmesh     );
+  MED_VARGS_DECL(, med_field_type *, const , fieldtype     );
+  MED_VARGS_DECL(, char *, const           , componentname );
+  MED_VARGS_DECL(, char *, const           , componentunit );
+  MED_VARGS_DECL(, char *, const           , dtunit        );
+  MED_VARGS_DECL(, med_int *, const        , ncstp      );
+  MED_VARGS_DECL(, med_err *              ,, fret          );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt          , , fid           );
+  MED_VARGS_DEF(const, char * , const     , fieldname     );
+  MED_VARGS_DEF(, char *, const           , meshname      );
+  MED_VARGS_DEF(, med_bool *, const       , localmesh     );
+  MED_VARGS_DEF(, med_field_type *, const , fieldtype     );
+  MED_VARGS_DEF(, char *, const           , componentname );
+  MED_VARGS_DEF(, char *, const           , componentunit );
+  MED_VARGS_DEF(, char *, const           , dtunit        );
+  MED_VARGS_DEF(, med_int *, const        , ncstp      );
+  MED_VARGS_DEF(, med_err *              ,, fret          );
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -110,12 +123,12 @@ _MEDfieldInfoByName236(int dummy, ...) {
    * se fait à partir des appels :
    *  MEDfieldnProfile,MEDfieldnValue,MEDfieldnValueWithProfile
    */
-  if ( (_err=_MEDnObjects(_fieldgid,_meshrefpath236,&_nbofcstp)) <0)
+  if ( (_err=_MEDnObjects(_fieldgid,_meshrefpath236,&_ncstp)) <0)
     if ( _err == (MED_ERR_COUNT + MED_ERR_DATAGROUP) ) {
       MED_ERR_(_ret,MED_ERR_COUNT,MED_ERR_DATAGROUP,_fieldpath);
       goto ERROR;
     }
-  *nbofcstp = (med_int) _nbofcstp;
+  *ncstp = (med_int) _ncstp;
 
   /*
    * On recupere le nom de maillage par défaut du premier couple (entitytype,geotype)

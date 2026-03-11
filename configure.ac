@@ -3,22 +3,23 @@
 ## Initialize Autoconf & defined package name...
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],3.0.3,[eric.fayolle@edf.fr],med)
+AC_INIT([MED Fichier],3.0.6,[eric.fayolle@edf.fr],med)
 
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am
 ##Modifiez si necessaire les numéros de versions dans la documentation
-##Ne pas oubliez d'utiliser la dernière version des autotools
+##Ne pas oublier d'utiliser la dernière version des autotools
 ##Mettre à jour le ChangeLog et le README
 ##Mettre à jour la table de versionement des APIs internes (en C et en F)
+##Mettre à jour les tests de compatibilité dans MEDfileCompatibility (chgt de majeur/mineur)
 MED_NUM_MAJEUR=3
 MED_NUM_MINEUR=0
-MED_NUM_RELEASE=3
+MED_NUM_RELEASE=6
 AC_SUBST(MED_NUM_MAJEUR)
 AC_SUBST(MED_NUM_MINEUR)
 AC_SUBST(MED_NUM_RELEASE)
 
-HDF_VERSION_REF=5-1.8.4
+HDF_VERSION_REF=5-1.8.8
 AC_SUBST(HDF_VERSION_REF)
 
 ## Require Automake 1.7.9 or better.
@@ -33,50 +34,66 @@ AC_CONFIG_AUX_DIR(config)
 AC_SUBST(ac_aux_dir)
 AC_CONFIG_MACRO_DIR([config])
 
+
 ## Initialize Automake
 AM_INIT_AUTOMAKE([dist-bzip2 tar-ustar])
 
 ##
 AC_CONFIG_HEADER(include/med_config.h)
-## TODO : CONDITIONAL
-##AC_CONFIG_HEADER(include/2.3.6/med_config.h)
 
 dnl Ne pas activer ici (cross compiling)
 dnl AC_CHECK_SIZEOF_FORTRAN(integer)
 dnl AC_CHECK_SIZEOF_FORTRAN(integer*4)
 dnl AC_CHECK_SIZEOF_FORTRAN(integer*8)
 
-## Choose med_int type between {int,long}
-MED_CHECK_TYPEOF_MEDINT
 
-## Check if user want to disable explicit error messages
-MED_CHECK_MESGERR
+## Check For HDF5
+## -> MED_ENABLE_PMED
+##    --> AX_PROG_CC_MPI
+##    --> MED_CHECK_F90
+##        -->AX_PROG_FC_MPI
+MED_CHECK_HDF5
+
 
 ## Configure le choix du compilateur Fortran 90 et active les tests correspondants
-MED_CHECK_F90
 AM_CONDITIONAL([WITHF90],[ test -n "$FC" ])
 AC_SUBST(FC)
 AC_ARG_VAR([FTLDFLAGS],[Fortran flags for linking fortran tests]) 
 AC_ARG_VAR([FTLIBS],[Fortran flags for linking fortran tests]) 
 
-# Checks for programs.
-AC_LIBTOOL_WIN32_DLL
-#DEPRECATED AC_PROG_LIBTOOL
-LT_INIT
-AC_PROG_CPP
-AC_PROG_CC
-AC_PROG_CC_C99
-AC_PROG_F77
-AC_F77_LIBRARY_LDFLAGS
-AC_F77_WRAPPERS
 
-AC_PROG_CXX
+## Check if user want to disable explicit error messages
+MED_CHECK_MESGERR
+
+## Check For MED2.x Objects Not Readable By New3.x API
+MED_ENABLE_CHECK23
+
+# Checks for programs.
+test "x$ac_cv_prog_cc_c99" = "no" || AC_DEFINE(HAVE_CC_C99,[1],[The C99 capabilities of C compiler.])
+
+MED_CHECK_F77
+if test x"$enable_fortran" = xyes; then
+ AC_F77_WRAPPERS
+ AC_F77_LIBRARY_LDFLAGS
+fi
+
+## Choose med_int type between {int,long}
+MED_CHECK_TYPEOF_MEDINT
+
+AX_PROG_CXX_MPI(test "x$mpi_wanted_test" = "xyes")
 CXX_DIRNAME=`AS_DIRNAME(["$CXX"])`
 CXX_BASENAME=`AS_BASENAME(["$CXX"])`
 AC_CHECK_PROG([CXXOK],[$CXX_BASENAME],[yes],[no],[$PATH$PATH_SEPARATOR$CXX_DIRNAME$PATH_SEPARATOR],[])
 if test "X$CXXOK" = "Xno"; then
   AC_MSG_ERROR([Can't find a valid CXX compiler, please verify your env. var. PATH])
 fi
+
+## Provide MED2.3 API
+MED_ENABLE_API23
+
+# Libtool
+AC_LIBTOOL_WIN32_DLL
+LT_INIT
 
 
 ## LOOKING FOR diff program
@@ -136,8 +153,6 @@ AC_TYPE_SIZE_T
 ##AC_FUNC_MALLOC
 AC_CHECK_FUNCS([ftime gettimeofday])
 
-## Check For HDF5
-MED_CHECK_HDF5
 
 ## Configure Doxygen
 ## TODO : Créer une macro spécifique.
@@ -189,9 +204,9 @@ DOXYMEDPROFILE=$srcdir/doc/dox/MEDprofile.als
 AC_SUBST_FILE(DOXYALIASES)
 DOXYALIASES=./doc/dox/aliases.als
 
-## Process a configuration summary
 LT_OUTPUT
 
+## Process a configuration summary
 MED_SUMMARY
 
 AC_CONFIG_FILES([Makefile
@@ -202,7 +217,7 @@ AC_CONFIG_FILES([Makefile
 	   include/Makefile
 	   include/med.h
 	   include/med_utils.h
-           src/libmed2.settings
+           src/libmed3.settings
            src/Makefile
 	   src/ci/Makefile
            src/fi/Makefile
@@ -246,6 +261,7 @@ AC_CONFIG_FILES([Makefile
            tests/f/2.3.2v3.0/dumps.ref/Makefile
 	   tests/parallel/Makefile
 	   tests/parallel/dumps.ref/Makefile
+	   tests/parallel/f/Makefile
 	   tests/usecases/Makefile
 	   tests/usecases/c/Makefile
 	   tests/usecases/c/dumps.ref/Makefile
@@ -263,6 +279,7 @@ AC_CONFIG_FILES([Makefile
            tools/Makefile
 	   tools/mdump/Makefile
            tools/mdump/xmdump
+           tools/mdump/xmdump3
            tools/medconforme/Makefile
            tools/medimport/Makefile
            tools/medimport/include/Makefile
@@ -283,6 +300,6 @@ AC_CONFIG_FILES([Makefile
 
 AC_OUTPUT
 
-cat src/libmed2.settings
+cat src/libmed3.settings
 
 

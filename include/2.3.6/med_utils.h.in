@@ -1,6 +1,7 @@
+/* -*- mode:C; coding:utf-8 -*- */
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -145,7 +146,7 @@
 #error "Verify that you include med_utils.h after med_config.h, thanks."
 #endif
 
-# if MESGERR == 1
+# if MESGERR == 1 || defined(MED_MESGERR_FOR_TOOLS)
 
 
 /* --- Pour tracer sur la stderr l'execution d"une instruction.                         --- */
@@ -271,19 +272,6 @@
 					fflush(stderr) ;\
 				}
 
-# ifdef WITH_EXCEPTIONS
-#   ifdef __cplusplus
-#    define EXIT_IF(expression,message,arg) {\
-           if (expression != 0)						\
-	     throw MEDerreur(__FILE__,__LINE__,message,arg); }
-#   else
-#     error Impossible d'activer l'option WITH_EXCEPTIONS avec un compilateur C
-#   endif
-# else
-# define EXIT_IF(expression,message,arg) { exit_if(__FILE__,__LINE__,expression,message,arg); }
-# endif
-
-
 
 # else		/* # if MESGERR */
 
@@ -310,9 +298,20 @@
 # define MESSAGE(chaine)
 # define DEBUT(nom)
 # define FIN(nom)
-# define EXIT_IF(expression,message,arg)
 
 # endif		/* # if MESGERR */
+
+# ifdef WITH_EXCEPTIONS
+#   ifdef __cplusplus
+#    define EXIT_IF(expression,message,arg) {\
+           if (expression != 0)						\
+	     throw MEDerreur(__FILE__,__LINE__,message,arg); }
+#   else
+#     error Impossible d'activer l'option WITH_EXCEPTIONS avec un compilateur C
+#   endif
+# else
+# define EXIT_IF(expression,message,arg) { exit_if(__FILE__,__LINE__,expression,message,arg); }
+# endif
 
 
 # endif		/* # ifndef __UTILITES_H__ */

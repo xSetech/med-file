@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -22,11 +22,17 @@ AC_DEFUN([MED_CHECK_TYPEOF_MEDINT], [
 
 AC_ARG_WITH([med_int],
             AC_HELP_STRING([--with-med_int=<C type>],
-	                   [Use <C type> for med_int]),
+	                   [Use <C type int or long> for med_int]),
 	    [],
 	    [withval=no])
 
-if test "x$withval" = "xno"
+test x"$withval" = xno && test x"$enable_fortran" = xno && withval=int
+
+dnl Si aucune directive n'est donnée, test par compilation c/f quel
+dnl type d'entier il faut utiliser pour med_int en utilisant les flags fortran
+dnl Pour la cross-compilation, il ne faut lancer un test de compilation  
+dnl  -> l'utilisateur spécifie le type à utiliser : int ou long
+if test x"$withval" = xno
 then
 
   ## Guess the fortran int size
@@ -46,6 +52,13 @@ then
   fi
 
 else
+  if test "x$withval" = "xlong" ; then
+    AC_DEFINE(HAVE_F77INT64,[],
+                       [The size of a Fortran integer, as computed by sizeof.])
+    AC_MSG_WARN([Be careful that --with-med_int=long implies some FFLAGS && FCFLAGS settings for using integer*8 fortran integers.])
+  elif test ! "x$withval" = "xint" ; then
+     AC_MSG_ERROR([--with-med_int must be equal to int or long !])
+  fi
   LONG_OR_INT="$withval" 
   AC_MSG_NOTICE([Using type $withval for med_int])
 fi

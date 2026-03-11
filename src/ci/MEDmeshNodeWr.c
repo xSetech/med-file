@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -30,7 +30,7 @@
   \param numit \numit
   \param dt \dt
   \param switchmode \switchmode
-  \param nbofentity \nbofentity
+  \param nentity \nentity
   \param coordinate \coordinate
   \param withnodename \withnodename
   \param nodename \nodename
@@ -48,7 +48,7 @@ med_err MEDmeshNodeWr(const med_idt                  fid,
 		      const med_int                  numit,
 		      const med_float                dt,
 		      const med_switch_mode          switchmode,
-		      const med_int                  nbofentity,
+		      const med_int                  nentity,
 		      const med_float       * const  coordinate,
 		      const med_bool                 withnodename,
 		      const char            * const  nodename,
@@ -67,7 +67,7 @@ med_err MEDmeshNodeWr(const med_idt                  fid,
 				       numit,
 				       dt,
 				       switchmode,
-				       nbofentity,
+				       nentity,
 				       coordinate) ) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshNodeCoordinateWr");
     goto ERROR;
@@ -80,7 +80,7 @@ med_err MEDmeshNodeWr(const med_idt                  fid,
 				      numit,
 				      _entitype,
 				      _geotype,
-				      nbofentity,
+				      nentity,
 				      nodename) ) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshEntityNameWr");
       goto ERROR;
@@ -93,7 +93,7 @@ med_err MEDmeshNodeWr(const med_idt                  fid,
 					numit,
 					_entitype,
 					_geotype,
-					nbofentity,
+					nentity,
 					nodenumber) ) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshEntityNumberWr");
       goto ERROR;
@@ -106,7 +106,7 @@ med_err MEDmeshNodeWr(const med_idt                  fid,
 					      numit,
 					      _entitype,
 					      _geotype,
-					      nbofentity,
+					      nentity,
 					      famnumber) ) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshEntityFamilyNumberWr");
       goto ERROR;

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -44,9 +44,9 @@ private:
 
 
 extern "C" MedFuncType 
-getVersionedApi(const char * const keycharpart,
+getVersionedApi3(const char * const keycharpart,
 		const char * const keynumpart);
 
-extern "C" void MEDC_EXPORT f77ApiIsSet(void * obj);
+extern "C" void MEDC_EXPORT f77Api3IsSet(void * obj);
 
 #endif

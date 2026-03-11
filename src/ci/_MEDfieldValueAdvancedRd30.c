@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,13 +24,12 @@
 #include <stdlib.h>
 
 void _MEDfieldValueAdvancedRd30(int dummy,...) {
-  va_list params;
 
   med_err               _ret=-1;
   med_idt               _gid=0,_locgid=0, _datagroup1=0, _datagroup2=0, _datagroup3=0;
-  med_int               _nbofconstituentpervalue=0,_nbofvaluesperentityfromloc=0;
-  med_int               _nbofvaluesperentity=0,_profilearraysize=0;
-  med_int               _nbofsectiongeotype=0,_nbofsectioncell=1;
+  med_int               _nconstituentpervalue=0,_nvaluesperentityfromloc=0;
+  med_int               _nvaluesperentity=0,_profilearraysize=0;
+  med_int               _nsectioncell=1;
   med_bool              _filterparameterexist=MED_FALSE;
   med_field_type        _fieldtype=0;
   med_int               _intfieldtype=0;
@@ -43,7 +42,6 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
   char _meshname          [MED_NAME_SIZE+1]="";
   char _locgidname        [MED_TAILLE_GAUSS+MED_NAME_SIZE+1]="";
   char _sectionmeshname      [MED_NAME_SIZE+1]="";
-  char _sectiongeotypename   [MED_NAME_SIZE+1]="";
   char _localizationname  [MED_NAME_SIZE+1]=""; /*TODO DEFAULT? */
   char _geotypename[MED_TAILLE_NOM_ENTITE+1]="", pfltmp[MED_NAME_SIZE+1]="";
   med_filter *               _filter           = NULL;
@@ -51,31 +49,48 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
   med_filter                 _paramfilter      = MED_FILTER_INIT;
   med_bool                   _chgt=MED_FALSE,_trsf=MED_FALSE;
 
+
+  MED_VARGS_DECL(const, med_idt               , , fid              );
+  MED_VARGS_DECL(const, char * , const          , fieldname        );
+  MED_VARGS_DECL(const, med_int               , , numdt            );
+  MED_VARGS_DECL(const, med_int               , , numit            );
+  MED_VARGS_DECL(const, med_entity_type       , , entitytype       );
+  MED_VARGS_DECL(const, med_geometry_type     , , geotype          );
+  MED_VARGS_DECL(const, char * , const          , meshname         );
+  MED_VARGS_DECL(const, med_storage_mode      , , storagemode      );
+  MED_VARGS_DECL(const, char * , const          , profilename      );
+  MED_VARGS_DECL(const, med_switch_mode       , , switchmode       );
+  MED_VARGS_DECL(const, med_int               , , componentselect  );
+  MED_VARGS_DECL(const, med_filter* , const     , filter           );
+  MED_VARGS_DECL(,unsigned char*, const         , value            );
+  MED_VARGS_DECL(, med_err *                   ,, fret             );
+
+  va_list params;
   va_start(params,dummy);
 
-  const med_idt               fid              = va_arg(params, const  med_idt);
-  const char * const          fieldname        = va_arg(params, const  char * const );
-  const med_int               numdt            = va_arg(params, const  med_int);
-  const med_int               numit            = va_arg(params, const  med_int);
-  const med_entity_type       entitytype       = va_arg(params, const  med_entity_type);
-  const med_geometry_type     geotype          = va_arg(params, const  med_geometry_type);
-  const char * const          meshname         = va_arg(params, const  char * const );
-  const med_storage_mode      storagemode      = va_arg(params, const  med_storage_mode);
-  const char * const          profilename      = va_arg(params, const  char * const );
-  const med_switch_mode       switchmode       = va_arg(params, const  med_switch_mode);
-  const med_int               componentselect  = va_arg(params, const  med_int);
-  const med_filter* const     filter           = va_arg(params, const  med_filter* const );
-  unsigned char* const        value            = va_arg(params,        unsigned char * const );
-  med_err *                   fret             = va_arg(params, med_err *);
+  MED_VARGS_DEF(const, med_idt               , , fid              );
+  MED_VARGS_DEF(const, char * , const          , fieldname        );
+  MED_VARGS_DEF(const, med_int               , , numdt            );
+  MED_VARGS_DEF(const, med_int               , , numit            );
+  MED_VARGS_DEF(const, med_entity_type       , , entitytype       );
+  MED_VARGS_DEF(const, med_geometry_type     , , geotype          );
+  MED_VARGS_DEF(const, char * , const          , meshname         );
+  MED_VARGS_DEF(const, med_storage_mode      , , storagemode      );
+  MED_VARGS_DEF(const, char * , const          , profilename      );
+  MED_VARGS_DEF(const, med_switch_mode       , , switchmode       );
+  MED_VARGS_DEF(const, med_int               , , componentselect  );
+  MED_VARGS_DEF(const, med_filter* , const     , filter           );
+  MED_VARGS_DEF(,unsigned char*, const         , value            );
+  MED_VARGS_DEF(, med_err *                   ,, fret             );
 
   if (filter) {
     _filter=(med_filter*)(filter); _filterparameterexist=MED_TRUE;
   }
   else {
     _filter=&_tmpfilter;
-/*   (*_filter).nbofentity              = nbofentity; */
-/*   (*_filter).nbofvaluesperentity     = nbofvaluesperentity; */
-/*   (*_filter).nbofconstituentpervalue = nbofconstituentpervalue; */
+/*   (*_filter).nentity              = nentity; */
+/*   (*_filter).nvaluesperentity     = nvaluesperentity; */
+/*   (*_filter).nconstituentpervalue = nconstituentpervalue; */
     (*_filter).constituentselect       = componentselect;
     (*_filter).switchmode              = switchmode;
     (*_filter).storagemode             = storagemode;
@@ -114,19 +129,19 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
 
   /* Lecture de l'attribut MED_NOM_NCO */
   /* Coh�rence de l'attribut MED_NOM_NCO avec le filtre*/
-  if (_MEDattrEntierLire(_gid,MED_NOM_NCO,&_nbofconstituentpervalue) < 0) {
+  if (_MEDattrEntierLire(_gid,MED_NOM_NCO,&_nconstituentpervalue) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);SSCRUTE(MED_NOM_NCO);goto ERROR;
   }
 
   if (_filterparameterexist) {
-    if ((*_filter).nbofconstituentpervalue != _nbofconstituentpervalue ) {
+    if ((*_filter).nconstituentpervalue != _nconstituentpervalue ) {
       MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_ATTRIBUTE,MED_ERR_VALUE_MSG);
-      ISCRUTE((*_filter).nbofconstituentpervalue); ISCRUTE(_nbofconstituentpervalue );
+      ISCRUTE((*_filter).nconstituentpervalue); ISCRUTE(_nconstituentpervalue );
       goto ERROR;
     }
   } else {
-    (*_filter).nbofconstituentpervalue = _nbofconstituentpervalue;
+    (*_filter).nconstituentpervalue = _nconstituentpervalue;
   }
 
   /* Lecture de l'attribut MED_NOM_TYP */
@@ -167,7 +182,7 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
 	ISCRUTE_int(geotype);goto ERROR;
       }
     } else {
-      if ( _MEDgetGeometryTypeName(_geotypename,geotype) < 0) {
+      if ( _MEDgetInternalGeometryTypeName(_geotypename,geotype) < 0) {
 	MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
 	ISCRUTE_int(geotype);SSCRUTE(fieldname);goto ERROR;
       }
@@ -218,12 +233,12 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
 	SSCRUTE(fieldname);SSCRUTE(_profilename);goto ERROR;
   }
 
-  /*MODEL : MED_NOM_NBR nbelem qui contenait nbofentity*nbofvalueperentity mais pas nbofconstituentpervalue  */
+  /*MODEL : MED_NOM_NBR nbelem qui contenait nentity*nvalueperentity mais pas nconstituentpervalue  */
   /*Lit le nombre d'entit�s */
-  if ( _MEDattrEntierLire(_datagroup3,MED_NOM_NBR,&((*_filter).nbofentity)) < 0) {
+  if ( _MEDattrEntierLire(_datagroup3,MED_NOM_NBR,&((*_filter).nentity)) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);SSCRUTE(_datagroupname1);SSCRUTE(_datagroupname2);SSCRUTE(_profilename);
-    SSCRUTE(MED_NOM_NBR);ISCRUTE((*_filter).nbofentity);goto ERROR;
+    SSCRUTE(MED_NOM_NBR);ISCRUTE((*_filter).nentity);goto ERROR;
   }
 
   /* Lecture du nom de la localization  */
@@ -236,10 +251,10 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
 
   /* Lecture du nombre de points d'int�gration */
   /* Ecriture de l'attribut portant le nombre de points de gauss  */
-  if ( _MEDattrEntierLire(_datagroup3,MED_NOM_NGA,&_nbofvaluesperentity) < 0) {
+  if ( _MEDattrEntierLire(_datagroup3,MED_NOM_NGA,&_nvaluesperentity) < 0) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);SSCRUTE(_datagroupname1);SSCRUTE(_datagroupname2);SSCRUTE(_profilename);
-    SSCRUTE(MED_NOM_NGA);ISCRUTE(_nbofvaluesperentity);goto ERROR;
+    SSCRUTE(MED_NOM_NGA);ISCRUTE(_nvaluesperentity);goto ERROR;
   }
 
 
@@ -248,11 +263,11 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
       MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_PARAMETER,_localizationname);
       SSCRUTE(MED_NO_LOCALIZATION);ISCRUTE_int(entitytype);goto ERROR;
     }
-    _nbofvaluesperentityfromloc = geotype % 100;
+    _nvaluesperentityfromloc = geotype % 100;
   } else if (! strcmp(_localizationname,MED_GAUSS_ELNO)) {
     /* Les points de Gauss sont d�finis sur les noeuds de l'element (mot cle) */
     /* le nombre de points de Gauss est egal au nombre de noeuds de l'element */
-    _nbofvaluesperentityfromloc = geotype % 100;
+    _nvaluesperentityfromloc = geotype % 100;
   } else  if ( strlen( _localizationname) ) {
     strcpy(_locgidname,MED_GAUSS);
     strcat(_locgidname,_localizationname);
@@ -262,9 +277,9 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
       goto ERROR;
     }
 
-    if (_MEDattrEntierLire(_locgid,MED_NOM_NBR,&_nbofvaluesperentityfromloc) < 0) {
+    if (_MEDattrEntierLire(_locgid,MED_NOM_NBR,&_nvaluesperentityfromloc) < 0) {
       MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG);
-      SSCRUTE(_localizationname);SSCRUTE(MED_NOM_NBR);ISCRUTE(_nbofvaluesperentity);goto ERROR;
+      SSCRUTE(_localizationname);SSCRUTE(MED_NOM_NBR);ISCRUTE(_nvaluesperentity);goto ERROR;
     }
 
 
@@ -281,35 +296,15 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
 
       if (strlen(_sectionmeshname) ) {
 
-	if ( (_nbofsectiongeotype = MEDmeshnEntity(fid,_sectionmeshname,MED_NO_DT,MED_NO_IT,
-					    MED_CELL,MED_ALL_GEOTYPE,MED_CONNECTIVITY,MED_NODAL,
-					    &_chgt,&_trsf) )  < 0) {
-	  MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-	  ISCRUTE(_nbofsectiongeotype);goto ERROR;
-	}
-
-	if ( (_nbofsectiongeotype != 1 ) ) {
-	  MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_RANGE,""); ISCRUTE(_nbofsectiongeotype); goto ERROR;
-	}
-
-
-	if ( MEDmeshEntityInfo( fid,_sectionmeshname,MED_NO_DT,MED_NO_IT,
-				MED_CELL, 1, _sectiongeotypename,
-				&_sectiongeotype ) < 0 ) {
-	  MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshEntityInfo");
-	  SSCRUTE(_sectiongeotypename);ISCRUTE_int(_sectiongeotype);goto ERROR;
-	}
-
-	if ( (_nbofsectioncell = MEDmeshnEntity(fid,_sectionmeshname,MED_NO_DT,MED_NO_IT,
-					       MED_CELL,_sectiongeotype,MED_CONNECTIVITY,MED_NODAL,
-					       &_chgt,&_trsf) )  < 0) {
-	  MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"MEDmeshnEntity");
-	  ISCRUTE(_nbofsectioncell);goto ERROR;
+	if ( _MEDgetSupportMeshNbOfEntities(fid,_sectionmeshname,NULL,NULL,NULL,
+					    &_nsectioncell) < 0) {
+	  MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDgetSupportMeshNbOfEntities");
+	  SSCRUTE(_sectionmeshname);ISCRUTE(_nsectioncell);goto ERROR;
 	}
       }
     }
 
-    _nbofvaluesperentityfromloc*=_nbofsectioncell;
+    _nvaluesperentityfromloc*=_nsectioncell;
 
 
     if (_MEDattrEntierLire(_locgid,MED_NOM_GEO,&_intlocgeotype) < 0) {
@@ -323,16 +318,16 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
       SSCRUTE(_localizationname);SSCRUTE(MED_NOM_GEO);ISCRUTE_int(_locgeotype);ISCRUTE_int(geotype);goto ERROR;
     }
   } else {
-    _nbofvaluesperentityfromloc = 1;
+    _nvaluesperentityfromloc = 1;
   }
 
-  if ( _nbofvaluesperentityfromloc != _nbofvaluesperentity ) {
+  if ( _nvaluesperentityfromloc != _nvaluesperentity ) {
     MED_ERR_(_ret,MED_ERR_NOTEQUAL,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG);
-    SSCRUTE(_localizationname);SSCRUTE(MED_NOM_GEO);ISCRUTE(_nbofvaluesperentityfromloc);
-    ISCRUTE(_nbofvaluesperentity);goto ERROR;
+    SSCRUTE(_localizationname);SSCRUTE(MED_NOM_GEO);ISCRUTE(_nvaluesperentityfromloc);
+    ISCRUTE(_nvaluesperentity);goto ERROR;
   }
 
-  if (!_filterparameterexist) (*_filter).nbofvaluesperentity=_nbofvaluesperentity;
+  if (!_filterparameterexist) (*_filter).nvaluesperentity=_nvaluesperentity;
 
 
   /*Ce n'est plus un param�tre de sortie*/
@@ -343,8 +338,8 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
 
   if (!_filterparameterexist) {
 
-    if ( MEDfilterEntityCr(fid, (*_filter).nbofentity,         (*_filter).nbofvaluesperentity,
-			   (*_filter).nbofconstituentpervalue, (*_filter).constituentselect,
+    if ( MEDfilterEntityCr(fid, (*_filter).nentity,         (*_filter).nvaluesperentity,
+			   (*_filter).nconstituentpervalue, (*_filter).constituentselect,
 			   (*_filter).switchmode,              (*_filter).storagemode, 
 			   (*_filter).profilename, MED_UNDEF_SIZE, NULL, &_paramfilter) < 0 ) {
       MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);
@@ -356,9 +351,9 @@ void _MEDfieldValueAdvancedRd30(int dummy,...) {
   }
 
 #ifdef _DEBUG_
-    ISCRUTE((*_filter).nbofentity              );
-    ISCRUTE((*_filter).nbofvaluesperentity     );
-    ISCRUTE((*_filter).nbofconstituentpervalue );
+    ISCRUTE((*_filter).nentity              );
+    ISCRUTE((*_filter).nvaluesperentity     );
+    ISCRUTE((*_filter).nconstituentpervalue );
     ISCRUTE((*_filter).constituentselect       );
     ISCRUTE_int((*_filter).switchmode              );
     ISCRUTE((*_filter).filterarraysize         );

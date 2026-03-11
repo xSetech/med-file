@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,7 @@
   \param interpname    \interpname
   \param geotype       \geotype
   \param cellnode      \cellnode
-  \param nbofvariable  \nbofvariable
+  \param nvariable  \nvariable
   \param maxdegree     \maxdegree
   \param nmaxcoef      \nmaxcoef
 
@@ -44,7 +44,7 @@ MEDinterpCr(const med_idt                 fid,
 	    const char*             const interpname,
 	    const med_geometry_type       geotype,
 	    const med_bool                cellnode,
-	    const med_int                 nbofvariable,
+	    const med_int                 nvariable,
 	    const med_int                 maxdegree,
 	    const med_int                 nmaxcoef
 	    )
@@ -106,18 +106,18 @@ MEDinterpCr(const med_idt                 fid,
   /*
    * Creation/Ecriture de l'attribut MED_NOM_NBB
    */
-/*   if ( _MEDattributeIntWr(_interpid,MED_NOM_NBB,&nbofbasisfunc) < 0 ) { */
+/*   if ( _MEDattributeIntWr(_interpid,MED_NOM_NBB,&nbasisfunc) < 0 ) { */
 /*     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,_path); */
-/*     SSCRUTE(MED_NOM_NBB);ISCRUTE(nbofbasisfunc); */
+/*     SSCRUTE(MED_NOM_NBB);ISCRUTE(nbasisfunc); */
 /*     goto ERROR; */
 /*   } */
 
   /*
    * Creation/Ecriture de l'attribut MED_NOM_NBV
    */
-  if ( _MEDattributeIntWr(_interpid,MED_NOM_NBV,&nbofvariable) < 0 ) {
+  if ( _MEDattributeIntWr(_interpid,MED_NOM_NBV,&nvariable) < 0 ) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,_path);
-    SSCRUTE(MED_NOM_NBV);ISCRUTE(nbofvariable);
+    SSCRUTE(MED_NOM_NBV);ISCRUTE(nvariable);
     goto ERROR;
   }
 

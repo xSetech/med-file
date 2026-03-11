@@ -4,12 +4,13 @@
    \param fid \fid
    \param fname \fieldname
    \param ftype \fieldtype
-   \param ncomp \nbofcomponent
+   \param ncomp \ncomponent
    \param cname \componentname
    \param cunit \componentunit
    \param dtunit \dtunit
    \param mname \meshname
    \param cret \error
+   \see MEDfieldCr
    \details \MEDfieldCrDetails
 */
 
@@ -26,9 +27,10 @@
    \param gtype \geotype
    \param swm \switchmode
    \param cs \componentselect
-   \param n \nbofentity
+   \param n \nentity
    \param val \value 
    \param cret \error
+   \see MEDfieldValueWr
    \details \MEDfieldValueWrDetails
 */
 
@@ -47,9 +49,10 @@
    \param lname \localizationname
    \param swm \switchmode
    \param cs \componentselect
-   \param n \nbofentity
+   \param n \nentity
    \param val \value 
    \param cret \error
+   \see MEDfieldValueWithProfileWr
    \details \MEDfieldValueWithProfileWrDetails
 */
 
@@ -67,6 +70,7 @@
    \param flt \filter
    \param val \value 
    \param cret \error
+   \see MEDfieldValueAdvancedWr
    \details \MEDfieldValueAdvancedWrDetails
 */
 
@@ -82,9 +86,10 @@
    \param gtype \geotype
    \param swm \switchmode
    \param cs \componentselect
-   \param n \nbofentity
+   \param n \nentity
    \param val \value 
    \param cret \error
+   \see MEDfieldValueWr
    \details \MEDfieldValueWrDetails
 */
 
@@ -104,9 +109,10 @@
    \param lname \localizationname
    \param swm \switchmode
    \param cs \componentselect
-   \param n \nbofentity
+   \param n \nentity
    \param val \value 
    \param cret \error
+   \see MEDfieldValueWithProfileWr
    \details \MEDfieldValueWithProfileWrDetails
 */
 
@@ -126,6 +132,7 @@
    \param flt \filter
    \param val \value 
    \param cret \error
+   \see MEDfieldValueAdvancedWr
    \details \MEDfieldValueAdvancedWrDetails
 */
 
@@ -136,6 +143,7 @@
    \param fid \fid
    \param n \nfield
    \param cret \error
+   \see MEDnField
    \details \MEDnFieldDetails
 */
 
@@ -148,6 +156,7 @@
    \param ind \ind
    \param n \ncomponent
    \param cret \error
+   \see MEDfieldnComponent
    \details \MEDfieldnComponentDetails
 */
 
@@ -158,6 +167,7 @@
    \param fname \fieldname
    \param n \ncomponent
    \param cret \error
+   \see MEDfieldnComponentByName
    \details \MEDfieldnComponentByNameDetails
 */
 
@@ -175,8 +185,9 @@
    \param cunit \componentunit
    \param cname \componentname
    \param dtunit \dtunit
-   \param nc \nbofcstp
+   \param nc \ncstp
    \param cret \error
+   \see MEDfieldInfo
    \details \MEDfieldInfoDetails
 */
 
@@ -191,8 +202,9 @@
    \param cunit \componentunit
    \param cname \componentname
    \param dtunit \dtunit
-   \param nc \nbofcstp
+   \param nc \ncstp
    \param cret \error
+   \see MEDfieldInfoByName
    \details \MEDfieldInfoByNameDetails
 */
 
@@ -207,6 +219,7 @@
    \param numit \numit
    \param dt \dt
    \param cret \error
+   \see MEDfieldComputingStepInfo
    \details \MEDfieldComputingStepInfoDetails
 */
 
@@ -222,6 +235,7 @@
    \param mnumdt \meshnumdt
    \param mnumit \meshnumit
    \param cret \error
+   \see MEDfieldComputingStepMeshInfo
    \details \MEDfieldComputingStepMeshInfoDetails
 */
 
@@ -235,6 +249,7 @@
    \param mnumdt \meshnumdt
    \param mnumit \meshnumit
    \param cret \error
+   \see MEDfieldComputingStepMeshWr
    \details \MEDfieldComputingStepMeshWrDetails
 */
 
@@ -252,6 +267,7 @@
    \param dlname \defaultlocalizationname 
    \param n \nprofile
    \param cret \error
+   \see MEDfieldnProfile
    \details \MEDfieldnProfileDetails
    \see mfdnvp
 */
@@ -268,6 +284,7 @@
    \param gtype \geotype
    \param n \nvalue
    \param cret \error
+   \see MEDfieldnValue
    \details \MEDfieldnValueDetails
 */
 
@@ -286,9 +303,10 @@
    \param pname \profilename
    \param psize \profilesize
    \param lname \localizationname
-   \param nip \nbofintegrationpoint
+   \param nip \nintegrationpoint
    \param n \nvalue
    \param cret \error
+   \see MEDfieldnValueWithProfile
    \details \MEDfieldnValueWithProfileDetails
 */
 
@@ -305,9 +323,10 @@
    \param stm \storagemode
    \param psize \profilesize
    \param lname \localizationname
-   \param nip \nbofintegrationpoint
+   \param nip \nintegrationpoint
    \param n \nvalue
    \param cret \error
+   \see MEDfieldnValueWithProfileByName
    \details \MEDfieldnValueWithProfileByNameDetails
 */
 
@@ -326,6 +345,7 @@
    \param cs \componentselect
    \param val \value 
    \param cret \error
+   \see MEDfieldValueRd
    \details \MEDfieldValueRdDetails
 */
 
@@ -344,6 +364,7 @@
    \param cs \componentselect
    \param val \value 
    \param cret \error
+   \see MEDfieldValueWithProfileRd
    \details \MEDfieldValueWithProfileRdDetails
 */
 
@@ -359,6 +380,7 @@
    \param flt \filter
    \param val \value 
    \param cret \error
+   \see MEDfieldValueAdvancedRd
    \details \MEDfieldValueAdvancedRdDetails
 */
 
@@ -377,6 +399,7 @@
    \param cs \componentselect
    \param val \value 
    \param cret \error
+   \see MEDfieldValueRd
    \details \MEDfieldValueRdDetails
 */
 
@@ -396,6 +419,7 @@
    \param cs \componentselect
    \param val \value 
    \param cret \error
+   \see MEDfieldValueWithProfileRd
    \details \MEDfieldValueWithProfileRdDetails
 */
 
@@ -411,6 +435,7 @@
    \param flt \filter
    \param val \value 
    \param cret \error
+   \see MEDfieldValueAdvancedRd
    \details \MEDfieldValueAdvancedRdDetails
 */
 
@@ -422,6 +447,7 @@
    \param fname    \fieldname
    \param iname    \interpname
    \param cret     \error
+   \see MEDfieldInterpWr
    \details \MEDfieldInterpWrDetails
 */
 
@@ -432,6 +458,7 @@
    \param fname     \fieldname
    \param n        \ninterp
    \param cret     \error
+   \see MEDfieldnInterp
    \details \MEDfieldnInterpDetails
 */
 
@@ -444,6 +471,7 @@
    \param it      \interpit
    \param iname   \interpname
    \param cret    \error
+   \see MEDfieldInterpInfo
    \details \MEDfieldInterpInfoDetails
 */
 
@@ -463,6 +491,7 @@
   \param mnumdt \meshnumdt
   \param mnumit \meshnumit
   \param cret    \error
+  \see MEDfieldComputingStepInfo
   \details \MEDfieldComputingStepInfoDetails
  */
 
@@ -481,6 +510,7 @@
   \param dlname \defaultlocalizationname
   \param n \nprofile
   \param cret    \error
+  \see MEDfieldnProfile
   \details \MEDfieldnProfileDetails
 */
 
@@ -499,9 +529,10 @@
   \param pname \profilename
   \param psize \profilesize
   \param lname \localizationname
-  \param nip \nbofintegrationpoint
+  \param nip \nintegrationpoint
   \param n \nvalue
   \param cret    \error
+  \see MEDfieldnValueWithProfile
   \details \MEDfieldnValueWithProfileDetails
   \par Remarques
 */
@@ -522,6 +553,7 @@
   \param cs \componentselect
   \param val \value
   \param cret    \error
+  \see MEDfieldValueWithProfileRd
   \details \MEDfieldValueWithProfileRdDetails
 */
 
@@ -542,5 +574,6 @@
   \param cs \componentselect
   \param val \value
   \param cret    \error
+  \see MEDfieldValueWithProfileRd
   \details \MEDfieldValueWithProfileRdDetails
 */

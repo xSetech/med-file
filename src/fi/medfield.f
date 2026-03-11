@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -19,6 +19,7 @@ c
 c
       subroutine mfdcre(fid,fname,ftype,ncomp,cname,cunit,
      &                  dtunit,mname,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdcre
 c
       implicit none
       save
@@ -37,6 +38,7 @@ c
 c
       subroutine mfdrvw(fid,fname,numdt,numit,dt,
      &                  etype,gtype,swm,cs,n,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdrvw
 c
       implicit none
       save
@@ -56,6 +58,7 @@ c
 c
       subroutine mfdivw(fid,fname,numdt,numit,dt,
      &                  etype,gtype,swm,cs,n,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdivw
 c
       implicit none
       save
@@ -78,6 +81,7 @@ c
      &                  etype,gtype,
      &                  stm,pname,lname,
      &                  swm,cs,n,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdrpw
 c
       implicit none
       save
@@ -100,6 +104,7 @@ c
      &                  etype,gtype,
      &                  stm,pname,lname,
      &                  swm,cs,n,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdipw
 c
       implicit none
       save
@@ -122,6 +127,7 @@ c
       subroutine mfdraw(fid,fname,numdt,numit,dt,
      &                  etype,gtype,lname,flt,
      &                  val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdraw
 c
       implicit none
       save
@@ -143,6 +149,7 @@ c
       subroutine mfdiaw(fid,fname,numdt,numit,dt,
      &                  etype,gtype,lname,flt,
      &                  val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdiaw
 c
       implicit none
       save
@@ -163,6 +170,7 @@ c
 c
 c
       subroutine mfdnfd(fid,n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdnfd
 c
       implicit none
       save
@@ -183,6 +191,7 @@ c
 c
 c
       subroutine mfdnfc(fid,ind,n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdnfc
 c
       implicit none
       save
@@ -203,6 +212,7 @@ c
 c
 c
       subroutine mfdncn(fid,fname,n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdncn
 c
       implicit none
       save
@@ -225,6 +235,7 @@ c
 c
       subroutine mfdfdi(fid, it, fname, mname, lmesh, type, 
      &                  cname, cunit, dtunit, nc, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdfdi
 c
       implicit none
       save
@@ -236,6 +247,7 @@ c
 c
       cret = mfdffdi(fid, it, fname, mname, lmesh, type,
      &               cname, cunit, dtunit, nc)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdffdi
 c     
       return
       end
@@ -244,6 +256,7 @@ c
 c
       subroutine mfdfin(fid, fname, mname, lmesh, type, 
      &                  cname, cunit, dtunit, nc, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdfin
 c
       implicit none
       save
@@ -262,6 +275,7 @@ c
 c
 c
       subroutine mfdcsi(fid, fname, it, numdt, numit, dt, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdcsi
 c
       implicit none
       save
@@ -281,6 +295,7 @@ c
 c
       subroutine mfdcmi(fid, fname, it, numdt, numit, dt, 
      &     mnumdt, mnumit, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdcmi
 c
       implicit none
       save
@@ -301,6 +316,7 @@ c
 c
       subroutine mfdcmw(fid, fname, numdt, numit,
      &     mnumdt, mnumit, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdcmw
 c
       implicit none
       save
@@ -320,6 +336,7 @@ c
 c
       subroutine mfdnpf(fid,fname,numdt,numit,etype,gtype,
      &                  dpname, dlname, n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdnpf
 c
       implicit none
       save
@@ -344,6 +361,7 @@ c
 c
 c
       subroutine mfdnva(fid,fname,numdt,numit,etype,gtype,n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdnva
 c
       implicit none
       save
@@ -368,6 +386,7 @@ c
       subroutine mfdnvp(fid,fname,numdt,numit,etype,gtype,
      &                  pit,stm,pname,psize,lname,nip,
      &                  n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdnvp
 c
       implicit none
       save
@@ -394,6 +413,7 @@ c
       subroutine mfdnpn(fid,fname,numdt,numit,etype,gtype,
      &                  pname,stm,psize,lname,nip,
      &                  n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdnpn
 c
       implicit none
       save
@@ -419,6 +439,7 @@ c
 c
       subroutine mfdrvr(fid,fname,numdt,numit,
      &                  etype,gtype,swm,cs,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdrvr
 c
       implicit none
       save
@@ -438,6 +459,7 @@ c
 c
       subroutine mfdivr(fid,fname,numdt,numit,
      &                  etype,gtype,swm,cs,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdivr
 c
       implicit none
       save
@@ -459,6 +481,7 @@ c
      &                  etype,gtype,
      &                  stm,pname,
      &                  swm,cs,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdrpr
 c
       implicit none
       save
@@ -480,6 +503,7 @@ c
      &                  etype,gtype,
      &                  stm,pname,
      &                  swm,cs,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdipr
 c
       implicit none
       save
@@ -500,6 +524,7 @@ c
       subroutine mfdrar(fid,fname,numdt,numit,
      &                  etype,gtype,flt,
      &                  val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdrar
 c
       implicit none
       save
@@ -521,6 +546,7 @@ c
       subroutine mfdiar(fid,fname,numdt,numit,
      &                  etype,gtype,flt,
      &                  val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdiar
 c
       implicit none
       save
@@ -540,6 +566,7 @@ c
 c
 c    
       subroutine mfdinw(fid,fname,iname,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdinw
 c
       implicit none
       save
@@ -555,6 +582,7 @@ c
 c
 c
       subroutine mfdnin(fid,fname,n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdnin
 c
       implicit none
       save
@@ -576,6 +604,7 @@ c
 c
 c
       subroutine mfdini(fid,fname,it,iname,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdini
 c
       implicit none
       save
@@ -593,6 +622,7 @@ c
       subroutine mfdoci(fid, fname, it, numdt, numit, dt, 
      &                  nmesh, mname, lmesh, 
      &                  mnumdt, mnumit, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdoci
 c
       implicit none
       save
@@ -616,6 +646,7 @@ c
 c
       subroutine mfdonp(fid,fname,numdt,numit,etype,gtype,
      &                  it,mname, dpname, dlname, n, cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdonp
 c
       implicit none
       save
@@ -642,6 +673,7 @@ c
       subroutine mfdonv(fid,fname,numdt,numit,etype,gtype,
      &                  mname,pit,stm,pname,psize,lname,
      &                  nip,n,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdonv 
 c
       implicit none
       save
@@ -672,6 +704,7 @@ c
      &                  mname,
      &                  stm,pname,
      &                  swm,cs,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdorr
 c
       implicit none
       save
@@ -695,6 +728,7 @@ c
      &                  mname,
      &                  stm,pname,
      &                  swm,cs,val,cret)
+c     DEC$ ATTRIBUTES DLLEXPORT :: mfdoir
 c
       implicit none
       save

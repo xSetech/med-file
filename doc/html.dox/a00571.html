@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MEDversionedApi3.hxx</title>
+<title>MED fichier: Référence du fichier MEDmeshInfo.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,101 +16,30 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_7abccaf6b5c2e0bef9ff951597fbc54a.html">include</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcfa33514a0b2dc319c6500a3d06641e.html">ci</a>
   </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier MEDversionedApi3.hxx</h1><code>#include &lt;string&gt;</code><br/>
-<code>#include &lt;map&gt;</code><br/>
-<code>#include &lt;cassert&gt;</code><br/>
-<code>#include &lt;cstdarg&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00196_source.html">med_misc.h</a>&gt;</code><br/>
+<h1>Référence du fichier MEDmeshInfo.c</h1><code>#include &quot;<a class="el" href="a00334_source.html">med_config.h</a>&quot;</code><br/>
+<code>#include &lt;<a class="el" href="a00321_source.html">med.h</a>&gt;</code><br/>
+<code>#include &quot;<a class="el" href="a00345_source.html">med_outils.h</a>&quot;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
 <div class="dynheader">
-Graphe des dépendances par inclusion de MEDversionedApi3.hxx:</div>
+Graphe des dépendances par inclusion de MEDmeshInfo.c:</div>
 <div class="dynsection">
-<div class="center"><img src="a01365.jpg" border="0" usemap="#MEDversionedApi3_8hxx_map" alt=""/></div>
-<map name="MEDversionedApi3_8hxx_map" id="MEDversionedApi3_8hxx">
-<area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="333,80,427,107" /><area shape="rect" href="a00174.html" title="med.h" alt="" coords="263,155,321,181" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="401,229,503,256" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="281,229,377,256" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="333,304,448,331" /></map>
+<div class="center"><img src="a01503.jpg" border="0" usemap="#MEDmeshInfo_8c_map" alt=""/></div>
+<map name="MEDmeshInfo_8c_map" id="MEDmeshInfo_8c">
+<area shape="rect" id="node3" href="a00334.html" title="med_config.h" alt="" coords="5,246,104,277"/><area shape="rect" id="node5" href="a00321.html" title="med.h" alt="" coords="568,246,627,277"/><area shape="rect" id="node13" href="a00345.html" title="med_outils.h" alt="" coords="385,86,481,117"/><area shape="rect" id="node9" href="a00347.html" title="med_proto.h" alt="" coords="551,326,644,357"/><area shape="rect" id="node11" href="a00364.html" title="medC_win_dll.h" alt="" coords="451,406,563,437"/><area shape="rect" id="node16" href="a00350.html" title="med_vargs.h" alt="" coords="155,166,251,197"/><area shape="rect" id="node21" href="a00343.html" title="med_misc.h" alt="" coords="387,166,480,197"/><area shape="rect" id="node29" href="a00339.html" title="med_hdfi.h" alt="" coords="555,166,640,197"/><area shape="rect" id="node32" href="a00349.html" title="med_utils.h" alt="" coords="275,166,363,197"/><area shape="rect" id="node26" href="a00337.html" title="med_exit_if.h" alt="" coords="352,246,451,277"/><area shape="rect" id="node37" href="a00335.html" title="med_err.h" alt="" coords="160,246,240,277"/></map>
 </div>
 
 <p><a href="a00571_source.html">Aller au code source de ce fichier.</a></p>
 <table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Structures de données</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00006.html">MED_VERSIONED_API3</a></td></tr>
-<tr><td colspan="2"><h2>Définition de type</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">typedef std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00571.html#a9002575d90f9f3ccf00b2791fcc190ce">keyType</a></td></tr>
 <tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00196.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00571.html#a667b91cc42eb2c93cf55c4dc42f099b6">getVersionedApi</a> (const char *const keycharpart, const char *const keynumpart)</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void MEDC_EXPORT&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00571.html#a8d93a205bfd08895115dd68cccd6f534">f77ApiIsSet</a> (void *obj)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00321_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01011_ga71e0d79fbb40abdc9c20bc5be01441ac.html#ga71e0d79fbb40abdc9c20bc5be01441ac">MEDmeshInfo</a> (const <a class="el" href="a00321_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const int meshit, char *const meshname, <a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const spacedim, <a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const meshdim, <a class="el" href="a00321_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1">med_mesh_type</a> *const meshtype, char *const description, char *const dtunit, <a class="el" href="a00321_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798">med_sorting_type</a> *const sortingtype, <a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const nstep, <a class="el" href="a00321_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204d">med_axis_type</a> *const axistype, char *const axisname, char *const axisunit)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à un maillage dans un fichier.  <a href="a01011_ga71e0d79fbb40abdc9c20bc5be01441ac.html#ga71e0d79fbb40abdc9c20bc5be01441ac"></a><br/></td></tr>
 </table>
-<hr/><h2>Documentation des définition de type</h2>
-<a class="anchor" id="a9002575d90f9f3ccf00b2791fcc190ce"></a><!-- doxytag: member="MEDversionedApi3.hxx::keyType" ref="a9002575d90f9f3ccf00b2791fcc190ce" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef std::string <a class="el" href="a00571.html#a9002575d90f9f3ccf00b2791fcc190ce">keyType</a></td>
-        </tr>
-      </table>
 </div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00571_source.html#l00027">27</a> du fichier <a class="el" href="a00571_source.html">MEDversionedApi3.hxx</a>.</p>
-
-</div>
-</div>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="a8d93a205bfd08895115dd68cccd6f534"></a><!-- doxytag: member="MEDversionedApi3.hxx::f77ApiIsSet" ref="a8d93a205bfd08895115dd68cccd6f534" args="(void *obj)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void MEDC_EXPORT f77ApiIsSet </td>
-          <td>(</td>
-          <td class="paramtype">void *&nbsp;</td>
-          <td class="paramname"> <em>obj</em></td>
-          <td>&nbsp;)&nbsp;</td>
-          <td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00569_source.html#l00165">165</a> du fichier <a class="el" href="a00569_source.html">MEDversionedApi.cxx</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="a667b91cc42eb2c93cf55c4dc42f099b6"></a><!-- doxytag: member="MEDversionedApi3.hxx::getVersionedApi" ref="a667b91cc42eb2c93cf55c4dc42f099b6" args="(const char *const keycharpart, const char *const keynumpart)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="a00196.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a> getVersionedApi </td>
-          <td>(</td>
-          <td class="paramtype">const char *const &nbsp;</td>
-          <td class="paramname"> <em>keycharpart</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *const &nbsp;</td>
-          <td class="paramname"> <em>keynumpart</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00569_source.html#l00160">160</a> du fichier <a class="el" href="a00569_source.html">MEDversionedApi.cxx</a>.</p>
-
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:59 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:42 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

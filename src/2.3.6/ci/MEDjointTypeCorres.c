@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -92,8 +92,10 @@ MEDjointTypeCorres(med_idt fid, char *maa, char *jn,int ind,
     }
   }
 
+
   if (ind_type_courrant!=ind_type_a_trouver) {
     MESSAGE("Can't find attended corresponding type for the given correspondence number.");
+    ISCRUTE_int(ind_type_courrant);ISCRUTE_int(ind_type_a_trouver);
     return -1;
   }
 

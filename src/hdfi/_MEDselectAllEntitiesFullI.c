@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,9 +25,9 @@
 /**\ingroup MEDfilter
    \MEDselectAllEntitiesBrief
    \param fid \fid
-   \param nbofentity \nbofentity \nbofentityMEDfilterCm
-   \param nbofvaluesperentity \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param nbofconstituentpervalue \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nentity \nentity \nentityMEDfilterCm
+   \param nvaluesperentity \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param nconstituentpervalue \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param constituentselect \constituentselect \constituentselectMEDfilterEx
    \retval \filter \filterMEDfilterCm
    \return \error
@@ -38,9 +38,9 @@
 */
 
 med_err _MEDselectAllEntitiesFullI(const med_idt          fid,
-			      const med_int          nbofentity,
-			      const med_int          nbofvaluesperentity,
-			      const med_int          nbofconstituentpervalue,
+			      const med_int          nentity,
+			      const med_int          nvaluesperentity,
+			      const med_int          nconstituentpervalue,
 			      const med_int          constituentselect,
 			      med_filter*    const   filter) {
 
@@ -53,7 +53,7 @@ med_err _MEDselectAllEntitiesFullI(const med_idt          fid,
   int        _dim=0, _firstdim=0, _dimutil=0, _lastdim=0, _index=0 ;
   med_size   _onedimallvaluesdiskoffset[1]={0};
 
-  if ( ! nbofentity) {
+  if ( ! nentity) {
     _memspace[0]  = H5Screate(H5S_NULL);
     _diskspace[0] = H5Screate(H5S_NULL);
     goto _CREATE_FILTER;
@@ -65,16 +65,16 @@ med_err _MEDselectAllEntitiesFullI(const med_idt          fid,
     _dimutil  = 1;
   } else {
     _firstdim = 0;
-    _lastdim  = nbofconstituentpervalue;
-    _dimutil  = nbofconstituentpervalue;
+    _lastdim  = nconstituentpervalue;
+    _dimutil  = nconstituentpervalue;
   }
 
-  _onedimallvaluesdiskoffset[0] = nbofentity*nbofvaluesperentity;
-  _memspacesize[0]  = *_onedimallvaluesdiskoffset*nbofconstituentpervalue;
+  _onedimallvaluesdiskoffset[0] = nentity*nvaluesperentity;
+  _memspacesize[0]  = *_onedimallvaluesdiskoffset*nconstituentpervalue;
   _diskspacesize[0] = *_memspacesize;
 
 
-  _stride[0] = nbofconstituentpervalue;
+  _stride[0] = nconstituentpervalue;
 
   for (_dim=_firstdim; _dim < _lastdim; _dim++) {
 
@@ -115,7 +115,7 @@ med_err _MEDselectAllEntitiesFullI(const med_idt          fid,
     if (_index > MED_MAX_FILTER_SPACES) {
       MED_ERR_(_ret,MED_ERR_RANGE,MED_ERR_PARAMETER,"");
       ISCRUTE_int(_index);
-      ISCRUTE(nbofconstituentpervalue);
+      ISCRUTE(nconstituentpervalue);
       ISCRUTE_int(MED_MAX_FILTER_SPACES);
       goto ERROR;
     } else
@@ -123,8 +123,8 @@ med_err _MEDselectAllEntitiesFullI(const med_idt          fid,
   }
 
  _CREATE_FILTER:
-  if ( _MEDsetFilter(_dimutil,_memspace, _diskspace, nbofentity,
-		     nbofvaluesperentity, nbofconstituentpervalue,
+  if ( _MEDsetFilter(_dimutil,_memspace, _diskspace, nentity,
+		     nvaluesperentity, nconstituentpervalue,
 		     constituentselect, MED_FULL_INTERLACE,
 		     MED_NO_FILTER_SIZE, MED_NO_PROFILE_SIZE,
 		     MED_UNDEF_PFLMODE, MED_NO_PROFILE, filter ) <0) {
@@ -133,9 +133,9 @@ med_err _MEDselectAllEntitiesFullI(const med_idt          fid,
   }
 
 
-/*   ISCRUTE((*filter).nbofentity              ); */
-/*   ISCRUTE((*filter).nbofvaluesperentity     ); */
-/*   ISCRUTE((*filter).nbofconstituentpervalue ); */
+/*   ISCRUTE((*filter).nentity              ); */
+/*   ISCRUTE((*filter).nvaluesperentity     ); */
+/*   ISCRUTE((*filter).nconstituentpervalue ); */
 /*   ISCRUTE((*filter).constituentselect       ); */
 /*   ISCRUTE((*filter).switchmode              ); */
 /*   ISCRUTE((*filter).filterarraysize         ); */

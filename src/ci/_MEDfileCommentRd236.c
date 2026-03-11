@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,16 +27,22 @@
 
 void _MEDfileCommentRd236(int dummy, ...) {
 
+  med_err _ret=-1;
+  med_int _len=0;
+  char *  _tmpdes;
+
+  MED_VARGS_DECL(const, med_idt , , fid     );
+  MED_VARGS_DECL(, char*, const   , comment );
+  MED_VARGS_DECL(, med_err *     ,, fret    );
+
   va_list params;
   va_start(params,dummy);
 
-  const med_idt fid     = va_arg(params,const med_idt);
-  char* const   comment = va_arg(params,char* const  );
-  med_err *     fret    = va_arg(params,med_err *);
+  MED_VARGS_DEF(const, med_idt , , fid     );
+  MED_VARGS_DEF(, char*, const   , comment );
+  MED_VARGS_DEF(, med_err *     ,, fret    );
 
-  med_err _ret=-1;
-  med_int _len=0;
-  char *  _tmpdes = comment;
+  _tmpdes = comment;
 
   if ( (_len = MEDlFichDes(fid)) < 0 ) {
     _ret=MED_ERR_DOESNTEXIST;

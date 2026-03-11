@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -26,9 +26,9 @@
 /**\ingroup MEDfilter
    \MEDfilterBrief
    \param fid \fid
-   \param nbofentity \nbofentity \nbofentityMEDfilterCm
-   \param nbofvaluesperentity \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param nbofconstituentpervalue \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nentity \nentity \nentityMEDfilterCm
+   \param nvaluesperentity \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param nconstituentpervalue \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param constituentselect \constituentselect \constituentselectMEDfilterEx
    \param storagemode \storagemode
    \param profilename \profilename
@@ -47,9 +47,9 @@ static  med_int  _identity        (const med_int * const filterarray, int i)  { 
 static  med_int  _withfilterarray (const med_int * const filterarray, int i)  { return (filterarray[i]-1); }
 
 med_err _MEDfilterEntityNoICompactCr(const med_idt          fid,
-				     const med_int          nbofentity,
-				     const med_int          nbofvaluesperentity,
-				     const med_int          nbofconstituentpervalue,
+				     const med_int          nentity,
+				     const med_int          nvaluesperentity,
+				     const med_int          nconstituentpervalue,
 				     const med_int          constituentselect,
 				     const med_storage_mode storagemode,
 				     const char * const     profilename,
@@ -75,8 +75,8 @@ med_err _MEDfilterEntityNoICompactCr(const med_idt          fid,
     _dimutil  = 1;
   } else {
     _firstdim = 0;
-    _lastdim  = nbofconstituentpervalue;
-    _dimutil  = nbofconstituentpervalue;
+    _lastdim  = nconstituentpervalue;
+    _dimutil  = nconstituentpervalue;
   }
 
   /* Conditionne les traitements à l'existence d'un profil */
@@ -85,7 +85,7 @@ med_err _MEDfilterEntityNoICompactCr(const med_idt          fid,
     _profilearraysize=profilearraysize;
 
   } else {
-    _profilearraysize = nbofentity;
+    _profilearraysize = nentity;
   }
 
   /* Conditionne les traitements à l'existence d'un filtre */
@@ -97,12 +97,12 @@ med_err _MEDfilterEntityNoICompactCr(const med_idt          fid,
     _filterarraysize = filterarraysize;
   }
 
-  _fltmemsize[0] = _filterarraysize*nbofvaluesperentity*_dimutil;
+  _fltmemsize[0] = _filterarraysize*nvaluesperentity*_dimutil;
   _fltmem        = (med_size *) malloc (sizeof(med_size)*_fltmemsize[0]);
 
-  _onedimallvaluesoffset = _profilearraysize*nbofvaluesperentity;
+  _onedimallvaluesoffset = _profilearraysize*nvaluesperentity;
 
-  _memspacesize[0] = _profilearraysize*nbofvaluesperentity*nbofconstituentpervalue;
+  _memspacesize[0] = _profilearraysize*nvaluesperentity*nconstituentpervalue;
 
   if ( (_memspace[0] = H5Screate_simple (1,_memspacesize, NULL)) <0) {
     MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_MEMSPACE,MED_ERR_SIZE_MSG);
@@ -112,8 +112,8 @@ med_err _MEDfilterEntityNoICompactCr(const med_idt          fid,
 
   for (_dim=_firstdim; _dim < _lastdim; ++_dim) {
     for (_i=0; _i < _filterarraysize; ++_i) {
-      for (_j=0; _j < nbofvaluesperentity; ++_j) {
-	_fltmem[_index] = _dim*_onedimallvaluesoffset + _filterarrayfunc(filterarray,_i)*nbofvaluesperentity+_j  ;
+      for (_j=0; _j < nvaluesperentity; ++_j) {
+	_fltmem[_index] = _dim*_onedimallvaluesoffset + _filterarrayfunc(filterarray,_i)*nvaluesperentity+_j  ;
 #ifdef _DEBUG_
 	printf("NoCmp :_fltmem[%d]=%llu \n",_index,_fltmem[_index]);
 #endif
@@ -136,8 +136,8 @@ med_err _MEDfilterEntityNoICompactCr(const med_idt          fid,
 
   free(_fltmem);_fltmem=NULL;
 
-  if (  _MEDsetFilter(1,_memspace, _diskspace, nbofentity,
-		      nbofvaluesperentity, nbofconstituentpervalue,
+  if (  _MEDsetFilter(1,_memspace, _diskspace, nentity,
+		      nvaluesperentity, nconstituentpervalue,
 		      constituentselect, MED_NO_INTERLACE,
 		      filterarraysize,profilearraysize,
 		      storagemode, profilename, filter ) <0) {

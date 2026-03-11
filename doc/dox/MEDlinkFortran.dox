@@ -5,6 +5,7 @@
    \param mname \meshname
    \param lname \link
    \param cret \error
+   \see MEDlinkWr
    \details \MEDlinkWrDetails
 */
 
@@ -15,6 +16,7 @@
    \param fid \fid
    \param n  \nlink
    \param cret \error
+   \see MEDnLink
    \details \MEDnLinkDetails
 */
 
@@ -27,6 +29,7 @@
    \param mname \meshname
    \param lsize \linksize
    \param cret \error
+   \see MEDlinkInfo
    \details \MEDlinkInfoDetails
 */
 
@@ -37,6 +40,7 @@
    \param mname \meshname
    \param lsize \linksize
    \param cret \error
+   \see MEDlinkInfoByName
    \details \MEDlinkInfoByNameDetails
 */
 
@@ -49,6 +53,7 @@
    \param mname \meshname
    \param lname \link
    \param cret \error
+   \see MEDlinkRd
    \details \MEDlinkRdDetails
 */
 

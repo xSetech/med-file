@@ -1,3 +1,4 @@
+
 ------------------
 TABLE DES MATIERES
 ------------------
@@ -36,8 +37,8 @@ d'un environnement adéquat puis appliquez les instructions suivantes.
 
 PCs LINUX 32/64
 BULL Novascale 4040 Linux 64 : 
-SUN-SOLARIS                    -> 3.0.1
-BLUEGENE                       -> 3.0.1
+SUN-SOLARIS                    -> 3.0.x
+BLUEGENE                       -> 3.0.x
 
 2.2	Logiciels necessaires a l'installation
 
@@ -187,16 +188,20 @@ F90=f90
 
 ./configure --prefix=/home02/salome/ERIC/med-3.0.0_64.bin --with-f90=ifort FFLAGS="-i8" FCFLAGS="-i8"
 
-- Sous BlueGene L
+- Sous BlueGene P (new)
 
-./configure CPPFLAGS="-I/bgl/BlueLight/ppcfloor/bglsys/include" CC=/bgl/BlueLight/ppcfloor/bglsys/bin/mpixlc CFLAGS="-g -qmaxmem=-1 -qarch=440d -qtune=440 -O3" F77=/bgl/BlueLight/ppcfloor/bglsys/bin/mpixlf77 FFLAGS="-g -qmaxmem=-1 -qarch=440d -qtune=440 -O3" CXX=/bgl/BlueLight/ppcfloor/bglsys/bin/mpixlcxx CXXFLAGS="-g -qmaxmem=-1 -qarch=440d -qtune=440 -O3 -DMPICH_SKIP_MPICXX -DMPICH_IGNORE_CXX_SEEK" LDFLAGS="-L/bgl/BlueLight/ppcfloor/bglsys/lib -L/bgl/BlueLight/ppcfloor/blrts-gnu/powerpc-bgl-blrts-gnu/lib -L/gpfs2/home/saturne/opt/zlib-1.2.1/arch/bgl/lib" LIBS="-lnss_files -lnss_dns -lresolv -lc -lnss_files -lnss_dns -lresolv -lz" --disable-shared --with-med_int=int --with-hdf5=/gpfs2/home/med/opt/hdf5-1.6.5/arch/bgl --prefix=/gpfs2/home/med/med-3.0.0
+MED_SRC=$HOME/med-3.0.5
+MED_PREFIX=/gpfs/home/med/med-3.0.5.bin/arch/bgp
+HDF5_PREFIX=/gpfs/home/saturne/opt/hdf5-1.8.6/arch/bgp
+ZLIB_PREFIX=/gpfs/home/saturne/opt/zlib-1.2/arch/bgp
 
-make FTLDFLAGS="-L/bgl/BlueLight/ppcfloor/blrts-gnu/powerpc-bgl-blrts-gnu/lib -L/opt/ibmcmp/vacpp/bg/9.0/lib/ -L/bgl/BlueLight/ppcfloor/blrts-gnu/powerpc-bgl-blrts-gnu/lib" FTLIBS="-lstdc++ -libmc++ -lsupc++ -lnss_files -lnss_dns -lresolv" 
+
+$MED_SRC/./configure --prefix=$MED_PREFIX --disable-shared CC=mpixlc F77=mpixlf77  FC=mpixlf90 CXX=mpixlcxx CXXFLAGS="-DMPICH_SKIP_MPICXX -DMPICH_IGNORE_CXX_SEEK" --with-hdf5=$HDF5_PREFIX --with-med-int=int --disable-shared LDFLAGS="-L$ZLIB_PREFIX/lib" FTLIBS="/opt/ibmcmp/vacpp/bg/9.0/bglib/libibmc++.a /bgsys/drivers/V1R4M2_200_2010-100508P/ppc/gnu-linux/powerpc-bgp-linux/lib/libstdc++.a" --build=ppc64 --host=ppc
 
 - En version Parallèle
 
-A l'étape du configure MED repère si l'hdf utilisé à été configure avec une version parallèle d'HDF5 (statique ou dynamique). 
-Si une version parallèle d'HDF5 est utilisée, les compilateurs CC, CXX, F77 seront positionnés par défaut à mpicc, mpiCC et mpif77.
+A l'étape du configure MED repère si l'hdf utilisé à été configuré avec une version parallèle d'HDF5 (statique ou dynamique). 
+Si une version parallèle d'HDF5 est utilisée, les compilateurs CC, CXX, F77 seront positionnés par défaut à mpicc (ou commande équivalente), mpiCC (ou commande équivalente) et mpif77 (ou commande équivalente).
 Il est possible de surcharger ces variables.
 
 En version dynamique (exemple avec lam MPI) :
@@ -226,7 +231,7 @@ pas de wrapper 	mpif90
 
 Trois utilitaires sont compiles et installes dans <repertoire cible>/bin.
 Ce sont :
-- mdump (xmdump) : outil de dump d'un fichier MED aux formats V2.3 à V3.0. -> 3.0.1
+- mdump (xmdump) : outil de dump d'un fichier MED aux formats V2.3 à V3.0. -> 3.0.3
 - medimport : traducteur de fichier à partir des versions V2.x vers V3.0.
 - mdeconforme : vérificateur de conformité de fichier.
 

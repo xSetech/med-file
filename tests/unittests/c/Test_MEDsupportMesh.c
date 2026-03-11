@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -42,6 +42,7 @@ int main (int argc, char **argv)
   med_int _n          = 0;
   med_int _rnnoe      = 0;
   med_int _rnse2      = 0;
+  med_int _rnaxis     = 0;
 
   const med_int _nnoe = 5;
 
@@ -125,7 +126,12 @@ int main (int argc, char **argv)
 
   for (_i=1; _i <= _n; ++_i) {
 
-    /*TODO : Developper supportMeshnAxis && supportMeshnAxisByName */
+    if ( (_rnaxis = MEDsupportMeshnAxis(_fid, _i)) < 0) {
+      MESSAGE("Erreur à la lecture du nombre d'axe du repère d'un maillage support : "); 
+      return -1;
+    }
+    printf("\t -Dimension de l'espace : %d\n",_rnaxis);
+
     if ( MEDsupportMeshInfo(_fid, _i ,
 			    _rsupportmeshname, &_rspacedim, &_rmeshdim, _rdescription,
 			    &_raxistype, _raxisname, _raxisunit) < 0 ) {

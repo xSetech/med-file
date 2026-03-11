@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MAJ_236_300_champs.c</title>
+<title>MED fichier: c/2.3.6/test30.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,52 +16,186 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_a46d7e16343b264a6f70ad9d6544d474.html">medimport</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_c61f7ac308242b81179c815928c57e7c.html">2.3.6</a>
-  </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier MAJ_236_300_champs.c</h1><code>#include &quot;<a class="el" href="a00187_source.html">med_config.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00198_source.html">med_outils.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00174_source.html">med.h</a>&quot;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<code>#include &quot;<a class="el" href="a00160_source.html">MAJ_236_300.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00171_source.html">MAJ_version.h</a>&quot;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de MAJ_236_300_champs.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a00972.jpg" border="0" usemap="#MAJ__236__300__champs_8c_map" alt=""/></div>
-<map name="MAJ__236__300__champs_8c_map" id="MAJ__236__300__champs_8c">
-<area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="6,80,107,107" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="228,80,324,107" /><area shape="rect" href="a00174.html" title="med.h" alt="" coords="174,230,232,256" /><area shape="rect" href="a00160.html" title="MAJ_236_300.h" alt="" coords="439,80,556,107" /><area shape="rect" href="a00171.html" title="MAJ_version.h" alt="" coords="580,80,690,107" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="344,155,438,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="232,155,320,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="462,155,552,182" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="262,304,358,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="296,379,411,406" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="350,230,451,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="563,230,646,256" /></map>
-</div>
+<h1>c/2.3.6/test30.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="comment"> *  (at your option) any later version.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="comment"> */</span>
 
-<p><a href="a00162_source.html">Aller au code source de ce fichier.</a></p>
-<table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00162.html#ac689651b9da30b663cfb9be1c81537ac">MAJ_236_300_champs</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)</td></tr>
-</table>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="ac689651b9da30b663cfb9be1c81537ac"></a><!-- doxytag: member="MAJ_236_300_champs.c::MAJ_236_300_champs" ref="ac689651b9da30b663cfb9be1c81537ac" args="(med_idt fid)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void MAJ_236_300_champs </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
-          <td class="paramname"> <em>fid</em></td>
-          <td>&nbsp;)&nbsp;</td>
-          <td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+<span class="comment">/******************************************************************************</span>
+<span class="comment"> * - Nom du fichier : test30.c</span>
+<span class="comment"> *</span>
+<span class="comment"> * - Description : lecture des joints d&apos;un maillage MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *****************************************************************************/</span>
 
-<p>Définition à la ligne <a class="el" href="a00162_source.html#l00032">32</a> du fichier <a class="el" href="a00162_source.html">MAJ_236_300_champs.c</a>.</p>
+<span class="preprocessor">#include &lt;med.h&gt;</span>
+<span class="preprocessor">#define MESGERR 1</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
 
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:33 2011 pour MED fichier par&nbsp;
+<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_ECRITURE</span>
+<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#else</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_CREATION</span>
+<span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<span class="preprocessor"></span>
+<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00848_a71b3649850bcd40c06d87ca7a0ba13b9.html#a71b3649850bcd40c06d87ca7a0ba13b9">afficheCorres</a>(<a name="a1"></a><a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> *maa, <span class="keywordtype">char</span> *jnt,
+                 <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> typ_ent_local,   <a class="code" href="a00320_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> typ_geo_local,
+                 <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> typ_ent_distant, <a class="code" href="a00320_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> typ_geo_distant,
+                 <span class="keywordtype">char</span> *type);
+
+<span class="keywordtype">int</span> <a name="a2"></a><a class="code" href="a00750_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+
+
+{
+  <a name="a3"></a><a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret = 0;
+  <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
+  <span class="keywordtype">char</span> maa[<a name="a4"></a><a class="code" href="a00320_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1],maa_dist[<a class="code" href="a00320_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
+  <a name="a5"></a><a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> mdim;
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> njnt,ncor,ndom,nc;
+  <span class="keywordtype">char</span> jnt[<a class="code" href="a00320_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1],corr[<a class="code" href="a00320_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
+  <span class="keywordtype">char</span> des[<a name="a6"></a><a class="code" href="a00320_aecfdcbb63702f8a9b97643d05cc63888.html#aecfdcbb63702f8a9b97643d05cc63888">MED_TAILLE_DESC</a>+1];
+  <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> typ_ent_local,typ_ent_distant;
+  <a class="code" href="a00320_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> typ_geo_local,typ_geo_distant;
+
+  <span class="keywordtype">int</span> i,j,k;
+  <a class="code" href="a00320_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005a">med_maillage</a> type;
+
+  <span class="keywordflow">if</span> (argc != 2) {
+    <a name="a7"></a><a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Il faut passer un fichier MED en paramètre&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+
+  <span class="comment">/* Ouverture du fichier passe en argument en lecture seule */</span>
+  <span class="keywordflow">if</span> ((fid = <a name="a8"></a><a class="code" href="a00346_ae0cab324e1ab23d9cf780427f0ad561b.html#ae0cab324e1ab23d9cf780427f0ad561b">MEDouvrir</a>(argv[1],<a name="a9"></a><a class="code" href="a00320_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a1e1c70755b1014521efa67ec9e0eff9b">MED_LECTURE</a>)) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ouverture du fichier : &quot;</span>); <a name="a10"></a><a class="code" href="a00348_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(argv[1]);
+    <span class="keywordflow">return</span> -1;
+  }
+  
+  <span class="comment">/* Lecture des infos sur le premier maillage */</span>
+  <span class="keywordflow">if</span> (<a name="a11"></a><a class="code" href="a00346_ae3f79506613f66c077578ff43d3ea4d5.html#ae3f79506613f66c077578ff43d3ea4d5">MEDmaaInfo</a>(fid,1,maa,&amp;mdim,&amp;type,des) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a lecture des infos sur le 1er maillage&quot;</span>); 
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Maillage de nom %s et de dimension &quot;</span><a name="a12"></a><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,maa,mdim);
+
+  <span class="comment">/* Lecture du nombre de joints */</span>
+  <span class="keywordflow">if</span> ((njnt = <a name="a13"></a><a class="code" href="a00346_ada80673a697a3cf5876ab36293694555.html#ada80673a697a3cf5876ab36293694555">MEDnJoint</a>(fid,maa)) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de joints&quot;</span>); 
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Nombre de joints : &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,njnt);
+
+  <span class="comment">/* Lecture de tous les joints du maillage */</span>
+  <span class="keywordflow">if</span> (njnt &gt; 0)
+    <span class="keywordflow">for</span> (i = 0;i&lt;njnt;i++) {
+      printf(<span class="stringliteral">&quot;Joint numero : %d \n&quot;</span>,i+1);
+
+      <span class="comment">/* Lecture des infos sur le joints */</span>
+      <span class="keywordflow">if</span> (<a name="a14"></a><a class="code" href="a00346_a48eabeefd7480e8b7e81b860e4ad9171.html#a48eabeefd7480e8b7e81b860e4ad9171">MEDjointInfo</a>(fid,maa,i+1,jnt,des,&amp;ndom,maa_dist) &lt; 0) {
+        <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du joint d&apos;indice&quot;</span>);
+        <a name="a15"></a><a class="code" href="a00348_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(i+1);
+        <span class="keywordflow">return</span> -1;
+      }
+      printf(<span class="stringliteral">&quot;Nom du joint: %s \n&quot;</span>,jnt);
+      printf(<span class="stringliteral">&quot;Description du joint      : %s \n&quot;</span>,des);
+      printf(<span class="stringliteral">&quot;Domaine en regard         : &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,ndom);
+      printf(<span class="stringliteral">&quot;Maillage distant          : %s \n&quot;</span>,maa_dist);
+
+
+
+      <span class="comment">/* lecture des correspondances une par une </span>
+<span class="comment">         en connaissant leur type a priori */</span>
+
+      <span class="comment">/* Lecture de la correspondance Noeud Noeud */</span>
+      <a class="code" href="a00848_a71b3649850bcd40c06d87ca7a0ba13b9.html#a71b3649850bcd40c06d87ca7a0ba13b9">afficheCorres</a>(fid,maa,jnt,<a name="a16"></a><a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a>,0,<a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a>,0,<span class="stringliteral">&quot;noeud/noeud&quot;</span>);
+  
+      <span class="comment">/* Lecture de la correspondance Noeud Maille */</span>
+      <a class="code" href="a00848_a71b3649850bcd40c06d87ca7a0ba13b9.html#a71b3649850bcd40c06d87ca7a0ba13b9">afficheCorres</a>(fid,maa,jnt,<a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a>,0,<a name="a17"></a><a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a name="a18"></a><a class="code" href="a00321_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,<span class="stringliteral">&quot;noeud/TRIA3&quot;</span>);
+
+
+      <span class="comment">/* lecture des correspondances une par une </span>
+<span class="comment">         sans connaitre leur type a priori </span>
+<span class="comment">         -&gt; utilisation de la fonction MEDjointTypeCorres */</span>
+
+      ncor=1;
+
+      <span class="keywordflow">while</span> (<a name="a19"></a><a class="code" href="a00346_a6b7aa6a99aaef344ce3ea53b45ad0e4e.html#a6b7aa6a99aaef344ce3ea53b45ad0e4e">MEDjointTypeCorres</a>(fid,maa,jnt,ncor,
+                                &amp;typ_ent_local,&amp;typ_geo_local,&amp;typ_ent_distant,&amp;typ_geo_distant)&gt;=0) {
+
+        <span class="comment">/* Lecture de la correspondance Noeud Noeud */</span>
+        <a class="code" href="a00848_a71b3649850bcd40c06d87ca7a0ba13b9.html#a71b3649850bcd40c06d87ca7a0ba13b9">afficheCorres</a>(fid,maa,jnt,typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant,<span class="stringliteral">&quot;noeud/noeud&quot;</span>);
+        
+        ncor++;
+      }
+
+
+            
+    }                       
+
+  <span class="comment">/* Fermeture du fichier */</span>
+  <span class="keywordflow">if</span> (<a name="a20"></a><a class="code" href="a00346_ac4f893f1942397b74f4fb57f5ff99ca6.html#ac4f893f1942397b74f4fb57f5ff99ca6">MEDfermer</a>(fid) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier &quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+
+  <span class="keywordflow">return</span> ret;
+}
+
+
+
+
+<span class="keywordtype">int</span> <a class="code" href="a00848_a71b3649850bcd40c06d87ca7a0ba13b9.html#a71b3649850bcd40c06d87ca7a0ba13b9">afficheCorres</a>(<a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> *maa, <span class="keywordtype">char</span> *jnt,
+                 <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> typ_ent_local,   <a class="code" href="a00320_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> typ_geo_local,
+                 <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> typ_ent_distant, <a class="code" href="a00320_ab93ab4475f81e2db98705aca718115a9.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> typ_geo_distant,
+                 <span class="keywordtype">char</span> *type)
+{
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nc;
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *cortab;
+  <span class="keywordtype">int</span> k,ncor,ret=0;
+
+  <span class="keywordflow">if</span> ((nc = <a name="a21"></a><a class="code" href="a00346_a87258f1e936c00bfd4b080f3ae1b8d68.html#a87258f1e936c00bfd4b080f3ae1b8d68">MEDjointnCorres</a>(fid,maa,jnt,typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant)) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des infos sur le nombre d&apos;entite en regard de type&quot;</span>);
+    <a class="code" href="a00348_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(type);
+    <span class="keywordflow">return</span> -1;
+  }
+        
+  printf(<span class="stringliteral">&quot;nb de couples d&apos;entites en regard %s: &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,type,nc);
+  
+  <span class="keywordflow">if</span> (nc &gt; 0) {
+    cortab = (<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*nc*2);
+    <span class="keywordflow">if</span> ((ret=<a name="a22"></a><a class="code" href="a00346_a4dcb0509bd0c30e9e00a8cc2df6b8434.html#a4dcb0509bd0c30e9e00a8cc2df6b8434">MEDjointLire</a>(fid,maa,jnt,cortab,nc*2,
+                          typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant)) &lt; 0) {
+      <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des correspondances sur &quot;</span>);
+      <a class="code" href="a00348_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(type);
+      ret = -1;
+    }
+    <span class="keywordflow">if</span> (ret == 0)
+      <span class="keywordflow">for</span> (k=0;k&lt;nc;k++)
+        printf(<span class="stringliteral">&quot;Correspondance %d : &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; et &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,k+1,*(cortab+2*k),
+               *(cortab+2*k+1));
+    free(cortab);
+  }
+  <span class="keywordflow">return</span> ret;
+}
+
+</pre></div> </div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

@@ -1,7 +1,7 @@
 /* -*- mode:C; coding:utf-8 -*- */
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -142,6 +142,17 @@
 # define IFORMAT_int "%d"
 # define IFORMAT_long "%ld"
 # define IFORMAT IFORMAT_@LONG_OR_INT@
+         /**< Format d'affichage à utiliser dans printf pour afficher un med_int
+	    Peut valoir  "%d" ou "%ld".
+	 */
+
+# define MED_IFORMAT_int "d"
+# define MED_IFORMAT_long "ld"
+# define MED_IFORMAT MED_IFORMAT_@LONG_OR_INT@
+         /**< Format d'affichage à utiliser dans printf pour afficher un med_int
+	    lorsque l'on veut indiquer un modification d'affichage (longueur,...)
+	    Peut valoir  "d" ou "ld".
+	 */
 
 #define MED_EXP2_(msg1,msg2) msg1 msg2
 #define MED_ERR_(rt,r1,r2,r3) { rt = r1 r2; MESSAGE(MED_EXP2_(r1 ## _MSG,r2 ## _MSG)); MESSAGE(r3); }
@@ -152,7 +163,7 @@
 #error "Verify that you include med_utils.h after med_config.h, thanks."
 #endif
 
-# if MESGERR == 1
+# if MESGERR == 1 || defined(MED_MESGERR_FOR_TOOLS)
 
 
 /* --- Pour tracer sur la stderr l'execution d"une instruction.                         --- */
@@ -278,31 +289,6 @@
 					fflush(stderr) ;\
 				}
 
-# ifdef WITH_EXCEPTIONS
-#   ifdef __cplusplus
-#    define EXIT_IF(expression,message,arg) {\
-           if ( ( expression ) != 0)						\
-	     throw MEDerreur(__FILE__,__LINE__,message,arg); }
-#   else
-#     error Impossible d'activer l'option WITH_EXCEPTIONS avec un compilateur C
-#   endif
-# else
-# define EXIT_IF(expression,message,arg) { exit_if(__FILE__,__LINE__,expression,message,arg); }
-# endif
-
-
-# ifdef WITH_EXCEPTIONS
-#   ifdef __cplusplus
-#    define MED_ERR_EXIT_IF(expression,r1,r2,arg) {\
-           if ( ( expression ) != 0)						\
-	     throw MEDerreur(__FILE__,__LINE__,MED_EXP2_(r1 ## _MSG,r2 ## _MSG),arg); }
-#   else
-#     error Impossible d'activer l'option WITH_EXCEPTIONS avec un compilateur C
-#   endif
-# else
-# define MED_ERR_EXIT_IF(expression,r1,r2,arg) { exit_if(__FILE__,__LINE__,expression,MED_EXP2_(r1 ## _MSG,r2 ## _MSG),arg); }
-# endif
-
 
 # else		/* # if MESGERR != 1*/
 
@@ -330,10 +316,37 @@
 # define MESSAGE(chaine)
 # define DEBUT(nom)
 # define FIN(nom)
-# define EXIT_IF(expression,message,arg)
-# define MED_ERR_EXIT_IF(expression,r1,r2,arg)
 
 # endif		/* # if MESGERR */
+
+/* Ces macros ne doivent être utilisées que dans les outils ou les tests.
+   Elles ne doivent pas être utilsées dans la bibliothèque (pour respecter l'option --disable-mesgerr).
+*/
+
+# ifdef WITH_EXCEPTIONS
+#   ifdef __cplusplus
+#    define EXIT_IF(expression,message,arg) {\
+           if ( ( expression ) != 0)						\
+	     throw MEDerreur(__FILE__,__LINE__,message,arg); }
+#   else
+#     error Impossible d'activer l'option WITH_EXCEPTIONS avec un compilateur C
+#   endif
+# else
+# define EXIT_IF(expression,message,arg) { exit_if(__FILE__,__LINE__,expression,message,arg); }
+# endif
+
+
+# ifdef WITH_EXCEPTIONS
+#   ifdef __cplusplus
+#    define MED_ERR_EXIT_IF(expression,r1,r2,arg) {\
+           if ( ( expression ) != 0)						\
+	     throw MEDerreur(__FILE__,__LINE__,MED_EXP2_(r1 ## _MSG,r2 ## _MSG),arg); }
+#   else
+#     error Impossible d'activer l'option WITH_EXCEPTIONS avec un compilateur C
+#   endif
+# else
+# define MED_ERR_EXIT_IF(expression,r1,r2,arg) { exit_if(__FILE__,__LINE__,expression,MED_EXP2_(r1 ## _MSG,r2 ## _MSG),arg); }
+# endif
 
 
 # endif		/* # ifndef __UTILITES_H__ */

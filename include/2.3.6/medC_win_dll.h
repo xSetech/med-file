@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -19,11 +19,23 @@
 #ifndef MEDC_WIN_DLL_H
 #define MEDC_WIN_DLL_H
 
-#ifdef WIN32
-# ifdef MEDC_DLL_EXPORTS
-#  define MEDC_EXPORT __declspec( dllexport )
+#if !defined(MED_API_23)
+#error "MED_API_23 must be defined before including medC_win_dll.h"
+#endif
+
+#if !defined(MED3_USESTATIC)
+# ifdef PPRO_NT
+#  ifdef medC_EXPORTS
+#   define MEDC_EXPORT __declspec( dllexport )
+#  else
+#   define MEDC_EXPORT __declspec( dllimport )
+#  endif
 # else
-#  define MEDC_EXPORT __declspec( dllimport )
+#  if (MED_API_23 == 0) && (__GNUC__ >= 4)
+#   define MEDC_EXPORT __attribute__ ((visibility ("hidden")))
+#  else
+#   define MEDC_EXPORT
+#  endif
 # endif
 #else
 # define MEDC_EXPORT

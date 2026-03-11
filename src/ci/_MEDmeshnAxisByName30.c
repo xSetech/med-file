@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,19 +27,25 @@ void
 _MEDmeshnAxisByName30(int dummy, ...)
 {
 
+  med_int  _ret=0;
+  med_idt _meshid=0;
+  char    _meshpath[MED_TAILLE_SUP_MAA+MED_NAME_SIZE+1]="";
+  char    _meshname[MED_NAME_SIZE+1]="";
+  med_int _spacedim =-1;
+
+
+  MED_VARGS_DECL(const, med_idt      , , fid       );
+  MED_VARGS_DECL(const, char * , const , meshname  );
+  MED_VARGS_DECL(const, med_bool     , , isasupportmesh );
+  MED_VARGS_DECL(, med_int *          ,, fret      );
+
   va_list params;
   va_start(params,dummy);
 
-  const med_idt      fid       = va_arg(params, const med_idt ) ;
-  const char * const meshname  = va_arg(params, const char * const );
-  med_int *          fret      = va_arg(params, med_int *);
-
-
-  med_int  _ret=0;
-  med_idt _meshid=0;
-  char    _meshpath[MED_TAILLE_MAA+MED_NAME_SIZE+1]=MED_MAA;
-  char    _meshname[MED_NAME_SIZE+1]="";
-  med_int _spacedim =-1;
+  MED_VARGS_DEF(const, med_idt      , , fid       );
+  MED_VARGS_DEF(const, char * , const , meshname  );
+  MED_VARGS_DEF(const, med_bool     , , isasupportmesh );
+  MED_VARGS_DEF(, med_int *          ,, fret      );
 
   /*
    * On inhibe le gestionnaire d'erreur
@@ -49,10 +55,20 @@ _MEDmeshnAxisByName30(int dummy, ...)
   /*
    * On regarde si le groupe existe => erreur si non
    */
-  strcat(_meshpath,meshname);
-  if ((_meshid = _MEDdatagroupOuvrir(fid,_meshpath)) < 0) {
-    MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_ERR_MESH_MSG);
-    SSCRUTE(meshname);SSCRUTE(_meshpath); goto ERROR;
+  if (! isasupportmesh) {
+    strcpy(_meshpath,MED_MAA);
+    strcat(_meshpath,meshname);
+    if ((_meshid = _MEDdatagroupOuvrir(fid,_meshpath)) < 0) {
+      MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_ERR_MESH_MSG);
+      SSCRUTE(meshname);SSCRUTE(_meshpath); goto ERROR;
+    }
+  } else {
+    strcpy(_meshpath,MED_SUP_MAA);
+    strcat(_meshpath,meshname);
+    if ((_meshid = _MEDdatagroupOuvrir(fid,_meshpath)) < 0) {
+      MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,MED_ERR_MESH_MSG);
+      SSCRUTE(meshname);SSCRUTE(_meshpath); goto ERROR;
+    }
   }
 
   /*

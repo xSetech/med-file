@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MAJ_236_300_maillages.c</title>
+<title>MED fichier: c/2.3.6/test22.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,74 +16,147 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_a46d7e16343b264a6f70ad9d6544d474.html">medimport</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_c61f7ac308242b81179c815928c57e7c.html">2.3.6</a>
-  </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier MAJ_236_300_maillages.c</h1><code>#include &quot;<a class="el" href="a00187_source.html">med_config.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00198_source.html">med_outils.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00204_source.html">med_versioned.h</a>&quot;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00180_source.html">2.3.6/med23v30.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00183_source.html">2.3.6/med23v30_proto.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00199_source.html">2.3.6/med_proto.h</a>&gt;</code><br/>
-<code>#include &quot;<a class="el" href="a00182_source.html">2.3.6/med23v30_misc.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00160_source.html">MAJ_236_300.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00171_source.html">MAJ_version.h</a>&quot;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de MAJ_236_300_maillages.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a00977.jpg" border="0" usemap="#MAJ__236__300__maillages_8c_map" alt=""/></div>
-<map name="MAJ__236__300__maillages_8c_map" id="MAJ__236__300__maillages_8c">
-<area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="704,230,805,256" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="425,80,521,107" /><area shape="rect" href="a00204.html" title="med_versioned.h" alt="" coords="1021,80,1144,107" /><area shape="rect" href="a00180.html" title="2.3.6/med23v30.h" alt="" coords="68,155,196,182" /><area shape="rect" href="a00183.html" title="2.3.6/med23v30_proto.h" alt="" coords="5,230,171,256" /><area shape="rect" href="a00199.html" title="2.3.6/med_proto.h" alt="" coords="1421,304,1552,331" /><area shape="rect" href="a00182.html" title="2.3.6/med23v30_misc.h" alt="" coords="835,80,997,107" /><area shape="rect" href="a00160.html" title="MAJ_236_300.h" alt="" coords="1513,80,1631,107" /><area shape="rect" href="a00171.html" title="MAJ_version.h" alt="" coords="1655,80,1764,107" /><area shape="rect" href="a00174.html" title="med.h" alt="" coords="463,230,521,256" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="593,155,687,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="481,155,569,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="220,155,311,182" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="343,304,439,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="785,379,900,406" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="579,230,680,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="245,230,328,256" /><area shape="rect" href="a00211.html" title="med_versioned_proto_en.h" alt="" coords="1343,155,1527,182" /><area shape="rect" href="a00210.html" title="med_versioned_proto.h" alt="" coords="1156,155,1319,182" /><area shape="rect" href="a00208.html" title="med_versioned_hdfi.h" alt="" coords="980,155,1132,182" /><area shape="rect" href="a00206.html" title="med_versioned_cfi.h" alt="" coords="761,155,905,182" /></map>
-</div>
+<h1>c/2.3.6/test22.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="comment"> *  (at your option) any later version.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="comment"> */</span>
 
-<p><a href="a00167_source.html">Aller au code source de ce fichier.</a></p>
-<table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Macros</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00167.html#a6a44ac38c13b7dbf0e999d491846f21d">MAX_SPACE_DIM</a>&nbsp;&nbsp;&nbsp;3</td></tr>
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00167.html#ad6adc58302900a69ea9e9f8759422fe0">MAJ_236_300_maillages</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)</td></tr>
-</table>
-<hr/><h2>Documentation des macros</h2>
-<a class="anchor" id="a6a44ac38c13b7dbf0e999d491846f21d"></a><!-- doxytag: member="MAJ_236_300_maillages.c::MAX_SPACE_DIM" ref="a6a44ac38c13b7dbf0e999d491846f21d" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define MAX_SPACE_DIM&nbsp;&nbsp;&nbsp;3</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
 
-<p>Définition à la ligne <a class="el" href="a00167_source.html#l00036">36</a> du fichier <a class="el" href="a00167_source.html">MAJ_236_300_maillages.c</a>.</p>
+<span class="comment">/******************************************************************************</span>
+<span class="comment"> * - Nom du fichier : test22.c</span>
+<span class="comment"> *</span>
+<span class="comment"> * - Description : lecture de valeurs scalaires numeriques crees dans test21.</span>
+<span class="comment"> *</span>
+<span class="comment"> *****************************************************************************/</span>
 
-</div>
-</div>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="ad6adc58302900a69ea9e9f8759422fe0"></a><!-- doxytag: member="MAJ_236_300_maillages.c::MAJ_236_300_maillages" ref="ad6adc58302900a69ea9e9f8759422fe0" args="(med_idt fid)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void MAJ_236_300_maillages </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
-          <td class="paramname"> <em>fid</em></td>
-          <td>&nbsp;)&nbsp;</td>
-          <td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+<span class="preprocessor">#include &lt;med.h&gt;</span>
+<span class="preprocessor">#define MESGERR 1</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
 
-<p>Définition à la ligne <a class="el" href="a00167_source.html#l00038">38</a> du fichier <a class="el" href="a00167_source.html">MAJ_236_300_maillages.c</a>.</p>
+<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_ECRITURE</span>
+<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#else</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_CREATION</span>
+<span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<span class="preprocessor"></span>
+<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00750_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
 
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:34 2011 pour MED fichier par&nbsp;
+
+{
+  <a name="a1"></a><a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
+  <span class="keywordtype">char</span> nom_scalaire[<a name="a2"></a><a class="code" href="a00320_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
+  <span class="keywordtype">char</span> description[<a name="a3"></a><a class="code" href="a00320_aecfdcbb63702f8a9b97643d05cc63888.html#aecfdcbb63702f8a9b97643d05cc63888">MED_TAILLE_DESC</a>+1];
+  <a name="a4"></a><a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> vali;
+  <a name="a5"></a><a class="code" href="a00320_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> valr;
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> i,n,npdt,j;
+  <a class="code" href="a00320_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27">med_type_champ</a> type;
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numdt,numo;
+  <a class="code" href="a00320_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> dt;
+  <span class="keywordtype">char</span> dt_unit[<a name="a6"></a><a class="code" href="a00320_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1];
+
+  <span class="comment">/* Ouverture du fichier test21.med en lecture seule */</span>
+  <span class="keywordflow">if</span> ((fid = <a name="a7"></a><a class="code" href="a00346_ae0cab324e1ab23d9cf780427f0ad561b.html#ae0cab324e1ab23d9cf780427f0ad561b">MEDouvrir</a>(<span class="stringliteral">&quot;test21.med&quot;</span>,<a name="a8"></a><a class="code" href="a00320_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a1e1c70755b1014521efa67ec9e0eff9b">MED_LECTURE</a>)) &lt; 0) {
+    <a name="a9"></a><a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ouverture du fichier test21.med&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+
+  <span class="comment">/* Lecture du nombre de variable scalaire */</span>
+  n = <a name="a10"></a><a class="code" href="a00346_a2da99194ea489655f4911bf1f9bf727a.html#a2da99194ea489655f4911bf1f9bf727a">MEDnScalaire</a>(fid);
+  <span class="keywordflow">if</span> (n &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de variable scalaire&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Nombre de variables scalaires dans tes21.med = %d\n&quot;</span>,n);
+
+  <span class="comment">/* Lecture des infos sur les variables (type,description) */</span>
+  <span class="keywordflow">for</span> (i=1;i&lt;=n;i++) {
+    
+    <span class="keywordflow">if</span> (<a name="a11"></a><a class="code" href="a00346_a605f6ce1ef45a1a1926094847ddaad0d.html#a605f6ce1ef45a1a1926094847ddaad0d">MEDscalaireInfo</a>(fid,i,nom_scalaire,&amp;type,description) &lt; 0) {
+      <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des infos sur la variable d&apos;indice : &quot;</span>);
+      <a name="a12"></a><a class="code" href="a00348_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(i);
+      <span class="keywordflow">return</span> -1;
+    }
+    printf(<span class="stringliteral">&quot;- Scalaire n°&quot;</span><a name="a13"></a><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; de nom %s \n&quot;</span>,i,nom_scalaire);
+    <span class="keywordflow">if</span> (type == <a name="a14"></a><a class="code" href="a00320_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>)
+      printf(<span class="stringliteral">&quot;  Type flottant. \n&quot;</span>);
+    <span class="keywordflow">else</span>
+      printf(<span class="stringliteral">&quot;  Type entier. \n&quot;</span>);
+    printf(<span class="stringliteral">&quot;  Description associee : [%s] \n&quot;</span>,description);
+
+    <span class="comment">/* Pour chaque scalaire on regarde les valeurs associees </span>
+<span class="comment">       eventuellement a des pas de temps et des numeros d&apos;ordre */</span>
+    npdt = <a name="a15"></a><a class="code" href="a00346_abd7db119c9bc3706b22ae38f2b266b56.html#abd7db119c9bc3706b22ae38f2b266b56">MEDnScalairePasdetemps</a>(fid,nom_scalaire);
+    <span class="keywordflow">if</span> (npdt &lt; 0) {
+      <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de pas de temps&quot;</span>);
+      <span class="keywordflow">return</span> -1;
+    }
+    printf(<span class="stringliteral">&quot;   Nombre de valeurs stockees : &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,npdt);
+
+    <span class="keywordflow">for</span> (j=1;j&lt;=npdt;j++) {
+
+      <span class="keywordflow">if</span> (<a name="a16"></a><a class="code" href="a00346_ae2d5c0a937e4927a2f274ae9fecbb295.html#ae2d5c0a937e4927a2f274ae9fecbb295">MEDscalairePasdetempsInfo</a>(fid,nom_scalaire,j,&amp;numdt,dt_unit,&amp;dt,&amp;numo) &lt; 0) {
+        <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des informations sur le pas de temps d&apos;indice :&quot;</span>);
+        <a class="code" href="a00348_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(j);
+        <span class="keywordflow">return</span> -1;
+      }
+
+      printf(<span class="stringliteral">&quot;   Valeur n°&quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; : \n&quot;</span>,j);
+      <span class="keywordflow">if</span> (numdt == <a name="a17"></a><a class="code" href="a00320_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>) 
+        printf(<span class="stringliteral">&quot;   - Aucun de pas de temps \n&quot;</span>);
+      <span class="keywordflow">else</span>
+        printf(<span class="stringliteral">&quot;   - Pas de de temps de numero &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; de valeur %f [%s] \n&quot;</span>,numdt,dt,dt_unit);
+      <span class="keywordflow">if</span> (numo == <a name="a18"></a><a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>)
+        printf(<span class="stringliteral">&quot;   - Aucun numero d&apos;ordre \n&quot;</span>);
+      <span class="keywordflow">else</span>
+        printf(<span class="stringliteral">&quot;   - Numero d&apos;ordre : &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,numo);
+
+      <span class="comment">/* Lecture de la valeur flottante associee au pas de temps */</span>
+      <span class="keywordflow">if</span> (type == <a class="code" href="a00320_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>) {
+        <span class="keywordflow">if</span> (<a name="a19"></a><a class="code" href="a00346_a7ca834b94c7229e9e6c95757a4754be2.html#a7ca834b94c7229e9e6c95757a4754be2">MEDscalaireFlottantLire</a>(fid,nom_scalaire,&amp;valr,numdt,numo) &lt; 0) {
+          <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture de la valeur flottante : &quot;</span>);
+          <a name="a20"></a><a class="code" href="a00348_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nom_scalaire); <a class="code" href="a00348_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt);<a class="code" href="a00348_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numo);
+          <span class="keywordflow">return</span> -1;
+        }
+        printf(<span class="stringliteral">&quot;    - Valeur : %f \n&quot;</span>,valr);          
+      } <span class="keywordflow">else</span> {
+        <span class="comment">/* Lecture de la valeur scalaire associee au pas de temps */</span>
+        <span class="keywordflow">if</span> (<a name="a21"></a><a class="code" href="a00346_a53d2b6ce02885f8bb930d55dcbf9d417.html#a53d2b6ce02885f8bb930d55dcbf9d417">MEDscalaireEntierLire</a>(fid,nom_scalaire,&amp;vali,numdt,numo) &lt; 0) {
+          <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture de la valeur entiere : &quot;</span>);
+          <a class="code" href="a00348_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(nom_scalaire); <a class="code" href="a00348_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt);<a class="code" href="a00348_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numo);
+          <span class="keywordflow">return</span> -1;
+        }
+        printf(<span class="stringliteral">&quot;    - Valeur : &quot;</span><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,vali);
+      }                   
+    }
+
+  }
+
+  <span class="comment">/* Fermeture du fichier */</span>
+  <span class="keywordflow">if</span> (<a name="a22"></a><a class="code" href="a00346_ac4f893f1942397b74f4fb57f5ff99ca6.html#ac4f893f1942397b74f4fb57f5ff99ca6">MEDfermer</a>(fid) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier &quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+
+  <span class="keywordflow">return</span> 0;
+}
+</pre></div> </div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

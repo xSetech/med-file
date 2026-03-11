@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -40,22 +40,22 @@ int main (int argc, char **argv)
 /*   med_int           _elementdim1=3; */
 /*   const char        _supportmeshname1[]="MED_BILLE_SUPPORT"; */
 /*   med_entity_type   _entitytype1=MED_NODE; */
-/*   med_int           _nbofnode1=1; */
-/*   med_int           _nbofcell1=0; */
+/*   med_int           _nnode1=1; */
+/*   med_int           _ncell1=0; */
 /*   med_int           _geocelltype1=MED_NONE; */
 
   const char                _varattname1_1[MED_NAME_SIZE+1]="MED_VFOO_ATR1_1";
  /*  const med_attribute_type  _varatttype1_1=MED_ATT_INT; */
-/*   const med_int             _nbofcomponent1_1=1; */
+/*   const med_int             _ncomponent1_1=1; */
   const med_int             _varatrvalue1_1[3]={ 22 , 24, 25 };
 
 /*   const char                _varattname1_2[MED_NAME_SIZE+1]="MED_VFOO_ATR1_2"; */
 /*   const med_attribute_type  _varatttype1_2=MED_ATT_FLOAT64; */
-/*   const med_int             _nbofcomponent1_2=2; */
+/*   const med_int             _ncomponent1_2=2; */
 
   const char                _varattname1_3[MED_NAME_SIZE+1]="MED_VFOO_ATR1_3";
   const med_attribute_type  _varatttype1_3=MED_ATT_NAME;
-  const med_int             _nbofcomponent1_3=1;
+  const med_int             _ncomponent1_3=1;
   /*Ce qui suit est une seule chaine */
   const char                _varatrvalue1_3[3*MED_NAME_SIZE+1]=
     { "*--------------------------------1-----------------------------*"

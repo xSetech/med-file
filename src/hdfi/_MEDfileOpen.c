@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,6 +27,10 @@ med_idt _MEDfileOpen(const char * const filename,const med_access_mode accessmod
 
   med_idt _fid =-1;
   int     _hdf_mode=-1;
+  hid_t   _fapl    = H5P_DEFAULT;
+
+H5AC_cache_config_t config;
+
   switch(accessmode)
     {
     case MED_ACC_RDWR :
@@ -43,15 +47,47 @@ med_idt _MEDfileOpen(const char * const filename,const med_access_mode accessmod
       goto ERROR;
     }
 
-
-  if ((_fid = H5Fopen(filename,_hdf_mode,H5P_DEFAULT)) < 0) {
-    MED_ERR_(_fid,MED_ERR_OPEN,MED_ERR_FILE,"");
-    ISCRUTE_int(accessmode);
-/*     H5Eprint1(stderr); */
+  if ( (_fapl = H5Pcreate (H5P_FILE_ACCESS)) < 0 ) {
+    MED_ERR_(_fid,MED_ERR_CREATE,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
     goto ERROR;
   }
 
+  if ( H5Pset_libver_bounds( _fapl, H5F_LIBVER_18, H5F_LIBVER_18 ) ) {
+    MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
+    goto ERROR;
+  }
+
+  if ((_fid = H5Fopen(filename,_hdf_mode,_fapl)) < 0) {
+    MED_ERR_(_fid,MED_ERR_OPEN,MED_ERR_FILE,"");
+    ISCRUTE_int(accessmode);
+/* Ne pas active la ligne suivante en production, car certains code utlisent MEDfileOpen
+pour tester la présence d'un fichier */
+/*    H5Eprint1(stderr); */
+    goto ERROR;
+  }
+
+/*   if ((_fid = H5Fopen(filename,_hdf_mode,H5P_DEFAULT)) < 0) { */
+/*     MED_ERR_(_fid,MED_ERR_OPEN,MED_ERR_FILE,""); */
+/*     ISCRUTE_int(accessmode); */
+/*     H5Eprint1(stderr); */
+/*     goto ERROR; */
+/*   } */
+
+  if ( H5Pclose(_fapl) < 0 ) {
+    MED_ERR_(_fid,MED_ERR_CLOSE,MED_ERR_PROPERTY,"");
+    _fid=-1;goto ERROR;
+  }
+
+/* Adjust the size of metadata cache */
+/* config.version = H5AC__CURR_CACHE_CONFIG_VERSION; */
+/* H5Fget_mdc_config(_fid, &config); */
+/* config.set_initial_size = 1; */
+/* config.initial_size = 8*1024*1024; */
+/* config.max_size = 16*1024*1024; */
+/* H5Fset_mdc_config(_fid, &config); */
+
   _MEDsetModeAcces(_fid,accessmode);
+  _MEDfileVersion(_fid);
 
  ERROR:
 

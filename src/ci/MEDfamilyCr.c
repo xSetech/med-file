@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,7 @@
   \param meshname \meshname
   \param familyname \familyname
   \param familynumber \familynumber
-  \param nbofgroup \nbofgroup
+  \param ngroup \ngroup
   \param groupname \groupname
   \retval med_err  \error
   \details \MEDfamilyCrDetails
@@ -39,7 +39,7 @@ MEDfamilyCr(const med_idt      fid,
 	    const char * const meshname,
 	    const char * const familyname,
 	    const med_int      familynumber,
-	    const med_int      nbofgroup,
+	    const med_int      ngroup,
 	    const char * const groupname)
 {
   med_access_mode       _MED_ACCESS_MODE;
@@ -124,7 +124,7 @@ MEDfamilyCr(const med_idt      fid,
    goto ERROR;
  }
 
- if ( (familynumber != 0) && (nbofgroup > 0) ) {
+ if ( (familynumber != 0) && (ngroup > 0) ) {
 
    if ((_datagroup3 = _MEDdatagroupCreer(_datagroup,MED_NOM_GRO)) < 0 ) {
      MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_DATAGROUP,MED_ERR_FAMILY_MSG);
@@ -132,7 +132,7 @@ MEDfamilyCr(const med_idt      fid,
      goto ERROR;
    }
 
-   if ( MEDfilterEntityCr(fid, nbofgroup, 1, 1, MED_ALL_CONSTITUENT,
+   if ( MEDfilterEntityCr(fid, ngroup, 1, 1, MED_ALL_CONSTITUENT,
 			  MED_FULL_INTERLACE,MED_UNDEF_PFLMODE,
 			  MED_NO_PROFILE, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {
      MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);
@@ -151,7 +151,7 @@ MEDfamilyCr(const med_idt      fid,
      goto ERROR;
    }
 
-   if ( _MEDattributeIntWr(_datagroup3,MED_NOM_NBR,&nbofgroup) < 0) {
+   if ( _MEDattributeIntWr(_datagroup3,MED_NOM_NBR,&ngroup) < 0) {
      MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_ERR_FAMILY_MSG);
      SSCRUTE(familyname);SSCRUTE(_fampath);SSCRUTE(MED_FAS);SSCRUTE(_datagroupname2);SSCRUTE(MED_NOM_GRO);
      SSCRUTE(MED_NOM_NBR);

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -33,21 +33,28 @@ __MEDobjectGetName(const med_idt fid, const char * const path, const med_size in
   med_err _ret=-1;
   med_size _n;
 
-/*   if ((idx = H5Giterate(fid,chemin,&indice,_MEDindiceInfo, */
+  /* old fashion */
+/*   if ((idx = H5Giterate(fid,path,&ind,_MEDindiceInfo, */
 /* 			nom)) < 0) */
 /*     return -1; */
 
   med_idt  _gid1=0;
-/*   hsize_t  _ind=0; */
+  hsize_t  _ind=0;
 
-  if ( (_gid1 = H5Gopen(fid,path)) < 0 ) {
-    MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,path);
-    goto ERROR;
-  }
+/*   if ( (_gid1 = H5Gopen(fid,path)) < 0 ) { */
+/*     MED_ERR_(_ret,MED_ERR_OPEN,MED_ERR_DATAGROUP,path); */
+/*     goto ERROR; */
+/*   } */
 
-  if ( H5Literate(_gid1, index_type, order, (hsize_t *) &ind, _MEDcopyName, name  ) < 0 ) {
+/*   if ( H5Literate(_gid1, index_type, order, (hsize_t *) &ind, _MEDcopyName, name  ) < 0 ) { */
+/*     MED_ERR_(_ret,MED_ERR_VISIT,MED_ERR_DATAGROUP,path); */
+/*     H5Eprint1(stderr); */
+/*     goto ERROR; */
+/*   } */
 
+  if ( H5Literate_by_name(fid,path, index_type, order, (hsize_t *) &ind, _MEDcopyName, name,H5P_DEFAULT ) < 0 ) {
     MED_ERR_(_ret,MED_ERR_VISIT,MED_ERR_DATAGROUP,path);
+    H5Eprint1(stderr);
     goto ERROR;
   }
 
@@ -62,7 +69,6 @@ __MEDobjectGetName(const med_idt fid, const char * const path, const med_size in
 /*     H5Eprint1(stderr); */
 /*     goto ERROR; */
 /*   } */
-
 /*   ISCRUTE_long(_n); */
 /*   _n++; */
 /*   if ( H5Lget_name_by_idx(fid, path, H5_INDEX_NAME, H5_ITER_NATIVE, */

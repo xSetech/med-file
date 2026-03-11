@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,9 +25,9 @@
 /**\ingroup MEDfilter
    \brief \MEDfilterBlockOfEntityBrief
    \param fid \fid
-   \param nbofentity \nbofentity \nbofentityMEDfilterCm
-   \param nbofvaluesperentity \nbofvaluesperentity \nbofvaluesperentityMEDfilterCm \nbofvaluesperentityMEDfilterEx
-   \param nbofconstituentpervalue \nbofconstituentpervalue \nbofconstituentpervalueMEDfilterEx
+   \param nentity \nentity \nentityMEDfilterCm
+   \param nvaluesperentity \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
+   \param nconstituentpervalue \nconstituentpervalue \nconstituentpervalueMEDfilterEx
    \param constituentselect \constituentselect \constituentselectMEDfilterEx
    \param switchmode \switchmode
    \param storagemode \storagemode
@@ -48,9 +48,9 @@
 */
 
 med_err MEDfilterBlockOfEntityCr(const med_idt          fid,
-				 const med_int          nbofentity,
-				 const med_int          nbofvaluesperentity,
-				 const med_int          nbofconstituentpervalue,
+				 const med_int          nentity,
+				 const med_int          nvaluesperentity,
+				 const med_int          nconstituentpervalue,
 				 const med_int          constituentselect,
 				 const med_switch_mode  switchmode,
 				 const med_storage_mode storagemode,
@@ -67,7 +67,6 @@ med_err MEDfilterBlockOfEntityCr(const med_idt          fid,
   med_err    _ret=-1;
   med_size   _start=start-1;
 
-  /* TRUC BIZZARD AVEC LES ANCIENS PROFILS, A VERIFIER */
   NOFINALBLANK(profilename,ERROR);
 
   if ( start == 0) {
@@ -88,10 +87,10 @@ med_err MEDfilterBlockOfEntityCr(const med_idt          fid,
     }
   }
 
-  /* Verify constituentselect is between [0, nbofconstituentpervalue] ( 0 is MED_ALL_CONSTITUENT ) */
-  if ( constituentselect > nbofconstituentpervalue) {
+  /* Verify constituentselect is between [0, nconstituentpervalue] ( 0 is MED_ALL_CONSTITUENT ) */
+  if ( constituentselect > nconstituentpervalue) {
     MED_ERR_(_ret,MED_ERR_RANGE,MED_ERR_FILTER,MED_ERR_VALUE_MSG);ISCRUTE(constituentselect);
-    ISCRUTE(nbofconstituentpervalue);
+    ISCRUTE(nconstituentpervalue);
     goto ERROR;
   }
 
@@ -102,7 +101,7 @@ med_err MEDfilterBlockOfEntityCr(const med_idt          fid,
     switch(storagemode) {  /* switch Interlace */
     case MED_GLOBAL_PFLMODE :
 
-      if ( _MEDfilterBlockOfEntityFullIGlobalCr(fid,nbofentity,nbofvaluesperentity,nbofconstituentpervalue,constituentselect,
+      if ( _MEDfilterBlockOfEntityFullIGlobalCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
 						storagemode,profilename,start,stride,count,blocksize,lastblocksize,filter) < 0 ) {
 	MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	MESSAGE("MED_FULL_INTERLACE, MED_GLOBAL_PFLMODE");
@@ -110,7 +109,7 @@ med_err MEDfilterBlockOfEntityCr(const med_idt          fid,
       }
       break;
     case MED_COMPACT_PFLMODE :
-      if ( _MEDfilterBlockOfEntityFullICompactCr(fid,nbofentity,nbofvaluesperentity,nbofconstituentpervalue,constituentselect,
+      if ( _MEDfilterBlockOfEntityFullICompactCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
 						 storagemode,profilename,start,stride,count,blocksize,lastblocksize,filter) < 0 ) {
 	MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	MESSAGE("MED_FULL_INTERLACE, MED_COMPACT_PFLMODE");
@@ -135,7 +134,7 @@ med_err MEDfilterBlockOfEntityCr(const med_idt          fid,
 
     case MED_GLOBAL_PFLMODE :
 
-      if ( _MEDfilterBlockOfEntityNoIGlobalCr(fid,nbofentity,nbofvaluesperentity,nbofconstituentpervalue,constituentselect,
+      if ( _MEDfilterBlockOfEntityNoIGlobalCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
 					      storagemode,profilename,start,stride,count,blocksize,lastblocksize,filter) < 0 ) {
 	MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	MESSAGE("MED_NO_INTERLACE, MED_GLOBAL_PFLMODE");
@@ -144,7 +143,7 @@ med_err MEDfilterBlockOfEntityCr(const med_idt          fid,
       break;
 
     case MED_COMPACT_PFLMODE :
-      if ( _MEDfilterBlockOfEntityNoICompactCr(fid,nbofentity,nbofvaluesperentity,nbofconstituentpervalue,constituentselect,
+      if ( _MEDfilterBlockOfEntityNoICompactCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
 					       storagemode,profilename,start,stride,count,blocksize,lastblocksize,filter) < 0 ) {
 	MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	MESSAGE("MED_NO_INTERLACE, MED_COMPACT_PFLMODE");

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -36,7 +36,7 @@
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFJNTC (med_int *fid,
+ EDFJNTC (med_int *fid,
                    char *maa_lcl,  unsigned int bidon1, med_int *lon1,
                    char *jn,   unsigned int bidon2, med_int *lon2, 
                    char *desc, unsigned int bidon3, med_int *lon3,
@@ -84,7 +84,7 @@ nedfjntc (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFNJNT (med_int *fid,
+ EDFNJNT (med_int *fid,
                    char *maa_lcl,  unsigned int bidon1, med_int *lon1,
 		   med_int *n
 		   )
@@ -118,13 +118,13 @@ nedfnjnt (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFJNTI (med_int *fid,
+ EDFJNTI (med_int *fid,
                    char *maa_lcl,  unsigned int bidon1, med_int *lon1,
 		   med_int *ind,
-                   char *jn,  
-                   char *desc,
+                   char *jn, unsigned int bidon2,  
+                   char *desc, unsigned int bidon3,
 		   med_int *dom,
-		   char *maa_dist
+		   char *maa_dist, unsigned int bidon4
 		   )
 #else
 med_int 
@@ -183,7 +183,7 @@ nedfjnti (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFJNTE (med_int *fid, 
+ EDFJNTE (med_int *fid, 
 		   char *maa_local,unsigned int bidon1, med_int *lon1,
 		   char *jn,     unsigned int bidon2, med_int *lon2, 
 		   med_int *corrtab, med_int *n,
@@ -224,7 +224,7 @@ nedfjnte (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFJNTL (med_int *fid, 
+ EDFJNTL (med_int *fid, 
 		   char *maa_local,unsigned int bidon1, med_int *lon1,
 		   char *jn,     unsigned int bidon2, med_int *lon2, 
 		   med_int *corrtab, med_int *n,
@@ -256,6 +256,8 @@ nedfjntl (med_int *fid,
   _MEDcstringFree(fn1);
   _MEDcstringFree(fn2);
 
+/* _MEDobjetsOuverts(*fid); */
+
   return(ret);   
 }
 
@@ -267,7 +269,7 @@ nedfjntl (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFJNCO (med_int *fid,
+ EDFJNCO (med_int *fid,
                    char *maa_lcl,  unsigned int bidon1, med_int *lon1,
                    char *jn,   unsigned int bidon2, med_int *lon2, 
 		   med_int * typ_ent_local, med_int * typ_geo_local,
@@ -326,7 +328,7 @@ nedfjnco (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFJTCO (med_int *fid,
+ EDFJTCO (med_int *fid,
                    char *maa_lcl,  unsigned int bidon1, med_int *lon1,
                    char *jn,   unsigned int bidon2, med_int *lon2, 
 		   int *ind,
@@ -387,7 +389,7 @@ nedfjtco (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFGNME (med_int *fid, 
+ EDFGNME (med_int *fid, 
 		   char *maa, unsigned int bidon1, med_int *lon1,
 		   med_int *numtab, med_int *n,
 		   med_int * typ_ent, med_int * typ_geo)
@@ -423,7 +425,7 @@ nedfgnme (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFGNML (med_int *fid, 
+ EDFGNML (med_int *fid, 
 		   char *maa, unsigned int bidon1, med_int *lon1,
 		   med_int *numtab, med_int *n,
 		   med_int * typ_ent, med_int * typ_geo)

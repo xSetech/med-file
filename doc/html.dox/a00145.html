@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier libmedimport.c</title>
+<title>MED fichier: c/2.3.6/test15.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,169 +16,181 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_a46d7e16343b264a6f70ad9d6544d474.html">medimport</a>
-  </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier libmedimport.c</h1><code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
-<code>#include &lt;stdio.h&gt;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00180_source.html">2.3.6/med23v30.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00183_source.html">2.3.6/med23v30_proto.h</a>&gt;</code><br/>
-<code>#include &quot;<a class="el" href="a00182_source.html">2.3.6/med23v30_misc.h</a>&quot;</code><br/>
-<code>#include &lt;libgen.h&gt;</code><br/>
-<code>#include &quot;<a class="el" href="a00332_source.html">MEDimport.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00171_source.html">MAJ_version.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00150_source.html">MAJ_21_22.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00159_source.html">MAJ_231_232.h</a>&quot;</code><br/>
-<code>#include &quot;<a class="el" href="a00160_source.html">MAJ_236_300.h</a>&quot;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de libmedimport.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a00958.jpg" border="0" usemap="#libmedimport_8c_map" alt=""/></div>
-<map name="libmedimport_8c_map" id="libmedimport_8c">
-<area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="228,80,330,107" /><area shape="rect" href="a00174.html" title="med.h" alt="" coords="472,230,531,256" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="354,80,450,107" /><area shape="rect" href="a00180.html" title="2.3.6/med23v30.h" alt="" coords="718,155,846,182" /><area shape="rect" href="a00183.html" title="2.3.6/med23v30_proto.h" alt="" coords="699,230,864,256" /><area shape="rect" href="a00182.html" title="2.3.6/med23v30_misc.h" alt="" coords="700,80,863,107" /><area shape="rect" href="a00332.html" title="MEDimport.h" alt="" coords="1079,80,1178,107" /><area shape="rect" href="a00171.html" title="MAJ_version.h" alt="" coords="1202,80,1311,107" /><area shape="rect" href="a00150.html" title="MAJ_21_22.h" alt="" coords="1335,80,1439,107" /><area shape="rect" href="a00159.html" title="MAJ_231_232.h" alt="" coords="1463,80,1580,107" /><area shape="rect" href="a00160.html" title="MAJ_236_300.h" alt="" coords="1604,80,1722,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="590,304,686,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="580,379,695,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="363,155,456,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="155,155,243,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="40,155,131,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="347,230,448,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="94,230,176,256" /><area shape="rect" href="a00334.html" title="medimport_win_dll.h" alt="" coords="1056,155,1200,182" /></map>
-</div>
+<h1>c/2.3.6/test15.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="comment"> *  (at your option) any later version.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="comment"> */</span>
 
-<p><a href="a00145_source.html">Aller au code source de ce fichier.</a></p>
-<table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Macros</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#aeaff0db5524987a2f50d71ac0162ceb2">_Bool</a>&nbsp;&nbsp;&nbsp;signed char</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#abb452686968e48b67397da5f97445f5b">bool</a>&nbsp;&nbsp;&nbsp;_Bool</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#a65e9886d74aaee76545e83dd09011727">false</a>&nbsp;&nbsp;&nbsp;0</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a>&nbsp;&nbsp;&nbsp;1</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#a665b0cc9ee2ced31785321d55cde349e">__bool_true_false_are_defined</a>&nbsp;&nbsp;&nbsp;1</td></tr>
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#a0be58e5f5a3be382a29ab11a18b6b23e">MEDimport</a> (char *filein, char *fileout)</td></tr>
-<tr><td colspan="2"><h2>Variables</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#addbfa7540e2d024008e842991c1648f5">HAVE_MEDimport</a> = 1</td></tr>
-</table>
-<hr/><h2>Documentation des macros</h2>
-<a class="anchor" id="a665b0cc9ee2ced31785321d55cde349e"></a><!-- doxytag: member="libmedimport.c::__bool_true_false_are_defined" ref="a665b0cc9ee2ced31785321d55cde349e" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define __bool_true_false_are_defined&nbsp;&nbsp;&nbsp;1</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+<span class="comment">/******************************************************************************</span>
+<span class="comment"> * - Nom du fichier : test15.c</span>
+<span class="comment"> *</span>
+<span class="comment"> * - Description : lecture des noeuds d&apos;un maillage MED</span>
+<span class="comment"> *                 a l&apos;aide des routines de niveau 2</span>
+<span class="comment"> *                 - equivalent a test5.c</span>
+<span class="comment"> *</span>
+<span class="comment"> *****************************************************************************/</span>
 
-<p>Définition à la ligne <a class="el" href="a00145_source.html#l00042">42</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+<span class="preprocessor">#include &lt;med.h&gt;</span>
+<span class="preprocessor">#define MESGERR 1</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &quot;med_utils.h&quot;</span>
+<span class="preprocessor">#include &lt;string.h&gt;</span>
 
-</div>
-</div>
-<a class="anchor" id="aeaff0db5524987a2f50d71ac0162ceb2"></a><!-- doxytag: member="libmedimport.c::_Bool" ref="aeaff0db5524987a2f50d71ac0162ceb2" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define _Bool&nbsp;&nbsp;&nbsp;signed char</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_ECRITURE</span>
+<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_LECTURE_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#else</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_CREATION</span>
+<span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<span class="preprocessor"></span>
+<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00750_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
 
-<p>Définition à la ligne <a class="el" href="a00145_source.html#l00036">36</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
 
-</div>
-</div>
-<a class="anchor" id="abb452686968e48b67397da5f97445f5b"></a><!-- doxytag: member="libmedimport.c::bool" ref="abb452686968e48b67397da5f97445f5b" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define bool&nbsp;&nbsp;&nbsp;_Bool</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+{
+  <a name="a1"></a><a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret = 0;
+  <a name="a2"></a><a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
+  <span class="comment">/* la dimension du maillage */</span>
+  <a name="a3"></a><a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> mdim;
+  <span class="comment">/* nom du maillage de longueur maxi MED_TAILLE_NOM */</span>
+  <span class="keywordtype">char</span> maa[<a name="a4"></a><a class="code" href="a00320_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
+  <span class="comment">/* le nombre de noeuds */</span>
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nnoe = 0;
+  <span class="comment">/* table des coordonnees */</span>
+  <a name="a5"></a><a class="code" href="a00320_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *coo;
+  <span class="comment">/* tables des noms et des unites des coordonnees </span>
+<span class="comment">     profil : (dimension*MED_TAILLE_PNOM+1) */</span>
+  <span class="keywordtype">char</span> nomcoo[3*<a name="a6"></a><a class="code" href="a00320_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1];
+  <span class="keywordtype">char</span> unicoo[3*<a class="code" href="a00320_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1];
+  <span class="comment">/* tables des noms, numeros, numeros de familles des noeuds</span>
+<span class="comment">     autant d&apos;elements que de noeuds - les noms ont pout longueur</span>
+<span class="comment">     MED_TAILLE_PNOM */</span>
+  <span class="keywordtype">char</span> *nomnoe;
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *numnoe;
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *nufano; 
+  <a class="code" href="a00320_a5bae89719f710abae216ad1e820fc447.html#a5bae89719f710abae216ad1e820fc447">med_repere</a> rep;
+  <a class="code" href="a00320_a48edc2e2691fff06637b6206deff390f.html#a48edc2e2691fff06637b6206deff390f">med_booleen</a> inonoe,inunoe;
+  <span class="keywordtype">char</span> <a name="a7"></a><a class="code" href="a00318_ad8ab729381f270b100f3d05b6c6676fc.html#ad8ab729381f270b100f3d05b6c6676fc">str</a>[<a class="code" href="a00320_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>+1];
+  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> i;
+  <span class="keywordtype">char</span> desc[<a name="a8"></a><a class="code" href="a00320_aecfdcbb63702f8a9b97643d05cc63888.html#aecfdcbb63702f8a9b97643d05cc63888">MED_TAILLE_DESC</a>+1];
+  <a class="code" href="a00320_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005a">med_maillage</a> type;
 
-<p>Définition à la ligne <a class="el" href="a00145_source.html#l00039">39</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+  <span class="comment">/* Ouverture du fichier passe en argument en lecture seule */</span>
+  <span class="keywordflow">if</span> ((fid= <a name="a9"></a><a class="code" href="a00346_ae0cab324e1ab23d9cf780427f0ad561b.html#ae0cab324e1ab23d9cf780427f0ad561b">MEDouvrir</a>(argv[1],<a name="a10"></a><a class="code" href="a00320_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a1e1c70755b1014521efa67ec9e0eff9b">MED_LECTURE</a>)) &lt; 0) {
+    <a name="a11"></a><a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ouverture du fichier :&quot;</span>);
+    <a name="a12"></a><a class="code" href="a00348_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(argv[1]);
+    <span class="keywordflow">return</span> -1;
+  }
 
-</div>
-</div>
-<a class="anchor" id="a65e9886d74aaee76545e83dd09011727"></a><!-- doxytag: member="libmedimport.c::false" ref="a65e9886d74aaee76545e83dd09011727" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define false&nbsp;&nbsp;&nbsp;0</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+  <span class="comment">/* Lecture des infos concernant le premier maillage */</span>
+  <span class="keywordflow">if</span> (<a name="a13"></a><a class="code" href="a00346_ae3f79506613f66c077578ff43d3ea4d5.html#ae3f79506613f66c077578ff43d3ea4d5">MEDmaaInfo</a>(fid,1,maa,&amp;mdim,&amp;type,desc) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des informations du 1er maillage&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Maillage de nom : %s et de dimension : &quot;</span><a name="a14"></a><a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,maa,mdim);
 
-<p>Définition à la ligne <a class="el" href="a00145_source.html#l00040">40</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+  <span class="comment">/* Lecture du nombre de noeuds */</span>
+  <span class="keywordflow">if</span> ((nnoe = <a name="a15"></a><a class="code" href="a00346_ab44248903040eef960e014d37a72791b.html#ab44248903040eef960e014d37a72791b">MEDnEntMaa</a>(fid,maa,<a name="a16"></a><a class="code" href="a00320_a646b5c79451d55ea9cda40bd16f090dd.html#a646b5c79451d55ea9cda40bd16f090ddad43fad674e69c95d9e5e90b031ddc346">MED_COOR</a>,<a name="a17"></a><a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a>,0,0)) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du nombre de noeuds &quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Nombre de noeuds : %d \n&quot;</span>,nnoe);
 
-</div>
-</div>
-<a class="anchor" id="a41f9c5fb8b08eb5dc3edce4dcb37fee7"></a><!-- doxytag: member="libmedimport.c::true" ref="a41f9c5fb8b08eb5dc3edce4dcb37fee7" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define true&nbsp;&nbsp;&nbsp;1</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+  <span class="comment">/* Allocations memoires */</span>
+  <span class="comment">/* table des coordonnees </span>
+<span class="comment">     profil : (dimension * nombre de noeuds ) */</span>
+  <span class="keywordflow">if</span> (nnoe &gt; 0) {
+    coo = (<a class="code" href="a00320_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00320_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a>)*nnoe*mdim);
+    <span class="comment">/* table des des numeros, des numeros de familles des noeuds</span>
+<span class="comment">       profil : (nombre de noeuds) */</span>
+    numnoe = (<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*nnoe);
+    nufano = (<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>*) malloc(<span class="keyword">sizeof</span>(<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>)*nnoe);
+    <span class="comment">/* table des noms des noeuds </span>
+<span class="comment">       profil : (nnoe*MED_TAILLE_PNOM+1) */</span>
+    nomnoe = (<span class="keywordtype">char</span>*) malloc(<a class="code" href="a00320_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>*nnoe+1);
 
-<p>Définition à la ligne <a class="el" href="a00145_source.html#l00041">41</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+    <span class="comment">/* Lecture des noeuds : </span>
+<span class="comment">       - Coordonnees</span>
+<span class="comment">       - Noms (optionnel dans un fichier MED) </span>
+<span class="comment">       - Numeros (optionnel dans un fichier MED) </span>
+<span class="comment">       - Numeros de familles    */</span>
+    <span class="keywordflow">if</span> (<a name="a18"></a><a class="code" href="a00346_a3a55143e1d3f65ea1943918b86c62c66.html#a3a55143e1d3f65ea1943918b86c62c66">MEDnoeudsLire</a>(fid,maa,mdim,coo,<a name="a19"></a><a class="code" href="a00320_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,&amp;rep,nomcoo,unicoo,
+                      nomnoe,&amp;inonoe,numnoe,&amp;inunoe,nufano,nnoe) &lt; 0) {
+      <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture des noeuds du maillage&quot;</span>);
+      ret = -1;
+    }
 
-</div>
-</div>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="a0be58e5f5a3be382a29ab11a18b6b23e"></a><!-- doxytag: member="libmedimport.c::MEDimport" ref="a0be58e5f5a3be382a29ab11a18b6b23e" args="(char *filein, char *fileout)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int MEDimport </td>
-          <td>(</td>
-          <td class="paramtype">char *&nbsp;</td>
-          <td class="paramname"> <em>filein</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *&nbsp;</td>
-          <td class="paramname"> <em>fileout</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+    <span class="comment">/* Affichage */</span>
+    <span class="keywordflow">if</span> (ret == 0) {
+      printf(<span class="stringliteral">&quot;Type de repere : %d \n&quot;</span>,rep);
+      printf(<span class="stringliteral">&quot;Nom des coordonnees : \n&quot;</span>);
+      <span class="keywordflow">for</span> (i=0;i&lt;mdim;i++) {
+        strncpy(str,nomcoo+i*<a class="code" href="a00320_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>,MED_TAILLE_PNOM);
+        str[MED_TAILLE_PNOM] = <span class="charliteral">&apos;\0&apos;</span>;
+        printf(<span class="stringliteral">&quot;%s &quot;</span>,str);
+      }
+      printf(<span class="stringliteral">&quot;\nUnites des coordonnees : \n&quot;</span>);
+      <span class="keywordflow">for</span> (i=0;i&lt;mdim;i++) {
+        strncpy(str,unicoo+i*<a class="code" href="a00320_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>,MED_TAILLE_PNOM);
+        str[MED_TAILLE_PNOM] = <span class="charliteral">&apos;\0&apos;</span>;
+        printf(<span class="stringliteral">&quot;%s &quot;</span>,str);
+      }     
+      printf(<span class="stringliteral">&quot;\nCoordonnees des noeuds : \n&quot;</span>);
+      <span class="keywordflow">for</span> (i=0;i&lt;nnoe*mdim;i++)
+        printf(<span class="stringliteral">&quot;%f &quot;</span>,*(coo+i));
+      <span class="keywordflow">if</span> (inonoe) {
+        printf(<span class="stringliteral">&quot;\nNoms des noeuds : \n&quot;</span>);
+        <span class="keywordflow">for</span> (i=0;i&lt;nnoe;i++) {
+          strncpy(str,nomnoe+i*<a class="code" href="a00320_aa91a291a9736ce1ad33b5be657106edb.html#aa91a291a9736ce1ad33b5be657106edb">MED_TAILLE_PNOM</a>,MED_TAILLE_PNOM);
+          str[MED_TAILLE_PNOM] = <span class="charliteral">&apos;\0&apos;</span>;
+          printf(<span class="stringliteral">&quot; %s &quot;</span>,str);
+        }
+      }
+      <span class="keywordflow">if</span> (inunoe) {
+        printf(<span class="stringliteral">&quot;\nNumeros des noeuds : \n&quot;</span>);
+        <span class="keywordflow">for</span> (i=0;i&lt;nnoe;i++)
+          printf(<span class="stringliteral">&quot;%d &quot;</span>,*(numnoe+i));
+      }
+      printf(<span class="stringliteral">&quot;\nNumeros des familles des noeuds : \n&quot;</span>);
+      <span class="keywordflow">for</span> (i=0;i&lt;nnoe;i++)
+        printf(<a class="code" href="a00348_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; &quot;</span>,*(nufano+i));
+      printf(<span class="stringliteral">&quot;\n&quot;</span>);
+    }
 
-<p>Définition à la ligne <a class="el" href="a00145_source.html#l00094">94</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+    <span class="comment">/* Liberation memoire */</span>
+    free(coo);
+    free(nomnoe);
+    free(numnoe);
+    free(nufano);
+  }
 
-</div>
-</div>
-<hr/><h2>Documentation des variables</h2>
-<a class="anchor" id="addbfa7540e2d024008e842991c1648f5"></a><!-- doxytag: member="libmedimport.c::HAVE_MEDimport" ref="addbfa7540e2d024008e842991c1648f5" args="" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int <a class="el" href="a00145.html#addbfa7540e2d024008e842991c1648f5">HAVE_MEDimport</a> = 1</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
+  <span class="comment">/* Fermeture du fichier */</span>
+  <span class="keywordflow">if</span> (<a name="a20"></a><a class="code" href="a00346_ac4f893f1942397b74f4fb57f5ff99ca6.html#ac4f893f1942397b74f4fb57f5ff99ca6">MEDfermer</a>(fid) &lt; 0) {
+    <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+ 
+  <span class="keywordflow">return</span> ret;
+}
 
-<p>Définition à la ligne <a class="el" href="a00145_source.html#l00050">50</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
 
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:32 2011 pour MED fichier par&nbsp;
+
+
+</pre></div> </div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

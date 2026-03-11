@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -45,7 +45,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MPRFCRE(med_int *fid, char *pname, unsigned int bidon1, med_int *lon1,
+MPRFCRE(med_int *fid, char *pname, unsigned int bidon1, med_int *lon1,
                   med_int *type, char *desc, unsigned int bidon2, med_int *lon2,
 		  char *dtunit, unsigned int bidon3, med_int *lon3)
 #else
@@ -83,7 +83,7 @@ nmprfcre(med_int *fid, char *pname, med_int *lon1,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MPRFRVW(med_idt *fid, char *name, unsigned int bidon1, med_int *namelen,
+MPRFRVW(med_idt *fid, char *name, unsigned int bidon1, med_int *namelen,
 		  med_int *numdt, med_int *numit, med_float *dt,
 		  med_float *val)
 #else
@@ -116,7 +116,7 @@ nmprfrvw(med_idt *fid, char *name, med_int *namelen,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MPRFIVW(med_idt *fid, char *name, unsigned int bidon1, med_int *namelen,
+MPRFIVW(med_idt *fid, char *name, unsigned int bidon1, med_int *namelen,
 		  med_int *numdt, med_int *numit, med_float *dt,
 		  med_int *val)
 #else
@@ -150,7 +150,7 @@ nmprfivw(med_idt *fid, char *name, med_int *namelen,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MPRFRVR(med_idt *fid, char *name, unsigned int bidon1, med_int *namelen,
+MPRFRVR(med_idt *fid, char *name, unsigned int bidon1, med_int *namelen,
 		  med_int *numdt, med_int *numit, med_float *val)
 #else
 med_int
@@ -180,7 +180,7 @@ nmprfrvr(med_idt *fid, char *name, med_int *namelen,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MPRFIVR(med_idt *fid, char *name, unsigned int bidon1, med_int *namelen,
+MPRFIVR(med_idt *fid, char *name, unsigned int bidon1, med_int *namelen,
 		  med_int *numdt, med_int *numit, med_int *val)
 #else
 med_int
@@ -209,7 +209,7 @@ nmprfivr(med_idt *fid, char *name, med_int *namelen,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MPRFNPR(med_int *fid)
+MPRFNPR(med_int *fid)
 #else
 med_int 
 nmprfnpr(med_int *fid)
@@ -226,7 +226,7 @@ nmprfnpr(med_int *fid)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MPRFPRI(med_int *fid, med_int *it, char *name, unsigned int bidon1, 
+MPRFPRI(med_int *fid, med_int *it, char *name, unsigned int bidon1, 
 		  med_int *type, char *desc, unsigned int bidon2,
 		  char *dtunit, unsigned int bidon3, med_int *nstep) 
 #else
@@ -263,13 +263,13 @@ nmprfpri(med_int *fid, med_int *it, char *name,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MPRFPIN(med_int *fid, char *name, unsigned int bidon1, med_int *namelen,
+MPRFPIN(med_int *fid, char *name, unsigned int bidon1, med_int *namelen,
 		  med_int *type, char *desc, unsigned int bidon2,
 		  char *dtunit, unsigned int bidon3, 
 		  med_int *nstep) 
 #else
 med_int 
-nmprfpin(med_int *fid, med_int *it, char *name, med_int *namelen,
+nmprfpin(med_int *fid, char *name, med_int *namelen,
 	 med_int *type, char *desc,
 	 char *dtunit, med_int *nstep)
 #endif
@@ -306,7 +306,7 @@ nmprfpin(med_int *fid, med_int *it, char *name, med_int *namelen,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MPRFCSI(med_int *fid, char* name, unsigned int bidon1, med_int *namelen,
+MPRFCSI(med_int *fid, char* name, unsigned int bidon1, med_int *namelen,
 		  med_int *it, med_int *numdt, med_int *numit, med_float *dt)
 #else
 med_int

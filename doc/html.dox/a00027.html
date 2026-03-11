@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier _MEDfield23nValue.c</title>
+<title>MED fichier: unittests/c/MEDinterp/Test_MEDfieldInterpWr.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,126 +16,10 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcfa33514a0b2dc319c6500a3d06641e.html">ci</a>
-  </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier _MEDfield23nValue.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<code>#include &lt;stdlib.h&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de _MEDfield23nValue.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a00857.jpg" border="0" usemap="#__MEDfield23nValue_8c_map" alt=""/></div>
-<map name="__MEDfield23nValue_8c_map" id="__MEDfield23nValue_8c">
-<area shape="rect" href="a00174.html" title="med.h" alt="" coords="419,230,477,256" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="101,80,203,107" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="317,80,413,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="400,304,496,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="299,379,413,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="204,155,297,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="321,155,409,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="89,155,180,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="200,230,301,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="93,230,176,256" /></map>
-</div>
-
-<p><a href="a00027_source.html">Aller au code source de ce fichier.</a></p>
-<table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00027.html#af1ab78658c7522e0f697d3e7a3d4f2fb">_MEDfield23nValue</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const fieldname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> entitytype, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype, const char *const meshname, char *const profilename, const int profileit, const <a class="el" href="a00174.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a> storagemode, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const profilesize, char *const localizationname, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofintegrationpoint)</td></tr>
-</table>
-<hr/><h2>Documentation des fonctions</h2>
-<a class="anchor" id="af1ab78658c7522e0f697d3e7a3d4f2fb"></a><!-- doxytag: member="_MEDfield23nValue.c::_MEDfield23nValue" ref="af1ab78658c7522e0f697d3e7a3d4f2fb" args="(const med_idt fid, const char *const fieldname, const med_int numdt, const med_int numit, const med_entity_type entitytype, const med_geometry_type geotype, const char *const meshname, char *const profilename, const int profileit, const med_storage_mode storagemode, med_int *const profilesize, char *const localizationname, med_int *const nbofintegrationpoint)" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> _MEDfield23nValue </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
-          <td class="paramname"> <em>fid</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *const &nbsp;</td>
-          <td class="paramname"> <em>fieldname</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
-          <td class="paramname"> <em>numdt</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
-          <td class="paramname"> <em>numit</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
-          <td class="paramname"> <em>entitytype</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
-          <td class="paramname"> <em>geotype</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *const &nbsp;</td>
-          <td class="paramname"> <em>meshname</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *const &nbsp;</td>
-          <td class="paramname"> <em>profilename</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int&nbsp;</td>
-          <td class="paramname"> <em>profileit</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="a00174.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a>&nbsp;</td>
-          <td class="paramname"> <em>storagemode</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
-          <td class="paramname"> <em>profilesize</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *const &nbsp;</td>
-          <td class="paramname"> <em>localizationname</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
-          <td class="paramname"> <em>nbofintegrationpoint</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-
-<p>Définition à la ligne <a class="el" href="a00027_source.html#l00027">27</a> du fichier <a class="el" href="a00027_source.html">_MEDfield23nValue.c</a>.</p>
-
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:25 2011 pour MED fichier par&nbsp;
+<h1>unittests/c/MEDinterp/Test_MEDfieldInterpWr.c</h1><div class="fragment"><pre class="fragment"></pre></div> </div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

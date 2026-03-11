@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -43,16 +43,16 @@ int main (int argc, char **argv)
   med_int           _elementdim=0;
   char              _supportmeshname[MED_NAME_SIZE+1]="";
   med_entity_type   _entitytype=MED_UNDEF_ENTITY_TYPE;
-  med_int           _nbofnode=0;
-  med_int           _nbofcell=0;
+  med_int           _nnode=0;
+  med_int           _ncell=0;
   med_geometry_type _geocelltype=MED_NONE;
-  med_int           _nbofconstantattribute=0;
+  med_int           _nconstantattribute=0;
   med_bool          _anyprofile=0;
-  med_int           _nbofvariableattribute=0;
+  med_int           _nvariableattribute=0;
 
   char               _constattname[MED_NAME_SIZE+1]="";
   med_attribute_type _constatttype=MED_ATT_UNDEF;
-  med_int            _nbofcomponent=0;
+  med_int            _ncomponent=0;
   med_entity_type    _attentitytype=MED_UNDEF_ENTITY_TYPE;
   char               _profilename[MED_NAME_SIZE+1]="";
   med_int            _profilesize=0;
@@ -77,48 +77,48 @@ int main (int argc, char **argv)
 			     &_elementdim,
 			     _supportmeshname,
 			     &_entitytype,
-			     &_nbofnode,
-			     &_nbofcell,
+			     &_nnode,
+			     &_ncell,
 			     &_geocelltype,
-			     &_nbofconstantattribute,
+			     &_nconstantattribute,
 			     &_anyprofile,
-			     &_nbofvariableattribute
+			     &_nvariableattribute
 			     ) ) return -1;
 
-    fprintf(stdout,"Elément de structure n° %d |%s| de type géométrique n° %d et de dimension %d\n",
+    fprintf(stdout,"Elément de structure n° %d |%s| de type géométrique n° %d et de dimension %"IFORMAT"\n",
 	    _i,_elementname,_geotype,_elementdim);
     if ( strlen(_supportmeshname) ) {
       fprintf(stdout,"\t Maillage support de nom |%s|",_supportmeshname);
-      if (_nbofcell)
-	fprintf(stdout," avec %d maille(s) de type %d et ",_nbofcell,_geocelltype);
-      if (_nbofnode)
-	fprintf(stdout," avec %d noeud(s)\n",_nbofnode);
+      if (_ncell)
+	fprintf(stdout," avec %d maille(s) de type %d et ",_ncell,_geocelltype);
+      if (_nnode)
+	fprintf(stdout," avec %d noeud(s)\n",_nnode);
       else {
 	fprintf(stderr,"\n Erreur : les noeuds doivent être définis s'il existe un maillage support\n");
       }
     } else
       fprintf(stdout,"\t Maillage support implicite sur noeud\n");
-    fprintf(stdout,"\t Nombre d'attribut(s) constant(s) : %d",_nbofconstantattribute);
+    fprintf(stdout,"\t Nombre d'attribut(s) constant(s) : %d",_nconstantattribute);
     if (_anyprofile) fprintf(stdout,", avec profil.\n"); else fprintf(stdout,", sans profil.\n");
-    if ( _nbofconstantattribute ) {
-      for (_j=1;_j<=_nbofconstantattribute;++_j) {
+    if ( _nconstantattribute ) {
+      for (_j=1;_j<=_nconstantattribute;++_j) {
 	if ( MEDstructElementConstAttInfo(_fid, _elementname,_j,
-					  _constattname, &_constatttype, &_nbofcomponent,
+					  _constattname, &_constatttype, &_ncomponent,
 					  &_attentitytype, _profilename, &_profilesize ) ) return -1;
 
-	fprintf(stdout,"\t\t Attribut constant de nom |%s| de type %d à %d composantes\n",
-		_constattname,_constatttype,_nbofcomponent);
-	fprintf(stdout,"\t\t  Cet Attribut est attaché au type d'entité  %d avec un profil |%s| de taille %d\n",
+	fprintf(stdout,"\t\t Attribut constant de nom |%s| de type %d à "IFORMAT" composantes\n",
+		_constattname,_constatttype,_ncomponent);
+	fprintf(stdout,"\t\t  Cet Attribut est attaché au type d'entité  %d avec un profil |%s| de taille "IFORMAT"\n",
 		_attentitytype,_profilename,_profilesize);
 
 	if (!_profilesize)
-	  if (_attentitytype == MED_NODE) _profilesize = _nbofnode; else _profilesize=_nbofcell;
-	_n     = _nbofcomponent*_profilesize;
+	  if (_attentitytype == MED_NODE) _profilesize = _nnode; else _profilesize=_ncell;
+	_n     = _ncomponent*_profilesize;
 	if ( _attentitytype == MED_ATT_NAME) ++_n;
 	_value = (unsigned char *) malloc(_n*MEDstructElementAttSizeof(_constatttype));
 	if ( _attentitytype == MED_ATT_NAME) --_n;
 
-/* 	  ISCRUTE(_nbofcomponent);ISCRUTE(_profilesize);ISCRUTE(MEDstructElementAttSizeof(_constatttype)); */
+/* 	  ISCRUTE(_ncomponent);ISCRUTE(_profilesize);ISCRUTE(MEDstructElementAttSizeof(_constatttype)); */
 	if ( MEDstructElementConstAttRd(_fid, _elementname,_constattname, _value ) < 0 ) return -1;
 
 	fprintf(stdout,"\t\t  Cet Attribut a pour valeurs : \n");
@@ -144,7 +144,7 @@ int main (int argc, char **argv)
 
       }
     }
-    fprintf(stdout,"\t Nombre d'attributs variables : %d\n",_nbofvariableattribute);
+    fprintf(stdout,"\t Nombre d'attributs variables : %d\n",_nvariableattribute);
 
   }
 

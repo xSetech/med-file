@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -16,10 +16,13 @@
  */
 #include "MEDversionedApi3.hxx"
 
-// extern "C" {
+
+extern "C" {
+#include "med_config.h"
+}
+
 #include "med_versioned.h"
 #include <med_utils.h>
-// }
 
 using namespace std;
 
@@ -31,7 +34,7 @@ MED_VERSIONED_API3& MED_VERSIONED_API3::Instance() {
 }
 
 void MED_VERSIONED_API3::f77ApiIsSet() {
-  //SSCRUTE ("initMedVersionedApi3F thing");
+//   SSCRUTE ("initMedVersionedApi3F thing");
   _f77ApiIsSet=true;
 }
 

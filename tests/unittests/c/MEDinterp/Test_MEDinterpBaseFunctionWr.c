@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -46,20 +46,20 @@ int main (int argc, char **argv)
   const char         _interpname1[]   ="interpname1";
   med_geometry_type  _geotype1        =MED_TRIA3;
   med_bool           _cellnodes1      =MED_TRUE;
-  med_int            _nbofbasisfunc1  =3;
-  med_int            _nbofvariable1   =2;
+  med_int            _nbasisfunc1  =3;
+  med_int            _nvariable1   =2;
   med_int            _maxdegree1      =1;
   med_int            _nmaxcoefficient1=3;
 
-  const med_int         _nbofcoefficient1_1 = 3;
+  const med_int         _ncoefficient1_1 = 3;
   const med_int   const _power1_1[]         = {0,0,1,0,0,1};
   const med_float const _coefficient1_1[]   = {1,-1,-1};
 
-  const med_int         _nbofcoefficient1_2 = 1;
+  const med_int         _ncoefficient1_2 = 1;
   const med_int   const _power1_2[]         = {0,0,1,0,0,0};
   const med_float const _coefficient1_2[]   = {0,1,0};
 
-  const med_int         _nbofcoefficient1_3 = 1;
+  const med_int         _ncoefficient1_3 = 1;
   const med_int   const _power1_3[]         = {0,0,0,0,0,1};
   const med_float const _coefficient1_3[]   = {0,0,1};
 
@@ -73,7 +73,7 @@ int main (int argc, char **argv)
   if ( (_ret = MEDinterpBaseFunctionWr( _fid,
 					_interpname1,
 					1,
-					_nbofcoefficient1_1,
+					_ncoefficient1_1,
 					_power1_1,
 					_coefficient1_1) <0) ) {
     MESSAGE("Erreur à l'écriture de la fonction de base n°1 de la fct. d'intp n°1");
@@ -83,7 +83,7 @@ int main (int argc, char **argv)
   if ( (_ret = MEDinterpBaseFunctionWr( _fid,
 					_interpname1,
 					2,
-					_nbofcoefficient1_2,
+					_ncoefficient1_2,
 					_power1_2,
 					_coefficient1_2) <0) ) {
     MESSAGE("Erreur à l'écriture de la fonction de base n°2 de la fct. d'intp n°1");
@@ -93,7 +93,7 @@ int main (int argc, char **argv)
   if ( (_ret = MEDinterpBaseFunctionWr( _fid,
 					_interpname1,
 					3,
-					_nbofcoefficient1_3,
+					_ncoefficient1_3,
 					_power1_3,
 					_coefficient1_3) <0) ) {
     MESSAGE("Erreur à l'écriture de la fonction de base n°3 de la fct. d'intp n°1");

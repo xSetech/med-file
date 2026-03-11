@@ -3,7 +3,7 @@ include $(srcdir)/../config/medimport.common
 
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 
-AM_CPPFLAGS+=-I$(srcdir)/../include
+AM_CPPFLAGS+=-I$(srcdir)/../include -DMED_MESGERR_FOR_TOOLS
 
 noinst_LTLIBRARIES = libMaj231To232.la
 libMaj231To232_la_SOURCES   = \

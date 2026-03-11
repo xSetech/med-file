@@ -5,10 +5,11 @@
   \param name    \interpname
   \param gtype       \geotype
   \param cnode      \cellnode
-  \param nvar  \nbofvariable
+  \param nvar  \nvariable
   \param maxd     \maxdegree
   \param nmaxc      \nmaxcoef
   \param cret  \error
+  \see MEDinterpCr
   \details \MEDinterpCrDetails
 */
 
@@ -18,10 +19,11 @@
   \param fid             \fid
   \param name      \interpname
   \param it     \basisfuncit
-  \param nc        \nbofcoef
+  \param nc        \ncoef
   \param pw           \power
   \param co     \coefficient
   \param cret  \error	
+  \see MEDinterpBaseFunctionWr
   \details \MEDinterpBaseFunctionWrDetails
 */
 
@@ -31,10 +33,11 @@
   \param fid             \fid
   \param name      \interpname
   \param it     \basisfuncit
-  \param nc        \nbofcoef
+  \param nc        \ncoef
   \param pw           \power
   \param co     \coefficient
   \param cret  \error	
+  \see MEDinterpBaseFunctionRd
   \details \MEDinterpBaseFunctionRdDetails
 */
 
@@ -45,6 +48,7 @@
    \param fid  \fid
    \param n \ninterp
    \param cret \error
+   \see MEDnInterp
    \details \MEDnInterpDetails
 */
 
@@ -56,11 +60,12 @@
   \param name    \interpname
   \param gtype       \geotype
   \param cnode      \cellnode
-  \param nbf \nbofbasisfunc
-  \param nvar  \nbofvariable
+  \param nbf \nbasisfunc
+  \param nvar  \nvariable
   \param maxd     \maxdegree
   \param nmaxc      \nmaxcoef
   \param cret \error
+  \see MEDinterpInfoByName
   \details \MEDinterpInfoByNameDetails
 */
 
@@ -73,11 +78,12 @@
   \param name    \interpname
   \param gtype       \geotype
   \param cnode      \cellnode
-  \param nbf \nbofbasisfunc
-  \param nvar  \nbofvariable
+  \param nbf \nbasisfunc
+  \param nvar  \nvariable
   \param maxd     \maxdegree
   \param nmaxc      \nmaxcoef
   \param cret \error
+  \see MEDinterpInfo
   \details \MEDinterpInfoDetails
 */
 
@@ -87,7 +93,8 @@
    \param fid             \fid
    \param name      \name
    \param it     \basisfuncit
-   \param n \nbofcoef
+   \param n \ncoef
    \param cret \error
+   \see MEDinterpBaseFunctionCoefSize
    \details \MEDinterpBaseFunctionCoefSizeDetails
 */

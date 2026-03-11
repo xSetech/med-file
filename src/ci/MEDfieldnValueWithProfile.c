@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -35,7 +35,7 @@
   \param profilename \profilename
   \param profilesize \profilesize
   \param localizationname \localizationname
-  \param nbofintegrationpoint \nbofintegrationpoint
+  \param nintegrationpoint \nintegrationpoint
   \retval med_int \nvalue
   \details \MEDfieldnValueWithProfileDetails
   \par Remarques
@@ -53,7 +53,7 @@ MEDfieldnValueWithProfile(const med_idt fid,
 			  char * const profilename, 
 			  med_int * const profilesize,
 			  char * const localizationname, 
-			  med_int * const nbofintegrationpoint)
+			  med_int * const nintegrationpoint)
 {
  med_int  _ret=-1;
  char     _profilename[MED_NAME_SIZE+1]="";
@@ -61,7 +61,7 @@ MEDfieldnValueWithProfile(const med_idt fid,
 			      entitype,  geotype,
 			      _profilename,profileit,
 			      storagemode, profilesize,
-			      localizationname, nbofintegrationpoint)) < 0) {
+			      localizationname, nintegrationpoint)) < 0) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);SSCRUTE("_MEDfieldnValue");
     goto ERROR;

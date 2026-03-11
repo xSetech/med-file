@@ -2,6 +2,8 @@ include $(top_srcdir)/config/automake.common
 
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 
+if ENABLE_FORTRAN
+
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no"
 #TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool\ --mode=execute\ valgrind\ --error-limit=no"
@@ -72,7 +74,7 @@ TESTS = $(TESTS_ECR) $(TESTS_LEC)
 
 EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test20.sh test5.sh test7.sh test9.sh test11.sh test11b.sh test13.sh test15.sh test17.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh test29.sh test30.sh test31.sh test32.sh test33.sh
 #test19.sh      
-
+EXTRA_DIST+=CMakeLists.txt
 
 LDADD = $(top_builddir)/src/libmed.la
 #test1_LDADD = ....la
@@ -82,6 +84,9 @@ test27 test28 test29 test31 test32 test33 $(mycheckPROGRAMS)
 #test19  
 
 test1_SOURCES = test1.f
+#Test d'édition des liens avec le C++ sur test1
+#nodist_EXTRA_test1_SOURCES = dummy.cxx
+#test1_LDADD =  $(top_builddir)/src/libmed.la $(FLIBS)
 test2_SOURCES = test2.f
 test3_SOURCES = test3.f
 test4_SOURCES = test4.f
@@ -150,3 +155,4 @@ CLEANFILES= \
 
 SUBDIRS = dumps.ref . 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
 
+endif

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,17 +27,23 @@
 
 void _MEDfileObjectsUnmount236(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt         fid           = va_arg(params,const med_idt          );
-  const med_idt         mid           = va_arg(params,const med_idt          );
-  const med_class       medclass      = va_arg(params,const med_class        );
-  med_err *             fret          = va_arg(params, med_err *);
-
   med_err _ret = -1;
   char _link[2*MED_NAME_SIZE+1];
   char _mountPath[2*MED_NAME_SIZE+1];
+
+  MED_VARGS_DECL(const, med_idt         , , fid           );
+  MED_VARGS_DECL(const, med_idt         , , mid           );
+  MED_VARGS_DECL(const, med_class       , , medclass      );
+  MED_VARGS_DECL(, med_err *             ,, fret          );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt         , , fid           );
+  MED_VARGS_DEF(const, med_idt         , , mid           );
+  MED_VARGS_DEF(const, med_class       , , medclass      );
+  MED_VARGS_DEF(, med_err *             ,, fret          );
+
 
   _MEDmodeErreurVerrouiller();
 

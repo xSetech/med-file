@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -26,7 +26,7 @@
 /**\ingroup MEDlocalization
   \brief \MEDnLocalizationBrief
   \param fid \fid
-  \retval med_int  \nboflocalization
+  \retval med_int  \nlocalization
   \details \MEDnLocalizationDetails
   \par Remarques
   \MEDlocalizationDef

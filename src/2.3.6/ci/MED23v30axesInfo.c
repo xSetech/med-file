@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,10 +32,10 @@ MED23v30axesInfo(med_idt fid, char *maa, med_repere *type_rep,
   med_idt      maaid=0, noeid=0;
   med_idt      dataset[3]= {0} ;
   char         *griddatasetname[3]={MED_NOM_IN1,MED_NOM_IN2,MED_NOM_IN3};
-  med_int      _nbofdataset=1;
+  med_int      _ndataset=1;
   char         chemin[MED_TAILLE_MAA+MED_TAILLE_NOM+1];
   med_int      type_rep_int;
-  med_int      _spacedim=0,_meshdim=0,_nbofsubstring=0;
+  med_int      _spacedim=0,_meshdim=0,_nsubstring=0;
   med_int      att=0;
   med_maillage maillage_type;
   med_type_grille type;
@@ -63,7 +63,7 @@ MED23v30axesInfo(med_idt fid, char *maa, med_repere *type_rep,
   if ( _MEDattrEntierLire(maaid,MED_NOM_DIM,&_meshdim) < 0) { /*ICI;*/ goto ERROR;}
 
   if ( (_spacedim = MEDdimEspaceLire(fid, maa) < 0 ) ) _spacedim=_meshdim;
-  _nbofsubstring = _spacedim;
+  _nsubstring = _spacedim;
 
   /*
    * Si le Data Group "NOE" n'existe pas => erreur
@@ -90,10 +90,10 @@ MED23v30axesInfo(med_idt fid, char *maa, med_repere *type_rep,
     type = (med_type_grille) att;
 
     if (type != MED_GRILLE_STANDARD) {
-      _nbofdataset=_meshdim;
-      _nbofsubstring = 1;
+      _ndataset=_meshdim;
+      _nsubstring = 1;
 
-      for (_i= 0; _i<_nbofdataset; ++_i) {
+      for (_i= 0; _i<_ndataset; ++_i) {
 	if ((dataset[_i] = _MEDdatasetOuvrir(noeid,griddatasetname[_i])) < 0) { /*ICI;*/goto ERROR;}
       }
     } else {
@@ -117,13 +117,13 @@ MED23v30axesInfo(med_idt fid, char *maa, med_repere *type_rep,
     else
       *type_rep = (med_repere) type_rep_int;
 
-  for (_i= 0; _i<_nbofdataset; ++_i) {
+  for (_i= 0; _i<_ndataset; ++_i) {
 
     /*
      * Attribut "NOM"
      */
     _ptmp =&nom[MED_TAILLE_PNOM*_i];
-    if ( _MEDattrStringLire(dataset[_i],MED_NOM_NOM,_nbofsubstring*MED_TAILLE_PNOM,
+    if ( _MEDattrStringLire(dataset[_i],MED_NOM_NOM,_nsubstring*MED_TAILLE_PNOM,
 			    _ptmp) < 0)
       { /*ICI;*/ goto ERROR;}
 
@@ -137,7 +137,7 @@ MED23v30axesInfo(med_idt fid, char *maa, med_repere *type_rep,
       *(_ptmp+MED_TAILLE_PNOM)='\0';
     }
 
-/*     ISCRUTE(_nbofsubstring); */
+/*     ISCRUTE(_nsubstring); */
 /*     ISCRUTE(dataset[_i]); */
 /*     SSCRUTE(nom); */
 /*     SSCRUTE(&nom[MED_TAILLE_PNOM*_i]); */
@@ -146,7 +146,7 @@ MED23v30axesInfo(med_idt fid, char *maa, med_repere *type_rep,
      * Attribut "UNI"
      */
     _ptmp =&unit[MED_TAILLE_PNOM*_i];
-    if ( _MEDattrStringLire(dataset[_i],MED_NOM_UNI,_nbofsubstring*MED_TAILLE_PNOM,
+    if ( _MEDattrStringLire(dataset[_i],MED_NOM_UNI,_nsubstring*MED_TAILLE_PNOM,
 			    _ptmp) < 0)
       { /*ICI;*/ goto ERROR;}
 
@@ -169,7 +169,7 @@ MED23v30axesInfo(med_idt fid, char *maa, med_repere *type_rep,
   _ret = 0;
  ERROR:
 
-  for (_i= 0; _i<_nbofdataset; ++_i)
+  for (_i= 0; _i<_ndataset; ++_i)
     if (dataset[_i] > 0 )
       if ( _MEDdatasetFermer(dataset[_i]) < 0)
 	_ret= -1;

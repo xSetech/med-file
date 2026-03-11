@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -43,12 +43,12 @@ int main (int argc, char **argv)
   med_int           _elementdim=0;
   char              _supportmeshname[MED_NAME_SIZE+1]="";
   med_entity_type   _entitytype=MED_UNDEF_ENTITY_TYPE;
-  med_int           _nbofnode=0;
-  med_int           _nbofcell=0;
+  med_int           _nnode=0;
+  med_int           _ncell=0;
   med_geometry_type _geocelltype=MED_NONE;
-  med_int           _nbofconstantattribute=0;
+  med_int           _nconstantattribute=0;
   med_bool          _anyprofile=0;
-  med_int           _nbofvariableattribute=0;
+  med_int           _nvariableattribute=0;
 
 
   /* Ouverture en mode lecture du fichier Test_MEDstructuElement.med */
@@ -70,12 +70,12 @@ int main (int argc, char **argv)
 			     &_elementdim,
 			     _supportmeshname,
 			     &_entitytype,
-			     &_nbofnode,
-			     &_nbofcell,
+			     &_nnode,
+			     &_ncell,
 			     &_geocelltype,
-			     &_nbofconstantattribute,
+			     &_nconstantattribute,
 			     &_anyprofile,
-			     &_nbofvariableattribute
+			     &_nvariableattribute
 			     )
     ) return -1;
 
@@ -83,18 +83,19 @@ int main (int argc, char **argv)
 	    _i,_elementname,_geotype,_elementdim);
     if ( strlen(_supportmeshname) ) {
       fprintf(stdout,"\t Maillage support de nom |%s|",_supportmeshname);
-      if (_nbofcell)
-	fprintf(stdout," avec %d mailles de type %d et ",_nbofcell,_geocelltype);
-      if (_nbofnode)
-	fprintf(stdout," avec %d noeuds\n",_nbofnode);
+      if (_ncell)
+	fprintf(stdout," avec %d mailles de type %d et ",_ncell,_geocelltype);
+      if (_nnode)
+	fprintf(stdout," avec %d noeuds\n",_nnode);
       else {
 	fprintf(stderr,"\n Erreur : les noeuds doivent être définis s'il existe un maillage support\n");
       }
     } else
       fprintf(stdout," avec support implicite sur noeud\n");
-      fprintf(stdout,"\t Nombre d'attributs constants : %d",_nbofconstantattribute);
-      if (_anyprofile) fprintf(stdout,", avec profil.\n"); else fprintf(stdout,", sans profil.\n");
-      fprintf(stdout,"\t Nombre d'attributs variables : %d\n",_nbofvariableattribute);
+
+   fprintf(stdout,"\t Nombre d'attributs constants : %d",_nconstantattribute);
+   if (_anyprofile) fprintf(stdout,", avec profil.\n"); else fprintf(stdout,", sans profil.\n");
+   fprintf(stdout,"\t Nombre d'attributs variables : %d\n",_nvariableattribute);
 
   }
 

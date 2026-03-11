@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -48,6 +48,8 @@ MEDmeshGridStructRd(const med_idt               fid,
   med_int         _meshdim     = 0;
   char            _meshpath[MED_TAILLE_MAA+MED_NAME_SIZE+1]=MED_MAA;
   int             _i=0;
+
+  med_int * _ptr;
 
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -102,7 +104,7 @@ MEDmeshGridStructRd(const med_idt               fid,
       SSCRUTE(meshname);ISCRUTE_int(_gridtype);goto ERROR;
     }
 
-    med_int * _ptr=gridstruct+_i;
+    _ptr=gridstruct+_i;
     if (_MEDmeshAdvancedRd(fid,
 			   meshname,
 			   _datatype,

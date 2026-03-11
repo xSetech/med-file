@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MEDmeshNodeCoordinateRd.c</title>
+<title>MED fichier: Référence du fichier MEDfield23ComputingStepMeshInfo.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -20,27 +20,26 @@
   </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier MEDmeshNodeCoordinateRd.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
+<h1>Référence du fichier MEDfield23ComputingStepMeshInfo.c</h1><code>#include &lt;<a class="el" href="a00321_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00334_source.html">med_config.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00345_source.html">med_outils.h</a>&gt;</code><br/>
 <code>#include &lt;string.h&gt;</code><br/>
-<code>#include &lt;stdlib.h&gt;</code><br/>
 <div class="dynheader">
-Graphe des dépendances par inclusion de MEDmeshNodeCoordinateRd.c:</div>
+Graphe des dépendances par inclusion de MEDfield23ComputingStepMeshInfo.c:</div>
 <div class="dynsection">
-<div class="center"><img src="a01227.jpg" border="0" usemap="#MEDmeshNodeCoordinateRd_8c_map" alt=""/></div>
-<map name="MEDmeshNodeCoordinateRd_8c_map" id="MEDmeshNodeCoordinateRd_8c">
-<area shape="rect" href="a00174.html" title="med.h" alt="" coords="135,230,193,256" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="131,80,232,107" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="256,80,352,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="223,304,319,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="257,379,372,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="315,155,408,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="203,155,291,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="432,155,523,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="311,230,412,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="436,230,519,256" /></map>
+<div class="center"><img src="a01373.jpg" border="0" usemap="#MEDfield23ComputingStepMeshInfo_8c_map" alt=""/></div>
+<map name="MEDfield23ComputingStepMeshInfo_8c_map" id="MEDfield23ComputingStepMeshInfo_8c">
+<area shape="rect" id="node3" href="a00321.html" title="med.h" alt="" coords="5,246,64,277"/><area shape="rect" id="node11" href="a00334.html" title="med_config.h" alt="" coords="539,246,637,277"/><area shape="rect" id="node13" href="a00345.html" title="med_outils.h" alt="" coords="288,86,384,117"/><area shape="rect" id="node7" href="a00347.html" title="med_proto.h" alt="" coords="93,326,187,357"/><area shape="rect" id="node9" href="a00364.html" title="medC_win_dll.h" alt="" coords="127,406,239,437"/><area shape="rect" id="node16" href="a00350.html" title="med_vargs.h" alt="" coords="404,166,500,197"/><area shape="rect" id="node21" href="a00343.html" title="med_misc.h" alt="" coords="175,166,268,197"/><area shape="rect" id="node29" href="a00339.html" title="med_hdfi.h" alt="" coords="65,166,151,197"/><area shape="rect" id="node32" href="a00349.html" title="med_utils.h" alt="" coords="292,166,380,197"/><area shape="rect" id="node26" href="a00337.html" title="med_exit_if.h" alt="" coords="181,246,280,277"/><area shape="rect" id="node37" href="a00335.html" title="med_err.h" alt="" coords="392,246,472,277"/></map>
 </div>
 
 <p><a href="a00425_source.html">Aller au code source de ce fichier.</a></p>
 <table border="0" cellpadding="0" cellspacing="0">
 <tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00811.html#ga392a4bd4e6d340020755de7353f8a528">MEDmeshNodeCoordinateRd</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit, const <a class="el" href="a00174.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> switchmode, <a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *const coordinate)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire dans un maillage le tableau des coordonnées des noeuds, selon une séquence de calcul donnée.  <a href="a00811.html#ga392a4bd4e6d340020755de7353f8a528"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00321_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01004_gac2f9fe6595887efff5412c2ed16b087b.html#gac2f9fe6595887efff5412c2ed16b087b">MEDfield23ComputingStepMeshInfo</a> (const <a class="el" href="a00321_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const fieldname, const int csit, <a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const numdt, <a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const numit, <a class="el" href="a00321_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *const dt, <a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const nmesh, char *const meshname, <a class="el" href="a00321_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const localmesh, <a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const meshnumdt, <a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *const meshnumit)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations caractérisant une séquence de calcul : pas de temps, numéro d'ordre.  <a href="a01004_gac2f9fe6595887efff5412c2ed16b087b.html#gac2f9fe6595887efff5412c2ed16b087b"></a><br/></td></tr>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:50 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:40 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

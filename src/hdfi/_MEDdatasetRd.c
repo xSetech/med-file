@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -34,7 +34,7 @@ med_err _MEDdatasetRd(const med_idt               id,
   int             _hdftype=0;
   int             _datasetsizeEqualTosizespace = 0;
   med_access_mode _MED_ACCESS_MODE;
-  med_int         _nbofvaluesperentity=0,_nbofconstituentpervalue=0;
+  med_int         _nvaluesperentity=0,_nconstituentpervalue=0;
   int             _i=1;
 
   hsize_t   _sizespace   [H5S_MAX_RANK];
@@ -89,23 +89,23 @@ med_err _MEDdatasetRd(const med_idt               id,
 
 
   /* Calculate dataset size*/
-  _nbofvaluesperentity     = (*filter).nbofvaluesperentity;
-  _nbofconstituentpervalue = (*filter).nbofconstituentpervalue;
-  if ( (!_nbofvaluesperentity)  || (!_nbofconstituentpervalue) ) {
+  _nvaluesperentity     = (*filter).nvaluesperentity;
+  _nconstituentpervalue = (*filter).nconstituentpervalue;
+  if ( (!_nvaluesperentity)  || (!_nconstituentpervalue) ) {
     MED_ERR_(_ret,MED_ERR_NOTNULL,MED_ERR_FILTER,"");
-    ISCRUTE((*filter).nbofvaluesperentity);
-    ISCRUTE((*filter).nbofconstituentpervalue);
+    ISCRUTE((*filter).nvaluesperentity);
+    ISCRUTE((*filter).nconstituentpervalue);
     goto ERROR;
   }
 
-  _datasetsize[0] = (*filter).nbofvaluesperentity * (*filter).nbofconstituentpervalue;
+  _datasetsize[0] = (*filter).nvaluesperentity * (*filter).nconstituentpervalue;
   if ( (*filter).profilearraysize == MED_UNDEF_SIZE ) {
-    if ( ! (*filter).nbofentity )  {
+    if ( ! (*filter).nentity )  {
       MED_ERR_(_ret,MED_ERR_NOTNULL,MED_ERR_FILTER,"");
-      ISCRUTE((*filter).nbofentity);
+      ISCRUTE((*filter).nentity);
       goto ERROR;
     }
-    _datasetsize[0]*= (*filter).nbofentity;
+    _datasetsize[0]*= (*filter).nentity;
   }  else
     _datasetsize[0]*= (*filter).profilearraysize;
 
@@ -133,7 +133,7 @@ med_err _MEDdatasetRd(const med_idt               id,
    goto ERROR;
  }
 
- for (_i=0; _i < (*filter).nbofspaces; ++_i) {
+ for (_i=0; _i < (*filter).nspaces; ++_i) {
    if ( H5Dread(_dataset,_hdftype,(*filter).memspace[_i],
 		(*filter).diskspace[_i],H5P_DEFAULT, value) < 0 ) {
      MED_ERR_(_ret,MED_ERR_READ,MED_ERR_DATASET, datasetname );

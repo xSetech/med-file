@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -22,7 +22,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-/**\ingroup MEDmesh MEDstructElement
+/**\ingroup MEDstructElement
   \brief \MEDmeshStructElementVarAttWrBrief
   \param fid           \fid
   \param meshname      \meshname
@@ -30,7 +30,7 @@
   \param numit         \numit
   \param mgeotype       \mgeotype
   \param varattname    \varattname
-  \param nbofentity    \nbofentity
+  \param nentity    \nentity
   \param value         \value
   \return  \error
   \details \MEDmeshStructElementVarAttWrDetails
@@ -45,7 +45,7 @@ MEDmeshStructElementVarAttWr(const med_idt                  fid,
 			     const med_int                  numit,
 			     const med_geometry_type        mgeotype,
 			     const char*              const varattname,
-			     const med_int                  nbofentity,
+			     const med_int                  nentity,
 			     const void*              const value
 			     )
 {
@@ -70,7 +70,7 @@ MEDmeshStructElementVarAttWr(const med_idt                  fid,
 			   MED_FULL_INTERLACE,
 			   MED_ALL_CONSTITUENT,
 			   NULL,
-			   nbofentity,
+			   nentity,
 			   value);
  ERROR:
 

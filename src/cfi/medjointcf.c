@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -47,7 +47,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSDFJCR(med_int *fid,
+MSDFJCR(med_int *fid,
                    char *lmname,  unsigned int bidon1, med_int *lon1,
                    char *jname,   unsigned int bidon2, med_int *lon2, 
                    char *desc, unsigned int bidon3, med_int *lon3,
@@ -93,7 +93,7 @@ nmsdfjcr(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSDFCRW(med_int *fid, 
+MSDFCRW(med_int *fid, 
 		  char *maa_local,unsigned int bidon1, med_int *lon1,
 		  char *jn,unsigned int bidon2, med_int *lon2, 
 		  med_int *numdt, med_int *numit,
@@ -146,7 +146,7 @@ nmsdfcrw (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSDFNJN(med_int *fid,
+MSDFNJN(med_int *fid,
                   char *maa,  unsigned int bidon1, med_int *lon1)
 #else
 med_int  
@@ -177,7 +177,7 @@ nmsdfnjn(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSDFJNI(med_int *fid,
+MSDFJNI(med_int *fid,
                   char *maa, unsigned int bidon1, med_int *lon1,
 		  med_int *ind, char *jname, unsigned int bidon2,
 		  char *desc,unsigned int bidon3,
@@ -228,7 +228,7 @@ nmsdfjni(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSDFSZI(med_int *fid,
+MSDFSZI(med_int *fid,
 		  char *maa, unsigned int bidon1, med_int *lon1,
 		  char *jname, unsigned int bidon2, med_int *lon2,
 		  med_int *numdt, med_int *numit, med_int *it,
@@ -287,7 +287,7 @@ nmsdfszi(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSDFCSZ(med_int *fid,
+MSDFCSZ(med_int *fid,
 		  char *maa, unsigned int bidon1, med_int *lon1,
 		  char *jname, unsigned int bidon2, med_int *lon2,
 		  med_int *numdt, med_int *numit, 
@@ -341,7 +341,7 @@ nmsdfcsz(med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSDFCRR(med_int *fid, 
+MSDFCRR(med_int *fid, 
 		  char *maa_local,unsigned int bidon1, med_int *lon1,
 		  char *jn,unsigned int bidon2, med_int *lon2, 
 		  med_int *numdt, med_int *numit,
@@ -393,7 +393,7 @@ nmsdfcrr (med_int *fid,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSDFCSI(med_int *fid,
+MSDFCSI(med_int *fid,
                   char *maa, unsigned int bidon1, med_int *lon1,
 		  char *jname, unsigned int bidon2, med_int *lon2,
 		  med_int *ind, med_int *numdt, med_int *numit,

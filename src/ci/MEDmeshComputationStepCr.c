@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -33,7 +33,7 @@
   \param dt2 \dt2
   \retval med_err \error
   \details \MEDmeshComputationStepCrDetails
- */
+*/
 
 
 med_err
@@ -124,13 +124,20 @@ MEDmeshComputationStepCr(const med_idt fid,
   _MEDgetComputationStepName(_sortingtype,numdt2,numit2,_datagroupname2);
   _MEDgetComputationStepName(_sortingtype,_lastnumdt,_lastnumit,_latestcpstname);
 
+  /*
+    L'utilisateur peut demander la création d'une nouvelle étape de calcul postérieure
+    à toutes les autres en indiquant (numdt1 == numdt2) && (numit1 == numit2)
+    Celà fonctionne aussi pour MED_NO_DT, NED_NO_IT
+  */
+
   if ( (numdt1 == numdt2) && (numit1 == numit2) ) {
     _numdt1         = _lastnumdt;
     _numit1         = _lastnumit;
     _datagroupname1 = _latestcpstname;
   }
-  /*Vérifie que le _datagroupname2 est bien postérieur au _datagroupname1
-   REM: _datagroupname1 peut être la dernière séquence de calcul.*/
+  /*Vérifie que le _datagroupname2 est bien postérieur ou égal au _datagroupname1
+   REM: _datagroupname1 peut être la première/dernière séquence de calcul 
+   ou une séquence intermédiaire */
   if ( strncmp(_datagroupname2,_datagroupname1,2*MED_MAX_PARA+2) < 0) {
     MED_ERR_(_ret,MED_ERR_RANGE,MED_ERR_COMPUTINGSTEP,_datagroupname2);
     SSCRUTE(meshname);SSCRUTE(_datagroupname1);goto ERROR;
@@ -139,6 +146,8 @@ MEDmeshComputationStepCr(const med_idt fid,
   strcat( _pathsrc , _datagroupname1 );strcat( _pathsrc , "/");
   strcat( _pathdst , _datagroupname2 );strcat( _pathdst , "/");
 
+  /* On accepte l'absence de _datagroupname1 uniquement si
+     numdt2 == MED_NO_DT && numit2 == MED_NO_IT */
   if ( (_datagroup1 = _MEDdatagroupOuvrir(_meshid,_datagroupname1)) < 0 ) {
     if ( (numdt2 != MED_NO_DT ) || (numit2 != MED_NO_IT) ) {
       MED_ERR_(_ret,MED_ERR_DOESNTEXIST,MED_ERR_COMPUTINGSTEP,_datagroupname1);
@@ -171,7 +180,8 @@ MEDmeshComputationStepCr(const med_idt fid,
 
     /* On vérifie que la nouvelle étape de calcul s'insère correctement :
        < au next du datagroup1 */
-    if ( (_nextdt != MED_NO_DT) && (_nextit != MED_NO_IT) ) {
+/*     if ( !((_nextdt == MED_NO_DT) && (_nextit == MED_NO_IT) )) { */
+    if ( (_nextdt != MED_NO_DT) || (_nextit != MED_NO_IT) ) {
       _MEDgetComputationStepName(_sortingtype,_nextdt,_nextit,_datagroupname3);
 
       if ( strncmp(_datagroupname3,_datagroupname2,2*MED_MAX_PARA+2) <= 0) {
@@ -234,7 +244,7 @@ MEDmeshComputationStepCr(const med_idt fid,
       goto ERROR;
     }
 
-    /*Modification de PREV du ( NEXT de datagroup1 )*/
+    /*Modification de PREV du ( NEXT de datagroup1 ) s'il existe*/
     if (strlen(_datagroupname3) ) {
 
       if ( (_datagroup3 = _MEDdatagroupOuvrir(_meshid,_datagroupname3)) < 0 ) {
@@ -274,7 +284,7 @@ MEDmeshComputationStepCr(const med_idt fid,
 
     }
 
-  } else { /* Première étape de calcul */
+  } else { /* Création de la première étape de calcul  */
 
     /*On crée la nouvelle étape de calcul (au plus tard, après vérifs...) */
     if ((_datagroup2 = _MEDdatagroupCreer(_meshid,_datagroupname2)) < 0 ) {
@@ -331,6 +341,7 @@ MEDmeshComputationStepCr(const med_idt fid,
     ISCRUTE(numit2); goto ERROR;
   }
 
+  /* Une nouvelle étape de calcul est vierge de toute modifiation*/
   if ( _MEDattributeIntWr(_datagroup2,MED_NOM_CGT,&_false) < 0) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_ERR_MESH_MSG);
     SSCRUTE(meshname);SSCRUTE(_datagroupname3);SSCRUTE(MED_NOM_CGT);

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,47 +27,50 @@ From Fortran call of following C functions :
 - MEDsupportMeshCr  
 - MEDnSupportMesh
 - MEDsupportMeshInfoByName  
-- MEDsupportMeshInfo                  
+- MEDsupportMeshInfo        
+- MEDsupportMeshnAxis
+- MEDsupportMeshnAxisByName          
 */
 
 #define nmsmfcre F77_FUNC(msmfcre,MSMFCRE) 
 #define nmsmfnsm F77_FUNC(msmfnsm,MSMFNSM) 
 #define nmsmfsmi F77_FUNC(msmfsmi,MSMFSMI)
-#define nmsmfsni F77_FUNC(msmfsni,MSMFSnI) 
+#define nmsmfsni F77_FUNC(msmfsni,MSMFSMI)
+#define nmsmfnax F77_FUNC(msmfnax,MSMFNAX)
+#define nmsmfnan F77_FUNC(msmfnan,MSMFNAN)
 
 #ifdef PPRO_NT
 med_int 
-__stdcall MSMFCRE(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen, 
+MSMFCRE(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen, 
 		  med_int * sdim, med_int * mdim,
 		  char *desc, unsigned int bidon2, med_int *desclen,
 		  med_int *atype, char *aname, unsigned int bidon3, med_int *anamelen, 
 		  char *aunit, unsigned int bidon4, med_int* aunitlen)
 #else
 med_int 
-nmsmfcre(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen, 
+nmsmfcre(med_int *fid, char *mname, med_int *mnamelen, 
 	 med_int * sdim, med_int * mdim,
-	 char *desc, unsigned int bidon2, med_int *desclen,
-	 med_int *atype, char *aname, unsigned int bidon3, med_int *anamelen, 
-	 char *aunit, unsigned int bidon4, med_int* aunitlen)
+	 char *desc, med_int *desclen,
+	 med_int *atype, char *aname, med_int *anamelen, 
+	 char *aunit, med_int* aunitlen)
 #endif
 {
   med_int _ret;
   char *_fn1, *_fn2, *_fn4, *_fn5;
   med_axis_type _axistype = (med_axis_type) *atype;
 
-
   _fn1 = _MED2cstring((char *) mname, (int) *mnamelen);
   if (!_fn1)
 	return(-1);
   _fn2 = _MED2cstring((char *) desc, (int) *desclen);
   if (!_fn2)
-	return(-1);
+    return(-1);
   _fn4 = _MED1cstring((char *) aname, (int) *anamelen, (int) *sdim*MED_SNAME_SIZE);
   if (!_fn4)
     return(-1);
   _fn5 = _MED1cstring((char *) aunit, (int) *aunitlen, (int) *sdim*MED_SNAME_SIZE);
   if (!_fn5)
-	return(-1);
+    return(-1);
 
   _ret = (med_int) MEDsupportMeshCr((const med_idt) *fid, 
 				    _fn1, 
@@ -89,7 +92,7 @@ nmsmfcre(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MSMFNSM(med_int *fid)
+MSMFNSM(med_int *fid)
 #else
 med_int
 nmsmfnsm(med_int *fid)
@@ -106,7 +109,7 @@ nmsmfnsm(med_int *fid)
 
 #ifdef PPRO_NT
 med_int
-__stdcall MSMFSNI(med_int *fid, char*mname, unsigned int bidon, med_int *mnamelen,
+MSMFSNI(med_int *fid, char*mname, unsigned int bidon, med_int *mnamelen,
                   med_int * sdim, med_int * mdim, 
 		  char *desc, unsigned int bidon2,
 		  med_int *atype,
@@ -130,7 +133,7 @@ nmsmfsni(med_int *fid, char* mname, med_int *mnamelen,
   if (!_fn1)
     return(-1);
 
-  _sdim = MEDmeshnAxisByName((const med_idt)*fid, _fn1);
+  _sdim = MEDsupportMeshnAxisByName((const med_idt)*fid, _fn1);
   if (_sdim < 0)
     return (-1);
 
@@ -166,7 +169,7 @@ nmsmfsni(med_int *fid, char* mname, med_int *mnamelen,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MSMFSMI(med_int *fid, med_int *it, char*mname, unsigned int bidon, 
+MSMFSMI(med_int *fid, med_int *it, char*mname, unsigned int bidon, 
                   med_int * sdim, med_int * mdim, 
 		  char *desc, unsigned int bidon2,
 		  med_int *atype,
@@ -186,7 +189,7 @@ nmsmfsmi(med_int *fid, med_int *it, char* mname,
   med_axis_type _atype;
   med_int _sdim;
 
-  _sdim = MEDmeshnAxis((const med_idt)*fid, (med_int) *it);
+  _sdim = MEDsupportMeshnAxis((const med_idt)*fid, (med_int) *it);
   if (_sdim < 0)
     return (-1);
 
@@ -218,4 +221,45 @@ nmsmfsmi(med_int *fid, med_int *it, char* mname,
   free(_fs5);
 
   return _ret;
+}
+
+
+
+#ifdef PPRO_NT
+med_int
+MSMFNAN(med_int *fid, char *mname, unsigned int bidon, med_int *mnamelen)
+#else
+med_int
+nmsmfnan(med_int *fid, char *mname, med_int *mnamelen)
+#endif
+{
+  med_int _ret;
+  char *_fn1;
+
+  _fn1 = _MED2cstring((char *) mname, (int) *mnamelen);
+  if (!_fn1)
+    return(-1);
+
+  _ret = (med_int) MEDsupportMeshnAxisByName((const med_idt) *fid, (const char*) _fn1);
+
+  _MEDcstringFree(_fn1);
+
+  return(_ret);
+}
+
+
+
+#ifdef PPRO_NT
+med_int 
+MSMFNAX(med_int *fid, med_int *it)
+#else
+med_int 
+nmsmfnax(med_int *fid, med_int *it)
+#endif
+{
+  med_int _ret; 
+  
+  _ret = (med_int) MEDsupportMeshnAxis((const med_idt) *fid, (const med_int) *it); 
+
+  return(_ret); 
 }

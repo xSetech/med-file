@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -136,7 +136,7 @@ MEDmeshPolyhedronWr(const med_idt               fid,
 			 MED_POLYHEDRON,
 			 cmode,
 			 MED_UNDEF_PFLMODE,
-			 MED_NO_PROFILE,
+			 MED_SAME_PROFILE_INTERNAL,
 			 MED_FULL_INTERLACE,
 			 MED_ALL_CONSTITUENT,
 			 NULL,
@@ -158,7 +158,7 @@ MEDmeshPolyhedronWr(const med_idt               fid,
 			 MED_POLYHEDRON,
 			 cmode,
 			 MED_UNDEF_PFLMODE,
-			 MED_NO_PROFILE,
+			 MED_SAME_PROFILE_INTERNAL,
 			 MED_FULL_INTERLACE,
 			 MED_ALL_CONSTITUENT,
 			 NULL,

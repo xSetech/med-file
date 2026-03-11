@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MEDnSubdomainJoint.c</title>
+<title>MED fichier: Référence du fichier medinterp.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,31 +16,31 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcfa33514a0b2dc319c6500a3d06641e.html">ci</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_9e8aa819f6cc17fdfd61570823c4ccc2.html">fi</a>
   </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier MEDnSubdomainJoint.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
-<code>#include &lt;stdlib.h&gt;</code><br/>
-<div class="dynheader">
-Graphe des dépendances par inclusion de MEDnSubdomainJoint.c:</div>
-<div class="dynsection">
-<div class="center"><img src="a01293.jpg" border="0" usemap="#MEDnSubdomainJoint_8c_map" alt=""/></div>
-<map name="MEDnSubdomainJoint_8c_map" id="MEDnSubdomainJoint_8c">
-<area shape="rect" href="a00174.html" title="med.h" alt="" coords="135,230,193,256" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="131,80,232,107" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="256,80,352,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="223,304,319,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="257,379,372,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="315,155,408,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="203,155,291,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="432,155,523,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="311,230,412,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="436,230,519,256" /></map>
-</div>
-
+<h1>Référence du fichier medinterp.f</h1>
 <p><a href="a00491_source.html">Aller au code source de ce fichier.</a></p>
 <table border="0" cellpadding="0" cellspacing="0">
 <tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#ga90067f55ea12412a0688c6c304204e65">MEDnSubdomainJoint</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname)</td></tr>
-<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture du nombre de joint dans un maillage.  <a href="a00814.html#ga90067f55ea12412a0688c6c304204e65"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01022_ga6043fb74b17a756d1cb0e0130560db67.html#ga6043fb74b17a756d1cb0e0130560db67">mipcre</a> (fid, name, gtype, cnode, nvar, maxd, nmaxc, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de créer une nouvelle fonction d'interpolation polynômiale nommée <em>interpname</em>.  <a href="a01022_ga6043fb74b17a756d1cb0e0130560db67.html#ga6043fb74b17a756d1cb0e0130560db67"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01022_ga47fb2995a1a920e720901127669bddc8.html#ga47fb2995a1a920e720901127669bddc8">mipbfw</a> (fid, name, it, nc, pw, co, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet l'écriture d'une fonction de base/forme de l'interpolation <em>interpname</em>.  <a href="a01022_ga47fb2995a1a920e720901127669bddc8.html#ga47fb2995a1a920e720901127669bddc8"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01022_gaffcbfcdc12ace78e5fdfa3d3162f8785.html#gaffcbfcdc12ace78e5fdfa3d3162f8785">mipbfr</a> (fid, name, it, nc, pw, co, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture d'une fonction de base/forme de l'interpolation <em>interpname</em>.  <a href="a01022_gaffcbfcdc12ace78e5fdfa3d3162f8785.html#gaffcbfcdc12ace78e5fdfa3d3162f8785"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01022_gab0bc5d8a91ff9decf980673eba3850f2.html#gab0bc5d8a91ff9decf980673eba3850f2">mipnip</a> (fid, n, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine renvoie le nombre d'interpolations disponibles dans le fichier.  <a href="a01022_gab0bc5d8a91ff9decf980673eba3850f2.html#gab0bc5d8a91ff9decf980673eba3850f2"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01022_gaa7dc205e0c8064ecfa76afaf828bb42e.html#gaa7dc205e0c8064ecfa76afaf828bb42e">mipiin</a> (fid, name, gtype, cnode, nbf, nvar, maxd, nmaxc, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette fonction informe des caractéristiques de la fonction d'interpolation nommée <em>interpname</em>.  <a href="a01022_gaa7dc205e0c8064ecfa76afaf828bb42e.html#gaa7dc205e0c8064ecfa76afaf828bb42e"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01022_gaf16d60904a25c13945f0164357228fda.html#gaf16d60904a25c13945f0164357228fda">mipipi</a> (fid, it, name, gtype, cnode, nbf, nvar, maxd, nmaxc, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette fonction informe des caractéristiques de la fonction d'interpolation n° <em>interpit</em>.  <a href="a01022_gaf16d60904a25c13945f0164357228fda.html#gaf16d60904a25c13945f0164357228fda"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01022_gaab6a18c32556fc0a7d1501c304cc4c7d.html#gaab6a18c32556fc0a7d1501c304cc4c7d">mipcsz</a> (fid, name, it, n, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine retourne ne nombre de coefficients/monômes de la fonction de base/forme n° <em>basisfunctit</em> de l'interpolation <em>interpname</em>.  <a href="a01022_gaab6a18c32556fc0a7d1501c304cc4c7d.html#gaab6a18c32556fc0a7d1501c304cc4c7d"></a><br/></td></tr>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:54 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:40 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

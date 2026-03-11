@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,7 +27,7 @@
   \param fid             \fid
   \param interpname      \interpname
   \param basisfuncit     \basisfuncit
-  \param nbofcoef        \nbofcoef
+  \param ncoef        \ncoef
   \param power           \power
   \param coefficient     \coefficient
   \return \error
@@ -41,7 +41,7 @@ med_err
 MEDinterpBaseFunctionWr( const med_idt          fid,
 			 const char*      const interpname,
 			 const med_int          basisfuncit,
-			 const med_int          nbofcoef,
+			 const med_int          ncoef,
 			 const med_int*   const power,
 			 const med_float* const coefficient)
 {
@@ -50,7 +50,7 @@ MEDinterpBaseFunctionWr( const med_idt          fid,
   med_int           _ret=-1;
   char              _path[MED_TAILLE_INTERP+MED_NAME_SIZE+1]=MED_INTERP;
   char              _basisfuncname[MED_MAX_PARA+1]="";
-  med_int           _nbofvariable  =0;
+  med_int           _nvariable  =0;
   med_filter        _filter        = MED_FILTER_INIT;
 
   /*
@@ -89,9 +89,9 @@ MEDinterpBaseFunctionWr( const med_idt          fid,
   /*
    * Lecture de l'attribut MED_NOM_NBV
    */
-  if ( _MEDattrEntierLire(_interpid,MED_NOM_NBV,&_nbofvariable) < 0 ) {
+  if ( _MEDattrEntierLire(_interpid,MED_NOM_NBV,&_nvariable) < 0 ) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,_path);
-    SSCRUTE(MED_NOM_NBV);ISCRUTE(_nbofvariable);
+    SSCRUTE(MED_NOM_NBV);ISCRUTE(_nvariable);
     goto ERROR;
   }
 
@@ -109,14 +109,14 @@ MEDinterpBaseFunctionWr( const med_idt          fid,
   /*
    * Creation/Ecriture de l'attribut MED_NOM_MCF
    */
-  if ( _MEDattributeIntWr(_bid,MED_NOM_MCF,&nbofcoef) < 0 ) {
+  if ( _MEDattributeIntWr(_bid,MED_NOM_MCF,&ncoef) < 0 ) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,_path);SSCRUTE(_basisfuncname);
-    SSCRUTE(MED_NOM_MCF);ISCRUTE(nbofcoef);
+    SSCRUTE(MED_NOM_MCF);ISCRUTE(ncoef);
     goto ERROR;
   }
 
   /*TODO : Créer un _MEDdatasetSimpleWr */
-  if ( MEDfilterEntityCr(fid, nbofcoef, 1, 1, MED_ALL_CONSTITUENT,
+  if ( MEDfilterEntityCr(fid, ncoef, 1, 1, MED_ALL_CONSTITUENT,
 			 MED_NO_INTERLACE,MED_UNDEF_PFLMODE,
 			 MED_NO_PROFILE, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);
@@ -136,7 +136,7 @@ MEDinterpBaseFunctionWr( const med_idt          fid,
   }
 
 
-  if ( MEDfilterEntityCr(fid, nbofcoef*_nbofvariable, 1, 1, MED_ALL_CONSTITUENT,
+  if ( MEDfilterEntityCr(fid, ncoef*_nvariable, 1, 1, MED_ALL_CONSTITUENT,
 			 MED_NO_INTERLACE,MED_UNDEF_PFLMODE,
 			 MED_NO_PROFILE, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_FILTER,MED_ERR_INTERNAL_MSG);

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,7 +39,7 @@ From Fortran call of following C functions :
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLBFCLO(void)
+MLBFCLO(void)
 #else
 med_int
 nmlbfclo(void)
@@ -55,7 +55,7 @@ nmlbfclo(void)
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLBFNUV(med_int* const major, 
+MLBFNUV(med_int* const major, 
 		  med_int* const minor, 
 		  med_int* const release)
 #else
@@ -74,7 +74,7 @@ nmlbfnuv(med_int* const major,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLBFSTV(char* const medversion, unsigned int bidon, med_int *len)
+MLBFSTV(char* const medversion, unsigned int bidon, med_int *len)
 #else
 med_int
 nmlbfstv(char* const medversion, med_int *len)
@@ -93,7 +93,7 @@ nmlbfstv(char* const medversion, med_int *len)
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLBFHNV(med_int* const major, 
+MLBFHNV(med_int* const major, 
 		  med_int* const minor, 
 		  med_int* const release)
 #else
@@ -114,7 +114,7 @@ nmlbfhnv(med_int* const major,
 
 #ifdef PPRO_NT
 med_int
-__stdcall MLBFHSV(char* const hdfversion, unsigned int bidon, med_int *len)
+MLBFHSV(char* const hdfversion, unsigned int bidon, med_int *len)
 #else
 med_int
 nmlbfhsv(char* const hdfversion, med_int *len)

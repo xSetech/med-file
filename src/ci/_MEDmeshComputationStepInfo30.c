@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,25 +24,38 @@
 
 void _MEDmeshComputationStepInfo30(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt      fid         = va_arg(params,const med_idt      );
-  const char * const meshname    = va_arg(params,const char * const );
-  const int          csit        = va_arg(params,const int          );
-  med_int * const    numdt       = va_arg(params,med_int * const    );
-  med_int * const    numit       = va_arg(params,med_int * const    );
-  med_float * const  dt          = va_arg(params,med_float * const  );
   /*musthave1cs utilisé uniquement en 2.3.6*/
-  med_bool           musthave1cs = va_arg(params,med_bool           );
-  med_err *          fret        = va_arg(params,med_err *);
 
 
   med_err  _ret=-1;
   med_idt  _meshid=0,_datagroup1=0;
-  int      _num = csit - 1;
+  int      _num;
   char     _cstppath[MED_TAILLE_MAA+MED_NAME_SIZE+1+2*MED_MAX_PARA+1+1]=MED_MAA;
   char     _cstpname[2*MED_MAX_PARA+1]="";
+
+
+  MED_VARGS_DECL(const, med_idt      , , fid         );
+  MED_VARGS_DECL(const, char * , const , meshname    );
+  MED_VARGS_DECL(const, int          , , csit        );
+  MED_VARGS_DECL(, med_int *, const    , numdt       );
+  MED_VARGS_DECL(, med_int *, const    , numit       );
+  MED_VARGS_DECL(, med_float *, const  , dt          );
+  MED_VARGS_DECL(, med_bool           ,, musthave1cs );
+  MED_VARGS_DECL(, med_err *          ,, fret        );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt      , , fid         );
+  MED_VARGS_DEF(const, char * , const , meshname    );
+  MED_VARGS_DEF(const, int          , , csit        );
+  MED_VARGS_DEF(, med_int *, const    , numdt       );
+  MED_VARGS_DEF(, med_int *, const    , numit       );
+  MED_VARGS_DEF(, med_float *, const  , dt          );
+  MED_VARGS_DEF(, med_bool           ,, musthave1cs );
+  MED_VARGS_DEF(, med_err *          ,, fret        );
+
+  _num = csit - 1;
 
   /*
    * On inhibe le gestionnaire d'erreur

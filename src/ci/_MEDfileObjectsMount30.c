@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -33,13 +33,6 @@
 
 void _MEDfileObjectsMount30(int dummy, ...){
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt         fid           = va_arg(params,const med_idt          );
-  const char*     const mountfilename = va_arg(params,const char*     const  );
-  const med_class       medclass      = va_arg(params,const med_class        );
-  med_idt *             fret          = va_arg(params, med_idt *);
 
   med_idt _ret = -1;
   med_idt _id=0, _rootId=0,_linkId=0;
@@ -50,6 +43,19 @@ void _MEDfileObjectsMount30(int dummy, ...){
   med_int  rfileversionMMR,rfileversionMM,rfileversionM;
   med_int  lfileversionMMR,lfileversionMM,lfileversionM;
   med_bool _datagroupexist=MED_FALSE,_isasoftlink=MED_FALSE;
+
+  MED_VARGS_DECL(const, med_idt         , , fid           );
+  MED_VARGS_DECL(const, char*     , const , mountfilename );
+  MED_VARGS_DECL(const, med_class       , , medclass      );
+  MED_VARGS_DECL(, med_idt *             ,, fret          );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt         , , fid           );
+  MED_VARGS_DEF(const, char*     , const , mountfilename );
+  MED_VARGS_DEF(const, med_class       , , medclass      );
+  MED_VARGS_DEF(, med_idt *             ,, fret          );
 
   _MEDmodeErreurVerrouiller();
 

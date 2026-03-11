@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -183,6 +183,8 @@ int main (int argc, char **argv) {
   if (index)
     free(index);
 
+  if (faceindex)
+    free(faceindex);
 
   if (connectivity)
     free(connectivity);

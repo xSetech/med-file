@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -36,7 +36,7 @@
   \param profilename \profilename
   \param switchmode \switchmode
   \param dimselect \dimselect
-  \param nbofentity \nbofentity
+  \param nentity \nentity
   \param connectivity \connectivity
   \retval med_err \error
   \details \MEDmeshElementConnectivityWithProfileWrDetails
@@ -54,7 +54,7 @@ med_err MEDmeshElementConnectivityWithProfileWr(const med_idt               fid,
 						const char * const          profilename,
 						const med_switch_mode       switchmode,
 						const med_int               dimselect,
-						const med_int               nbofentity,
+						const med_int               nentity,
 						const med_int* const        connectivity)
 {
 
@@ -74,7 +74,7 @@ med_err MEDmeshElementConnectivityWithProfileWr(const med_idt               fid,
 			   switchmode,
 			   dimselect,
 			   NULL,
-			   nbofentity,
+			   nentity,
 			   connectivity);
 
 }

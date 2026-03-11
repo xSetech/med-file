@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -45,7 +45,7 @@
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFCONE(med_int *fid, char *maa, unsigned int bidon,
+ EDFCONE(med_int *fid, char *maa, unsigned int bidon,
                   med_int *lon, med_int *mdim, med_int *con,med_int *mode_switch,
 		  med_int *nbre, 
 	          med_int *type_ent,
@@ -80,7 +80,7 @@ nedfcone(med_int *fid, char *maa, med_int *lon,med_int *mdim,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFCONL(med_int *fid, char *maa, unsigned int bidon, 
+ EDFCONL(med_int *fid, char *maa, unsigned int bidon, 
                   med_int *lon, med_int *mdim, med_int *con, med_int *mode_switch,
 		  med_int * pfltabtmp, med_int *psizetmp,
                   med_int *type_ent,med_int *type_geo,
@@ -116,7 +116,7 @@ nedfconl(med_int *fid, char *maa, med_int *lon,med_int *mdim,med_int *con,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFCOOE(med_int *fid,char *maa,unsigned int bidon1,med_int *lon1,
+ EDFCOOE(med_int *fid,char *maa,unsigned int bidon1,med_int *lon1,
 		  med_int *mdim, med_float * coo,med_int * modcoo, med_int *n, 
 	          med_int *type_rep, char *nom, 
                   unsigned int bidon2, med_int *lon2, 
@@ -156,7 +156,7 @@ nedfcooe(med_int *fid, char *maa, med_int *lon1, med_int *mdim,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFCOOL(med_int *fid, char *maa, unsigned int bidon1, 
+ EDFCOOL(med_int *fid, char *maa, unsigned int bidon1, 
                   med_int *lon1, med_int *mdim, med_float * coo, med_int * modcoo, 
 		  med_int *numco, med_int * pfltabtmp, med_int * psize, 
 		  med_int *type_rep, char *nom, unsigned int bidon2, char *unit, 
@@ -205,7 +205,7 @@ nedfcool(med_int *fid, char *maa,med_int *lon1,med_int *mdim,
 
 #ifdef PPRO_NT
 int
-__stdcall EDFNOME (med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
+ EDFNOME (med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
                    char *nom, unsigned int bidon2, med_int *lon2, 
                    med_int *n, med_int *type_ent,
                    med_int *type_geo)
@@ -237,7 +237,7 @@ nedfnome(med_int *fid,char *maa,med_int *lon1, char *nom,med_int *lon2,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFNOML(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
+ EDFNOML(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
                   char *nom , unsigned int bidon2, med_int *n, 
 	          med_int *type_ent, med_int *type_geo)
 
@@ -272,7 +272,7 @@ nedfnoml(med_int *fid,char *maa,med_int *lon1, char *nom,med_int *n,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFNUME(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
+ EDFNUME(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
                   med_int *num, med_int *n, med_int *type_ent,
                   med_int *type_geo)
 #else
@@ -301,7 +301,7 @@ nedfnume(med_int *fid,char *maa, med_int *lon1, med_int *num, med_int *n,
 
 #ifdef PPRO_NT
 int
-__stdcall EDFNUML(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
+ EDFNUML(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
                   med_int *num , med_int *n, med_int *type_ent,
                   med_int *type_geo)
 #else
@@ -329,7 +329,7 @@ nedfnuml(med_int *fid,char *maa, med_int *lon1, med_int *num , med_int *n,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFNEMA (med_int *fid, char *maa, unsigned int bidon, med_int *lon,
+ EDFNEMA (med_int *fid, char *maa, unsigned int bidon, med_int *lon,
                    med_int *quoi, med_int *typ_ent, med_int *typ_geo,
                    med_int *typ_conn)
 #else
@@ -359,7 +359,7 @@ nedfnema(med_int *fid, char *maa, med_int *lon, med_int *quoi,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFPGCE(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
+ EDFPGCE(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
 		  med_int *index, med_int *ni, med_int *con,
 	          med_int *type_ent,med_int *type_con)
 #else
@@ -389,7 +389,7 @@ nedfpgce(med_int *fid, char *maa, med_int *lon,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFPGCL(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
+ EDFPGCL(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
 		  med_int *index, med_int *ni, med_int *con,
 	          med_int *type_ent,med_int *type_con)
 #else
@@ -419,7 +419,7 @@ nedfpgcl(med_int *fid, char *maa, med_int *lon,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFPYGI(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
+ EDFPYGI(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
 	          med_int *type_ent,med_int *type_con,med_int *consize)
 #else
 med_int
@@ -448,7 +448,7 @@ nedfpygi(med_int *fid, char *maa, med_int *lon,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFPECE(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
+ EDFPECE(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
 		  med_int *indexp, med_int *np,med_int *indexf, med_int *nf, 
 		  med_int *con,med_int *type_con)
 #else
@@ -478,7 +478,7 @@ nedfpece(med_int *fid, char *maa, med_int *lon,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFPECL(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
+ EDFPECL(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
 		  med_int *indexp, med_int *np, 
 		  med_int * indexf,med_int *nf,
 		  med_int *con,med_int *type_con)
@@ -511,7 +511,7 @@ nedfpecl(med_int *fid, char *maa, med_int *lon,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFPYEI(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
+ EDFPYEI(med_int *fid, char *maa, unsigned int bidon,med_int *lon, 
 	          med_int *type_con,med_int *nf,med_int *consize)
 #else
 med_int
@@ -540,7 +540,7 @@ nedfpyei(med_int *fid, char *maa, med_int *lon,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFICOE(med_int *fid,char *maa,unsigned int bidon1,med_int *lon1,
+ EDFICOE(med_int *fid,char *maa,unsigned int bidon1,med_int *lon1,
 		  med_int *mdim, med_float * indices,med_int *n, 
 	          med_int *axe, char *comp, 
                   unsigned int bidon2, med_int *lon2, 
@@ -576,7 +576,7 @@ nedficoe(med_int *fid, char *maa, med_int *lon1, med_int *mdim,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFICOL(med_int *fid,char *maa,unsigned int bidon1,med_int *lon1,
+ EDFICOL(med_int *fid,char *maa,unsigned int bidon1,med_int *lon1,
 		  med_int *mdim, med_float * indices,med_int *n, 
 	          med_int *axe, char *comp, 
                   unsigned int bidon2, med_int *lon2, 
@@ -617,7 +617,7 @@ nedficol(med_int *fid, char *maa, med_int *lon1, med_int *mdim,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFSCOE(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
+ EDFSCOE(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
                   med_int * mdim,med_int *structure)
 #else
 med_int
@@ -642,7 +642,7 @@ nedfscoe(med_int *fid,char *maa, med_int *lon1, med_int *mdim, med_int *structur
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFSCOL(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
+ EDFSCOL(med_int *fid,char *maa, unsigned int bidon1, med_int *lon1,
                   med_int *mdim,med_int *structure)
 #else
 med_int

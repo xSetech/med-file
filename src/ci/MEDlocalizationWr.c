@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -31,18 +31,18 @@
   \param spacedimension \spacedimension
   \param elementcoordinate \elementcoordinate
   \param switchmode \switchmode
-  \param nbofipoint \nbofipoint
+  \param nipoint \nipoint
   \param ipointcoordinate \ipointcoordinate
   \param weight \weight
   \param geointerpname        \geointerpname
   \param sectionmeshname \sectionmeshname
   \retval med_err  \error
   \details \MEDlocalizationWrDetails
-  \par Défintion
+  \par Définition
   \MEDlocalizationDef
   \remarks
   \MEDlocalizationRem
-
+  \MEDlocalizationWrRem
  */
 
 med_err
@@ -52,7 +52,7 @@ MEDlocalizationWr(const med_idt           fid,
 		  const med_int           spacedimension,
 		  const med_float* const  elementcoordinate,
 		  const med_switch_mode   switchmode,
-		  const med_int           nbofipoint,
+		  const med_int           nipoint,
 		  const med_float* const  ipointcoordinate,
 		  const med_float* const  weight,
 		  const char *     const  geointerpname,
@@ -115,11 +115,11 @@ MEDlocalizationWr(const med_idt           fid,
 
 
   /*
-   * On stocke <nbofipoint> sous forme d'attribut
+   * On stocke <nipoint> sous forme d'attribut
    */
-  if (_MEDattributeIntWr(_lzid,MED_NOM_NBR,&nbofipoint) < 0) {
+  if (_MEDattributeIntWr(_lzid,MED_NOM_NBR,&nipoint) < 0) {
     MED_ERR_(_ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_ERR_LOCALIZATION_MSG);
-    SSCRUTE(localizationname);SSCRUTE(MED_NOM_NBR);ISCRUTE(nbofipoint);
+    SSCRUTE(localizationname);SSCRUTE(MED_NOM_NBR);ISCRUTE(nipoint);
     goto ERROR;
   }
 
@@ -199,7 +199,7 @@ MEDlocalizationWr(const med_idt           fid,
    * On stocke les points d'int�gration dans un dataset
    */
 
-  _nentity = nbofipoint;
+  _nentity = nipoint;
   if ( MEDfilterEntityCr(fid,_nentity, 1, spacedimension, MED_ALL_CONSTITUENT,
 			 switchmode,MED_UNDEF_PFLMODE,
 			 MED_NO_PROFILE, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {
@@ -221,7 +221,7 @@ MEDlocalizationWr(const med_idt           fid,
    * On stocke les poids dans un dataset
    */
 
-  _nentity = nbofipoint;
+  _nentity = nipoint;
   if ( MEDfilterEntityCr(fid,_nentity, 1, 1, MED_ALL_CONSTITUENT,
 			 switchmode,MED_UNDEF_PFLMODE,
 			 MED_NO_PROFILE, MED_UNDEF_SIZE, NULL, &_filter) < 0 ) {

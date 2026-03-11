@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -39,21 +39,21 @@ int main (int argc, char **argv)
   med_int           _elementdim1=3;
   const char        _supportmeshname1[]="MED_BILLE_SUPPORT";
   med_entity_type   _entitytype1=MED_NODE;
-  med_int           _nbofnode1=1;
-  med_int           _nbofcell1=0;
+  med_int           _nnode1=1;
+  med_int           _ncell1=0;
   med_int           _geocelltype1=MED_NONE;
-/*   med_int           _nbofconstattribute1=0; */
-/*   med_int           _nbofvariableattribute1=1; */
+/*   med_int           _nconstattribute1=0; */
+/*   med_int           _nvariableattribute1=1; */
 
   const char        _elementname2[]="MED_PARTICULE";
   med_int           _elementdim2=3;
   const char        _supportmeshname2[]=MED_NO_MESHNAME;
   med_entity_type   _entitytype2=MED_NONE;
-  med_int           _nbofnode2=1;
-  med_int           _nbofcell2=0;
+  med_int           _nnode2=1;
+  med_int           _ncell2=0;
   med_int           _geocelltype2=MED_NONE;
-/*   med_int           _nbofconstattribute2=0; */
-/*   med_int           _nbofvariableattribute2=1; */
+/*   med_int           _nconstattribute2=0; */
+/*   med_int           _nvariableattribute2=1; */
 
  /* Ouverture en mode creation du fichier test2.med */
   _fid = MEDfileOpen("current.med",MODE_ACCES);
@@ -68,8 +68,8 @@ int main (int argc, char **argv)
 				_supportmeshname1,
 				_entitytype1,
 				_geocelltype1
-/* 				_nbofconstattribute1, */
-/* 				_nbofvariableattribute1 */
+/* 				_nconstattribute1, */
+/* 				_nvariableattribute1 */
 				);
 
   ISCRUTE(_geotype);
@@ -80,8 +80,8 @@ int main (int argc, char **argv)
 				_supportmeshname2,
 				_entitytype2,
 				_geocelltype2
-/* 				_nbofconstattribute2, */
-/* 				_nbofvariableattribute2 */
+/* 				_nconstattribute2, */
+/* 				_nvariableattribute2 */
 				);
 
   ISCRUTE(_geotype);

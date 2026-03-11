@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -20,11 +20,11 @@
 #include <med_config.h>
 #include <med_outils.h>
 
-med_err 
+med_err
 MEDversionLire(med_idt fid, med_int *majeur, med_int *mineur, med_int *release) 
 {
   med_err ret = 0;
-  med_idt gid;  
+  med_idt gid;
 
   /* On ouvre le group ou se trouvent les infos */
   if ((gid = _MEDdatagroupOuvrir(fid,MED_INFOS)) < 0) {
@@ -51,7 +51,7 @@ MEDversionLire(med_idt fid, med_int *majeur, med_int *mineur, med_int *release)
     /* On ferme tout */
     if ((ret = _MEDdatagroupFermer(gid)) < 0)
       return -1;
-  }							
+  }
 
   return ret;
 }

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,7 +32,7 @@
   \param componentunit \componentunit
   \param componentname \componentname
   \param dtunit \dtunit
-  \param nbofcstp \nbofcstp
+  \param ncstp \ncstp
   \retval med_err \error
   \details \MEDfieldInfoDetails
  */
@@ -48,7 +48,7 @@ MEDfieldInfo(const med_idt fid,
 	     char * const componentname,
 	     char * const componentunit,
 	     char * const dtunit,
-	     med_int *const nbofcstp)
+	     med_int *const ncstp)
 {
   med_err  _ret=-1;
   char     _fieldpath[MED_TAILLE_CHA+MED_NAME_SIZE+1]=MED_CHA;
@@ -69,7 +69,7 @@ MEDfieldInfo(const med_idt fid,
   strcat(_fieldpath,fieldname);
 
   if ( MEDfieldInfoByName(fid, fieldname, meshname,localmesh,
-			  fieldtype, componentname, componentunit, dtunit, nbofcstp) < 0) {
+			  fieldtype, componentname, componentunit, dtunit, ncstp) < 0) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,MED_ERR_FIELD_MSG);
     SSCRUTE(fieldname);SSCRUTE(_fieldpath);SSCRUTE("MEDfieldInfoByName");
     goto ERROR;

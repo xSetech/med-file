@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -33,7 +33,7 @@
   \param geotype \geotype
   \param cmode \cmode
   \param switchmode \switchmode
-  \param nbofentity \nbofentity
+  \param nentity \nentity
   \param connectivity \connectivity
   \return  \error
   \details \MEDmeshElementConnectivityWrDetails
@@ -48,7 +48,7 @@ med_err MEDmeshElementConnectivityWr(const med_idt               fid,
 				     const med_geometry_type     geotype,
 				     const med_connectivity_mode cmode,
 				     const med_switch_mode       switchmode,
-				     const med_int               nbofentity,
+				     const med_int               nentity,
 				     const med_int* const  connectivity)
 {
 
@@ -68,7 +68,7 @@ med_err MEDmeshElementConnectivityWr(const med_idt               fid,
 			    switchmode,
 			    MED_ALL_CONSTITUENT,
 			    NULL,
-			    nbofentity,
+			    nentity,
 			    connectivity);
 
 }

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -16,18 +16,14 @@
  */
 
 
-#ifndef MESGERR
-#define MESGERR 1
-#endif
-
+#include "med_config.h"
 #include <med.h>
-#include <med_config.h>
 #include <med_outils.h>
 #include <hdf5.h>
 #include <string.h>
 
 med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
-			   med_mode_switch interlace, med_size nbdim, med_size fixdim, 
+			   med_mode_switch interlace, med_size nbdim, med_size fixdim,
 			   med_size psize, med_ssize * pfltab, med_int ngauss,
 			   unsigned char *val,hid_t hdf_file)
 {

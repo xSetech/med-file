@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -30,7 +30,7 @@
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFGAUI(med_int *fid, med_int *indice, char * locname, unsigned int bidon,
+ EDFGAUI(med_int *fid, med_int *indice, char * locname, unsigned int bidon,
 		  med_int *typ_geo, med_int *ngauss)
 #else
 med_int
@@ -55,7 +55,7 @@ nedfgaui(med_int *fid,med_int *indice, char * locname,
 
 #ifdef PPRO_NT
 med_int 
-__stdcall EDFNGAU(med_int *fid)
+ EDFNGAU(med_int *fid)
 #else
 med_int 
 nedfngau(med_int *fid)
@@ -71,7 +71,7 @@ nedfngau(med_int *fid)
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFGAUE(med_int *fid,med_int *typ_geo,
+ EDFGAUE(med_int *fid,med_int *typ_geo,
 		  med_float *refcoo, med_int *mode_coo,
 		  med_int *ngauss, med_float *gscoo, med_float *wg,
 		  char *locname, unsigned int bidon1, med_int *lon1)
@@ -105,7 +105,7 @@ nedfgaue(med_int *fid,med_int *typ_geo,
 
 #ifdef PPRO_NT
 med_int
-__stdcall EDFGAUL(med_int * fid, med_float *refcoo, med_float *gscoo, med_float * wg,
+ EDFGAUL(med_int * fid, med_float *refcoo, med_float *gscoo, med_float * wg,
 		  med_int *mode_coo, char *locname, unsigned int bidon1, med_int *lon1)
 #else
 med_int 

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -45,7 +45,7 @@ _MEDmeshCr(const med_idt fid, const char * const root,
   med_int _intsortingtype     =(med_int) MED_SORT_UNDEF;
   med_int _intexistingmeshtype=(med_int) MED_UNDEF_MESH_TYPE;
   med_mesh_type    _existingmeshtype    = meshtype;
-  med_sorting_type _existingsortingtype = sortingtype;;
+  med_sorting_type _existingsortingtype = sortingtype;
   med_size         _nstep=0;
 
   /*

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,7 @@
 void generateFullIDatas(const int myrank, const int lastrank, const int sizeoftype,
 			const med_storage_mode profilemode, const med_size profilesize, const med_int * const profilearray,
 			const med_size start, const med_size stride, const med_size count, const med_size blocksize, const med_size lastblocksize,
-			const int nbofentities, const int nbofvaluesperentity, const int nbofconstituentpervalue,
+			const int nentities, const int nvaluesperentity, const int nconstituentpervalue,
 			med_float ** valuesarray ) {
 
   med_size _start=start-1,_blockstart = 0,_blocksize=blocksize,_allblocksize=0,_index=0;
@@ -50,17 +50,17 @@ void generateFullIDatas(const int myrank, const int lastrank, const int sizeofty
     /*En mode global on n'a normalement pas besoin de prendre en compte les profils. Il ne peut pas y en avoir.
       Celà n'a pas de sens sauf si la sélection demandée est un seul block !
       Tous les processus possèdent le tableau global. */
-    *valuesarray = (med_float *) calloc(nbofentities*nbofvaluesperentity*nbofconstituentpervalue,sizeoftype);
+    *valuesarray = (med_float *) calloc(nentities*nvaluesperentity*nconstituentpervalue,sizeoftype);
     for (_blocknum=0; _blocknum< count; ++_blocknum) {
       _blockstart=_blocknum*stride;
       /* 	ISCRUTE(_blockstart); */
       if ( (count > 1) && (_blocknum == (count-1) ) && (myrank == lastrank) ) _blocksize=lastblocksize;
       /* 	ISCRUTE(_blocksize); */
       for (_i=0; _i<_blocksize; ++_i)
-	for (_j=0; _j < nbofvaluesperentity; ++_j)
-	  for (_k=0; _k < nbofconstituentpervalue; ++_k) {
-	    _index = _profilearrayfunc(_start+_blockstart+_i)*nbofvaluesperentity*nbofconstituentpervalue
-	      +_j*nbofconstituentpervalue+_k;
+	for (_j=0; _j < nvaluesperentity; ++_j)
+	  for (_k=0; _k < nconstituentpervalue; ++_k) {
+	    _index = _profilearrayfunc(_start+_blockstart+_i)*nvaluesperentity*nconstituentpervalue
+	      +_j*nconstituentpervalue+_k;
 	    (*valuesarray)[_index]= (myrank+1)*1000+_blocknum*100+_i+0.1*_j+0.01*_k;
 	    /*      ISCRUTE(_index); */
 	    /*      RSCRUTE((*valuesarray)[_index]); */
@@ -73,14 +73,14 @@ void generateFullIDatas(const int myrank, const int lastrank, const int sizeofty
 
     /*Idem avec ou sans profil*/
     if ( (myrank == lastrank) ) _allblocksize=blocksize*count+lastblocksize; else _allblocksize = blocksize*count;
-    *valuesarray = (med_float *) calloc(_allblocksize*nbofvaluesperentity*nbofconstituentpervalue,sizeoftype);
+    *valuesarray = (med_float *) calloc(_allblocksize*nvaluesperentity*nconstituentpervalue,sizeoftype);
 
     _index = 0;
     for (_blocknum=0; _blocknum< count; ++_blocknum) {
       if ( (count > 1) && (_blocknum == (count-1) ) && (myrank == lastrank) ) _blocksize=lastblocksize;
       for (_i=0; _i<_blocksize; ++_i)
-	for (_j=0; _j < nbofvaluesperentity; ++_j)
-	  for (_k=0; _k < nbofconstituentpervalue; ++_k) {
+	for (_j=0; _j < nvaluesperentity; ++_j)
+	  for (_k=0; _k < nconstituentpervalue; ++_k) {
 	    (*valuesarray)[_index]= (myrank+1)*1000+_blocknum*100+_i+0.1*_j+0.01*_k;
 	    /*      ISCRUTE(_index); */
 	    /*      RSCRUTE((*valuesarray)[_index]); */
@@ -97,7 +97,7 @@ void generateFullIDatas(const int myrank, const int lastrank, const int sizeofty
 void generateNoIDatas(const int myrank, const int lastrank, const int sizeoftype,
 		      const med_storage_mode storagemode, const med_size profilearraysize, const med_int * const profilearray,
 		      const med_size start, const med_size stride, const med_size count, const med_size blocksize, const med_size lastblocksize,
-		      const int nbofentities, const int nbofvaluesperentity, const int nbofconstituentpervalue,
+		      const int nentities, const int nvaluesperentity, const int nconstituentpervalue,
 		      med_float ** valuesarray ) {
 
   med_size _start=start-1,_blockstart = 0,_blocksize=blocksize,_allblocksize=0,_index=0,_dim=0;
@@ -121,18 +121,18 @@ void generateNoIDatas(const int myrank, const int lastrank, const int sizeoftype
     /*En mode global on n'a normalement pas besoin de prendre en compte les profils. Il ne peut pas y en avoir.
       Celà n'a pas de sens sauf si la sélection demandée est un seul block !
       Tous les processus possèdent le tableau global. */
-    *valuesarray = (med_float *) calloc(nbofentities*nbofvaluesperentity*nbofconstituentpervalue,sizeoftype);
+    *valuesarray = (med_float *) calloc(nentities*nvaluesperentity*nconstituentpervalue,sizeoftype);
 
-    for (_dim=0; _dim< nbofconstituentpervalue; ++_dim) {
+    for (_dim=0; _dim< nconstituentpervalue; ++_dim) {
       _blocksize = blocksize;
       for (_blocknum=0; _blocknum< count; ++_blocknum) {
 	_blockstart=_blocknum*stride;
 	if ( (count > 1) && (_blocknum == (count-1) ) && (myrank == lastrank) ) _blocksize=lastblocksize;
 	for (_i=0; _i<_blocksize; ++_i)
-	  for (_j=0; _j < nbofvaluesperentity; ++_j) {
-	    _index = ( _dim*nbofentities
+	  for (_j=0; _j < nvaluesperentity; ++_j) {
+	    _index = ( _dim*nentities
 		       +_profilearrayfunc(_start+_blockstart+_i) )
-	      *nbofvaluesperentity + _j;
+	      *nvaluesperentity + _j;
 	    (*valuesarray)[_index]= (myrank+1)*1000+_blocknum*100+_i+0.1*_j+0.01*_dim;
 	    /*      ISCRUTE(_index); */
 	    /*      RSCRUTE((*valuesarray)[_index]); */
@@ -143,15 +143,15 @@ void generateNoIDatas(const int myrank, const int lastrank, const int sizeoftype
 
   case MED_COMPACT_PFLMODE :
     if ( (myrank == lastrank) ) _allblocksize=blocksize*count+lastblocksize; else _allblocksize = blocksize*count;
-    *valuesarray = (med_float *) calloc(_allblocksize*nbofvaluesperentity*nbofconstituentpervalue,sizeoftype);
+    *valuesarray = (med_float *) calloc(_allblocksize*nvaluesperentity*nconstituentpervalue,sizeoftype);
 
     _index = 0;
-    for (_dim=0; _dim< nbofconstituentpervalue; ++_dim) {
+    for (_dim=0; _dim< nconstituentpervalue; ++_dim) {
       _blocksize = blocksize;
       for (_blocknum=0; _blocknum< count; ++_blocknum) {
 	if ( (count > 1) && (_blocknum == (count-1) ) && (myrank == lastrank) ) _blocksize=lastblocksize;
 	for (_i=0; _i<_blocksize; ++_i)
-	  for (_j=0; _j < nbofvaluesperentity; ++_j) {
+	  for (_j=0; _j < nvaluesperentity; ++_j) {
 	    (*valuesarray)[_index]= (myrank+1)*1000+_blocknum*100+_i+0.1*_j+0.01*_dim;
 	    /*      ISCRUTE(_index); */
 	    /*      RSCRUTE((*valuesarray)[_index]); */

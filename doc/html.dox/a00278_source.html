@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de MEDfield23nProfile.c</title>
+<title>MED fichier:  Fichier source de gauss.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,75 +16,108 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcfa33514a0b2dc319c6500a3d06641e.html">ci</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_e009f1b33cba7aaada627040ede2f0ec.html">fi</a>
   </div>
 </div>
 <div class="contents">
-<h1>MEDfield23nProfile.c</h1><a href="a00278.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
-<a name="l00002"></a>00002 <span class="comment"> *</span>
-<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2011  EDF R&amp;D, CEA/DEN</span>
-<a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
-<a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
-<a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
-<a name="l00007"></a>00007 <span class="comment"> *  (at your option) any later version.</span>
-<a name="l00008"></a>00008 <span class="comment"> *</span>
-<a name="l00009"></a>00009 <span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
-<a name="l00010"></a>00010 <span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<a name="l00011"></a>00011 <span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<a name="l00012"></a>00012 <span class="comment"> *  GNU Lesser General Public License for more details.</span>
-<a name="l00013"></a>00013 <span class="comment"> *</span>
-<a name="l00014"></a>00014 <span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
-<a name="l00015"></a>00015 <span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<a name="l00016"></a>00016 <span class="comment"> */</span>
+<h1>gauss.f</h1><a href="a00278.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
+<a name="l00002"></a>00002 <span class="comment">C*</span>
+<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
+<a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
+<a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
+<a name="l00007"></a>00007 <span class="comment">C*  (at your option) any later version.</span>
+<a name="l00008"></a>00008 <span class="comment">C*</span>
+<a name="l00009"></a>00009 <span class="comment">C*  MED is distributed in the hope that it will be useful,</span>
+<a name="l00010"></a>00010 <span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<a name="l00011"></a>00011 <span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<a name="l00012"></a>00012 <span class="comment">C*  GNU Lesser General Public License for more details.</span>
+<a name="l00013"></a>00013 <span class="comment">C*</span>
+<a name="l00014"></a>00014 <span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span>
+<a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<a name="l00016"></a>00016 <span class="comment">C*</span>
 <a name="l00017"></a>00017 
-<a name="l00018"></a>00018 
-<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00174.html">med.h</a>&gt;</span>
-<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00187.html">med_config.h</a>&gt;</span>
-<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00198.html">med_outils.h</a>&gt;</span>
-<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;string.h&gt;</span>
-<a name="l00023"></a>00023 
-<a name="l00040"></a>00040 <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>
-<a name="l00041"></a><a class="code" href="a00817.html#gaaafce3aa29614e7102335e3a908da118">00041</a> <a class="code" href="a00817.html#gaaafce3aa29614e7102335e3a908da118" title="Cette routine permet de lire le nombre de profils référencés dans un champ pour...">MEDfield23nProfile</a>(<span class="keyword">const</span> <a class="code" href="a00173.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid,
-<a name="l00042"></a>00042                    <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> fieldname,
-<a name="l00043"></a>00043                    <span class="keyword">const</span> <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt,
-<a name="l00044"></a>00044                    <span class="keyword">const</span> <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit,
-<a name="l00045"></a>00045                    <span class="keyword">const</span> <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>   entitype,
-<a name="l00046"></a>00046                    <span class="keyword">const</span> <a class="code" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype,
-<a name="l00047"></a>00047                    <span class="keyword">const</span> <span class="keywordtype">int</span>    meshit,
-<a name="l00048"></a>00048                    <span class="keywordtype">char</span> * <span class="keyword">const</span> meshname,
-<a name="l00049"></a>00049                    <span class="keywordtype">char</span> * <span class="keyword">const</span> defaultprofilename,
-<a name="l00050"></a>00050                    <span class="keywordtype">char</span> * <span class="keyword">const</span> defaultlocalizationname)
-<a name="l00051"></a>00051 {
-<a name="l00052"></a>00052   <span class="keywordtype">char</span> *  name = <span class="stringliteral">&quot;_MEDfield23nProfile&quot;</span>;
-<a name="l00053"></a>00053   <span class="keywordtype">int</span>     dummy=0;
-<a name="l00054"></a>00054   <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> fret=-1;
-<a name="l00055"></a>00055   <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> majeur, mineur, release;
-<a name="l00056"></a>00056   <a class="code" href="a00195.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a> func;
-<a name="l00057"></a>00057 
-<a name="l00058"></a>00058   meshname[0]=<span class="charliteral">&apos;\0&apos;</span>;
-<a name="l00059"></a>00059   defaultprofilename[0]=<span class="charliteral">&apos;\0&apos;</span>;
-<a name="l00060"></a>00060   defaultlocalizationname[0]=<span class="charliteral">&apos;\0&apos;</span>;
-<a name="l00061"></a>00061 
-<a name="l00062"></a>00062   <a class="code" href="a00199.html#a86c364582d2209692bdbb5669c6bdf47">MEDversionLire</a>(fid, &amp;majeur, &amp;mineur, &amp;release);
-<a name="l00063"></a>00063   func = <a class="code" href="a00196.html#a14c531f20e56872270a13d943ce41e58">_MEDversionedApi3</a>(name,majeur,mineur,release);
-<a name="l00064"></a>00064   <span class="keywordflow">if</span> ( func != (<a class="code" href="a00195.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a>) NULL )
-<a name="l00065"></a>00065     func (dummy,
-<a name="l00066"></a>00066           fid,
-<a name="l00067"></a>00067           fieldname,
-<a name="l00068"></a>00068           numdt,
-<a name="l00069"></a>00069           numit,
-<a name="l00070"></a>00070           entitype,
-<a name="l00071"></a>00071           geotype,
-<a name="l00072"></a>00072           meshit,
-<a name="l00073"></a>00073           meshname,
-<a name="l00074"></a>00074           defaultprofilename,
-<a name="l00075"></a>00075           defaultlocalizationname,
-<a name="l00076"></a>00076           &amp;fret);
-<a name="l00077"></a>00077 
-<a name="l00078"></a>00078   <span class="keywordflow">return</span> fret;
-<a name="l00079"></a>00079 }
+<a name="l00018"></a><a class="code" href="a00278_a614fc6150b3a2ceb75dc50883e2ebff5.html#a614fc6150b3a2ceb75dc50883e2ebff5">00018</a>       <span class="keyword">subroutine </span><a class="code" href="a00278_a614fc6150b3a2ceb75dc50883e2ebff5.html#a614fc6150b3a2ceb75dc50883e2ebff5">efngau</a>( fid , n , cret)
+<a name="l00019"></a>00019 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: efngau</span>
+<a name="l00020"></a>00020 <span class="comment">c</span>
+<a name="l00021"></a>00021       <span class="keyword">implicit none</span>
+<a name="l00022"></a>00022       <span class="keywordtype">save</span>
+<a name="l00023"></a>00023 <span class="comment">c</span>
+<a name="l00024"></a>00024       <span class="keywordtype">integer</span> fid, n, cret
+<a name="l00025"></a>00025       <span class="keywordtype">integer</span> edfngau
+<a name="l00026"></a>00026 <span class="comment">c</span>
+<a name="l00027"></a>00027       n = edfngau(fid)
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029       <span class="keyword">if</span> (n.lt.0) <span class="keyword">then</span>
+<a name="l00030"></a>00030          cret = -1
+<a name="l00031"></a>00031       <span class="keyword">else</span>
+<a name="l00032"></a>00032          cret = 0
+<a name="l00033"></a>00033       <span class="keyword">endif</span>
+<a name="l00034"></a>00034 <span class="comment">c</span>
+<a name="l00035"></a>00035       return
+<a name="l00036"></a>00036 <span class="keyword">      end</span>
+<a name="l00037"></a>00037 <span class="comment">c</span>
+<a name="l00038"></a>00038 <span class="comment">c</span>
+<a name="l00039"></a>00039 <span class="comment">c</span>
+<a name="l00040"></a><a class="code" href="a00278_a55c7b705a72c19ee8ec9afa22903ba44.html#a55c7b705a72c19ee8ec9afa22903ba44">00040</a>       <span class="keyword">subroutine </span><a class="code" href="a00278_a55c7b705a72c19ee8ec9afa22903ba44.html#a55c7b705a72c19ee8ec9afa22903ba44">efgaui</a>( fid , indice , locname, typgeo, ngauss , cret)
+<a name="l00041"></a>00041 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: efgaui</span>
+<a name="l00042"></a>00042 <span class="comment">c</span>
+<a name="l00043"></a>00043       <span class="keyword">implicit none</span>
+<a name="l00044"></a>00044       <span class="keywordtype">save</span>
+<a name="l00045"></a>00045 <span class="comment">c</span>
+<a name="l00046"></a>00046       <span class="keywordtype">integer</span> fid,indice,typgeo,ngauss,cret
+<a name="l00047"></a>00047       <span class="keywordtype">character *(*)</span> locname
+<a name="l00048"></a>00048       <span class="keywordtype">integer</span> edfgaui
+<a name="l00049"></a>00049 <span class="comment">c</span>
+<a name="l00050"></a>00050       locname = <span class="stringliteral">&apos; &apos;</span> 
+<a name="l00051"></a>00051 <span class="comment">c</span>
+<a name="l00052"></a>00052       cret = edfgaui (fid,indice,locname,typgeo,ngauss)
+<a name="l00053"></a>00053 <span class="comment">c     </span>
+<a name="l00054"></a>00054       return
+<a name="l00055"></a>00055 <span class="keyword">      end</span>
+<a name="l00056"></a>00056 <span class="comment">c</span>
+<a name="l00057"></a>00057 <span class="comment">c</span>
+<a name="l00058"></a>00058 <span class="comment">c</span>
+<a name="l00059"></a><a class="code" href="a00278_a047b2a6642cf87090fceae4e22f410e1.html#a047b2a6642cf87090fceae4e22f410e1">00059</a>       <span class="keyword">subroutine </span><a class="code" href="a00278_a047b2a6642cf87090fceae4e22f410e1.html#a047b2a6642cf87090fceae4e22f410e1">efgaue</a>( fid, typgeo, refcoo, mode_coo, ngauss,
+<a name="l00060"></a>00060      1                  gscoo, wg, locname,cret)
+<a name="l00061"></a>00061 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: efgaue</span>
+<a name="l00062"></a>00062 <span class="comment">c</span>
+<a name="l00063"></a>00063       <span class="keyword">implicit none</span>
+<a name="l00064"></a>00064       <span class="keywordtype">save</span>
+<a name="l00065"></a>00065 <span class="comment">c      </span>
+<a name="l00066"></a>00066       <span class="keywordtype">integer</span> fid,typgeo,mode_coo,ngauss,cret
+<a name="l00067"></a>00067       <span class="keywordtype">real*8</span> refcoo(*),gscoo(*),wg(*)
+<a name="l00068"></a>00068       <span class="keywordtype">character *(*)</span> locname
+<a name="l00069"></a>00069       <span class="keywordtype">integer</span> edfgaue
+<a name="l00070"></a>00070 <span class="comment">c</span>
+<a name="l00071"></a>00071       cret = edfgaue( fid, typgeo, refcoo, mode_coo, ngauss,
+<a name="l00072"></a>00072      1                gscoo, wg, locname,len(locname))
+<a name="l00073"></a>00073 <span class="comment">c</span>
+<a name="l00074"></a>00074       return
+<a name="l00075"></a>00075 <span class="keyword">      end</span>
+<a name="l00076"></a>00076 <span class="comment">c</span>
+<a name="l00077"></a>00077 <span class="comment">c</span>
+<a name="l00078"></a>00078 <span class="comment">c</span>
+<a name="l00079"></a><a class="code" href="a00278_ac881a3073a5264de50e307a26a9f72d5.html#ac881a3073a5264de50e307a26a9f72d5">00079</a>       <span class="keyword">subroutine </span><a class="code" href="a00278_ac881a3073a5264de50e307a26a9f72d5.html#ac881a3073a5264de50e307a26a9f72d5">efgaul</a>( fid, refcoo, gscoo, wg, 
+<a name="l00080"></a>00080      1                   mode_coo, locname, cret)
+<a name="l00081"></a>00081 <span class="comment">c     DEC$ ATTRIBUTES DLLEXPORT :: efgaul</span>
+<a name="l00082"></a>00082 <span class="comment">c</span>
+<a name="l00083"></a>00083       <span class="keyword">implicit none</span>
+<a name="l00084"></a>00084       <span class="keywordtype">save</span>
+<a name="l00085"></a>00085 <span class="comment">c      </span>
+<a name="l00086"></a>00086       <span class="keywordtype">integer</span> fid,mode_coo,cret
+<a name="l00087"></a>00087       <span class="keywordtype">real*8</span> refcoo(*),gscoo(*),wg(*)
+<a name="l00088"></a>00088       <span class="keywordtype">character *(*)</span> locname
+<a name="l00089"></a>00089       <span class="keywordtype">integer</span> edfgaul 
+<a name="l00090"></a>00090 <span class="comment">c</span>
+<a name="l00091"></a>00091       cret = edfgaul(fid, refcoo, gscoo, wg, 
+<a name="l00092"></a>00092      1     mode_coo, locname, len(locname), cret)
+<a name="l00093"></a>00093 <span class="comment">c</span>
+<a name="l00094"></a>00094       return
+<a name="l00095"></a>00095 <span class="keyword">      end</span>
+<a name="l00096"></a>00096 <span class="comment">c</span>
 </pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:23 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:34 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

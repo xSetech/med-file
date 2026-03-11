@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MEDiterators.c</title>
+<title>MED fichier: Référence du fichier med_utils.h</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,305 +16,55 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>
+  <div class="navpath"><a class="el" href="dir_c72a91e4385c93495ab3727508957003.html">Dev_V3.medadmin.BUILD</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f8b25e90b556feff6121f968d762b623.html">include</a>
   </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier MEDiterators.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
+<h1>Référence du fichier med_utils.h</h1><code>#include &lt;stdlib.h&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00337_source.html">med_exit_if.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00335_source.html">med_err.h</a>&gt;</code><br/>
 <div class="dynheader">
-Graphe des dépendances par inclusion de MEDiterators.c:</div>
+Graphe des dépendances par inclusion de med_utils.h:</div>
 <div class="dynsection">
-<div class="center"><img src="a01160.jpg" border="0" usemap="#MEDiterators_8c_map" alt=""/></div>
-<map name="MEDiterators_8c_map" id="MEDiterators_8c">
-<area shape="rect" href="a00174.html" title="med.h" alt="" coords="56,80,115,107" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="139,80,240,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="88,155,184,181" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="79,229,193,256" /></map>
+<div class="center"><img src="a01298.jpg" border="0" usemap="#med__utils_8h_map" alt=""/></div>
+<map name="med__utils_8h_map" id="med__utils_8h">
+<area shape="rect" id="node5" href="a00337.html" title="med_exit_if.h" alt="" coords="93,86,192,117"/><area shape="rect" id="node9" href="a00335.html" title="med_err.h" alt="" coords="216,86,296,117"/><area shape="rect" id="node7" href="a00364.html" title="medC_win_dll.h" alt="" coords="87,166,199,197"/></map>
 </div>
 
 <p><a href="a00349_source.html">Aller au code source de ce fichier.</a></p>
 <table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Variables</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#aa99d379a35977f3f3b043177fc162fd9">MED_GET_ENTITY_TYPE</a> [MED_N_ENTITY_TYPES+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#ad72c4ec2628b95b86e62e893bdfc4d3a">MED_GET_ENTITY_TYPENAME</a> [MED_N_ENTITY_TYPES+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a> [MED_N_CELL_FIXED_GEO+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#af132d1ce1d5887f7a690eae70010a9e6">MED_GET_CELL_GEOMETRY_TYPENAME</a> [MED_N_CELL_FIXED_GEO+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#afd26706c57b29262890b417e48a360e6">MED_GET_FACE_GEOMETRY_TYPE</a> [MED_N_FACE_FIXED_GEO+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#ab2c7c692304448d9b705889ade145e56">MED_GET_FACE_GEOMETRY_TYPENAME</a> [MED_N_FACE_FIXED_GEO+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#a824a6a6383128fcc9df409d0d12cfef0">MED_GET_EDGE_GEOMETRY_TYPE</a> [MED_N_EDGE_FIXED_GEO+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#ac7b61e15c064e78b7cec77aeabd7532e">MED_GET_EDGE_GEOMETRY_TYPENAME</a> [MED_N_EDGE_FIXED_GEO+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#a9afaa32b2a595015d236efffd6a6b8f1">MED_GET_NODE_GEOMETRY_TYPE</a> [MED_N_NODE_FIXED_GEO+2]</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349.html#a80fceccb749c149ed5226f53596182e2">MED_GET_NODE_GEOMETRY_TYPENAME</a> [MED_N_NODE_FIXED_GEO+2]</td></tr>
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_abae84ead2bba02d003140575a9968106.html#abae84ead2bba02d003140575a9968106">ICI</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_abb8d17f91123515a3d7159c9d299915d.html#abb8d17f91123515a3d7159c9d299915d">INFOS_COMPILATION</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a02b3acaf1eab250df66cf0adcfa6358b.html#a02b3acaf1eab250df66cf0adcfa6358b">ATTENTE</a>(secondes)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a242c0bcbf2abd4087bb0fd8cea617ed3.html#a242c0bcbf2abd4087bb0fd8cea617ed3">IFORMAT_int</a>&nbsp;&nbsp;&nbsp;&quot;%d&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_acb210a1da9c56eb43095d2899b8e7256.html#acb210a1da9c56eb43095d2899b8e7256">IFORMAT_long</a>&nbsp;&nbsp;&nbsp;&quot;%ld&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a>&nbsp;&nbsp;&nbsp;IFORMAT_int</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a23d765279364aff2523e0259adcba05e.html#a23d765279364aff2523e0259adcba05e">MED_IFORMAT_int</a>&nbsp;&nbsp;&nbsp;&quot;d&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a2484b4023db12c47d828869464d893f0.html#a2484b4023db12c47d828869464d893f0">MED_IFORMAT_long</a>&nbsp;&nbsp;&nbsp;&quot;ld&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a36565a3164838499c7b97f3bb440c681.html#a36565a3164838499c7b97f3bb440c681">MED_IFORMAT</a>&nbsp;&nbsp;&nbsp;MED_IFORMAT_int</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a9058b65e19a42ddf92a9df79930b7fcc.html#a9058b65e19a42ddf92a9df79930b7fcc">MED_EXP2_</a>(msg1, msg2)&nbsp;&nbsp;&nbsp;msg1 msg2</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(rt, r1, r2, r3)&nbsp;&nbsp;&nbsp;{ rt = r1 r2; MESSAGE(MED_EXP2_(r1 ## _MSG,r2 ## _MSG)); MESSAGE(r3); }</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a97845c7474c9ccb51dafe626a64ec036.html#a97845c7474c9ccb51dafe626a64ec036">EXECUTION</a>(instruction)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_ab37a7d6b798514ca77d1edb53de9c910.html#ab37a7d6b798514ca77d1edb53de9c910">INTERRUPTION</a>(code)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(entier)&nbsp;&nbsp;&nbsp;ISCRUTE_int(entier)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(entier)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a2d0b574029ee879e35a36e6a76704c70.html#a2d0b574029ee879e35a36e6a76704c70">ISCRUTE_long</a>(entier)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a408538e44efacfd42adbcdcf077dc9f0.html#a408538e44efacfd42adbcdcf077dc9f0">ISCRUTE_llong</a>(entier)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a527db6c9bb7fedd5f91768dae2596aaf.html#a527db6c9bb7fedd5f91768dae2596aaf">ISCRUTE_size</a>(entier)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a842c3eacac6f6ea4c36848cd7cd955c2.html#a842c3eacac6f6ea4c36848cd7cd955c2">ISCRUTE_id</a>(entier)&nbsp;&nbsp;&nbsp;ISCRUTE_int(entier)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a52d167b8d662e882281661c63c8a8e18.html#a52d167b8d662e882281661c63c8a8e18">RSCRUTE</a>(reel)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a4870c6f19ee388a31c13eb5bde83f1fa.html#a4870c6f19ee388a31c13eb5bde83f1fa">XSCRUTE</a>(pointeur)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a3ab13bcfd8dcd4d04fbd97379b5be9e3.html#a3ab13bcfd8dcd4d04fbd97379b5be9e3">CSCRUTE</a>(car)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(chaine)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(chaine)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a6174ea624aaa4ddd7ef85f8c30ba759a.html#a6174ea624aaa4ddd7ef85f8c30ba759a">FIN</a>(nom)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_aa8f2d6b390c94d294a57c8cb7419ac86.html#aa8f2d6b390c94d294a57c8cb7419ac86">DEBUT</a>(nom)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a1490910810b7b26086f3df4911027426.html#a1490910810b7b26086f3df4911027426">EXIT_IF</a>(expression, message, arg)&nbsp;&nbsp;&nbsp;{ exit_if(__FILE__,__LINE__,expression,message,arg); }</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00349_a357e063e379bedc35c1d7159715582c1.html#a357e063e379bedc35c1d7159715582c1">MED_ERR_EXIT_IF</a>(expression, r1, r2, arg)&nbsp;&nbsp;&nbsp;{ exit_if(__FILE__,__LINE__,expression,MED_EXP2_(r1 ## _MSG,r2 ## _MSG),arg); }</td></tr>
 </table>
-<hr/><h2>Documentation des variables</h2>
-<a class="anchor" id="a54c2e34174a890046d0a204fa1a918a8"></a><!-- doxytag: member="MEDiterators.c::MED_GET_CELL_GEOMETRY_TYPE" ref="a54c2e34174a890046d0a204fa1a918a8" args="[MED_N_CELL_FIXED_GEO+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="el" href="a00174.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>[MED_N_CELL_FIXED_GEO+2]</td>
-        </tr>
-      </table>
 </div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
-  <a class="code" href="a00174.html#aae1e86a4a1fce025bdadecb5e3e4a705">MED_POINT1</a>,
-  <a class="code" href="a00174.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,
-  <a class="code" href="a00174.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,
-  <a class="code" href="a00174.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a>,
-  <a class="code" href="a00174.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
-  <a class="code" href="a00174.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
-  <a class="code" href="a00174.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
-  <a class="code" href="a00174.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a>,
-  <a class="code" href="a00174.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,
-  <a class="code" href="a00174.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a>,
-  <a class="code" href="a00174.html#a8924ab0dac0ab1a0c090e0d7fe842a8f">MED_TETRA4</a>,
-  <a class="code" href="a00174.html#afce5ab3f1962b80e2f9791b98d82bf9e">MED_PYRA5</a>,
-  <a class="code" href="a00174.html#ab7d645843b7016f7f36cb4c5af870683">MED_PENTA6</a>,
-  <a class="code" href="a00174.html#ab17f50e219313c79659dabf1fe160dca">MED_HEXA8</a>,
-  <a class="code" href="a00174.html#a75d946428ccdd04653de5eae5ecdcd9a">MED_TETRA10</a>,
-  <a class="code" href="a00174.html#a10724d7331cfcd5f4cd066d025ed1469">MED_OCTA12</a>,
-  <a class="code" href="a00174.html#ad210e6eb7da4ae0d169813c2979ed640">MED_PYRA13</a>,
-  <a class="code" href="a00174.html#a775f9f630433766a8ee409075adce171">MED_PENTA15</a>,
-  <a class="code" href="a00174.html#ace855a144ec03695afcaa291b7fc9c3b">MED_HEXA20</a>,
-  <a class="code" href="a00174.html#aebd94e8163062a93f3d013bfc76eab01">MED_HEXA27</a>,
-  <a class="code" href="a00174.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a>,
-  <a class="code" href="a00174.html#ae08587b134662b257542c6b64e6a998a">MED_POLYHEDRON</a>,
-  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00044">44</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="af132d1ce1d5887f7a690eae70010a9e6"></a><!-- doxytag: member="MEDiterators.c::MED_GET_CELL_GEOMETRY_TYPENAME" ref="af132d1ce1d5887f7a690eae70010a9e6" args="[MED_N_CELL_FIXED_GEO+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char* const <a class="el" href="a00174.html#af132d1ce1d5887f7a690eae70010a9e6">MED_GET_CELL_GEOMETRY_TYPENAME</a>[MED_N_CELL_FIXED_GEO+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
-  <span class="stringliteral">&quot;MED_POINT1&quot;</span>,
-  <span class="stringliteral">&quot;MED_SEG2&quot;</span>,
-  <span class="stringliteral">&quot;MED_SEG3&quot;</span>,
-  <span class="stringliteral">&quot;MED_SEG4&quot;</span>,
-  <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,
-  <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,
-  <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,
-  <span class="stringliteral">&quot;MED_TRIA7&quot;</span>,
-  <span class="stringliteral">&quot;MED_QUAD8&quot;</span>,
-  <span class="stringliteral">&quot;MED_QUAD9&quot;</span>,
-  <span class="stringliteral">&quot;MED_TETRA4&quot;</span>,
-  <span class="stringliteral">&quot;MED_PYRA5&quot;</span>,
-  <span class="stringliteral">&quot;MED_PENTA6&quot;</span>,
-  <span class="stringliteral">&quot;MED_HEXA8&quot;</span>,
-  <span class="stringliteral">&quot;MED_TETRA10&quot;</span>,
-  <span class="stringliteral">&quot;MED_OCTA12&quot;</span>,
-  <span class="stringliteral">&quot;MED_PYRA13&quot;</span>,
-  <span class="stringliteral">&quot;MED_PENTA15&quot;</span>,
-  <span class="stringliteral">&quot;MED_HEXA20&quot;</span>,
-  <span class="stringliteral">&quot;MED_HEXA27&quot;</span>,
-  <span class="stringliteral">&quot;MED_POLYGON&quot;</span>,
-  <span class="stringliteral">&quot;MED_POLYHEDRON&quot;</span>,
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00071">71</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="a824a6a6383128fcc9df409d0d12cfef0"></a><!-- doxytag: member="MEDiterators.c::MED_GET_EDGE_GEOMETRY_TYPE" ref="a824a6a6383128fcc9df409d0d12cfef0" args="[MED_N_EDGE_FIXED_GEO+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="el" href="a00174.html#a824a6a6383128fcc9df409d0d12cfef0">MED_GET_EDGE_GEOMETRY_TYPE</a>[MED_N_EDGE_FIXED_GEO+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
-  <a class="code" href="a00174.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,
-  <a class="code" href="a00174.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,
-  <a class="code" href="a00174.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a>,
-  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00123">123</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="ac7b61e15c064e78b7cec77aeabd7532e"></a><!-- doxytag: member="MEDiterators.c::MED_GET_EDGE_GEOMETRY_TYPENAME" ref="ac7b61e15c064e78b7cec77aeabd7532e" args="[MED_N_EDGE_FIXED_GEO+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char* <a class="el" href="a00174.html#ac7b61e15c064e78b7cec77aeabd7532e">MED_GET_EDGE_GEOMETRY_TYPENAME</a>[MED_N_EDGE_FIXED_GEO+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
-  <span class="stringliteral">&quot;MED_SEG2&quot;</span>,
-  <span class="stringliteral">&quot;MED_SEG3&quot;</span>,
-  <span class="stringliteral">&quot;MED_SEG4&quot;</span>,
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00131">131</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="aa99d379a35977f3f3b043177fc162fd9"></a><!-- doxytag: member="MEDiterators.c::MED_GET_ENTITY_TYPE" ref="aa99d379a35977f3f3b043177fc162fd9" args="[MED_N_ENTITY_TYPES+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> <a class="el" href="a00174.html#aa99d379a35977f3f3b043177fc162fd9">MED_GET_ENTITY_TYPE</a>[MED_N_ENTITY_TYPES+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a>,
-  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,
-  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a9168c75d6fb79842aeb30740f5146d25">MED_DESCENDING_FACE</a>,
-  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e">MED_DESCENDING_EDGE</a>,
-  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>,
-  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a>,
-  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a>,
-  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00022">22</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="ad72c4ec2628b95b86e62e893bdfc4d3a"></a><!-- doxytag: member="MEDiterators.c::MED_GET_ENTITY_TYPENAME" ref="ad72c4ec2628b95b86e62e893bdfc4d3a" args="[MED_N_ENTITY_TYPES+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char* const <a class="el" href="a00174.html#ad72c4ec2628b95b86e62e893bdfc4d3a">MED_GET_ENTITY_TYPENAME</a>[MED_N_ENTITY_TYPES+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <span class="stringliteral">&quot;MED_UNDEF_ENTITY_TYPE&quot;</span>,
-  <span class="stringliteral">&quot;MED_CELL&quot;</span>,
-  <span class="stringliteral">&quot;MED_DESCENDING_FACE&quot;</span>,
-  <span class="stringliteral">&quot;MED_DESCENDING_EDGE&quot;</span>,
-  <span class="stringliteral">&quot;MED_NODE&quot;</span>,
-  <span class="stringliteral">&quot;MED_NODE_ELEMENT&quot;</span>,
-  <span class="stringliteral">&quot;MED_STRUCT_ELEMENT&quot;</span>,
-  <span class="stringliteral">&quot;MED_UNDEF_ENTITY_TYPE&quot;</span>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00033">33</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="afd26706c57b29262890b417e48a360e6"></a><!-- doxytag: member="MEDiterators.c::MED_GET_FACE_GEOMETRY_TYPE" ref="afd26706c57b29262890b417e48a360e6" args="[MED_N_FACE_FIXED_GEO+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="el" href="a00174.html#afd26706c57b29262890b417e48a360e6">MED_GET_FACE_GEOMETRY_TYPE</a>[MED_N_FACE_FIXED_GEO+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
-  <a class="code" href="a00174.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
-  <a class="code" href="a00174.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
-  <a class="code" href="a00174.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
-  <a class="code" href="a00174.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a>,
-  <a class="code" href="a00174.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,
-  <a class="code" href="a00174.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a>,
-  <a class="code" href="a00174.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a>,
-  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00099">99</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="ab2c7c692304448d9b705889ade145e56"></a><!-- doxytag: member="MEDiterators.c::MED_GET_FACE_GEOMETRY_TYPENAME" ref="ab2c7c692304448d9b705889ade145e56" args="[MED_N_FACE_FIXED_GEO+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char* const <a class="el" href="a00174.html#ab2c7c692304448d9b705889ade145e56">MED_GET_FACE_GEOMETRY_TYPENAME</a>[MED_N_FACE_FIXED_GEO+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
-  <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,
-  <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,
-  <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,
-  <span class="stringliteral">&quot;MED_TRIA7&quot;</span>,
-  <span class="stringliteral">&quot;MED_QUAD8&quot;</span>,
-  <span class="stringliteral">&quot;MED_QUAD9&quot;</span>,
-  <span class="stringliteral">&quot;MED_POLYGON&quot;</span>,
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00111">111</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="a9afaa32b2a595015d236efffd6a6b8f1"></a><!-- doxytag: member="MEDiterators.c::MED_GET_NODE_GEOMETRY_TYPE" ref="a9afaa32b2a595015d236efffd6a6b8f1" args="[MED_N_NODE_FIXED_GEO+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="el" href="a00174.html#a9afaa32b2a595015d236efffd6a6b8f1">MED_GET_NODE_GEOMETRY_TYPE</a>[MED_N_NODE_FIXED_GEO+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
-  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
-  MED_NO_GEOTYPE
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00139">139</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-<a class="anchor" id="a80fceccb749c149ed5226f53596182e2"></a><!-- doxytag: member="MEDiterators.c::MED_GET_NODE_GEOMETRY_TYPENAME" ref="a80fceccb749c149ed5226f53596182e2" args="[MED_N_NODE_FIXED_GEO+2]" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char* <a class="el" href="a00174.html#a80fceccb749c149ed5226f53596182e2">MED_GET_NODE_GEOMETRY_TYPENAME</a>[MED_N_NODE_FIXED_GEO+2]</td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
-  <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>
-}
-</pre></div>
-<p>Définition à la ligne <a class="el" href="a00349_source.html#l00145">145</a> du fichier <a class="el" href="a00349_source.html">MEDiterators.c</a>.</p>
-
-</div>
-</div>
-</div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:46 2011 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:38 2012 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

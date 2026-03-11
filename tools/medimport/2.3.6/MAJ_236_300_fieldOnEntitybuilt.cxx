@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -16,10 +16,6 @@
  */
 
 
-#ifndef MESGERR
-#define MESGERR 1
-#endif
-
 #include "med_config.h"
 #include "med_outils.h"
 #include <string.h>
@@ -34,7 +30,7 @@ med_err MAJ_236_300_fieldOnEntity(med_idt fid, const char * const nomcha, const 
   med_err ret=-1;
   int i,j,k,l,m,n,nb_geo=0;
   med_int nbpdtnor=0,pflsize,*pflval,ngauss=0,ngroup,*vale=NULL,nval;
-  med_int numdt=0,numo=0,_nbofprofile;
+  med_int numdt=0,numo=0,_nprofile;
   med_int meshnumdt=0,meshnumit=0;
   med_float *valr=NULL,dt=0.0;
   unsigned char * _val=NULL;
@@ -54,6 +50,12 @@ med_err MAJ_236_300_fieldOnEntity(med_idt fid, const char * const nomcha, const 
   int     _fsavlen=0;
   int     _fieldnamelen=0;
   htri_t  _groupexist;
+
+  char            _tmpmeshname[MED_NAME_SIZE+1]="";
+  med_bool        _tmplocal=MED_FALSE;
+  med_field_type  _tmptypcha;
+  char           *_tmpcomp=NULL,*_tmpunit=NULL,_tmpdtunit[MED_SNAME_SIZE+1]="";
+  med_int         _tmpncstp=0;
 
   med_geometry_type * type_geo;
 
@@ -116,10 +118,10 @@ med_err MAJ_236_300_fieldOnEntity(med_idt fid, const char * const nomcha, const 
 	ISCRUTE(meshnumdt);ISCRUTE(meshnumit);
 	ret = -1; continue;
       }
-/*       SSCRUTE(AFF_ENT[(int)entite]);SSCRUTE(AFF[k]);ISCRUTE(nmesh); */
+/* SSCRUTE(_meshname);SSCRUTE(AFF_ENT[(int)entite]);SSCRUTE(AFF[k]);ISCRUTE(nmesh); */
       for (i=0;i< nmesh;++i) {
 
-	if ( (_nbofprofile = MEDfield23nProfile(fid,nomcha,numdt,numo,entite,type_geo[k],i+1,_meshname,
+	if ( (_nprofile = MEDfield23nProfile(fid,nomcha,numdt,numo,entite,type_geo[k],i+1,_meshname,
 						pflname,locname   ) ) < 0 ) {
 	  MESSAGE("Erreur a la demande du nombre de profils referencés par le champ : ");
 	  SSCRUTE(nomcha); ISCRUTE(numdt); ISCRUTE(numo);SSCRUTE(_meshname);
@@ -128,39 +130,52 @@ med_err MAJ_236_300_fieldOnEntity(med_idt fid, const char * const nomcha, const 
 	  ret = -1; continue;
 	};
 
-/* 	ISCRUTE(_nbofprofile); */
-/* 	SSCRUTE(_meshname); */
-/* 	SSCRUTE(meshname); */
+/* ISCRUTE(_nprofile); */
+/* SSCRUTE(_meshname); */
+/* SSCRUTE(meshname); */
+/* SSCRUTE(pflname); */
 
-	for (l=0;l<_nbofprofile;l++) {
+	for (l=0;l<_nprofile;l++) {
 
-	if (strcmp(_meshname,meshname) ) {
-	  _fieldname[_fieldnamelen]='_';strcpy(&_fieldname[_fieldnamelen+1],_meshname);
-	  strcpy(&_pathfb[_fsavlen],nomcha);
-	  strcpy(&_pathf[_fsavlen],_fieldname);
-/* 	  SSCRUTE(_pathfb); */
-/* 	  SSCRUTE(_pathf); */
-	  _groupexist=H5Lexists(fid, _pathf, H5P_DEFAULT  );
-	  if (! _groupexist ) {
-	    if ( H5Ocopy(fid,_pathfb,fid,_pathf,_ocp_plist_id,_lcp_plist_id) < 0 ) {
-	      MED_ERR_(ret,MED_ERR_COPY,MED_ERR_DATAGROUP,_pathf);
-	      H5Eprint(stderr);
-	      goto ERROR;
-	    }
-	    /* Modification de l'attribut MED_NOM_MAI */
-	    H5Adelete_by_name( fid, _pathf, MED_NOM_MAI, H5P_DEFAULT  );
-	    if ( _MEDattributeStringWrByName(fid,_pathf,MED_NOM_MAI,MED_NAME_SIZE,_meshname) < 0) {
-	      MED_ERR_(ret,MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_NOM_MAI);
-	      SSCRUTE(_meshname);
-	      goto ERROR;
-	    }
+	  /* Si le maillage traité dans ce profil n'est pas celui par défaut :
+	     - Vérifie que le nom du champ pour ce maillage secondaire existe.
+	     - Initialise _fieldname au nom du champ qu'il faut traiter par la suite
+	  */
+	  if (strcmp(_meshname,meshname)) {
+
+	    /* Lecture du type du champ, des noms des composantes et du nom de l'unité*/
+	    _tmpcomp = (char*) malloc(ncomp*MED_SNAME_SIZE+1);
+	    EXIT_IF(_tmpcomp == NULL,NULL,NULL);
+	    _tmpunit = (char*) malloc(ncomp*MED_SNAME_SIZE+1);
+	    EXIT_IF(_tmpunit == NULL,NULL,NULL);
+
+	    /* Evite de passer les paramètres _tmpcomp,_tmpunit,_tmpdtunit,&_tmpncstp dans la fct MAJ_236...*/
+	    ret = MEDfieldInfoByName(fid,nomcha,
+				     _tmpmeshname,&_tmplocal,&_tmptypcha,_tmpcomp,_tmpunit,_tmpdtunit,&_tmpncstp);
+	    MED_ERR_EXIT_IF(ret,MED_ERR_ACCESS,MED_ERR_FIELD,nomcha);
+	    /*Ne pose pas de problème de taille de chaîne car MED_NAME_SIZE a doublé en 3.0 */
+	    _fieldname[_fieldnamelen]='_';strcpy(&_fieldname[_fieldnamelen+1],_meshname);
+
+	    MAJ_version(fid);
+	    /*Sauvegarde du champ initial dans _pathtmp*/
+	    EXIT_IF( H5Gmove(fid, _pathi, _pathtmp  ) < 0,"Switch to ",_pathtmp);
+	    EXIT_IF( H5Gmove(fid, _pathf, _pathi  ) < 0  ,"Switch to ",_pathi);
+	    MED_ERR_EXIT_IF( MEDfieldCr(fid,_fieldname,
+					_tmptypcha,ncomp,_tmpcomp,_tmpunit,_tmpdtunit,_meshname ) < 0,
+			     MED_ERR_CREATE,MED_ERR_FIELD,_fieldname);
+
+	    /*Rétablissement des chemins d'accès au champ initial et au champ cible temporaire*/
+	    EXIT_IF( H5Gmove(fid, _pathi  , _pathf  ) < 0,"Switch to ",_pathf);
+	    EXIT_IF( H5Gmove(fid, _pathtmp, _pathi  ) < 0,"Switch to ",_pathi);
+
+	    MAJ_version_num(fid,2,3,6);
+
+	    free(_tmpcomp);
+	    free(_tmpunit);
+	  } else {
+	    strcpy(_fieldname,nomcha);
 	  }
-	  _pathfb[_fsavlen]='\0';
-	  _pathf[_fsavlen]='\0';
-	} else {
-	  strcpy(_fieldname,nomcha);
-	}
-/* 	SSCRUTE(_fieldname); */
+/* SSCRUTE(_fieldname); */
 
 	  if ( (nval = MEDfield23nValueWithProfile(fid, nomcha, numdt, numo,  entite, type_geo[k],_meshname,
 						   l+1,  MED_COMPACT_PFLMODE, pflname,&pflsize,
@@ -170,6 +185,7 @@ med_err MAJ_236_300_fieldOnEntity(med_idt fid, const char * const nomcha, const 
 	    ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
 	    ret = -1; continue;
 	  };
+/* ISCRUTE(nval); */
 
 /* 	  printf("\n  +Pas de Temps n."IFORMAT" (%f) [%s], n. d'ordre "IFORMAT", avec "IFORMAT" valeur(s) par entité.\n",numdt,dt,dt_unit,numo,ngauss); */
 /* 	  printf("\t- Il y a "IFORMAT" entités qui portent des valeurs en mode %i. Chaque entite %s\ */
@@ -210,17 +226,22 @@ med_err MAJ_236_300_fieldOnEntity(med_idt fid, const char * const nomcha, const 
 
 	  /* Ecriture du champ destination */
 	  MAJ_version(fid);
-
+	  /*Sauvegarde du champ initial dans _pathtmp*/
 	  EXIT_IF( H5Gmove(fid, _pathi, _pathtmp  ) < 0,"Switch to ",_pathtmp);
-
+	
 	  _groupexist=H5Lexists( fid, _pathf, H5P_DEFAULT );
-	  EXIT_IF(!_groupexist,"Le champ devrait déjà existé",_pathf)
-	    if (_groupexist ) { EXIT_IF( (H5Gmove(fid, _pathf, _pathi  ) < 0) ,"Switch to ",_pathi); }
+	  EXIT_IF(!_groupexist,"Le champ devrait déjà existé",_pathf);
+	  /*Déplacement du champ cible temporaire au chemin des champs écrits par MED */
+	  if (_groupexist ) { EXIT_IF( (H5Gmove(fid, _pathf, _pathi  ) < 0) ,"Switch to ",_pathi); }
 
+	  /*Ecriture du champ cible au nouveau format*/
+/* 	  ISCRUTE(nval); */
 	  MED_ERR_EXIT_IF( MEDfieldValueWithProfileWr(fid, _fieldname, numdt, numo, dt, entite,type_geo[k],
 						      MED_COMPACT_PFLMODE, pflname, locname, MED_NO_INTERLACE, MED_ALL_CONSTITUENT,
 						      nval, _val) < 0,
 			   MED_ERR_WRITE,MED_ERR_FIELD,_fieldname);
+	  free(_val);
+	  /*Rétablissement des chemins d'accès au champ initial et au champ cible temporaire*/
 	  EXIT_IF( H5Gmove(fid, _pathi  , _pathf  ) < 0,"Switch to ",_pathf);
 	  EXIT_IF( H5Gmove(fid, _pathtmp, _pathi  ) < 0,"Switch to ",_pathi);
 

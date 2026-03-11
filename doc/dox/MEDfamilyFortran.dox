@@ -5,9 +5,10 @@
    \param name \meshname
    \param fname \familyname
    \param fnum \familynumber
-   \param ngro \nbofgroup
+   \param ngro \ngroup
    \param gname \groupname
    \param cret \error
+   \see MEDfamilyCr
    \details \MEDfamilyCrDetails
 */
 
@@ -19,6 +20,7 @@
    \param name \meshname
    \param n \nfamily
    \param cret \error
+   \see MEDnFamily
    \details \MEDnFamilyDetails
 */
 
@@ -31,6 +33,7 @@
    \param it \famit
    \param n \ngroup
    \param cret \error
+   \see MEDnFamilyGroup
    \details \MEDnFamilyGroupDetails
 */
 
@@ -44,6 +47,7 @@
    \param num \familynumber
    \param gro \groupname
    \param cret \error
+   \see MEDfamilyInfo
    \details \MEDfamilyInfoDetails
 */
 
@@ -56,6 +60,7 @@
    \param it \famit
    \param n \natt
    \param cret \error
+   \see MEDnFamily23Attribute
    \details \MEDnFamily23AttributeDetails
 */
 
@@ -73,6 +78,7 @@
    \param num \familynumber
    \param gro \groupname
    \param cret \error
+   \see MEDfamily23Info
    \details \MEDfamily23InfoDetails
 */
 

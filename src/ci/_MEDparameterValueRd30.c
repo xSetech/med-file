@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,16 +24,6 @@
 
 void _MEDparameterValueRd30(int dummy, ...) {
 
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt              fid       = va_arg(params,const med_idt        );
-  const char*  const         paramname = va_arg(params,const char*  const   );
-  const med_int              numdt     = va_arg(params,const med_int        );
-  const med_int              numit     = va_arg(params,const med_int        );
-  unsigned char* const       value     = va_arg(params,unsigned char* const );
-  med_err *                  fret      = va_arg(params,med_err *);
-
   med_err _ret=-1;
 
   med_idt _paramidt = 0;
@@ -44,6 +34,24 @@ void _MEDparameterValueRd30(int dummy, ...) {
   med_access_mode       _MED_ACCESS_MODE;
   med_int _intparamtype = 0;
   med_parameter_type _paramtype;
+
+  MED_VARGS_DECL(const, med_idt              , , fid       );
+  MED_VARGS_DECL(const, char*  , const         , paramname );
+  MED_VARGS_DECL(const, med_int              , , numdt     );
+  MED_VARGS_DECL(const, med_int              , , numit     );
+  MED_VARGS_DECL(,unsigned char*, const        ,value      );
+  MED_VARGS_DECL(, med_err *                  ,, fret      );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt              , , fid       );
+  MED_VARGS_DEF(const, char*  , const         , paramname );
+  MED_VARGS_DEF(const, med_int              , , numdt     );
+  MED_VARGS_DEF(const, med_int              , , numit     );
+  MED_VARGS_DEF(,unsigned char*, const        ,value      );
+  MED_VARGS_DEF(, med_err *                  ,, fret      );
+
 
   _MEDmodeErreurVerrouiller();
 

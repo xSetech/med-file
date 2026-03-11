@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -94,9 +94,10 @@ int main (int argc, char **argv) {
   geotype = (med_geometry_type *) malloc(sizeof(med_geometry_type)*nmodels);
   nvaratt = (med_int *) malloc(sizeof(med_int)*nmodels);
 
-  /* Get dynamically struct element name for each struct element model,
-     then for each type read the connectivity if a support mesh exist and
-     finaly the attribute(s) */
+  /* Get the name and the geotype of each struct element model used in the computation mesh.
+     For each struct element geotype read the connectivity and the attribute(s) 
+     The mesh support may be read if needed.
+  */
   for (i=0;i<nmodels;i++) {
 
     /* read the geotype */
@@ -122,6 +123,7 @@ int main (int argc, char **argv) {
     }
     
     /* read support mesh  */
+    /* TODO : Ceci est optionnel dans ce usescase */ 
     if (strcmp(supportmeshname,"")) {
       if ( MEDsupportMeshInfoByName(fid, supportmeshname, &spacedim, &meshdim, description,
 				    &axistype, axisname, axisunit) < 0 ) {
@@ -131,6 +133,7 @@ int main (int argc, char **argv) {
 
       ISCRUTE(nnode);
       /* read how many nodes in the support mesh */
+      /* Ceci est optionnel dans ce usescase */ 
       if ((nnode = MEDmeshnEntity(fid, supportmeshname, MED_NO_DT, MED_NO_IT, MED_NODE, MED_NONE,
 				  MED_COORDINATE, MED_NO_CMODE,&coordinatechangement,
 				  &geotransformation)) < 0) {
@@ -139,7 +142,8 @@ int main (int argc, char **argv) {
       }
      ISCRUTE(nnode);
 
-      /* read mesh nodes coordinates */
+      /* read support mesh nodes coordinates */
+      /* Ceci est optionnel dans ce usescase */ 
       coordinates = (med_float*) malloc(sizeof(med_float)*nnode*spacedim);
 
       if (MEDmeshNodeCoordinateRd(fid, supportmeshname, MED_NO_DT, MED_NO_IT, MED_FULL_INTERLACE,
@@ -152,7 +156,8 @@ int main (int argc, char **argv) {
       /* free memory */
       free(coordinates);
 
-      /* read how many MED_SEG2 cells in the mesh */
+      /* read how many MED_SEG2 cells in the support mesh */
+      /* Ceci est optionnel dans ce usescase */ 
       if ((nseg2 = MEDmeshnEntity(fid, supportmeshname, MED_NO_DT, MED_NO_IT, MED_CELL,geocelltype,
 				  MED_CONNECTIVITY, MED_NODAL, &coordinatechangement,
 				  &geotransformation)) < 0) {
@@ -161,7 +166,7 @@ int main (int argc, char **argv) {
       }
      ISCRUTE(nseg2);
      ISCRUTE(ncell);
-      /* read MED_SEG2 connectivity if necessary */
+      /* read MED_SEG2 connectivity in the support mesh */
       if (nseg2 > 0) {
 	seg2connectivity = (med_int *) malloc(sizeof(med_int)*nseg2*2);
 
@@ -176,6 +181,7 @@ int main (int argc, char **argv) {
     }
 
     /* read constant attribute(s) */
+    /* Optionnel pour ce usescase (cf. usescase lecture modèle) */
     for (j=0; j<nconstatt; j++) {
       if ( MEDstructElementConstAttInfo(fid, elementname, j+1,
 					attname, &atttype, &nattcomp, &attentitype,

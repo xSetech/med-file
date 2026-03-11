@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2012  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,27 +27,43 @@
 void
 _MEDfield23nValue30(int dummy, ...)
 {
-  va_list params;
-  va_start(params,dummy);
-
-  const med_idt           fid                        = va_arg(params,const med_idt            );
-  const char * const      fieldname                  = va_arg(params,const char * const       );
-  const med_int           numdt                      = va_arg(params,const med_int            );
-  const med_int           numit                      = va_arg(params,const med_int            );
-  const med_entity_type   entitytype                 = va_arg(params,const med_entity_type    );
-  const med_geometry_type geotype                    = va_arg(params,const med_geometry_type  );
-  const char * const      meshname                   = va_arg(params,const char * const       );
-  char * const            profilename                = va_arg(params,char * const       );
-  const int               profileit                  = va_arg(params,const int                );
-  const med_storage_mode  storagemode                = va_arg(params,const med_storage_mode   );
-  med_int * const   profilesize                = va_arg(params,med_int * const          );
-  char * const      localizationname           = va_arg(params,char * const             );
-  med_int * const   nbofintegrationpoint       = va_arg(params,med_int * const          );
-  med_int *         fret                       = va_arg(params,        med_int *);
-
   char     _meshname          [MED_NAME_SIZE+1]="";
   char     _path[MED_TAILLE_CHA+MED_NAME_SIZE+1]=MED_CHA;
   med_int  _ret=-1;
+
+  MED_VARGS_DECL(const, med_idt           , , fid                        );
+  MED_VARGS_DECL(const, char * , const      , fieldname                  );
+  MED_VARGS_DECL(const, med_int           , , numdt                      );
+  MED_VARGS_DECL(const, med_int           , , numit                      );
+  MED_VARGS_DECL(const, med_entity_type   , , entitytype                 );
+  MED_VARGS_DECL(const, med_geometry_type , , geotype                    );
+  MED_VARGS_DECL(const, char * , const      , meshname                   );
+  MED_VARGS_DECL(, char *, const            , profilename                );
+  MED_VARGS_DECL(const, int               , , profileit                  );
+  MED_VARGS_DECL(const, med_storage_mode  , , storagemode                );
+  MED_VARGS_DECL(, med_int *, const   , profilesize                );
+  MED_VARGS_DECL(, char *, const      , localizationname           );
+  MED_VARGS_DECL(, med_int *, const   , nintegrationpoint       );
+  MED_VARGS_DECL(, med_int *         ,, fret                       );
+
+  va_list params;
+  va_start(params,dummy);
+
+  MED_VARGS_DEF(const, med_idt           , , fid                        );
+  MED_VARGS_DEF(const, char * , const      , fieldname                  );
+  MED_VARGS_DEF(const, med_int           , , numdt                      );
+  MED_VARGS_DEF(const, med_int           , , numit                      );
+  MED_VARGS_DEF(const, med_entity_type   , , entitytype                 );
+  MED_VARGS_DEF(const, med_geometry_type , , geotype                    );
+  MED_VARGS_DEF(const, char * , const      , meshname                   );
+  MED_VARGS_DEF(, char *, const            , profilename                );
+  MED_VARGS_DEF(const, int               , , profileit                  );
+  MED_VARGS_DEF(const, med_storage_mode  , , storagemode                );
+  MED_VARGS_DEF(, med_int *, const   , profilesize                );
+  MED_VARGS_DEF(, char *, const      , localizationname           );
+  MED_VARGS_DEF(, med_int *, const   , nintegrationpoint       );
+  MED_VARGS_DEF(, med_int *         ,, fret                       );
+
 
   strcat(_path,fieldname);
 
@@ -78,7 +94,7 @@ _MEDfield23nValue30(int dummy, ...)
 		     storagemode,
 		     profilesize,
 		     localizationname,
-		     nbofintegrationpoint,
+		     nintegrationpoint,
 		     fret);
 
   if (*fret  < 0 ) {

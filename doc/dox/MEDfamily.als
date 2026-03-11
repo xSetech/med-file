@@ -1,6 +1,6 @@
 "familyname=familyname Nom de la famille de longueur maximum #MED_NAME_SIZE ." \
 "familynumber=familynumber Numéro de la famille." \
-"nbofgroup=nbofgroup Nombre de groupe." \
+"ngroup=ngroup Nombre de groupe." \
 "groupname=groupname Nom(s) de(s) groupe(s). Chaque nom de groupe est une chaîne de de longueur maximum #MED_LNAME_SIZE caractères." \
 "famit=famit Itérateur sur les familles du maillage." \
 "attributenumber=attributenumber Liste des identificateurs des attributs." \

@@ -1,6 +1,3 @@
 <map id="G" name="G">
-<area shape="rect" href="$a00174.html" title="med.h" alt="" coords="56,80,115,107" />
-<area shape="rect" href="$a00187.html" title="med_config.h" alt="" coords="139,80,240,107" />
-<area shape="rect" href="$a00200.html" title="med_proto.h" alt="" coords="88,155,184,181" />
-<area shape="rect" href="$a00216.html" title="medC_win_dll.h" alt="" coords="79,229,193,256" />
+<area shape="rect" id="node3" href="$a00364.html" title="medC_win_dll.h" alt="" coords="5,86,117,117"/>
 </map>

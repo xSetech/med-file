@@ -1,12 +1,12 @@
 <map id="G" name="G">
-<area shape="rect" href="$a00174.html" title="med.h" alt="" coords="419,230,477,256" />
-<area shape="rect" href="$a00187.html" title="med_config.h" alt="" coords="101,80,203,107" />
-<area shape="rect" href="$a00198.html" title="med_outils.h" alt="" coords="317,80,413,107" />
-<area shape="rect" href="$a00200.html" title="med_proto.h" alt="" coords="400,304,496,331" />
-<area shape="rect" href="$a00216.html" title="medC_win_dll.h" alt="" coords="299,379,413,406" />
-<area shape="rect" href="$a00196.html" title="med_misc.h" alt="" coords="204,155,297,182" />
-<area shape="rect" href="$a00192.html" title="med_hdfi.h" alt="" coords="321,155,409,182" />
-<area shape="rect" href="$a00202.html" title="med_utils.h" alt="" coords="89,155,180,182" />
-<area shape="rect" href="$a00190.html" title="med_exit_if.h" alt="" coords="200,230,301,256" />
-<area shape="rect" href="$a00188.html" title="med_err.h" alt="" coords="93,230,176,256" />
+<area shape="rect" id="node3" href="$a00321.html" title="med.h" alt="" coords="692,166,751,197"/>
+<area shape="rect" id="node11" href="$a00349.html" title="med_utils.h" alt="" coords="75,86,163,117"/>
+<area shape="rect" id="node20" href="$a00334.html" title="med_config.h" alt="" coords="237,86,336,117"/>
+<area shape="rect" id="node29" href="$a00285.html" title="getBlocksOfEntitiesPartition.h" alt="" coords="624,86,819,117"/>
+<area shape="rect" id="node33" href="$a00281.html" title="generateDatas.h" alt="" coords="867,86,984,117"/>
+<area shape="rect" id="node36" href="$a00283.html" title="generateFilterArray.h" alt="" coords="1008,86,1149,117"/>
+<area shape="rect" id="node7" href="$a00347.html" title="med_proto.h" alt="" coords="429,246,523,277"/>
+<area shape="rect" id="node9" href="$a00364.html" title="medC_win_dll.h" alt="" coords="324,326,436,357"/>
+<area shape="rect" id="node15" href="$a00337.html" title="med_exit_if.h" alt="" coords="235,246,333,277"/>
+<area shape="rect" id="node18" href="$a00335.html" title="med_err.h" alt="" coords="93,166,173,197"/>
 </map>
