@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -21,22 +21,24 @@
 #include <med_outils.h>
 #include <string.h>
 
-/**\ingroup MEDfilter
- */
-
-med_err  _MEDsetFilter(const med_int   nspaces,
-		       const med_idt*  const memspace,
-		       const med_idt*  const diskspace,
-		       const med_int   nentity,
-		       const med_int   nvaluesperentity,
-		       const med_int   nconstituentpervalue,
-		       const med_int   constituentselect,
-		       const med_switch_mode switchmode,
-		       const med_int   filterarraysize,
-		       const med_int   profilearraysize,
-		       const med_storage_mode storagemode,
-		       const char*     const profilename,
-		       med_filter*     const filter) {
+med_err  _MEDsetFilter(const med_int                 nspaces,
+		       const med_idt*         const  memspace,
+		       const med_idt*         const  diskspace,
+		       const med_int                 nentity,
+		       const med_int                 nvaluesperentity,
+		       const med_int                 nconstituentpervalue,
+		       const med_int                 constituentselect,
+		       const med_switch_mode         switchmode,
+		       const med_int                 filterarraysize,
+		       const med_int                 profilearraysize,
+		       const med_storage_mode        storagemode,
+		       const char*            const  profilename,
+		       const med_size                start, 
+		       const med_size                stride,
+		       const med_size                count,
+		       const med_size                blocksize,
+		       const med_size                lastblocksize,
+		             med_filter*     const   filter) {
 
   med_err    _ret=-1;
   int        _i=0;
@@ -74,6 +76,11 @@ med_err  _MEDsetFilter(const med_int   nspaces,
     goto ERROR;
   }
 
+  if ( (*filter).filterarray != NULL ) {
+    MESSAGE("Impossible de créer un filtre avec un tableau filterarray non desalloué : ");
+    XSCRUTE((void*) (*filter).filterarray);
+    goto ERROR;
+  }
 
   (*filter).nspaces              = nspaces;
   for (_i=0; _i < nspaces; ++_i) {
@@ -83,19 +90,28 @@ med_err  _MEDsetFilter(const med_int   nspaces,
   (*filter).nentity              = nentity;
   (*filter).nvaluesperentity     = nvaluesperentity;
   (*filter).nconstituentpervalue = nconstituentpervalue;
-  (*filter).constituentselect       = constituentselect;
-  (*filter).switchmode              = switchmode;
-  (*filter).filterarraysize         = filterarraysize;
+  (*filter).constituentselect    = constituentselect;
+  (*filter).switchmode           = switchmode;
+  (*filter).filterarraysize      = filterarraysize;
   /*Le champ filterarray23v30 est uniquement utilisé dans _MEDfilterEntityCr236
     pour les besoins de _MEDmeshAdvancedRd236, il n'est donc pas intégré
     à la signature de MEDsetFilter.*/
-  (*filter).filterarray23v30        = NULL;
-  (*filter).profilearraysize        = profilearraysize;
-  (*filter).storagemode             = storagemode;
+  (*filter).filterarray23v30     = NULL;
+  (*filter).profilearraysize     = profilearraysize;
+  (*filter).storagemode          = storagemode;
+  /* ISCRUTE_int( (*filter).storagemode ); */
   strcpy((*filter).profilename,profilename);
+  (*filter).start		=  start; 
+  (*filter).stride		=  stride;
+  (*filter).count		=  count;
+  (*filter).blocksize		=  blocksize;
+  (*filter).lastblocksize	=  lastblocksize;
 
+  /* REM : Le champ (*filter).diskswitchmode doit être laissé en l'état */
+  /* REM : Le champ (*filter).filtertype est positionné par les APIS    */
+  /* MEDfilter...Cr à partir de la version 51                           */
 
-/* ISCRUTE((*filter).nspaces              ); */
+/*   ISCRUTE((*filter).nspaces              ); */
 /*   ISCRUTE((*filter).nentity              ); */
 /*   ISCRUTE((*filter).nvaluesperentity     ); */
 /*   ISCRUTE((*filter).nconstituentpervalue ); */

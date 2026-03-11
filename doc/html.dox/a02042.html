@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier: Référence du fichier medstructelement.f</title>
+<title>MED fichier: Référence du fichier MEDstructElementConstAttWithProfileWr.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -38,89 +38,72 @@ $(function() {
 <div id="main-nav"></div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_1cb39d0f3f5bf519338bdc18a980bd54.html">src</a></li><li class="navelem"><a class="el" href="dir_9a32407e6c0ace9f350413a7674f62bc.html">fi</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_1cb39d0f3f5bf519338bdc18a980bd54.html">src</a></li><li class="navelem"><a class="el" href="dir_cb4bef0e40e864f8e054fdec99234f31.html">ci</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#func-members">Fonctions/Subroutines</a>  </div>
+<a href="#func-members">Fonctions</a>  </div>
   <div class="headertitle">
-<div class="title">Référence du fichier medstructelement.f</div>  </div>
+<div class="title">Référence du fichier MEDstructElementConstAttWithProfileWr.c</div>  </div>
 </div><!--header-->
 <div class="contents">
-
+<div class="textblock"><code>#include &lt;<a class="el" href="a02414_source.html">med.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02417_source.html">med_config.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a01418_source.html">med_outils.h</a>&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de MEDstructElementConstAttWithProfileWr.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="a02043.jpg" border="0" usemap="#MEDstructElementConstAttWithProfileWr_8c" alt=""/></div>
+<map name="MEDstructElementConstAttWithProfileWr_8c" id="MEDstructElementConstAttWithProfileWr_8c">
+<area shape="rect" title=" " alt="" coords="1340,5,1525,47"/>
+<area shape="rect" href="a02414.html" title=" " alt="" coords="1281,244,1339,271"/>
+<area shape="rect" href="a02417.html" title=" " alt="" coords="1076,244,1176,271"/>
+<area shape="rect" href="a01418.html" title=" " alt="" coords="1385,95,1481,121"/>
+<area shape="rect" title=" " alt="" coords="1737,244,1801,271"/>
+<area shape="rect" title=" " alt="" coords="1807,95,1872,121"/>
+<area shape="rect" title=" " alt="" coords="1281,319,1339,345"/>
+<area shape="rect" href="a01421.html" title=" " alt="" coords="911,319,1005,345"/>
+<area shape="rect" href="a01445.html" title=" " alt="" coords="901,468,1015,495"/>
+<area shape="rect" href="a01478.html" title=" " alt="" coords="5,393,97,420"/>
+<area shape="rect" href="a01463.html" title=" " alt="" coords="122,393,197,420"/>
+<area shape="rect" href="a01490.html" title=" " alt="" coords="221,393,311,420"/>
+<area shape="rect" href="a01457.html" title=" " alt="" coords="335,393,418,420"/>
+<area shape="rect" href="a01454.html" title=" " alt="" coords="443,393,535,420"/>
+<area shape="rect" href="a01448.html" title=" " alt="" coords="559,393,685,420"/>
+<area shape="rect" href="a01505.html" title=" " alt="" coords="709,393,831,420"/>
+<area shape="rect" href="a01499.html" title=" " alt="" coords="855,393,949,420"/>
+<area shape="rect" href="a01469.html" title=" " alt="" coords="973,393,1055,420"/>
+<area shape="rect" href="a01484.html" title=" " alt="" coords="1079,393,1202,420"/>
+<area shape="rect" href="a01481.html" title=" " alt="" coords="1227,393,1305,420"/>
+<area shape="rect" href="a01502.html" title=" " alt="" coords="1329,393,1467,420"/>
+<area shape="rect" href="a01496.html" title=" " alt="" coords="1491,393,1607,420"/>
+<area shape="rect" href="a01475.html" title=" " alt="" coords="1631,393,1722,420"/>
+<area shape="rect" href="a01424.html" title=" " alt="" coords="1145,169,1243,196"/>
+<area shape="rect" title=" " alt="" coords="1660,169,1731,196"/>
+<area shape="rect" href="a01415.html" title=" " alt="" coords="1429,169,1522,196"/>
+<area shape="rect" href="a01409.html" title=" " alt="" coords="1267,169,1353,196"/>
+<area shape="rect" href="a02420.html" title=" " alt="" coords="1547,169,1636,196"/>
+<area shape="rect" title=" " alt="" coords="1415,244,1485,271"/>
+<area shape="rect" href="a01403.html" title=" " alt="" coords="1509,244,1609,271"/>
+<area shape="rect" href="a01400.html" title=" " alt="" coords="1633,244,1713,271"/>
+</map>
+</div>
+</div>
 <p><a href="a02042_source.html">Aller au code source de ce fichier.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
-Fonctions/Subroutines</h2></td></tr>
-<tr class="memitem:ga80f3a277c487989f3dabcdf442005ba2"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga80f3a277c487989f3dabcdf442005ba2.html#ga80f3a277c487989f3dabcdf442005ba2">msecre</a> (fid, mname, mdim, smname, setype, sgtype, etype, cret)</td></tr>
-<tr class="memdesc:ga80f3a277c487989f3dabcdf442005ba2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de créer un nouveau modèle d'éléments de structure dans un fichier MED.  <a href="a02342_ga80f3a277c487989f3dabcdf442005ba2.html#ga80f3a277c487989f3dabcdf442005ba2">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga80f3a277c487989f3dabcdf442005ba2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gae14abb17891b6f1f480ebc88c6e080a6"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gae14abb17891b6f1f480ebc88c6e080a6.html#gae14abb17891b6f1f480ebc88c6e080a6">msense</a> (fid, n, cret)</td></tr>
-<tr class="memdesc:gae14abb17891b6f1f480ebc88c6e080a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine renvoie le nombre de modèles d'éléments de structure.  <a href="a02342_gae14abb17891b6f1f480ebc88c6e080a6.html#gae14abb17891b6f1f480ebc88c6e080a6">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gae14abb17891b6f1f480ebc88c6e080a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gade1dab05fe45f14eb5bac31d4fd6cad5"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gade1dab05fe45f14eb5bac31d4fd6cad5.html#gade1dab05fe45f14eb5bac31d4fd6cad5">msesei</a> (fid, it, mname, mgtype, mdim, smname, setype, snnode, sncell, sgtype, ncatt, ap, nvatt, cret)</td></tr>
-<tr class="memdesc:gade1dab05fe45f14eb5bac31d4fd6cad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un modèle d'élément de structure par itération.  <a href="a02342_gade1dab05fe45f14eb5bac31d4fd6cad5.html#gade1dab05fe45f14eb5bac31d4fd6cad5">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gade1dab05fe45f14eb5bac31d4fd6cad5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga828b9c113fbc1ebee646a89fadfd5704"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga828b9c113fbc1ebee646a89fadfd5704.html#ga828b9c113fbc1ebee646a89fadfd5704">msesin</a> (fid, mname, mgtype, mdim, smname, setype, snnode, sncell, sgtype, ncatt, ap, nvatt, cret)</td></tr>
-<tr class="memdesc:ga828b9c113fbc1ebee646a89fadfd5704"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un modèle d'élément de structure à partir de son nom.  <a href="a02342_ga828b9c113fbc1ebee646a89fadfd5704.html#ga828b9c113fbc1ebee646a89fadfd5704">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga828b9c113fbc1ebee646a89fadfd5704"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga43e688e823d3ddd0c1c559451a3894ae"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga43e688e823d3ddd0c1c559451a3894ae.html#ga43e688e823d3ddd0c1c559451a3894ae">msesen</a> (fid, mgtype, mname, cret)</td></tr>
-<tr class="memdesc:ga43e688e823d3ddd0c1c559451a3894ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine renvoie le nom du modèle d'éléments de structure associé au type <em>mgeotype</em>.  <a href="a02342_ga43e688e823d3ddd0c1c559451a3894ae.html#ga43e688e823d3ddd0c1c559451a3894ae">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga43e688e823d3ddd0c1c559451a3894ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga83627d3323d4af0d0546f5585fdd7fcb"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga83627d3323d4af0d0546f5585fdd7fcb.html#ga83627d3323d4af0d0546f5585fdd7fcb">msesgt</a> (fid, mname, gtype, cret)</td></tr>
-<tr class="memdesc:ga83627d3323d4af0d0546f5585fdd7fcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine renvoie le type géométrique <em>mgeotype</em> associé au modèle d'éléments de structure de nom <em>modelname</em>.  <a href="a02342_ga83627d3323d4af0d0546f5585fdd7fcb.html#ga83627d3323d4af0d0546f5585fdd7fcb">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga83627d3323d4af0d0546f5585fdd7fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga5f7862f73c77451fda10a80f4c18f35f"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga5f7862f73c77451fda10a80f4c18f35f.html#ga5f7862f73c77451fda10a80f4c18f35f">msevac</a> (fid, mname, aname, atype, anc, cret)</td></tr>
-<tr class="memdesc:ga5f7862f73c77451fda10a80f4c18f35f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine déclare la présence d'un attribut caractéristique variable attaché aux éléments de type <em>modelname</em>.  <a href="a02342_ga5f7862f73c77451fda10a80f4c18f35f.html#ga5f7862f73c77451fda10a80f4c18f35f">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga5f7862f73c77451fda10a80f4c18f35f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gad486929c2cd06de83990ad45823fc3cf"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gad486929c2cd06de83990ad45823fc3cf.html#gad486929c2cd06de83990ad45823fc3cf">msevni</a> (fid, mname, aname, atype, anc, cret)</td></tr>
-<tr class="memdesc:gad486929c2cd06de83990ad45823fc3cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un attribut variable de modèle d'élément de structure à partir de son nom.  <a href="a02342_gad486929c2cd06de83990ad45823fc3cf.html#gad486929c2cd06de83990ad45823fc3cf">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gad486929c2cd06de83990ad45823fc3cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gae7890c940eaa1f8c6d53f6893d0543ba"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gae7890c940eaa1f8c6d53f6893d0543ba.html#gae7890c940eaa1f8c6d53f6893d0543ba">msevai</a> (fid, mname, it, aname, atype, anc, cret)</td></tr>
-<tr class="memdesc:gae7890c940eaa1f8c6d53f6893d0543ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un attribut variable de modèle d'élément de structure par itération.  <a href="a02342_gae7890c940eaa1f8c6d53f6893d0543ba.html#gae7890c940eaa1f8c6d53f6893d0543ba">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gae7890c940eaa1f8c6d53f6893d0543ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gab1cd10c94f2ebafc51805c5490597253"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gab1cd10c94f2ebafc51805c5490597253.html#gab1cd10c94f2ebafc51805c5490597253">mseasz</a> (atype, size, cret)</td></tr>
-<tr class="memdesc:gab1cd10c94f2ebafc51805c5490597253"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine renvoie la taille en octets du type élémentaire <em>atttype</em>.  <a href="a02342_gab1cd10c94f2ebafc51805c5490597253.html#gab1cd10c94f2ebafc51805c5490597253">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gab1cd10c94f2ebafc51805c5490597253"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga60f2d448a1b86749c7049e0ed3cea3bd"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga60f2d448a1b86749c7049e0ed3cea3bd.html#ga60f2d448a1b86749c7049e0ed3cea3bd">mseraw</a> (fid, mname, aname, atype, anc, setype, val, cret)</td></tr>
-<tr class="memdesc:ga60f2d448a1b86749c7049e0ed3cea3bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs sont reelles.  <a href="a02342_ga60f2d448a1b86749c7049e0ed3cea3bd.html#ga60f2d448a1b86749c7049e0ed3cea3bd">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga60f2d448a1b86749c7049e0ed3cea3bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga37c2870b9d3ae0a4f240dc8f2d6547db"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga37c2870b9d3ae0a4f240dc8f2d6547db.html#ga37c2870b9d3ae0a4f240dc8f2d6547db">mseiaw</a> (fid, mname, aname, atype, anc, setype, val, cret)</td></tr>
-<tr class="memdesc:ga37c2870b9d3ae0a4f240dc8f2d6547db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs sont entieres.  <a href="a02342_ga37c2870b9d3ae0a4f240dc8f2d6547db.html#ga37c2870b9d3ae0a4f240dc8f2d6547db">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga37c2870b9d3ae0a4f240dc8f2d6547db"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga4e1629648a6de4834329c3bd5dc3d92c"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga4e1629648a6de4834329c3bd5dc3d92c.html#ga4e1629648a6de4834329c3bd5dc3d92c">msesaw</a> (fid, mname, aname, atype, anc, setype, val, cret)</td></tr>
-<tr class="memdesc:ga4e1629648a6de4834329c3bd5dc3d92c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs sont des chaines de caracteres.  <a href="a02342_ga4e1629648a6de4834329c3bd5dc3d92c.html#ga4e1629648a6de4834329c3bd5dc3d92c">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga4e1629648a6de4834329c3bd5dc3d92c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gafb90ddf463c56822261e1e0a3f49340e"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gafb90ddf463c56822261e1e0a3f49340e.html#gafb90ddf463c56822261e1e0a3f49340e">mserpw</a> (fid, mname, aname, atype, anc, setype, pname, val, cret)</td></tr>
-<tr class="memdesc:gafb90ddf463c56822261e1e0a3f49340e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs sont reelles.  <a href="a02342_gafb90ddf463c56822261e1e0a3f49340e.html#gafb90ddf463c56822261e1e0a3f49340e">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gafb90ddf463c56822261e1e0a3f49340e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga9bdd31f4d8ed07c9f0fc96f340d9234d"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga9bdd31f4d8ed07c9f0fc96f340d9234d.html#ga9bdd31f4d8ed07c9f0fc96f340d9234d">mseipw</a> (fid, mname, aname, atype, anc, setype, pname, val, cret)</td></tr>
-<tr class="memdesc:ga9bdd31f4d8ed07c9f0fc96f340d9234d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs sont entieres.  <a href="a02342_ga9bdd31f4d8ed07c9f0fc96f340d9234d.html#ga9bdd31f4d8ed07c9f0fc96f340d9234d">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga9bdd31f4d8ed07c9f0fc96f340d9234d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga802fc8379d73d146d0771518f8da150a"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga802fc8379d73d146d0771518f8da150a.html#ga802fc8379d73d146d0771518f8da150a">msespw</a> (fid, mname, aname, atype, anc, setype, pname, val, cret)</td></tr>
-<tr class="memdesc:ga802fc8379d73d146d0771518f8da150a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs sont des chaines de caracteres.  <a href="a02342_ga802fc8379d73d146d0771518f8da150a.html#ga802fc8379d73d146d0771518f8da150a">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga802fc8379d73d146d0771518f8da150a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gad53403a1961254a1356c70c375c12cf6"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gad53403a1961254a1356c70c375c12cf6.html#gad53403a1961254a1356c70c375c12cf6">msecni</a> (fid, mname, aname, atype, anc, setype, pname, psize, cret)</td></tr>
-<tr class="memdesc:gad53403a1961254a1356c70c375c12cf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un attribut constant de modèle d'élément de structure à partir de son nom.  <a href="a02342_gad53403a1961254a1356c70c375c12cf6.html#gad53403a1961254a1356c70c375c12cf6">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gad53403a1961254a1356c70c375c12cf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gad8857ccbcfc7ff55deb000b9b19d5d63"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gad8857ccbcfc7ff55deb000b9b19d5d63.html#gad8857ccbcfc7ff55deb000b9b19d5d63">msecai</a> (fid, mname, it, aname, atype, anc, setype, pname, psize, cret)</td></tr>
-<tr class="memdesc:gad8857ccbcfc7ff55deb000b9b19d5d63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un attribut constant de modèle d'élément de structure par itération.  <a href="a02342_gad8857ccbcfc7ff55deb000b9b19d5d63.html#gad8857ccbcfc7ff55deb000b9b19d5d63">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gad8857ccbcfc7ff55deb000b9b19d5d63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga51727887d739a3b3732ba470e596ce3f"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga51727887d739a3b3732ba470e596ce3f.html#ga51727887d739a3b3732ba470e596ce3f">mserar</a> (fid, mname, aname, val, cret)</td></tr>
-<tr class="memdesc:ga51727887d739a3b3732ba470e596ce3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine lit la valeur d'un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs lues sont reelles.  <a href="a02342_ga51727887d739a3b3732ba470e596ce3f.html#ga51727887d739a3b3732ba470e596ce3f">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga51727887d739a3b3732ba470e596ce3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga3d106f2ce183a5d1bab0bceddf5ca8fd"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_ga3d106f2ce183a5d1bab0bceddf5ca8fd.html#ga3d106f2ce183a5d1bab0bceddf5ca8fd">mseiar</a> (fid, mname, aname, val, cret)</td></tr>
-<tr class="memdesc:ga3d106f2ce183a5d1bab0bceddf5ca8fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine lit la valeur d'un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs lues sont entieres.  <a href="a02342_ga3d106f2ce183a5d1bab0bceddf5ca8fd.html#ga3d106f2ce183a5d1bab0bceddf5ca8fd">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga3d106f2ce183a5d1bab0bceddf5ca8fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gaae3d520c36392441c49f4ae22aa06285"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02342_gaae3d520c36392441c49f4ae22aa06285.html#gaae3d520c36392441c49f4ae22aa06285">msesar</a> (fid, mname, aname, val, cret)</td></tr>
-<tr class="memdesc:gaae3d520c36392441c49f4ae22aa06285"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine lit la valeur d'un attribut caractéristique constant d'un modèle d'éléments de structure. Les valeurs lues sont des chaines de caracteres.  <a href="a02342_gaae3d520c36392441c49f4ae22aa06285.html#gaae3d520c36392441c49f4ae22aa06285">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gaae3d520c36392441c49f4ae22aa06285"><td class="memSeparator" colspan="2">&#160;</td></tr>
+Fonctions</h2></td></tr>
+<tr class="memitem:ga10af186c4d6fa0cfd0aa3a6b2c90c0a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02435_ga10af186c4d6fa0cfd0aa3a6b2c90c0a4.html#ga10af186c4d6fa0cfd0aa3a6b2c90c0a4">MEDstructElementConstAttWithProfileWr</a> (const <a class="el" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const char *const constattname, const <a class="el" href="a02414_ab6689ff0f472c1b88f02f030d34825b8.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> constatttype, const <a class="el" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> ncomponent, const <a class="el" href="a02414_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> sentitytype, const char *const profilename, const void *const value)</td></tr>
+<tr class="memdesc:ga10af186c4d6fa0cfd0aa3a6b2c90c0a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure.  <a href="a02435_ga10af186c4d6fa0cfd0aa3a6b2c90c0a4.html#ga10af186c4d6fa0cfd0aa3a6b2c90c0a4">Plus de détails...</a><br /></td></tr>
+<tr class="separator:ga10af186c4d6fa0cfd0aa3a6b2c90c0a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mardi 6 Juin 2023 16:57:47 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Mercredi 24 Septembre 2025 17:29:24 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

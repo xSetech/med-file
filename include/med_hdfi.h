@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -162,9 +162,6 @@ med_idt _MEDparFileCreate(const char * const filename, const med_access_mode acc
 extern MEDC_EXPORT
 med_idt _MEDfileOpen(const char * const filename,const med_access_mode accessmode);
 
-  extern MEDC_EXPORT
-med_idt _MEDfileOpenForImport(const char * const filename,const med_access_mode accessmode);
-
 extern MEDC_EXPORT
 med_int _MEDfileName(med_idt id, char * const filename, const med_int filenamesize);
 
@@ -188,50 +185,96 @@ med_err _MEDfichierNo(med_idt id, unsigned long * fileno);
 
 /* Filtres */
 extern MEDC_EXPORT
-med_err _MEDfilterEntityFullIGlobalCr(const med_idt          fid,
-				const med_int          nentity,
-				const med_int          nvaluesperentity,
-				const med_int          nconstituentpervalue,
-				const med_int          constituentselect,
-				const med_storage_mode storagemode,
-				const char * const     profilename,
-				const med_int          filterarraysize,
-				const med_int* const   filterarray,
-				med_filter*    const filter);
-extern MEDC_EXPORT
-med_err _MEDfilterEntityFullICompactCr(const med_idt          fid,
+med_err _MEDfilterEntityFullGlobalNoCr(const med_idt          fid,
 				       const med_int          nentity,
 				       const med_int          nvaluesperentity,
 				       const med_int          nconstituentpervalue,
 				       const med_int          constituentselect,
 				       const med_storage_mode storagemode,
-				       const char * const     profilename,
+				       const char *   const   profilename,
 				       const med_int          filterarraysize,
 				       const med_int* const   filterarray,
-				       med_filter*    const   filter);
+				       med_filter*    const filter);
 extern MEDC_EXPORT
-med_err _MEDfilterEntityNoIGlobalCr(const med_idt          fid,
-				    const med_int          nentity,
-				    const med_int          nvaluesperentity,
-				    const med_int          nconstituentpervalue,
-				     const med_int          constituentselect,
-				    const med_storage_mode storagemode,
-				    const char * const     profilename,
-				    const med_int          filterarraysize,
-				    const med_int* const   filterarray,
-				    med_filter* const      filter);
-
+med_err _MEDfilterEntityFullCompactNoCr(const med_idt          fid,
+				        const med_int          nentity,
+				        const med_int          nvaluesperentity,
+				        const med_int          nconstituentpervalue,
+				        const med_int          constituentselect,
+				        const med_storage_mode storagemode,
+				        const char *   const   profilename,
+				        const med_int          filterarraysize,
+				        const med_int* const   filterarray,
+				        med_filter*    const   filter);
 extern MEDC_EXPORT
-med_err _MEDfilterEntityNoICompactCr(const med_idt          fid,
+med_err _MEDfilterEntityNoGlobalNoCr(const med_idt          fid,
 				     const med_int          nentity,
 				     const med_int          nvaluesperentity,
 				     const med_int          nconstituentpervalue,
 				     const med_int          constituentselect,
 				     const med_storage_mode storagemode,
-				     const char * const     profilename,
+				     const char *   const   profilename,
 				     const med_int          filterarraysize,
 				     const med_int* const   filterarray,
-				     med_filter* const      filter);
+				     med_filter*    const   filter);
+
+extern MEDC_EXPORT
+med_err _MEDfilterEntityNoCompactNoCr(const med_idt          fid,
+				      const med_int          nentity,
+				      const med_int          nvaluesperentity,
+				      const med_int          nconstituentpervalue,
+				      const med_int          constituentselect,
+				      const med_storage_mode storagemode,
+				      const char *   const   profilename,
+				      const med_int          filterarraysize,
+				      const med_int* const   filterarray,
+				      med_filter*    const   filter);
+
+extern MEDC_EXPORT
+med_err _MEDfilterEntityFullGlobalFullCr(const med_idt          fid,
+				         const med_int          nentity,
+				         const med_int          nvaluesperentity,
+				         const med_int          nconstituentpervalue,
+				         const med_int          constituentselect,
+				         const med_storage_mode storagemode,
+				         const char *   const   profilename,
+				         const med_int          filterarraysize,
+				         const med_int* const   filterarray,
+				         med_filter*    const   filter);
+extern MEDC_EXPORT
+med_err _MEDfilterEntityFullCompactFullCr(const med_idt          fid,
+				          const med_int          nentity,
+				          const med_int          nvaluesperentity,
+				          const med_int          nconstituentpervalue,
+				          const med_int          constituentselect,
+				          const med_storage_mode storagemode,
+				          const char *   const   profilename,
+				          const med_int          filterarraysize,
+				          const med_int* const   filterarray,
+				          med_filter*    const   filter);
+extern MEDC_EXPORT
+med_err _MEDfilterEntityNoGlobalFullCr(const med_idt          fid,
+				       const med_int          nentity,
+				       const med_int          nvaluesperentity,
+				       const med_int          nconstituentpervalue,
+				       const med_int          constituentselect,
+				       const med_storage_mode storagemode,
+				       const char *   const   profilename,
+				       const med_int          filterarraysize,
+				       const med_int* const   filterarray,
+				       med_filter*    const   filter);
+
+extern MEDC_EXPORT
+med_err _MEDfilterEntityNoCompactFullCr(const med_idt          fid,
+				        const med_int          nentity,
+				        const med_int          nvaluesperentity,
+				        const med_int          nconstituentpervalue,
+				        const med_int          constituentselect,
+				        const med_storage_mode storagemode,
+				        const char *   const   profilename,
+				        const med_int          filterarraysize,
+				        const med_int* const   filterarray,
+				        med_filter*    const   filter);
 
 /* extern MEDC_EXPORT */
 /* med_err _MEDselectAllEntities(const med_idt          fid, */
@@ -243,78 +286,150 @@ med_err _MEDfilterEntityNoICompactCr(const med_idt          fid,
 
 
 extern MEDC_EXPORT
-med_err _MEDselectAllEntitiesFullI(const med_idt          fid,
-				   const med_int          nentity,
-				   const med_int          nvaluesperentity,
-				   const med_int          nconstituentpervalue,
-				   const med_int          constituentselect,
-				   med_filter*    const   filter);
+med_err _MEDselectAllEntitiesFullNo(const med_idt          fid,
+				    const med_int          nentity,
+				    const med_int          nvaluesperentity,
+				    const med_int          nconstituentpervalue,
+				    const med_int          constituentselect,
+				    med_filter*    const   filter);
+extern MEDC_EXPORT
+med_err _MEDselectAllEntitiesFullFull(const med_idt          fid,
+                                      const med_int          nentity,
+                                      const med_int          nvaluesperentity,
+                                      const med_int          nconstituentpervalue,
+                                      const med_int          constituentselect,
+                                      med_filter*    const   filter);
 
 extern MEDC_EXPORT
-med_err _MEDselectAllEntitiesNoI(const med_idt          fid,
-				 const med_int          nentity,
-				 const med_int          nvaluesperentity,
-				 const med_int          nconstituentpervalue,
-				 const med_int          constituentselect,
-				 med_filter*    const   filter);
+med_err _MEDselectAllEntitiesNoNo(const med_idt          fid,
+				  const med_int          nentity,
+				  const med_int          nvaluesperentity,
+				  const med_int          nconstituentpervalue,
+				  const med_int          constituentselect,
+				  med_filter*    const   filter);
+extern MEDC_EXPORT
+med_err _MEDselectAllEntitiesNoFull(const med_idt          fid,
+                                    const med_int          nentity,
+                                    const med_int          nvaluesperentity,
+                                    const med_int          nconstituentpervalue,
+                                    const med_int          constituentselect,
+                                    med_filter*    const   filter);
 
 extern MEDC_EXPORT
-med_err _MEDfilterBlockOfEntityFullICompactCr(const med_idt          fid,
-					      const med_int          nentity,
-					      const med_int          nvaluesperentity,
-					      const med_int          nconstituentpervalue,
-					      const med_int          constituentselect,
-					      const med_storage_mode storagemode,
-					      const char * const     profilename,
-					      const med_size  start,
-					      const med_size  stride,
-					      const med_size  count,
-					      const med_size  blocksize,
-					      const med_size  lastblocksize,
-					      med_filter*    const   filter);
+med_err _MEDfilterBlockOfEntityFullCompactNoCr(const med_idt          fid,
+					       const med_int          nentity,
+					       const med_int          nvaluesperentity,
+					       const med_int          nconstituentpervalue,
+					       const med_int          constituentselect,
+					       const med_storage_mode storagemode,
+					       const char * const     profilename,
+					       const med_size         start,
+					       const med_size         stride,
+					       const med_size         count,
+					       const med_size         blocksize,
+					       const med_size         lastblocksize,
+					       med_filter*    const   filter);
 
 extern MEDC_EXPORT
-med_err _MEDfilterBlockOfEntityFullIGlobalCr(const med_idt          fid,
+med_err _MEDfilterBlockOfEntityFullGlobalNoCr(const med_idt          fid,
 					      const med_int          nentity,
 					      const med_int          nvaluesperentity,
 					      const med_int          nconstituentpervalue,
 					      const med_int          constituentselect,
 					      const med_storage_mode storagemode,
 					      const char * const     profilename,
-					      const med_size  start,
-					      const med_size  stride,
-					      const med_size  count,
-					      const med_size  blocksize,
-					      const med_size  lastblocksize,
+					      const med_size         start,
+					      const med_size         stride,
+					      const med_size         count,
+					      const med_size         blocksize,
+					      const med_size         lastblocksize,
 					      med_filter*    const   filter);
 extern MEDC_EXPORT
-med_err _MEDfilterBlockOfEntityNoIGlobalCr(const med_idt          fid,
+med_err _MEDfilterBlockOfEntityNoGlobalNoCr(const med_idt          fid,
+					    const med_int          nentity,
+					    const med_int          nvaluesperentity,
+					    const med_int          nconstituentpervalue,
+					    const med_int          constituentselect,
+					    const med_storage_mode storagemode,
+					    const char * const     profilename,
+					    const med_size         start,
+					    const med_size         stride,
+					    const med_size         count,
+					    const med_size         blocksize,
+					    const med_size         lastblocksize,
+					    med_filter*    const   filter);
+extern MEDC_EXPORT
+med_err _MEDfilterBlockOfEntityNoCompactNoCr(const med_idt          fid,
+					     const med_int          nentity,
+					     const med_int          nvaluesperentity,
+					     const med_int          nconstituentpervalue,
+					     const med_int          constituentselect,
+					     const med_storage_mode storagemode,
+					     const char * const     profilename,
+					     const med_size         start,
+					     const med_size         stride,
+					     const med_size         count,
+					     const med_size         blocksize,
+					     const med_size         lastblocksize,
+					     med_filter*    const   filter);
+
+extern MEDC_EXPORT
+med_err _MEDfilterBlockOfEntityFullCompactFullCr(const med_idt          fid,
+					         const med_int          nentity,
+					         const med_int          nvaluesperentity,
+					         const med_int          nconstituentpervalue,
+					         const med_int          constituentselect,
+					         const med_storage_mode storagemode,
+					         const char * const     profilename,
+					         const med_size         start,
+					         const med_size         stride,
+					         const med_size         count,
+					         const med_size         blocksize,
+					         const med_size         lastblocksize,
+					         med_filter*    const   filter);
+
+extern MEDC_EXPORT
+med_err _MEDfilterBlockOfEntityFullGlobalFullCr(const med_idt          fid,
+					        const med_int          nentity,
+					        const med_int          nvaluesperentity,
+					        const med_int          nconstituentpervalue,
+					        const med_int          constituentselect,
+					        const med_storage_mode storagemode,
+					        const char * const     profilename,
+					        const med_size         start,
+					        const med_size         stride,
+					        const med_size         count,
+					        const med_size         blocksize,
+					        const med_size         lastblocksize,
+					        med_filter*    const   filter);
+extern MEDC_EXPORT
+med_err _MEDfilterBlockOfEntityNoGlobalFullCr(const med_idt          fid,
 					      const med_int          nentity,
 					      const med_int          nvaluesperentity,
 					      const med_int          nconstituentpervalue,
 					      const med_int          constituentselect,
 					      const med_storage_mode storagemode,
 					      const char * const     profilename,
-					      const med_size  start,
-					      const med_size  stride,
-					      const med_size  count,
-					      const med_size  blocksize,
-					      const med_size  lastblocksize,
+					      const med_size         start,
+					      const med_size         stride,
+					      const med_size         count,
+					      const med_size         blocksize,
+					      const med_size         lastblocksize,
 					      med_filter*    const   filter);
 extern MEDC_EXPORT
-med_err _MEDfilterBlockOfEntityNoICompactCr(const med_idt          fid,
-					      const med_int          nentity,
-					      const med_int          nvaluesperentity,
-					      const med_int          nconstituentpervalue,
-					      const med_int          constituentselect,
-					      const med_storage_mode storagemode,
-					      const char * const     profilename,
-					      const med_size  start,
-					      const med_size  stride,
-					      const med_size  count,
-					      const med_size  blocksize,
-					      const med_size  lastblocksize,
-					      med_filter*    const   filter);
+med_err _MEDfilterBlockOfEntityNoCompactFullCr(const med_idt          fid,
+					       const med_int          nentity,
+					       const med_int          nvaluesperentity,
+					       const med_int          nconstituentpervalue,
+					       const med_int          constituentselect,
+					       const med_storage_mode storagemode,
+					       const char * const     profilename,
+					       const med_size         start,
+					       const med_size         stride,
+					       const med_size         count,
+					       const med_size         blocksize,
+					       const med_size         lastblocksize,
+					       med_filter*    const   filter);
 
 
 /* Divers */
@@ -353,12 +468,12 @@ typedef struct {
 extern MEDC_EXPORT
 void * _MEDcheckAttributeStringInit( med_string_itdatas * const itdatas, const char * const attname, med_int attsize);
 extern MEDC_EXPORT
-med_err _MEDcheckAttributeStringFunc(med_idt id,const char *lname, const H5L_info_t *linfo, med_string_itdatas *data);
+med_err _MEDcheckAttributeStringFunc(med_idt id,const char *lname, const H5L_info_t *linfo, void *data);
 extern MEDC_EXPORT
 void  _MEDcheckAttributeStringFin( med_string_itdatas * const itdatas);
 
 extern MEDC_EXPORT
-med_err _MEDchecknSublinkFunc(med_idt id,const char *lname, const H5L_info_t *linfo, med_bool *data);
+med_err _MEDchecknSublinkFunc(med_idt id,const char *lname, const H5L_info_t *linfo, void *data);
 
 #define MED_CHECK_ATTRIBUTE_FUNC(_check_med_type_) _MEDcheckAttributeFunc##_check_med_type_
 #define MED_CHECK_ATTRIBUTE_INIT(_check_med_type_,_check_med_itdata_,_check_med_attname_,_check_med_attsize_) _MEDcheckAttributeInit##_check_med_type_ (_check_med_itdata_,_check_med_attname_,_check_med_attsize_)
@@ -411,7 +526,8 @@ extern MEDC_EXPORT
 med_err _MEDvisit(const med_idt fid, const char * const srcpath, const char * const dstpath,
 		  medvisitorfunc);
 extern MEDC_EXPORT
-med_err _MEDiterate(const med_idt fid, herr_t (*func)(), void * itdatas );
+med_err
+_MEDiterate(const med_idt fid,  herr_t (*func)( hid_t g_id, const char *name, const H5L_info_t *info, void *op_data), void * itdatas );
 
 extern MEDC_EXPORT
 med_err

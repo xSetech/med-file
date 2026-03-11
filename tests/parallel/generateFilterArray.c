@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -43,12 +43,13 @@ med_err generateFilterArray( const med_size nentities, const med_size nvaluesper
 
 
   /*Taille du tableau des numéros d'entités à filtrer */
+  /* ISCRUTE(profilearraysize); */
   if ( profilearraysize ) {
     _maxfilternentities = profilearraysize;
   } else {
     _maxfilternentities = nentities;
   }
-
+  /* ISCRUTE(_maxfilternentities); */
   /* Allocation du tableau de filtre */
 
   srandom((*_tm).tm_sec * (*_tm).tm_min );

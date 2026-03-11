@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -449,7 +449,7 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
   ISCRUTE_int((*_filter).switchmode              );
   ISCRUTE((*_filter).filterarraysize         );
   ISCRUTE((*_filter).profilearraysize        );
-  ISCRUTE_int((*_filter).storagemode             );
+  ISCRUTE_int((*_filter).storagemode         );
   SSCRUTE((*_filter).profilename             );
 #endif
 

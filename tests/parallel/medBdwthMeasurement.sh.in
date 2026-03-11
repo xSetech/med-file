@@ -1,0 +1,64 @@
+#!/bin/sh
+
+test "x${SRCDIR}"   = "x" && SRCDIR=@abs_srcdir@     && export SRCDIR
+test "x${BUILDDIR}" = "x" && BUILDDIR=@abs_builddir@ && export BUILDDIR
+test "x${H5DUMP}"   = "x" && H5DUMP=@H5DUMP@         && export H5DUMP
+
+# test "x${NMAXPROCS}" = "x"          && NMAXPROCS=8
+test "x${NRUNS}"  = "x"          && NRUNS=50 #50 pour des statistiques représentatives
+test "x${NENTITY}"  = "x"        && NENTITY=1000000 # 1000000 is small, but it is usecase dependent
+#Garder les fichiers pour faire des mesures de performance est obligatoire
+test "x${KEEPOUTPUTFILES}" = "x" && KEEPOUTPUTFILES=yes && export KEEPOUTPUTFILES
+
+#Variable pour définir le binaire à executer dans filterBlockOfentities.sh
+#Le binaire filterBlockOfentities_nocomp ne crée pas les fichiers .ascii
+test "x${FILE2EXEC}" = "x" && FILE2EXEC="filterBlockOfentities_nocomp" && export FILE2EXEC
+
+PERF="yes";export PERF
+
+myabort() { echo $* >&2 ; exit 1;}
+
+parameters=""
+while getopts n:v:c:b:p:u:k: option
+do 
+    case "${option}"
+        in
+        n)_n=${OPTARG};parameters="${parameters} -n ${_n}";; #nb of entities                      
+        v)_v=${OPTARG};parameters="${parameters} -v ${_v}";; #nb of values per entity             
+        c)_c=${OPTARG};parameters="${parameters} -c ${_c}";; #nb of constituent per value         
+        b)_b=${OPTARG};parameters="${parameters} -b ${_b}";; #nb of blocks                        
+        p)_p=${OPTARG};parameters="${parameters} -p ${_p}";; #Use of profile (1:yes,0:no)         
+        u)_u=${OPTARG};parameters="${parameters} -u ${_u}";  #Force on execution using <n> process
+	  myabort "Option -u non encore gérée (aggrégation all.dat.all corrompue)";; 
+        k)_k=${OPTARG};test "${_k}" != "1" && CHECK="no";;   #Bypass hdf5dump diff check (1:yes,0:no)  
+    esac
+done
+test "x${_n}" = "x" && parameters="-n${NENTITY} ${parameters}" && _n=${NENTITY}
+test "x${_v}" = "x" && parameters="${parameters} -v1" && _v=1
+test "x${_c}" = "x" && parameters="${parameters} -c1" && _c=1
+test "x${_b}" = "x" && parameters="${parameters} -b1" && _b=1
+test "x${_p}" = "x" && parameters="${parameters} -p0"
+#Par défaut on veut un lancement de 1..NPROCSMAX
+#test "x${_u}" = "x" && parameters="${parameters} -u${NPROCS}"
+#Force bypass hdf5dump diff check
+test "x${_k}" = "x" && parameters="${parameters} -k0"
+
+v000=`expr $_v + 1000` && vv=`echo $v000 | sed 's/^1//'`
+c000=`expr $_c + 1000` && cc=`echo $c000 | sed 's/^1//'`
+b000=`expr $_b + 1000` && bb=`echo $b000 | sed 's/^1//'`
+
+for i in `seq ${NRUNS}`; 
+do
+  ${SRCDIR}/filterBlockOfentities.sh ${parameters} || myabort "Error in filterBlockOfentities.sh at run n°${i}"
+  ${SRCDIR}/aggregate_CPU-all_dat.sh || myabort "Error in aggregate_CPU-all_dat.sh at run n°${i}"
+done && \
+for i in `seq ${NRUNS}`;
+do 
+  ${BUILDDIR}/h5perf.sh ${parameters} || myabort "Stopping h5perf.sh loop at run n°${i}" 
+  ${SRCDIR}/aggregate_CPU-all_hdat.sh || myabort "Error in aggregate_CPU-all_hdat.sh at run n°${i}"
+done && \
+gnuplot -p -c ${SRCDIR}/plot_med_and_hdf_perf.gnu NENT-${_n}_NVAL-${vv}_NCST-${cc}_NBL-${bb}_CPU-all_@_all.dat.all
+
+# rm -f *.med.[0-9]* *.med
+# rm -f *.ascii.[0-9]* *.ascii
+

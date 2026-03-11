@@ -5,18 +5,32 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 noinst_LTLIBRARIES = libhdfi.la
 
 libhdfi_la_SOURCES   = \
-_MEDfilterEntityFullIGlobalCr.c \
-_MEDfilterEntityFullICompactCr.c \
-_MEDfilterEntityNoIGlobalCr.c \
-_MEDfilterEntityNoICompactCr.c \
-_MEDselectAllEntitiesFullI.c \
-_MEDselectAllEntitiesNoI.c \
-_MEDfilterBlockOfEntityFullIGlobalCr.c \
-_MEDfilterBlockOfEntityNoIGlobalCr.c \
-_MEDfilterBlockOfEntityFullICompactCr.c \
-_MEDfilterBlockOfEntityNoICompactCr.c \
+_MEDfilterEntityFullGlobalNoCr.c \
+_MEDfilterEntityFullCompactNoCr.c \
+_MEDfilterEntityNoGlobalNoCr.c \
+_MEDfilterEntityNoCompactNoCr.c \
+_MEDfilterEntityFullCompactFullCr.c \
+_MEDfilterEntityFullGlobalFullCr.c \
+_MEDfilterEntityNoCompactFullCr.c \
+_MEDfilterEntityNoGlobalFullCr.c \
+_MEDselectAllEntitiesFullNo.c \
+_MEDselectAllEntitiesNoNo.c \
+_MEDselectAllEntitiesFullFull.c \
+_MEDselectAllEntitiesNoFull.c \
+_MEDfilterBlockOfEntityFullGlobalNoCr.c \
+_MEDfilterBlockOfEntityNoGlobalNoCr.c \
+_MEDfilterBlockOfEntityFullCompactNoCr.c \
+_MEDfilterBlockOfEntityNoCompactNoCr.c \
+_MEDfilterBlockOfEntityFullCompactFullCr.c \
+_MEDfilterBlockOfEntityFullGlobalFullCr.c \
+_MEDfilterBlockOfEntityNoCompactFullCr.c \
+_MEDfilterBlockOfEntityNoGlobalFullCr.c \
 _MEDdatasetWr.c \
 _MEDdatasetRd.c \
+_MEDdatasetRd51.c \
+_MEDdatasetWr51.c \
+_MEDdatasetWr30.c \
+_MEDdatasetRd30.c \
 _MEDfileOpen.c \
 _MEDfileOpenForImport.c \
 _MEDfileName.c \

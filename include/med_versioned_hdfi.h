@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,5 +27,13 @@ extern void _MEDdatasetNumEcrire231 (int foo,...);
 extern void _MEDdatasetNumEcrire232 (int foo,...);
 extern void _MEDdatasetNumLire231   (int foo,...);
 extern void _MEDdatasetNumLire232   (int foo,...);
+
+/* Interfaces versionnées de l'API HDFI */
+/* Il faut ajouter une ligne dans le fichier misc/MEDversionedApi3.cxx */
+
+extern void _MEDdatasetWr30 (int foo,...);
+extern void _MEDdatasetWr51 (int foo,...);
+extern void _MEDdatasetRd30 (int foo,...);
+extern void _MEDdatasetRd51  (int foo,...);
 
 #endif

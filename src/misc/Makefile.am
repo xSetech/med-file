@@ -4,7 +4,7 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 
 noinst_LTLIBRARIES = libmisc.la
 
-libmisc_la_SOURCES   = MEDsetFilter.c
+libmisc_la_SOURCES   = MEDsetFilter.c MEDfilterCopy.c
 
 libmisc_la_SOURCES   += \
 MEDcstring.c MED1cstring.c  \
@@ -34,7 +34,8 @@ _MEDcheckVersion30.c \
 _MED23v30stringConvert.c \
 _MEDgetSupportMeshNbOfEntities.c \
 _MEDgetEntityListAttributeIName.c \
-_MEDaccess.c
+_MEDaccess.c \
+_MEDgetObjectStringPath.c
 
 EXTRA_DIST = CMakeLists.txt
 

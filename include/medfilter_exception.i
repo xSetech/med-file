@@ -3,3 +3,4 @@
 %MedException(MEDfilterDeAllocate)
 %MedException(MEDfilterAllocate)
 %MedException(MEDfilterClose)
+%MedException(MEDfilterSetFileInterlacing)

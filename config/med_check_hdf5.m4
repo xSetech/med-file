@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -126,6 +126,7 @@ AC_REQUIRE([AC_PROG_GREP])
       HDF5_VERSION="0"
       if test -n "$HDF5_ABS_PATH" ; then 
          HDF5_USED_VER=` grep H5_VERS_INFO $HDF5_ABS_PATH | sed  's/\([[^"]]*\)\(".*"\)\([[^"]]*\)/\2/g' `
+	 dnl ATTENTION : la presence du caractere diese dans les 3 expressions suivantes empeche la substitution des double crochets en simple crochet 
          H5_VER_MAJOR=`  grep '#define *H5_VERS_MAJOR' $HDF5_ABS_PATH | sed  's/^.*H5_VERS_MAJOR[ \t]*\([0-9]*\)[ \t]*.*$/\1/g' `
          H5_VER_MINOR=`  grep '#define *H5_VERS_MINOR' $HDF5_ABS_PATH | sed  's/^.*H5_VERS_MINOR[ \t]*\([0-9]*\)[ \t]*.*$/\1/g' `
          H5_VER_RELEASE=`grep '#define *H5_VERS_RELEASE' $HDF5_ABS_PATH | sed  's/^.*H5_VERS_RELEASE[ \t]*\([0-9]*\)[ \t]*.*$/\1/g' `
@@ -152,7 +153,7 @@ This would BREAK med-fichier compatibility between files with the same revision 
       AC_CHECK_LIB([hdf5],[H5open],[],[AC_MSG_ERROR([Can't find hdf5 library, either use HDF5HOME env. var. , --with-hdf5=<path> or --with-hdf5-lib=<libpath>])],[-lm -lz])
       test "x$mpi_wanted_test" = "xyes" &&  AC_CHECK_FUNCS(H5Pset_fapl_mpio, [],[AC_MSG_ERROR([HDF5 is detected as a parallel version but can't find H5Pset_fapl_mpio function.])] )
 
-      if test "x$with_hdf5_include" = "xno"; then
+      if test "x$with_hdf5_bin" = "xno"; then
         AC_PATH_PROG([H5DUMP],[h5dump],[no],[$hdf5bin$PATH_SEPARATOR$PATH$PATH_SEPARATOR])
       else
         AC_PATH_PROG([H5DUMP],[h5dump],[no],[$hdf5bin])
@@ -161,9 +162,18 @@ This would BREAK med-fichier compatibility between files with the same revision 
          AC_MSG_ERROR([Can't find h5dump, please verify your env. var. PATH or use of --with-hdf5bin=<binpath>.])
       fi
 
+      if test "x$with_hdf5_bin" = "xno"; then
+        AC_PATH_PROG([H5PERF],[h5perf],[no],[$hdf5bin$PATH_SEPARATOR$PATH$PATH_SEPARATOR])
+      else
+        AC_PATH_PROG([H5PERF],[h5perf],[no],[$hdf5bin])
+      fi
+      if test "x$mpi_wanted_test" = "xyes" && test "X$H5PERF" = "Xno"; then
+         AC_MSG_ERROR([Can't find h5perf, please verify your env. var. PATH or use of --with-hdf5bin=<binpath>.])
+      fi
+
 
 #      AC_DEFINE(H5_USE_16_API,[],[Using HDF5-1.6 API compatibility with HDF5 1.8 libraries])
-      HDF5_CPPFLAGS="-DH5_USE_16_API -DH5Oget_info_by_name_vers=1 -DH5O_info_t_vers=1"
+      HDF5_CPPFLAGS="-DH5_USE_16_API -DH5Oget_info_by_name_vers=1  -DH5Oget_info_vers=1 -DH5O_info_t_vers=1"
       HDF5_CPPFLAGS="$HDF5_CPPFLAGS -I$hdf5include"
       HDF5_LDFLAGS="-L$hdf5lib"
       LDFLAGS="$LDFLAGS_save"

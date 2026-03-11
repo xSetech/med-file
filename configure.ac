@@ -3,7 +3,7 @@
 ## Initialize Autoconf & defined package name...
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],[5.0.0],[eric.fayolle@edf.fr],[med])
+AC_INIT([MED Fichier],[5.1.0beta2],[eric.fayolle@edf.fr],[med])
 
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am 
@@ -11,27 +11,39 @@ AC_INIT([MED Fichier],[5.0.0],[eric.fayolle@edf.fr],[med])
 ##Modifiez si necessaire les numéros de versions dans la documentation
 ##Ne pas oublier d'utiliser la dernière version des autotools
 ##Mettre à jour le ChangeLog et le README
-##Mettre à jour l'algo. et la table de versionement des APIs internes (en C et en F)
+##Mettre à jour l'algo. (misc/) et la table de versionement des APIs internes (en C et en F)
 ##Mettre à jour les tests de compatibilité dans MEDfileCompatibility (chgt de majeur/mineur)
 MED_NUM_MAJEUR=5
-MED_NUM_MINEUR=0
+MED_NUM_MINEUR=1
 MED_NUM_RELEASE=0
-#Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-4 (après intégration des developpements de la version 4 dans la version 5). Ceci est pour la capacité de créer des fichier de mineurs antérieurs.
-#Mettre à jour CMakeLists.txt.in également
-MED_4_LATEST_MINOR=1
-MED_50_LATEST_RELEASE=0
-#Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-3 (après intégration des developpements de la version 3 dans la version 5). Ceci est pour la capacité de créer des fichier de mineurs antérieurs.
-#Mettre à jour CMakeLists.txt.in également
-MED_3_LATEST_MINOR=3
-# MED_40_LATEST_RELEASE=1
+MED_5_LATEST_MINOR=1
+MED_50_LATEST_RELEASE=2
+MED_51_LATEST_RELEASE=0
 
+
+#Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-4 (après intégration des developpements de la version 4 dans la version 5). Ceci est pour la capacité de créer des fichier de mineurs antérieurs.
+#Mettre à jour CMakeLists.txt.in et med.h.in également
+MED_4_LATEST_MINOR=2
+MED_40_LATEST_RELEASE=1
+MED_41_LATEST_RELEASE=2
+MED_42_LATEST_RELEASE=0
+
+MED_50_LATEST_RELEASE=2
+#Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-3 (après intégration des developpements de la version 3 dans la version 5). Ceci est pour la capacité de créer des fichier de mineurs antérieurs.
+#Mettre à jour CMakeLists.txt.in et med.h.in également
+MED_3_LATEST_MINOR=3
 
 AC_SUBST(MED_NUM_MAJEUR)
 AC_SUBST(MED_NUM_MINEUR)
 AC_SUBST(MED_NUM_RELEASE)
 AC_SUBST(MED_3_LATEST_MINOR)
 AC_SUBST(MED_4_LATEST_MINOR)
+AC_SUBST(MED_5_LATEST_MINOR)
+
+AC_SUBST(MED_40_LATEST_RELEASE)
+AC_SUBST(MED_41_LATEST_RELEASE)
 AC_SUBST(MED_50_LATEST_RELEASE)
+AC_SUBST(MED_51_LATEST_RELEASE)
 
 # info libtool/versioning:
 # 3. If the library source code has changed at all since the last
@@ -43,17 +55,38 @@ AC_SUBST(MED_50_LATEST_RELEASE)
 # 6. If any interfaces have been removed or changed since the last
 #    public release, then set AGE to 0.
 #
-# ?? A la mise à jour du mineur de la bibliothèque med, on a x+1:0:z+1 pour la version libtool 
-# ?? ce qui permet aux programmes liés à l'ancienne bibliothèque de mineur-1
-# ?? d'utiliser la nouvelle bibliothèque pour lire/modifier les anciens fichiers
-# ?? et en créer de nouveaux en version mineur courante.
-# ?? Les anciennes bibliothèques refuseront de lire un fichier dont le mineur med est supérieur à celui 
-# ?? de la bibliothèque 
+# A la mise à jour du majeur (X+1.Y.0) de la release bibliothèque med
+# (pour un chgt d'HDF5-1.Y+1.Z ou d'API med en modification/supression),
+# on a versioninfo C+1:0:0 pour la version libtool. 
+#
+# A la mise à jour du release (X.Y.Z+1) de la release bibliothèque med (pour une correction de bug),
+# on a versioninfo C:R+1:A pour la version libtool.
+# Les exécutables liés à la bibliothèque X.Y.Z+1 ont la possibilité d'utiliser indifférement la version X.Y.Z+1
+# ou la version antérieure X.Y.Z de la bibliothèque.
+#
+# A la mise à jour du mineur (X.Y+1.0) de la release bibliothèque med (pour un chgt de modèle interne),
+# on a versioninfo C+1:0:A+1 pour la version libtool (idem pour ajout d'interface mais pas
+#                                                     pour modification/supression d'interface). 
+# Ceci permet aux programmes liés à l'ancienne bibliothèque X.Y
+# d'utiliser la nouvelle bibliothèque pour lire/modifier les anciens fichiers
+# (mais pas aux programmes liés à la bibliothèque version X.Y+1 d'utiliser la version X.Y.
+#  (on parle ici de bibliothèque pas de fichiers)).
+# Ces programmes peuvent évidement aussi créer de nouveaux fichiers en version mineur courante de med.
+# Rem : Si on ne fait que l'étape R+1, on a en plus la possibilité pour les exécutables liés à la bibliothèque X.Y+1
+#       de se lier avec la version antérieure X.Y.Z de la bibliothèque.
+#       Ce n'est pas le comportement que l'on souhaite pour med car on ne voudrait pas qu'un executable lié à une version
+#       mineure X.Y+1. de med se mette à écrire par defaut une version X.Y s'il ne trouvait
+#       plus la bibliothèque X.Y actuelle mais trouvait la version plus ancienne X.Y-1.
+#       Ca serait plus perturbant encore pour la relecture de fichiers produits auparavant par la bibliothèque X.Y+1
+#       qui ne serait pas relisibles une fois lié à la bibliotthèque X.Y. Il vaut mieux avoir l'information
+#       d'une bibliothèque manquante.
+# Les implémentations des anciennes bibliothèques refuseront de lire un fichier dont le mineur med est supérieur à celui 
+# de la bibliothèque 
 #
 #MAJ : Changer le versionement libtool et mettre à jour celui de cmake
-MED_LIBTOOL_MAJ=12
-MED_LIBTOOL_MIN=2
-MED_LIBTOOL_REL=1
+MED_LIBTOOL_MAJ=13
+MED_LIBTOOL_MIN=0
+MED_LIBTOOL_REL=2
 AC_SUBST(MED_LIBTOOL_MAJ)
 AC_SUBST(MED_LIBTOOL_MIN)
 AC_SUBST(MED_LIBTOOL_REL)
@@ -62,10 +95,11 @@ AC_SUBST(MED_LIBTOOL_REL)
 #Don't try to have the same numbers below and before this comment
 #Don't use med-fichier product number for .so numbers, this is a nonsense
 #The .so numbers defined for CMake are for Unixes
+#TODO : A METTRE A JOUR !!!!!
 MED_CMAKE_SO_MAJ=11
-MED_CMAKE_SO_MIN=1
-MED_CMAKE_SO_REL=2
-dnl MED_CMAKE_SO_VERSION="11.1.2"
+MED_CMAKE_SO_MIN=2
+MED_CMAKE_SO_REL=0
+dnl MED_CMAKE_SO_VERSION="11.2.0"
 AC_SUBST(MED_CMAKE_SO_MAJ)
 AC_SUBST(MED_CMAKE_SO_MIN)
 AC_SUBST(MED_CMAKE_SO_REL)
@@ -156,7 +190,7 @@ dnl AC_CHECK_SIZEOF_FORTRAN(integer*8)
 MED_CHECK_HDF5
 ## -> MED_ENABLE_PMED
 ##    --> AX_PROG_CC_MPI
-##    --> MED_CHECK_F90
+##    --> MED_CHECK_F90 (si fortran interface enabled)
 ##        -->AX_PROG_FC_MPI
 
 
@@ -375,6 +409,12 @@ AC_CONFIG_FILES([Makefile
            tests/python/atlocal
            tests/c/Makefile
 	   tests/c/dumps.ref/Makefile
+           tests/c/5.0.2/Makefile
+           tests/c/5.0.2/dumps.ref/Makefile
+           tests/c/4.2.0/Makefile
+           tests/c/4.2.0/dumps.ref/Makefile
+           tests/c/4.1.2/Makefile
+           tests/c/4.1.2/dumps.ref/Makefile
            tests/c/4.1.1/Makefile
            tests/c/4.1.1/dumps.ref/Makefile
            tests/c/4.0.1/Makefile
@@ -466,8 +506,7 @@ AC_CONFIG_FILES([Makefile
 	   src/CMakeLists.txt
 	   tools/medimport/CMakeLists.txt
            CMakeLists.txt])
-
-
+	   
 AC_OUTPUT
 
 cat src/libmed5.settings

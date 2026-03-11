@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -70,7 +70,7 @@ int MAJ_236_300_string_datasets(med_idt fid,
   };
 /*   SSCRUTE(_itmpbuff); */
 
-  if ( _MEDselectAllEntitiesNoI(fid, nsubstring, 1, 1,
+  if ( _MEDselectAllEntitiesNoNo(fid, nsubstring, 1, 1,
 				MED_ALL_CONSTITUENT, &_filter) < 0) {
     MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
     MESSAGE("MED_NO_INTERLACE, MED_NO_PROFILE, MED_NO_FILTER");

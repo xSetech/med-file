@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.16"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MED fichier: Référence du fichier filterBlockOfentities.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.16 -->
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',false,false,'search.php','Recherche');
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_85a9f8e8d934cc90e45f1214541356c3.html">tests</a></li><li class="navelem"><a class="el" href="dir_1e059481486b009b531ac88e8fd61bec.html">parallel</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Structures de données</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#func-members">Fonctions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle">
+<div class="title">Référence du fichier filterBlockOfentities.c</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;<a class="el" href="a02414_source.html">med.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="a02420_source.html">med_utils.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a02417_source.html">med_config.h</a>&quot;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;assert.h&gt;</code><br />
+<code>#include &lt;time.h&gt;</code><br />
+<code>#include &lt;unistd.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="a01094_source.html">getBlocksOfEntitiesPartition.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a01082_source.html">generateDatas.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a01088_source.html">generateFilterArray.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de filterBlockOfentities.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="a01065.jpg" border="0" usemap="#filterBlockOfentities_8c" alt=""/></div>
+<map name="filterBlockOfentities_8c" id="filterBlockOfentities_8c">
+<area shape="rect" title=" " alt="" coords="429,5,576,32"/>
+<area shape="rect" href="a02414.html" title=" " alt="" coords="1013,155,1072,181"/>
+<area shape="rect" href="a02420.html" title=" " alt="" coords="89,80,178,107"/>
+<area shape="rect" title=" " alt="" coords="5,155,69,181"/>
+<area shape="rect" href="a02417.html" title=" " alt="" coords="254,80,354,107"/>
+<area shape="rect" title=" " alt="" coords="378,80,443,107"/>
+<area shape="rect" title=" " alt="" coords="468,80,537,107"/>
+<area shape="rect" title=" " alt="" coords="561,80,620,107"/>
+<area shape="rect" title=" " alt="" coords="645,80,713,107"/>
+<area shape="rect" href="a01094.html" title=" " alt="" coords="737,80,935,107"/>
+<area shape="rect" href="a01082.html" title=" " alt="" coords="983,80,1102,107"/>
+<area shape="rect" href="a01088.html" title=" " alt="" coords="1126,80,1269,107"/>
+<area shape="rect" title=" " alt="" coords="1115,229,1173,256"/>
+<area shape="rect" href="a01421.html" title=" " alt="" coords="995,229,1090,256"/>
+<area shape="rect" href="a01445.html" title=" " alt="" coords="945,379,1060,405"/>
+<area shape="rect" href="a01478.html" title=" " alt="" coords="173,304,265,331"/>
+<area shape="rect" href="a01463.html" title=" " alt="" coords="289,304,364,331"/>
+<area shape="rect" href="a01490.html" title=" " alt="" coords="388,304,479,331"/>
+<area shape="rect" href="a01457.html" title=" " alt="" coords="503,304,585,331"/>
+<area shape="rect" href="a01454.html" title=" " alt="" coords="610,304,702,331"/>
+<area shape="rect" href="a01448.html" title=" " alt="" coords="726,304,853,331"/>
+<area shape="rect" href="a01505.html" title=" " alt="" coords="877,304,998,331"/>
+<area shape="rect" href="a01499.html" title=" " alt="" coords="1023,304,1116,331"/>
+<area shape="rect" href="a01469.html" title=" " alt="" coords="1140,304,1223,331"/>
+<area shape="rect" href="a01484.html" title=" " alt="" coords="1247,304,1369,331"/>
+<area shape="rect" href="a01481.html" title=" " alt="" coords="1394,304,1473,331"/>
+<area shape="rect" href="a01502.html" title=" " alt="" coords="1497,304,1634,331"/>
+<area shape="rect" href="a01496.html" title=" " alt="" coords="1658,304,1774,331"/>
+<area shape="rect" href="a01475.html" title=" " alt="" coords="1799,304,1889,331"/>
+<area shape="rect" href="a01403.html" title=" " alt="" coords="110,229,210,256"/>
+<area shape="rect" href="a01400.html" title=" " alt="" coords="93,155,173,181"/>
+</map>
+</div>
+</div>
+<p><a href="a01064_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Structures de données</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03045.html">COM_info</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:af06bde75aa8aaa3b369f768040e91e95"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_af06bde75aa8aaa3b369f768040e91e95.html#af06bde75aa8aaa3b369f768040e91e95">MED_ACTIVATE_COMPARISON</a>&#160;&#160;&#160;1</td></tr>
+<tr class="separator:af06bde75aa8aaa3b369f768040e91e95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29a43500a889d39744e184ece0d749be"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>&#160;&#160;&#160;<a class="el" href="a02414_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a></td></tr>
+<tr class="separator:a29a43500a889d39744e184ece0d749be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada9aa995aa5b11d9aa85291108048ab1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_ada9aa995aa5b11d9aa85291108048ab1.html#ada9aa995aa5b11d9aa85291108048ab1">FILE_INTERLACING_MODE</a>&#160;&#160;&#160;<a class="el" href="a02414_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da8c2ff3c323a55ab7c52781f9ca5b9fb4">MED_UNDEF_INTERLACE</a></td></tr>
+<tr class="separator:ada9aa995aa5b11d9aa85291108048ab1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa99ec4acc4ecb2dc3c2d05da15d0e3f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_afa99ec4acc4ecb2dc3c2d05da15d0e3f.html#afa99ec4acc4ecb2dc3c2d05da15d0e3f">MAX</a>(a,  b)&#160;&#160;&#160;((a) &gt; (b) ? (a) : (b))</td></tr>
+<tr class="separator:afa99ec4acc4ecb2dc3c2d05da15d0e3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e315da8f14d473c025c8a1f6af2f979"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a8e315da8f14d473c025c8a1f6af2f979.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&#160;&#160;&#160;1</td></tr>
+<tr class="separator:a8e315da8f14d473c025c8a1f6af2f979"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:ad32d213eaa64b75db870e5a5faffb23d"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_ad32d213eaa64b75db870e5a5faffb23d.html#ad32d213eaa64b75db870e5a5faffb23d">parse_args</a> (int argc, char **argv)</td></tr>
+<tr class="separator:ad32d213eaa64b75db870e5a5faffb23d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82ffe860a77620850697b19f9efa6964"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a82ffe860a77620850697b19f9efa6964.html#a82ffe860a77620850697b19f9efa6964">generateFieldFile</a> (const <a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nentities, const <a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nvaluesperentity, const <a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nconstituentpervalue, const <a class="el" href="a02414_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37d">med_switch_mode</a> constituentmode, <a class="el" href="a01094_a017c859e2acb71e9f8f8bb0b79c34c7f.html#a017c859e2acb71e9f8f8bb0b79c34c7f">GetBlocksOfEntitiesType</a> getBlockOfEntities, const <a class="el" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nbblocksperproc, <a class="el" href="a01082_a4dce804a212ea608fee5aa3621d0efd2.html#a4dce804a212ea608fee5aa3621d0efd2">GenerateDataType</a> generateDatas, const <a class="el" href="a02414_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a> storagemode, const <a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> profilearraysize, const char *const fieldnameprefix, <a class="el" href="a03045.html">COM_info</a> *const cominfo)</td></tr>
+<tr class="separator:a82ffe860a77620850697b19f9efa6964"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+<tr class="separator:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a68570a01464ca3dec121033754537573"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a68570a01464ca3dec121033754537573.html#a68570a01464ca3dec121033754537573">__nbblocksperproc</a> = 0</td></tr>
+<tr class="separator:a68570a01464ca3dec121033754537573"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07ae37578b12308bb8934c27fc5ca25a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a07ae37578b12308bb8934c27fc5ca25a.html#a07ae37578b12308bb8934c27fc5ca25a">__nentities</a> = 0</td></tr>
+<tr class="separator:a07ae37578b12308bb8934c27fc5ca25a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14929f798256f8e282def667a7fbd260"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a14929f798256f8e282def667a7fbd260.html#a14929f798256f8e282def667a7fbd260">__nvaluesperentity</a> = 0</td></tr>
+<tr class="separator:a14929f798256f8e282def667a7fbd260"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a7c6a0ca8b05f6bb62e0e15b64865b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a1a7c6a0ca8b05f6bb62e0e15b64865b4.html#a1a7c6a0ca8b05f6bb62e0e15b64865b4">__nconstituentpervalue</a> = 0</td></tr>
+<tr class="separator:a1a7c6a0ca8b05f6bb62e0e15b64865b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58be78c4dbf5c264c0f26cc28a1f7f5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a58be78c4dbf5c264c0f26cc28a1f7f5d.html#a58be78c4dbf5c264c0f26cc28a1f7f5d">__profilearraysize</a> = -1</td></tr>
+<tr class="separator:a58be78c4dbf5c264c0f26cc28a1f7f5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e048d25fd2e62493af8c2d873c84f28"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a4e048d25fd2e62493af8c2d873c84f28.html#a4e048d25fd2e62493af8c2d873c84f28">__constituentselect</a> = <a class="el" href="a02414_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a></td></tr>
+<tr class="separator:a4e048d25fd2e62493af8c2d873c84f28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32914bb7e8b8919ec75fb05295c88d74"><td class="memItemLeft" align="right" valign="top">static char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a32914bb7e8b8919ec75fb05295c88d74.html#a32914bb7e8b8919ec75fb05295c88d74">_MED_MODE_SWITCH_MSG</a> [3] ={&quot;MED_FULL_INTERLACE&quot;, &quot;<a class="el" href="a02414_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da5c7f85d1c271fe5dbaf9e9f1d3211fea">MED_NO_INTERLACE</a>&quot;, &quot;<a class="el" href="a02414_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da8c2ff3c323a55ab7c52781f9ca5b9fb4">MED_UNDEF_INTERLACE</a>&quot;, }</td></tr>
+<tr class="separator:a32914bb7e8b8919ec75fb05295c88d74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d94ec75d29a36f6aca15f7a4f7053f0"><td class="memItemLeft" align="right" valign="top">static char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a01064_a8d94ec75d29a36f6aca15f7a4f7053f0.html#a8d94ec75d29a36f6aca15f7a4f7053f0">_MED_STORAGE_MODE_MSG</a> [3] ={&quot;MED_NO_STMODE&quot;, &quot;<a class="el" href="a02414_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8da75948cc18980c808e34f1c8177207197">MED_GLOBAL_STMODE</a>&quot;, &quot;<a class="el" href="a02414_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a>&quot;}</td></tr>
+<tr class="separator:a8d94ec75d29a36f6aca15f7a4f7053f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Mercredi 24 Septembre 2025 17:29:23 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.16
+</small></address>
+</body>
+</html>

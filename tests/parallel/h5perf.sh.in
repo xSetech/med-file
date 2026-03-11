@@ -1,0 +1,107 @@
+#!/bin/bash
+
+#MPIEXEC="lamwipe && lamboot && mpirun -ssi rpi tcp -np "
+test "x${MPIEXEC}" = "x"         && MPIEXEC="mpiexec -np "
+test "x${NPROCS}" = "x"          && NPROCS=8
+test "x${KEEPOUTPUTFILES}" = "x" && KEEPOUTPUTFILES=yes || KEEPOUTPUTFILES=${KEEPOUTPUTFILES}
+test "x${CHECK}" = "x"           && CHECK="yes" || CHECK="no"
+test "x${H5PERF}"   = "x"        && H5PERF=@H5PERF@ && export H5PERF
+
+#$HOME/local/hdf5-1.12.1_par.bin/bin/h5perf
+#TODO : instancier un hperf.sh.in pour localiser les outils hdf 
+file=h5perf
+file2exec=${H5PERF}
+
+# test "x${CPYMED}" = "xyes" && ${CP} ${SRCDIR}/test.med.ref ${BUILDDIR}/${file}.med && chmod 644 ${BUILDDIR}/${file}.med
+output=/dev/null && test "x${OUTPUT}" = "xyes" && output=${file}.out
+myabort() { echo $* >&2 ; exit 1;}
+
+#Options de lancement : -n 4 -v 6 -c 5 -b 5 -p 0
+
+if test "x${KEEPOUTPUTFILES}" = "xyes";
+then
+    find . -name 'NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*.hperf'     -exec savelog -l -c100 {} \;
+    find . -name 'NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*.hdat'      -exec savelog -l -c100 {} \;
+    # savelog -l -c100 filterBlockOfentities.out
+else
+    rm -f NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*.hperf
+    rm -f NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*.hdat
+    # rm -f filterBlockOfentities.out
+fi
+
+#TODO: ajouter une option m pour le nombre max de processus (pour des lancements de 1 à m)
+parameters=""
+while getopts n:v:c:b:p:u:k: option
+do 
+    case "${option}"
+        in
+        n)_n=${OPTARG};parameters="${parameters} -n ${_n}";; #nb of entities                      
+        v)_v=${OPTARG};parameters="${parameters} -v ${_v}";; #nb of values per entity             
+        c)_c=${OPTARG};parameters="${parameters} -c ${_c}";; #nb of constituent per value         
+        b)_b=${OPTARG};parameters="${parameters} -b ${_b}";; #nb of blocks per process                       
+        p)_p=${OPTARG};parameters="${parameters} -p ${_p}";; #Use of profile (1:yes,0:no)         
+        u)_u=${OPTARG};i="${_u}";NPROCS="${_u}";;	     #Force on execution using <n> process
+        k)_k=${OPTARG};test "${_k}" != "1" && CHECK="no";;   #Bypass hdf5dump diff check (1:yes,0:no)  
+    esac
+done
+test "x${parameters}" = "x" && parameters="-p0" ##Lancement automatique sans profil (make check)
+test "x${_u}" = "x" && i=1
+i_sav=${i}
+
+typeset -i _nbytes
+_nbytes=${_n}*${_v}*${_c}*8 # *8 pour type double
+typeset -i option_e
+typeset -i _nblocks_tot
+typeset -i _blocksize
+typeset -i option_B
+
+
+v000=`expr $_v + 1000` && vv=`echo $v000 | sed 's/^1//'`
+c000=`expr $_c + 1000` && cc=`echo $c000 | sed 's/^1//'`
+b000=`expr $_b + 1000` && bb=`echo $b000 | sed 's/^1//'`
+
+ #i=1
+while test $i -le ${NPROCS}
+do
+ i000=`expr $i + 1000`  && ii=`echo $i000 | sed 's/^1//'`
+
+ # option_e=${_nbytes}/${i}
+ # _nblocks_tot=${_b}*${i};
+ # option_B=${_nbytes}/_nblocks_tot;
+ _nblocks_tot=${_b}*${i};
+ option_B=${_nbytes}/_nblocks_tot   #Block size within transfer buffer
+ option_e=${option_B}*${_b}         #Number of bytes per process per dataset (Il peut manquer quelques octets (négligeable))
+ 
+ #hparameters="-Aphdf5 -e ${option_e} -x ${option_e} -B ${option_B} -p${i} -P${i} -w -C -I -i500"
+ hparm_collective=" -Aphdf5 -e ${option_e} -x ${option_e} -B ${option_B} -p${i} -P${i} -w -C -I -i250"
+ hparm_independent="-Aphdf5 -e ${option_e} -x ${option_e} -B ${option_B} -p${i} -P${i} -w -I -i250"
+
+ echo "Launching ${file2exec} with ${i} processes (collective) $hparm_collective"
+ # eval ${MPIEXEC} ${i} ${BUILDDIR}/${file2exec} ${hparameters} || myabort "Can't launch ${file2exec} with ${i} processes"
+ eval ${MPIEXEC} ${i} ${file2exec} ${hparm_collective} > NENT-${_n}_NVAL-${vv}_NCST-${cc}_NBL-${bb}_CPU-${ii}_@_COLL.hperf 2>&1 || myabort "Can't launch ${file2exec} with ${i} processes"
+ echo "Launching ${file2exec} with ${i} processes (independent) $hparm_independent"
+ eval ${MPIEXEC} ${i} ${file2exec} ${hparm_independent} > NENT-${_n}_NVAL-${vv}_NCST-${cc}_NBL-${bb}_CPU-${ii}_@_INDE.hperf 2>&1 || myabort "Can't launch ${file2exec} with ${i} processes"
+ 
+ i=`expr $i + 1`
+done
+
+#Création des fichiers .dat utilisables par gnuplot
+#Concaténation des bandes passantes d'un même cas quelque soit le nb procs
+#Les fichiers .dat précédents sont sensés être journalisés
+for mode in COLL INDE;
+do
+    suffixes=`echo ${mode}`
+    rm -f *_CPU-all_@_${suffixes}.hdat
+    for f in `ls *@_${suffixes}.hperf;`;
+    do
+	echo "------- $f -------"
+	eval `echo $f | sed -e 's/NENT-\(.*\)_NVAL-\(.*\)_NCST-\(.*\)_NBL-\(.*\)_CPU-\(.*\)_@.*/__n=\1;__v=\2;__c=\3;__b=\4;__u=\5/g'`
+	eval `cat $f |  sed -n -e '/Write (/,/Write O/p' | sed -n -e 's/^[ \t]*Average Throughput: \(.*\) MB\/s$/__bdwth=\1/pg';`
+	echo "${__u} ${__bdwth}" >> NENT-${__n}_NVAL-${__v}_NCST-${__c}_NBL-${__b}_CPU-all_@_${suffixes}.hdat
+	echo "${__u} ${__bdwth}"
+    done
+done
+
+test "x${KEEPOUTPUTFILES}" = "xno" && rm -f NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*.hperf && rm -f NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*.hdat
+# test "x${KEEPOUTPUTFILES}" = "xno" && rm -f NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*_@_*.med NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*_@_*.med.dump && rm -f NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*_@_*.ascii && rm -f NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*_@_*.perf &&   rm -f NENT-*_NVAL-*_NCST-*_NBL-*_CPU-*_@_*.dat
+exit 0

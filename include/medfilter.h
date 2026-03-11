@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -61,7 +61,12 @@ MEDC_EXPORT med_filter*
 MEDfilterAllocate(const int nfilter);
 
 MEDC_EXPORT med_err
-MEDfilterClose(  med_filter * const filter);
+MEDfilterClose(med_filter * const filter);
+
+extern MEDC_EXPORT med_err
+MEDfilterSetFileInterlacing(const med_idt                     fid,
+			          med_filter *          const filter,
+			    const med_interlacing_mode        switchmode);
 
 #ifdef __cplusplus
 }

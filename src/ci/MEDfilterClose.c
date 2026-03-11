@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -69,14 +69,25 @@ med_err MEDfilterClose(  med_filter * const filter ) {
     (*filter).filterarray23v30 = NULL;
   }
 
+  if ((*filter).filterarray) {
+    (*filter).filterarray = NULL;
+  }
+
+  /* Remet le filtre utilisateur dans son état initial pour réutilisation */
   if ( _MEDsetFilter(MED_MAX_FILTER_SPACES,_memspace, _diskspace,
 		     0, 0, 0, 0, MED_UNDEF_INTERLACE,
 		     MED_NO_FILTER_SIZE, MED_NO_PROFILE_SIZE,
-		     MED_UNDEF_STMODE, MED_NO_PROFILE, filter ) <0) {
+		     MED_UNDEF_STMODE, MED_NO_PROFILE,
+		     0, 0, 0, 0, 0,
+		     filter ) <0) {
     MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_FILTER,"");
     goto ERROR;
   }
-  (*filter).nspaces=0;
+  (*filter).nspaces=0; /* pour réinitialiser les tableaux _memspace et _diskspace, */
+                       /* MED_MAX_FILTER_SPACES a été passé à _MEDsetFilter        */
+
+  (*filter).filtertype     = MED_FILTER_TYPE_UNDEF;
+  (*filter).diskswitchmode = MED_UNDEF_INTERLACE;
 
   _ret = 0;
  ERROR:

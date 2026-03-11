@@ -29,6 +29,10 @@ SET(hdfi_SOURCES
     MEDdatasetOuvrir.c
     _MEDdatasetRd.c
     _MEDdatasetWr.c
+    _MEDdatasetWr51.c
+    _MEDdatasetRd51.c
+    _MEDdatasetWr30.c
+    _MEDdatasetRd30.c
     MEDfichierDemonter.c
     MEDfichierFermer.c
     MEDfichierMonter.c
@@ -37,14 +41,22 @@ SET(hdfi_SOURCES
     _MEDfileName.c
     _MEDfileOpen.c
     _MEDfileOpenForImport.c
-    _MEDfilterBlockOfEntityFullICompactCr.c
-    _MEDfilterBlockOfEntityFullIGlobalCr.c
-    _MEDfilterBlockOfEntityNoICompactCr.c
-    _MEDfilterBlockOfEntityNoIGlobalCr.c
-    _MEDfilterEntityFullICompactCr.c
-    _MEDfilterEntityFullIGlobalCr.c
-    _MEDfilterEntityNoICompactCr.c
-    _MEDfilterEntityNoIGlobalCr.c
+    _MEDfilterBlockOfEntityFullCompactNoCr.c
+    _MEDfilterBlockOfEntityFullGlobalNoCr.c
+    _MEDfilterBlockOfEntityNoCompactNoCr.c
+    _MEDfilterBlockOfEntityNoGlobalNoCr.c
+    _MEDfilterBlockOfEntityFullCompactFullCr.c
+    _MEDfilterBlockOfEntityFullGlobalFullCr.c
+    _MEDfilterBlockOfEntityNoCompactFullCr.c
+    _MEDfilterBlockOfEntityNoGlobalFullCr.c
+    _MEDfilterEntityFullCompactNoCr.c
+    _MEDfilterEntityFullGlobalNoCr.c
+    _MEDfilterEntityNoCompactNoCr.c
+    _MEDfilterEntityNoGlobalNoCr.c
+    _MEDfilterEntityFullCompactFullCr.c
+    _MEDfilterEntityFullGlobalFullCr.c
+    _MEDfilterEntityNoCompactFullCr.c
+    _MEDfilterEntityNoGlobalFullCr.c
     _MEDgetComputationStepName.c
     _MEDgetDatasetChgt.c
     _MEDisasoftlink.c
@@ -58,8 +70,10 @@ SET(hdfi_SOURCES
     _MEDobjectGetName.c
     _MEDobjectGetRank.c
     MEDobjetsOuverts.c
-    _MEDselectAllEntitiesFullI.c
-    _MEDselectAllEntitiesNoI.c
+    _MEDselectAllEntitiesFullNo.c 
+    _MEDselectAllEntitiesNoNo.c 
+    _MEDselectAllEntitiesFullFull.c 
+    _MEDselectAllEntitiesNoFull.c 
     _MEDsoftlinkDel.c
     _MEDvisit.c
 )

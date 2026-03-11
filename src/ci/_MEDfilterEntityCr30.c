@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -31,9 +31,9 @@ void _MEDfilterEntityCr30(int dummy, ...)
   med_storage_mode  _storagemode;
 
   MED_VARGS_DECL(const, med_idt           , , fid                     );
-  MED_VARGS_DECL(const, med_int           , , nentity              );
-  MED_VARGS_DECL(const, med_int           , , nvaluesperentity     );
-  MED_VARGS_DECL(const, med_int           , , nconstituentpervalue );
+  MED_VARGS_DECL(const, med_int           , , nentity                 );
+  MED_VARGS_DECL(const, med_int           , , nvaluesperentity        );
+  MED_VARGS_DECL(const, med_int           , , nconstituentpervalue    );
   MED_VARGS_DECL(const, med_int           , , constituentselect       );
   MED_VARGS_DECL(const, med_switch_mode   , , switchmode              );
   MED_VARGS_DECL(const, med_storage_mode  , , storagemode             );
@@ -47,15 +47,15 @@ void _MEDfilterEntityCr30(int dummy, ...)
   va_start(params,dummy);
 
   MED_VARGS_DEF(const, med_idt           , , fid                     );
-  MED_VARGS_DEF(const, med_int           , , nentity              );
-  MED_VARGS_DEF(const, med_int           , , nvaluesperentity     );
-  MED_VARGS_DEF(const, med_int           , , nconstituentpervalue );
+  MED_VARGS_DEF(const, med_int           , , nentity                 );
+  MED_VARGS_DEF(const, med_int           , , nvaluesperentity        );
+  MED_VARGS_DEF(const, med_int           , , nconstituentpervalue    );
   MED_VARGS_DEF(const, med_int           , , constituentselect       );
   MED_VARGS_DEF(const, med_switch_mode   , , switchmode              );
   MED_VARGS_DEF(const, med_storage_mode  , , storagemode             );
   MED_VARGS_DEF(const, char * , const      , profilename             );
   MED_VARGS_DEF(const, med_int           , , filterarraysize         );
-  MED_VARGS_DEF(const, med_int * , const  , filterarray             );
+  MED_VARGS_DEF(const, med_int * , const  , filterarray              );
   MED_VARGS_DEF(, med_filter*, const       , filter                  );
   MED_VARGS_DEF(, med_err *               ,, fret                    );
 
@@ -80,7 +80,7 @@ void _MEDfilterEntityCr30(int dummy, ...)
     }
   } else {
     /*Faux si un filterarray est présent !*/
-/*     _storagemode = MED_GLOBAL_STMODE; */
+    /*     _storagemode = MED_GLOBAL_STMODE; */
   }
 
   /* Verify constituentselect is between [0, nconstituentpervalue] ( 0 is MED_ALL_CONSTITUENT ) */
@@ -102,7 +102,7 @@ void _MEDfilterEntityCr30(int dummy, ...)
 
     if ( (!strlen(profilename)) && (filterarraysize == MED_NO_FILTER_SIZE)  ) {
 
-      if ( _MEDselectAllEntitiesFullI(fid, nentity, nvaluesperentity, nconstituentpervalue,
+      if ( _MEDselectAllEntitiesFullNo(fid, nentity, nvaluesperentity, nconstituentpervalue,
 				 constituentselect, filter) < 0) {
 	MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	MESSAGE("MED_FULL_INTERLACE, MED_NO_PROFILE, MED_NO_FILTER");
@@ -114,7 +114,7 @@ void _MEDfilterEntityCr30(int dummy, ...)
       switch(_storagemode) {
       case MED_GLOBAL_STMODE :
 
-	if ( _MEDfilterEntityFullIGlobalCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
+	if ( _MEDfilterEntityFullGlobalNoCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
 					   _storagemode,profilename,filterarraysize,filterarray,filter) < 0 ) {
 	  MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	  MESSAGE("MED_FULL_INTERLACE, MED_GLOBAL_STMODE");
@@ -122,7 +122,7 @@ void _MEDfilterEntityCr30(int dummy, ...)
 	}
 	break;
       case MED_COMPACT_STMODE :
-	if ( _MEDfilterEntityFullICompactCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
+	if ( _MEDfilterEntityFullCompactNoCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
 					    _storagemode,profilename,filterarraysize,filterarray,filter) < 0 ) {
 	  MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	  MESSAGE("MED_FULL_INTERLACE, MED_COMPACT_STMODE");
@@ -145,7 +145,7 @@ void _MEDfilterEntityCr30(int dummy, ...)
 
     if ( (!strlen(profilename)) && (filterarraysize == MED_NO_FILTER_SIZE)  ) {
 
-      if ( _MEDselectAllEntitiesNoI(fid, nentity, nvaluesperentity, nconstituentpervalue,
+      if ( _MEDselectAllEntitiesNoNo(fid, nentity, nvaluesperentity, nconstituentpervalue,
 				      constituentselect, filter) < 0) {
 	MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	MESSAGE("MED_NO_INTERLACE, MED_NO_PROFILE, MED_NO_FILTER");
@@ -158,7 +158,7 @@ void _MEDfilterEntityCr30(int dummy, ...)
 
       case MED_GLOBAL_STMODE :
 
-	if ( _MEDfilterEntityNoIGlobalCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
+	if ( _MEDfilterEntityNoGlobalNoCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
 					   _storagemode,profilename,filterarraysize,filterarray,filter) < 0 ) {
 	  MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	  MESSAGE("MED_NO_INTERLACE, MED_GLOBAL_STMODE");
@@ -167,7 +167,7 @@ void _MEDfilterEntityCr30(int dummy, ...)
 	break;
 
       case MED_COMPACT_STMODE :
-	if ( _MEDfilterEntityNoICompactCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
+	if ( _MEDfilterEntityNoCompactNoCr(fid,nentity,nvaluesperentity,nconstituentpervalue,constituentselect,
 					    _storagemode,profilename,filterarraysize,filterarray,filter) < 0 ) {
 	  MED_ERR_(_ret,MED_ERR_SELECT,MED_ERR_FILTER,MED_ERR_MODE_MSG);
 	  MESSAGE("MED_NO_INTERLACE, MED_COMPACT_STMODE");

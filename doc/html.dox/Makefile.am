@@ -17,7 +17,7 @@ EXTRA_DIST += CMakeLists.txt
 #           If you rebuild it with your own doxygen Fortran documentation will differ
 #La documentation générée n'est pas versionnée.
 #Le fichier $(srcdir)/htmllistfile.am est également généré,
-#il contient la liste des fichiers à installer et est inclus dans ce Makefile.am
+#il contient la liste des fichiers à installer et est inclu dans ce Makefile.am
 #Seuls le distributeur et les developpeurs ont besoin de l'outil doxygen
 #La commande find crée une liste des fichiers de documentation sous forme
 #d'une colomne où chaque fin de ligne est constituée du caractère de continuation  '\'

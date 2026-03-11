@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -47,9 +47,9 @@ void _MEDfilterEntityCr236(int dummy, ...)
   va_start(params,dummy);
 
   MED_VARGS_DEF(const, med_idt           , , fid                     );
-  MED_VARGS_DEF(const, med_int           , , nentity              );
-  MED_VARGS_DEF(const, med_int           , , nvaluesperentity     );
-  MED_VARGS_DEF(const, med_int           , , nconstituentpervalue );
+  MED_VARGS_DEF(const, med_int           , , nentity                 );
+  MED_VARGS_DEF(const, med_int           , , nvaluesperentity        );
+  MED_VARGS_DEF(const, med_int           , , nconstituentpervalue    );
   MED_VARGS_DEF(const, med_int           , , constituentselect       );
   MED_VARGS_DEF(const, med_switch_mode   , , switchmode              );
   MED_VARGS_DEF(const, med_storage_mode  , , storagemode             );
@@ -111,12 +111,14 @@ void _MEDfilterEntityCr236(int dummy, ...)
 		      _profilearraysize,
 		      storagemode,
 		      profilename,
+		      0, 0, 0, 0, 0,
 		      filter) < 0 ) {
     MED_ERR_(_ret,MED_ERR_CALL,MED_ERR_API,"_MEDsetFilter");
     goto ERROR;
   }
 
-  /*TODO : Typer filterarray en med_size*/
+  /*TODO : Typer filterarray en med_size */
+  /*NON CAR LES ENTITÉS SONT INDEXES EN med_int PARAMÉTRABLE INT/LONG */ 
   if ( filterarray && ( filterarraysize > 0 ) ) {
     (*filter).filterarray23v30 = (med_size *) malloc (sizeof(med_size)*filterarraysize);
     for (_i=0;_i< filterarraysize;++_i)

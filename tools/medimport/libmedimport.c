@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -91,14 +91,15 @@ extern "C" void _MEDmodeErreurVerrouiller(void);
 
 
 
-int MEDimport(char * filein, char *  fileout) {
+int MEDimport(const char * filein, const char *  fileout) {
 
   med_idt fid, gid;
   med_err ret;
   med_int majeur, mineur, release;
   med_bool hdfok=MED_FALSE;
   med_bool medok=MED_FALSE;
-  char *_fileout,*tmp=NULL;
+  const char *_fileout;
+  char *tmp=NULL;
   int   _fileoutsize;
   bool  hasfileout=false;
   char *commande;
@@ -176,7 +177,7 @@ int MEDimport(char * filein, char *  fileout) {
   system(commande);
   free(commande);
 
-  fid = _MEDfileOpenForImport(_fileout,MED_ACC_RDWR);
+  fid = MEDfileOpen(_fileout,MED_ACC_RDWR);
   EXIT_IF(fid < 0,"Ouverture du fichier : ", _fileout);
 
   /* Verification du numero de version */
@@ -207,7 +208,8 @@ int MEDimport(char * filein, char *  fileout) {
 
   /* Ne pas oublier que la version cible du fichier à convertir est celui de la bibliothèque. */
   if (MAJ_400_410 == 0) {
-    fprintf(stdout,"Le fichier %s est déjà au bon format !!! \n",_fileout);
+    fprintf(stdout,"Le fichier %s est au format 4.1.0. \n",_fileout);
+    fprintf(stdout,"L'import au format " PACKAGE_VERSION " est à venir... \n",_fileout);
     ret = MEDfileClose(fid);
     EXIT_IF(ret < 0,"Fermeture du fichier",filein);
     return 0;

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -24,7 +24,7 @@
 #include "getBlocksOfEntitiesPartition.h"
 
 
-void getContinuousBlocksOfEntities(const int myrank, const int nproc, const int nentities,
+void getContinuousBlocksOfEntities(const int myrank, const int nproc, const med_int nentities,
 				    med_size * const start, med_size * const stride, med_size * const count, med_size * blocksize,
 				    int * const lastusedrank, med_size * const lastblocksize ) {
 
@@ -41,6 +41,7 @@ void getContinuousBlocksOfEntities(const int myrank, const int nproc, const int 
     for (; (_blocksize < 1) && ( _nusedproc > 1 ) ; ) {
       SSCRUTE("NOT USING ALL PROCESS");
       --_nusedproc;
+      ISCRUTE(_nusedproc);
       _blocksize = nentities/_nusedproc;
     }
     _lastusedrank   = _nusedproc-1;
@@ -71,16 +72,17 @@ void getContinuousBlocksOfEntities(const int myrank, const int nproc, const int 
     }
     ++(*start);
     *lastusedrank=_lastusedrank;
-    printf("My rank %d , start %l , stride %l , blocksize %l , count %l , lastblocksize %l\n",
+    printf("My rank %d , start %lld , stride %lld , blocksize %lld , count %lld , lastblocksize %lld\n",
             myrank,*start,*stride,*blocksize,*count,*lastblocksize);
     return;
 }
 
-void getCyclicBlocksOfEntities(const int myrank, const int nproc, const int nentities,
-			       med_size * const start, med_size * const stride,  med_size * const io_count, med_size * blocksize,
-			       int * const lastusedrank, med_size * const lastblocksize ) {
+void getCyclicBlocksOfEntities(const int myrank		 , const int nproc, const med_int nentities,
+			       med_size * const start	 , med_size * const stride,
+			       med_size * const io_count , med_size * blocksize,
+			       int * const lastusedrank	 , med_size * const lastblocksize ) {
 
-    int      _nusedproc      = nproc;
+    /* int      _nusedproc      = nproc; */
     int      _lastusedrank   = nproc-1;
     int      _nblocks_pproc  = *io_count;
     int      _nblocks        = _nblocks_pproc*nproc;

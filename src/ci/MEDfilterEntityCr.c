@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -23,7 +23,7 @@
 #include <string.h>
 
 /**\ingroup MEDfilter
-   \MEDfilterBrief
+   \MEDfilterEntityCrBrief
    \param fid \fid
    \param nentity \nentity \nentityMEDfilterCm
    \param nvaluesperentity \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
@@ -38,10 +38,10 @@
    \return \error
 
    \details
-   \MEDfilterDetails
+   \MEDfilterEntityCrDetails
 
    \remarks
-   \MEDfilterNote
+   \MEDfilterEntityCrNote
 
    \see MEDmeshNodeCoordinateAdvancedRd
    \see MEDmeshNodeCoordinateAdvancedWr
@@ -68,23 +68,45 @@ med_err MEDfilterEntityCr(const med_idt           fid,
   int     dummy=0;
   med_err fret=-1;
   med_int majeur, mineur, release;
+  med_int _fversionMM = 0;
   MedFuncType func;
 
   MEDfileNumVersionRd(fid, &majeur, &mineur, &release);
+  _fversionMM  = 100*majeur+10*mineur;
+
   func = _MEDversionedApi3(name,majeur,mineur,release);
-  if ( func != (MedFuncType) NULL )
-    func (dummy,
-	  fid,
-	  nentity,
-	  nvaluesperentity,
-	  nconstituentpervalue,
-	  constituentselect,
-	  switchmode,
-	  storagemode,
-	  profilename,
-	  filterarraysize,
-	  filterarray,
-	  filter,
-	  &fret);
+  if ( func != (MedFuncType) NULL ) {
+  
+    if ( _fversionMM >=  510 ) {
+      func (dummy,
+	    fid,
+	    nentity,
+	    nvaluesperentity,
+	    nconstituentpervalue,
+	    constituentselect,
+	    switchmode,
+	    storagemode,
+	    MED_UNDEF_INTERLACE,
+	    profilename,
+	    filterarraysize,
+	    filterarray,
+	    filter,
+	    &fret);
+    } else {
+      func (dummy,
+	    fid,
+	    nentity,
+	    nvaluesperentity,
+	    nconstituentpervalue,
+	    constituentselect,
+	    switchmode,
+	    storagemode,
+	    profilename,
+	    filterarraysize,
+	    filterarray,
+	    filter,
+	    &fret);
+    }
+  }
   return fret;
 }

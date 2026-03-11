@@ -27,14 +27,14 @@ SET(_swig_files
   medstructelement_module.i
 )
 
-IF(APPLE)
-  SET(PYTHON_LIBRARIES "-undefined dynamic_lookup")
-ENDIF(APPLE)
+SET(_link_libs medC)
 
-SET(_link_libs
-  medC
-  ${PYTHON_LIBRARIES}
-  )
+# We only need to actually link to python libs on windows
+IF (APPLE)
+  LIST(APPEND _link_libs "-undefined dynamic_lookup")
+ELSEIF(WIN32)
+  LIST(APPEND _link_libs "${PYTHON_LIBRARIES}")
+ENDIF ()
 
 SET(_install_dir lib/python${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}/site-packages/med)
 

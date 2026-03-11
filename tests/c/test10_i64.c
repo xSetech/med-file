@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -234,7 +234,7 @@ int main (int argc, char **argv)
 		       gauss1_1,USER_INTERLACE, 2, _nent1_1, (unsigned char*)valr1_1 ) < 0) {
     MESSAGE("Erreur à l'écriture du champ : ");
     SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
-    SSCRUTE(maa1);
+    SSCRUTE(MEDgetInterlacingModeName(USER_INTERLACE));SSCRUTE(maa1);
     ret = -1;
   };
 
@@ -246,7 +246,7 @@ int main (int argc, char **argv)
 		       gauss1_1,USER_INTERLACE, 1, _nent1_1, (unsigned char*)valr1_1 ) < 0) {
     MESSAGE("Erreur à l'écriture du champ : ");
     SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
-    SSCRUTE(maa1);
+    SSCRUTE(MEDgetInterlacingModeName(USER_INTERLACE));SSCRUTE(maa1);
     ret = -1;
   };
 
@@ -257,7 +257,7 @@ int main (int argc, char **argv)
 		       gauss1_2,USER_INTERLACE, 1, _nent1_2, (unsigned char*)valr1_2 ) < 0) {
     MESSAGE("Erreur à l'écriture du champ : ");
     SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
-    SSCRUTE(maa1);
+    SSCRUTE(MEDgetInterlacingModeName(USER_INTERLACE));SSCRUTE(maa1);
     ret = -1;
   };
 
@@ -270,7 +270,7 @@ int main (int argc, char **argv)
 		       gauss1_1,USER_INTERLACE, 2, _nent1_1, (unsigned char*)valr1_1 ) < 0) {
     MESSAGE("Erreur à l'écriture du champ : ");
     SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
-    SSCRUTE(maa1);
+    SSCRUTE(MEDgetInterlacingModeName(USER_INTERLACE));SSCRUTE(maa1);
     ret = -1;
   };
 
@@ -282,7 +282,7 @@ int main (int argc, char **argv)
 		       gauss1_2,USER_INTERLACE, 1, _nent1_2, (unsigned char*)valr1_2 ) < 0) {
     MESSAGE("Erreur à l'écriture du champ : ");
     SSCRUTE(nomcha1);SSCRUTE(MED_NO_PROFILE);
-    SSCRUTE(maa1);
+    SSCRUTE(MEDgetInterlacingModeName(USER_INTERLACE));SSCRUTE(maa1);
     ret = -1;
   };
 

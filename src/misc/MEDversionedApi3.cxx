@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,7 @@ using namespace std;
 
 static MED_VERSIONED_API3 & MedVersionedApi3=MED_VERSIONED_API3::Instance();
 
-MED_VERSIONED_API3::~MED_VERSIONED_API3() {};
+MED_VERSIONED_API3::~MED_VERSIONED_API3() {}
 
 MED_VERSIONED_API3& MED_VERSIONED_API3::Instance() {
   static MED_VERSIONED_API3 obj;
@@ -188,15 +188,21 @@ MED_VERSIONED_API3::MED_VERSIONED_API3() : map<keyType,
    table[ "_MEDfieldnValue300"                  ]   = _MEDfieldnValue30 ;
    table[ "_MEDfieldnValue236"                  ]   = _MEDfieldnValue236 ;
 
-   table[ "_MEDfileCommentRd300"      ] = _MEDfileCommentRd30 ;
-   table[ "_MEDfileCommentRd236"      ] = _MEDfileCommentRd236 ;
+   table[ "_MEDfileDescriptionRd300"  ] = _MEDfileDescriptionRd30 ;
+   table[ "_MEDfileDescriptionRd236"  ] = _MEDfileDescriptionRd236 ;
    table[ "_MEDfileObjectsMount300"   ] = _MEDfileObjectsMount30 ;
    table[ "_MEDfileObjectsMount236"   ] = _MEDfileObjectsMount236 ;
    table[ "_MEDfileObjectsUnmount300" ] = _MEDfileObjectsUnmount30 ;
    table[ "_MEDfileObjectsUnmount236" ] = _MEDfileObjectsUnmount236 ;
 
+   /* filterCr est versionnée en 236 mais ne crée rien dans le fichier */
+   /* c'est pour préparer une lecture                                  */
+   table[ "_MEDfilterEntityCr510"         ] = _MEDfilterEntityCr51 ;
    table[ "_MEDfilterEntityCr300"         ] = _MEDfilterEntityCr30 ;
    table[ "_MEDfilterEntityCr236"         ] = _MEDfilterEntityCr236 ;
+   table[ "_MEDfilterBlockOfEntityCr236"  ] = _MEDfilterBlockOfEntityCr236 ;
+   table[ "_MEDfilterBlockOfEntityCr300"  ] = _MEDfilterBlockOfEntityCr30 ;
+   table[ "_MEDfilterBlockOfEntityCr510"  ] = _MEDfilterBlockOfEntityCr51 ;
 
    table[ "_MEDnFamily23Attribute236"   ]   = _MEDnFamily23Attribute236 ;
    table[ "_MEDnFamily23Attribute300"   ]   = _MEDnFamily23Attribute30 ;
@@ -266,7 +272,10 @@ MED_VERSIONED_API3::MED_VERSIONED_API3() : map<keyType,
       mais ce sont les mêmes en 236 et 30 */
    table[ "_MEDgetInternalGeometryTypeName236" ] = _MEDgetInternalGeometryTypeName30 ;
 
-
+   table[ "_MEDdatasetWr300" ]  = _MEDdatasetWr30 ;
+   table[ "_MEDdatasetWr510" ]  = _MEDdatasetWr51 ;
+   table[ "_MEDdatasetRd300" ]  = _MEDdatasetRd30 ;
+   table[ "_MEDdatasetRd510" ]  = _MEDdatasetRd51 ;
 }
 
 

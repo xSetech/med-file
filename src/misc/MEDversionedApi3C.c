@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -22,7 +22,7 @@
 #include <med_utils.h>
 
 extern MedFuncType getVersionedApi3(const char * const keycharpart,
-				    const char * const keynumpart);
+                                    const char * const keynumpart);
 
 /*   - Seules les fonctions MEDnomdefonction versionnées (définies dans leur fichier MEDnomdefonction.c) font appel à _MEDversionApi3()
  *  pour obtenir l'implémentation qui correspond à la version du fichier .med traité par la bibliothèque.
@@ -44,7 +44,7 @@ extern MedFuncType getVersionedApi3(const char * const keycharpart,
 /*  La gestion suivante suppose d'utiliser un seul digit par numéro intervenant dans la verion X.Y.Z  */
 /*  ex: 9.10.9 ne peut pas être géré pour l'instant. */
 MedFuncType _MEDversionedApi3( const char * const key,
-			       const med_int majeur,const  med_int mineur,const  med_int release) {
+                               const med_int majeur,const  med_int mineur,const  med_int release) {
 
   MedFuncType func=(MedFuncType) NULL;
   char        _version[4]="", _version236[4]="236";
@@ -68,51 +68,52 @@ MedFuncType _MEDversionedApi3( const char * const key,
 
   if ( _fversionMM > 100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR ) {
     MESSAGE("Cette bibliothèque MED n'est pas capable de lire un fichier MED dont le majeur.mineur de la version "
-	    "excède celui de la bibliothèque.");
+            "excède celui de la bibliothèque.");
     MESSAGE("La version demandée est :");ISCRUTE_int(_fversionMMR);
     goto QUIT;
   }
 
 
-  /* Dans la bibliothèque 3.0 toutes les APIs en lecture/info
-   *  sont versionées en 2.3.6. Celles-ci sont capables de compatibilité
-   * ascendante des fichiers 2.2.0 à 2.3.6 */
+  /* Dès la bibliothèque 3.0 toutes les APIs en lecture/info                                            */
+  /* sont versionées en 2.3.6. Celles-ci sont capables de compatibilité                                 */
+  /* ascendante des fichiers 2.2.0 à 2.3.6.                                                             */
+  /* Toutes les implémentations d'APIs en écriture/création en 30                                       */
+  /* comprennent un test :  if (_MEDcheckVersion30(fid) < 0) goto ERROR;                                */
+  /* pour s'assurer de ne pas corrompre les fichiers < 3.0 avec des objets HDF                          */
+  /* trop récents.                                                                                      */
+  
   if ( _fversionMMR <= 236 ) { func=getVersionedApi3(key,_version236); goto QUIT;}
 
-
-  /*  - Recherche du dernier numéro mineur disponible pour la routine versionné
-      dans la bibliothèque MED actuelle  versionMMR 100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR
-      -A partir de la 2.4.0, on oblige le developpeur à versionner
-      uniquement des routines en x.y.0 ;  x.y+1.* et x.y.* étant  incompatibles (en terme de modèle)
-      et  x.y.0 et x.y.a étant compatible, x.y.a n'apparait pas dans la table
-      de versionement
-  */
-
-  /*
-   * Lorsqu'une routine non versionnée doit être versionnée, la nouvelle
-   * implémentation est numérotée en "MED_NUM_MAJEUR"MED_NUM_MINEUR" et l'ancienne
-   * en "MED_NUM_MAJEUR".0 pour que l'implémentation existe pour tous les fichiers
-   * précédement crées.
-   *
-   */
-
-  /*
-   * La recherche d'une routine compatible se fait de façon décroissante
-   * à partir du mineur du fichier jusqu'à 0 ou une poentielle rupture de compatibilité
-   * (le mineur a changé)
-   *
-   */
-
-
+  /* - Recherche du dernier numéro mineur disponible pour la routine versionné                          */
+  /*   dans la bibliothèque MED actuelle  versionMMR 100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR               */
+  /* - A partir de la 2.4.0, on oblige le developpeur à versionner                                      */
+  /*   uniquement des routines en x.y.0 ;  x.y+1.* et x.y.* étant  incompatibles (en terme de modèle)   */
+  /*   et  x.y.0 et x.y.a étant compatible, x.y.a n'apparait plus dans la table                         */
+  /*   de versionement                                                                                  */
+  
+  /* Lorsqu'une routine non versionnée doit être versionnée, la nouvelle                                */
+  /* implémentation est numérotée en <MED_NUM_MAJEUR><MED_NUM_MINEUR> puisque c'est                     */
+  /* la version à partie de laquelle s'opère un changement.                                             */
+  /* L'ancienne implémentation est numérotée en <MAJEUR_DE_LA_PREMIERE_VERSION_UTILISATRICE>0           */
+  /* pour que l'implémentation existe encore pour tous les fichiers précédement crées.                  */
+  /* S'il s'agit d'une routine d'écriture/création elle sera probablement 30                            */
+  /* puisque à partir de la bibliothèque 30, on ne modifie pas les fichier 2.3.6                        */
+  /* Les écritures/créations pour les fichiers <30 se font avec l'ancienne API                          */
+  /* sous les répertoires 2.3.6                                                                         */
+  
+  /* La recherche d'une routine compatible se fait de façon décroissante                                */
+  /* à partir du mineur du fichier jusqu'à 0 ou une potentielle rupture de compatibilité                */
+  /* (le mineur a changé)                                                                               */
+  /* On passe ensuite au majeur précedent.                                                              */
+  
   /*Rem (_fversionMMR > 290) car cette version est une version de developpement et aucun fichier
-    issu de bibliotèques 2.y.z  ne devrait être en circulation.*/
+    issu de bibliotèques 2.y.z  ne devrait être en circulation.                                         */
   if ( (_fversionMMR <= 290) || (_fversionMM > (100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR) ) ) goto QUIT;
-  // Gestion pour les fichiers 3.y.z (>290) les autres versions ont été traitées précédement
-  // Gestion pour les fichiers dont le MAJEUR.MINEUR et <= à celui de la bibliothèque
-
-  /* if ( (_fversionMMR > 290) && */
-  /*      (_fversionMM <= (100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR) ) */
-  /*      ) { */
+  /* Gestion pour les fichiers 3.y.z (>290) les autres versions ont été traitées précédement            */
+  /* Gestion pour les fichiers dont le MAJEUR.MINEUR et <= à celui de la bibliothèque                   */
+  /* if ( (_fversionMMR > 290) &&                                                                       */
+  /*      (_fversionMM <= (100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR) )                                      */
+  /*      ) {                                                                                           */
 
 #if H5_VERS_MINOR > 12
 #error "Don't forget to change the compatibility version of the library !"
@@ -122,7 +123,7 @@ MedFuncType _MEDversionedApi3( const char * const key,
  
     if (_litminor > MED_5_LATEST_MINOR) {
       MESSAGE("Cette bibliothèque MED n'est pas capable de lire un fichier med-5 dont le mineur de la version "
-	      "excède celui dont la bibliothèque à connaissance.");
+              "excède celui dont la bibliothèque à connaissance.");
       MESSAGE("La version demandée est       : ");ISCRUTE_int(_fversionMMR);
       MESSAGE("La dernière version med-5 connue de cette bibliothèque : ");ISCRUTE_int(500+10*MED_5_LATEST_MINOR+9);
       }
@@ -138,9 +139,9 @@ MedFuncType _MEDversionedApi3( const char * const key,
       _n = snprintf(_version,4,"%d%d%d",(int) _litmajeur,_litminor,0);
 #endif
       if ( (_n < 0) || (_n > 3) ) {
-	MESSAGE("Impossible d'obtenir un numéro de version valide : ");
-	_version[3]='\0';SSCRUTE(_version);
-	break;
+        MESSAGE("Impossible d'obtenir un numéro de version valide : ");
+        _version[3]='\0';SSCRUTE(_version);
+        break;
       }
 
       func=getVersionedApi3(key,_version);
@@ -158,7 +159,7 @@ MedFuncType _MEDversionedApi3( const char * const key,
  
     if (_litminor > MED_4_LATEST_MINOR) {
       MESSAGE("Cette bibliothèque MED n'est pas capable de lire un fichier med-4 dont le mineur de la version "
-	      "excède celui dont la bibliothèque à connaissance.");
+              "excède celui dont la bibliothèque à connaissance.");
       MESSAGE("La version demandée est       : ");ISCRUTE_int(_fversionMMR);
       MESSAGE("La dernière version med-4 connue de cette bibliothèque : ");ISCRUTE_int(400+10*MED_4_LATEST_MINOR+9);
       }
@@ -174,9 +175,9 @@ MedFuncType _MEDversionedApi3( const char * const key,
       _n = snprintf(_version,4,"%d%d%d",(int) _litmajeur,_litminor,0);
 #endif
       if ( (_n < 0) || (_n > 3) ) {
-	MESSAGE("Impossible d'obtenir un numéro de version valide : ");
-	_version[3]='\0';SSCRUTE(_version);
-	break;
+        MESSAGE("Impossible d'obtenir un numéro de version valide : ");
+        _version[3]='\0';SSCRUTE(_version);
+        break;
       }
 
       func=getVersionedApi3(key,_version);
@@ -194,7 +195,7 @@ MedFuncType _MEDversionedApi3( const char * const key,
 
     if (_litminor > MED_3_LATEST_MINOR) {
       MESSAGE("Cette bibliothèque MED n'est pas capable de lire un fichier med-3 dont le mineur de la version "
-	      "excède celui dont la bibliothèque à connaissance.");
+              "excède celui dont la bibliothèque à connaissance.");
       MESSAGE("La version demandée est       : ");ISCRUTE_int(_fversionMMR);
       MESSAGE("La dernière version med-3 connue de cette bibliothèque : ");ISCRUTE_int(300+10*MED_3_LATEST_MINOR+9);
     }
@@ -208,9 +209,9 @@ MedFuncType _MEDversionedApi3( const char * const key,
       _n = snprintf(_version,4,"%d%d%d",(int) _litmajeur,_litminor,0);
 #endif
       if ( (_n < 0) || (_n > 3) ) {
-	MESSAGE("Impossible d'obtenir un numéro de version valide : ");
-	_version[3]='\0';SSCRUTE(_version);
-	break;
+        MESSAGE("Impossible d'obtenir un numéro de version valide : ");
+        _version[3]='\0';SSCRUTE(_version);
+        break;
       }
 
       func=getVersionedApi3(key,_version);

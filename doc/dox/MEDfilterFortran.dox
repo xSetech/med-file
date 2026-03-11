@@ -1,6 +1,6 @@
 /**\ingroup MEDfilterFortran
    \fn subroutine mfrcre(integer*8 fid, integer nent, integer nvent, integer ncent, integer cs, integer swm, integer stm, character*(*) pname, integer fltas, integer:dimension(*) flta, integer*8 flt, integer cret)
-   \brief \MEDfilterBrief
+   \brief \MEDfilterEntityCrBrief
    \param fid \fid
    \param nent \nentity \nentityMEDfilterCm
    \param nvent \nvaluesperentity \nvaluesperentityMEDfilterCm \nvaluesperentityMEDfilterEx
@@ -13,10 +13,14 @@
    \param flta \filterarray
    \param flt \filter \filterMEDfilterCm
    \param cret \error
-   \see MEDfilter
-   \details \MEDfilterDetails
+   
+   \details
+   \MEDfilterEntityCrDetails
+   
    \par Remarques
-   \MEDfilterNote
+   \MEDfilterEntityCrNote
+   
+   \see MEDfilterEntityCr
 */
 
 
@@ -29,7 +33,7 @@
    \see MEDfilterAllocate
    \details \MEDfilterAllocateDetails
    \par Remarques
-   \MEDfilterNote
+   \MEDfilterAllocateNote
 */
 
 
@@ -42,7 +46,7 @@
    \see MEDfilterDeAllocate
    \details \MEDfilterDeAllocateDetails
    \par Remarques
-   \MEDfilterNote
+   \MEDfilterDeAllocateNote
 */
 
 
@@ -66,10 +70,14 @@
    \param lbsize \lastblocksize
    \param flt \filter \filterMEDfilterCm
    \param cret \error
-   \see MEDfilterBlockOfEntity
-   \details \MEDfilterBlockOfEntityDetails
+   
+   \details
+   \MEDfilterBlockOfEntityDetails
+   
    \par Remarques
-   \MEDfilterNote
+   \MEDfilterBlockOfEntityNote
+   
+   \see MEDfilterBlockOfEntity
 */
 
 

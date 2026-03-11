@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -57,16 +57,20 @@ med_idt _MEDfileOpen(const char * const filename,const med_access_mode accessmod
     goto ERROR;
   }
 
-
+  /* L'utilisation de la nouvelle API ci-après H5Fset_libver_bounds(fid,..) au lieu  */
+  /*  de l'API H5Pset_libver_bounds avant l'ouverture de fichier permet */
+  /*  de lire les informations de version de fichier med et de piloter à posteriori */
+  /* la version du modèle HDF à utiliser  */
+  
   if ((_fid = H5Fopen(filename,_hdf_mode,_fapl)) < 0) {
-    /*La gestion de l'affichage des erreurs se fait dans la couche supérieure*/
-    /*cela permet de tester l'ouverture du fichier (cf MEDfileExist, MEDfileCompatibility) sans provoquer
+    /* La gestion de l'affichage des erreurs se fait dans la couche supérieure*/
+    /* cela permet de tester l'ouverture du fichier (cf MEDfileExist, MEDfileCompatibility) sans provoquer
      d'affichage intempestif.*/
     _fid = MED_ERR_OPEN MED_ERR_FILE;
+    /* Ne pas activer les lignes suivantes en production, car certains code
+       utlisent MEDfileOpen pour tester la présence d'un fichier */
     /* MED_ERR_(_fid,MED_ERR_OPEN,MED_ERR_FILE,""); */
     /* ISCRUTE_int(accessmode); */
-    /* Ne pas activer la ligne suivante en production, car certains code
-       utlisent MEDfileOpen pour tester la présence d'un fichier */
     /*    H5Eprint1(stderr); */
     goto ERROR;
   }
@@ -91,14 +95,18 @@ med_idt _MEDfileOpen(const char * const filename,const med_access_mode accessmod
   _fversionMM = 100*_fmajor+10*_fminor;
 
   /* OLD: EN MED4/HDF5-1.10 -> transposer en MED5/HDF5-1.12
-    Cette ligne, présente depuis la 3.0, impose l'utilisation du modèle de données HDF 1.8 pour :
+    Cette ligne, présente depuis la 3.0.5, impose l'utilisation du modèle de données HDF 1.8 pour :
      - Utiliser les nouvelles représentations HDF plus efficaces que dans les versions précédentes
      - Empêcher l'utilisation de nvlles représentations d'une future bibliothèque HDF 1.10
-       qui poseait d'eventuels problèmes de relecture aux bibliothèques med
+       qui poserait d'eventuels problèmes de relecture aux bibliothèques med
        utilisant encore la 1.8 (ce choix doit être manuel) :
     Les fichiers HDF 1.8 utilisent la nouvelle représentation des liens au sein des groupes :
     compact (header) ou dense (hors header)
   */
+  /* if ( H5Pset_libver_bounds( _fapl, H5F_LIBVER_18, H5F_LIBVER_18 ) ) { */
+  /*   MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG); */
+  /*   goto ERROR; */
+  /* } */
 
   /* HDF-5 : UG
     Groups will be initially created in the compact‐or‐indexed format only when one or more of the following
@@ -116,20 +124,23 @@ med_idt _MEDfileOpen(const char * const filename,const med_access_mode accessmod
 #if H5_VERS_MINOR > 12
 #error "Don't forget to change the compatibility version of the library !"
 #endif
-/* L'avantage de bloquer le modèle interne HDF5
-   est que l'on peut modifier des fichiers med de différentes versions majeures de fichiers.
-   L'inconvénient est que l'on ne profite pas des évolutions de performances d'HDF (ou des bugs ;).
+/* Avant l'apprition de l'API H5Fset_libver_bounds et de pouvoir positionner
+   le modèle HDF en fonction de la version du fichier .med traité :
+    L'avantage de bloquer le modèle interne HDF5
+    est que l'on peut modifier des fichiers med de différentes versions majeures de fichiers.
+    L'inconvénient est que l'on ne profite pas des évolutions de performances d'HDF (ou des bugs ;).
 */
-
-  if ( _fversionMM < 500 ) /*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*/ {
-    if (H5Fset_libver_bounds(_fid, H5F_LIBVER_V18, H5F_LIBVER_V18) < 0) {
-      MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
-      goto ERROR;
-    }
-  } else {
-    if ( H5Fset_libver_bounds(_fid, H5F_LIBVER_V112, H5F_LIBVER_V112) < 0) {
-      MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
-      goto ERROR;
+  if (_hdf_mode != H5F_ACC_RDONLY) {
+    if ( _fversionMM < 500 ) /*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*/ {
+      if (H5Fset_libver_bounds(_fid, H5F_LIBVER_V18, H5F_LIBVER_V18) < 0) {
+	MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
+	goto ERROR;
+      }
+    } else {
+      if ( H5Fset_libver_bounds(_fid, H5F_LIBVER_V112, H5F_LIBVER_V112) < 0) {
+	MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
+	goto ERROR;
+      }
     }
   }
 

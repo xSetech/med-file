@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -86,6 +86,8 @@ then
 #dans med.h.in et non dans med_config.h.in
  MED_DEFINE_MED_HAVE_MPI="#define MED_HAVE_MPI"
  BUILD_WITH_PMED="yes"
+ AC_CONFIG_FILES([tests/parallel/medBdwthMeasurement.sh], [chmod +x tests/parallel/medBdwthMeasurement.sh])
+ AC_CONFIG_FILES([tests/parallel/h5perf.sh], [chmod +x tests/parallel/h5perf.sh])
 else
  BUILD_WITH_PMED="no"
  AC_MSG_NOTICE([HDF version is not a parallel one.])
