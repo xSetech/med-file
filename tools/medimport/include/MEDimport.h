@@ -21,6 +21,6 @@
 #include "medimport_win_dll.h"
 
 extern MEDIMPORT_EXPORT
-int MEDimport(char * filein, char *  fileout);
+int MEDimport(const char * filein, const char *  fileout);
 
 #endif

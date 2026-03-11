@@ -92,16 +92,17 @@ POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
 @MED_SWIG_INT64_TRUE@am__append_1 = -DSWIGWORDSIZE64
-@WITH_PYTHON_TRUE@am__append_2 = __init__.py
+@MED_SWIG_GE_40300_TRUE@am__append_2 = -DSWIG_GE_40300
+@WITH_PYTHON_TRUE@am__append_3 = __init__.py
 
 ########################################
-@WITH_PYTHON_TRUE@am__append_3 = medlibrary.py medfile.py medenum.py \
+@WITH_PYTHON_TRUE@am__append_4 = medlibrary.py medfile.py medenum.py \
 @WITH_PYTHON_TRUE@	medmesh.py medfield.py medfamily.py \
 @WITH_PYTHON_TRUE@	medequivalence.py medenumtest.py \
 @WITH_PYTHON_TRUE@	medprofile.py medlocalization.py medlink.py \
 @WITH_PYTHON_TRUE@	medparameter.py medfilter.py medsubdomain.py \
 @WITH_PYTHON_TRUE@	medinterp.py medstructelement.py
-@WITH_PYTHON_TRUE@am__append_4 = _medlibrary.la _medfile.la \
+@WITH_PYTHON_TRUE@am__append_5 = _medlibrary.la _medfile.la \
 @WITH_PYTHON_TRUE@	_medenum.la _medmesh.la _medfield.la \
 @WITH_PYTHON_TRUE@	_medfamily.la _medequivalence.la \
 @WITH_PYTHON_TRUE@	_medenumtest.la _medprofile.la \
@@ -109,7 +110,7 @@ host_triplet = @host@
 @WITH_PYTHON_TRUE@	_medparameter.la _medfilter.la \
 @WITH_PYTHON_TRUE@	_medsubdomain.la _medinterp.la \
 @WITH_PYTHON_TRUE@	_medstructelement.la
-@WITH_PYTHON_TRUE@am__append_5 = medlibrary.py \
+@WITH_PYTHON_TRUE@am__append_6 = medlibrary.py \
 @WITH_PYTHON_TRUE@	medlibrary_@LONG_OR_INT@.py \
 @WITH_PYTHON_TRUE@	medlibrary_@LONG_OR_INT@_wrap.cc medfile.py \
 @WITH_PYTHON_TRUE@	medfile_@LONG_OR_INT@.py \
@@ -631,6 +632,7 @@ MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
 MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
+MED_41_LATEST_RELEASE = @MED_41_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
@@ -761,9 +763,10 @@ target_alias = @target_alias@
 top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
-MAINTAINERCLEANFILES = Makefile.in $(am__append_5)
+MAINTAINERCLEANFILES = Makefile.in $(am__append_6)
 AM_CPPFLAGS = -I$(top_srcdir)/include -I$(top_builddir)/include \
-	@HDF5_CPPFLAGS@ -DSWIG_TYPE_TABLE=medtable $(am__append_1)
+	@HDF5_CPPFLAGS@ -DSWIG_TYPE_TABLE=medtable $(am__append_1) \
+	$(am__append_2)
 AM_FFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include @MED_FFLAGS@
 AM_FCFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include @MED_FCFLAGS@
 AM_LDFLAGS = @HDF5_LDFLAGS@
@@ -771,10 +774,10 @@ AM_LDFLAGS = @HDF5_LDFLAGS@
 #AX_SWIG_PYTHON_OPT += -debug-module 4 -debug-tmsearch -debug-tmused
 swigdir = $(includedir)/swig
 BUILT_SOURCES = swig_runtime.h
-pkgpyexec_PYTHON = $(am__append_2)
-nodist_pkgpyexec_PYTHON = $(am__append_3)
+pkgpyexec_PYTHON = $(am__append_3)
+nodist_pkgpyexec_PYTHON = $(am__append_4)
 pyexec_LTLIBRARIES = 
-pkgpyexec_LTLIBRARIES = $(am__append_4)
+pkgpyexec_LTLIBRARIES = $(am__append_5)
 CLEANFILES = medenum.py medenumtest.py medequivalence.py medfamily.py medfield.py medfile.py medfilter.py medinterp.py medlibrary.py medlink.py medlocalization.py medmesh.py medparameter.py medprofile.py medsubdomain.py medstructelement.py 
 DISTCLEANFILES = ./medlink_int.py ./medenumtest_int.py \
 	./medsubdomain_int_wrap.cc ./medmesh_int.py \

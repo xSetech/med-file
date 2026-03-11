@@ -6,6 +6,10 @@ if MED_SWIG_INT64
 AM_CPPFLAGS += -DSWIGWORDSIZE64
 endif
 
+if MED_SWIG_GE_40300
+AM_CPPFLAGS += -DSWIG_GE_40300
+endif
+
 #AX_SWIG_PYTHON_OPT += -keyword
 AX_SWIG_PYTHON_OPT += -c++ 
 #-relativeimport -py3

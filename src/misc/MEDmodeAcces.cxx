@@ -37,7 +37,7 @@ extern "C" valueType getModeAcces(keyType key) {
   return MED_ACC_UNDEF;
 }
 
-MED_MODE_ACCES::~MED_MODE_ACCES() {};
+MED_MODE_ACCES::~MED_MODE_ACCES() {}
 
 extern "C" med_err setModeAcces(keyType key,valueType v) {
 

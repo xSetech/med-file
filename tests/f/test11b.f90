@@ -458,7 +458,7 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage, ncst)
                     cret = -1;
                     call efexit(cret)
                  endif
-              else	  
+              else        
                  allocate(vale(ncomp*nent*ngauss),STAT=retmem)
                  
                  call mfdoir(fid,nomcha,numdt,numo,entite,type_geo(k),mname,USER_MODE, &

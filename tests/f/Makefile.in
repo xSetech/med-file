@@ -126,6 +126,7 @@ host_triplet = @host@
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_TRUE@	test31$(EXEEXT) \
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_TRUE@	test32$(EXEEXT) \
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_TRUE@	test33$(EXEEXT) \
+@ENABLE_FORTRAN_TRUE@@INSTALLTEST_TRUE@	test34$(EXEEXT) \
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_TRUE@	$(am__EXEEXT_1) \
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_TRUE@	$(am__EXEEXT_2)
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_FALSE@check_PROGRAMS =  \
@@ -152,6 +153,7 @@ host_triplet = @host@
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_FALSE@	test31$(EXEEXT) \
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_FALSE@	test32$(EXEEXT) \
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_FALSE@	test33$(EXEEXT) \
+@ENABLE_FORTRAN_TRUE@@INSTALLTEST_FALSE@	test34$(EXEEXT) \
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_FALSE@	$(am__EXEEXT_1) \
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_FALSE@	$(am__EXEEXT_2)
 subdir = tests/f
@@ -442,6 +444,12 @@ test33_OBJECTS = $(am_test33_OBJECTS)
 test33_LDADD = $(LDADD)
 @ENABLE_FORTRAN_TRUE@test33_DEPENDENCIES =  \
 @ENABLE_FORTRAN_TRUE@	$(top_builddir)/src/libmed.la
+am__test34_SOURCES_DIST = test34.f
+@ENABLE_FORTRAN_TRUE@am_test34_OBJECTS = test34.$(OBJEXT)
+test34_OBJECTS = $(am_test34_OBJECTS)
+test34_LDADD = $(LDADD)
+@ENABLE_FORTRAN_TRUE@test34_DEPENDENCIES =  \
+@ENABLE_FORTRAN_TRUE@	$(top_builddir)/src/libmed.la
 am__test4_SOURCES_DIST = test4.f
 @ENABLE_FORTRAN_TRUE@am_test4_OBJECTS = test4.$(OBJEXT)
 test4_OBJECTS = $(am_test4_OBJECTS)
@@ -559,9 +567,9 @@ SOURCES = $(test1_SOURCES) $(test10_SOURCES) $(test10_f32_SOURCES) \
 	$(test25_SOURCES) $(test26_SOURCES) $(test27_SOURCES) \
 	$(test28_SOURCES) $(test29_SOURCES) $(test3_SOURCES) \
 	$(test30_SOURCES) $(test31_SOURCES) $(test32_SOURCES) \
-	$(test33_SOURCES) $(test4_SOURCES) $(test5_SOURCES) \
-	$(test6_SOURCES) $(test7_SOURCES) $(test8_SOURCES) \
-	$(test9_SOURCES)
+	$(test33_SOURCES) $(test34_SOURCES) $(test4_SOURCES) \
+	$(test5_SOURCES) $(test6_SOURCES) $(test7_SOURCES) \
+	$(test8_SOURCES) $(test9_SOURCES)
 DIST_SOURCES = $(am__test1_SOURCES_DIST) $(am__test10_SOURCES_DIST) \
 	$(am__test10_f32_SOURCES_DIST) \
 	$(am__test10_f32_i32_SOURCES_DIST) \
@@ -580,9 +588,10 @@ DIST_SOURCES = $(am__test1_SOURCES_DIST) $(am__test10_SOURCES_DIST) \
 	$(am__test29_SOURCES_DIST) $(am__test3_SOURCES_DIST) \
 	$(am__test30_SOURCES_DIST) $(am__test31_SOURCES_DIST) \
 	$(am__test32_SOURCES_DIST) $(am__test33_SOURCES_DIST) \
-	$(am__test4_SOURCES_DIST) $(am__test5_SOURCES_DIST) \
-	$(am__test6_SOURCES_DIST) $(am__test7_SOURCES_DIST) \
-	$(am__test8_SOURCES_DIST) $(am__test9_SOURCES_DIST)
+	$(am__test34_SOURCES_DIST) $(am__test4_SOURCES_DIST) \
+	$(am__test5_SOURCES_DIST) $(am__test6_SOURCES_DIST) \
+	$(am__test7_SOURCES_DIST) $(am__test8_SOURCES_DIST) \
+	$(am__test9_SOURCES_DIST)
 RECURSIVE_TARGETS = all-recursive check-recursive cscopelist-recursive \
 	ctags-recursive dvi-recursive html-recursive info-recursive \
 	install-data-recursive install-dvi-recursive \
@@ -771,6 +780,7 @@ MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
 MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
+MED_41_LATEST_RELEASE = @MED_41_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
@@ -997,6 +1007,7 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 @ENABLE_FORTRAN_TRUE@test31_SOURCES = test31.f
 @ENABLE_FORTRAN_TRUE@test32_SOURCES = test32.f
 @ENABLE_FORTRAN_TRUE@test33_SOURCES = test33.f
+@ENABLE_FORTRAN_TRUE@test34_SOURCES = test34.f
 @ENABLE_FORTRAN_TRUE@CLEANFILES = ./test1.med ./test2.med ./test4.med \
 @ENABLE_FORTRAN_TRUE@	./test6.med ./test8.med ./test10-0.med \
 @ENABLE_FORTRAN_TRUE@	./test10f.med ./test10.med \
@@ -1006,9 +1017,9 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 @ENABLE_FORTRAN_TRUE@	./test14.med ./test16.med ./test18.med \
 @ENABLE_FORTRAN_TRUE@	./test20-0.med ./test20.med ./test21.med \
 @ENABLE_FORTRAN_TRUE@	./test23.med ./test25.med ./test27.med \
-@ENABLE_FORTRAN_TRUE@	./test29.med ./test31.med ./test10f.dump \
-@ENABLE_FORTRAN_TRUE@	./test10.dump ./test10_f32.dump \
-@ENABLE_FORTRAN_TRUE@	./test10_f32_i32.dump \
+@ENABLE_FORTRAN_TRUE@	./test29.med ./test31.med ./test34.med \
+@ENABLE_FORTRAN_TRUE@	./test10f.dump ./test10.dump \
+@ENABLE_FORTRAN_TRUE@	./test10_f32.dump ./test10_f32_i32.dump \
 @ENABLE_FORTRAN_TRUE@	./test10_f32_i64.dump ./test10_i32.dump \
 @ENABLE_FORTRAN_TRUE@	./test10_i64.dump ./test12.dump \
 @ENABLE_FORTRAN_TRUE@	./test14.dump ./test16.dump ./test18.dump \
@@ -1016,7 +1027,7 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 @ENABLE_FORTRAN_TRUE@	./test2.dump ./test4.dump ./test6.dump \
 @ENABLE_FORTRAN_TRUE@	./test8.dump ./test21.dump ./test23.dump \
 @ENABLE_FORTRAN_TRUE@	./test25.dump ./test27.dump ./test28.dump \
-@ENABLE_FORTRAN_TRUE@	./test29.dump ./test31.dump \
+@ENABLE_FORTRAN_TRUE@	./test29.dump ./test31.dump ./test34.dump \
 @ENABLE_FORTRAN_TRUE@	$(BUILT_SOURCES) *med.out *.out *.out.ref \
 @ENABLE_FORTRAN_TRUE@	*.out.tmp
 EXTRA_DIST = testRd.sh testWr.sh CMakeLists.txt
@@ -1236,6 +1247,10 @@ test32$(EXEEXT): $(test32_OBJECTS) $(test32_DEPENDENCIES) $(EXTRA_test32_DEPENDE
 test33$(EXEEXT): $(test33_OBJECTS) $(test33_DEPENDENCIES) $(EXTRA_test33_DEPENDENCIES) 
 	@rm -f test33$(EXEEXT)
 	$(AM_V_F77LD)$(F77LINK) $(test33_OBJECTS) $(test33_LDADD) $(LIBS)
+
+test34$(EXEEXT): $(test34_OBJECTS) $(test34_DEPENDENCIES) $(EXTRA_test34_DEPENDENCIES) 
+	@rm -f test34$(EXEEXT)
+	$(AM_V_F77LD)$(F77LINK) $(test34_OBJECTS) $(test34_LDADD) $(LIBS)
 
 test4$(EXEEXT): $(test4_OBJECTS) $(test4_DEPENDENCIES) $(EXTRA_test4_DEPENDENCIES) 
 	@rm -f test4$(EXEEXT)

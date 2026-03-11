@@ -51,7 +51,7 @@ int main (int argc, char **argv)
   }
 
   /* Ecriture d'un en-tete dans le fichier */
-  if (MEDfileCommentWr(fid,des) < 0) {
+  if (MEDfileDescriptionWr(fid,des) < 0) {
     MESSAGE("Erreur à l'ecriture de l'en-tete du fichier");
     ret = -1;
   }

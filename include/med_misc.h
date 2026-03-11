@@ -159,6 +159,9 @@ const char * const  _MEDgetEntityListAttributeINameAll(const med_entity_type ent
 extern MEDC_EXPORT
 int _MEDaccess(const char * const file, int mode);
 
+extern MEDC_EXPORT
+med_err _MEDgetObjectStringPath(med_path * const medpath);
+
 /* Gestion des messages d'erreur */
 /* extern MEDC_EXPORT */
 /* void exit_if(char * fichier,int ligne, int condition,char * message, char * arg); */

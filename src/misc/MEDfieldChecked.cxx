@@ -28,7 +28,7 @@ MED_FIELD_CHECKED& MED_FIELD_CHECKED::Instance() {
   return obj;
 }
 
-MED_FIELD_CHECKED::~MED_FIELD_CHECKED() {};
+MED_FIELD_CHECKED::~MED_FIELD_CHECKED() {}
 
 extern "C" med_bool _MEDfieldChecked(const med_idt oid,const char * const fieldname) {
 

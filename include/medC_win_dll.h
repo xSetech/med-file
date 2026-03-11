@@ -29,4 +29,14 @@
 # define MEDC_EXPORT
 #endif
 
+#if defined(__GNUC__)							\
+    && ((__GNUC__ >= 4) || (__GNUC__ == 3) && (__GNUC_MINOR__ >= 1))
+#define MED_DEPRECATED(VERSION_UNUSED) __attribute__((__deprecated__))
+#elif defined(_MSC_VER)
+#define MED_DEPRECATED(VERSION) __declspec(deprecated( \
+                                          "deprecated in " #VERSION))
+#else
+#define MED_DEPRECATED(VERSION_UNUSED)
+#endif
+
 #endif

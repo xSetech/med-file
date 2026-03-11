@@ -146,10 +146,16 @@ am__libci_la_SOURCES_DIST = MEDmeshEntityAttributeAdvancedWr.c \
 	MEDlibraryHdfStrVersion.c MEDlibraryClose.c MEDfileOpen.c \
 	MEDfileVersionOpen.c MEDfileExist.c MEDfileName.c \
 	MEDmemFileOpen.c MEDfileClose.c MEDfileCommentWr.c \
-	MEDfileCommentRd.c MEDfileCompatibility.c \
+	MEDfileCommentRd.c MEDfileDescriptionWr.c \
+	MEDfileDescriptionRd.c MEDfileCompatibility.c \
 	MEDfileNumVersionRd.c MEDfileStrVersionRd.c \
 	MEDfileObjectsMount.c MEDfileObjectsMountById.c \
-	MEDfileObjectsUnmount.c MEDfileObjectExist.c MEDnProfile.c \
+	MEDfileObjectsUnmount.c MEDfileObjectExist.c \
+	MEDfileObjectDescriptionExist.c MEDfileObjectDescriptionWr.c \
+	MEDfileObjectDescriptionRd.c \
+	MEDfileObjectDescriptionWrByPath.c \
+	MEDfileObjectDescriptionRdByPath.c \
+	MEDfileObjectDescriptionExistByPath.c MEDnProfile.c \
 	MEDprofileInfo.c MEDprofileWr.c MEDprofileSizeByName.c \
 	MEDprofileRd.c MEDfilterEntityCr.c MEDfilterBlockOfEntityCr.c \
 	_MEDfieldValueAdvancedWr30.c _MEDfieldValueAdvancedWr33.c \
@@ -281,7 +287,7 @@ am__libci_la_SOURCES_DIST = MEDmeshEntityAttributeAdvancedWr.c \
 	_MEDsubdomainCorrespondenceSizeInfo236.c \
 	_MEDparameterInfoByName30.c _MEDparameterInfoByName236.c \
 	_MEDparameterValueRd30.c _MEDparameterValueRd236.c \
-	_MEDfileCommentRd30.c _MEDfileCommentRd236.c \
+	_MEDfileDescriptionRd30.c _MEDfileDescriptionRd236.c \
 	_MEDfileObjectsMount30.c _MEDfileObjectsMount236.c \
 	_MEDfileObjectsUnmount30.c _MEDfileObjectsUnmount236.c \
 	_MEDfield23ComputingStepMeshInfo30.c \
@@ -307,23 +313,29 @@ am_libci_la_OBJECTS = MEDmeshEntityAttributeAdvancedWr.lo \
 	MEDlibraryClose.lo MEDfileOpen.lo MEDfileVersionOpen.lo \
 	MEDfileExist.lo MEDfileName.lo MEDmemFileOpen.lo \
 	MEDfileClose.lo MEDfileCommentWr.lo MEDfileCommentRd.lo \
+	MEDfileDescriptionWr.lo MEDfileDescriptionRd.lo \
 	MEDfileCompatibility.lo MEDfileNumVersionRd.lo \
 	MEDfileStrVersionRd.lo MEDfileObjectsMount.lo \
 	MEDfileObjectsMountById.lo MEDfileObjectsUnmount.lo \
-	MEDfileObjectExist.lo MEDnProfile.lo MEDprofileInfo.lo \
-	MEDprofileWr.lo MEDprofileSizeByName.lo MEDprofileRd.lo \
-	MEDfilterEntityCr.lo MEDfilterBlockOfEntityCr.lo \
-	_MEDfieldValueAdvancedWr30.lo _MEDfieldValueAdvancedWr33.lo \
-	_MEDfieldValueAdvancedWr41.lo _MEDfieldnEntityType41.lo \
-	MEDfieldEntityType.lo _MEDfieldEntityType41.lo \
-	MEDfieldnEntityType.lo _MEDfieldnGeometryType41.lo \
-	MEDfieldnGeometryType.lo _MEDfieldGeometryType41.lo \
-	MEDfieldGeometryType.lo MEDfieldValueAdvancedWr.lo \
-	MEDfieldValueWithProfileWr.lo MEDfieldValueWr.lo \
-	_MEDfieldValueAdvancedRd30.lo _MEDfieldValueAdvancedRd33.lo \
-	_MEDfieldValueAdvancedRd236.lo MEDfieldValueAdvancedRd.lo \
-	MEDfieldValueWithProfileRd.lo MEDfieldValueRd.lo MEDfieldCr.lo \
-	MEDnField.lo MEDfieldnComponent.lo MEDfieldnComponentByName.lo \
+	MEDfileObjectExist.lo MEDfileObjectDescriptionExist.lo \
+	MEDfileObjectDescriptionWr.lo MEDfileObjectDescriptionRd.lo \
+	MEDfileObjectDescriptionWrByPath.lo \
+	MEDfileObjectDescriptionRdByPath.lo \
+	MEDfileObjectDescriptionExistByPath.lo MEDnProfile.lo \
+	MEDprofileInfo.lo MEDprofileWr.lo MEDprofileSizeByName.lo \
+	MEDprofileRd.lo MEDfilterEntityCr.lo \
+	MEDfilterBlockOfEntityCr.lo _MEDfieldValueAdvancedWr30.lo \
+	_MEDfieldValueAdvancedWr33.lo _MEDfieldValueAdvancedWr41.lo \
+	_MEDfieldnEntityType41.lo MEDfieldEntityType.lo \
+	_MEDfieldEntityType41.lo MEDfieldnEntityType.lo \
+	_MEDfieldnGeometryType41.lo MEDfieldnGeometryType.lo \
+	_MEDfieldGeometryType41.lo MEDfieldGeometryType.lo \
+	MEDfieldValueAdvancedWr.lo MEDfieldValueWithProfileWr.lo \
+	MEDfieldValueWr.lo _MEDfieldValueAdvancedRd30.lo \
+	_MEDfieldValueAdvancedRd33.lo _MEDfieldValueAdvancedRd236.lo \
+	MEDfieldValueAdvancedRd.lo MEDfieldValueWithProfileRd.lo \
+	MEDfieldValueRd.lo MEDfieldCr.lo MEDnField.lo \
+	MEDfieldnComponent.lo MEDfieldnComponentByName.lo \
 	MEDfieldInfo.lo MEDfieldInfoByName.lo \
 	MEDfieldComputingStepInfo.lo MEDfieldComputingStepMeshInfo.lo \
 	MEDfieldComputingStepMeshWr.lo MEDfieldnProfile.lo \
@@ -450,7 +462,7 @@ am_libci_la_OBJECTS = MEDmeshEntityAttributeAdvancedWr.lo \
 	_MEDsubdomainCorrespondenceSizeInfo236.lo \
 	_MEDparameterInfoByName30.lo _MEDparameterInfoByName236.lo \
 	_MEDparameterValueRd30.lo _MEDparameterValueRd236.lo \
-	_MEDfileCommentRd30.lo _MEDfileCommentRd236.lo \
+	_MEDfileDescriptionRd30.lo _MEDfileDescriptionRd236.lo \
 	_MEDfileObjectsMount30.lo _MEDfileObjectsMount236.lo \
 	_MEDfileObjectsUnmount30.lo _MEDfileObjectsUnmount236.lo \
 	_MEDfield23ComputingStepMeshInfo30.lo \
@@ -522,8 +534,16 @@ am__depfiles_remade = ./$(DEPDIR)/MEDequivalenceComputingStepInfo.Plo \
 	./$(DEPDIR)/MEDfileClose.Plo ./$(DEPDIR)/MEDfileCommentRd.Plo \
 	./$(DEPDIR)/MEDfileCommentWr.Plo \
 	./$(DEPDIR)/MEDfileCompatibility.Plo \
+	./$(DEPDIR)/MEDfileDescriptionRd.Plo \
+	./$(DEPDIR)/MEDfileDescriptionWr.Plo \
 	./$(DEPDIR)/MEDfileExist.Plo ./$(DEPDIR)/MEDfileName.Plo \
 	./$(DEPDIR)/MEDfileNumVersionRd.Plo \
+	./$(DEPDIR)/MEDfileObjectDescriptionExist.Plo \
+	./$(DEPDIR)/MEDfileObjectDescriptionExistByPath.Plo \
+	./$(DEPDIR)/MEDfileObjectDescriptionRd.Plo \
+	./$(DEPDIR)/MEDfileObjectDescriptionRdByPath.Plo \
+	./$(DEPDIR)/MEDfileObjectDescriptionWr.Plo \
+	./$(DEPDIR)/MEDfileObjectDescriptionWrByPath.Plo \
 	./$(DEPDIR)/MEDfileObjectExist.Plo \
 	./$(DEPDIR)/MEDfileObjectsMount.Plo \
 	./$(DEPDIR)/MEDfileObjectsMountById.Plo \
@@ -706,8 +726,8 @@ am__depfiles_remade = ./$(DEPDIR)/MEDequivalenceComputingStepInfo.Plo \
 	./$(DEPDIR)/_MEDfieldnValue.Plo \
 	./$(DEPDIR)/_MEDfieldnValue236.Plo \
 	./$(DEPDIR)/_MEDfieldnValue30.Plo \
-	./$(DEPDIR)/_MEDfileCommentRd236.Plo \
-	./$(DEPDIR)/_MEDfileCommentRd30.Plo \
+	./$(DEPDIR)/_MEDfileDescriptionRd236.Plo \
+	./$(DEPDIR)/_MEDfileDescriptionRd30.Plo \
 	./$(DEPDIR)/_MEDfileObjectsMount236.Plo \
 	./$(DEPDIR)/_MEDfileObjectsMount30.Plo \
 	./$(DEPDIR)/_MEDfileObjectsUnmount236.Plo \
@@ -915,6 +935,7 @@ MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
 MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
+MED_41_LATEST_RELEASE = @MED_41_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
@@ -1065,10 +1086,16 @@ libci_la_SOURCES = MEDmeshEntityAttributeAdvancedWr.c \
 	MEDlibraryHdfStrVersion.c MEDlibraryClose.c MEDfileOpen.c \
 	MEDfileVersionOpen.c MEDfileExist.c MEDfileName.c \
 	MEDmemFileOpen.c MEDfileClose.c MEDfileCommentWr.c \
-	MEDfileCommentRd.c MEDfileCompatibility.c \
+	MEDfileCommentRd.c MEDfileDescriptionWr.c \
+	MEDfileDescriptionRd.c MEDfileCompatibility.c \
 	MEDfileNumVersionRd.c MEDfileStrVersionRd.c \
 	MEDfileObjectsMount.c MEDfileObjectsMountById.c \
-	MEDfileObjectsUnmount.c MEDfileObjectExist.c MEDnProfile.c \
+	MEDfileObjectsUnmount.c MEDfileObjectExist.c \
+	MEDfileObjectDescriptionExist.c MEDfileObjectDescriptionWr.c \
+	MEDfileObjectDescriptionRd.c \
+	MEDfileObjectDescriptionWrByPath.c \
+	MEDfileObjectDescriptionRdByPath.c \
+	MEDfileObjectDescriptionExistByPath.c MEDnProfile.c \
 	MEDprofileInfo.c MEDprofileWr.c MEDprofileSizeByName.c \
 	MEDprofileRd.c MEDfilterEntityCr.c MEDfilterBlockOfEntityCr.c \
 	_MEDfieldValueAdvancedWr30.c _MEDfieldValueAdvancedWr33.c \
@@ -1200,7 +1227,7 @@ libci_la_SOURCES = MEDmeshEntityAttributeAdvancedWr.c \
 	_MEDsubdomainCorrespondenceSizeInfo236.c \
 	_MEDparameterInfoByName30.c _MEDparameterInfoByName236.c \
 	_MEDparameterValueRd30.c _MEDparameterValueRd236.c \
-	_MEDfileCommentRd30.c _MEDfileCommentRd236.c \
+	_MEDfileDescriptionRd30.c _MEDfileDescriptionRd236.c \
 	_MEDfileObjectsMount30.c _MEDfileObjectsMount236.c \
 	_MEDfileObjectsUnmount30.c _MEDfileObjectsUnmount236.c \
 	_MEDfield23ComputingStepMeshInfo30.c \
@@ -1308,9 +1335,17 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileCommentRd.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileCommentWr.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileCompatibility.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileDescriptionRd.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileDescriptionWr.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileExist.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileName.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileNumVersionRd.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectDescriptionExist.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectDescriptionExistByPath.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectDescriptionRd.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectDescriptionRdByPath.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectDescriptionWr.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectDescriptionWrByPath.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectExist.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectsMount.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfileObjectsMountById.Plo@am__quote@ # am--include-marker
@@ -1507,8 +1542,8 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldnValue.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldnValue236.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldnValue30.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfileCommentRd236.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfileCommentRd30.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfileDescriptionRd236.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfileDescriptionRd30.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfileObjectsMount236.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfileObjectsMount30.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfileObjectsUnmount236.Plo@am__quote@ # am--include-marker
@@ -1773,9 +1808,17 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/MEDfileCommentRd.Plo
 	-rm -f ./$(DEPDIR)/MEDfileCommentWr.Plo
 	-rm -f ./$(DEPDIR)/MEDfileCompatibility.Plo
+	-rm -f ./$(DEPDIR)/MEDfileDescriptionRd.Plo
+	-rm -f ./$(DEPDIR)/MEDfileDescriptionWr.Plo
 	-rm -f ./$(DEPDIR)/MEDfileExist.Plo
 	-rm -f ./$(DEPDIR)/MEDfileName.Plo
 	-rm -f ./$(DEPDIR)/MEDfileNumVersionRd.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionExist.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionExistByPath.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionRd.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionRdByPath.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionWr.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionWrByPath.Plo
 	-rm -f ./$(DEPDIR)/MEDfileObjectExist.Plo
 	-rm -f ./$(DEPDIR)/MEDfileObjectsMount.Plo
 	-rm -f ./$(DEPDIR)/MEDfileObjectsMountById.Plo
@@ -1972,8 +2015,8 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/_MEDfieldnValue.Plo
 	-rm -f ./$(DEPDIR)/_MEDfieldnValue236.Plo
 	-rm -f ./$(DEPDIR)/_MEDfieldnValue30.Plo
-	-rm -f ./$(DEPDIR)/_MEDfileCommentRd236.Plo
-	-rm -f ./$(DEPDIR)/_MEDfileCommentRd30.Plo
+	-rm -f ./$(DEPDIR)/_MEDfileDescriptionRd236.Plo
+	-rm -f ./$(DEPDIR)/_MEDfileDescriptionRd30.Plo
 	-rm -f ./$(DEPDIR)/_MEDfileObjectsMount236.Plo
 	-rm -f ./$(DEPDIR)/_MEDfileObjectsMount30.Plo
 	-rm -f ./$(DEPDIR)/_MEDfileObjectsUnmount236.Plo
@@ -2124,9 +2167,17 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/MEDfileCommentRd.Plo
 	-rm -f ./$(DEPDIR)/MEDfileCommentWr.Plo
 	-rm -f ./$(DEPDIR)/MEDfileCompatibility.Plo
+	-rm -f ./$(DEPDIR)/MEDfileDescriptionRd.Plo
+	-rm -f ./$(DEPDIR)/MEDfileDescriptionWr.Plo
 	-rm -f ./$(DEPDIR)/MEDfileExist.Plo
 	-rm -f ./$(DEPDIR)/MEDfileName.Plo
 	-rm -f ./$(DEPDIR)/MEDfileNumVersionRd.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionExist.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionExistByPath.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionRd.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionRdByPath.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionWr.Plo
+	-rm -f ./$(DEPDIR)/MEDfileObjectDescriptionWrByPath.Plo
 	-rm -f ./$(DEPDIR)/MEDfileObjectExist.Plo
 	-rm -f ./$(DEPDIR)/MEDfileObjectsMount.Plo
 	-rm -f ./$(DEPDIR)/MEDfileObjectsMountById.Plo
@@ -2323,8 +2374,8 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/_MEDfieldnValue.Plo
 	-rm -f ./$(DEPDIR)/_MEDfieldnValue236.Plo
 	-rm -f ./$(DEPDIR)/_MEDfieldnValue30.Plo
-	-rm -f ./$(DEPDIR)/_MEDfileCommentRd236.Plo
-	-rm -f ./$(DEPDIR)/_MEDfileCommentRd30.Plo
+	-rm -f ./$(DEPDIR)/_MEDfileDescriptionRd236.Plo
+	-rm -f ./$(DEPDIR)/_MEDfileDescriptionRd30.Plo
 	-rm -f ./$(DEPDIR)/_MEDfileObjectsMount236.Plo
 	-rm -f ./$(DEPDIR)/_MEDfileObjectsMount30.Plo
 	-rm -f ./$(DEPDIR)/_MEDfileObjectsUnmount236.Plo

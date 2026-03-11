@@ -22,6 +22,6 @@
 
 extern "C" {
   extern MEDIMPORTCXX_EXPORT
-  int MEDimport(char * filein, char *  fileout);
+  int MEDimport(const char * filein, const char *  fileout);
 }
 #endif

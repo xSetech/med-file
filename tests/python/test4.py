@@ -30,11 +30,11 @@ from med.medmesh import *
 
 MODE_ACCES=MED_ACC_CREAT
 # /* la dimension du maillage */
-mdim = 2;
+mdim = 2
 # /* nom du maillage de longueur maxi MED_NAME_SIZE */
-maa  = "maa1";
+maa  = "maa1"
 # /* le nombre de noeuds */
-nnoe = 4;
+nnoe = 4
 # /* table des coordonnees (dimension * nombre de noeuds) */
 coo   = MEDFLOAT([0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
 coo_2 = MEDFLOAT([0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0])

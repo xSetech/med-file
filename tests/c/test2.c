@@ -82,7 +82,7 @@ int main (int argc, char **argv)
   }
 
 /*    Affiche de l'en-tete du fichier  */
-  ret = MEDfileCommentRd(fid, des);
+  ret = MEDfileDescriptionRd(fid, des);
   if (ret == 0)
     printf("En-tete du fichier test1.med : %s\n",des);
   else {

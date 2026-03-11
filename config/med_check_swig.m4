@@ -73,6 +73,7 @@ AS_IF([test ! x${with_swig} = xno ],
   # Propagate test into Makefiles
   AM_CONDITIONAL([WITH_SWIG],[test $WITH_SWIG = 1])
   AM_CONDITIONAL([MED_SWIG_GT_30008],[test $available_swig_vernum -gt "30008"])
+  AM_CONDITIONAL([MED_SWIG_GE_40300],[test $available_swig_vernum -ge "40300"])
 
 ])
 

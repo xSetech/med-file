@@ -537,6 +537,7 @@ MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
 MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
+MED_41_LATEST_RELEASE = @MED_41_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
@@ -1360,7 +1361,7 @@ uninstall-am:
 # Inference rules can have only one target before the colon (POSIX)
 .c_Rd.sh: testRd.sh
 	${LN_S} -f $(srcdir)/testRd.sh $@
-# les scripts .she sont les mêmes que les scripts .sh en lecture  mais provoquent la supression du fichier current.med
+# les scripts .she sont les mêmes que les scripts .sh en lecture mais provoquent la supression du fichier current.med
 .c_Rd.she: testRd.sh
 	${LN_S} -f $(srcdir)/testRd.sh $@
 .c_Wr.sh: testWr.sh

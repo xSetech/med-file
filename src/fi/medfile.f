@@ -239,6 +239,56 @@ c
       return
       end
 
+      subroutine mfiodx(fid, class, oname, dexist, cret)
+cDEC$ ATTRIBUTES DLLEXPORT :: mfiodx
+c
+      implicit none
+      save
+c
+      character *(*) oname
+      integer*8 fid
+      integer  class, dexist, cret
+      integer mfifodx
+c
+      cret = mfifodx(fid, class, oname, len(oname), dexist)
+c      
+      return
+      end
+
+      subroutine mfiodw(fid, class, oname, desc, cret)
+cDEC$ ATTRIBUTES DLLEXPORT :: mfiodw
+c
+      implicit none
+      save
+c
+      integer*8 fid
+      integer  class, cret
+      character*(*) oname
+      character*(*) desc
+      integer mfifodw
+c
+      cret = mfifodw(fid, class, oname, len(oname), desc, len(desc))
+c      
+      return
+      end
+
+      subroutine mfiodr(fid, class, oname, desc, cret)
+cDEC$ ATTRIBUTES DLLEXPORT :: mfiodr
+c
+      implicit none
+      save
+c
+      integer*8 fid
+      integer  class, cret
+      character*(*) oname
+      character*(*) desc
+      integer mfifodr
+c
+      cret = mfifodr(fid, class, oname, len(oname), desc)
+c      
+      return
+      end
+
 
       subroutine mfiexi(fname, access, fexist, accok, cret)
 cDEC$ ATTRIBUTES DLLEXPORT :: mfiexi

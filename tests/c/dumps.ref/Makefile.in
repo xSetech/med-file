@@ -250,6 +250,7 @@ MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
 MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
+MED_41_LATEST_RELEASE = @MED_41_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
@@ -418,7 +419,9 @@ CLEANFILES = \
 ./test2.dump\
 ./test4.dump\
 ./test6.dump\
-./test8.dump
+./test8.dump\
+./test34.dump\
+./test34b.dump
 
 EXTRA_DIST = ./test12.med ./test10_mem_int.med ./test10_mem_long.med \
 	./test10_int.med ./test10_long.med ./test10_f32_int.med \
@@ -430,8 +433,8 @@ EXTRA_DIST = ./test12.med ./test10_mem_int.med ./test10_mem_long.med \
 	./test19.med ./test1.med ./test20.med ./test21.med \
 	./test23.med ./test25.med ./test27.med ./test29.med \
 	./test31.med ./test2.med ./test4.med ./test6.med ./test8.med \
-	./test10-med.hdf ./test2-med.hdf ./test11b_.out ./test11_.out \
-	./test11_test10_f32_i32.med.out \
+	./test10-med.hdf ./test2-med.hdf ./test34.med ./test34b.med \
+	./test11b_.out ./test11_.out ./test11_test10_f32_i32.med.out \
 	./test11_test10_f32_i64.med.out ./test11_test10_f32.med.out \
 	./test11_test10_i32.med.out ./test11_test10_i64.med.out \
 	./test13_test12.med.out ./test13b_test12.med.out \
@@ -681,7 +684,9 @@ check-local:\
 ./test2.dump\
 ./test4.dump\
 ./test6.dump\
-./test8.dump
+./test8.dump\
+./test34.dump\
+./test34b.dump
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

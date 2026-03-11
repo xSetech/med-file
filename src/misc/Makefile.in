@@ -146,7 +146,8 @@ am_libmisc_la_OBJECTS = MEDsetFilter.lo MEDcstring.lo MED1cstring.lo \
 	_MEDgetInternalGeometryTypeName33.lo \
 	_MEDgetExternalGeometryTypeName.lo _MEDcheckVersion30.lo \
 	_MED23v30stringConvert.lo _MEDgetSupportMeshNbOfEntities.lo \
-	_MEDgetEntityListAttributeIName.lo _MEDaccess.lo
+	_MEDgetEntityListAttributeIName.lo _MEDaccess.lo \
+	_MEDgetObjectStringPath.lo
 libmisc_la_OBJECTS = $(am_libmisc_la_OBJECTS)
 AM_V_lt = $(am__v_lt_@AM_V@)
 am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
@@ -191,6 +192,7 @@ am__depfiles_remade = ./$(DEPDIR)/MED1cstring.Plo \
 	./$(DEPDIR)/_MEDgetInternalGeometryTypeName.Plo \
 	./$(DEPDIR)/_MEDgetInternalGeometryTypeName30.Plo \
 	./$(DEPDIR)/_MEDgetInternalGeometryTypeName33.Plo \
+	./$(DEPDIR)/_MEDgetObjectStringPath.Plo \
 	./$(DEPDIR)/_MEDgetSupportMeshNbOfEntities.Plo \
 	./$(DEPDIR)/_MEDmeshtypeCompatibility.Plo
 am__mv = mv -f
@@ -357,6 +359,7 @@ MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
 MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
+MED_41_LATEST_RELEASE = @MED_41_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
@@ -510,7 +513,8 @@ libmisc_la_SOURCES = MEDsetFilter.c MEDcstring.c MED1cstring.c \
 	_MEDgetInternalGeometryTypeName33.c \
 	_MEDgetExternalGeometryTypeName.c _MEDcheckVersion30.c \
 	_MED23v30stringConvert.c _MEDgetSupportMeshNbOfEntities.c \
-	_MEDgetEntityListAttributeIName.c _MEDaccess.c
+	_MEDgetEntityListAttributeIName.c _MEDaccess.c \
+	_MEDgetObjectStringPath.c
 EXTRA_DIST = CMakeLists.txt
 all: all-am
 
@@ -597,6 +601,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetInternalGeometryTypeName.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetInternalGeometryTypeName30.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetInternalGeometryTypeName33.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetObjectStringPath.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDgetSupportMeshNbOfEntities.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDmeshtypeCompatibility.Plo@am__quote@ # am--include-marker
 
@@ -811,6 +816,7 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/_MEDgetInternalGeometryTypeName.Plo
 	-rm -f ./$(DEPDIR)/_MEDgetInternalGeometryTypeName30.Plo
 	-rm -f ./$(DEPDIR)/_MEDgetInternalGeometryTypeName33.Plo
+	-rm -f ./$(DEPDIR)/_MEDgetObjectStringPath.Plo
 	-rm -f ./$(DEPDIR)/_MEDgetSupportMeshNbOfEntities.Plo
 	-rm -f ./$(DEPDIR)/_MEDmeshtypeCompatibility.Plo
 	-rm -f Makefile
@@ -890,6 +896,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/_MEDgetInternalGeometryTypeName.Plo
 	-rm -f ./$(DEPDIR)/_MEDgetInternalGeometryTypeName30.Plo
 	-rm -f ./$(DEPDIR)/_MEDgetInternalGeometryTypeName33.Plo
+	-rm -f ./$(DEPDIR)/_MEDgetObjectStringPath.Plo
 	-rm -f ./$(DEPDIR)/_MEDgetSupportMeshNbOfEntities.Plo
 	-rm -f ./$(DEPDIR)/_MEDmeshtypeCompatibility.Plo
 	-rm -f Makefile

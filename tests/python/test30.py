@@ -19,7 +19,7 @@
 
 
 # /******************************************************************************
-#  * - Nom du fichier : test30.c
+#  * - Nom du fichier : test30.py
 #  *
 #  * - Description : lecture des joints d'un maillage MED.
 #  *

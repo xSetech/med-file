@@ -27,7 +27,7 @@ MED_FILE_VERSION& MED_FILE_VERSION::Instance() {
   return obj;
 }
 
-MED_FILE_VERSION::~MED_FILE_VERSION() {};
+MED_FILE_VERSION::~MED_FILE_VERSION() {}
 
 extern "C" valueType  _MEDfileVersion(const med_idt oid) {
 

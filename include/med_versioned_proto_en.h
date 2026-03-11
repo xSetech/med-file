@@ -99,8 +99,8 @@ MEDC_EXPORT extern void  _MEDparameterInfoByName236(int dummy, ...);
 MEDC_EXPORT extern void  _MEDparameterValueRd30(int dummy, ...);
 MEDC_EXPORT extern void  _MEDparameterValueRd236(int dummy, ...);
 
-MEDC_EXPORT extern void  _MEDfileCommentRd30(int dummy, ...);
-MEDC_EXPORT extern void  _MEDfileCommentRd236(int dummy, ...);
+MEDC_EXPORT extern void  _MEDfileDescriptionRd30(int dummy, ...);
+MEDC_EXPORT extern void  _MEDfileDescriptionRd236(int dummy, ...);
 MEDC_EXPORT extern void  _MEDfileObjectsMount30(int dummy, ...);
 MEDC_EXPORT extern void  _MEDfileObjectsMount236(int dummy, ...);
 MEDC_EXPORT extern void  _MEDfileObjectsUnmount30(int dummy, ...);

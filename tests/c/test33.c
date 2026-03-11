@@ -63,7 +63,7 @@ int main (int argc, char **argv)
 
 
   if (argc != 2) {
-    MESSAGE("Il faut passer un fichier MED en param~tre");
+    MESSAGE("Il faut passer un fichier MED en paramètre");
     return -1;
   }
 

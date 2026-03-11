@@ -77,7 +77,7 @@ C     - Des coordonnees en mode MED_FULL_INTERLACE : (X1,Y1,X2,Y2,X3,Y3,...)
 C     dans un repere cartesien 
 C     - Des noms (optionnel dans un fichier MED) 
 C     - Des numeros (optionnel dans un fichier MED) 
-C     - Des numeros de familles des noeuds **	  
+C     - Des numeros de familles des noeuds **     
       call mmhnow(fid,maa,MED_NO_DT,MED_NO_IT,dt,MED_FULL_INTERLACE, 
      &            nnoe,coo,MED_TRUE,nomnoe,MED_TRUE,numnoe,
      &            MED_TRUE,nufano,cret)    
@@ -96,6 +96,6 @@ C     ** Fermeture du fichier **
       endif      
 C
       end 
-	
+        
 
 

@@ -111,7 +111,7 @@ program test30
    call efexit(cret)
    
  end program test30
-	
+        
 
  subroutine affCorr(fid,maa,jnt,entlcl,geolcl,entdst,geodst)
    

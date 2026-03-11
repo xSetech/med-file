@@ -1,0 +1,317 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.8.16"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MED fichier: parallel/fvm_to_med.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">MED fichier
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.8.16 -->
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',false,false,'search.php','Recherche');
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">parallel/fvm_to_med.c</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><span class="comment">/*============================================================================</span></div>
+<div class="line"><span class="comment"> * Write a nodal representation associated with a mesh and associated</span></div>
+<div class="line"><span class="comment"> * variables to MED files</span></div>
+<div class="line"><span class="comment"> *============================================================================*/</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*</span></div>
+<div class="line"><span class="comment">  This file is part of code_saturne, a general-purpose CFD tool.</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">  Copyright (C) 1998-2023 EDF S.A.</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">  This program is free software; you can redistribute it and/or modify it under</span></div>
+<div class="line"><span class="comment">  the terms of the GNU General Public License as published by the Free Software</span></div>
+<div class="line"><span class="comment">  Foundation; either version 2 of the License, or (at your option) any later</span></div>
+<div class="line"><span class="comment">  version.</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">  This program is distributed in the hope that it will be useful, but WITHOUT</span></div>
+<div class="line"><span class="comment">  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS</span></div>
+<div class="line"><span class="comment">  FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more</span></div>
+<div class="line"><span class="comment">  details.</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">  You should have received a copy of the GNU General Public License along with</span></div>
+<div class="line"><span class="comment">  this program; if not, write to the Free Software Foundation, Inc., 51 Franklin</span></div>
+<div class="line"><span class="comment">  Street, Fifth Floor, Boston, MA 02110-1301, USA.</span></div>
+<div class="line"><span class="comment">*/</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*----------------------------------------------------------------------------*/</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*----------------------------------------------------------------------------</span></div>
+<div class="line"><span class="comment"> * Standard C library headers</span></div>
+<div class="line"><span class="comment"> *----------------------------------------------------------------------------*/</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &lt;assert.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*----------------------------------------------------------------------------</span></div>
+<div class="line"><span class="comment"> * MED library headers</span></div>
+<div class="line"><span class="comment"> *----------------------------------------------------------------------------*/</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &lt;mpi.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a02465.html">med.h</a>&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*----------------------------------------------------------------------------*/</span></div>
+<div class="line"> </div>
+<div class="line">MPI_Comm <a name="a0"></a><a class="code" href="a01163_a02ef5bdcc1ff6ad4c46b80b59829c04a.html#a02ef5bdcc1ff6ad4c46b80b59829c04a">_comm</a> = MPI_COMM_NULL;</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*=============================================================================</span></div>
+<div class="line"><span class="comment"> * Private function definitions</span></div>
+<div class="line"><span class="comment"> *============================================================================*/</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*----------------------------------------------------------------------------</span></div>
+<div class="line"><span class="comment"> * Write strided elements connectivity to a MED file in parallel mode</span></div>
+<div class="line"><span class="comment"> *----------------------------------------------------------------------------*/</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span></div>
+<div class="line"><a name="a1"></a><a class="code" href="a01163_a47fad991f9f9c4a3a2d79e6034d0fb11.html#a47fad991f9f9c4a3a2d79e6034d0fb11">_export_connect_g</a>(<a class="code" href="a02465_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>      fid,</div>
+<div class="line">                  <span class="keyword">const</span> <span class="keywordtype">char</span>  *med_mesh_name)</div>
+<div class="line">{</div>
+<div class="line">  <a class="code" href="a02465_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geom_type = <a name="a2"></a><a class="code" href="a02465_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">int</span> stride = 4;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code" href="a02465_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>  retval = 0;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* Get MED element vertex order */</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* Count elements and prepare block distribution */</span></div>
+<div class="line"> </div>
+<div class="line">  uint64_t   n_g_elts = 114;</div>
+<div class="line">  uint64_t   start = 1;</div>
+<div class="line">  int32_t    n_block_elts = 0;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> rank;</div>
+<div class="line">  MPI_Comm_rank(<a class="code" href="a01163_a02ef5bdcc1ff6ad4c46b80b59829c04a.html#a02ef5bdcc1ff6ad4c46b80b59829c04a">_comm</a>, &amp;rank);</div>
+<div class="line">  <span class="keywordflow">if</span> (rank == 0) {</div>
+<div class="line">    start = 1;</div>
+<div class="line">    n_block_elts = 114;</div>
+<div class="line">  }</div>
+<div class="line">  <span class="keywordflow">else</span></div>
+<div class="line">    start = n_g_elts + 1;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code" href="a02465_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> count = (n_block_elts &gt; 0) ? 1 : 0;</div>
+<div class="line"> </div>
+<div class="line">  <a name="_a3"></a><a class="code" href="a03108.html">med_filter</a> filter = <a name="a4"></a><a class="code" href="a02465_a12fb4e45273e33fdbad01821ca0d3ea8.html#a12fb4e45273e33fdbad01821ca0d3ea8">MED_FILTER_INIT</a>;</div>
+<div class="line">  retval = <a name="a5"></a><a class="code" href="a02478_ga9ceeb4d2bf17d106d7dc41b921962ec6.html#ga9ceeb4d2bf17d106d7dc41b921962ec6">MEDfilterBlockOfEntityCr</a>(fid,</div>
+<div class="line">                                    n_g_elts, <span class="comment">/*EF: med_int*/</span></div>
+<div class="line">                                    1,</div>
+<div class="line">                                    stride,</div>
+<div class="line">                                    <a name="a6"></a><a class="code" href="a02465_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a>,</div>
+<div class="line">                                    <a name="a7"></a><a class="code" href="a02465_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,</div>
+<div class="line">                                    <a name="a8"></a><a class="code" href="a02465_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a>,</div>
+<div class="line">                                    <a name="a9"></a><a class="code" href="a02465_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a>,</div>
+<div class="line">                                    start,  </div>
+<div class="line">                                    n_block_elts,     <span class="comment">/* stride */</span></div>
+<div class="line">                                    count,</div>
+<div class="line">                                    n_block_elts,     <span class="comment">/* blocksize */</span></div>
+<div class="line">                                    0,                <span class="comment">/* lastblocksize */</span></div>
+<div class="line">                                    &amp;filter);</div>
+<div class="line"> </div>
+<div class="line">  printf(<span class="stringliteral">&quot;%d: MEDfilterBlockOfEntityCr/MEDmeshElementConnectivityAdvancedWr: %d %d %d %d 0\n&quot;</span>,</div>
+<div class="line">         rank, (<span class="keywordtype">int</span>)start, (<span class="keywordtype">int</span>)n_block_elts, (<span class="keywordtype">int</span>)count, (<span class="keywordtype">int</span>)n_block_elts);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> (retval &lt; 0)</div>
+<div class="line">    printf(<span class="stringliteral">&quot;MEDfilterBlockOfEntityCr() failed for connectivty.\n&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* Write connectivity */</span></div>
+<div class="line"> </div>
+<div class="line">  <a class="code" href="a02465_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *block_vertex_num = NULL;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> alloc_size = stride * n_block_elts * <span class="keyword">sizeof</span>(<a name="a10"></a><a class="code" href="a02465_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>);</div>
+<div class="line">  <span class="keywordflow">if</span> (alloc_size &gt; 0)</div>
+<div class="line">    block_vertex_num = (<a class="code" href="a02465_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *)malloc(alloc_size);</div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#if 1</span></div>
+<div class="line">  <span class="keywordflow">if</span> (block_vertex_num == NULL) {</div>
+<div class="line">    block_vertex_num = (<a class="code" href="a02465_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *)1;</div>
+<div class="line">  }</div>
+<div class="line"><span class="preprocessor">#endif</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n_block_elts*stride; i++)</div>
+<div class="line">    block_vertex_num[i] = i;</div>
+<div class="line"> </div>
+<div class="line">  retval = <a name="a11"></a><a class="code" href="a02483_gac5b9136db8c5f8a3c347eae677ad31d6.html#gac5b9136db8c5f8a3c347eae677ad31d6">MEDmeshElementConnectivityAdvancedWr</a>(fid,</div>
+<div class="line">                                                med_mesh_name,</div>
+<div class="line">                                                <a name="a12"></a><a class="code" href="a02465_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>,</div>
+<div class="line">                                                <a name="a13"></a><a class="code" href="a02465_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>,</div>
+<div class="line">                                                0.0,</div>
+<div class="line">                                                <a name="a14"></a><a class="code" href="a02465_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,</div>
+<div class="line">                                                geom_type,</div>
+<div class="line">                                                <a name="a15"></a><a class="code" href="a02465_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a>,</div>
+<div class="line">                                                &amp;filter,</div>
+<div class="line">                                                block_vertex_num);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> (retval &lt; 0)</div>
+<div class="line">    printf(<span class="stringliteral">&quot;MEDmeshElementConnectivityAdvancedWr failed\n&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  <a name="a16"></a><a class="code" href="a02478_ga5e48f17469f18350f3dd1d9bee49e1fb.html#ga5e48f17469f18350f3dd1d9bee49e1fb">MEDfilterClose</a>(&amp;filter);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> (rank == 0)</div>
+<div class="line">    free(block_vertex_num);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*============================================================================</span></div>
+<div class="line"><span class="comment"> * Main program</span></div>
+<div class="line"><span class="comment"> *============================================================================*/</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span></div>
+<div class="line"><a name="a17"></a><a class="code" href="a03487_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span>    argc,</div>
+<div class="line">     <span class="keywordtype">char</span>  *argv[])</div>
+<div class="line">{</div>
+<div class="line">  MPI_Init(&amp;argc, &amp;argv);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code" href="a01163_a02ef5bdcc1ff6ad4c46b80b59829c04a.html#a02ef5bdcc1ff6ad4c46b80b59829c04a">_comm</a> = MPI_COMM_WORLD;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> rank, comm_size;</div>
+<div class="line">  MPI_Comm_rank(<a class="code" href="a01163_a02ef5bdcc1ff6ad4c46b80b59829c04a.html#a02ef5bdcc1ff6ad4c46b80b59829c04a">_comm</a>, &amp;rank);</div>
+<div class="line">  MPI_Comm_size(<a class="code" href="a01163_a02ef5bdcc1ff6ad4c46b80b59829c04a.html#a02ef5bdcc1ff6ad4c46b80b59829c04a">_comm</a>, &amp;comm_size);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> (comm_size != 2) {</div>
+<div class="line">    printf(<span class="stringliteral">&quot;MPI comm size 2 required for this test.&quot;</span>);</div>
+<div class="line">    exit(1);</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* Open file */</span></div>
+<div class="line">  <a class="code" href="a02465_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid = <a name="a18"></a><a class="code" href="a02477_gad5a6655e312d3e5146f358c42c7c904f.html#gad5a6655e312d3e5146f358c42c7c904f">MEDparFileOpen</a>(<span class="stringliteral">&quot;joining.med&quot;</span>, <a name="a19"></a><a class="code" href="a02465_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a>,</div>
+<div class="line">                               <a class="code" href="a01163_a02ef5bdcc1ff6ad4c46b80b59829c04a.html#a02ef5bdcc1ff6ad4c46b80b59829c04a">_comm</a>, MPI_INFO_NULL);</div>
+<div class="line">  <span class="keywordflow">if</span> (fid &lt; 0)</div>
+<div class="line">    printf(<span class="stringliteral">&quot;MEDparfileOpen() failed to open file\n&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* Add med mesh */</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">char</span>  med_mesh_name[<a name="a20"></a><a class="code" href="a02465_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> + 1];</div>
+<div class="line"> </div>
+<div class="line">  strncpy(med_mesh_name, <span class="stringliteral">&quot;InteriorJoinedFaces_j01&quot;</span>, <a class="code" href="a02465_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i_char = strlen(med_mesh_name) + 1; i_char &lt; <a class="code" href="a02465_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>; i_char++)</div>
+<div class="line">    med_mesh_name[i_char] = <span class="charliteral">&#39; &#39;</span>;</div>
+<div class="line">  med_mesh_name[<a class="code" href="a02465_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">char</span> med_info[<a name="a21"></a><a class="code" href="a02465_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a> + 1] = <span class="stringliteral">&quot;Generated by code_saturne.&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">char</span>  dtunit[<a name="a22"></a><a class="code" href="a02465_a1d420c1b5fb1b2933059b81a1f2e1491.html#a1d420c1b5fb1b2933059b81a1f2e1491">MED_LNAME_SIZE</a> + 1] = <span class="stringliteral">&quot;s&quot;</span>;</div>
+<div class="line">  <span class="keywordtype">char</span>  axisname[<a name="a23"></a><a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*3 + 1];</div>
+<div class="line">  <span class="keywordtype">char</span>  axisunit[<a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*3 + 1];</div>
+<div class="line"> </div>
+<div class="line">  <a class="code" href="a02465_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> retval = 0;</div>
+<div class="line"> </div>
+<div class="line">  axisname[0] = <span class="charliteral">&#39;X&#39;</span>;</div>
+<div class="line">  axisname[<a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>] = <span class="charliteral">&#39;Y&#39;</span>;</div>
+<div class="line">  axisname[<a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*2] = <span class="charliteral">&#39;Z&#39;</span>;</div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; 3; j++)</div>
+<div class="line">    axisunit[<a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*j] = <span class="charliteral">&#39;m&#39;</span>;</div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; <a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>; i++) {</div>
+<div class="line">    dtunit[i] = <span class="charliteral">&#39; &#39;</span>;</div>
+<div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; 3; j++) {</div>
+<div class="line">      axisname[<a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*j + i] = <span class="charliteral">&#39; &#39;</span>;</div>
+<div class="line">      axisunit[<a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*j + i] = <span class="charliteral">&#39; &#39;</span>;</div>
+<div class="line">    }</div>
+<div class="line">  }</div>
+<div class="line">  dtunit[<a class="code" href="a02465_a1d420c1b5fb1b2933059b81a1f2e1491.html#a1d420c1b5fb1b2933059b81a1f2e1491">MED_LNAME_SIZE</a>] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line">  axisname[<a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>*3] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line">  axisunit[<a class="code" href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"> </div>
+<div class="line">  retval = <a name="a24"></a><a class="code" href="a02483_ga6007c3f1a62732e7a46c5eca232be78a.html#ga6007c3f1a62732e7a46c5eca232be78a">MEDmeshCr</a>(fid,</div>
+<div class="line">                     med_mesh_name,</div>
+<div class="line">                     3,</div>
+<div class="line">                     3,</div>
+<div class="line">                     <a name="a25"></a><a class="code" href="a02465_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1a3719e53a4838d222f0a58148292fda41">MED_UNSTRUCTURED_MESH</a>,</div>
+<div class="line">                     med_info,</div>
+<div class="line">                     dtunit,</div>
+<div class="line">                     <a name="a26"></a><a class="code" href="a02465_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798ae896b6adfbde9870b4e875e5167eddd0">MED_SORT_DTIT</a>,</div>
+<div class="line">                     <a name="a27"></a><a class="code" href="a02465_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204da682ef7f1042079519664eae87f90297e">MED_CARTESIAN</a>,</div>
+<div class="line">                     axisname,</div>
+<div class="line">                     axisunit);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">if</span> (retval &lt; 0)</div>
+<div class="line">    printf(<span class="stringliteral">&quot;MEDmeshCr() failed to create a new med_mesh.\n&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* Export connectivity */</span></div>
+<div class="line"> </div>
+<div class="line">  <a class="code" href="a01163_a47fad991f9f9c4a3a2d79e6034d0fb11.html#a47fad991f9f9c4a3a2d79e6034d0fb11">_export_connect_g</a>(fid,  med_mesh_name);</div>
+<div class="line"> </div>
+<div class="line">  printf(<span class="stringliteral">&quot;rank %d: start close\n&quot;</span>, rank);</div>
+<div class="line">  <span class="keywordflow">if</span> (<a name="a28"></a><a class="code" href="a02477_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a>(fid) != 0)</div>
+<div class="line">    printf(<span class="stringliteral">&quot;MEDfileClose() failed to close file\n&quot;</span>);</div>
+<div class="line">  printf(<span class="stringliteral">&quot;rank %d: end close\n&quot;</span>, rank);</div>
+<div class="line"> </div>
+<div class="line">  MPI_Finalize();</div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --> </div><!-- contents -->
+<div class="ttc" id="aa02465_a57867e4bed1d104c865cfc9d23c9204d_html_a57867e4bed1d104c865cfc9d23c9204da682ef7f1042079519664eae87f90297e"><div class="ttname"><a href="a02465_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204da682ef7f1042079519664eae87f90297e">MED_CARTESIAN</a></div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00262">med.h:262</a></div></div>
+<div class="ttc" id="aa02465_html"><div class="ttname"><a href="a02465.html">med.h</a></div></div>
+<div class="ttc" id="aa02465_a213ecd1a546eb96092b980a870bc386b_html_a213ecd1a546eb96092b980a870bc386b"><div class="ttname"><a href="a02465_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a></div><div class="ttdeci">#define MED_SNAME_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00083">med.h:83</a></div></div>
+<div class="ttc" id="aa01163_a02ef5bdcc1ff6ad4c46b80b59829c04a_html_a02ef5bdcc1ff6ad4c46b80b59829c04a"><div class="ttname"><a href="a01163_a02ef5bdcc1ff6ad4c46b80b59829c04a.html#a02ef5bdcc1ff6ad4c46b80b59829c04a">_comm</a></div><div class="ttdeci">MPI_Comm _comm</div><div class="ttdef"><b>Definition:</b> <a href="a01163_source.html#l00046">fvm_to_med.c:46</a></div></div>
+<div class="ttc" id="aa02465_a5b97067a30629cd60470d074691d6798_html_a5b97067a30629cd60470d074691d6798ae896b6adfbde9870b4e875e5167eddd0"><div class="ttname"><a href="a02465_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798ae896b6adfbde9870b4e875e5167eddd0">MED_SORT_DTIT</a></div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00313">med.h:313</a></div></div>
+<div class="ttc" id="aa02465_adcd0322de9fec3b5e199ffeda3f44c85_html_adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e"><div class="ttname"><a href="a02465_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a></div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00126">med.h:126</a></div></div>
+<div class="ttc" id="aa02465_a0d451e4036adbb12b14cb16d7db0c37d_html_a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1"><div class="ttname"><a href="a02465_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a></div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00099">med.h:99</a></div></div>
+<div class="ttc" id="aa02465_a12fb4e45273e33fdbad01821ca0d3ea8_html_a12fb4e45273e33fdbad01821ca0d3ea8"><div class="ttname"><a href="a02465_a12fb4e45273e33fdbad01821ca0d3ea8.html#a12fb4e45273e33fdbad01821ca0d3ea8">MED_FILTER_INIT</a></div><div class="ttdeci">#define MED_FILTER_INIT</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00393">med.h:393</a></div></div>
+<div class="ttc" id="aa03108_html"><div class="ttname"><a href="a03108.html">med_filter</a></div><div class="ttdoc">Filtre de sélection.</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00374">med.h:374</a></div></div>
+<div class="ttc" id="aa02465_abd29d7c6abaef5da2a5ed1b73464f0ba_html_abd29d7c6abaef5da2a5ed1b73464f0ba"><div class="ttname"><a href="a02465_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div><div class="ttdeci">herr_t med_err</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00336">med.h:336</a></div></div>
+<div class="ttc" id="aa02483_gac5b9136db8c5f8a3c347eae677ad31d6_html_gac5b9136db8c5f8a3c347eae677ad31d6"><div class="ttname"><a href="a02483_gac5b9136db8c5f8a3c347eae677ad31d6.html#gac5b9136db8c5f8a3c347eae677ad31d6">MEDmeshElementConnectivityAdvancedWr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDmeshElementConnectivityAdvancedWr(const med_idt fid, const char *const meshname, const med_int numdt, const med_int numit, const med_float dt, const med_entity_type entitype, const med_geometry_type geotype, const med_connectivity_mode cmode, const med_filter *const filter, const med_int *const connectivity)</div><div class="ttdoc">Cette routine permet d'écrire dans un maillage le tableau des connectivités pour un type géométrique ...</div><div class="ttdef"><b>Definition:</b> <a href="a01844_source.html#l00041">MEDmeshElementConnectivityAdvancedWr.c:41</a></div></div>
+<div class="ttc" id="aa02478_ga9ceeb4d2bf17d106d7dc41b921962ec6_html_ga9ceeb4d2bf17d106d7dc41b921962ec6"><div class="ttname"><a href="a02478_ga9ceeb4d2bf17d106d7dc41b921962ec6.html#ga9ceeb4d2bf17d106d7dc41b921962ec6">MEDfilterBlockOfEntityCr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfilterBlockOfEntityCr(const med_idt fid, const med_int nentity, const med_int nvaluesperentity, const med_int nconstituentpervalue, const med_int constituentselect, const med_switch_mode switchmode, const med_storage_mode storagemode, const char *const profilename, const med_size start, const med_size stride, const med_size count, const med_size blocksize, const med_size lastblocksize, med_filter *const filter)</div><div class="ttdoc">Crée un filtre en selectionnant par blocs les entités pour lesquelles on veut lire/écrire des valeurs...</div><div class="ttdef"><b>Definition:</b> <a href="a01751_source.html#l00052">MEDfilterBlockOfEntityCr.c:52</a></div></div>
+<div class="ttc" id="aa03487_a3c04138a5bfe5d72780bb7e82a18e627_html_a3c04138a5bfe5d72780bb7e82a18e627"><div class="ttname"><a href="a03487_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></div><div class="ttdeci">int main(int argc, char **argv)</div><div class="ttdef"><b>Definition:</b> <a href="a03487_source.html#l00050">3.0.8/test10.c:50</a></div></div>
+<div class="ttc" id="aa02465_a95919207fd7a18ba26e6e03f04811e3f_html_a95919207fd7a18ba26e6e03f04811e3f"><div class="ttname"><a href="a02465_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a></div><div class="ttdeci">#define MED_NO_IT</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00325">med.h:325</a></div></div>
+<div class="ttc" id="aa02465_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02465_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00346">med.h:346</a></div></div>
+<div class="ttc" id="aa02483_ga6007c3f1a62732e7a46c5eca232be78a_html_ga6007c3f1a62732e7a46c5eca232be78a"><div class="ttname"><a href="a02483_ga6007c3f1a62732e7a46c5eca232be78a.html#ga6007c3f1a62732e7a46c5eca232be78a">MEDmeshCr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDmeshCr(const med_idt fid, const char *const meshname, const med_int spacedim, const med_int meshdim, const med_mesh_type meshtype, const char *const description, const char *const dtunit, const med_sorting_type sortingtype, const med_axis_type axistype, const char *const axisname, const char *const axisunit)</div><div class="ttdoc">Cette routine permet de créer un maillage dans un fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a01838_source.html#l00045">MEDmeshCr.c:45</a></div></div>
+<div class="ttc" id="aa02465_afa4ec8284026c8c5545e5333475fb65a_html_afa4ec8284026c8c5545e5333475fb65a"><div class="ttname"><a href="a02465_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a></div><div class="ttdeci">hid_t med_idt</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00335">med.h:335</a></div></div>
+<div class="ttc" id="aa02477_gad5a6655e312d3e5146f358c42c7c904f_html_gad5a6655e312d3e5146f358c42c7c904f"><div class="ttname"><a href="a02477_gad5a6655e312d3e5146f358c42c7c904f.html#gad5a6655e312d3e5146f358c42c7c904f">MEDparFileOpen</a></div><div class="ttdeci">med_idt MEDparFileOpen(const char *const filename, const med_access_mode accessmode, const MPI_Comm comm, const MPI_Info info)</div><div class="ttdoc">Ouverture d'un fichier MED pour une utilisation parallèle.</div><div class="ttdef"><b>Definition:</b> <a href="a02063_source.html#l00049">MEDparFileOpen.c:49</a></div></div>
+<div class="ttc" id="aa01163_a47fad991f9f9c4a3a2d79e6034d0fb11_html_a47fad991f9f9c4a3a2d79e6034d0fb11"><div class="ttname"><a href="a01163_a47fad991f9f9c4a3a2d79e6034d0fb11.html#a47fad991f9f9c4a3a2d79e6034d0fb11">_export_connect_g</a></div><div class="ttdeci">static void _export_connect_g(med_idt fid, const char *med_mesh_name)</div><div class="ttdef"><b>Definition:</b> <a href="a01163_source.html#l00057">fvm_to_med.c:57</a></div></div>
+<div class="ttc" id="aa02465_afcd26ca66a179b9aa82f5c90602c4ed8_html_afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa"><div class="ttname"><a href="a02465_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4ae92e7de0898383577cbba640006baa">MED_NODAL</a></div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00259">med.h:259</a></div></div>
+<div class="ttc" id="aa02478_ga5e48f17469f18350f3dd1d9bee49e1fb_html_ga5e48f17469f18350f3dd1d9bee49e1fb"><div class="ttname"><a href="a02478_ga5e48f17469f18350f3dd1d9bee49e1fb.html#ga5e48f17469f18350f3dd1d9bee49e1fb">MEDfilterClose</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfilterClose(med_filter *const filter)</div><div class="ttdoc">Désalloue les ressources hdf détenues par un filtre.</div><div class="ttdef"><b>Definition:</b> <a href="a01754_source.html#l00035">MEDfilterClose.c:35</a></div></div>
+<div class="ttc" id="aa02465_a24ea9c52f5bde41d9a072925249ec06c_html_a24ea9c52f5bde41d9a072925249ec06c"><div class="ttname"><a href="a02465_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a></div><div class="ttdeci">#define MED_QUAD4</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00208">med.h:208</a></div></div>
+<div class="ttc" id="aa02465_ab69710ecf9f5257080a943579852d0f0_html_ab69710ecf9f5257080a943579852d0f0"><div class="ttname"><a href="a02465_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a></div><div class="ttdeci">#define MED_COMMENT_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00080">med.h:80</a></div></div>
+<div class="ttc" id="aa02465_aab0e957294723517d5c3641bb71b0470_html_aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67"><div class="ttname"><a href="a02465_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a></div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00146">med.h:146</a></div></div>
+<div class="ttc" id="aa02465_a3f7b3a3c5ddcaba3fa1741a367503c8d_html_a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c"><div class="ttname"><a href="a02465_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a></div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00113">med.h:113</a></div></div>
+<div class="ttc" id="aa02465_a0ae989cbbfeecbb5296b3ceba8dab886_html_a0ae989cbbfeecbb5296b3ceba8dab886"><div class="ttname"><a href="a02465_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a></div><div class="ttdeci">#define MED_NAME_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00082">med.h:82</a></div></div>
+<div class="ttc" id="aa02465_a821a4dd94c5c6b095318432bdec8d8a1_html_a821a4dd94c5c6b095318432bdec8d8a1a3719e53a4838d222f0a58148292fda41"><div class="ttname"><a href="a02465_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1a3719e53a4838d222f0a58148292fda41">MED_UNSTRUCTURED_MESH</a></div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00134">med.h:134</a></div></div>
+<div class="ttc" id="aa02465_aaa89a5e5e6d32de69614b70cf74e29cc_html_aaa89a5e5e6d32de69614b70cf74e29cc"><div class="ttname"><a href="a02465_aaa89a5e5e6d32de69614b70cf74e29cc.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a></div><div class="ttdeci">#define MED_NO_PROFILE</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00285">med.h:285</a></div></div>
+<div class="ttc" id="aa02465_a1043613afc3cd2e24785dfc7c0452ab8_html_a1043613afc3cd2e24785dfc7c0452ab8"><div class="ttname"><a href="a02465_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a></div><div class="ttdeci">int med_geometry_type</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00198">med.h:198</a></div></div>
+<div class="ttc" id="aa02465_a8f72b6ceb3b6f5a67f9efd46cb90707a_html_a8f72b6ceb3b6f5a67f9efd46cb90707a"><div class="ttname"><a href="a02465_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a></div><div class="ttdeci">#define MED_NO_DT</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00324">med.h:324</a></div></div>
+<div class="ttc" id="aa02465_a65a18ab6db672a2d21312d1813a3bb19_html_a65a18ab6db672a2d21312d1813a3bb19"><div class="ttname"><a href="a02465_a65a18ab6db672a2d21312d1813a3bb19.html#a65a18ab6db672a2d21312d1813a3bb19">MED_ALL_CONSTITUENT</a></div><div class="ttdeci">#define MED_ALL_CONSTITUENT</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00303">med.h:303</a></div></div>
+<div class="ttc" id="aa02465_a1d420c1b5fb1b2933059b81a1f2e1491_html_a1d420c1b5fb1b2933059b81a1f2e1491"><div class="ttname"><a href="a02465_a1d420c1b5fb1b2933059b81a1f2e1491.html#a1d420c1b5fb1b2933059b81a1f2e1491">MED_LNAME_SIZE</a></div><div class="ttdeci">#define MED_LNAME_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02465_source.html#l00084">med.h:84</a></div></div>
+<div class="ttc" id="aa02477_ga12a0e901c376be997a41a073ce426283_html_ga12a0e901c376be997a41a073ce426283"><div class="ttname"><a href="a02477_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfileClose(med_idt fid)</div><div class="ttdoc">Fermeture d'un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01682_source.html#l00030">MEDfileClose.c:30</a></div></div>
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le Jeudi 15 Mai 2025 17:08:58 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/>
+</a> 1.8.16
+</small></address>
+</body>
+</html>

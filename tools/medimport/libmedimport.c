@@ -91,14 +91,15 @@ extern "C" void _MEDmodeErreurVerrouiller(void);
 
 
 
-int MEDimport(char * filein, char *  fileout) {
+int MEDimport(const char * filein, const char *  fileout) {
 
   med_idt fid, gid;
   med_err ret;
   med_int majeur, mineur, release;
   med_bool hdfok=MED_FALSE;
   med_bool medok=MED_FALSE;
-  char *_fileout,*tmp=NULL;
+  const char *_fileout;
+  char *tmp=NULL;
   int   _fileoutsize;
   bool  hasfileout=false;
   char *commande;

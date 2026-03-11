@@ -93,7 +93,7 @@ program test15
   !     - Coordonnees
   !     - Noms (optionnel dans un fichier MED) 
   !     - Numeros (optionnel dans un fichier MED) 
-  !     - Numeros de familles	**
+  !     - Numeros de familles   **
   if (cret.eq.0) then
      call mmhnor(fid,maa,MED_NO_DT,MED_NO_IT,MED_FULL_INTERLACE,coo,inonoe,nomnoe,inunoe,numnoe,inufa,nufano,cret)    
   endif

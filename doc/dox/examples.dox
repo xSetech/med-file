@@ -21,6 +21,7 @@
 \example c/test13b.c
 \example c/test9.c
 \example c/test12.c
+\example c/test34b.c
 \example c/test26.c
 \example c/test23.c
 \example c/test7.c
@@ -31,6 +32,7 @@
 \example c/test8.c
 \example c/test19.c
 \example c/test10_mem.c
+\example c/test34.c
 \example c/test18.c
 \example c/test14.c
 \example c/test20.c
@@ -55,6 +57,7 @@
 \example f/test26.f
 \example f/test22.f
 \example f/test31.f
+\example f/test34.f
 \example f/test18.f
 \example f/test2.f
 \example f/test1.f
@@ -112,6 +115,7 @@
 \example usecases/f/UsesCase_MEDmesh_9.f
 \example usecases/f/UsesCase_MEDmesh_1.f
 \example usecases/f/UsesCase_MEDmesh_4.f
+\example parallel/fvm_to_med.c
 \example parallel/getBlocksOfEntitiesPartition.c
 \example parallel/generateDatas.c
 \example parallel/filterBlockOfentities.c

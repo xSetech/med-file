@@ -147,7 +147,7 @@ MED_VERSIONED_API::MED_VERSIONED_API() : map<keyType,
    table[ "_MEDdatasetNumLire232" ]    = _MEDdatasetNumLire232 ;
 }
 
-MED_VERSIONED_API::~MED_VERSIONED_API() {};
+MED_VERSIONED_API::~MED_VERSIONED_API() {}
 
 MedFuncType MED_VERSIONED_API::operator[]( const keyType & c ) const
 {

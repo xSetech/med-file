@@ -3,7 +3,7 @@
 ## Initialize Autoconf & defined package name...
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],[4.1.2],[eric.fayolle@edf.fr],[med])
+AC_INIT([MED Fichier],[4.2.0rc3],[eric.fayolle@edf.fr],[med])
 
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am 
@@ -14,19 +14,20 @@ AC_INIT([MED Fichier],[4.1.2],[eric.fayolle@edf.fr],[med])
 ##Mettre à jour l'algo. et la table de versionement des APIs internes (en C et en F)
 ##Mettre à jour les tests de compatibilité dans MEDfileCompatibility (chgt de majeur/mineur)
 MED_NUM_MAJEUR=4
-MED_NUM_MINEUR=1
-MED_NUM_RELEASE=2
+MED_NUM_MINEUR=2
+MED_NUM_RELEASE=0
 #Mettre à jour à chaque nouvelle release de version 4 pour prendre en compte les dernières évolutions des versions med-3 (après intégration des developpements de la version 3 dans la version 4)
 #Mettre à jour CMakeLists.txt.in également
 MED_3_LATEST_MINOR=3
 MED_40_LATEST_RELEASE=1
-
+MED_41_LATEST_RELEASE=2
 
 AC_SUBST(MED_NUM_MAJEUR)
 AC_SUBST(MED_NUM_MINEUR)
 AC_SUBST(MED_NUM_RELEASE)
 AC_SUBST(MED_3_LATEST_MINOR)
 AC_SUBST(MED_40_LATEST_RELEASE)
+AC_SUBST(MED_41_LATEST_RELEASE)
 
 # info libtool/versioning:
 # 3. If the library source code has changed at all since the last
@@ -38,16 +39,16 @@ AC_SUBST(MED_40_LATEST_RELEASE)
 # 6. If any interfaces have been removed or changed since the last
 #    public release, then set AGE to 0.
 #
-# ?? A la mise à jour du mineur de la bibliothèque med, on a x+1:0:z+1 pour la version libtool 
-# ?? ce qui permet aux programmes liés à l'ancienne bibliothèque de mineur-1
-# ?? d'utiliser la nouvelle bibliothèque pour lire/modifier les anciens fichiers
-# ?? et en créer de nouveaux en version mineur courante.
-# ?? Les anciennes bibliothèques refuseront de lire un fichier dont le mineur med est supérieur à celui 
-# ?? de la bibliothèque 
+# A la mise à jour du mineur de la bibliothèque med, on a x+1:0:z+1 pour la version libtool 
+# ce qui permet aux programmes liés à l'ancienne bibliothèque de mineur-1
+# d'utiliser la nouvelle bibliothèque pour lire/modifier les anciens fichiers
+# et en créer de nouveaux en version mineur courante.
+# Les anciennes bibliothèques refuseront de lire un fichier dont le mineur med est supérieur à celui 
+# de la bibliothèque 
 #
 #MAJ : Changer le versionement libtool et mettre à jour celui de cmake
 MED_LIBTOOL_MAJ=12
-MED_LIBTOOL_MIN=2
+MED_LIBTOOL_MIN=3
 MED_LIBTOOL_REL=1
 AC_SUBST(MED_LIBTOOL_MAJ)
 AC_SUBST(MED_LIBTOOL_MIN)
@@ -59,8 +60,8 @@ AC_SUBST(MED_LIBTOOL_REL)
 #The .so numbers defined for CMake are for Unixes
 MED_CMAKE_SO_MAJ=11
 MED_CMAKE_SO_MIN=1
-MED_CMAKE_SO_REL=2
-dnl MED_CMAKE_SO_VERSION="11.1.2"
+MED_CMAKE_SO_REL=3
+dnl MED_CMAKE_SO_VERSION="11.1.3"
 AC_SUBST(MED_CMAKE_SO_MAJ)
 AC_SUBST(MED_CMAKE_SO_MIN)
 AC_SUBST(MED_CMAKE_SO_REL)
@@ -370,6 +371,8 @@ AC_CONFIG_FILES([Makefile
            tests/python/atlocal
            tests/c/Makefile
 	   tests/c/dumps.ref/Makefile
+           tests/c/4.1.2/Makefile
+           tests/c/4.1.2/dumps.ref/Makefile
            tests/c/4.0.1/Makefile
            tests/c/4.0.1/dumps.ref/Makefile
            tests/c/3.2.1/Makefile

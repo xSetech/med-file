@@ -155,7 +155,7 @@
          inunoe = .TRUE.
       endif
       
-!   ** Lecture des numeros de familles des noeuds                  **	   
+!   ** Lecture des numeros de familles des noeuds                  **      
       if (cret.eq.0) then
          call mmhfnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,nufano,cret)
       endif

@@ -105,7 +105,7 @@ program test17
   ! ** Fermeture du fichier **
   call mficlo(fid,cret)
   print *,cret
-	
+        
   ! ** Affichage **
   if (cret.eq.0) then
       print *,"Connectivite des segments : ",se2
@@ -128,7 +128,7 @@ program test17
       endif
 
       if (inuele2 .eq. MED_TRUE) then
-	  print *,"Numeros des triangles :", numtr3
+          print *,"Numeros des triangles :", numtr3
       endif
 
       print *,"Numeros des familles des triangles :", nufatr3

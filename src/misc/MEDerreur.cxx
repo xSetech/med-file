@@ -58,7 +58,7 @@ public:
 }; /* end class OSS */
 
 
-MEDerreur::~MEDerreur() throw() {};
+MEDerreur::~MEDerreur() throw() {}
 
 MEDerreur::MEDerreur( const char *fichier,
 		      const unsigned int ligneNo,
