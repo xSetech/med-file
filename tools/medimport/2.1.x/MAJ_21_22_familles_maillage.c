@@ -1,36 +1,33 @@
-/*************************************************************************
-* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
-* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
-* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
-* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-*  
-* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-*
-* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
-*
-*************************************************************************/
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 #include <string.h>
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "med21.h"
 #include "med_hdfi21.h"
@@ -53,14 +50,19 @@ void MAJ_21_22_familles_maillage(med_idt mid)
   char *groupe_noeuds = "NOEUD";
   char *groupe_elements = "ELEME";
   char *nom_famille_zero = "FAMILLE_ZERO";
-  char famille0[MED_TAILLE_NOM+1];
+  char famille0[MED_TAILLE_NOM+1]="";
+  med_int zero=0;
   int *index_noeuds, *index_elements;
-  char stockage[MED_TAILLE_DESC];
+  char stockage[MED_TAILLE_DESC]="";
   med_float *valr;
 
   /* Combien de famille ? */
   fid = _MEDdatagroupOuvrir(mid,"FAS");
-  EXIT_IF(fid < 0,"Ouverture du groupe HDF 'FAS'",NULL);
+  if (fid < 0) {
+    MESSAGE("Le datagroup contenant les familles n'existe pas, medimport le crée");
+    fid = _MEDdatagroupCreer(mid,"FAS");
+    EXIT_IF(fid < 0,"Creation du groupe HDF des familles",NULL);
+  }
   n = 0;
   _MEDnObjets(fid,".",&n);
   EXIT_IF(n < 0,"Lecture du nombre de famille",NULL);
@@ -73,7 +75,7 @@ void MAJ_21_22_familles_maillage(med_idt mid)
   EXIT_IF(elements == NULL,NULL,NULL);
   index_elements = (int *) malloc(sizeof(int)*(n+1));
   EXIT_IF(index_elements == NULL,NULL,NULL);
-  
+
   /* On recupere les familles une par une et on les
      normalise */
   for (i=0;i<n;i++) {
@@ -82,21 +84,21 @@ void MAJ_21_22_familles_maillage(med_idt mid)
 
     /* On accede a la famille */
     gid = _MEDdatagroupOuvrir(fid,nom);
-    EXIT_IF(gid < 0,"Ouverture de l'acc�s � la famille",nom);
+    EXIT_IF(gid < 0,"Ouverture de l'accès à la famille",nom);
 
     /* On lit le numero de la famille */
     ret = _MEDattrEntierLire(gid,(char *)(MED_NOM_NUM),&numero);
-    EXIT_IF(ret < 0,"Lecture du num�ro de la famille",nom);
-      
+    EXIT_IF(ret < 0,"Lecture du numéro de la famille",nom);
+
     /* On ferme l'acces a la famille */
     ret = _MEDdatagroupFermer(gid);
-    EXIT_IF(ret < 0,"Fermeture de l'acc�s a la famille",nom);
+    EXIT_IF(ret < 0,"Fermeture de l'accès à la famille",nom);
 
-    if (numero == 0) 
+    if (numero == 0)
       strcpy(famille0,nom);
 
     if (numero < 0) {
-      if (nelements == 0) { 
+      if (nelements == 0) {
 	*(index_elements) = 0;
 	strcpy(elements,nom);
       }
@@ -119,8 +121,18 @@ void MAJ_21_22_familles_maillage(med_idt mid)
   }
 
   /* Normalisation de la famille 0 */
-  ret = H5Gmove(fid,famille0,nom_famille_zero);
-  EXIT_IF(ret < 0,"Normalisation de la famille ZERO",NULL);
+  if ( strlen(famille0) ) {
+    ret = H5Gmove(fid,famille0,nom_famille_zero);
+    EXIT_IF(ret < 0,"Normalisation de la famille ZERO",NULL);
+  } else {
+    MESSAGE("La famille zéro n'existe pas, medimport la crée.");
+    gid = _MEDdatagroupCreer(fid,nom_famille_zero);
+    EXIT_IF(gid < 0,"Creation de la famille zéro",NULL);
+    ret = _MEDattrEntierEcrire(gid,(char *)(MED_NOM_NUM),&zero);
+    EXIT_IF(ret < 0,"Ecriture du numéro de la famille zéro",nom_famille_zero);
+    ret = _MEDdatagroupFermer(gid);
+    EXIT_IF(ret < 0,"Fermeture de l'accès à la famille zéro",nom);
+  }
 
   /* On cree les groupes HDF pour les familles de noeuds et d'elements */
   gid = _MEDdatagroupCreer(fid,groupe_noeuds); 
@@ -128,9 +140,9 @@ void MAJ_21_22_familles_maillage(med_idt mid)
   ret = _MEDdatagroupFermer(gid); 
   EXIT_IF(ret < 0,"Fermeture du groupe HDF pour les familles de noeuds",NULL); 
   gid = _MEDdatagroupCreer(fid,groupe_elements); 
-  EXIT_IF(gid < 0,"Creation du groupe HDF pour les familles d'�l�ments",NULL); 
+  EXIT_IF(gid < 0,"Creation du groupe HDF pour les familles d'éléments",NULL); 
   ret = _MEDdatagroupFermer(gid); 
-  EXIT_IF(ret < 0,"Fermeture du groupe HDF pour les familles d'�l�ments",NULL); 
+  EXIT_IF(ret < 0,"Fermeture du groupe HDF pour les familles d'éléments",NULL); 
 
   /* On deplace les groupes HDF des familles en fonction de la nature de 
      chaque famille */

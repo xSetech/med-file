@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Ouvrir et fermer un fichier MED</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li class="current"><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+
+
+<h1><a class="anchor" id="fichier_utilisateur">Ouvrir et fermer un fichier MED </a></h1><p><a class="anchor" id="____Ouvrir et fermer un fichier MED____"></a> </p>
+<p><a class="anchor" id="2.2"></a><span style="font-style: normal">La d&eacute;finition du mode d'acc&egrave;s &agrave; un fichier se fait lors de l'ouverture de ce fichier avec la routine <a class="el" href="a00809.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a> / <a class="el" href="a00824.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>. Les diff&eacute;rents modes d'acc&egrave;s possibles sont : cr&eacute;ation (<a class="el" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a>) ouverture en lecture seule (</span><em><span style="font-style: normal">MED_ACC_RDONLY), ouverture en lecture/&eacute;criture (<a class="el" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85ab53f10a6b700d1087d7a50710fe29f00">MED_ACC_RDWR</a>), ouverture en lecture/&eacute;criture avec ajout (<a class="el" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85a09bafcc9e6dad89588c12c9d6a9efa12">MED_ACC_RDEXT</a>). Dans ce dernier mode, l'&eacute;criture n'est possible que pour ajouter dans le fichier de nouvelles donn&eacute;es (un erreur est g&eacute;n&eacute;r&eacute;e si la donn&eacute;e existe d&eacute;j&agrave;). </span></em><span style="font-style: normal">Cette routine renvoie un identificateur entier (ID) qui sera utilis&eacute; par les autres routines de l'API pour acc&eacute;der aux donn&eacute;es internes du fichier. </span>  </p>
+<p>La routine <a class="el" href="a00809.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a> / <a class="el" href="a00824.html#gabaf92f77da8cad332344587fca32c410">mficlo</a> permet de fermer un fichier. </p>
+<p><a class="anchor" id="2.8"></a>Il est possible d'&eacute;crire dans le fichier un en-t&ecirc;te qui comporte au plus <a class="el" href="a00174.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a> caract&egrave;res. Cet en-t&ecirc;te est purement descriptif et &agrave; usage optionnel. La routine <a class="el" href="a00809.html#ga08d625f5403fefb9deb7d47f9a915c41">MEDfileCommentWr</a> / <a class="el" href="a00824.html#gab78133f6c93fe7753df1825b03e71a0c">mficow</a> permet d'&eacute;crire un en-t&ecirc;te dans un fichier, la routine <a class="el" href="a00809.html#ga9c728192b1e39a31a7da0005fb4a8a41">MEDfileCommentRd</a> / <a class="el" href="a00824.html#gab26d974190257fbd793fe0ea03b7efe0">mficor</a> en permet la lecture. </p>
+<div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2011  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="comment"> *  (at your option) any later version.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="comment"> */</span>
+
+<span class="comment">/******************************************************************************</span>
+<span class="comment"> * - Nom du fichier : test1.c</span>
+<span class="comment"> *</span>
+<span class="comment"> * - Description : tests des routines d&apos;ouverture/fermeture de</span>
+<span class="comment"> *                 fichiers MED </span>
+<span class="comment"> *</span>
+<span class="comment"> *****************************************************************************/</span>
+
+<span class="preprocessor">#include &lt;med.h&gt;</span>
+<span class="preprocessor">#define MESGERR 1</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
+
+<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_RDWR</span>
+<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_RDEXT</span>
+<span class="preprocessor"></span><span class="preprocessor">#else</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_CREAT</span>
+<span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<span class="preprocessor"></span>
+<span class="keywordtype">int</span> <a class="code" href="a00592.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+
+
+{
+  <a class="code" href="a00173.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret = 0;
+  <a class="code" href="a00173.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
+  <span class="keywordtype">char</span> des[<a class="code" href="a00174.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a>+1]=<span class="stringliteral">&quot;Ceci est un courte description du mon fichier test1.med&quot;</span>;
+
+  <span class="comment">/* creation du fichier &quot;test1.med&quot; */</span>
+  fid = <a class="code" href="a00809.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;test1.med&quot;</span>,<a class="code" href="a00592.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>);
+  <span class="keywordflow">if</span> (fid &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur à la creation du fichier&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+
+  <span class="comment">/* ecriture d&apos;un en-tete dans le fichier */</span>
+  <span class="keywordflow">if</span> (<a class="code" href="a00809.html#ga08d625f5403fefb9deb7d47f9a915c41" title="Ecriture d&amp;#39;un descripteur dans un fichier MED.">MEDfileCommentWr</a>(fid,des) &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur à l&apos;ecriture de l&apos;en-tete du fichier&quot;</span>);
+    ret = -1;
+  }
+
+  <span class="comment">/* fermeture du fichier */</span>
+  <span class="keywordflow">if</span> ((ret = <a class="code" href="a00809.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid)) &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur à la fermeture du fichier&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+
+  <span class="comment">/* re-ouverture du fichier en lecture seule */</span>
+  fid = <a class="code" href="a00809.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;test1.med&quot;</span>,<a class="code" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>);
+  <span class="keywordflow">if</span> (fid &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur à l&apos;ouverture du fichier en mode MED_LECTURE&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+
+  <span class="comment">/* fermeture du fichier */</span>
+  <span class="keywordflow">if</span> (<a class="code" href="a00809.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid) &lt; 0)
+    ret = -1;
+
+  <span class="keywordflow">return</span> ret;
+}
+
+
+
+
+</pre></div> <p><a class="anchor" id="____Cr&eacute;er ouvrir et fermer un fichier MED____"></a> Diff&eacute;rentes routines permettent de v&eacute;rifier la compatibilit&eacute; d'un fichier. La routine <a class="el" href="a00809.html#gac3e0eb335c4d611cbbeaf7688050f054">MEDfileCompatibility</a> / <a class="el" href="a00824.html#gafe8966708bfc658ffa1b8b83550624c1">mficom</a> permet de v&eacute;rifier &agrave; la fois si le fichier est au format HDF5 et s'il correspond &agrave; un fichier MED compatible avec la biblioth&egrave;que. L'appel &agrave; cette routine doit se faire avant ouverture du fichier. Les routines <a class="el" href="a00809.html#gaec83c9561b5640ca32a12e58c5d2e10d">MEDfileNumVersionRd</a> / <a class="el" href="a00824.html#ga52a5889f86eb89357c467bcf14259cc9">mfinvr</a> et <a class="el" href="a00809.html#gab157547245a875e72a53847f64468855">MEDfileStrVersionRd</a> / <a class="el" href="a00824.html#ga27a2052435f1d113a3b6a12233796f58">mfisvr</a> vont lire avec quelle version de MED le fichier a &eacute;t&eacute; cr&eacute;&eacute;.  </p>
+<div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2011  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="comment"> *  (at your option) any later version.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="comment"> */</span>
+
+<span class="comment">/******************************************************************************</span>
+<span class="comment"> * - Nom du fichier : test18.c</span>
+<span class="comment"> *</span>
+<span class="comment"> * - Description : routines de test de la conformite d&apos;un fichier MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *****************************************************************************/</span>
+
+<span class="preprocessor">#include &lt;med.h&gt;</span>
+<span class="preprocessor">#define MESGERR 1</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &lt;med_utils.h&gt;</span>
+
+<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_RDWR</span>
+<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_RDEXT</span>
+<span class="preprocessor"></span><span class="preprocessor">#else</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_CREAT</span>
+<span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<span class="preprocessor"></span>
+<span class="keywordtype">int</span> <a class="code" href="a00592.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+
+{
+  <a class="code" href="a00173.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>   fid=0;
+  <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>   majeur=0, mineur=0, release=0;
+  <a class="code" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a>  hdfok=<a class="code" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>,medok=<a class="code" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>;
+
+  <span class="comment">/* Creation du fichier test18.med */</span>
+  <span class="keywordflow">if</span> ((fid = <a class="code" href="a00809.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;test18.med&quot;</span>,<a class="code" href="a00592.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>)) &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du fichier test18.med&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  fprintf(stdout,<span class="stringliteral">&quot;- Creation du fichier test18.med \n&quot;</span>);
+
+  <span class="keywordflow">if</span> (<a class="code" href="a00809.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid) &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  fprintf(stdout,<span class="stringliteral">&quot;- Fermeture du fichier \n&quot;</span>);
+
+  <span class="comment">/*</span>
+<span class="comment">   * Quelle version de la bibliotheque MED est utilisee ?</span>
+<span class="comment">   */</span>
+  <a class="code" href="a00808.html#gaf2b28f5d2a2d5e0dbc2b03df9adbe4f1" title="Renvoie les 3 numéros de version de la librairie MED.">MEDlibraryNumVersion</a>(&amp;majeur, &amp;mineur, &amp;release);
+  fprintf(stdout,<span class="stringliteral">&quot;- Version de MED utilisee pour lire le fichier : &quot;</span>IFORMAT<span class="stringliteral">&quot;.&quot;</span>IFORMAT<span class="stringliteral">&quot;.&quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,majeur,mineur,release); 
+  <span class="comment">/*</span>
+<span class="comment">   * Le fichier à lire est-il au bon format de fichier HDF ?</span>
+<span class="comment">   */</span>
+  <span class="keywordflow">if</span> (<a class="code" href="a00809.html#gac3e0eb335c4d611cbbeaf7688050f054" title="Vérification de la compatibilité d&amp;#39;un fichier avec HDF et MED.">MEDfileCompatibility</a>(<span class="stringliteral">&quot;test18.med&quot;</span>,&amp;hdfok,&amp;medok)&lt;0 ) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur à la vérification de la compatibilité du fichier avec les bibliothèques med et hdf.&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  <span class="keywordflow">if</span> ( hdfok )
+    fprintf(stdout,<span class="stringliteral">&quot;- Format HDF du fichier MED conforme au format HDF utilise par la bibliotheque \n&quot;</span>);
+  <span class="keywordflow">else</span>
+    fprintf(stdout,<span class="stringliteral">&quot;- Format HDF du fichier MED non conforme au format HDF utilise par la bibliotheque \n&quot;</span>);
+
+  <span class="comment">/*</span>
+<span class="comment">   * Le fichier a lire a-t-il été créé avec une version de la bibliothèque MED conforme avec celle utilise ?</span>
+<span class="comment">   * (Numéros majeur et mineur identiques).</span>
+<span class="comment">   */</span>
+  <span class="keywordflow">if</span> ( medok)
+    fprintf(stdout,<span class="stringliteral">&quot;- Version MED du fichier conforme a la bibliotheque MED utilisee \n&quot;</span>);
+  <span class="keywordflow">else</span>
+    fprintf(stdout,<span class="stringliteral">&quot;- Version MED du fichier non conforme a la bibliotheque MED utilisee \n&quot;</span>);
+
+  <span class="keywordflow">if</span> ((fid = <a class="code" href="a00809.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;test18.med&quot;</span>,<a class="code" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>)) &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&apos;ouverture du fichier test18.med&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  fprintf(stdout,<span class="stringliteral">&quot;- Ouverture du fichier en lecture \n&quot;</span>);
+
+  <span class="comment">/*</span>
+<span class="comment">   * Une fois le fichier ouvert on peut avoir acces au numero de version complet</span>
+<span class="comment">   */</span>
+  <span class="keywordflow">if</span> (<a class="code" href="a00809.html#gaec83c9561b5640ca32a12e58c5d2e10d" title="Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier...">MEDfileNumVersionRd</a>(fid, &amp;majeur, &amp;mineur, &amp;release) &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du numero de version de la bibliothèque &quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  fprintf(stdout,<span class="stringliteral">&quot;- Ce fichier a ete cree avec MED &quot;</span>IFORMAT<span class="stringliteral">&quot;.&quot;</span>IFORMAT<span class="stringliteral">&quot;.&quot;</span>IFORMAT<span class="stringliteral">&quot; \n&quot;</span>,majeur,mineur,release); 
+
+  <span class="keywordflow">if</span> (<a class="code" href="a00809.html#ga12a0e901c376be997a41a073ce426283" title="Fermeture d&amp;#39;un fichier MED.">MEDfileClose</a>(fid) &lt; 0) {
+    <a class="code" href="a00201.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  fprintf(stdout,<span class="stringliteral">&quot;- Fermeture du fichier \n&quot;</span>);
+
+  <span class="keywordflow">return</span> 0;
+}
+</pre></div> </div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:07 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -30,31 +30,38 @@
 #include <string.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 int main (int argc, char **argv)
 
+#define MAXDIM 3
 
 {
   med_err ret = 0;
   med_idt fid;
-  char maa[MED_TAILLE_NOM+1];  
-  med_int nmaa,i,mdim,npoly,j;
-  char desc[MED_TAILLE_DESC+1];  
-  med_int taille;
+  char maa[MED_NAME_SIZE+1];
+  med_int nmaa,i,mdim,nindex,npoly,j,nind,nnoe;
+  char desc[MED_COMMENT_SIZE+1];
   med_int *con, *index, *num, *fam;
   char *nom;
-  char tmp[MED_TAILLE_PNOM+1];
+  char tmp[MED_SNAME_SIZE+1];
   int ind1, ind2,k;
-  med_maillage type;
+  char dtunit[MED_SNAME_SIZE+1]="";
+  char nomcoo[MAXDIM*MED_SNAME_SIZE+1];
+  char unicoo[MAXDIM*MED_SNAME_SIZE+1];
+  med_mesh_type type;
+  med_sorting_type sort;
+  med_axis_type rep;
+  med_int nstep=0,spacedim=0;
+  med_bool inoele=MED_FALSE,inuele=MED_FALSE,chgt=MED_FALSE,trsf=MED_FALSE;
 
   /* Ouverture du fichier test23.med en lecture seule */
-  fid = MEDouvrir("test23.med",MED_LECTURE);
+  fid = MEDfileOpen("test23.med",MED_ACC_RDONLY);
   if (fid < 0) {
     MESSAGE("Erreur a l'ouverture du fichier test23.med");
     return -1;
@@ -62,7 +69,7 @@ int main (int argc, char **argv)
   printf("Ouverture du fichier test23.med \n");
 
   /* Lecture du nombre de maillages */
-  nmaa = MEDnMaa(fid);
+  nmaa = MEDnMesh(fid);
   if (nmaa < 0) {
     MESSAGE("Erreur a la lecture du nombre de maillage");
     return -1;
@@ -72,71 +79,84 @@ int main (int argc, char **argv)
   for (i=0;i<nmaa;i++) {
 
     /* Infos sur le maillage */
-    if (MEDmaaInfo(fid,i+1,maa,&mdim,&type,desc) < 0) {
+    if ( MEDmeshInfo( fid, i+1,  maa, &spacedim, &mdim, &type, desc, dtunit, &sort,
+		      &nstep,  &rep, nomcoo,unicoo) < 0 ) {
       MESSAGE("Erreur a la lecture des infos sur le maillage");
       return -1;
+    } else {
+      printf("maillage "IFORMAT" de nom [%s] et de dimension : "IFORMAT" , et de type %d\n",i+1,maa,mdim,type);
+      printf("\t -Dimension de l'espace : "IFORMAT"\n",spacedim);
+      printf("\t -Description du maillage : |%s|\n",desc);
+      printf("\t -Noms des axes : |%s|\n",nomcoo);
+      printf("\t -Unités des axes : |%s|\n",unicoo);
+      printf("\t -Type de repère : %d\n",rep);
+      printf("\t -Nombre d'étapes de calcul : "IFORMAT"\n",nstep);
+      printf("\t -Unité des dates : |%s|\n",dtunit);
     }
-    printf("maillage %d de nom [%s] et de dimension : "IFORMAT" \n",i+1,maa,mdim);
-    
+
     /* Combien de mailles polygones en mode nodal */
-    if ((npoly = MEDnEntMaa(fid,maa,MED_CONN,MED_MAILLE,MED_POLYGONE,MED_NOD)) < 0) {
+    if ((nind = MEDmeshnEntity(fid,maa,MED_NO_DT,MED_NO_IT,
+			       MED_CELL,MED_POLYGON,MED_INDEX_NODE,MED_NODAL,
+			       &chgt,&trsf)) < 0) {
       MESSAGE("Erreur a la lecture du nombre de mailles MED_POLYGONE");
       return -1;
     }
-    printf("Nombre de mailles polygones en mode nodal : "IFORMAT" \n",npoly); 
+    npoly = nind-1;
+    printf("Nombre de mailles polygones en mode nodal : "IFORMAT" \n",npoly);
 
-    /* Quelle taille pour le tableau des connectivites */
-    if (MEDpolygoneInfo(fid,maa,MED_MAILLE,MED_NOD,&taille) < 0) {
-      MESSAGE("Erreur a la lecture des infos sur les maillaes MED_POLYGONE");
+    /* Quelle taille pour le tableau des connectivites, nombre de noeuds
+       tous polygones confondus*/
+    if ((nnoe = MEDmeshnEntity(fid,maa,MED_NO_DT,MED_NO_IT,
+			       MED_CELL,MED_POLYGON,MED_CONNECTIVITY,MED_NODAL,
+			       &chgt,&trsf)) < 0) {
+      MESSAGE("Erreur a la lecture du nombre de mailles MED_POLYGONE");
       return -1;
     }
-    printf("Taille a allouer pour la connectivite des polygones : "IFORMAT" \n",taille); 
 
-    /* Allocation memoire : 
+    printf("Taille a allouer pour la connectivite des polygones : "IFORMAT" \n",nnoe);
+
+    /* Allocation memoire :
      *  - tableau d'index : npoly + 1
      *  - tableau des connectivites : taille
      *  - tableaux numeros et numeros de familles : npoly
-     *  - tableau des noms : MED_TAILLE_PNOM*npoly + 1 
+     *  - tableau des noms : MED_SNAME_SIZE*npoly + 1
 	 */
-    index = (med_int *) malloc(sizeof(med_int)*(npoly+1));
-    con = (med_int *) malloc(sizeof(med_int)*taille);
-    num = (med_int *) malloc(sizeof(med_int)*npoly);
-    fam = (med_int *) malloc(sizeof(med_int)*npoly);
-    nom = (char *) malloc(sizeof(char)*MED_TAILLE_PNOM*npoly+1);
+    index = (med_int *) malloc(sizeof(med_int)*nind);
+    con = (med_int *)   malloc(sizeof(med_int)*nnoe);
+    num = (med_int *)   malloc(sizeof(med_int)*npoly);
+    fam = (med_int *)   malloc(sizeof(med_int)*npoly);
+    nom = (char *)      malloc(sizeof(char)*MED_SNAME_SIZE*npoly+1);
 
     /* Lecture de la connectivite des mailles polygones */
-    if (MEDpolygoneConnLire(fid,maa,index,npoly+1,con,MED_MAILLE,MED_NOD) < 0) {
+    if (MEDmeshPolygonRd(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_NODAL,
+			 index,con) < 0) {
       MESSAGE("Erreur a la lecture de la connectivite des mailles MED_POLYGONE");
-      ret = -1;
+      return -1;
     }
     printf("Lecture de la connectivite des mailles MED_POLYGONE en mode nodal \n");
 
-    /* Lecture noms */
-    if (ret == 0) {
-      if (MEDnomLire(fid,maa,nom,npoly,MED_MAILLE,MED_POLYGONE) < 0) {
-	MESSAGE("Erreur a la lecture des noms des mailles MED_POLYGONE");
-	ret = -1;
-      }
-      printf("Lecture des noms des mailles MED_POLYGONE \n");
-    }
-    
-    /* Lecture des numeros */
-    if (ret == 0) {
-      if (MEDnumLire(fid,maa,num,npoly,MED_MAILLE,MED_POLYGONE) < 0) {
-	MESSAGE("Erreur a la lecture des numeros des mailles MED_POLYGONE");
-	ret = -1;
-      }
-      printf("Lecture des numeros des mailles MED_POLYGONE \n");
+    /* Lecture (optionnelle) des noms des polygones */
+    if (MEDmeshEntityNameRd(fid, maa, MED_NO_DT, MED_NO_IT,
+			      MED_CELL, MED_POLYGON,nom) < 0)
+      inoele = MED_FALSE;
+    else
+      inoele = MED_TRUE;
+
+    /* Lecture (optionnelle) des numeros des polygones  */
+    if ( MEDmeshEntityNumberRd(fid, maa, MED_NO_DT, MED_NO_IT,
+			       MED_CELL, MED_POLYGON, num) < 0)
+      inuele = MED_FALSE;
+    else
+      inuele = MED_TRUE;
+
+    /* Lecture des numeros des familles des segments */
+    if (MEDmeshEntityFamilyNumberRd(fid,maa, MED_NO_DT, MED_NO_IT,
+				    MED_CELL, MED_POLYGON,fam) < 0) {
+      MESSAGE("Erreur a la lecture des numéros de famille des segments");
+      /*TODO : Considérer famille 0 */
+      return -1;
     }
 
-    /* lecture des numeros de familles */
-    if (ret == 0) {
-      if ((ret = MEDfamLire(fid,maa,fam,npoly,MED_MAILLE,MED_POLYGONE)) < 0) {
-	MESSAGE("Erreur a la lecture des numeros de famille des mailles MED_POLYGONE");
-	ret = -1;
-      }
-      printf("Lecture des numeros de familles des mailles MED_POLYGONE \n");
-    }
 
     if (ret == 0) {
       printf("Affichage des resultats \n");
@@ -148,10 +168,10 @@ int main (int argc, char **argv)
 	for (k=ind1;k<ind2;k++)
 	  printf(IFORMAT" ",*(con+k));
 	printf(" ] \n");
-	strncpy(tmp,nom+j*MED_TAILLE_PNOM,MED_TAILLE_PNOM);
-	tmp[MED_TAILLE_PNOM] = '\0';
-	printf("---- Nom                ----- : %s \n",tmp);
-	printf("---- Numero             ----- : "IFORMAT" \n",*(num+j));
+	strncpy(tmp,nom+j*MED_SNAME_SIZE,MED_SNAME_SIZE);
+	tmp[MED_SNAME_SIZE] = '\0';
+	if (inoele) printf("---- Nom                ----- : %s \n",tmp);
+	if (inuele) printf("---- Numero             ----- : "IFORMAT" \n",*(num+j));
 	printf("---- Numero de famille  ----- : "IFORMAT" \n",*(fam+j));
       }
     }
@@ -165,11 +185,11 @@ int main (int argc, char **argv)
   }
 
   /* Fermeture du fichier */
-  if (MEDfermer(fid) < 0) {
+  if (MEDfileClose(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier");
     return -1;
   }
   printf("Fermeture du fichier \n");
- 
-  return ret; 
+
+  return ret;
 }

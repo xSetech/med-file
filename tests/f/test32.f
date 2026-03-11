@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -29,36 +29,28 @@ C
 C
 C
         integer cret,fid
-        character*32 maa
+        character*64 maa
 	character*200 des
-        integer nmaa, mdim ,  nnoe,type
-	
+        integer nmaa, mdim ,nnoe,type,sdim
+	character*16 nomcoo(2)   
+	character*16 unicoo(2)
+	character(16)  :: dtunit
+	integer nstep, stype, atype,chgt,tsf
         integer numglb(100),i
 
 
 C  ** Ouverture du fichier test31.med **
-	call efouvr(fid,'test31.med',MED_LECTURE, cret)
+	call mfiope(fid,'test31.med',MED_ACC_RDONLY, cret)
 	print '(I1)',cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ouverture du fichier test31.med'
 	   call efexit(-1)
 	endif      
 
-  
-C ** lecture du nombre de maillage                      **
-	
-	call efnmaa(fid,nmaa,cret)
-	print '(I1)',cret
-	if (cret .ne. 0 ) then
-	   print *,'Erreur lecture du nombre de maillage'
-	   call efexit(-1)
-	endif      
-	print '(A,I1)','Nombre de maillages = ',nmaa
-
 C ** lecture des infos pour le premier maillage
 
-
-	call efmaai(fid,1,maa,mdim,type,des,cret)
+	call mmhmii(fid,1,maa,sdim,mdim,type,des,dtunit,
+     &              stype,nstep,atype,nomcoo,unicoo,cret)
 	print '(I1)',cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur acces au premier maillage'
@@ -66,7 +58,8 @@ C ** lecture des infos pour le premier maillage
 	endif      
 
 	nnoe = 0
-	call efnema(fid,maa,MED_COOR,MED_NOEUD,0,0,nnoe,cret)   
+	call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,
+     &              MED_COORDINATE,MED_NO_CMODE,chgt,tsf,nnoe,cret)  
 	if (cret .ne. 0 ) then
 	   print *,'Erreur acces au nombre de noeud du premier maillage'
 	   call efexit(-1)
@@ -79,8 +72,8 @@ C ** lecture des infos pour le premier maillage
 
 
 C ** lecture de la numerotation globale
-
-	 call efgnml(fid,maa,numglb,min(nnoe,100),MED_NOEUD,0,cret)
+	 call  mmhgnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE, 
+     &                numglb,cret)
 
 	if (cret .ne. 0 ) then
 	   print *,'Erreur lecture numerotation globale '
@@ -88,7 +81,7 @@ C ** lecture de la numerotation globale
 	endif      
 
 
-C ** Ecriture à l'ecran des numeros globaux
+C ** Ecriture Ã  l'ecran des numeros globaux
 
 	 do i=1,min(nnoe,100)
 	    print '(A,I3,A,I4)',
@@ -97,7 +90,7 @@ C ** Ecriture à l'ecran des numeros globaux
 
 
 C ** Fermeture du fichier                                **
- 	call efferm (fid,cret)
+ 	call mficlo(fid,cret)
 	print '(I1)',cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

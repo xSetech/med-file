@@ -1,21 +1,27 @@
 include $(top_srcdir)/config/automake.common
 
+DEFAULT_INCLUDES = -I. -I$(srcdir)
+
 AUTOMAKE_OPTIONS = foreign
 
-SUBDIRS 	 = ci fi cfi misc hdfi .
+SUBDIRS 	 = 2.3.6 ci misc hdfi fi cfi .
 
 ##include_HEADERS	 = med.h
 
-lib_LTLIBRARIES   = libmed.la libmedC.la
-libmed_la_SOURCES = MEDaffiche.c
+#TODO : Déplacer MEDaffiche.c
+lib_LTLIBRARIES   = libmed.la libmedC.la 
+libmed_la_SOURCES =  MEDiterators.c
 nodist_EXTRA_libmed_la_SOURCES = dummy.cxx
-libmed_la_LDFLAGS = -no-undefined -version-info 2:6:1 @HDF5_LDFLAGS@ @HDF5_LIBS@
-libmed_la_LIBADD  = ci/libci.la fi/libfi.la cfi/libcfi.la misc/libmisc.la hdfi/libhdfi.la $(FLIBS)
 
-libmedC_la_SOURCES = MEDaffiche.c
+#TODO : Créer une release pour une nvlle bilbiothèque de l'ancienne API libmed23 compilée conditionellement
+libmed_la_LDFLAGS = -no-undefined -version-info 3:4:2 @HDF5_LDFLAGS@ @HDF5_LIBS@
+libmed_la_LIBADD  = 2.3.6/libmed23.la 2.3.6/libmedVV.la ci/libci.la fi/libfi.la cfi/libcfi.la misc/libmisc.la hdfi/libhdfi.la $(FLIBS)
+
+libmedC_la_SOURCES = MEDiterators.c
 nodist_EXTRA_libmedC_la_SOURCES = dummy.cxx
-libmedC_la_LDFLAGS = -no-undefined -version-info 2:6:1 @HDF5_LDFLAGS@ @HDF5_LIBS@
-libmedC_la_LIBADD  = ci/libci.la misc/libmisc.la hdfi/libhdfi.la
+#TODO : Changer la release
+libmedC_la_LDFLAGS = -no-undefined -version-info 3:4:2 @HDF5_LDFLAGS@ @HDF5_LIBS@
+libmedC_la_LIBADD  = 2.3.6/libmedC23.la 2.3.6/libmedVV.la ci/libci.la misc/libmisc.la hdfi/libhdfi.la
 
 settingsdir = $(libdir)
 settings_DATA = libmed2.settings

@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -30,12 +30,12 @@ C
 C      
       integer cret, fid
 C     ** la dimension du maillage **
-      integer mdim
+      integer mdim,sdim
 C     ** nom du maillage de longueur maxi MED_TAILLE_NOM ** 
-      character*32 maa
+      character*64 maa
 C     ** le nombre de noeuds **
       integer   nnoe
-      parameter (mdim=2,maa="maa1",nnoe=4)
+      parameter (mdim=2,maa="maa1",nnoe=4,sdim=2)
 C     ** table des coordonnees  
       real*8 coo(mdim*nnoe)
 C     ** tables des noms et des unites des coordonnees 
@@ -45,6 +45,8 @@ C     autant d'elements que de noeuds - les noms ont pout longueur
 C     MED_TAILLE_PNOM : 8  **
       character*16 nomnoe(nnoe)
       integer numnoe(nnoe), nufano(nnoe)
+      real*8 dt
+      parameter(dt=0.0)
 
       data   coo /0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0/
       data   nomcoo /"x","y"/, unicoo /"cm","cm"/
@@ -52,16 +54,17 @@ C     MED_TAILLE_PNOM : 8  **
       data   numnoe /1,2,3,4/,nufano /0,1,2,2/
       
 C  ** Creation du fichier test14.med  **
-      call efouvr(fid,'test14.med',MED_LECTURE_ECRITURE, cret)
+      call mfiope(fid,'test14.med',MED_ACC_RDWR, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation du fichier'
          call efexit(-1)
       endif      
 
-C  ** Creation du maillage  **
-      call efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
-     &     'un maillage pour tes14',cret)
+C     ** Creation du maillage  **
+      call mmhcre(fid,maa,mdim,sdim,MED_UNSTRUCTURED_MESH,
+     &     'un maillage pour test14',"",MED_SORT_DTIT,
+     &     MED_CARTESIAN,nomcoo,unicoo,cret) 
       print *,cret  
       if (cret .ne. 0 ) then
          print *,'Erreur creation du maillage'
@@ -73,10 +76,10 @@ C     - Des coordonnees en mode MED_FULL_INTERLACE : (X1,Y1,X2,Y2,X3,Y3,...)
 C     dans un repere cartesien 
 C     - Des noms (optionnel dans un fichier MED) 
 C     - Des numeros (optionnel dans un fichier MED) 
-C     - Des numeros de familles des noeuds **	      
-      call efnoee(fid,maa,mdim,coo,MED_FULL_INTERLACE,MED_CART,
-     &     nomcoo,unicoo,nomnoe,MED_VRAI,numnoe,MED_VRAI,
-     &     nufano,nnoe,cret)
+C     - Des numeros de familles des noeuds **	  
+      call mmhnow(fid,maa,MED_NO_DT,MED_NO_IT,dt,MED_FULL_INTERLACE, 
+     &            nnoe,coo,MED_TRUE,nomnoe,MED_TRUE,numnoe,
+     &            MED_TRUE,nufano,cret)    
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur ecriture des noeuds'
@@ -84,7 +87,7 @@ C     - Des numeros de familles des noeuds **
       endif      
       
 C     ** Fermeture du fichier **
-      call efferm (fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'

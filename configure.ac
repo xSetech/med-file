@@ -1,31 +1,31 @@
 # Process this file with autoconf to produce a configure script.
 
 ## Initialize Autoconf & defined package name...
-##Lors de la sortie d'une nouvelle release mettre � jour les champs suivants
+##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],2.3.6,[eric.fayolle@edf.fr],med)
+AC_INIT([MED Fichier],3.0.3,[eric.fayolle@edf.fr],med)
 
-##Lors de la sortie d'une nouvelle release mettre � jour les champs suivants
-##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am
-##Modifiez si necessaire les num�ros de versions dans la documentation
-##Ne pas oubliez d'utiliser la derni�re version des autotools
-##Mettre � jour le ChangeLog et le README
-##Mettre � jour la table de versionement des APIs internes (en C et en F)
-MED_NUM_MAJEUR=2
-MED_NUM_MINEUR=3
-MED_NUM_RELEASE=6
+##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
+##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am
+##Modifiez si necessaire les numéros de versions dans la documentation
+##Ne pas oubliez d'utiliser la dernière version des autotools
+##Mettre à jour le ChangeLog et le README
+##Mettre à jour la table de versionement des APIs internes (en C et en F)
+MED_NUM_MAJEUR=3
+MED_NUM_MINEUR=0
+MED_NUM_RELEASE=3
 AC_SUBST(MED_NUM_MAJEUR)
 AC_SUBST(MED_NUM_MINEUR)
 AC_SUBST(MED_NUM_RELEASE)
 
-HDF_VERSION_REF=5-1.6.5
+HDF_VERSION_REF=5-1.8.4
 AC_SUBST(HDF_VERSION_REF)
 
 ## Require Automake 1.7.9 or better.
 ## AM_INIT_AUTOMAKE(1.7.9) 
 
 ## Guess we have a correct src directory by verifying we get the following file
-AC_CONFIG_SRCDIR(src/ci/MEDmaaCr.c)
+AC_CONFIG_SRCDIR(src/ci/MEDmeshCr.c)
 
 
 ## Use the config directory for libtool stuff ...
@@ -38,6 +38,13 @@ AM_INIT_AUTOMAKE([dist-bzip2 tar-ustar])
 
 ##
 AC_CONFIG_HEADER(include/med_config.h)
+## TODO : CONDITIONAL
+##AC_CONFIG_HEADER(include/2.3.6/med_config.h)
+
+dnl Ne pas activer ici (cross compiling)
+dnl AC_CHECK_SIZEOF_FORTRAN(integer)
+dnl AC_CHECK_SIZEOF_FORTRAN(integer*4)
+dnl AC_CHECK_SIZEOF_FORTRAN(integer*8)
 
 ## Choose med_int type between {int,long}
 MED_CHECK_TYPEOF_MEDINT
@@ -45,6 +52,12 @@ MED_CHECK_TYPEOF_MEDINT
 ## Check if user want to disable explicit error messages
 MED_CHECK_MESGERR
 
+## Configure le choix du compilateur Fortran 90 et active les tests correspondants
+MED_CHECK_F90
+AM_CONDITIONAL([WITHF90],[ test -n "$FC" ])
+AC_SUBST(FC)
+AC_ARG_VAR([FTLDFLAGS],[Fortran flags for linking fortran tests]) 
+AC_ARG_VAR([FTLIBS],[Fortran flags for linking fortran tests]) 
 
 # Checks for programs.
 AC_LIBTOOL_WIN32_DLL
@@ -52,6 +65,7 @@ AC_LIBTOOL_WIN32_DLL
 LT_INIT
 AC_PROG_CPP
 AC_PROG_CC
+AC_PROG_CC_C99
 AC_PROG_F77
 AC_F77_LIBRARY_LDFLAGS
 AC_F77_WRAPPERS
@@ -64,11 +78,6 @@ if test "X$CXXOK" = "Xno"; then
   AC_MSG_ERROR([Can't find a valid CXX compiler, please verify your env. var. PATH])
 fi
 
-MED_CHECK_F90
-AM_CONDITIONAL([WITHF90],[ test -n "$FC" ])
-AC_SUBST(FC)
-AC_ARG_VAR([FTLDFLAGS],[Fortran flags for linking fortran tests]) 
-AC_ARG_VAR([FTLIBS],[Fortran flags for linking fortran tests]) 
 
 ## LOOKING FOR diff program
 AC_CHECK_PROG([DIFF],[diff],[yes],[no],[],[])
@@ -90,6 +99,9 @@ if test "X$AWK" = "X"; then
   AC_MSG_ERROR([Can't find awk command, please verify your env. var. PATH])
 fi
 
+## Check for ln -s
+AC_PROG_LN_S
+
 ## Check for cp  
 AC_PATH_PROG([CP],[cp],[],[$PATH])
 
@@ -108,12 +120,13 @@ fi
 AC_SUBST(WISH)
 
 
-
 # Checks for header files.
 AC_HEADER_STDC
 AC_HEADER_TIME
-AC_CHECK_HEADERS([malloc.h sys/time.h sys/timeb.h unistd.h])
+AC_CHECK_HEADERS([malloc.h sys/time.h sys/timeb.h])
 AC_HEADER_STDBOOL
+AC_CHECK_HEADERS([sys/types.h pwd.h unistd.h])
+AC_CHECK_FUNCS([getpwuid geteuid cuserid])
 
 # Checks for typedefs, structures, and compiler characteristics.
 AC_C_CONST
@@ -126,11 +139,66 @@ AC_CHECK_FUNCS([ftime gettimeofday])
 ## Check For HDF5
 MED_CHECK_HDF5
 
+## Configure Doxygen
+## TODO : Créer une macro spécifique.
+AC_SUBST_FILE(DOXYMEDFILE)
+DOXYMEDFILE=$srcdir/doc/dox/MEDfile.als
+
+AC_SUBST_FILE(DOXYMEDMESH)
+DOXYMEDMESH=$srcdir/doc/dox/MEDmesh.als
+
+AC_SUBST_FILE(DOXYMEDSUPPORTMESH)
+DOXYMEDSUPPORTMESH=$srcdir/doc/dox/MEDsupportMesh.als
+
+AC_SUBST_FILE(DOXYMEDFILTER)
+DOXYMEDFILTER=$srcdir/doc/dox/MEDfilter.als
+
+AC_SUBST_FILE(DOXYMEDLIBRARY)
+DOXYMEDLIBRARY=$srcdir/doc/dox/MEDlibrary.als
+
+AC_SUBST_FILE(DOXYMEDFIELD)
+DOXYMEDFIELD=$srcdir/doc/dox/MEDfield.als
+
+AC_SUBST_FILE(DOXYMEDFAMILY)
+DOXYMEDFAMILY=$srcdir/doc/dox/MEDfamily.als
+
+AC_SUBST_FILE(DOXYMEDEQUIVALENCE)
+DOXYMEDEQUIVALENCE=$srcdir/doc/dox/MEDequivalence.als
+
+AC_SUBST_FILE(DOXYMEDLINK)
+DOXYMEDLINK=$srcdir/doc/dox/MEDlink.als
+
+AC_SUBST_FILE(DOXYMEDJOINT)
+DOXYMEDJOINT=$srcdir/doc/dox/MEDjoint.als
+
+AC_SUBST_FILE(DOXYMEDLOCALIZATION)
+DOXYMEDLOCALIZATION=$srcdir/doc/dox/MEDlocalization.als
+
+AC_SUBST_FILE(DOXYMEDINTERP)
+DOXYMEDINTERP=$srcdir/doc/dox/MEDinterp.als
+
+AC_SUBST_FILE(DOXYMEDSTRUCTELEMENT)
+DOXYMEDSTRUCTELEMENT=$srcdir/doc/dox/MEDstructElement.als
+
+AC_SUBST_FILE(DOXYMEDPARAMETER)
+DOXYMEDPARAMETER=$srcdir/doc/dox/MEDparameter.als
+
+AC_SUBST_FILE(DOXYMEDPROFILE)
+DOXYMEDPROFILE=$srcdir/doc/dox/MEDprofile.als
+
+AC_SUBST_FILE(DOXYALIASES)
+DOXYALIASES=./doc/dox/aliases.als
+
+## Process a configuration summary
 LT_OUTPUT
 
 MED_SUMMARY
 
 AC_CONFIG_FILES([Makefile
+	   include/2.3.6/Makefile
+	   include/2.3.6/med.h
+	   include/2.3.6/med23v30.h
+	   include/2.3.6/med_utils.h
 	   include/Makefile
 	   include/med.h
 	   include/med_utils.h
@@ -141,6 +209,12 @@ AC_CONFIG_FILES([Makefile
 	   src/cfi/Makefile
 	   src/misc/Makefile
 	   src/hdfi/Makefile 
+           src/2.3.6/Makefile
+	   src/2.3.6/ci/Makefile
+           src/2.3.6/fi/Makefile
+	   src/2.3.6/cfi/Makefile
+	   src/2.3.6/misc/Makefile
+	   src/2.3.6/hdfi/Makefile 
 	   tests/Makefile
            tests/c/Makefile
 	   tests/c/dumps.ref/Makefile
@@ -148,12 +222,44 @@ AC_CONFIG_FILES([Makefile
 	   tests/c/2.3.1/dumps.ref/Makefile
            tests/c/2.3.2/Makefile
 	   tests/c/2.3.2/dumps.ref/Makefile
+           tests/c/2.3.6/Makefile
+           tests/c/2.3.6/dumps.ref/Makefile
+           tests/c/2.3.1v3.0/Makefile
+           tests/c/2.3.1v3.0/dumps.ref/Makefile
+           tests/c/2.3.2v3.0/Makefile
+           tests/c/2.3.2v3.0/dumps.ref/Makefile
+           tests/c/2.3v3.0/Makefile
+           tests/c/2.3v3.0/dumps.ref/Makefile
 	   tests/f/Makefile
 	   tests/f/dumps.ref/Makefile
            tests/f/2.3.1/Makefile
            tests/f/2.3.1/dumps.ref/Makefile
            tests/f/2.3.2/Makefile
            tests/f/2.3.2/dumps.ref/Makefile
+           tests/f/2.3.6/Makefile
+           tests/f/2.3.6/dumps.ref/Makefile
+           tests/f/2.3v3.0/Makefile
+           tests/f/2.3v3.0/dumps.ref/Makefile
+           tests/f/2.3.1v3.0/Makefile
+           tests/f/2.3.1v3.0/dumps.ref/Makefile
+           tests/f/2.3.2v3.0/Makefile
+           tests/f/2.3.2v3.0/dumps.ref/Makefile
+	   tests/parallel/Makefile
+	   tests/parallel/dumps.ref/Makefile
+	   tests/usecases/Makefile
+	   tests/usecases/c/Makefile
+	   tests/usecases/c/dumps.ref/Makefile
+	   tests/usecases/f/Makefile
+           tests/usecases/f/dumps.ref/Makefile
+	   tests/unittests/Makefile
+	   tests/unittests/c/Makefile
+	   tests/unittests/c/dumps.ref/Makefile
+	   tests/unittests/c/MEDinterp/Makefile
+	   tests/unittests/c/MEDinterp/dumps.ref/Makefile
+	   tests/unittests/c/MEDmesh/Makefile
+	   tests/unittests/c/MEDmesh/dumps.ref/Makefile
+	   tests/unittests/f/Makefile
+	   tests/unittests/f/dumps.ref/Makefile
            tools/Makefile
 	   tools/mdump/Makefile
            tools/mdump/xmdump
@@ -162,17 +268,21 @@ AC_CONFIG_FILES([Makefile
            tools/medimport/include/Makefile
            tools/medimport/2.3.1/Makefile
            tools/medimport/2.1.x/Makefile
+           tools/medimport/2.3.6/Makefile
            doc/Makefile
+           doc/dox/Makefile
+           doc/dox/aliases.als
+           doc/dox/Doxyfile.cfg
 	   doc/gif/Makefile
 	   doc/html/Makefile
 	   doc/html/root.html
-	   doc/html/installation.html
+	   doc/html.dox/Makefile
 	   doc/jpg/Makefile
-	   doc/png/Makefile
-	   doc/tests/Makefile])
+	   doc/png/Makefile])
 
 
 AC_OUTPUT
 
 cat src/libmed2.settings
+
 

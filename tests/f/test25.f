@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -26,9 +26,9 @@ C
 	implicit none
 	include 'med.hf'
 C	
-	integer cret, fid,mdim
-	parameter  (mdim = 3)
-	character*32 maa 	
+	integer cret, fid,mdim, sdim
+	parameter  (mdim = 3, sdim = 3)
+	character*64 maa 	
         integer n
 	parameter (n=2)
 C       Connectivite nodale
@@ -43,6 +43,10 @@ C       Connectivite descendante
 	integer conn2(nf2)
 	character*16 nom(n)
 	integer num(n),fam(n)
+C       ** tables des noms et des unites des coordonnees    **
+C          profil : (dimension)                            **
+	character*16 nomcoo(3)
+	character*16 unicoo(3)
 C
 	data indexp / 1,5,9 /
 	data indexf / 1,4,7,10,13,16,19,22,25 /
@@ -55,9 +59,10 @@ C
 	data nom  / "poly1", "poly2"/ 
 	data num  / 1,2 /, fam / 0,-1 /
 	data maa /"maa1"/
+	data nomcoo /"x","y","z"/, unicoo /"cm","cm","cm"/
 
 C       ** Creation du fichier test25.med  **
- 	call efouvr(fid,'test25.med',MED_LECTURE_ECRITURE, cret)
+	call mfiope(fid,'test25.med',MED_ACC_RDWR, cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du fichier'
@@ -66,8 +71,9 @@ C       ** Creation du fichier test25.med  **
 	print *,'Creation du fichier test25.med'
 
 C       ** Creation du maillage          **
-	call efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
-     &                 'un maillage pour test25',cret)
+	call mmhcre(fid,maa,mdim,sdim,
+     &     MED_UNSTRUCTURED_MESH,'un maillage pour test 25', 
+     &     "",MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,cret)
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du maillage'
 	   call efexit(-1)
@@ -76,7 +82,8 @@ C       ** Creation du maillage          **
 	print *,'Creation du maillage'
 
 C       ** Ecriture des connectivites des mailles polyedres en mode nodal **
-	call efpece(fid,maa,indexp,np,indexf,nf,conn,MED_NOD,cret) 
+	call mmhphw(fid,maa,MED_NO_DT,MED_NO_IT,MED_UNDEF_DT,MED_CELL,
+     &              MED_NODAL,np,indexp,nf,indexf,conn,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture connectivite des polyedres'
@@ -87,7 +94,8 @@ C       ** Ecriture des connectivites des mailles polyedres en mode nodal **
 	print *,'Description nodale'
 
 C       ** Ecriture des connectivites des mailles polyedres en mode descendant **
-	call efpece(fid,maa,indexp2,np2,indexf2,nf2,conn2,MED_DESC,cret) 
+	call mmhphw(fid,maa,MED_NO_DT,MED_NO_IT,MED_UNDEF_DT,MED_CELL,
+     &              MED_DESCENDING,np2,indexp2,nf2,indexf2,conn2,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture connectivite des polyedres'
@@ -98,8 +106,8 @@ C       ** Ecriture des connectivites des mailles polyedres en mode descendant *
 	print *,'Description descendante'
 
 C       ** Ecriture des noms des mailles polyedres          **
-	call efnome(fid,maa,nom,n,MED_MAILLE,MED_POLYEDRE,
-     &		       cret)
+	call mmheaw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_POLYHEDRON,n,nom,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture noms des polyedres'
@@ -108,8 +116,8 @@ C       ** Ecriture des noms des mailles polyedres          **
 	print *,'Ecriture des noms des polyedress'
 
 C       ** Ecriture des numeros des mailles polyedres **
-	call efnume(fid,maa,num,n,MED_MAILLE,MED_POLYEDRE,
-     &                 cret)
+        call mmhenw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_POLYHEDRON,n,num,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture numeros des polyedres'
@@ -118,8 +126,8 @@ C       ** Ecriture des numeros des mailles polyedres **
 	print *,'Ecriture des numeros des polyedres'
 
 C	** Ecriture des numeros des familles des segments  **
-	call effame(fid,maa,fam,n,
-     &              MED_MAILLE,MED_POLYEDRE,cret)
+        call mmhfnw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_POLYHEDRON,n,fam,cret)	 
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture numeros de familles polyedres'
@@ -128,7 +136,7 @@ C	** Ecriture des numeros des familles des segments  **
 	print *,'Ecriture des numeros de familles des polyedres'
 
 C       ** Fermeture du fichier                            **
-	call efferm (fid,cret)
+	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

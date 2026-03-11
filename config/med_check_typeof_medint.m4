@@ -1,3 +1,20 @@
+dnl  This file is part of MED.
+dnl
+dnl  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+dnl  MED is free software: you can redistribute it and/or modify
+dnl  it under the terms of the GNU Lesser General Public License as published by
+dnl  the Free Software Foundation, either version 3 of the License, or
+dnl  (at your option) any later version.
+dnl
+dnl  MED is distributed in the hope that it will be useful,
+dnl  but WITHOUT ANY WARRANTY; without even the implied warranty of
+dnl  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+dnl  GNU Lesser General Public License for more details.
+dnl
+dnl  You should have received a copy of the GNU Lesser General Public License
+dnl  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+dnl
+
 AC_DEFUN([MED_CHECK_TYPEOF_MEDINT], [
 
 ## Guess where as med_int type is provided by --with-med_int option

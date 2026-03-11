@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier libmedimport.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_a46d7e16343b264a6f70ad9d6544d474.html">medimport</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier libmedimport.c</h1><code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
+<code>#include &lt;stdio.h&gt;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00180_source.html">2.3.6/med23v30.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00183_source.html">2.3.6/med23v30_proto.h</a>&gt;</code><br/>
+<code>#include &quot;<a class="el" href="a00182_source.html">2.3.6/med23v30_misc.h</a>&quot;</code><br/>
+<code>#include &lt;libgen.h&gt;</code><br/>
+<code>#include &quot;<a class="el" href="a00332_source.html">MEDimport.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00171_source.html">MAJ_version.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00150_source.html">MAJ_21_22.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00159_source.html">MAJ_231_232.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00160_source.html">MAJ_236_300.h</a>&quot;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de libmedimport.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a00958.jpg" border="0" usemap="#libmedimport_8c_map" alt=""/></div>
+<map name="libmedimport_8c_map" id="libmedimport_8c">
+<area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="228,80,330,107" /><area shape="rect" href="a00174.html" title="med.h" alt="" coords="472,230,531,256" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="354,80,450,107" /><area shape="rect" href="a00180.html" title="2.3.6/med23v30.h" alt="" coords="718,155,846,182" /><area shape="rect" href="a00183.html" title="2.3.6/med23v30_proto.h" alt="" coords="699,230,864,256" /><area shape="rect" href="a00182.html" title="2.3.6/med23v30_misc.h" alt="" coords="700,80,863,107" /><area shape="rect" href="a00332.html" title="MEDimport.h" alt="" coords="1079,80,1178,107" /><area shape="rect" href="a00171.html" title="MAJ_version.h" alt="" coords="1202,80,1311,107" /><area shape="rect" href="a00150.html" title="MAJ_21_22.h" alt="" coords="1335,80,1439,107" /><area shape="rect" href="a00159.html" title="MAJ_231_232.h" alt="" coords="1463,80,1580,107" /><area shape="rect" href="a00160.html" title="MAJ_236_300.h" alt="" coords="1604,80,1722,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="590,304,686,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="580,379,695,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="363,155,456,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="155,155,243,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="40,155,131,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="347,230,448,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="94,230,176,256" /><area shape="rect" href="a00334.html" title="medimport_win_dll.h" alt="" coords="1056,155,1200,182" /></map>
+</div>
+
+<p><a href="a00145_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#aeaff0db5524987a2f50d71ac0162ceb2">_Bool</a>&nbsp;&nbsp;&nbsp;signed char</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#abb452686968e48b67397da5f97445f5b">bool</a>&nbsp;&nbsp;&nbsp;_Bool</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#a65e9886d74aaee76545e83dd09011727">false</a>&nbsp;&nbsp;&nbsp;0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a>&nbsp;&nbsp;&nbsp;1</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#a665b0cc9ee2ced31785321d55cde349e">__bool_true_false_are_defined</a>&nbsp;&nbsp;&nbsp;1</td></tr>
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#a0be58e5f5a3be382a29ab11a18b6b23e">MEDimport</a> (char *filein, char *fileout)</td></tr>
+<tr><td colspan="2"><h2>Variables</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00145.html#addbfa7540e2d024008e842991c1648f5">HAVE_MEDimport</a> = 1</td></tr>
+</table>
+<hr/><h2>Documentation des macros</h2>
+<a class="anchor" id="a665b0cc9ee2ced31785321d55cde349e"></a><!-- doxytag: member="libmedimport.c::__bool_true_false_are_defined" ref="a665b0cc9ee2ced31785321d55cde349e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define __bool_true_false_are_defined&nbsp;&nbsp;&nbsp;1</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00145_source.html#l00042">42</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aeaff0db5524987a2f50d71ac0162ceb2"></a><!-- doxytag: member="libmedimport.c::_Bool" ref="aeaff0db5524987a2f50d71ac0162ceb2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define _Bool&nbsp;&nbsp;&nbsp;signed char</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00145_source.html#l00036">36</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abb452686968e48b67397da5f97445f5b"></a><!-- doxytag: member="libmedimport.c::bool" ref="abb452686968e48b67397da5f97445f5b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define bool&nbsp;&nbsp;&nbsp;_Bool</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00145_source.html#l00039">39</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a65e9886d74aaee76545e83dd09011727"></a><!-- doxytag: member="libmedimport.c::false" ref="a65e9886d74aaee76545e83dd09011727" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define false&nbsp;&nbsp;&nbsp;0</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00145_source.html#l00040">40</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a41f9c5fb8b08eb5dc3edce4dcb37fee7"></a><!-- doxytag: member="libmedimport.c::true" ref="a41f9c5fb8b08eb5dc3edce4dcb37fee7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define true&nbsp;&nbsp;&nbsp;1</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00145_source.html#l00041">41</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+
+</div>
+</div>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="a0be58e5f5a3be382a29ab11a18b6b23e"></a><!-- doxytag: member="libmedimport.c::MEDimport" ref="a0be58e5f5a3be382a29ab11a18b6b23e" args="(char *filein, char *fileout)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MEDimport </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>filein</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>fileout</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00145_source.html#l00094">94</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+
+</div>
+</div>
+<hr/><h2>Documentation des variables</h2>
+<a class="anchor" id="addbfa7540e2d024008e842991c1648f5"></a><!-- doxytag: member="libmedimport.c::HAVE_MEDimport" ref="addbfa7540e2d024008e842991c1648f5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="a00145.html#addbfa7540e2d024008e842991c1648f5">HAVE_MEDimport</a> = 1</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00145_source.html#l00050">50</a> du fichier <a class="el" href="a00145_source.html">libmedimport.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:32 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

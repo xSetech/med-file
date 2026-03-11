@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -14,6 +14,7 @@
  *  You should have received a copy of the GNU Lesser General Public License
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 
 
 #include <med.h>
@@ -30,7 +31,7 @@
  * - Resultat : l'ID du fils en cas de succes, -1 sinon
  */ 
 med_idt
-_MEDdatagroupOuvrir(med_idt pid, char *nom)
+_MEDdatagroupOuvrir(med_idt pid, const char * const nom)
 {
   med_idt id;
 

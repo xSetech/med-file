@@ -1,0 +1,305 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Guide de référence du module fortran MEDlink</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>Guide de référence du module fortran MEDlink</h1><table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00833.html#gae59398cfad0c204510a33b8e31634103">mlnliw</a> (fid, mname, lname, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet d'écrire un lien dans un fichier MED.  <a href="#gae59398cfad0c204510a33b8e31634103"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00833.html#ga8b7fce3197fcbd54c04007e5dfca7c42">mlnnln</a> (fid, n, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture du nombre de lien dans un fichier MED.  <a href="#ga8b7fce3197fcbd54c04007e5dfca7c42"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00833.html#gaad1ab9eb624b46ca527bf150e37cd3b1">mlnlni</a> (fid, it, mname, lsize, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur un lien dans un fichier MED.  <a href="#gaad1ab9eb624b46ca527bf150e37cd3b1"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00833.html#gae86645967f38190e235f5571fd2ac197">mlnlai</a> (fid, mname, lsize, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur un lien dans un fichier MED.  <a href="#gae86645967f38190e235f5571fd2ac197"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00833.html#ga2c32c91bae793f8c6ba793917581d923">mlnlir</a> (fid, mname, lname, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire un lien dans un fichier MED.  <a href="#ga2c32c91bae793f8c6ba793917581d923"></a><br/></td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="gae86645967f38190e235f5571fd2ac197"></a><!-- doxytag: member="medlink.f::mlnlai" ref="gae86645967f38190e235f5571fd2ac197" args="(fid, mname, lsize, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mlnlai </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>mname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>lsize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations sur un lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>lsize</em>&nbsp;</td><td>Taille de la chaîne de caractères correspondant au lien. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire les informations sur un lien dans un fichier MED. L'accès au lien se fait via le nom du lien (nom du maillage dans le fichier référencé par le lien). Le résultat renvoyé correspond à la taille de la chaîne de caractères correspondant au lien. </p>
+
+<p>Définition à la ligne <a class="el" href="a00370_source.html#l00071">71</a> du fichier <a class="el" href="a00370_source.html">medlink.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga2c32c91bae793f8c6ba793917581d923"></a><!-- doxytag: member="medlink.f::mlnlir" ref="ga2c32c91bae793f8c6ba793917581d923" args="(fid, mname, lname, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mlnlir </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>mname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>lname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire un lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>lname</em>&nbsp;</td><td>Lien vers le fichier contenant le maillage. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire un lien dans un fichier MED. Dans MED, un champ et un maillage peuvent être dans deux fichiers différents. Dans le fichier contenant le champ, il est nécessaire de créer un lien spécifiant le chemin d'accès et le nom du fichier MED contenant le maillage. Le lien porte le nom du maillage. </p>
+
+<p>Définition à la ligne <a class="el" href="a00370_source.html#l00087">87</a> du fichier <a class="el" href="a00370_source.html">medlink.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gae59398cfad0c204510a33b8e31634103"></a><!-- doxytag: member="medlink.f::mlnliw" ref="gae59398cfad0c204510a33b8e31634103" args="(fid, mname, lname, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mlnliw </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>mname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>lname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet d'écrire un lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>lname</em>&nbsp;</td><td>Lien vers le fichier contenant le maillage. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet d'écrire un lien dans un fichier MED. Dans MED, un champ et un maillage peuvent être dans deux fichiers différents. Dans le fichier contenant le champ, il est nécessaire de créer un lien spécifiant le chemin d'accès et le nom du fichier MED contenant le maillage. Le lien porte le nom du maillage. </p>
+
+<p>Définition à la ligne <a class="el" href="a00370_source.html#l00020">20</a> du fichier <a class="el" href="a00370_source.html">medlink.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaad1ab9eb624b46ca527bf150e37cd3b1"></a><!-- doxytag: member="medlink.f::mlnlni" ref="gaad1ab9eb624b46ca527bf150e37cd3b1" args="(fid, it, mname, lsize, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mlnlni </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>it</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>mname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>lsize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations sur un lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>it</em>&nbsp;</td><td>Itérateur sur les liens du fichier. Un itérateur commence à 1. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>lsize</em>&nbsp;</td><td>Taille de la chaîne de caractères correspondant au lien. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire les informations sur un lien dans un fichier MED. L'accès au lien se fait via un itérateur. Les informations lues sont le nom du lien (nom du maillage dans le fichier référencé par le lien) ainsi que la taille de la chaîne de caractères correspondant au lien. </p>
+
+<p>Définition à la ligne <a class="el" href="a00370_source.html#l00055">55</a> du fichier <a class="el" href="a00370_source.html">medlink.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga8b7fce3197fcbd54c04007e5dfca7c42"></a><!-- doxytag: member="medlink.f::mlnnln" ref="ga8b7fce3197fcbd54c04007e5dfca7c42" args="(fid, n, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mlnnln </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet la lecture du nombre de lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>n</em>&nbsp;</td><td>Nombre de lien dans le fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet la lecture du nombre de lien dans un fichier MED. Dans MED, un champ et un maillage peuvent être dans deux fichiers différents. Dans le fichier contenant le champ, il est nécessaire de créer un lien spécifiant le chemin d'accès et le nom du fichier MED contenant le maillage. Le lien porte le nom du maillage. </p>
+
+<p>Définition à la ligne <a class="el" href="a00370_source.html#l00035">35</a> du fichier <a class="el" href="a00370_source.html">medlink.f</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:09 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

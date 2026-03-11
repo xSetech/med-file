@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -28,18 +28,22 @@ C
 	include 'med.hf'
 C	
 	integer cret, fid,mdim,nmaa,npoly,i,j,k,taille
-	character*32 maa
+        integer edim,nstep,stype,atype, chgt, tsf
+	character*64 maa
  	character*200 desc
-        integer ni, n
+        integer ni, n, isize;
 	parameter (ni=4, n=3)
 	integer index(ni),ind1,ind2
 	character*16 nom(n)
 	integer num(n),fam(n)
         integer con(16)
 	integer type
+	character*16 nomcoo(2)
+	character*16 unicoo(2)
+	character(16)  :: dtunit
 C
 C       Ouverture du fichier test23.med en lecture seule
- 	call efouvr(fid,'test23.med',MED_LECTURE, cret)
+	call mfiope(fid,'test23.med',MED_ACC_RDONLY, cret)
         print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ouverture du fichier'
@@ -48,7 +52,7 @@ C       Ouverture du fichier test23.med en lecture seule
         print *,'Ouverture du fichier test23.med'
 C
 C       Lecture du nombre de maillages
-	call efnmaa(fid,nmaa,cret)
+	call mmhnmh(fid,nmaa,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur lecture nombre de maillage'
@@ -61,7 +65,9 @@ C       dans chaque maillage
 	do 10 i=1,nmaa
 C
 C          Info sur chaque maillage
-	   call efmaai(fid,i,maa,mdim,type,desc,cret)
+	   call mmhmii(fid,i,maa,edim,mdim,type,desc,
+     &	               dtunit,stype,nstep,atype,
+     &		       nomcoo,unicoo,cret)
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture infos maillage'
 	      call efexit(-1)
@@ -71,8 +77,9 @@ C          Info sur chaque maillage
 	   print *,'Dimension : ',mdim
 C     
 C          Combien de mailles polygones
-	   call efnema(fid,maa,MED_CONN,MED_MAILLE,MED_POLYGONE,
-     &                       MED_NOD,npoly,cret)
+           call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_POLYGON,
+     &                 MED_INDEX_NODE,MED_NODAL,chgt,tsf,isize,cret) 
+	   npoly = isize - 1;
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture du nombre de polygone'
@@ -81,7 +88,8 @@ C          Combien de mailles polygones
 	   print *,'Nombre de mailles MED_POLYGONE : ',npoly
 C
 C          Taille des connectivites
-	   call efpygi(fid,maa,MED_MAILLE,MED_NOD,taille,cret)
+           call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_POLYGON,
+     &                 MED_CONNECTIVITY,MED_NODAL,chgt,tsf,taille,cret)   
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture infos polygones'
@@ -90,8 +98,8 @@ C          Taille des connectivites
 	   print *,'Taille de la connectivite : ',taille
 C
 C          Lecture de la connectivite
-	   call efpgcl(fid,maa,index,npoly+1,con,MED_MAILLE,
-     &                       MED_NOD,cret)
+	   call mmhpgr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &                 MED_NODAL,index,con,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture des connectivites polygones'
@@ -100,8 +108,8 @@ C          Lecture de la connectivite
 	   print *,'Lecture de la connectivite des polygones'
 C
 C          Lecture des noms
-	   call efnoml(fid,maa,nom,npoly,MED_MAILLE,MED_POLYGONE,
-     &                       cret)
+	   call mmhear(fid,maa,MED_NO_DT,MED_NO_IT,
+     &                 MED_CELL,MED_POLYGON,nom,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture des noms des polygones'
@@ -110,8 +118,8 @@ C          Lecture des noms
 	   print *,'Lecture des noms'
 C
 C          Lecture des numeros
-	   call efnuml(fid,maa,num,npoly,MED_MAILLE,MED_POLYGONE,
-     &                       cret)
+	   call mmhfnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_POLYGON,
+     &                 num,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture des numeros des polygones'
@@ -120,8 +128,8 @@ C          Lecture des numeros
 	   print *,'Lecture des numeros'
 C
 C          Lecture des numeros de familles
-	   call effaml(fid,maa,fam,npoly,MED_MAILLE,MED_POLYGONE,
-     &                       cret)
+	   call mmhfnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_POLYGON,
+     &                 fam,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture des numeros de famille des
@@ -141,7 +149,7 @@ C
 	      do 30 k=ind1,ind2-1
 		 print *,con(k)
  30	      continue
-	      print *,'---- Nom               ---- : ',nom(j)
+c	      print *,'---- Nom               ---- : ',nom(j)
 	      print *,'---- Numero            ----:  ',num(j)
 	      print *,'---- Numero de famille ---- : ',fam(j)
 C
@@ -150,7 +158,7 @@ C
  10	continue
 C
 C       Fermeture du fichier
-	call efferm (fid,cret)
+	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

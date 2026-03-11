@@ -14,7 +14,6 @@
 # PARTICULAR PURPOSE.
 
 @SET_MAKE@
-
 VPATH = @srcdir@
 pkgdatadir = $(datadir)/@PACKAGE@
 pkgincludedir = $(includedir)/@PACKAGE@
@@ -35,48 +34,31 @@ POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
 DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
-	$(srcdir)/installation.html.in $(srcdir)/root.html.in \
-	$(top_srcdir)/config/automake.common
+	$(srcdir)/root.html.in $(top_srcdir)/config/automake.common
 subdir = doc/html
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
 	$(top_srcdir)/config/ax_absolute_header.m4 \
+	$(top_srcdir)/config/ax_mpi.m4 $(top_srcdir)/config/libtool.m4 \
+	$(top_srcdir)/config/ltoptions.m4 \
+	$(top_srcdir)/config/ltsugar.m4 \
+	$(top_srcdir)/config/ltversion.m4 \
+	$(top_srcdir)/config/lt~obsolete.m4 \
 	$(top_srcdir)/config/med_check_f90.m4 \
 	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_hdf5_version.m4 \
 	$(top_srcdir)/config/med_check_mesgerr.m4 \
 	$(top_srcdir)/config/med_check_typeof_medint.m4 \
+	$(top_srcdir)/config/med_enable_pmed.m4 \
 	$(top_srcdir)/config/med_summary.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = $(top_builddir)/include/med_config.h
-CONFIG_CLEAN_FILES = root.html installation.html
+CONFIG_CLEAN_FILES = root.html
 CONFIG_CLEAN_VPATH_FILES =
 SOURCES =
 DIST_SOURCES =
-am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
-am__vpath_adj = case $$p in \
-    $(srcdir)/*) f=`echo "$$p" | sed "s|^$$srcdirstrip/||"`;; \
-    *) f=$$p;; \
-  esac;
-am__strip_dir = f=`echo $$p | sed -e 's|^.*/||'`;
-am__install_max = 40
-am__nobase_strip_setup = \
-  srcdirstrip=`echo "$(srcdir)" | sed 's/[].[^$$\\*|]/\\\\&/g'`
-am__nobase_strip = \
-  for p in $$list; do echo "$$p"; done | sed -e "s|$$srcdirstrip/||"
-am__nobase_list = $(am__nobase_strip_setup); \
-  for p in $$list; do echo "$$p $$p"; done | \
-  sed "s| $$srcdirstrip/| |;"' / .*\//!s/ .*/ ./; s,\( .*\)/[^/]*$$,\1,' | \
-  $(AWK) 'BEGIN { files["."] = "" } { files[$$2] = files[$$2] " " $$1; \
-    if (++n[$$2] == $(am__install_max)) \
-      { print $$2, files[$$2]; n[$$2] = 0; files[$$2] = "" } } \
-    END { for (dir in files) print dir, files[dir] }'
-am__base_list = \
-  sed '$$!N;$$!N;$$!N;$$!N;$$!N;$$!N;$$!N;s/\n/ /g' | \
-  sed '$$!N;$$!N;$$!N;$$!N;s/\n/ /g'
-am__installdirs = "$(DESTDIR)$(docdir)"
-DATA = $(doc_DATA)
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 ACLOCAL = @ACLOCAL@
 AMTAR = @AMTAR@
@@ -145,11 +127,16 @@ LN_S = @LN_S@
 LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
+MANIFEST_TOOL = @MANIFEST_TOOL@
 MED_NUM_MAJEUR = @MED_NUM_MAJEUR@
 MED_NUM_MINEUR = @MED_NUM_MINEUR@
 MED_NUM_RELEASE = @MED_NUM_RELEASE@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
+MPICC = @MPICC@
+MPICXX = @MPICXX@
+MPIF77 = @MPIF77@
+MPILIBS = @MPILIBS@
 NM = @NM@
 NMEDIT = @NMEDIT@
 OBJDUMP = @OBJDUMP@
@@ -161,6 +148,7 @@ PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
 PACKAGE_NAME = @PACKAGE_NAME@
 PACKAGE_STRING = @PACKAGE_STRING@
 PACKAGE_TARNAME = @PACKAGE_TARNAME@
+PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
 RANLIB = @RANLIB@
@@ -177,6 +165,7 @@ abs_srcdir = @abs_srcdir@
 abs_top_builddir = @abs_top_builddir@
 abs_top_srcdir = @abs_top_srcdir@
 ac_aux_dir = @ac_aux_dir@
+ac_ct_AR = @ac_ct_AR@
 ac_ct_CC = @ac_ct_CC@
 ac_ct_CXX = @ac_ct_CXX@
 ac_ct_DUMPBIN = @ac_ct_DUMPBIN@
@@ -214,7 +203,6 @@ libdir = @libdir@
 libexecdir = @libexecdir@
 localedir = @localedir@
 localstatedir = @localstatedir@
-lt_ECHO = @lt_ECHO@
 mandir = @mandir@
 mkdir_p = @mkdir_p@
 oldincludedir = @oldincludedir@
@@ -231,99 +219,117 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 MAINTAINERCLEANFILES = Makefile.in 
-AM_CPPFLAGS = -I$(top_srcdir)/include @HDF5_CPPFLAGS@
-AM_FFLAGS = -I$(top_srcdir)/include
-AM_FCFLAGS = -I$(top_srcdir)/include
+AM_CPPFLAGS = -I$(top_srcdir)/include -I$(top_builddir)/include \
+	@HDF5_CPPFLAGS@ $(am__empty)
+AM_FFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
+AM_FCFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
 AM_LDFLAGS = @HDF5_LDFLAGS@
-doc_DATA = \
-./tutorial.html\
-./champ_reference.html\
-./champ_utilisateur.html\
-./entite_reference.html\
-./entite_utilisateur.html\
-./equivalence_reference.html\
-./equivalence_utilisateur.html\
-./reference_guide.html\
-./external_links.html\
-./famille_reference.html\
-./famille_utilisateur.html\
-./fichier_reference.html\
-./fichier_utilisateur.html\
-./include_c.html\
-./faq.html\
-./menu.html\
-./include_f.html\
-./introduction.html\
-./joint_reference.html\
-./joint_utilisateur.html\
-./maillage_reference.html\
-./maillage_utilisateur.html\
-./med_dump.html\
-./medconforme.html\
-./modele_de_donnees.html\
-./noeud_reference.html\
-./noeud_utilisateur.html\
-./root.html\
-./utilitaires.html\
-./user_guide.html\
-./medimport.html\
-./scalaire_reference.html\
-./installation.html\
-./scalaire_utilisateur.html\
-./passageV2.1_V2.2.html\
-./passageV2.2_V2.3.html\
-./exemple_utilisateur.html\
-./profil_reference.html\
-./point_de_gauss_reference.html\
-./point_de_gauss_utilisateur.html\
-./profil_utilisateur.html
+SUFFIXES = .html .dox
+BUILT_SOURCES = \
+./faq.dox\
+./introduction.dox\
+./root.dox\
+./user_guide.dox\
+./base.dox \
+./avances.dox \
+./dictionnaire.dox \
+./connectivites.dox \
+./modele_de_donnees.dox \
+./fichier_utilisateur.dox \
+./maillage_utilisateur.dox \
+./champ_utilisateur.dox \
+./scalaire_utilisateur.dox \
+./fichier_avances.dox \
+./maillage_avances.dox \
+./champ_avances.dox 
 
+
+#./tutorial.dox 
+#./entite_utilisateur.dox 
+#./equivalence_utilisateur.dox 
+#./external_links.dox 
+#./famille_utilisateur.dox 
+#./include_c.dox 
+#./include_f.dox 
+#./joint_utilisateur.dox 
+#./med_dump.dox 
+#./medconforme.dox 
+#./noeud_utilisateur.dox 
+#./utilitaires.dox 
+#./medimport.dox 
+#./installation.dox 
+#./passageV2.1_V2.2.dox 
+#./passageV2.2_V2.3.dox 
+#./exemple_utilisateur.dox 
+#./point_de_gauss_utilisateur.dox 
+#./profil_utilisateur.dox 
 EXTRA_DIST = \
-./tutorial.html\
-./champ_reference.html\
-./champ_utilisateur.html\
-./entite_reference.html\
-./entite_utilisateur.html\
-./equivalence_reference.html\
-./equivalence_utilisateur.html\
-./reference_guide.html\
-./external_links.html\
-./famille_reference.html\
-./famille_utilisateur.html\
-./fichier_reference.html\
-./fichier_utilisateur.html\
-./include_c.html\
 ./faq.html\
-./menu.html\
-./include_f.html\
 ./introduction.html\
-./joint_reference.html\
-./joint_utilisateur.html\
-./maillage_reference.html\
-./maillage_utilisateur.html\
-./med_dump.html\
-./medconforme.html\
-./modele_de_donnees.html\
-./noeud_reference.html\
-./noeud_utilisateur.html\
-./root.html.in\
-./utilitaires.html\
+./root.html\
 ./user_guide.html\
-./medimport.html\
-./scalaire_reference.html\
-./installation.html.in\
-./scalaire_utilisateur.html\
-./passageV2.1_V2.2.html\
-./passageV2.2_V2.3.html\
-./exemple_utilisateur.html\
-./profil_reference.html\
-./point_de_gauss_reference.html\
-./point_de_gauss_utilisateur.html\
-./profil_utilisateur.html
+./base.html \
+./avances.html \
+./dictionnaire.html \
+./connectivites.html \
+./modele_de_donnees.html \
+./fichier_utilisateur.html \
+./maillage_utilisateur.html \
+./champ_utilisateur.html \
+./scalaire_utilisateur.html \
+./fichier_avances.html \
+./maillage_avances.html \
+./champ_avances.html
 
-all: all-am
+
+#./tutorial.html
+#./entite_utilisateur.html
+#./equivalence_utilisateur.html
+#./external_links.html
+#./famille_utilisateur.html
+#./include_c.html
+#./include_f.html\
+#./joint_utilisateur.html
+#./med_dump.html
+#./medconforme.html
+#./modele_de_donnees.html
+#./noeud_utilisateur.html
+#./utilitaires.html
+#./medimport.html
+#./installation.html
+#./passageV2.1_V2.2.html
+#./passageV2.2_V2.3.html
+#./exemple_utilisateur.html
+#./point_de_gauss_utilisateur.html
+#./profil_utilisateur.html 
+
+#Doxygen regénère ses propres pages .html (1.7.1)
+#ou recopie lui-même les pages .html (1.6.1)
+#doc_DATA = $(EXTRA_DIST) 
+CLEANFILES = \
+./faq.dox\
+./introduction.dox\
+./root.dox\
+./user_guide.dox\
+./base.dox \
+./avances.dox \
+./dictionnaire.dox \
+./connectivites.dox \
+./modele_de_donnees.dox \
+./fichier_utilisateur.dox \
+./maillage_utilisateur.dox \
+./champ_utilisateur.dox \
+./scalaire_utilisateur.dox \
+./fichier_avances.dox \
+./maillage_avances.dox \
+./champ_avances.dox \
+./root.html
+
+all: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) all-am
 
 .SUFFIXES:
+.SUFFIXES: .html .dox
 $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(top_srcdir)/config/automake.common $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
@@ -356,34 +362,12 @@ $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
 $(am__aclocal_m4_deps):
 root.html: $(top_builddir)/config.status $(srcdir)/root.html.in
 	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
-installation.html: $(top_builddir)/config.status $(srcdir)/installation.html.in
-	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
 
 mostlyclean-libtool:
 	-rm -f *.lo
 
 clean-libtool:
 	-rm -rf .libs _libs
-install-docDATA: $(doc_DATA)
-	@$(NORMAL_INSTALL)
-	test -z "$(docdir)" || $(MKDIR_P) "$(DESTDIR)$(docdir)"
-	@list='$(doc_DATA)'; test -n "$(docdir)" || list=; \
-	for p in $$list; do \
-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-	  echo "$$d$$p"; \
-	done | $(am__base_list) | \
-	while read files; do \
-	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(docdir)'"; \
-	  $(INSTALL_DATA) $$files "$(DESTDIR)$(docdir)" || exit $$?; \
-	done
-
-uninstall-docDATA:
-	@$(NORMAL_UNINSTALL)
-	@list='$(doc_DATA)'; test -n "$(docdir)" || list=; \
-	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
-	test -n "$$files" || exit 0; \
-	echo " ( cd '$(DESTDIR)$(docdir)' && rm -f" $$files ")"; \
-	cd "$(DESTDIR)$(docdir)" && rm -f $$files
 tags: TAGS
 TAGS:
 
@@ -422,13 +406,12 @@ distdir: $(DISTFILES)
 	  fi; \
 	done
 check-am: all-am
-check: check-am
-all-am: Makefile $(DATA)
+check: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) check-am
+all-am: Makefile
 installdirs:
-	for dir in "$(DESTDIR)$(docdir)"; do \
-	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
-	done
-install: install-am
+install: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) install-am
 install-exec: install-exec-am
 install-data: install-data-am
 uninstall: uninstall-am
@@ -445,6 +428,7 @@ install-strip:
 mostlyclean-generic:
 
 clean-generic:
+	-test -z "$(CLEANFILES)" || rm -f $(CLEANFILES)
 
 distclean-generic:
 	-test -z "$(CONFIG_CLEAN_FILES)" || rm -f $(CONFIG_CLEAN_FILES)
@@ -453,6 +437,7 @@ distclean-generic:
 maintainer-clean-generic:
 	@echo "This command is intended for maintainers to use"
 	@echo "it deletes files that may require special tools to rebuild."
+	-test -z "$(BUILT_SOURCES)" || rm -f $(BUILT_SOURCES)
 	-test -z "$(MAINTAINERCLEANFILES)" || rm -f $(MAINTAINERCLEANFILES)
 clean: clean-am
 
@@ -466,15 +451,13 @@ dvi: dvi-am
 
 dvi-am:
 
-html: html-am
-
 html-am:
 
 info: info-am
 
 info-am:
 
-install-data-am: install-docDATA
+install-data-am:
 
 install-dvi: install-dvi-am
 
@@ -518,22 +501,59 @@ ps: ps-am
 
 ps-am:
 
-uninstall-am: uninstall-docDATA
+uninstall-am:
 
-.MAKE: install-am install-strip
+.MAKE: all check install install-am install-strip
 
 .PHONY: all all-am check check-am clean clean-generic clean-libtool \
 	distclean distclean-generic distclean-libtool distdir dvi \
 	dvi-am html html-am info info-am install install-am \
-	install-data install-data-am install-docDATA install-dvi \
-	install-dvi-am install-exec install-exec-am install-html \
-	install-html-am install-info install-info-am install-man \
-	install-pdf install-pdf-am install-ps install-ps-am \
-	install-strip installcheck installcheck-am installdirs \
-	maintainer-clean maintainer-clean-generic mostlyclean \
-	mostlyclean-generic mostlyclean-libtool pdf pdf-am ps ps-am \
-	uninstall uninstall-am uninstall-docDATA
+	install-data install-data-am install-dvi install-dvi-am \
+	install-exec install-exec-am install-html install-html-am \
+	install-info install-info-am install-man install-pdf \
+	install-pdf-am install-ps install-ps-am install-strip \
+	installcheck installcheck-am installdirs maintainer-clean \
+	maintainer-clean-generic mostlyclean mostlyclean-generic \
+	mostlyclean-libtool pdf pdf-am ps ps-am uninstall uninstall-am
 
+
+#Oblige l'essai de reconstruction des .dox pour la cible phony html
+html: all
+
+#Construit les pages .dox à partir des sources .html (permet d'avoir les références doxygen \page
+.html.dox: 
+	echo  "/*! \page "`echo $@ | @SED@ 's/\(.*\)\..*/\1/'`" "`cat $< | @SED@ -n 's/^<A NAME="____\(.*\)____">$$/\1/p'` > $@ 
+	cat $< | sed '/<!DOCTYPE/,/\/HEAD>/d' | sed 's/<BODY LANG="fr-FR" DIR="LTR">//g' | sed 's,</BODY>,,g' | sed 's,</HTML>,,g' >> $@
+	echo "*/" >> $@
+#        cat $< | sed '/<!DOCTYPE/,/\/HEAD>/d' | sed '1{s/^.*\(<A.*\/A>\)/\1/g}' | sed 's,</BODY>,,g' | sed 's,</HTML>,,g' >> $@
+
+#cat $< | tail +10 | sed '1,/"LTR">/{s/^.*\(<A.*\/A>\)/\1/g}' | sed 's,</BODY>,,g' | sed 's,</HTML>,,g' >> $@
+
+root.dox: root.html
+	echo  "/*!" > $@
+	cat $< | sed '/<!DOCTYPE/,/\/HEAD>/d' | sed 's/<BODY LANG="fr-FR" DIR="LTR">//g' | sed 's,</BODY>,,g' | sed 's,</HTML>,,g' >> $@
+	echo "*/" >> $@
+
+#./tutorial.dox
+#./entite_utilisateur.dox
+#./equivalence_utilisateur.dox
+#./external_links.dox
+#./famille_utilisateur.dox
+#./include_c.dox
+#./include_f.dox
+#./joint_utilisateur.dox
+#./med_dump.dox
+#./medconforme.dox
+#./modele_de_donnees.dox
+#./noeud_utilisateur.dox
+#./utilitaires.dox
+#./medimport.dox
+#./installation.dox
+#./passageV2.1_V2.2.dox
+#./passageV2.2_V2.3.dox
+#./exemple_utilisateur.dox
+#./point_de_gauss_utilisateur.dox
+#./profil_utilisateur.dox 
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

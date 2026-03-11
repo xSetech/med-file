@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -30,17 +30,21 @@ C
       integer cret,ret
       integer fid
       character*200 des
+      integer hdfok, medok
+      character*16 nomcoo(2)
+      character*16 unicoo(2)
+      data  nomcoo /"x","y"/, unicoo /"cm","cm"/
 
 C  ** verifie que le fichier test1.med est au bon format **
-      call effoco('test1.med',cret)
-      print *,cret
+      call mficom('test1.med',hdfok,medok,cret)
+      print *,hdfok, medok, cret
       if (cret .ne. 0 ) then
-         print *,'Erreur à la vérification du format'
+         print *,'Erreur Ã  la vÃ©rification du format'
          call efexit(-1)
       endif      
 
 C  ** Ouverture en mode de lecture du fichier test1.med
-      call efouvr(fid,'test1.med',MED_LECTURE, cret)
+      call mfiope(fid,'test1.med',MED_ACC_RDONLY, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur ouverture du fichier en lecture'
@@ -48,7 +52,7 @@ C  ** Ouverture en mode de lecture du fichier test1.med
       endif      
 
 C  ** Lecture de l'en-tete du fichier
-      call effien (fid, MED_FICH_DES,des,cret)
+      call mficor(fid,des,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture en-tete du fichier'
@@ -58,7 +62,7 @@ C  ** Lecture de l'en-tete du fichier
 
  
 C  ** Fermeture du fichier test1.med 
-      call efferm (fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'
@@ -67,21 +71,21 @@ C  ** Fermeture du fichier test1.med
 
       
 C  ** Ouverture en mode de creation du fichier test2.med
-      call efouvr(fid,'test2.med',MED_LECTURE_ECRITURE, cret)
+      call mfiope(fid,'test2.med',MED_ACC_CREAT, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation du fichier'
          call efexit(-1)
       endif      
       
-C  **  Creation du maillage maa1 de type MED_NON_STRUCTURE
+C  **  Creation du maillage maa1 de type non structure
 C  **  et de dimension 3
-      call efmaac(fid,'maa1',3,
-     &     MED_NON_STRUCTURE,
-     &     'un premier maillage',ret)
+      call mmhcre(fid,'maa1',2,2,
+     &     MED_UNSTRUCTURED_MESH,'un premier maillage', 
+     &     "",MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,ret)
       cret = cret + ret
 C     **  Creation du nom universel
-      call efunvc(fid,'maa1',ret)
+      call mmhunw(fid,'maa1',ret)
       cret = cret + ret
       print *,cret
       if (cret .ne. 0 ) then
@@ -89,27 +93,21 @@ C     **  Creation du nom universel
          call efexit(-1)
       endif      
       
-C  **  Creation du maillage maa2 de type MED_NON_STRUCTURE
-C  **  et de dimension 2
-      call efmaac(fid,'maa2',2,
-     &     MED_NON_STRUCTURE,
-     &     'un second maillage',ret)
+C  **  Creation du maillage maa2 de type non structure
+      call mmhcre(fid,'maa2',2,2,
+     &     MED_UNSTRUCTURED_MESH,'un second maillage', 
+     &     "",MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,ret)
       cret = cret + ret 
-C  **  Ecriture de la dimension de l'espace : maillage
-C  **  de dimension 2 dans un espace de dimension 3
-      call efespc(fid,'maa2',3,ret)
-      cret = cret + ret
-      print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation du maillage'
          call efexit(-1)
       endif      
+    
 
-C  ** Creation du maillage maa3 de type MED_STRUCTURE
-C  **  et de dimension 1
-      call efmaac(fid,'maa3',1,
-     &     MED_STRUCTURE,
-     &     'un troisieme  maillage',ret)
+C  ** Creation du maillage maa3 de type structure
+      call mmhcre(fid,'maa3',2,2,
+     &     MED_STRUCTURED_MESH,'un troisieme maillage', 
+     &     "",MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,ret)
       cret = cret + ret
       print *,cret
       if (cret .ne. 0 ) then
@@ -118,7 +116,7 @@ C  **  et de dimension 1
       endif      
 
 C **  Fermeture du fichier
-      call efferm (fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'

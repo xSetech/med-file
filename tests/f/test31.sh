@@ -1,7 +1,6 @@
 #!/bin/sh
-
 file=test31
-${CP} ${BUILDDIR}/test4.med ${BUILDDIR}/${file}.med && chmod 644 ${BUILDDIR}/${file}.med
+${CP} ${BUILDDIR}/test14.med ${BUILDDIR}/${file}.med && chmod 644 ${BUILDDIR}/${file}.med
 ${EXECDIR}/${file} test31.med > /dev/null 2>&1 && ${H5DUMP} ${BUILDDIR}/${file}.med > ${BUILDDIR}/${file}.dump  && ( \
 sed -e 's/DATATYPE  H5T_STD_I32BE//g' -e 's/DATATYPE  H5T_STD_I32LE//g'	 \
     -e 's/DATATYPE  H5T_STD_I64BE//g' -e 's/DATATYPE  H5T_STD_I64LE//g'  \

@@ -17,7 +17,7 @@ AUX_DIST	= $(ac_aux_dir)/config.guess \
 
 ##AUX_DIST_EXTRA  = $(ac_aux_dir)/
 
-EXTRA_DIST = bootstrap COPYING COPYING.LESSER $(ac_aux_dir)/automake.common
+EXTRA_DIST = bootstrap COPYING COPYING.LESSER $(ac_aux_dir)/automake.common $(ac_aux_dir)/automake.common.2.3.6
 
 MAINTAINERCLEANFILES = Makefile.in aclocal.m4 configure config-h.in stamp-h.in config.cache config.h.in config.log config.status $(AUX_DIST)
 

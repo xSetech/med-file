@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -29,11 +29,12 @@ C
 C
       integer cret, fid, ncha, nmaa, mid, mid2
       integer i, ncomp, type
-      character*16  comp(3), unit(3)
-      character*32  nom
+      character*16  comp(3), unit(3), dtunit
+      character*64  nomcha,nommaa
+      integer lmesh, ncst
 C
 C     ** Ouverture du fichier test2.med en mode lecture ajout
-      call efouvr(fid,'test2.med',MED_LECTURE_AJOUT, cret)
+      call mfiope(fid,'test2.med',MED_ACC_RDEXT, cret)
       print *,cret 
       if (cret .ne. 0 ) then
          print *,'Erreur ouverture du fichier'
@@ -42,7 +43,7 @@ C     ** Ouverture du fichier test2.med en mode lecture ajout
       print *,'On ouvre le fichier test2.med'
 C
 C     ** Lecture du nombre de champ
-      call efncha(fid,0,ncha,cret)
+      call mfdnfd(fid,ncha,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture du nombre de champ'
@@ -50,8 +51,8 @@ C     ** Lecture du nombre de champ
       endif      
       print *,'Nombre de champs dans test2.med : ',ncha
 C
-C     ** Montage du fichier test10.med (acces aux champs)
-      call efmont(fid,'test10.med',MED_CHAMP,mid,cret)
+C     ** Montage du fichier test10.med (acces aux champs et maillages)
+      call mfiomn(fid, 'test10.med', MED_FIELD, mid, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur montage du fichier'
@@ -60,7 +61,7 @@ C     ** Montage du fichier test10.med (acces aux champs)
       print *,'On monte les champs du fichier test10.med'
 C
 C     ** Lecture du nombre de champ apres montage
-      call efncha(fid,0,ncha,cret)
+      call mfdnfd(fid,ncha,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture du nombre de champ'
@@ -74,28 +75,18 @@ C
       do 10 i = 1,ncha
 C
 C        ** Lecture du nombre de composante dans le champ
-         call efncha(fid,i,ncomp,cret)
+         call mfdnfc(fid,i,ncomp,cret)
          print *,cret
          if (cret .ne. 0 ) then
             print *,'Erreur lecture du nombre de composante'
             call efexit(-1)
          endif      
 C
-C           ** Lecture des informations sur le champ
-         call efchai(fid,i,nom,type,comp,unit,ncomp,cret)
-         print *,cret
-         if (cret .ne. 0 ) then
-            print *,'Erreur lecture des infos sur le champ'
-            call efexit(-1)
-         endif      
-         print *,'Champ de nom ',nom
-         print *,' avec ', ncomp, ' composantes'
-C
  10   continue
 C    
 C
 C     ** Demontage de test10.med
-      call efdemo(fid,mid,MED_CHAMP,cret)
+      call mfioun(fid, mid, MED_FIELD, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur demontage du fichier'
@@ -104,7 +95,7 @@ C     ** Demontage de test10.med
       print *,'On demonte le fichier test10.med'
 C
 C     ** Lecture du nombre de champ apres demontage
-      call efncha(fid,0,ncha,cret)
+      call mfdnfd(fid,ncha,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture du nombre de champ'
@@ -113,7 +104,7 @@ C     ** Lecture du nombre de champ apres demontage
       print *,'Nombre de champs apres demontage : ',ncha
 C
 C     ** Fermeture du fichier
-      call efferm(fid,cret)
+      call mficlo(fid,cret)
       print *, cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'
@@ -122,7 +113,7 @@ C     ** Fermeture du fichier
       print *,'On ferme le fichier test2.med'
 C
 C     ** Creation du fichier test20.med
-      call efouvr(fid,'test20.med',MED_LECTURE_ECRITURE,cret)
+      call mfiope(fid,'test20.med',MED_ACC_RDWR,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation du fichier'
@@ -131,7 +122,7 @@ C     ** Creation du fichier test20.med
       print *,'Creation du fichier test20.med'
 C
 C     ** Montage du fichier test2.med (acces aux maillages)
-      call efmont(fid,'test2.med',MED_MAILLAGE,mid,cret)
+      call mfiomn(fid, 'test2.med', MED_MESH, mid, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur montage du fichier'
@@ -140,7 +131,7 @@ C     ** Montage du fichier test2.med (acces aux maillages)
       print *,'On monte le fichier test2.med'
 C
 C     ** Lecture du nombre de maillage apres montage
-      call efnmaa(fid,nmaa,cret)
+      call mmhnmh(fid,nmaa,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture du nombre de maillage'
@@ -149,7 +140,7 @@ C     ** Lecture du nombre de maillage apres montage
       print *,'Nombre de maillage apres montage : ', nmaa
 C
 C     ** Montage du fichier test10.med (acces aux champs)
-      call efmont(fid,'test10.med',MED_CHAMP,mid2,cret)
+      call mfiomn(fid, 'test10.med', MED_FIELD, mid2, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur montage du fichier'
@@ -158,7 +149,7 @@ C     ** Montage du fichier test10.med (acces aux champs)
       print *,'On monte le fichier test10.med'
 C
 C     ** Lecture du nombre de champs apres montage
-      call efncha(fid,0,ncha,cret)
+      call mfdnfd(fid,ncha,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture du nombre de champ'
@@ -167,7 +158,7 @@ C     ** Lecture du nombre de champs apres montage
       print *,'Nombre de champ  apres montage : ',ncha
 C
 C     ** Demontage de test10.med
-      call efdemo(fid,mid2,MED_CHAMP,cret)
+      call mfioun(fid, mid2,MED_FIELD,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur demontage du fichier'
@@ -176,7 +167,7 @@ C     ** Demontage de test10.med
       print *,'On demonte test10.med'
 C
 C     ** Demontage de test2.med
-      call efdemo(fid,mid,MED_MAILLAGE,cret)
+      call mfioun(fid, mid,MED_MESH,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur demontage du fichier'
@@ -185,7 +176,7 @@ C     ** Demontage de test2.med
       print *,'On demonte test2.med'
 C
 C     ** Fermeture du fichier
-      call efferm(fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'

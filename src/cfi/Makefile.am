@@ -1,7 +1,12 @@
 include $(top_srcdir)/config/automake.common
 
+DEFAULT_INCLUDES = -I. -I$(srcdir)
+
 noinst_LTLIBRARIES = libcfi.la
-libcfi_la_SOURCES   = equcf.c fichcf.c intercf.c jntcf.c rescf.c \
-entmaacf.c famcf.c maacf.c procf.c scalairecf.c gausscf.c exitcf.c
-libcfi_la_SOURCES   += famcf231.c famcf232.c
-libcfi_la_SOURCES   += MEDversionedApiF.cxx
+libcfi_la_SOURCES   =  librarycf.c filecf.c meshcf.c medfamilycf.c medequivalencecf.c medfiltercf.c medfieldcf.c medlinkcf.c medlocalizationcf.c medprofilecf.c medparametercf.c medsupportcf.c medjointcf.c medinterpcf.c medstructelementcf.c
+
+libcfi_la_SOURCES   += MEDversionedApi3F.cxx
+
+if WITHPMED
+libcfi_la_SOURCES   +=  parfilecf.c 
+endif

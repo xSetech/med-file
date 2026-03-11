@@ -1,0 +1,1270 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier rescf.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_7ff86333d626dd172d748ad70fa2d230.html">cfi</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier rescf.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
+<code>#include &lt;stdlib.h&gt;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
+<code>#include &lt;stdio.h&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de rescf.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a01370.jpg" border="0" usemap="#rescf_8c_map" alt=""/></div>
+<map name="rescf_8c_map" id="rescf_8c">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="135,230,194,256" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="188,80,290,107" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="314,80,410,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="223,304,319,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="258,379,372,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="315,155,408,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="203,155,291,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="432,155,523,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="311,230,412,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="436,230,519,256" /></map>
+</div>
+
+<p><a href="a00578_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#ad0b8fadafed1eb08ca8f6a8ce0afb3df">nedfchac</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfchac,EDFCHAC)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#af7822392b624e8fcada5944cd4b8881a">nedfchae</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfchae,EDFCHAE)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a22af76f109a1916432b9c6f871d8f136">nedfchal</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfchal,EDFCHAL)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#ae9541f4112385fa92ca7218916c8d685">nedfchai</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfchai,EDFCHAI)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a719bd94f153a94b872d39092d219da2e">nedfncha</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfncha,EDFNCHA)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#adb1bd2fcf1ba4580ba9fa66761eb9789">nedfnref</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnref,EDFNREF)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#aa2927ce3266834e55fbd30a83c09ff45">nedfnval</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnval,EDFNVAL)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a5632822609a3d1ca741b0b4dfca1465c">nedfnpdt</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnpdt,EDFNPDT)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a6df3f8b7edaa4a731fbeb72b7674e4dc">nedfpdti</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfpdti,EDFPDTI)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#aa37bd6acf20decedcf745074f10c0b1a">nedfrefi</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfrefi,EDFREFI)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a235e2eafb07e658093140dc0badc2cb9">nedfliee</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfliee,EDFLIEE)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a0b0e3fb37e9ed9fd3eca45b955630b86">nedfnlie</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnlie,EDFNLIE)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a9c0c521a6849c855a6adc41c7e36c113">nedfliei</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfliei,EDFLIEI)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a9761a73bcd1acc4f9fc8147ad2214075">nedfnvli</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnvli,EDFNVLI)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a8c3be43889079a72c039e2395025fab6">nedfliel</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfliel,EDFLIEL)</td></tr>
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#af971042e0be4b513519064162200afbd">nedfchac</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *data_type, char *comp, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon2, char *unit, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon3, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *n_comp)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a7d7a880268cd6379f750e369e3d10ce7">nedfchae</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon2, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *val, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *interlace, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *n, char *locname, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon5, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numco, char *profil, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon3, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *pflmod, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_ent, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_geo, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numdt, char *dt_unit, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon4, <a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *dt, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numo)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a7ed10451357ac83152ec4fa212708b6c">nedfchal</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon2, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *val, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *interlace, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numco, char *locname, char *profil, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *pflmod, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_ent, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_geo, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numdt, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numo)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a4f3ed1f1c52c008c49f100ef1d180057">nedfchai</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *ind, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *data_type, char *comp, char *unit, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *n_comp)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a33c816e64288130b844cfc5c92533c84">nedfncha</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *indice)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#aa4af93f92262526173747b1e380ebc76">nedfnref</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *typ_ent, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *typ_geo, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numdt, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numo)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#ae0d2c66dd7b8b62f87f2b0de09325033">nedfnval</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *typ_ent, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *typ_geo, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numdt, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numo, char *maa, unsigned int *lon2, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *pflmod)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a408e48930cd922cd794c2afb95b677c7">nedfnpdt</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_ent, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_geo)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a81624f31779b2afb7c66935e55d0b17f">nedfpdti</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_ent, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_geo, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *indice, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *ngauss, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numdt, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numo, char *dt_unit, <a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *dt, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *local, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *nmaa)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a50eadab0bb0c1436cb1f88c98623f34a">nedfrefi</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *cha, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_ent, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type_geo, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *indice, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numdt, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *numo, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *local, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *ngauss)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#af7c164557b1858782f53fb485dc0115e">nedfliei</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *indice, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *n)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a8b25f2f407fe7f762e84f1a526ea8a32">nedfnlie</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a3cff0d560879c0fd1d32a1bdc43b85d6">nedfliee</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *lienval, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon0, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#a1c0a1810a435bff9d967dbc0e51a13c0">nedfnvli</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00578.html#aeceb28e10da5a1b255a22a04fa7a9a2c">nedfliel</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *lienval, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *n, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1)</td></tr>
+</table>
+<hr/><h2>Documentation des macros</h2>
+<a class="anchor" id="ad0b8fadafed1eb08ca8f6a8ce0afb3df"></a><!-- doxytag: member="rescf.c::nedfchac" ref="ad0b8fadafed1eb08ca8f6a8ce0afb3df" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfchac&nbsp;&nbsp;&nbsp;F77_FUNC(edfchac,EDFCHAC)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00027">27</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af7822392b624e8fcada5944cd4b8881a"></a><!-- doxytag: member="rescf.c::nedfchae" ref="af7822392b624e8fcada5944cd4b8881a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfchae&nbsp;&nbsp;&nbsp;F77_FUNC(edfchae,EDFCHAE)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00028">28</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae9541f4112385fa92ca7218916c8d685"></a><!-- doxytag: member="rescf.c::nedfchai" ref="ae9541f4112385fa92ca7218916c8d685" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfchai&nbsp;&nbsp;&nbsp;F77_FUNC(edfchai,EDFCHAI)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00030">30</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a22af76f109a1916432b9c6f871d8f136"></a><!-- doxytag: member="rescf.c::nedfchal" ref="a22af76f109a1916432b9c6f871d8f136" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfchal&nbsp;&nbsp;&nbsp;F77_FUNC(edfchal,EDFCHAL)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00029">29</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a235e2eafb07e658093140dc0badc2cb9"></a><!-- doxytag: member="rescf.c::nedfliee" ref="a235e2eafb07e658093140dc0badc2cb9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfliee&nbsp;&nbsp;&nbsp;F77_FUNC(edfliee,EDFLIEE)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00037">37</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9c0c521a6849c855a6adc41c7e36c113"></a><!-- doxytag: member="rescf.c::nedfliei" ref="a9c0c521a6849c855a6adc41c7e36c113" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfliei&nbsp;&nbsp;&nbsp;F77_FUNC(edfliei,EDFLIEI)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00039">39</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8c3be43889079a72c039e2395025fab6"></a><!-- doxytag: member="rescf.c::nedfliel" ref="a8c3be43889079a72c039e2395025fab6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfliel&nbsp;&nbsp;&nbsp;F77_FUNC(edfliel,EDFLIEL)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00041">41</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a719bd94f153a94b872d39092d219da2e"></a><!-- doxytag: member="rescf.c::nedfncha" ref="a719bd94f153a94b872d39092d219da2e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfncha&nbsp;&nbsp;&nbsp;F77_FUNC(edfncha,EDFNCHA)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00031">31</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0b0e3fb37e9ed9fd3eca45b955630b86"></a><!-- doxytag: member="rescf.c::nedfnlie" ref="a0b0e3fb37e9ed9fd3eca45b955630b86" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnlie&nbsp;&nbsp;&nbsp;F77_FUNC(edfnlie,EDFNLIE)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00038">38</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5632822609a3d1ca741b0b4dfca1465c"></a><!-- doxytag: member="rescf.c::nedfnpdt" ref="a5632822609a3d1ca741b0b4dfca1465c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnpdt&nbsp;&nbsp;&nbsp;F77_FUNC(edfnpdt,EDFNPDT)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00034">34</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="adb1bd2fcf1ba4580ba9fa66761eb9789"></a><!-- doxytag: member="rescf.c::nedfnref" ref="adb1bd2fcf1ba4580ba9fa66761eb9789" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnref&nbsp;&nbsp;&nbsp;F77_FUNC(edfnref,EDFNREF)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00032">32</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa2927ce3266834e55fbd30a83c09ff45"></a><!-- doxytag: member="rescf.c::nedfnval" ref="aa2927ce3266834e55fbd30a83c09ff45" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnval&nbsp;&nbsp;&nbsp;F77_FUNC(edfnval,EDFNVAL)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00033">33</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9761a73bcd1acc4f9fc8147ad2214075"></a><!-- doxytag: member="rescf.c::nedfnvli" ref="a9761a73bcd1acc4f9fc8147ad2214075" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnvli&nbsp;&nbsp;&nbsp;F77_FUNC(edfnvli,EDFNVLI)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00040">40</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6df3f8b7edaa4a731fbeb72b7674e4dc"></a><!-- doxytag: member="rescf.c::nedfpdti" ref="a6df3f8b7edaa4a731fbeb72b7674e4dc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfpdti&nbsp;&nbsp;&nbsp;F77_FUNC(edfpdti,EDFPDTI)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00035">35</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa37bd6acf20decedcf745074f10c0b1a"></a><!-- doxytag: member="rescf.c::nedfrefi" ref="aa37bd6acf20decedcf745074f10c0b1a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfrefi&nbsp;&nbsp;&nbsp;F77_FUNC(edfrefi,EDFREFI)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00036">36</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="af971042e0be4b513519064162200afbd"></a><!-- doxytag: member="rescf.c::nedfchac" ref="af971042e0be4b513519064162200afbd" args="(med_int *fid, char *cha, med_int *lon1, med_int *data_type, char *comp, med_int *lon2, char *unit, med_int *lon3, med_int *n_comp)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfchac </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>data_type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>comp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>unit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon3</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>n_comp</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00052">52</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7d7a880268cd6379f750e369e3d10ce7"></a><!-- doxytag: member="rescf.c::nedfchae" ref="a7d7a880268cd6379f750e369e3d10ce7" args="(med_int *fid, char *maa, med_int *lon1, char *cha, med_int *lon2, med_int *val, med_int *interlace, med_int *n, char *locname, med_int *lon5, med_int *numco, char *profil, med_int *lon3, med_int *pflmod, med_int *type_ent, med_int *type_geo, med_int *numdt, char *dt_unit, med_int *lon4, med_float *dt, med_int *numo)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfchae </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>interlace</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>locname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon5</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numco</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>profil</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon3</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>pflmod</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>dt_unit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon4</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *&nbsp;</td>
+          <td class="paramname"> <em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00089">89</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4f3ed1f1c52c008c49f100ef1d180057"></a><!-- doxytag: member="rescf.c::nedfchai" ref="a4f3ed1f1c52c008c49f100ef1d180057" args="(med_int *fid, med_int *ind, char *cha, med_int *data_type, char *comp, char *unit, med_int *n_comp)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfchai </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>ind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>data_type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>comp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>unit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>n_comp</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00245">245</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7ed10451357ac83152ec4fa212708b6c"></a><!-- doxytag: member="rescf.c::nedfchal" ref="a7ed10451357ac83152ec4fa212708b6c" args="(med_int *fid, char *maa, med_int *lon1, char *cha, med_int *lon2, med_int *val, med_int *interlace, med_int *numco, char *locname, char *profil, med_int *pflmod, med_int *type_ent, med_int *type_geo, med_int *numdt, med_int *numo)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfchal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>interlace</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numco</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>locname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>profil</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>pflmod</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00183">183</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3cff0d560879c0fd1d32a1bdc43b85d6"></a><!-- doxytag: member="rescf.c::nedfliee" ref="a3cff0d560879c0fd1d32a1bdc43b85d6" args="(med_int *fid, char *lienval, med_int *lon0, char *maa, med_int *lon1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfliee </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>lienval</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00537">537</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af7c164557b1858782f53fb485dc0115e"></a><!-- doxytag: member="rescf.c::nedfliei" ref="af7c164557b1858782f53fb485dc0115e" args="(med_int *fid, med_int *indice, char *maa, med_int *n)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfliei </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>indice</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>n</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00499">499</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aeceb28e10da5a1b255a22a04fa7a9a2c"></a><!-- doxytag: member="rescf.c::nedfliel" ref="aeceb28e10da5a1b255a22a04fa7a9a2c" args="(med_int *fid, char *lienval, med_int *n, char *maa, med_int *lon1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfliel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>lienval</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00590">590</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a33c816e64288130b844cfc5c92533c84"></a><!-- doxytag: member="rescf.c::nedfncha" ref="a33c816e64288130b844cfc5c92533c84" args="(med_int *fid, med_int *indice)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfncha </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>indice</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00288">288</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8b25f2f407fe7f762e84f1a526ea8a32"></a><!-- doxytag: member="rescf.c::nedfnlie" ref="a8b25f2f407fe7f762e84f1a526ea8a32" args="(med_int *fid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnlie </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00520">520</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a408e48930cd922cd794c2afb95b677c7"></a><!-- doxytag: member="rescf.c::nedfnpdt" ref="a408e48930cd922cd794c2afb95b677c7" args="(med_int *fid, char *cha, med_int *lon1, med_int *type_ent, med_int *type_geo)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnpdt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_geo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00374">374</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa4af93f92262526173747b1e380ebc76"></a><!-- doxytag: member="rescf.c::nedfnref" ref="aa4af93f92262526173747b1e380ebc76" args="(med_int *fid, char *cha, med_int *lon1, med_int *typ_ent, med_int *typ_geo, med_int *numdt, med_int *numo)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnref </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>typ_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>typ_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00307">307</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae0d2c66dd7b8b62f87f2b0de09325033"></a><!-- doxytag: member="rescf.c::nedfnval" ref="ae0d2c66dd7b8b62f87f2b0de09325033" args="(med_int *fid, char *cha, med_int *lon1, med_int *typ_ent, med_int *typ_geo, med_int *numdt, med_int *numo, char *maa, unsigned int *lon2, med_int *pflmod)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnval </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>typ_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>typ_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int *&nbsp;</td>
+          <td class="paramname"> <em>lon2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>pflmod</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00339">339</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1c0a1810a435bff9d967dbc0e51a13c0"></a><!-- doxytag: member="rescf.c::nedfnvli" ref="a1c0a1810a435bff9d967dbc0e51a13c0" args="(med_int *fid, char *maa, med_int *lon1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnvli </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00565">565</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a81624f31779b2afb7c66935e55d0b17f"></a><!-- doxytag: member="rescf.c::nedfpdti" ref="a81624f31779b2afb7c66935e55d0b17f" args="(med_int *fid, char *cha, med_int *lon1, med_int *type_ent, med_int *type_geo, med_int *indice, med_int *ngauss, med_int *numdt, med_int *numo, char *dt_unit, med_float *dt, char *maa, med_int *local, med_int *nmaa)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfpdti </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>indice</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>ngauss</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>dt_unit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> *&nbsp;</td>
+          <td class="paramname"> <em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>local</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>nmaa</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00409">409</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a50eadab0bb0c1436cb1f88c98623f34a"></a><!-- doxytag: member="rescf.c::nedfrefi" ref="a50eadab0bb0c1436cb1f88c98623f34a" args="(med_int *fid, char *cha, med_int *lon1, med_int *type_ent, med_int *type_geo, med_int *indice, med_int *numdt, med_int *numo, char *maa, med_int *local, med_int *ngauss)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfrefi </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>cha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>indice</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>numo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>local</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>ngauss</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00578_source.html#l00460">460</a> du fichier <a class="el" href="a00578_source.html">rescf.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:59 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -17,14 +17,14 @@
 #ifndef MED_MODE_ACCES_HXX
 #define MED_MODE_ACCES_HXX
 
-extern "C" {
+// extern "C" {
 #include <med.h>
-}
+// }
 
 #include <map>
 
 typedef unsigned long   keyType;
-typedef med_mode_acces  valueType;
+typedef med_access_mode  valueType;
 
 class MED_MODE_ACCES : public std::map< keyType, valueType > 
 {

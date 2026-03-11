@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -31,34 +31,33 @@ C
 	integer       cret, fid,i,j
 C       ** la dimension du maillage                         **
 	integer       mdim,nind,nmaa,type,quoi,rep,typmaa
+        integer       edim,nstep,stype,atype, chgt, tsf
 C       ** nom du maillage de longueur maxi MED_TAILLE_NOM  **
-	character*32  maa
+	character*64  maa
 C       ** le nombre de noeuds                              **
 	integer       nnoe 
 C       ** table des coordonnees                            **
         real*8        coo(8)
-	character*16  comp, comp2(2)
-	character*16  unit, unit2(2)
+	character*16  nomcoo(2), unicoo(2)
 	character*200 desc
         integer       strgri(2)
 C       ** grille cartesienne                               **
 	integer       axe
         real*8        indice(4)
-	integer tmp
+	character(16)  :: dtunit
         
 C
 C       On ouvre le fichier test27.med en lecture seule
-	call efouvr(fid,'test27.med',MED_LECTURE, cret)
+	call mfiope(fid,'test27.med',MED_ACC_RDONLY, cret)
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ouverture du fichier'
 	   call efexit(-1)
 	endif      
 	print *,cret
-
 	print *,'Ouverture du fichier test27.med'
 C	
 C       Combien de maillage ?
-	call efnmaa(fid,nmaa,cret)
+	call mmhnmh(fid,nmaa,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur lecture du nombre de maillage'
@@ -71,7 +70,9 @@ C       maillages structures
 C
 C          On repere les maillages qui nous interessent
 C
-	   call efmaai(fid,i,maa,mdim,typmaa,desc,cret)
+	   call mmhmii(fid,i,maa,edim,mdim,type,desc,
+     &	               dtunit,stype,nstep,atype,
+     &		       nomcoo,unicoo,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture maillage info'
@@ -79,34 +80,36 @@ C
 	   endif      
 	   print *,'Maillage de nom : ',maa
 	   print *,'- Dimension : ',mdim
-	   if (typmaa .eq. MED_STRUCTURE) then
-	      print *,'- Type : MED_STRUCTURE'
+	   if (type.eq.MED_STRUCTURED_MESH) then
+	      print *,'- Type : structure'
 	   else
-	      print *,'- Type : MED_NON_STRUCTURE'   
+	      print *,'- Type : non structure'   
 	   endif
 C       
 C          On repere le type de la grille
-	   if (typmaa .eq. MED_STRUCTURE) then
-	      call efnagl(fid,maa,type,cret)
+	   if (type.eq.MED_STRUCTURED_MESH) then
+	      call mmhgtr(fid,maa,typmaa,cret)
 	      print *,cret
 	      if (cret .ne. 0 ) then
 		 print *,'Erreur lecture nature de la grille'
 		 call efexit(-1)
 	      endif      
-	      if (type .eq. MED_GRILLE_CARTESIENNE) then
-		 print *,'- Nature de la grille :',
-     &                   'MED_GRILLE_CARTESIENNE'
+	      if (typmaa.eq.MED_CARTESIAN_GRID) then
+		 print *,'- Nature de la grille : cartesienne'
 	      endif
-	      if (type .eq. MED_GRILLE_STANDARD) then
-		 print *,'- Nature de la grille : MED_GRILLE_STANDARD'
+	      if (typmaa.eq.MED_CURVILINEAR_GRID) then
+		 print *,'- Nature de la grille : curviligne'
 	      endif
 	   endif
 C
-C          On regarde la structure et les coordonnees de la grille MED_GRILLE_STANDARD
-	   if ((type .eq. MED_GRILLE_STANDARD) 
-     &           .and. (typmaa .eq. MED_STRUCTURE)) then
+C          On regarde la structure et les coordonnees de la grille 
+C          MED_CURVILINEAR_GRID
+	   if ((typmaa.eq.MED_CURVILINEAR_GRID) 
+     &           .and. (type.eq.MED_STRUCTURED_MESH)) then
 C
-	      call efnema(fid,maa,MED_COOR,MED_NOEUD,0,0,nnoe,cret)
+	      call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,
+     &                    MED_NONE,MED_COORDINATE,MED_NO_CMODE,
+     &                    chgt,tsf,nnoe,cret)
 	      print *,cret
 	      if (cret .ne. 0 ) then
 		 print *,'Erreur lecture nombre de noeud'
@@ -114,7 +117,8 @@ C
 	      endif      
 	      print *,'- Nombre de noeuds : ',nnoe
 C
-	      call efscol(fid,maa,mdim,strgri,cret)
+	      call mmhgsr(fid,maa,MED_NO_DT,MED_NO_IT,strgri,cret)
+	      
 	      print *,cret
 	      if (cret .ne. 0 ) then
 		 print *,'Erreur lecture structure de la grille'
@@ -122,9 +126,8 @@ C
 	      endif      
 	      print *,'- Structure de la grille : ',strgri
 C
-	      call efcool(fid,maa,mdim,coo,
-     &                        MED_FULL_INTERLACE,MED_ALL,tmp,
-     &                        0,rep,comp2,unit2,cret)
+	      call mmhcor(fid,maa,MED_NO_DT,MED_NO_IT,
+     &                    MED_FULL_INTERLACE,coo,cret) 
 	      print *,cret
 	      if (cret .ne. 0 ) then
 		 print *,'Erreur lecture des coordonnees des noeuds'
@@ -136,22 +139,24 @@ C
  20	      continue
 	   endif
 C
-	   if ((type .eq. MED_GRILLE_CARTESIENNE)
-     &          .and. (typmaa .eq. MED_STRUCTURE)) then
+	   if ((typmaa.eq.MED_CARTESIAN_GRID)
+     &          .and. (type.eq. MED_STRUCTURED_MESH)) then
 C
 	      do 30 axe=1,mdim
-		 if (axe .eq. 1) then
-		    quoi = MED_COOR_IND1
+		 if (axe.eq.1) then
+		    quoi = MED_COORDINATE_AXIS1
 		 endif
-		 if (axe .eq. 2) then
-		    quoi = MED_COOR_IND2
+		 if (axe.eq.2) then
+		    quoi = MED_COORDINATE_AXIS2
 		 endif
-		 if (axe .eq. 3) then
-		    quoi = MED_COOR_IND3
+		 if (axe.eq.3) then
+		    quoi = MED_COORDINATE_AXIS3
 		 endif
 C                Lecture de la taille de l'indice selon la dimension
 C                fournie par le parametre quoi
-		 call efnema(fid,maa,quoi,MED_NOEUD,0,0,nind,cret)
+		 call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,
+     &	                     MED_NONE,quoi,MED_NO_CMODE,
+     &	                     chgt,tsf,nind,cret)
 		 print *,cret
 		 if (cret .ne. 0 ) then
 		    print *,'Erreur lecture taille indice'
@@ -160,15 +165,15 @@ C                fournie par le parametre quoi
 		 print *,'- Axe ',axe
 		 print *,'- Nombre d indices : ',nind
 C                Lecture des indices des coordonnees de la grille
-		 call eficol(fid,maa,mdim,indice,nind,axe,comp,unit,
-     &                       cret)
+		 call mmhgcr(fid,maa,MED_NO_DT,MED_NO_IT,
+     &                       axe,indice,cret)
 		 print *,cret
 		 if (cret .ne. 0 ) then
-		    print *,'Erreur lecture indices de coordonnées'
+		    print *,'Erreur lecture indices de coordonnÃ©es'
 		    call efexit(-1)
 		 endif      
-		 print *,'- Axe ',comp
-		 print *,'  unite : ',unit
+		 print *,'- Axe ', nomcoo
+		 print *,'  unite : ',unicoo
 		 do 40 j=1,nind
 		    print *,indice(j)
  40		 continue
@@ -179,7 +184,7 @@ C
  10	continue
 C
 C       On ferme le fichier
-	call efferm (fid,cret)
+	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

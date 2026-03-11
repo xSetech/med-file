@@ -1,0 +1,283 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier generateDatas.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_ba46011aeafd781e3c350f50ac4ad407.html">tests</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_5124420abfaa3d1f7b40d5fd87968e2e.html">parallel</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier generateDatas.h</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de generateDatas.h:</div>
+<div class="dynsection">
+<div class="center"><img src="a00948.jpg" border="0" usemap="#generateDatas_8h_map" alt=""/></div>
+<map name="generateDatas_8h_map" id="generateDatas_8h">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="56,80,115,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="88,155,184,181" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="79,229,194,256" /></map>
+</div>
+<div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dynsection">
+<div class="center"><img src="a00949.jpg" border="0" usemap="#generateDatas_8hdep_map" alt=""/></div>
+<map name="generateDatas_8hdep_map" id="generateDatas_8hdep">
+<area shape="rect" href="a00129.html" title="filterBlockOfentities.c" alt="" coords="5,80,152,107" /></map>
+</div>
+
+<p><a href="a00135_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00135.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&nbsp;&nbsp;&nbsp;1</td></tr>
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00135.html#ada2a647e823c56b74ff3878a33d3cc9b">generateFullIDatas</a> (const int myrank, const int lastrank, const int sizeoftype, const <a class="el" href="a00174.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a> profilemode, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> profilesize, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const profilearray, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> start, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> stride, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> count, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> blocksize, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> lastblocksize, const int nbofentities, const int nbofvaluesperentity, const int nbofconstituentpervalue, <a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> **valuesarray)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00135.html#ab28c1b36a83f43270b7c3016a0fc8e71">generateNoIDatas</a> (const int myrank, const int lastrank, const int sizeoftype, const <a class="el" href="a00174.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a> storagemode, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> profilearraysize, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const profilearray, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> start, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> stride, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> count, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> blocksize, const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> lastblocksize, const int nbofentities, const int nbofvaluesperentity, const int nbofconstituentpervalue, <a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> **valuesarray)</td></tr>
+</table>
+<hr/><h2>Documentation des macros</h2>
+<a class="anchor" id="a8e315da8f14d473c025c8a1f6af2f979"></a><!-- doxytag: member="generateDatas.h::MESGERR" ref="a8e315da8f14d473c025c8a1f6af2f979" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MESGERR&nbsp;&nbsp;&nbsp;1</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00135_source.html#l00022">22</a> du fichier <a class="el" href="a00135_source.html">generateDatas.h</a>.</p>
+
+</div>
+</div>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="ada2a647e823c56b74ff3878a33d3cc9b"></a><!-- doxytag: member="generateDatas.h::generateFullIDatas" ref="ada2a647e823c56b74ff3878a33d3cc9b" args="(const int myrank, const int lastrank, const int sizeoftype, const med_storage_mode profilemode, const med_size profilesize, const med_int *const profilearray, const med_size start, const med_size stride, const med_size count, const med_size blocksize, const med_size lastblocksize, const int nbofentities, const int nbofvaluesperentity, const int nbofconstituentpervalue, med_float **valuesarray)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void generateFullIDatas </td>
+          <td>(</td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>myrank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>lastrank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>sizeoftype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a>&nbsp;</td>
+          <td class="paramname"> <em>profilemode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>profilesize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>profilearray</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>stride</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>blocksize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>lastblocksize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nbofentities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nbofvaluesperentity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nbofconstituentpervalue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> **&nbsp;</td>
+          <td class="paramname"> <em>valuesarray</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00134_source.html#l00025">25</a> du fichier <a class="el" href="a00134_source.html">generateDatas.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab28c1b36a83f43270b7c3016a0fc8e71"></a><!-- doxytag: member="generateDatas.h::generateNoIDatas" ref="ab28c1b36a83f43270b7c3016a0fc8e71" args="(const int myrank, const int lastrank, const int sizeoftype, const med_storage_mode storagemode, const med_size profilearraysize, const med_int *const profilearray, const med_size start, const med_size stride, const med_size count, const med_size blocksize, const med_size lastblocksize, const int nbofentities, const int nbofvaluesperentity, const int nbofconstituentpervalue, med_float **valuesarray)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void generateNoIDatas </td>
+          <td>(</td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>myrank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>lastrank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>sizeoftype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a3f7b3a3c5ddcaba3fa1741a367503c8d">med_storage_mode</a>&nbsp;</td>
+          <td class="paramname"> <em>storagemode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>profilearraysize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>profilearray</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>stride</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>blocksize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>lastblocksize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nbofentities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nbofvaluesperentity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nbofconstituentpervalue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> **&nbsp;</td>
+          <td class="paramname"> <em>valuesarray</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00134_source.html#l00097">97</a> du fichier <a class="el" href="a00134_source.html">generateDatas.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:32 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

@@ -18,14 +18,18 @@
 #ifndef MED_HDFI231_H
 #define MED_HDFI231_H
 
-#ifdef __cplusplus
- extern "C" {
-#endif
+/* #ifdef __cplusplus */
+/*  extern "C" { */
+/* #endif */
 
 # include <med.h>
 
+/* #ifdef __cplusplus */
+/*  } */
+/* #endif */
+
 #ifdef __cplusplus
- }
+ extern "C" {
 #endif
 
 extern
@@ -49,5 +53,8 @@ med_err MED231champLire(med_idt fid,char *maa, char *cha, unsigned char *val,med
 extern
 med_err MED231getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int ncomp,
 			  med_entite_maillage entite);
+#ifdef __cplusplus
+ }
+#endif
 
 #endif

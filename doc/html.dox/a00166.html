@@ -1,0 +1,143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier MAJ_236_300_joint.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_a46d7e16343b264a6f70ad9d6544d474.html">medimport</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_c61f7ac308242b81179c815928c57e7c.html">2.3.6</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier MAJ_236_300_joint.c</h1><code>#include &quot;<a class="el" href="a00187_source.html">med_config.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00198_source.html">med_outils.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00204_source.html">med_versioned.h</a>&quot;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
+<code>#include &quot;<a class="el" href="a00160_source.html">MAJ_236_300.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00171_source.html">MAJ_version.h</a>&quot;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de MAJ_236_300_joint.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a00976.jpg" border="0" usemap="#MAJ__236__300__joint_8c_map" alt=""/></div>
+<map name="MAJ__236__300__joint_8c_map" id="MAJ__236__300__joint_8c">
+<area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="515,230,616,256" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="253,80,349,107" /><area shape="rect" href="a00204.html" title="med_versioned.h" alt="" coords="677,80,800,107" /><area shape="rect" href="a00160.html" title="MAJ_236_300.h" alt="" coords="915,80,1032,107" /><area shape="rect" href="a00171.html" title="MAJ_version.h" alt="" coords="1056,80,1165,107" /><area shape="rect" href="a00174.html" title="med.h" alt="" coords="431,230,489,256" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="413,155,507,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="205,155,293,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="40,155,131,182" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="412,304,508,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="596,379,711,406" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="305,230,407,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="93,230,176,256" /><area shape="rect" href="a00211.html" title="med_versioned_proto_en.h" alt="" coords="1112,155,1296,182" /><area shape="rect" href="a00210.html" title="med_versioned_proto.h" alt="" coords="925,155,1088,182" /><area shape="rect" href="a00208.html" title="med_versioned_hdfi.h" alt="" coords="749,155,901,182" /><area shape="rect" href="a00206.html" title="med_versioned_cfi.h" alt="" coords="581,155,725,182" /></map>
+</div>
+
+<p><a href="a00166_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00166.html#a225cad16cf8ed52f4de946d8489399fb">afficheCorres</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const maa, char *jnt, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> typ_ent_local, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> typ_geo_local, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> typ_ent_distant, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> typ_geo_distant, char *type)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00166.html#a493ec1f19c607791042594f3d150e02a">MAJ_236_300_joint</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const maa)</td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="a225cad16cf8ed52f4de946d8489399fb"></a><!-- doxytag: member="MAJ_236_300_joint.c::afficheCorres" ref="a225cad16cf8ed52f4de946d8489399fb" args="(med_idt fid, const char *const maa, char *jnt, med_entity_type typ_ent_local, med_geometry_type typ_geo_local, med_entity_type typ_ent_distant, med_geometry_type typ_geo_distant, char *type)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int afficheCorres </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>jnt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>typ_ent_local</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>typ_geo_local</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>typ_ent_distant</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>typ_geo_distant</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>type</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00166_source.html#l00121">121</a> du fichier <a class="el" href="a00166_source.html">MAJ_236_300_joint.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a493ec1f19c607791042594f3d150e02a"></a><!-- doxytag: member="MAJ_236_300_joint.c::MAJ_236_300_joint" ref="a493ec1f19c607791042594f3d150e02a" args="(med_idt fid, const char *const maa)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MAJ_236_300_joint </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>maa</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00166_source.html#l00038">38</a> du fichier <a class="el" href="a00166_source.html">MAJ_236_300_joint.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:33 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

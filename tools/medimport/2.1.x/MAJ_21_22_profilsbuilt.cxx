@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,21 +15,19 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 #include <string.h>
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include <hdf5.h>
 #include "med21.h"
@@ -48,7 +46,7 @@ void MAJ_21_22_profils(med_idt fid,med_int nprofil)
   for (i=0;i<nprofil;i++)
     {    
       /* on recupere le nom du profil */
-      ret = _MEDobjetIdentifier(fid,MED_PROFILS,i,nom);
+      ret = _MEDobjetIdentifier(fid,(char *) MED_PROFILS,i,nom);
       EXIT_IF(ret < 0,"Identification d'un profil",NULL);
       fprintf(stdout,"  >>> Normalisation du profil [%s] \n",nom);
 
@@ -56,10 +54,10 @@ void MAJ_21_22_profils(med_idt fid,med_int nprofil)
       strcpy(chemin,MED_PROFILS);
       strcat(chemin,nom);
       gid = _MEDdatagroupOuvrir(fid,chemin); 
-      EXIT_IF(gid < 0,"AccËs au profil",nom);
+      EXIT_IF(gid < 0,"Acc√®s au profil",nom);
 
       /* On change l'attribut MED_NOM_N => MED_NOM_NBR */
-      ret = _MEDattrEntierLire(gid,"N",&att);
+      ret = _MEDattrEntierLire(gid,(char *) "N",&att);
       EXIT_IF(ret < 0,"Lecture de l'attribut MED_NOM_N",NULL);
       ret = H5Adelete(gid,"N");
       EXIT_IF(ret < 0,"Destruction de l'attribut MED_NOM_N",NULL);
@@ -70,7 +68,7 @@ void MAJ_21_22_profils(med_idt fid,med_int nprofil)
       ret = _MEDdatagroupFermer(gid);
       EXIT_IF(ret < 0,"Fermeture de l'acces au profil",nom);
 
-      fprintf(stdout,"  >>> Normalisation du profil [%s] effectuÈe \n",nom);
+      fprintf(stdout,"  >>> Normalisation du profil [%s] effectu√©e \n",nom);
     }
 }
 

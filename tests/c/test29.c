@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,11 +27,11 @@
 #include <med_utils.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 int main (int argc, char **argv)
@@ -40,53 +40,55 @@ int main (int argc, char **argv)
 {
   med_idt fid;
 
-  char maa[MED_TAILLE_NOM+1]= "maa1";
-  char jnt[MED_TAILLE_NOM+1] = "joint";
-  char des_jnt[MED_TAILLE_DESC+1] = "joint avec le sous-domaine 2";
-  char maa_distant[MED_TAILLE_NOM+1]= "maa1";
+  char maa[MED_NAME_SIZE+1]= "maa1";
+  char jnt[MED_NAME_SIZE+1] = "joint";
+  char des_jnt[MED_COMMENT_SIZE+1] = "joint avec le sous-domaine 2";
+  char maa_distant[MED_NAME_SIZE+1]= "maa1";
   med_int dom_dist = 2;
 
   med_int mdim = 3;
   med_int ncor = 3;
   med_int cor[6] = {1,2,3,4,5,6};
   med_int cor2[6] = {10,20,30,40,50,60};
+  char nomcoo[3*MED_SNAME_SIZE+1] = "x               y               z               ";
+  char unicoo[3*MED_SNAME_SIZE+1] = "cm              cm              cm              ";
+
 
   /* Creation du fichier "test29.med" */
-  if ((fid = MEDouvrir("test29.med",MODE_ACCES)) < 0) {
+  if ((fid = MEDfileOpen("test29.med",MODE_ACCES)) < 0) {
     MESSAGE("Erreur a la creation du fichier test29.med");
     return -1;
   }
-  
-  /* Creation du maillage */
-  if (MEDmaaCr(fid,maa,3,MED_NON_STRUCTURE,
-		   "Un maillage pour test29") < 0) {
-    MESSAGE("Erreur a la creation du maillage");
+
+  if (MEDmeshCr( fid, maa, mdim, mdim, MED_UNSTRUCTURED_MESH,
+		 "un maillage pour test29","s", MED_SORT_DTIT,
+		 MED_CARTESIAN, nomcoo, unicoo) < 0) {
+    MESSAGE("Erreur a la creation du maillage : "); SSCRUTE(maa);
     return -1;
   }
-  
+
   /* Creation du joint */
-  if (MEDjointCr(fid,maa,jnt,des_jnt,dom_dist,maa_distant) < 0) {
+  if (MEDsubdomainJointCr(fid,maa,jnt,des_jnt,dom_dist,maa_distant) < 0) {
     MESSAGE("Erreur a la creation du joint");
     return -1;
   }
 
   /* Ecriture de la correspondance Noeud, Noeud */
-  if (MEDjointEcr(fid,maa,jnt,cor,ncor,
-		      MED_NOEUD,0,MED_NOEUD,0) < 0) {
+  if (MEDsubdomainCorrespondenceWr(fid,maa,jnt,MED_NO_DT,MED_NO_IT,
+				   MED_NODE,MED_NONE,MED_NODE,MED_NONE,ncor,cor) < 0) {
     MESSAGE("Erreur a l'ecriture du tableau des correspondances (noeud,noeud)");
     return -1;
   }
-			
 
   /* Ecriture de la correspondance Noeud Maille */
-  if (MEDjointEcr(fid,maa,jnt,cor2,ncor,
-                      MED_NOEUD,0,MED_MAILLE,MED_TRIA3) < 0) {
+  if (MEDsubdomainCorrespondenceWr(fid,maa,jnt,MED_NO_DT,MED_NO_IT,
+				   MED_NODE,MED_NONE,MED_CELL,MED_TRIA3,ncor,cor2) < 0) {
     MESSAGE("Erreur a l'ecriture du tableau des correspondances (noeud,maille TRIA3)");
     return -1;
   }
 
   /* Fermeture du fichier */
-  if (MEDfermer(fid) < 0) {
+  if (MEDfileClose(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier");
     return -1;
   }

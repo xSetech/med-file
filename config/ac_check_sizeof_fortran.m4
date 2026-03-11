@@ -1,3 +1,20 @@
+dnl  This file is part of MED.
+dnl
+dnl  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+dnl  MED is free software: you can redistribute it and/or modify
+dnl  it under the terms of the GNU Lesser General Public License as published by
+dnl  the Free Software Foundation, either version 3 of the License, or
+dnl  (at your option) any later version.
+dnl
+dnl  MED is distributed in the hope that it will be useful,
+dnl  but WITHOUT ANY WARRANTY; without even the implied warranty of
+dnl  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+dnl  GNU Lesser General Public License for more details.
+dnl
+dnl  You should have received a copy of the GNU Lesser General Public License
+dnl  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+dnl
+
 AC_DEFUN([AC_CHECK_SIZEOF_FORTRAN], [
   AC_REQUIRE([AC_F77_WRAPPERS])
   AC_CACHE_CHECK([size of Fortran [$1]], [ac_cv_sizeof_fortran_[]translit($1, [A-Z *], [a-z_p])],[
@@ -27,12 +44,12 @@ AC_DEFUN([AC_CHECK_SIZEOF_FORTRAN], [
         {
           size_val = (i2p - i1p);
         }
-        main() {
+        int main() {
           FILE *f=fopen ("conftestval","w");
           if (!f) return 1;
           /* Call the Fortran function */
           FSIZE ();
-          fprintf (f, "%d\n", size_val);
+          fprintf (f, "%ld\n", size_val);
           return 0;
         }
      ])

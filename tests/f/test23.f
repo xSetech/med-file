@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -26,24 +26,29 @@ C
 	implicit none
 	include 'med.hf'
 C	
-	integer cret, fid,mdim
-	parameter  (mdim = 3)
-	character*32 maa 	
+	integer cret, fid,mdim,sdim
+	parameter  (mdim = 2, sdim = 2)
+	character*64 maa 	
         integer ni, n
 	parameter (ni=4, n=3)
 	integer index(ni)
 	character*16 nom(n)
 	integer num(n),fam(n)
         integer con(16)
+C       ** tables des noms et des unites des coordonnees    **
+C           profil : (dimension)                            **
+	character*16 nomcoo(2)
+	character*16 unicoo(2)
 C
 	data con  / 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 /    
 	data nom  / "poly1", "poly2", "poly3"/ 
 	data num  / 1,2,3 /, fam /0,-1,-2/
 	data index /1,6,12,17/
 	data maa /"maa1"/
+	data nomcoo /"x","y"/, unicoo /"cm","cm"/
 
 C       ** Creation du fichier test23.med                   **
- 	call efouvr(fid,'test23.med',MED_LECTURE_ECRITURE, cret)
+	call mfiope(fid,'test23.med',MED_ACC_RDWR, cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du fichier'
@@ -52,8 +57,9 @@ C       ** Creation du fichier test23.med                   **
 	print *,'Creation du fichier test23.med'
 
 C       ** Creation du maillage          **
-	call efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
-     &                 'un maillage pour test23',cret)
+	call mmhcre(fid,maa,mdim,sdim,
+     &     MED_UNSTRUCTURED_MESH,'un maillage pour test 23', 
+     &     "",MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du maillage'
@@ -62,7 +68,8 @@ C       ** Creation du maillage          **
 	print *,'Creation du maillage'
 
 C       ** Ecriture de la connectivite des mailles polygones **
-	call efpgce(fid,maa,index,ni,con,MED_MAILLE,MED_NOD,cret) 
+	call mmhpgw(fid,maa,MED_NO_DT,MED_NO_IT,MED_UNDEF_DT,MED_CELL,
+     &              MED_NODAL,ni,index,con,cret)
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des connectivite polygones'
 	   call efexit(-1)
@@ -72,8 +79,8 @@ C       ** Ecriture de la connectivite des mailles polygones **
      & MED_POLYGONE'
 
 C       ** Ecriture des noms des mailles polygones          **
-	call efnome(fid,maa,nom,n,MED_MAILLE,MED_POLYGONE,
-     &		       cret)
+	call mmheaw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_POLYGON,n,nom,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des noms polygones'
@@ -82,8 +89,8 @@ C       ** Ecriture des noms des mailles polygones          **
 	print *,'Ecriture des noms des polygones'
 
 C       ** Ecriture des numeros des mailles polygones **
-	call efnume(fid,maa,num,n,MED_MAILLE,MED_POLYGONE,
-     &                 cret)
+        call mmhenw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_POLYGON,n,num,cret)
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des numeros polygones'
 	   call efexit(-1)
@@ -91,9 +98,9 @@ C       ** Ecriture des numeros des mailles polygones **
 	print *,cret
 	print *,'Ecriture des numeros des polygones'
 
-C	** Ecriture des numeros des familles des segments  **
-	call effame(fid,maa,fam,n,
-     &              MED_MAILLE,MED_POLYGONE,cret)
+C	** Ecriture des numeros des familles des mailles polygones  **
+        call mmhfnw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_POLYGON,n,fam,cret)	    
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des numeros de famille polygones'
 	   call efexit(-1)
@@ -102,7 +109,7 @@ C	** Ecriture des numeros des familles des segments  **
 	print *,'Ecriture des numeros de familles des polygones'
 
 C       ** Fermeture du fichier                            **
-	call efferm (fid,cret)
+	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

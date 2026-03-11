@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -29,7 +29,7 @@ program test17
   implicit none
   include 'med.hf'
 
-  integer      :: cret,ret, fid, nse2, mdim 
+  integer      :: cret,ret, fid, nse2, mdim, sdim 
   integer,     allocatable, dimension(:) ::se2
   character*16, allocatable, dimension(:) ::nomse2
   integer,     allocatable, dimension(:) ::numse2,nufase2 
@@ -38,31 +38,35 @@ program test17
   character*16, allocatable, dimension(:) ::nomtr3
   integer,     allocatable, dimension(:) ::numtr3
   integer,     allocatable, dimension(:) ::nufatr3
-  character*32  :: maa = "maa1"
+  character*64  :: maa
   character*200 :: desc
-  logical      :: inoele1,inuele1,inoele2,inuele2
+  integer      :: inoele1,inuele1,inoele2,inuele2,ifaele1,ifaele2
   integer      tse2,ttr3
-  integer i,type
+  integer i,type,rep,nstep,stype
+  integer chgt,tsf
+  character*16 nomcoo(2)
+  character*16 unicoo(2)
+  character*16 dtunit
 
   !   ** Ouverture du fichier test16.med en lecture seule **
-  call efouvr(fid,'test16.med',MED_LECTURE, cret)
+  call mfiope(fid,'test16.med',MED_ACC_RDONLY, cret)
   print *,cret
 
   !   ** Lecture des informations sur le 1er maillage **
   if (cret.eq.0) then
-     call efmaai(fid,1,maa,mdim,type,desc,cret)
+     call mmhmii(fid,1,maa,sdim,mdim,type,desc,dtunit,stype,nstep,rep,nomcoo,unicoo,cret)
      print *,"Maillage de nom : ",maa," et de dimension ",mdim
   endif
   print *,cret
 
    !  ** Lecture du nombre de triangles et de segments **
   if (cret.eq.0) then
-     call efnema(fid,maa,MED_CONN,MED_ARETE,MED_SEG2,MED_DESC,nse2,cret)
+     call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,MED_SEG2,MED_CONNECTIVITY,MED_DESCENDING,chgt,tsf,nse2,cret)
   endif
   print *,cret
 
   if (cret.eq.0) then
-     call efnema(fid,maa,MED_CONN,MED_MAILLE,MED_TRIA3,MED_DESC,ntr3,cret)
+     call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_TRIA3,MED_CONNECTIVITY,MED_DESCENDING,chgt,tsf,ntr3,cret)
   endif
   print *,cret
 
@@ -80,8 +84,8 @@ program test17
   !     - Numeros (optionnel)
   !     - Numeros de familles **
   if (cret.eq.0) then
-     call efelel(fid,maa,mdim,se2,MED_NO_INTERLACE,nomse2,inoele1,numse2,inuele1,    &
-          &			  nufase2,nse2,MED_ARETE,MED_SEG2,MED_DESC,cret)
+     call mmhelr(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,MED_SEG2,MED_DESCENDING,MED_NO_INTERLACE,se2,&
+                 inoele1,nomse2,inuele1,numse2,ifaele1,nufase2,cret)
   endif
   print *,cret
         
@@ -92,24 +96,24 @@ program test17
   !     - Numeros (optionnel)
   !     - Numeros de familles **
   if (cret.eq.0) then
-     call efelel(fid,maa,mdim,tr3,MED_NO_INTERLACE,nomtr3,inoele2,numtr3,inuele2,  &
-          &			  nufatr3,ntr3,MED_MAILLE,MED_TRIA3,MED_DESC,cret)
+     call mmhelr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_TRIA3,MED_DESCENDING,MED_NO_INTERLACE,tr3,&
+                 inoele2,nomtr3,inuele2,numtr3,ifaele2,nufatr3,cret)
   endif
   print *,cret
  
   ! ** Fermeture du fichier **
-  call efferm (fid,cret)
+  call mficlo(fid,cret)
   print *,cret
 	
   ! ** Affichage **
   if (cret.eq.0) then
-      print *,"Connectivite des segments : ",nse2
+      print *,"Connectivite des segments : ",se2
      
-      if (inoele1) then
+      if (inoele1 .eq. MED_TRUE) then
          print *,"Noms des segments : ",nomse2
       endif
 
-      if (inuele1) then
+      if (inuele1 .eq. MED_TRUE) then
          print *,"Numeros des segments : ",numse2
       endif
 
@@ -118,11 +122,11 @@ program test17
       
       print *,"Connectivite des triangles : ",tr3
       
-      if (inoele2) then
+      if (inoele2 .eq. MED_TRUE) then
          print *,"Noms des triangles :", nomtr3
       endif
 
-      if (inuele2) then
+      if (inuele2 .eq. MED_TRUE) then
 	  print *,"Numeros des triangles :", numtr3
       endif
 

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -18,7 +18,7 @@
 /******************************************************************************
  * - Nom du fichier : test11.c
  *
- * - Description : lecture de champs de resultats MED 
+ * - Description : lecture de champs de resultats MED
  *
  *****************************************************************************/
 
@@ -28,21 +28,21 @@
 #include <string.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 #ifndef USER_INTERLACE
 #define USER_INTERLACE MED_FULL_INTERLACE
 #endif
 
-#define USER_MODE MED_COMPACT
+#define USER_MODE MED_COMPACT_PFLMODE
 
-med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int ncomp,
-                    med_entite_maillage entite, med_mode_switch stockage);
+med_err getFieldsOn(med_idt fid, char * nomcha, med_field_type typcha, med_int ncomp,
+		    med_entity_type entite, med_switch_mode stockage, med_int ncstp);
 
 int main (int argc, char **argv)
 
@@ -51,22 +51,36 @@ int main (int argc, char **argv)
   med_err ret,lret;
   med_idt fid;
   char * fichier = NULL;
-  char maa[MED_TAILLE_NOM+1]="";
-  char desc[MED_TAILLE_DESC+1]="";
-  char pflname[MED_TAILLE_NOM+1]="",nomlien[MED_TAILLE_NOM+1]="";
-  char locname[MED_TAILLE_NOM+1]="";
+  char maa[MED_NAME_SIZE+1]="";
+  char desc[MED_COMMENT_SIZE+1]="";
+  char pflname[MED_NAME_SIZE+1]="",nomlien[MED_NAME_SIZE+1]="";
+  char _meshname [MED_NAME_SIZE+1]="";
+  char _dtunit [MED_SNAME_SIZE+1]="";
+  char locname[MED_NAME_SIZE+1]="";
   char * lien = NULL;
   char *comp= NULL, *unit= NULL;
-  char nomcha  [MED_TAILLE_NOM+1]="";
-  med_int mdim,ncomp,ncha,npro,nln,pflsize,*pflval,nval;
-  med_int ngauss,nloc;
+  char nomcha  [MED_NAME_SIZE+1]="";
+  med_int mdim=0,sdim=0,ncomp,ncha,npro,nln,pflsize,*pflval,nval;
+  med_int _ncstp=0,ngauss=0,nloc=0,locsdim=0,lnsize=0;
   int t1,t2,t3;
-  med_type_champ typcha;
-  med_maillage type;
-  med_geometrie_element type_geo;
+  med_field_type    typcha;
+  med_geometry_type type_geo;
   med_float *refcoo, *gscoo, *wg;
   int i,j;
-  
+  med_bool _local;
+
+  char dtunit[MED_SNAME_SIZE+1]="";
+  char nomcoo[3*MED_SNAME_SIZE+1]="";
+  char unicoo[3*MED_SNAME_SIZE+1]="";
+  char geointerpname[MED_NAME_SIZE+1]="";
+  char ipointstructmeshname[MED_NAME_SIZE+1]="";
+  med_mesh_type type;
+  med_sorting_type sort;
+  med_int nstep=0;
+  med_axis_type rep;
+  med_int nsectionmeshcell;
+  med_geometry_type sectiongeotype;
+
   if (argc != 2) {
     MESSAGE("Aucun nom de fichier precise, fichier test10.med utilise ");
     fichier = "test10.med";
@@ -76,93 +90,134 @@ int main (int argc, char **argv)
 
 
   /* Ouverture du fichier med */
-  if ((fid = MEDouvrir(fichier,MED_LECTURE)) < 0){
+  if ((fid = MEDfileOpen(fichier,MED_ACC_RDONLY)) < 0){
     MESSAGE("Erreur a l'ouverture du fichier : ");SSCRUTE(fichier);
     return -1;
   }
-   
+
   ret = 0;
-  
-  /* infos sur le premier maillage */
-  if (  MEDmaaInfo(fid,1,maa,&mdim,&type,desc) < 0 ) {
-    MESSAGE("Erreur a la lecture des informations sur le maillage : ");
-    SSCRUTE(maa);ISCRUTE(mdim);ISCRUTE_int(type);SSCRUTE(desc);
+
+
+ /* Lecture des infos concernant le premier maillage */
+  if ( MEDmeshInfo( fid, 1,  maa, &sdim, &mdim, &type, desc, dtunit, &sort,
+		    &nstep,  &rep, nomcoo,unicoo) < 0 ) {
+    MESSAGE("Erreur a la lecture des informations sur le maillage : ");SSCRUTE(maa);
     return -1;
+  } else {
+    printf("Maillage de nom : |%s| , de dimension : "IFORMAT" , et de type %d\n",maa,mdim,type);
+    printf("\t -Dimension de l'espace : "IFORMAT"\n",sdim);
+    printf("\t -Description du maillage : %s\n",desc);
+    printf("\t -Noms des axes : |%s|\n",nomcoo);
+    printf("\t -Unités des axes : |%s|\n",unicoo);
+    printf("\t -Type de repère : %d\n",rep);
+    printf("\t -Nombre d'étapes de calcul : "IFORMAT"\n",nstep);
+    printf("\t -Unité des dates : |%s|\n",dtunit);
   }
-  
-  printf("Maillage de nom |%s| et de dimension "IFORMAT" \n",maa,mdim);
+
 
   /* combien de champs dans le fichier */
-  if ((ncha = MEDnChamp(fid,0)) < 0) {
+  if ((ncha = MEDnField(fid)) < 0) {
     MESSAGE("Impossible de lire le nombre de champs : ");ISCRUTE(ncha);
     return ncha;
   }
-  
+
   printf("Nombre de champs : "IFORMAT" \n",ncha);
-  
+
   /* lecture de tous les champs  */
   for (i =0;i<ncha;i++) {
     lret = 0;
     printf("\nChamp numero : %d \n",i+1);
-    
+
     /* Lecture du nombre de composantes */
-    if ((ncomp = MEDnChamp(fid,i+1)) < 0) {
-      MESSAGE("Erreur a la lecture du nombre de composantes : "); ISCRUTE(ncomp); 
+    if ((ncomp = MEDfieldnComponent(fid,i+1)) < 0) {
+      MESSAGE("Erreur a la lecture du nombre de composantes : "); ISCRUTE(ncomp);
       ret = -1; continue;
     }
-    
+
     /* Lecture du type du champ, des noms des composantes et du nom de l'unite*/
-    comp = (char*) malloc(ncomp*MED_TAILLE_PNOM+1);
+    comp = (char*) malloc(ncomp*MED_SNAME_SIZE+1);
     EXIT_IF(comp == NULL,NULL,NULL);
-    unit = (char*) malloc(ncomp*MED_TAILLE_PNOM+1);
+    unit = (char*) malloc(ncomp*MED_SNAME_SIZE+1);
     EXIT_IF(unit == NULL,NULL,NULL);
-      
-    if ( MEDchampInfo(fid,i+1,nomcha,&typcha,comp,unit,ncomp) < 0 ) {
-      MESSAGE("Erreur a la demande d'information sur les champs : "); 
+
+    if ( MEDfieldInfo(fid,i+1,nomcha,_meshname,&_local,&typcha,comp,unit,_dtunit,&_ncstp) < 0 ) {
+      MESSAGE("Erreur a la demande d'information sur les champs : ");
       ISCRUTE_int(i+1);SSCRUTE(nomcha);ISCRUTE_int(typcha);SSCRUTE(comp);SSCRUTE(unit);
       ISCRUTE(ncomp);
       ret = -1; continue;
     }
-      
+
+
     printf("Nom du champ : |%s| de type %d\n",nomcha,typcha);
+    printf("Nombre de composantes : |"IFORMAT"|\n",ncomp);
     printf("Nom des composantes : |%s|\n",comp);
     printf("Unites des composantes : |%s| \n",unit);
+    printf("Unites des dates  : |%s| \n",_dtunit);
+    printf("Le maillage associé est |%s|\n",_meshname);
+    printf("Nombre de séquences de calcul |"IFORMAT"|\n",_ncstp);
+
+      /* Le maillage reference est-il porte par un autre fichier */
+    if ( !_local ) {
+
+      if ( (lnsize=MEDlinkInfoByName(fid,_meshname) ) < 0 )  {
+	MESSAGE("Erreur a la lecture de la taille du lien : ");
+	SSCRUTE(_meshname);
+	ret = -1;
+      } else {
+
+	lien = malloc((lnsize+1)*sizeof(char));
+	  EXIT_IF(lien == NULL,NULL,NULL);
+
+	  if ( MEDlinkRd(fid,_meshname, lien) < 0 )  {
+	    MESSAGE("Erreur a la lecture du lien : ");
+	    SSCRUTE(_meshname);SSCRUTE(lien);
+	    ret = -1;
+	  } else {
+	    printf("\tLe maillage |%s| est porte par un fichier distant |%s|\n",_meshname,lien);
+	  }
+	  free(lien);
+	}
+      }
     
     free(comp);
     free(unit);
     
       
-    lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_NOEUD, USER_INTERLACE );
+    lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_NODE, USER_INTERLACE,_ncstp );
     
-    if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_MAILLE, USER_INTERLACE );
+    if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_CELL, USER_INTERLACE,_ncstp );
     else { MESSAGE("Erreur a la lecture des champs aux noeuds "); ret = -1; continue;}
    
-    if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_FACE,USER_INTERLACE);
+    if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_DESCENDING_FACE,USER_INTERLACE,_ncstp);
     else { MESSAGE("Erreur a la lecture des champs aux mailles "); ret = -1; continue;}
    
-    if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_ARETE,USER_INTERLACE);
+    if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_DESCENDING_EDGE,USER_INTERLACE,_ncstp);
     else {MESSAGE("Erreur a la lecture des champs aux faces "); ret = -1; continue;}
     
-    if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_NOEUD_MAILLE,USER_INTERLACE);
+    if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_NODE_ELEMENT,USER_INTERLACE,_ncstp);
     else {MESSAGE("Erreur a la lecture des champs aux aretes"); ret = -1; continue;}
     
+    /*TODO */
+/*     if (lret == 0) lret = getFieldsOn(fid, nomcha, typcha, ncomp, MED_STRUCT_ELEMENT,USER_INTERLACE,_ncstp); */
+/*     else {MESSAGE("Erreur a la lecture des champs aux éléments de structure"); ret = -1; continue;} */
+    
     if  (lret != 0) {MESSAGE("Erreur a la lecture des champs aux noeuds des mailles "); ret = -1;};
-  } 
-  
+  }
+
 
   /* Interrogation des profils */
-  npro = MEDnProfil(fid);
-  
+  npro = MEDnProfile(fid);
+
   printf("\nNombre de profils stockes : "IFORMAT"\n\n",npro);
   for (i=1 ; i <= npro ; i++ ) {
-    if ( MEDprofilInfo(fid, i, pflname, &nval) < 0)  {
-      MESSAGE("Erreur a la demande d'information sur le profil n� : "); ISCRUTE_int(i);
+    if ( MEDprofileInfo(fid, i, pflname, &nval) < 0)  {
+      MESSAGE("Erreur a la demande d'information sur le profil n° : "); ISCRUTE_int(i);
       ret = -1;continue;
     }
-    printf("\t- Profil n�%i de nom |%s| et de taille "IFORMAT"\n",i,pflname,nval);
+    printf("\t- Profil n°%i de nom |%s| et de taille "IFORMAT"\n",i,pflname,nval);
     pflval = (med_int*) malloc(sizeof(med_int)*nval);
-    if ( MEDprofilLire(fid, pflval, pflname) < 0) {
-      MESSAGE("Erreur a la lecture des valeurs du profil : "); 
+    if ( MEDprofileRd(fid, pflname, pflval) < 0) {
+      MESSAGE("Erreur a la lecture des valeurs du profil : ");
       SSCRUTE(pflname);
       ret = -1;
     } else {
@@ -172,51 +227,53 @@ int main (int argc, char **argv)
     }
     free(pflval);
   }
-  
+
   /* Interrogation des liens */
-  nln = MEDnLien(fid);
-  
+  nln = MEDnLink(fid);
+
   printf("\nNombre de liens stockes : "IFORMAT"\n\n",nln);
   for (i=1 ; i <= nln ; i++ ) {
-    if ( MEDlienInfo(fid, i, nomlien, &nval) < 0)  {
-      MESSAGE("Erreur a la demande d'information sur le lien n� : "); ISCRUTE_int(i);
+    if ( MEDlinkInfo(fid, i, nomlien, &nval) < 0)  {
+      MESSAGE("Erreur a la demande d'information sur le lien n° : "); ISCRUTE_int(i);
       ret = -1;continue;
     }
-    printf("\t- Lien n�%i de nom |%s| et de taille "IFORMAT"\n",i,nomlien,nval);
+    printf("\t- Lien n°%i de nom |%s| et de taille "IFORMAT"\n",i,nomlien,nval);
 
     lien = malloc((nval+1)*sizeof(char));
     EXIT_IF(lien == NULL,NULL,NULL);
 
-    if ( MEDlienLire(fid, lien, nomlien) < 0 )  {
-      MESSAGE("Erreur a la lecture du lien : "); 
+    if ( MEDlinkRd(fid, nomlien, lien ) < 0 )  {
+      MESSAGE("Erreur a la lecture du lien : ");
       SSCRUTE(nomlien);SSCRUTE(lien);
-      ret = -1; 
+      ret = -1;
     } else {
       lien[nval] = '\0';
       printf("\t\t|%s|\n\n",lien);
     }
     free(lien);
   }
-  
+
   /* Interrogation des localisations des points de GAUSS */
-  nloc = MEDnGauss(fid);
-  
+  nloc = MEDnLocalization(fid);
+
   printf("\nNombre de localisations stockees : "IFORMAT"\n\n",nloc);
   for (i=1 ; i <= nloc ; i++ ) {
-    if ( MEDgaussInfo(fid, i, locname, &type_geo, &ngauss) < 0)  {
-      MESSAGE("Erreur a la demande d'information sur la localisation n� : "); ISCRUTE_int(i);
+    if ( MEDlocalizationInfo(fid, i, locname, &type_geo, &locsdim,&ngauss,
+			     geointerpname, ipointstructmeshname,&nsectionmeshcell,
+			     &sectiongeotype) < 0)  {
+      MESSAGE("Erreur a la demande d'information sur la localisation n° : "); ISCRUTE_int(i);
       ret = -1;continue;
     }
-    printf("\t- Loc. n�%i de nom |%s| et nbr. de pts de GAUSS "IFORMAT"\n",i,locname,ngauss);
+    printf("\t- Loc. n°%i de nom |%s| de dimension |"IFORMAT"| avec "IFORMAT" pts de GAUSS \n",i,locname,locsdim,ngauss);
     t1 = (type_geo%100)*(type_geo/100);
     t2 = ngauss*(type_geo/100);
     t3 = ngauss;
     refcoo = (med_float *) malloc(sizeof(med_float)*t1 );
     gscoo  = (med_float *) malloc(sizeof(med_float)*t2 );
     wg     = (med_float *) malloc(sizeof(med_float)*t3 );
-    
-    if ( MEDgaussLire(fid, refcoo, gscoo, wg, USER_INTERLACE, locname ) < 0) {
-      MESSAGE("Erreur a la lecture des valeurs de la localisation : "); 
+
+    if ( MEDlocalizationRd(fid, locname, USER_INTERLACE, refcoo, gscoo, wg  ) < 0) {
+      MESSAGE("Erreur a la lecture des valeurs de la localisation : ");
       SSCRUTE(locname);
       ret = -1;
     } else {
@@ -224,10 +281,10 @@ int main (int argc, char **argv)
       for (j=0;j<t1;j++) printf(" %f ",*(refcoo+j));
       printf("\n");
       printf("\t  Localisation des points de GAUSS : \n\t\t");
-      for (j=0;j<t2;j++) printf(" %f ",*(gscoo+j)); 
+      for (j=0;j<t2;j++) printf(" %f ",*(gscoo+j));
       printf("\n");
       printf("\t  Poids associes aux points de GAUSS :\n\t\t");
-      for (j=0;j<t3;j++) printf(" %f ",*(wg+j));    
+      for (j=0;j<t3;j++) printf(" %f ",*(wg+j));
       printf("\n\n");
     }
     free(refcoo);
@@ -237,255 +294,188 @@ int main (int argc, char **argv)
 
 
   /* fermeture du fichier */
-  if ( MEDfermer(fid) < 0) return -1;
-  
+  if ( MEDfileClose(fid) < 0) return -1;
+
   return ret;
 }
-	
-med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int ncomp,
-		    med_entite_maillage entite, med_mode_switch stockage) {
-	      
-  int j,k,l,m,n,nb_geo;
+
+med_err getFieldsOn(med_idt fid, char * nomcha, med_field_type typcha, med_int ncomp,
+		    med_entity_type entite, med_switch_mode stockage, med_int ncstp) {
+
+  int j,k,l,m,n,nb_geo=0;
   med_int nbpdtnor=0,pflsize,*pflval,ngauss=0,ngroup,*vale=NULL,nval;
-  med_int numdt=0,numo=0,lnsize,nbrefmaa;
+  med_int numdt=0,numo=0,_nbofprofile;
   med_float *valr=NULL,dt=0.0;
   med_err ret=0;
-  med_booleen local;
-  char pflname [MED_TAILLE_NOM+1]="";
-  char locname [MED_TAILLE_NOM+1]="";
+  char pflname [MED_NAME_SIZE+1]="";
+  char locname [MED_NAME_SIZE+1]="";
   char * lien = NULL;
-  char maa_ass [MED_TAILLE_NOM+1]="";
-  char dt_unit [MED_TAILLE_PNOM+1]="";
+  char dt_unit [MED_SNAME_SIZE+1]="unknown";
 
 
-  med_geometrie_element * type_geo;
-  med_geometrie_element typ_noeud[1] = { MED_NONE };
-  med_geometrie_element typmai[MED_NBR_GEOMETRIE_MAILLE+2] = {MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3,
-							      MED_QUAD4, MED_TRIA6,MED_QUAD8, MED_TETRA4,
-							      MED_PYRA5, MED_PENTA6, MED_HEXA8, MED_TETRA10, 
-							      MED_PYRA13, MED_PENTA15, MED_HEXA20, 
-							      MED_POLYGONE, MED_POLYEDRE};
-  med_geometrie_element typfac[MED_NBR_GEOMETRIE_FACE+1] = {MED_TRIA3,MED_TRIA6,
-							    MED_QUAD4,MED_QUAD8,
-							    MED_POLYGONE};
-  med_geometrie_element typare[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};  
+  med_geometry_type * type_geo;
 
-  char ** AFF; 
-
+  const char * const * AFF;
+  const char * const * AFF_ENT=MED_GET_ENTITY_TYPENAME+1;
   switch (entite) {
-  case MED_NOEUD : 
-    type_geo = typ_noeud;
-    nb_geo   = 1;
-    AFF      = MED_GEOMETRIE_NOEUD_AFF;
+  case MED_NODE :
+    type_geo = MED_GET_NODE_GEOMETRY_TYPE;
+    nb_geo   = MED_N_NODE_FIXED_GEO;
+    AFF      = MED_GET_NODE_GEOMETRY_TYPENAME;
     break;
-  case  MED_MAILLE : 
-  case  MED_NOEUD_MAILLE :
-    type_geo = typmai;
-    nb_geo   = MED_NBR_GEOMETRIE_MAILLE+2;
-    AFF      = MED_GEOMETRIE_MAILLE_AFF;
+  case  MED_CELL :
+  case  MED_NODE_ELEMENT :
+    type_geo = MED_GET_CELL_GEOMETRY_TYPE;
+    nb_geo   = MED_N_CELL_FIXED_GEO;
+    AFF      = MED_GET_CELL_GEOMETRY_TYPENAME;
     break;
-  case  MED_FACE : 
-    type_geo = typfac;
-    nb_geo   = MED_NBR_GEOMETRIE_FACE+1;
-    AFF      = MED_GEOMETRIE_FACE_AFF;
+  case  MED_DESCENDING_FACE :
+    type_geo = MED_GET_FACE_GEOMETRY_TYPE;
+    nb_geo   = MED_N_FACE_FIXED_GEO;
+    AFF      = MED_GET_FACE_GEOMETRY_TYPENAME;
     break;
-  case  MED_ARETE :
-    type_geo = typare;
-    nb_geo   = MED_NBR_GEOMETRIE_ARETE;
-    AFF      = MED_GEOMETRIE_ARETE_AFF;
+  case  MED_DESCENDING_EDGE :
+    type_geo = MED_GET_EDGE_GEOMETRY_TYPE;
+    nb_geo   = MED_N_EDGE_FIXED_GEO;
+    AFF      = MED_GET_EDGE_GEOMETRY_TYPENAME;
     break;
   }
-	
-      
-  for (k=0;k<nb_geo;k++) {
-    
+
+  for (k=1;k<=nb_geo;k++) {
+
     /* Combien de (PDT,NOR) a lire */
-    nbpdtnor = MEDnPasdetemps(fid,nomcha,entite,type_geo[k]); 
+    nbpdtnor = ncstp;
     if (nbpdtnor < 1 ) continue;
 
     for (j=0;j<nbpdtnor;j++) {
-		
-      if ( MEDpasdetempsInfo(fid,nomcha,entite,type_geo[k],
-			     j+1, &ngauss, &numdt, &numo, dt_unit,
-			     &dt, maa_ass, &local, &nbrefmaa) <0) {
-	MESSAGE("Erreur a la demande d'information sur (pdt,nor) : "); 
+
+      if ( MEDfieldComputingStepInfo(fid,nomcha,j+1, &numdt, &numo, &dt ) <0) {
+	MESSAGE("Erreur a la demande d'information sur (pdt,nor) : ");
 	ISCRUTE(numdt); ISCRUTE(numo);
 	ret = -1; continue;
-      };
-      
-      printf("\n  +Pas de Temps n."IFORMAT" (%f) [%s], n. d'ordre "IFORMAT", avec "IFORMAT" pts de gauss sur le maillage par defaut.\n",numdt,dt,dt_unit,numo,ngauss);
-      
-      printf("\tLe maillage par defaut est : |%s|, sur un total de : "IFORMAT" maillages associes\n",
-	     maa_ass, nbrefmaa);
-
-      /* Le maillage reference est-il porte par un autre fichier */
-      if ( !local ) {
-	
-	if ( (lnsize=MEDnValLien(fid,maa_ass) ) < 0 )  {
-	  MESSAGE("Erreur a la lecture de la taille du lien : "); 
-	  SSCRUTE(maa_ass);
-	  ret = -1;
-	} else {
-
-	  lien = malloc(lnsize*sizeof(char));
-	  EXIT_IF(lien == NULL,NULL,NULL);
-
-	  if ( MEDlienLire(fid, lien, maa_ass) < 0 )  {
-	    MESSAGE("Erreur a la lecture du lien : "); 
-	    SSCRUTE(maa_ass);SSCRUTE(lien);
-	    ret = -1; 
-	  } else {
-	    printf("\tLe maillage |%s| est porte par un fichier distant |%s|\n",maa_ass,lien);
-	  }
-	  free(lien);
-	}
       }
 
-      /* Combien de maillages lies aux (nomcha,ent,geo,numdt,numo)  */
-      /* Notons que cette information est egalement disponible a partir de MEDpasdetempsInfo */
-      if ( (nbrefmaa = MEDnChampRef(fid,nomcha,entite,type_geo[k],numdt,numo) ) < 0 ) {
-	MESSAGE("Erreur a la demande du nombre de maillages references par le champ : "); 
+      if ( (_nbofprofile = MEDfieldnProfile(fid,nomcha,numdt,numo,entite,type_geo[k],
+					    pflname,locname   ) ) < 0 ) {
+	MESSAGE("Erreur a la demande du nombre de profils referencés par le champ : ");
 	SSCRUTE(nomcha);
-	ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
-	SSCRUTE(MED_ENTITE_MAILLAGE_AFF[(int)entite]);SSCRUTE(AFF[k]);
 	ISCRUTE(numdt); ISCRUTE(numo);
+	ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
+	SSCRUTE(AFF_ENT[(int)entite]);SSCRUTE(AFF[k]);
 	ret = -1; continue;
       };
 
-      for (l=0;l<nbrefmaa;l++) {
-	
-	if ( MEDchampRefInfo(fid,nomcha,entite,type_geo[k],
-			     l+1,numdt, numo, maa_ass, &local, &ngauss) <0 ) {
-	  MESSAGE("Erreur a la demande d'information sur le maillage utilise par le champ n� : "); 
-	  SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
-          ISCRUTE_int(l+1);ISCRUTE(numdt); ISCRUTE(numo);SSCRUTE(maa_ass); 
-	  ret = -1; continue;
-	};		  
-		  
-	/* Prend en compte le nbre de pt de gauss automatiquement */
-	if ((nval = MEDnVal(fid,nomcha,entite,type_geo[k],numdt,numo,maa_ass,USER_MODE)) <= 0)   {
-	  MESSAGE("Erreur a la lecture du nombre de valeurs du champ : "); 
-	  SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
-	  ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);ISCRUTE_int(USER_MODE);
-	  ret = -1; continue;
-	};	
-	  
-	  
-	printf("\t- Il y a "IFORMAT" valeurs en mode %i. Chaque entite %s\
- de type geometrique %s associes au maillage |%s| a "IFORMAT" pts de gauss \n",
-	       nval,USER_MODE,MED_ENTITE_MAILLAGE_AFF[(int)entite],AFF[k],maa_ass,ngauss);                    
-	
-	/* Le maillage reference est-il porte par un autre fichier */
-	if ( !local ) {
-	
-	  if ( (lnsize=MEDnValLien(fid,maa_ass) ) < 0 )  {
-	    MESSAGE("Erreur a la lecture de la taille du lien : "); 
-	    SSCRUTE(maa_ass);
-	    ret = -1;
-	  } else {
-	    
-	    lien = malloc(lnsize*sizeof(char) + 1);
-	    EXIT_IF(lien == NULL,NULL,NULL);
+      for (l=0;l<_nbofprofile;l++) {
 
-	    if ( MEDlienLire(fid, lien, maa_ass) < 0 )  {
-	      MESSAGE("Erreur a la lecture du lien : "); 
-	      SSCRUTE(maa_ass);SSCRUTE(lien);
-	      ret = -1; 
-	    } else {
-	      lien[lnsize] = '\0';
-	      printf("\tLe maillage |%s| est porte par un fichier distant |%s|\n",maa_ass,lien);
-	    }
-	    free(lien);
-	  }
-	}
-	
+
+	if ( (nval = MEDfieldnValueWithProfile(fid, nomcha, numdt, numo, entite, type_geo[k],
+					       l+1,  USER_MODE, pflname,&pflsize,
+					       locname, &ngauss) ) < 0 ) {
+	  MESSAGE("Erreur a la lecture du nombre de valeurs du champ : ");
+	  SSCRUTE(nomcha);ISCRUTE(numdt);ISCRUTE(numo);
+	  ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
+	  ISCRUTE_int(USER_MODE);
+	  ret = -1; continue;
+	};
+
+	printf("\n  +Pas de Temps n."IFORMAT" (%f) [%s], n. d'ordre "IFORMAT", avec "IFORMAT" valeur(s) par entité.\n",numdt,dt,dt_unit,numo,ngauss);
+	printf("\t- Il y a "IFORMAT" entités qui portent des valeurs en mode %i. Chaque entite %s\
+ de type geometrique %s associes au profile |%s| a "IFORMAT" valeurs associées \n",
+	       nval,USER_MODE,AFF_ENT[(int)entite],AFF[k],pflname,ngauss);
+
 	/*Lecture des valeurs du champ */
 	if (typcha == MED_FLOAT64) {
-	  
-	  valr = (med_float*) calloc(ncomp*nval,sizeof(med_float));
+
+
+	  valr = (med_float*) calloc(ncomp*nval*ngauss,sizeof(med_float));
 	  EXIT_IF(valr == NULL,NULL,NULL);
-	  if ( MEDchampLire(fid,maa_ass,nomcha,(unsigned char*)valr,stockage,MED_ALL,locname,
-			    pflname,USER_MODE,entite,type_geo[k],numdt,numo) < 0 ) {
-	    MESSAGE("Erreur a la lecture du nombre de valeurs du champ : "); 
+
+	  if (MEDfieldValueWithProfileRd(fid, nomcha, numdt,numo, entite,type_geo[k],
+					 USER_MODE, pflname, stockage,MED_ALL_CONSTITUENT,
+					 (unsigned char*) valr) < 0 ) {
+	    MESSAGE("Erreur a la lecture des valeurs du champ : ");
 	    SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
-	    ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
+	    ISCRUTE(numdt);ISCRUTE(numo);
 	    ret = -1;
-	  };		  
+	  }
 
 	} else {
-	  
-	  vale = (med_int*) calloc(ncomp*nval,sizeof(med_int));
+
+	  vale = (med_int*) calloc(ncomp*nval*ngauss,sizeof(med_int));
 	  EXIT_IF(vale == NULL,NULL,NULL);
-	  if ( MEDchampLire(fid,maa_ass,nomcha,(unsigned char*)vale,stockage,MED_ALL,locname,
-			    pflname,USER_MODE,entite,type_geo[k],numdt,numo) < 0 ) {
-	    MESSAGE("Erreur a la lecture des valeurs du champ : "); 
+
+	  if (MEDfieldValueWithProfileRd(fid, nomcha, numdt,numo, entite,type_geo[k],
+					 USER_MODE, pflname, stockage,MED_ALL_CONSTITUENT,
+					 (unsigned char*) vale) < 0 ) {
+	    MESSAGE("Erreur a la lecture des valeurs du champ : ");
 	    SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
-	    ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
+	    ISCRUTE(numdt);ISCRUTE(numo);
 	    ret = -1;
-	  };	
-	  
+	  };
+
+
 	}
 
-	if ( ngauss > 1 )
-	  printf("\t- Mod�le de localisation des points de Gauss de nom |%s|\n",locname);
+	if ( strlen(locname) )
+	  printf("\t- Modèle de localisation des points de Gauss de nom |%s|\n",locname);
 
-	if (entite == MED_NOEUD_MAILLE)
-	  ngroup = type_geo[k] % 100;
+	if (entite == MED_NODE_ELEMENT)
+	  ngroup = (type_geo[k] % 100);
 	else
 	  ngroup = ngauss;
 
 	switch (stockage) {
-      
-	case MED_FULL_INTERLACE : 
+
+	case MED_FULL_INTERLACE :
 	  printf("\t- Valeurs :\n\t");
-	  for (m=0;m<nval/ngroup;m++) {
+	  for (m=0;m<(nval*ngauss)/ngroup;m++) {
 	    printf("|");
 	    for (n=0;n<ngroup*ncomp;n++)
-	      if (typcha == MED_FLOAT64) 
+	      if (typcha == MED_FLOAT64)
 		printf(" %f ",*(valr+(m*ngroup*ncomp)+n));
 	      else
 		printf(" "IFORMAT" ",*(vale+(m*ngroup*ncomp)+n));
 
 	  }
 	  break;
-	
-	  /*Affichage en fonction du profil � traiter*/
+
+	  /*Affichage en fonction du profil à traiter*/
 	case MED_NO_INTERLACE :
 	  printf("\t- Valeurs :\n\t");
 	  for (m=0;m<ncomp;m++) {
 	    printf("|");
-	    for (n=0;n<nval;n++) 
-	      if (typcha == MED_FLOAT64) 
+	    for (n=0;n<(nval*ngauss);n++)
+	      if (typcha == MED_FLOAT64)
 		printf(" %f ",*(valr+(m*nval)+n));
 	      else
 		printf(" "IFORMAT" ",*(vale+(m*nval)+n));
 	  }
 	  break;
 	}
-      
+
 	printf("|\n");
 	if (typcha == MED_FLOAT64) {
 	  if ( valr ) {free(valr);valr = NULL;}}
 	else
 	  if (vale) { free(vale);vale = NULL; }
-      
+
 	/*Lecture du profil associe */
-	if (strcmp(pflname,MED_NOPFL) == 0 )
-	  printf("\t- Profil : MED_NOPFL\n");
+	if (strcmp(pflname,MED_NO_PROFILE) == 0 )
+	  printf("\t- Profil : MED_NO_PROFILE\n");
 	else {
-	
-	  if ( (pflsize = MEDnValProfil(fid,pflname)) <0 )  {
-	    MESSAGE("Erreur a la lecture du nombre de valeurs du profil : "); 
+
+	  if ( (pflsize = MEDprofileSizeByName(fid,pflname)) <0 )  {
+	    MESSAGE("Erreur a la lecture du nombre de valeurs du profil : ");
 	    SSCRUTE(pflname);
 	    ret = -1; continue;
 	  }
-		  
+
 	  printf("\t- Profil : |%s| de taille "IFORMAT"\n",pflname,pflsize);
-	  
+
 	  pflval = (med_int*) malloc(sizeof(med_int)*pflsize);
 	  EXIT_IF(pflval == NULL,NULL,NULL);
-	  if ( MEDprofilLire(fid,pflval,pflname) <0) {
-	    MESSAGE("Erreur a la lecture des valeurs du profil : "); 
+	  if ( MEDprofileRd(fid,pflname,pflval) <0) {
+	    MESSAGE("Erreur a la lecture des valeurs du profil : ");
 	    SSCRUTE(pflname);
 	    ret = -1;
 	  }
@@ -493,13 +483,13 @@ med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int n
 	  for (m=0;m<pflsize;m++) printf(" "IFORMAT" ",*(pflval+m));
 	  printf("\n");
 	  free(pflval);
-	  
+
 	}
-	
+
       }
-    } 
+    }
   } /* fin for sur les mailles*/
-  
+
   return ret;
 }
 

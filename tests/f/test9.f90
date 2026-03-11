@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -27,34 +27,39 @@ program test9
   include 'med.hf'
 !
   integer        ret,cret,fid
-  character*32   maa
-  integer        mdim
+  character*64   maa
+  integer        mdim,sdim
   integer        nfam
   integer        i,j
-  integer        natt,ngro
-  character*200, allocatable, dimension (:) :: attdes    
-  character*80,  allocatable, dimension (:) :: gro       
-  integer,       allocatable, dimension (:) :: attval,attide
-  character*32   nomfam
-  character*200  desc
+  integer        ngro,natt 
+  character*80,  allocatable, dimension (:) :: gro  
+  integer,       allocatable, dimension (:) :: attid
+  integer,       allocatable, dimension (:) :: attval
+  character*200, allocatable, dimension (:) :: attdes
+  character*200  desc     
+  character*64   nomfam
   integer        numfam
   integer        type
+  character(16)  :: dtunit
+  integer nstep, stype, atype
+  character*16 nomcoo(2)   
+  character*16 unicoo(2)
 
 
 !  ** Ouverture du fichier test8.med en lecture seule **
-  call efouvr(fid,'test8.med',MED_LECTURE, cret)
+  call mfiope(fid,'test8.med',MED_ACC_RDONLY, cret)
   print *,cret
 
 !  ** Lecture des infos sur le 1er maillage **
   if (cret.eq.0) then
-     call efmaai(fid,1,maa,mdim,type,desc,cret)
+     call mmhmii(fid,1,maa,sdim,mdim,type,desc,dtunit,stype,nstep,atype,nomcoo,unicoo,cret)
      print *,"Maillage de nom : ",maa," et de dimension : ", mdim
   endif
   print *,cret
 
 !  ** Lecture du nombre de famille **
   if (cret .eq. 0) then
-     call efnfam(fid,maa,nfam,cret)
+     call mfanfa(fid,maa,nfam,cret)
      print *,' Nombre de familles a lire : ',nfam
   endif
   print *,cret
@@ -65,44 +70,44 @@ program test9
         
 !	** Lecture du nombre de groupe **
         if (cret .eq. 0) then
-           call efngro(fid,maa,i,ngro,cret)
+           call mfanfg(fid,maa,i,ngro,cret)
         endif
         print *,cret
 
-!	** Lecture du nombre d'attribut **
+!	** Lecture du nombre d'attributs pour les
+!          fichiers 2.3 **
         if (cret .eq. 0) then
-           call efnatt(fid,maa,i,natt,cret)
+           call mfaona(fid,maa,i,natt,cret)
         endif
         print *,cret
 
-        print *,"Famille ",i," a ",natt," attributs et ",ngro," groupes " 
+        print *,"Famille ",i," a ",ngro," groupes et ", natt, " attributs" 
 
 !	** Lecture de : nom,numero,attributs,groupes **
         if (cret .eq. 0) then
-           allocate(attide(natt),attval(natt),attdes(natt),gro(ngro),STAT=ret)
-!              print *,ret
+           allocate(gro(ngro), attid(natt), attval(natt), attdes(natt),STAT=ret)
+           print *,ret
 
-           call effami(fid,maa,i,nomfam,numfam,attide,     &
-                &                     attval,attdes,natt,gro,ngro,cret)
+           call mfaofi(fid,maa,i,nomfam,attid,attval,attdes,numfam,gro,cret)
            print *,cret
            print *,"Famille de nom ",nomfam," et de numero ",numfam
-           print *,"Attributs :"
            do j=1,natt
-              print *,"ide = ",attide(j)," - val = ",attval(j)," - des = ",attdes(j)
+              print *,"attid = ", attid(j)
+              print *,"attval = ", attval(j)
+              print *,"attdes =", attdes(j)
            enddo
-           deallocate(attide,attval,attdes)
-
            do j=1,ngro
               print *,"gro = ",gro(j)
            enddo
-           deallocate(gro)
+
+           deallocate(gro, attval, attid, attdes)
         endif
      enddo
   endif
      
      
 !  ** Fermeture du fichier                                           **
-     call efferm (fid,cret)
+     call mficlo(fid,cret)
      print *,cret
      
 !  ** Code retour

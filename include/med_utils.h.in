@@ -1,3 +1,4 @@
+/* -*- mode:C; coding:utf-8 -*- */
 /*  This file is part of MED.
  *
  *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
@@ -15,11 +16,13 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+
 # ifndef __UTILITES_H__
 # define __UTILITES_H__
 
 #include <stdlib.h>
 #include <med_exit_if.h>
+#include <med_err.h>
 
 /* pour indiquer le statut des arguments des fonctions. */
 
@@ -135,10 +138,14 @@
 
 
 
-/* Définition du format à utiliser pour afficher un med_int */
+/* Dé¦©nition du format ?tiliser pour afficher un med_int */
 # define IFORMAT_int "%d"
 # define IFORMAT_long "%ld"
 # define IFORMAT IFORMAT_@LONG_OR_INT@
+
+#define MED_EXP2_(msg1,msg2) msg1 msg2
+#define MED_ERR_(rt,r1,r2,r3) { rt = r1 r2; MESSAGE(MED_EXP2_(r1 ## _MSG,r2 ## _MSG)); MESSAGE(r3); }
+
 
 #if ! defined(MESGERR)
 #error "Explicit error messages must be either activated or deactivated, hence MESGERR macro must be defined."
@@ -197,9 +204,9 @@
 /* --- Pour conditionner la poursuite du traitement au fait qu'une chaine ne finie pas par un blanc --- */
 /* --- "nofinalblank".                                                                              --- */
 # ifndef NOFINALBLANK
-# define NOFINALBLANK(chaine,label) if( ( chaine[strlen(chaine)-1] == ' ' ) ){ \
+# define NOFINALBLANK(chaine,label) if (chaine) if (strlen(chaine)) if( ( chaine[strlen(chaine)-1] == ' ' ) ){ \
 					ICI ;\
-					fprintf(stderr,"La chaine |%s| ne doit pas finir par un caractère blanc.\n",chaine);\
+					fprintf(stderr,"La chaine |%s| ne doit pas finir par un caractè²¥ blanc.\n",chaine);\
 					goto label;			\
 				}
 # endif		/* # ifndef NOFINALBLANK */
@@ -241,7 +248,7 @@
 				}
 # define XSCRUTE(pointeur)		{\
 					ICI ;\
-					fprintf(stderr,"%s = %x\n",#pointeur,pointeur) ;\
+					fprintf(stderr,"%s = %p\n",#pointeur,pointeur) ;\
 					fflush(stderr) ;\
 				}
 # define CSCRUTE(car)		{\
@@ -274,7 +281,7 @@
 # ifdef WITH_EXCEPTIONS
 #   ifdef __cplusplus
 #    define EXIT_IF(expression,message,arg) {\
-           if (expression != 0)						\
+           if ( ( expression ) != 0)						\
 	     throw MEDerreur(__FILE__,__LINE__,message,arg); }
 #   else
 #     error Impossible d'activer l'option WITH_EXCEPTIONS avec un compilateur C
@@ -284,8 +291,20 @@
 # endif
 
 
+# ifdef WITH_EXCEPTIONS
+#   ifdef __cplusplus
+#    define MED_ERR_EXIT_IF(expression,r1,r2,arg) {\
+           if ( ( expression ) != 0)						\
+	     throw MEDerreur(__FILE__,__LINE__,MED_EXP2_(r1 ## _MSG,r2 ## _MSG),arg); }
+#   else
+#     error Impossible d'activer l'option WITH_EXCEPTIONS avec un compilateur C
+#   endif
+# else
+# define MED_ERR_EXIT_IF(expression,r1,r2,arg) { exit_if(__FILE__,__LINE__,expression,MED_EXP2_(r1 ## _MSG,r2 ## _MSG),arg); }
+# endif
 
-# else		/* # if MESGERR */
+
+# else		/* # if MESGERR != 1*/
 
 
 
@@ -304,6 +323,7 @@
 # define ISCRUTE_llong(entier)
 # define ISCRUTE_size(entier)
 # define ISCRUTE_id(entier)
+# define XSCRUTE(pointeur)
 # define RSCRUTE(reel)
 # define CSCRUTE(car)
 # define SSCRUTE(chaine)
@@ -311,6 +331,7 @@
 # define DEBUT(nom)
 # define FIN(nom)
 # define EXIT_IF(expression,message,arg)
+# define MED_ERR_EXIT_IF(expression,r1,r2,arg)
 
 # endif		/* # if MESGERR */
 

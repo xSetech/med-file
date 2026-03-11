@@ -11,6 +11,7 @@ doc_DATA = \
 ./famille.gif\
 ./heritage.gif\
 ./hexaedres.gif\
+./hexaedre2.gif\
 ./maillage.gif\
 ./maille_0D.gif\
 ./maille_1D.gif\
@@ -22,10 +23,14 @@ doc_DATA = \
 ./profil.gif\
 ./pyramides.gif\
 ./quadrangles.gif\
+./quadrangle2.gif\
 ./resultat.gif\
 ./segments.gif\
+./segment2.gif\
 ./tetraedres.gif\
 ./triangles.gif\
+./triangle2.gif\
+./octaedre.gif\
 ./MED.gif\
 ./composition.gif\
 ./face.gif\
@@ -46,6 +51,7 @@ EXTRA_DIST = \
 ./famille.gif\
 ./heritage.gif\
 ./hexaedres.gif\
+./hexaedre2.gif\
 ./maillage.gif\
 ./maille_0D.gif\
 ./maille_1D.gif\
@@ -57,10 +63,14 @@ EXTRA_DIST = \
 ./profil.gif\
 ./pyramides.gif\
 ./quadrangles.gif\
+./quadrangle2.gif\
 ./resultat.gif\
 ./segments.gif\
+./segment2.gif\
 ./tetraedres.gif\
 ./triangles.gif\
+./triangle2.gif\
+./octaedre.gif\
 ./MED.gif\
 ./composition.gif\
 ./face.gif\

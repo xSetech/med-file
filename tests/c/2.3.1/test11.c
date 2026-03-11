@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -150,10 +150,10 @@ int main (int argc, char **argv)
   printf("\nNombre de profils stockes : %i\n\n",npro);
   for (i=1 ; i <= npro ; i++ ) {
     if ( MEDprofilInfo(fid, i, pflname, &nval) < 0)  {
-      MESSAGE("Erreur a la demande d'information sur le profil n° : "); ISCRUTE(i);
+      MESSAGE("Erreur a la demande d'information sur le profil nÂ° : "); ISCRUTE(i);
       ret = -1;continue;
     }
-    printf("\t- Profil n°%i de nom |%s| et de taille %i\n",i,pflname,nval);
+    printf("\t- Profil nÂ°%i de nom |%s| et de taille %i\n",i,pflname,nval);
     pflval = (med_int*) malloc(sizeof(med_int)*nval);
     if ( MEDprofilLire(fid, pflval, pflname) < 0) {
       MESSAGE("Erreur a la lecture des valeurs du profil : "); 
@@ -173,10 +173,10 @@ int main (int argc, char **argv)
   printf("\nNombre de liens stockes : %i\n\n",nln);
   for (i=1 ; i <= nln ; i++ ) {
     if ( MEDlienInfo(fid, i, nomlien, &nval) < 0)  {
-      MESSAGE("Erreur a la demande d'information sur le lien n° : "); ISCRUTE(i);
+      MESSAGE("Erreur a la demande d'information sur le lien nÂ° : "); ISCRUTE(i);
       ret = -1;continue;
     }
-    printf("\t- Lien n°%i de nom |%s| et de taille %i\n",i,nomlien,nval);
+    printf("\t- Lien nÂ°%i de nom |%s| et de taille %i\n",i,nomlien,nval);
 
     lien = malloc((nval+1)*sizeof(char));
     EXIT_IF(lien == NULL,NULL,NULL);
@@ -196,10 +196,10 @@ int main (int argc, char **argv)
   printf("\nNombre de localisations stockees : %i\n\n",nloc);
   for (i=1 ; i <= nloc ; i++ ) {
     if ( MEDgaussInfo(fid, i, locname, &type_geo, &ngauss) < 0)  {
-      MESSAGE("Erreur a la demande d'information sur la localisation n° : "); ISCRUTE(i);
+      MESSAGE("Erreur a la demande d'information sur la localisation nÂ° : "); ISCRUTE(i);
       ret = -1;continue;
     }
-    printf("\t- Loc. n°%i de nom |%s| et nbr. de pts de GAUSS %i\n",i,locname,ngauss);
+    printf("\t- Loc. nÂ°%i de nom |%s| et nbr. de pts de GAUSS %i\n",i,locname,ngauss);
     t1 = (type_geo%100)*(type_geo/100);
     t2 = ngauss*(type_geo/100);
     t3 = ngauss;
@@ -344,7 +344,7 @@ med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int n
 	
 	if ( MEDchampRefInfo(fid,nomcha,entite,type_geo[k],
 			     l+1,numdt, numo, maa_ass, &local, &ngauss) <0 ) {
-	  MESSAGE("Erreur a la demande d'information sur le maillage utilise par le champ n° : "); 
+	  MESSAGE("Erreur a la demande d'information sur le maillage utilise par le champ nÂ° : "); 
 	  SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
           ISCRUTE(l+1);ISCRUTE(numdt); ISCRUTE(numo);SSCRUTE(maa_ass); 
 	  ret = -1; continue;
@@ -414,7 +414,7 @@ med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int n
 	}
 
 	if ( ngauss > 1 )
-	  printf("\t- Modèle de localisation des points de Gauss de nom |%s|\n",locname);
+	  printf("\t- ModÃ¨le de localisation des points de Gauss de nom |%s|\n",locname);
 
       switch (stockage) {
       
@@ -431,7 +431,7 @@ med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int n
 	}
 	break;
 	
-	/*Affichage en fonction du profil à traiter*/
+	/*Affichage en fonction du profil Ã  traiter*/
       case MED_NO_INTERLACE :
 	printf("\t- Valeurs :\n\t");
 	for (m=0;m<ncomp;m++) {

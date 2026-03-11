@@ -36,14 +36,22 @@ build_triplet = @build@
 host_triplet = @host@
 DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
 	$(top_srcdir)/config/automake.common
+@WITHPMED_TRUE@am__append_1 = medparfile.f
 subdir = src/fi
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
 	$(top_srcdir)/config/ax_absolute_header.m4 \
+	$(top_srcdir)/config/ax_mpi.m4 $(top_srcdir)/config/libtool.m4 \
+	$(top_srcdir)/config/ltoptions.m4 \
+	$(top_srcdir)/config/ltsugar.m4 \
+	$(top_srcdir)/config/ltversion.m4 \
+	$(top_srcdir)/config/lt~obsolete.m4 \
 	$(top_srcdir)/config/med_check_f90.m4 \
 	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_hdf5_version.m4 \
 	$(top_srcdir)/config/med_check_mesgerr.m4 \
 	$(top_srcdir)/config/med_check_typeof_medint.m4 \
+	$(top_srcdir)/config/med_enable_pmed.m4 \
 	$(top_srcdir)/config/med_summary.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
@@ -53,11 +61,17 @@ CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
 LTLIBRARIES = $(noinst_LTLIBRARIES)
 libfi_la_LIBADD =
-am_libfi_la_OBJECTS = equf.lo fichf.lo interf.lo jntf.lo resf.lo \
-	entmaaf.lo famf.lo maaf.lo prof.lo scalaire.lo gauss.lo \
-	exit.lo
+am__libfi_la_SOURCES_DIST = medflibrary.f medfile.f medmesh.f \
+	medfamily.f medequivalence.f medfilter.f medfield.f medlink.f \
+	medlocalization.f medprofile.f medparameter.f medsupport.f \
+	medjoint.f medinterp.f medstructelement.f medparfile.f
+@WITHPMED_TRUE@am__objects_1 = medparfile.lo
+am_libfi_la_OBJECTS = medflibrary.lo medfile.lo medmesh.lo \
+	medfamily.lo medequivalence.lo medfilter.lo medfield.lo \
+	medlink.lo medlocalization.lo medprofile.lo medparameter.lo \
+	medsupport.lo medjoint.lo medinterp.lo medstructelement.lo \
+	$(am__objects_1)
 libfi_la_OBJECTS = $(am_libfi_la_OBJECTS)
-DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/include
 F77COMPILE = $(F77) $(AM_FFLAGS) $(FFLAGS)
 LTF77COMPILE = $(LIBTOOL) --tag=F77 $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
 	--mode=compile $(F77) $(AM_FFLAGS) $(FFLAGS)
@@ -66,7 +80,7 @@ F77LINK = $(LIBTOOL) --tag=F77 $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
 	--mode=link $(F77LD) $(AM_FFLAGS) $(FFLAGS) $(AM_LDFLAGS) \
 	$(LDFLAGS) -o $@
 SOURCES = $(libfi_la_SOURCES)
-DIST_SOURCES = $(libfi_la_SOURCES)
+DIST_SOURCES = $(am__libfi_la_SOURCES_DIST)
 ETAGS = etags
 CTAGS = ctags
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
@@ -137,11 +151,16 @@ LN_S = @LN_S@
 LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
+MANIFEST_TOOL = @MANIFEST_TOOL@
 MED_NUM_MAJEUR = @MED_NUM_MAJEUR@
 MED_NUM_MINEUR = @MED_NUM_MINEUR@
 MED_NUM_RELEASE = @MED_NUM_RELEASE@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
+MPICC = @MPICC@
+MPICXX = @MPICXX@
+MPIF77 = @MPIF77@
+MPILIBS = @MPILIBS@
 NM = @NM@
 NMEDIT = @NMEDIT@
 OBJDUMP = @OBJDUMP@
@@ -153,6 +172,7 @@ PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
 PACKAGE_NAME = @PACKAGE_NAME@
 PACKAGE_STRING = @PACKAGE_STRING@
 PACKAGE_TARNAME = @PACKAGE_TARNAME@
+PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
 RANLIB = @RANLIB@
@@ -169,6 +189,7 @@ abs_srcdir = @abs_srcdir@
 abs_top_builddir = @abs_top_builddir@
 abs_top_srcdir = @abs_top_srcdir@
 ac_aux_dir = @ac_aux_dir@
+ac_ct_AR = @ac_ct_AR@
 ac_ct_CC = @ac_ct_CC@
 ac_ct_CXX = @ac_ct_CXX@
 ac_ct_DUMPBIN = @ac_ct_DUMPBIN@
@@ -206,7 +227,6 @@ libdir = @libdir@
 libexecdir = @libexecdir@
 localedir = @localedir@
 localstatedir = @localstatedir@
-lt_ECHO = @lt_ECHO@
 mandir = @mandir@
 mkdir_p = @mkdir_p@
 oldincludedir = @oldincludedir@
@@ -223,14 +243,17 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 MAINTAINERCLEANFILES = Makefile.in 
-AM_CPPFLAGS = -I$(top_srcdir)/include @HDF5_CPPFLAGS@
-AM_FFLAGS = -I$(top_srcdir)/include
-AM_FCFLAGS = -I$(top_srcdir)/include
+AM_CPPFLAGS = -I$(top_srcdir)/include -I$(top_builddir)/include \
+	@HDF5_CPPFLAGS@ $(am__empty)
+AM_FFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
+AM_FCFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
 AM_LDFLAGS = @HDF5_LDFLAGS@
+DEFAULT_INCLUDES = -I. -I$(srcdir)
 noinst_LTLIBRARIES = libfi.la
-libfi_la_SOURCES = equf.f     fichf.f  interf.f jntf.f resf.f \
-entmaaf.f  famf.f   maaf.f    prof.f	scalaire.f   gauss.f exit.f
-
+libfi_la_SOURCES = medflibrary.f medfile.f medmesh.f medfamily.f \
+	medequivalence.f medfilter.f medfield.f medlink.f \
+	medlocalization.f medprofile.f medparameter.f medsupport.f \
+	medjoint.f medinterp.f medstructelement.f $(am__append_1)
 all: all-am
 
 .SUFFIXES:
@@ -494,6 +517,9 @@ uninstall-am:
 	mostlyclean-compile mostlyclean-generic mostlyclean-libtool \
 	pdf pdf-am ps ps-am tags uninstall uninstall-am
 
+
+#Regénère les objets fortran si le compilateur Fortran a changé dans le Makefile
+$(libfi_la_OBJECTS): Makefile
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

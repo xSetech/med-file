@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,11 +27,11 @@
 #include <med_utils.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 int main (int argc, char **argv)
@@ -40,45 +40,68 @@ int main (int argc, char **argv)
 {
   med_err ret = 0;
   med_idt fid;
-  /* la dimension du maillage */
-  med_int mdim;
-  /* nom du maillage de longueur maxi MED_TAILLE_NOM */
-  char maa[MED_TAILLE_NOM+1];
+  med_int mdim,sdim;
+  char maa[MED_NAME_SIZE+1];
   /* le nombre de noeuds */
   med_int nnoe = 0;
   /* table des numeros global */
-  med_int *numglobalnoe;
-
+  med_int *numglobalnoe=NULL;
   /* variable de stockage pour reperer le maillage */
   med_int i;
-  char des[MED_TAILLE_DESC+1];
-  med_maillage type;
+  char des[MED_COMMENT_SIZE+1]="";
+  char dtunit[MED_SNAME_SIZE+1]="";
+  char nomcoo[3*MED_SNAME_SIZE+1]="";
+  char unicoo[3*MED_SNAME_SIZE+1]="";
+  med_axis_type rep;
+  med_mesh_type type;
+  med_sorting_type sort;
+  med_int nstep=0;
+  med_bool chgt=MED_FALSE,trsf=MED_FALSE;
+
+
 
   if (argc != 2) {
-    MESSAGE("Il faut passer un fichier MED en paramètre");
+    MESSAGE("Il faut passer un fichier MED en paramï¿½tre");
     return -1;
   }
 
-  /* Ouverture du fichier passe en argument en lecture seule */
-  if ((fid = MEDouvrir(argv[1],MED_LECTURE)) < 0) {
+  /* Ouverture du fichier passe en argument */
+  if ((fid = MEDfileOpen(argv[1],MED_ACC_RDWR)) < 0) {
     MESSAGE("Erreur a l'ouverture du fichier : "); SSCRUTE(argv[1]);
     return -1;
   }
-  
-  /* Lecture des infos sur le premier maillage */
-  if (MEDmaaInfo(fid,1,maa,&mdim,&type,des) < 0) {
-    MESSAGE("Erreur a lecture des infos sur le 1er maillage"); 
+
+  if ((sdim=MEDmeshnAxis(fid, 1)) <0) {
+    MESSAGE("Erreur ï¿½ la lecture de la dimension de l'espace du maillage :");
+    SSCRUTE(maa);
     return -1;
   }
-  printf("Maillage de nom %s et de dimension "IFORMAT" \n",maa,mdim);
 
+  /* Lecture des infos concernant le premier maillage */
+  if ( MEDmeshInfo( fid, 1,  maa, &sdim, &mdim, &type, des, dtunit, &sort,
+		    &nstep,  &rep, nomcoo,unicoo) < 0 ) {
+    MESSAGE("Erreur a la lecture des informations sur le maillage : ");SSCRUTE(maa);
+    return -1;
+  } else {
+    printf("Maillage de nom : |%s| , de dimension : "IFORMAT" , et de type %d\n",maa,mdim,type);
+    printf("\t -Dimension de l'espace : "IFORMAT"\n",sdim);
+    printf("\t -Description du maillage : %s\n",des);
+    printf("\t -Noms des axes : %s\n",nomcoo);
+    printf("\t -Unitï¿½s des axes : %s\n",unicoo);
+    printf("\t -Type de repï¿½re : %d\n",rep);
+    printf("\t -Nombre d'ï¿½tapes de calcul : "IFORMAT"\n",nstep);
+    printf("\t -Unitï¿½ des dates : %s\n\n",dtunit);
+  }
 
   /* Lecture du nombre de noeuds */
-  if ((nnoe = MEDnEntMaa(fid,maa,MED_COOR,MED_NOEUD,0,0)) < 0) {
+  if ( (nnoe = MEDmeshnEntity(fid,maa,MED_NO_DT,MED_NO_IT,
+			      MED_NODE,MED_NONE,MED_COORDINATE,MED_NO_CMODE,
+			      &chgt,&trsf)) < 0) {
     MESSAGE("Erreur a la lecture du nombre de noeuds ");
     return -1;
   }
   printf("Nombre de noeuds : "IFORMAT" \n",nnoe);
+
 
   /* Allocations memoires */
 
@@ -89,7 +112,7 @@ int main (int argc, char **argv)
   }
 
   /* lecture de la numerotation globale attachee aux noeuds*/
-  if (MEDglobalNumLire(fid,maa,numglobalnoe,nnoe,MED_NOEUD,0)<0) {
+  if (MEDmeshGlobalNumberRd(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,numglobalnoe)<0) {
     MESSAGE("Erreur a la lecture de de la numerotation globale");
     return -1;
   }
@@ -97,13 +120,11 @@ int main (int argc, char **argv)
   /* ecriture a l'ecran des resultats */
   for (i=0;i<nnoe;i++)
     printf("Numero global du noeud "IFORMAT" : "IFORMAT" \n",i+1,numglobalnoe[i]);
-  
-
 
   free(numglobalnoe);
 
   /* Fermeture du fichier */
-  if (MEDfermer(fid) < 0) {
+  if (MEDfileClose(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier ");
     return -1;
   }

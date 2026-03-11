@@ -1,5 +1,4 @@
 #!/bin/sh
-
 file=test31
 ${CP} ${BUILDDIR}/test14.med ${BUILDDIR}/${file}.med && chmod 644 ${BUILDDIR}/${file}.med
 output=/dev/null && test "x${OUTPUT}" = "xyes" && output=${file}.out

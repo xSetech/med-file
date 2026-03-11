@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -29,17 +29,21 @@ C
 C
 C
         integer cret,fid
-        character*32 maa , equ 
+        character*64 maa , equ 
         character*200 des
-        integer mdim ,ncor
+        integer mdim ,ncor, sdim
         integer cor(6)
+	character*16 nomcoo(3)
+	character*16 unicoo(3)
 
-        parameter (maa ="maa1",mdim = 3,ncor = 3 )
+        parameter (maa ="maa1",mdim = 3,ncor = 3 , sdim=3)
         data cor /1,2,3,4,5,6/, equ / "equivalence"/
         data des / "equivalence sur les mailles MED_TRIA3" /
+	data  nomcoo /"x","y","z"/, unicoo /"cm","cm","cm"/
+
 
 C  ** Creation du fichier test12.med **
-	call efouvr(fid,'test12.med',MED_LECTURE_ECRITURE, cret)
+	call mfiope(fid,'test12.med',MED_ACC_RDWR, cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du fichier'
@@ -48,8 +52,9 @@ C  ** Creation du fichier test12.med **
 
   
 C  ** Creation du maillage **
-	call efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
-     &                 'Un maillage pour test12',cret)
+	call mmhcre(fid,maa,mdim,sdim,MED_UNSTRUCTURED_MESH,
+     &              'Un maillage pour test12',"",
+     &              MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,cret)
 	print *,cret  
 		if (cret .ne. 0 ) then
 	   print *,'Erreur creation du maillage'
@@ -57,7 +62,7 @@ C  ** Creation du maillage **
 	endif      
   
 C ** Creation de l'equivalence **
-	call efequc(fid,maa,equ,des,cret)
+	call meqcre(fid,maa,equ,des,cret)
 	print *,cret  
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation equivalence'
@@ -65,8 +70,8 @@ C ** Creation de l'equivalence **
 	endif      
         
 C ** Ecriture des correspondances sur les mailles MED_TRIA3 **
-	call efeque(fid,maa,equ,cor,ncor,
-     &          MED_MAILLE,MED_TRIA3,cret)
+	call meqcow(fid,maa,equ,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_TRIA3,ncor,cor,cret)
 	print *,cret  
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture de correspondances'
@@ -74,7 +79,7 @@ C ** Ecriture des correspondances sur les mailles MED_TRIA3 **
 	endif      
         
 C ** Fermeture du fichier                                **
- 	call efferm (fid,cret)
+ 	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

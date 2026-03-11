@@ -1,0 +1,562 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Guide de référence du module fortran MEDinterp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>Guide de référence du module fortran MEDinterp</h1><table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00835.html#ga6043fb74b17a756d1cb0e0130560db67">mipcre</a> (fid, name, gtype, cnode, nvar, maxd, nmaxc, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de créer une nouvelle fonction d'interpolation polynômiale nommée <em>interpname</em>.  <a href="#ga6043fb74b17a756d1cb0e0130560db67"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00835.html#ga47fb2995a1a920e720901127669bddc8">mipbfw</a> (fid, name, it, nc, pw, co, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet l'écriture d'une fonction de base/forme de l'interpolation <em>interpname</em>.  <a href="#ga47fb2995a1a920e720901127669bddc8"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00835.html#gaffcbfcdc12ace78e5fdfa3d3162f8785">mipbfr</a> (fid, name, it, nc, pw, co, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture d'une fonction de base/forme de l'interpolation <em>interpname</em>.  <a href="#gaffcbfcdc12ace78e5fdfa3d3162f8785"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00835.html#gab0bc5d8a91ff9decf980673eba3850f2">mipnip</a> (fid, n, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine renvoie le nombre d'interpolations disponibles dans le fichier.  <a href="#gab0bc5d8a91ff9decf980673eba3850f2"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00835.html#gaa7dc205e0c8064ecfa76afaf828bb42e">mipiin</a> (fid, name, gtype, cnode, nbf, nvar, maxd, nmaxc, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette fonction informe des caractéristiques de la fonction d'interpolation nommée <em>interpname</em>.  <a href="#gaa7dc205e0c8064ecfa76afaf828bb42e"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00835.html#gaf16d60904a25c13945f0164357228fda">mipipi</a> (fid, it, name, gtype, cnode, nbf, nvar, maxd, nmaxc, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette fonction informe des caractéristiques de la fonction d'interpolation n° <em>interpit</em>.  <a href="#gaf16d60904a25c13945f0164357228fda"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00835.html#gaab6a18c32556fc0a7d1501c304cc4c7d">mipcsz</a> (fid, name, it, n, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine retourne ne nombre de coefficients/monômes de la fonction de base/forme n° <em>basisfunctit</em> de l'interpolation <em>interpname</em>.  <a href="#gaab6a18c32556fc0a7d1501c304cc4c7d"></a><br/></td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="gaffcbfcdc12ace78e5fdfa3d3162f8785"></a><!-- doxytag: member="medinterp.f::mipbfr" ref="gaffcbfcdc12ace78e5fdfa3d3162f8785" args="(fid, name, it, nc, pw, co, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mipbfr </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>it</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer:dimension(*)&nbsp;</td>
+          <td class="paramname"> <em>pw</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real*8:dimension(*)&nbsp;</td>
+          <td class="paramname"> <em>co</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet la lecture d'une fonction de base/forme de l'interpolation <em>interpname</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>name</em>&nbsp;</td><td>Nom de la fonction d'interpolation </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>it</em>&nbsp;</td><td>Itérateur sur les fonctions de base/forme (&gt;0). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nc</em>&nbsp;</td><td>Nombre de coefficients (non null) du polynômes. Nombre de monômes de la fonction de base </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>pw</em>&nbsp;</td><td>Tableau des puissances des monômes d'un polynôme (taille minimum <em>nbofcoef</em> * <em>nbofvariable</em>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>co</em>&nbsp;</td><td>Tableau contenant le coefficient multiplicateur de chaque monôme (taille minimum <em>nbofcoef</em>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine lit la fonction de base/forme n° <em>basisfuncit</em> de la fonction d'inerpolation <em>interpname</em>. Cette fonction possède <em>nbofcoef</em> monômes dont les coefficients sont lus dans <em>coefficient</em> et les puissances dans <em>power</em>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00341_source.html#l00053">53</a> du fichier <a class="el" href="a00341_source.html">medinterp.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga47fb2995a1a920e720901127669bddc8"></a><!-- doxytag: member="medinterp.f::mipbfw" ref="ga47fb2995a1a920e720901127669bddc8" args="(fid, name, it, nc, pw, co, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mipbfw </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>it</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer:dimension(*)&nbsp;</td>
+          <td class="paramname"> <em>pw</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real*8:dimension(*)&nbsp;</td>
+          <td class="paramname"> <em>co</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet l'écriture d'une fonction de base/forme de l'interpolation <em>interpname</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>name</em>&nbsp;</td><td>Nom de la fonction d'interpolation </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>it</em>&nbsp;</td><td>Itérateur sur les fonctions de base/forme (&gt;0). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nc</em>&nbsp;</td><td>Nombre de coefficients (non null) du polynômes. Nombre de monômes de la fonction de base </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>pw</em>&nbsp;</td><td>Tableau des puissances des monômes d'un polynôme (taille minimum <em>nbofcoef</em> * <em>nbofvariable</em>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>co</em>&nbsp;</td><td>Tableau contenant le coefficient multiplicateur de chaque monôme (taille minimum <em>nbofcoef</em>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet l'écriture de la fonction de base/forme n° <em>basisfuncit</em> de l'interpolation <em>interpname</em>. Cette fonction de base est un polynôme qui possède <em>nbofcoef</em> monômes dont les coefficients sont donnés dans le tableau <em>coefficient</em> et les puissances dans le tableau <em>power</em>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00341_source.html#l00035">35</a> du fichier <a class="el" href="a00341_source.html">medinterp.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga6043fb74b17a756d1cb0e0130560db67"></a><!-- doxytag: member="medinterp.f::mipcre" ref="ga6043fb74b17a756d1cb0e0130560db67" args="(fid, name, gtype, cnode, nvar, maxd, nmaxc, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mipcre </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>gtype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cnode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nvar</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>maxd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nmaxc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de créer une nouvelle fonction d'interpolation polynômiale nommée <em>interpname</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>name</em>&nbsp;</td><td>Nom de la fonction d'interpolation </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>gtype</em>&nbsp;</td><td>Type géométrique de l'entité (<a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cnode</em>&nbsp;</td><td>Indique si les points de construction de l'interpolation sont aux noeuds de la maille de référence </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nvar</em>&nbsp;</td><td>Nombre de variables différentes apparaissant dans les polynômes (fonctions de formes/fonctions de base) C'est aussi égal à la dimension de l'espace de la maille de construction </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maxd</em>&nbsp;</td><td>Degré maximum de l'ensemble des polynômes (fonctions de forme/fonctions de base) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nmaxc</em>&nbsp;</td><td>Nombre maximum de coefficients de l'ensemble des polynômes (fonctions de forme/fonctions de base) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de créer une nouvelle fonction d'interpolation polynômiale nommée <em>interpname</em>. Cette interpolation est adaptée à des champs reposants sur des éléments de type géométrique <em>geotype</em>. L'ensemble de ses fonctions de base utilisent un maximum de <em>nbofvariable</em> variables et un maximum de <em>nmaxcoef</em> coefficients et sont d'un degrée maximum <em>maxdegree</em>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00341_source.html#l00017">17</a> du fichier <a class="el" href="a00341_source.html">medinterp.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaab6a18c32556fc0a7d1501c304cc4c7d"></a><!-- doxytag: member="medinterp.f::mipcsz" ref="gaab6a18c32556fc0a7d1501c304cc4c7d" args="(fid, name, it, n, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mipcsz </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>it</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine retourne ne nombre de coefficients/monômes de la fonction de base/forme n° <em>basisfunctit</em> de l'interpolation <em>interpname</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>name</em>&nbsp;</td><td>Tableau des noms. Chaque nom est sur <a class="el" href="a00174.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a> caractères. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>it</em>&nbsp;</td><td>Itérateur sur les fonctions de base/forme (&gt;0). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>n</em>&nbsp;</td><td>Nombre de coefficients (non null) du polynômes. Nombre de monômes de la fonction de base </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine retourne ne nombre de coefficients/monômes de la fonction de base/forme n° <em>basisfunctit</em> de l'interpolation <em>interpname</em>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00341_source.html#l00130">130</a> du fichier <a class="el" href="a00341_source.html">medinterp.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaa7dc205e0c8064ecfa76afaf828bb42e"></a><!-- doxytag: member="medinterp.f::mipiin" ref="gaa7dc205e0c8064ecfa76afaf828bb42e" args="(fid, name, gtype, cnode, nbf, nvar, maxd, nmaxc, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mipiin </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>gtype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cnode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nbf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nvar</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>maxd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nmaxc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette fonction informe des caractéristiques de la fonction d'interpolation nommée <em>interpname</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>name</em>&nbsp;</td><td>Nom de la fonction d'interpolation </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>gtype</em>&nbsp;</td><td>Type géométrique de l'entité (<a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cnode</em>&nbsp;</td><td>Indique si les points de construction de l'interpolation sont aux noeuds de la maille de référence </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbf</em>&nbsp;</td><td>Nombre de fonctions de forme/base d'une interpolation </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nvar</em>&nbsp;</td><td>Nombre de variables différentes apparaissant dans les polynômes (fonctions de formes/fonctions de base) C'est aussi égal à la dimension de l'espace de la maille de construction </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maxd</em>&nbsp;</td><td>Degré maximum de l'ensemble des polynômes (fonctions de forme/fonctions de base) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nmaxc</em>&nbsp;</td><td>Nombre maximum de coefficients de l'ensemble des polynômes (fonctions de forme/fonctions de base) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette fonction informe des caractéristiques de la fonction d'interpolation nommée <em>interpname</em>. La fonction <em>interpname</em> opère sur des champs résultats qui reposent sur des éléments de type <em>geotype</em>. Cette fonction est constituée d'un ensemble de <em>nbofbasisfunc</em> fonctions de base/forme de degrée maximum <em>maxdegree</em> avec un maximum de maxcoefficient monômes a <em>nbofvariable</em> variables. Si les points de construction de la fonction d'interpolation sont les noeuds de l'élément de référence le paramètre <em>cellnode</em> vaut <a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190deeaa9f40f3cd6611d437c39900c63ce80c4">MED_TRUE</a>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00341_source.html#l00093">93</a> du fichier <a class="el" href="a00341_source.html">medinterp.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaf16d60904a25c13945f0164357228fda"></a><!-- doxytag: member="medinterp.f::mipipi" ref="gaf16d60904a25c13945f0164357228fda" args="(fid, it, name, gtype, cnode, nbf, nvar, maxd, nmaxc, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mipipi </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>it</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character*(*)&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>gtype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cnode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nbf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nvar</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>maxd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nmaxc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette fonction informe des caractéristiques de la fonction d'interpolation n° <em>interpit</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>it</em>&nbsp;</td><td>Iterateur sur les fonctions d'interpolations </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>name</em>&nbsp;</td><td>Nom de la fonction d'interpolation </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>gtype</em>&nbsp;</td><td>Type géométrique de l'entité (<a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cnode</em>&nbsp;</td><td>Indique si les points de construction de l'interpolation sont aux noeuds de la maille de référence </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbf</em>&nbsp;</td><td>Nombre de fonctions de forme/base d'une interpolation </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nvar</em>&nbsp;</td><td>Nombre de variables différentes apparaissant dans les polynômes (fonctions de formes/fonctions de base) C'est aussi égal à la dimension de l'espace de la maille de construction </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maxd</em>&nbsp;</td><td>Degré maximum de l'ensemble des polynômes (fonctions de forme/fonctions de base) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nmaxc</em>&nbsp;</td><td>Nombre maximum de coefficients de l'ensemble des polynômes (fonctions de forme/fonctions de base) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette fonction informe des caractéristiques de la fonction d'interpolation n° <em>interpit</em>. La fonction <em>interpname</em> opère sur des champs résultats qui reposent sur des éléments de type <em>geotype</em>. Cette fonction est constituée d'un ensemble de <em>nbofbasisfunc</em> fonctions de base/forme de degrée maximum <em>maxdegree</em> avec un maximum de maxcoefficient monômes a <em>nbofvariable</em> variables. Si les points de construction de la fonction d'interpolation sont les noeuds de l'élément de référence le paramètre <em>cellnode</em> vaut <a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190deeaa9f40f3cd6611d437c39900c63ce80c4">MED_TRUE</a>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00341_source.html#l00111">111</a> du fichier <a class="el" href="a00341_source.html">medinterp.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gab0bc5d8a91ff9decf980673eba3850f2"></a><!-- doxytag: member="medinterp.f::mipnip" ref="gab0bc5d8a91ff9decf980673eba3850f2" args="(fid, n, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine mipnip </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine renvoie le nombre d'interpolations disponibles dans le fichier. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>n</em>&nbsp;</td><td>Nombre d'interpolations. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine renvoie le nombre d'interpolations disponibles dans le fichier. </p>
+
+<p>Définition à la ligne <a class="el" href="a00341_source.html#l00072">72</a> du fichier <a class="el" href="a00341_source.html">medinterp.f</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:09 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

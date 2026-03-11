@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -30,14 +30,14 @@ C
 	integer cret, fid
 	
 C       ** la dimension du maillage                         **
-	integer      mdim
+	integer      mdim, sdim
 C       ** nom du maillage de longueur maxi MED_TAILLE_NOM  **
-	character*32 maa
+	character*64 maa
 C       ** le nombre de noeuds                              **
 	integer      nnoe 
 C       ** table des coordonnees                            **
 C       profil : (dimension * nombre de noeuds) ici 8       **
-        real*8       coo(8)
+        real*8   coo(8)
 C       ** tables des noms et des unites des coordonnees    **
 C           profil : (dimension)                            **
 	character*16 nomcoo(2)
@@ -48,15 +48,17 @@ C       MED_TAILLE_PNOM                                              **
 	character*16 nomnoe(4)
 	integer     numnoe(4)
 	integer     nufano(4)
+        real*8 dt
 	
-	parameter    ( mdim = 2, maa = "maa1",nnoe = 4 )
+	parameter    (mdim = 2, maa = "maa1",nnoe = 4, sdim=2)
+        parameter    (dt = 0.0)
 	data  coo    /0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0/
 	data  nomcoo /"x","y"/, unicoo /"cm","cm"/
 	data  nomnoe /"nom1","nom2","nom3","nom4"/
 	data  numnoe /1,2,3,4/, nufano /0,1,2,2/
 
 C       ** Creation du fichier test4.med          **
-	call efouvr(fid,'test4.med',MED_LECTURE_ECRITURE, cret)
+	call mfiope(fid,'test4.med',MED_ACC_RDWR, cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du fichier'
@@ -64,9 +66,10 @@ C       ** Creation du fichier test4.med          **
 	endif      
 	
 C       ** Creation du maillage maa de dimension 2 **
-C       **  et de type MED_NON_STRUCTURE           **
-	call efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
-     &                 'un maillage pour test4',cret)
+C       **  et de type non structure               **
+	call mmhcre(fid,maa,mdim,sdim,
+     &     MED_UNSTRUCTURED_MESH,'un premier maillage pour test4', 
+     &     "",MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du maillage'
@@ -75,8 +78,8 @@ C       **  et de type MED_NON_STRUCTURE           **
 	
 C       ** Ecriture des coordonnees en mode MED_FULL_INTERLACE : **
 C       ** (X1,Y1, X2,Y2, X3,Y3, ...)  dans un repere cartesien **
-	call efcooe(fid,maa,mdim,coo,MED_FULL_INTERLACE,
-     &	   nnoe,MED_CART,nomcoo,unicoo,cret)
+	call mmhcow(fid,maa,MED_NO_DT,MED_NO_IT,dt,
+     &	   MED_FULL_INTERLACE,nnoe,coo,cret)
 	print *,cret         
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des coordonnees des noeuds'
@@ -84,7 +87,8 @@ C       ** (X1,Y1, X2,Y2, X3,Y3, ...)  dans un repere cartesien **
 	endif      
 	
 C       ** Ecriture des noms des noeuds (optionnel dans un maillage MED) **
-	call efnome(fid,maa,nomnoe,nnoe,MED_NOEUD,0,cret)
+	call mmheaw(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,
+     &              MED_NONE,nnoe,nomnoe,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des noms des noeuds'
@@ -92,7 +96,8 @@ C       ** Ecriture des noms des noeuds (optionnel dans un maillage MED) **
 	endif      
 	 
 C       ** Ecriture des numeros des noeuds (optionnel dans un maillage MED) **
-	call efnume(fid,maa,numnoe,nnoe,MED_NOEUD,0,cret)
+        call mmhenw(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,
+     &              MED_NONE,nnoe,numnoe,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des numeros des noeuds'
@@ -100,8 +105,9 @@ C       ** Ecriture des numeros des noeuds (optionnel dans un maillage MED) **
 	endif      
 	 
 
-C       ** Ecriture des numeros de familles des noeuds **	      
-	call effame(fid,maa,nufano,nnoe,MED_NOEUD,0,cret) 
+C       ** Ecriture des numeros de familles des noeuds **
+        call mmhfnw(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,
+     &              MED_NONE,nnoe,nufano,cret)	      
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des numeros de famille'
@@ -109,7 +115,7 @@ C       ** Ecriture des numeros de familles des noeuds **
 	endif      
 
 C       ** Fermeture du fichier **
-	call efferm (fid,cret)
+	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

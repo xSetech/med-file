@@ -1,0 +1,137 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier MEDaffiche.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier MEDaffiche.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de MEDaffiche.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a01035.jpg" border="0" usemap="#MEDaffiche_8c_map" alt=""/></div>
+<map name="MEDaffiche_8c_map" id="MEDaffiche_8c">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="56,80,115,107" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="139,80,240,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="88,155,184,181" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="79,229,193,256" /></map>
+</div>
+
+<p><a href="a00212_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Variables</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00212.html#a03796453fad9587e4d204c180978ecc3">MED_GEOMETRIE_MAILLE_AFF</a> [MED_NBR_GEOMETRIE_MAILLE+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00212.html#a19935cce59617e6eb3fa1c3b54d28c95">MED_GEOMETRIE_FACE_AFF</a> [MED_NBR_GEOMETRIE_FACE+1]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00212.html#a992d6b4f4cccd42db909ee8127154d08">MED_GEOMETRIE_ARETE_AFF</a> [MED_NBR_GEOMETRIE_ARETE] = {&quot;MED_SEG2&quot;,&quot;MED_SEG3&quot;}</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00212.html#a69cd9d268e3435284ae69fe041927c5b">MED_GEOMETRIE_NOEUD_AFF</a> [1] = {&quot;(AUCUN)&quot;}</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00212.html#a5e49cd4b7934dfbdff422abf7c43ccd2">MED_ENTITE_MAILLAGE_AFF</a> [5]</td></tr>
+</table>
+<hr/><h2>Documentation des variables</h2>
+<a class="anchor" id="a5e49cd4b7934dfbdff422abf7c43ccd2"></a><!-- doxytag: member="MEDaffiche.c::MED_ENTITE_MAILLAGE_AFF" ref="a5e49cd4b7934dfbdff422abf7c43ccd2" args="[5]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="a00173.html#ad05e705c1f178a8d446ef8da2a7e4f1c">MED_ENTITE_MAILLAGE_AFF</a>[5]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{<span class="stringliteral">&quot;MED_MAILLE&quot;</span>,
+                                    <span class="stringliteral">&quot;MED_FACE&quot;</span>, 
+                                    <span class="stringliteral">&quot;MED_ARETE&quot;</span>, 
+                                    <span class="stringliteral">&quot;MED_NOEUD&quot;</span>,
+                                    <span class="stringliteral">&quot;MED_NOEUD_MAILLE&quot;</span>}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00212_source.html#l00037">37</a> du fichier <a class="el" href="a00212_source.html">MEDaffiche.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a992d6b4f4cccd42db909ee8127154d08"></a><!-- doxytag: member="MEDaffiche.c::MED_GEOMETRIE_ARETE_AFF" ref="a992d6b4f4cccd42db909ee8127154d08" args="[MED_NBR_GEOMETRIE_ARETE]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="a00173.html#ade064aaae009309bcf43ca8e7e7aa8ab">MED_GEOMETRIE_ARETE_AFF</a>[MED_NBR_GEOMETRIE_ARETE] = {&quot;MED_SEG2&quot;,&quot;MED_SEG3&quot;}</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00212_source.html#l00033">33</a> du fichier <a class="el" href="a00212_source.html">MEDaffiche.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a19935cce59617e6eb3fa1c3b54d28c95"></a><!-- doxytag: member="MEDaffiche.c::MED_GEOMETRIE_FACE_AFF" ref="a19935cce59617e6eb3fa1c3b54d28c95" args="[MED_NBR_GEOMETRIE_FACE+1]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="a00173.html#a7fcf5fe8b6faa35fc6b5393b029eaea7">MED_GEOMETRIE_FACE_AFF</a>[MED_NBR_GEOMETRIE_FACE+1]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment"> {<span class="stringliteral">&quot;MED_TRIA3&quot;</span>,<span class="stringliteral">&quot;MED_TRIA6&quot;</span>,
+                                                            <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,<span class="stringliteral">&quot;MED_QUAD8&quot;</span>,
+                                                            <span class="stringliteral">&quot;MED_POLYGONE&quot;</span>}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00212_source.html#l00030">30</a> du fichier <a class="el" href="a00212_source.html">MEDaffiche.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a03796453fad9587e4d204c180978ecc3"></a><!-- doxytag: member="MEDaffiche.c::MED_GEOMETRIE_MAILLE_AFF" ref="a03796453fad9587e4d204c180978ecc3" args="[MED_NBR_GEOMETRIE_MAILLE+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="a00173.html#a765b99c88116570321ef8d017b81c28d">MED_GEOMETRIE_MAILLE_AFF</a>[MED_NBR_GEOMETRIE_MAILLE+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment"> 
+{ <span class="stringliteral">&quot;MED_POINT1&quot;</span>, <span class="stringliteral">&quot;MED_SEG2&quot;</span>, <span class="stringliteral">&quot;MED_SEG3&quot;</span>, <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,
+    <span class="stringliteral">&quot;MED_QUAD4&quot;</span>, <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,<span class="stringliteral">&quot;MED_QUAD8&quot;</span>, <span class="stringliteral">&quot;MED_TETRA4&quot;</span>,
+    <span class="stringliteral">&quot;MED_PYRA5&quot;</span>, <span class="stringliteral">&quot;MED_PENTA6&quot;</span>, <span class="stringliteral">&quot;MED_HEXA8&quot;</span>, <span class="stringliteral">&quot;MED_TETRA10&quot;</span>, 
+    <span class="stringliteral">&quot;MED_PYRA13&quot;</span>, <span class="stringliteral">&quot;MED_PENTA15&quot;</span>, <span class="stringliteral">&quot;MED_HEXA20&quot;</span>, 
+    <span class="stringliteral">&quot;MED_POLYGONE&quot;</span>, <span class="stringliteral">&quot;MED_POLYEDRE&quot;</span>}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00212_source.html#l00023">23</a> du fichier <a class="el" href="a00212_source.html">MEDaffiche.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a69cd9d268e3435284ae69fe041927c5b"></a><!-- doxytag: member="MEDaffiche.c::MED_GEOMETRIE_NOEUD_AFF" ref="a69cd9d268e3435284ae69fe041927c5b" args="[1]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="a00173.html#a15a73528c8a2f0edf8b48468b8f35062">MED_GEOMETRIE_NOEUD_AFF</a>[1] = {&quot;(AUCUN)&quot;}</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00212_source.html#l00035">35</a> du fichier <a class="el" href="a00212_source.html">MEDaffiche.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:38 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

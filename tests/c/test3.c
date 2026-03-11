@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,11 +29,11 @@
 #include <string.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 int main (int argc, char **argv)
@@ -41,29 +41,44 @@ int main (int argc, char **argv)
 
 {
   med_err ret = 0;
-  med_idt fid;
-  med_int nmaa,i,mdim,edim;
-  char maa[MED_TAILLE_NOM+1];
-  char nomu[MED_TAILLE_LNOM+1];
-  char desc[MED_TAILLE_DESC+1];
-  med_maillage type;
-  med_err inomu;
+  med_idt fid = 0;
+  med_int nmaa=0,mdim=0,sdim=0,nstep=0;
+  int i=0;
+  /*Pour les outils de type memchecker */
+/*   char maa[MED_NAME_SIZE+1]=""; */
+/*   char nomu[MED_LNAME_SIZE+1]=""; */
+/*   char des [MED_COMMENT_SIZE+1]=""; */
+/*   char dtunit[MED_SNAME_SIZE+1]=""; */
+  char *maa   ;
+  char *nomu  ;
+  char *des   ;
+  char *dtunit;
+  char *axisname=0,*axisunit=0;
+  med_mesh_type     meshtype;
+  med_err           inomu;
+  med_sorting_type  sortingtype;
+  med_axis_type     axistype;
+
+  /*Pour les outils de type memchecker */
+  maa    = (char *) malloc(sizeof(char)*(MED_NAME_SIZE+1   ));
+  nomu   = (char *) malloc(sizeof(char)*(MED_LNAME_SIZE+1  ));
+  des    = (char *) malloc(sizeof(char)*(MED_COMMENT_SIZE+1));
+  dtunit = (char *) malloc(sizeof(char)*(MED_SNAME_SIZE+1  ));
 
   /* Ouverture du fichier "test2.med" en lecture seule */
-  fid = MEDouvrir("test2.med",MED_LECTURE);
+  fid = MEDfileOpen("test2.med",MED_ACC_RDONLY);
   if (fid < 0) {
     MESSAGE("Erreur a l'ouverture du fichier test2.med");
     return -1;
   }
 
   /* Lecture du nombre de maillage dans le fichier */
-  nmaa = MEDnMaa(fid);
+  nmaa = MEDnMesh(fid);
   if (nmaa < 0) {
     MESSAGE("Erreur a la lecture du nombre de maillage");
-    ret = -1;
-  } 
-  if (ret == 0)
-    printf("- Nombre de maillage dans test2.med = "IFORMAT"\n",nmaa);
+    return  -1;
+  }
+
 
   /* Boucle sur tous les maillages, pour chaque maillage, on lit :
      - Le nom.
@@ -71,42 +86,62 @@ int main (int argc, char **argv)
      - La dimension
      - La description
      - La dimension de l'espace si elle existe
-     - Le nom universel s'il existe 
-     */
-  if (ret == 0)
-    for (i=0;i<nmaa;i++) {
-      /* lecture des informations */
-      if (MEDmaaInfo(fid,i+1,maa,&mdim,&type,desc) < 0) {
-	MESSAGE("Erreur a la lecture des informations du maillage :"); SSCRUTE(maa);
-	ret = -1;
-      }
-      /* lecture de la dimension de l'espace */
-      edim = MEDdimEspaceLire(fid,maa);
-      /* lecture du nom universel */
-      inomu = MEDunvLire(fid,maa,nomu);
-      /* affichage des donnees lues */
-      if (inomu < 0)
-	printf("maillage "IFORMAT" de nom %s, de dimension "IFORMAT" \n",i+1,maa,mdim);
-      else
-	printf("maillage "IFORMAT" de nom %s, de dimension "IFORMAT" et de nom univ. %s\n",i+1,maa,mdim,nomu);	
-      if (edim > 0)
-	printf("La dimension de l'espace est "IFORMAT" \n",edim);
-      else
-	printf("La dimension de l'espace est "IFORMAT" \n",mdim);
-      if (type == MED_STRUCTURE)
-	printf("Il s'agit d'un maillage structure \n");
-      else
-	printf("Il s'agit d'un maillage non structure \n");
-      printf("Description associee au maillage : %s \n\n",desc);
+     - Le nom universel s'il existe
+  */
+  printf("- Nombre de maillage dans test2.med = "IFORMAT"\n",nmaa);
+
+  for (i=0;i< nmaa;i++) {
+    /* lecture des informations */
+
+    if ((sdim=MEDmeshnAxis(fid, i+1)) <0) {
+      MESSAGE("Erreur a la lecture de la dimension de l'espace du maillage :");
+      SSCRUTE(maa);
+      ret = -1;
     }
+    axisname  = (char*) malloc(MED_SNAME_SIZE*sdim+1);
+    axisunit  = (char*) malloc(MED_SNAME_SIZE*sdim+1);
+
+    if (MEDmeshInfo(fid,i+1, maa, &sdim, &mdim,  &meshtype, des, dtunit, &sortingtype, &nstep,
+		    &axistype, axisname, axisunit) < 0) {
+      MESSAGE("Erreur a la lecture des informations du maillage :"); SSCRUTE(maa);
+      ret = -1;
+    }
+    /* lecture du nom universel */
+    inomu = MEDmeshUniversalNameRd(fid,maa,nomu);
+    /* affichage des donnees lues */
+    if (inomu < 0)
+      printf("maillage %d de nom %s, de dimension "IFORMAT" \n",i+1,maa,mdim);
+    else
+      printf("maillage %d de nom %s, de dimension "IFORMAT" et de nom univ. %s\n",i+1,maa,mdim,nomu);
+
+    printf("La dimension de l'espace est "IFORMAT" \n",sdim);
+    if (meshtype == MED_STRUCTURED_MESH)
+      printf("Il s'agit d'un maillage structure \n");
+    else
+      printf("Il s'agit d'un maillage non structure \n");
+    printf("Description associee au maillage : %s \n\n",des);
+    printf("\t -Noms des axes : %s\n",  axisname);
+    printf("\t -Unités des axes : %s\n",axisunit);
+    printf("\t -Type de repère : %d\n", axistype);
+    printf("\t -Nombre d'étape de calcul : "IFORMAT"\n",nstep);
+    printf("\t -Unité des dates : %s\n",dtunit);
+
+    free(axisname);
+    free(axisunit);
+  }
+
+  free(  maa    );
+  free(  nomu   );
+  free(  des    );
+  free(  dtunit );
+
 
   /* Fermeture du fichier */
-  ret = MEDfermer(fid);
-  if (ret < 0) {
+  if ( MEDfileClose(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier test2.med");
     return -1;
   }
-  
+
   return ret;
 }
 

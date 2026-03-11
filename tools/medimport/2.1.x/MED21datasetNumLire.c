@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -14,6 +14,7 @@
  *  You should have received a copy of the GNU Lesser General Public License
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 
 #ifndef MESGERR
 #define MESGERR 1
@@ -68,7 +69,7 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
       return -1;
     }
 
-  /* Ouverture du Dataset à lire */
+  /* Ouverture du Dataset Ã  lire */
   if ((dataset = H5Dopen(pere,nom)) < 0)
     return -1;
 
@@ -101,10 +102,10 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
       count [0] = (*size)/(nbdim);
       
 
-      /*rem: Pas de vérification de l'assertion (*size)=n*nbdim */
+      /*rem: Pas de vÃ©rification de l'assertion (*size)=n*nbdim */
       if ( psize == MED_NOPF ) {  
 
-      /* Creation d'un data space mémoire de dimension 1, de longeur size, et de longeur maxi size */
+      /* Creation d'un data space mÃ©moire de dimension 1, de longeur size, et de longeur maxi size */
       if ( (memspace = H5Screate_simple (1, size, NULL)) <0)
 	return -1;
 
@@ -138,13 +139,13 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
 	  { /* switch pflmod pour FULL_INTERLACE*/
 	  case MED_GLOBAL :
 
-	    /* Creation d'un data space mémoire de dimension 1, de longeur size, et de longeur maxi size */
+	    /* Creation d'un data space mÃ©moire de dimension 1, de longeur size, et de longeur maxi size */
 	    if ( (memspace = H5Screate_simple (1, size, NULL)) <0)
 	      return -1;
 
 	    for (dim=firstdim; dim < lastdim; dim++) {
 	      
-	      for (i=0; i < psize; i++)              /* i balaye les élements du profil */
+	      for (i=0; i < psize; i++)              /* i balaye les Ã©lements du profil */
 		for (j=0; j < ngauss; j++) {         
 		  index = i*ngauss+j + (dim-firstdim)*(psize*ngauss);
 		  pflmem[index] = (pfltab[i]-1)*ngauss*nbdim + j*nbdim+dim;
@@ -162,16 +163,16 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
 	
 	  case MED_COMPACT :
 	
-	    /* Creation d'un data space mémoire de dimension 1, de la longeur du profil          */
-	    /* La dimension utilisée est ici nbdim, même pour un profil compact on suppose       */
-	    /*  que l'utilisateur a toutes les coordonées stockées, même si il en demande qu'une */ 
+	    /* Creation d'un data space mÃ©moire de dimension 1, de la longeur du profil          */
+	    /* La dimension utilisÃ©e est ici nbdim, mÃªme pour un profil compact on suppose       */
+	    /*  que l'utilisateur a toutes les coordonÃ©es stockÃ©es, mÃªme si il en demande qu'une */ 
 	    
 	    if ( (memspace = H5Screate_simple (1, pflsize, NULL)) <0)
 	      return -1;
 	    
 	    for (dim=firstdim; dim < lastdim; dim++) {
 	      
-	      for (i=0; i < psize; i++)              /* i balaye les élements du profil */
+	      for (i=0; i < psize; i++)              /* i balaye les Ã©lements du profil */
 		for (j=0; j < ngauss; j++) {         
 		  index = i*ngauss+j + (dim-firstdim)*(psize*ngauss);
 		  pflmem[index] = i*ngauss*nbdim + j*nbdim+dim;
@@ -237,7 +238,7 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
 	  }
 
 	pflsize [0] = psize*ngauss*nbdim;	
-  	pcount  [0] = psize*ngauss*dimutil; /* nom pas très coherent avec count !!! A revoir */	
+  	pcount  [0] = psize*ngauss*dimutil; /* nom pas trÃ¨s coherent avec count !!! A revoir */	
 	pfldsk      = (med_size *) malloc(sizeof(med_size)*pcount[0]);
 	
 	switch(pflmod)
@@ -246,7 +247,7 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
 	    
 	    for (dim=firstdim; dim < lastdim; dim++) {
 	      
-	      for (i=0; i < psize; i++)              /* i balaye le nbre d'élements du profil                */
+	      for (i=0; i < psize; i++)              /* i balaye le nbre d'Ã©lements du profil                */
 		for (j=0; j < ngauss; j++) { 
 		  index = i*ngauss+j + (dim-firstdim)*(psize*ngauss);
 		  pfldsk[index] = dim*count[0]+(pfltab[i]-1)*ngauss+j;	    
@@ -263,20 +264,20 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
 	    
 	  case MED_COMPACT :
 	    
-	    /* Creation d'un data space mémoire de dimension 1, de la longeur du profil          */
-	    /* La dimension utilisée est ici nbdim, même pour un profil compact on suppose       */
-	    /*  que l'utilisateur a toutes les coordonées stockées, même si il en demande qu'une */ 
+	    /* Creation d'un data space mÃ©moire de dimension 1, de la longeur du profil          */
+	    /* La dimension utilisÃ©e est ici nbdim, mÃªme pour un profil compact on suppose       */
+	    /*  que l'utilisateur a toutes les coordonÃ©es stockÃ©es, mÃªme si il en demande qu'une */ 
 
 	    if ( (memspace = H5Screate_simple (1, pflsize, NULL)) <0)
 	      return -1;
 
 	    pflmem     = (med_size *) malloc (sizeof(med_size)*pcount[0]);
 	    
-	    /* Le profil COMPACT est contigüe, mais il est possible que l'on selectionne uniquemenent une dimension*/
+	    /* Le profil COMPACT est contigÃ¼e, mais il est possible que l'on selectionne uniquemenent une dimension*/
 
 	    for (dim=firstdim; dim < lastdim; dim++) {
 	      
-	      for (i=0; i < psize; i++)              /* i balaye le nbre d'élements du profil                */
+	      for (i=0; i < psize; i++)              /* i balaye le nbre d'Ã©lements du profil                */
 		for (j=0; j < ngauss; j++) {
 		  index = i*ngauss+j + (dim-firstdim)*(psize*ngauss);
 	          pflmem[index] = dim*(psize*ngauss) + (pfltab[i]-1)*ngauss+j;

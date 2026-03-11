@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -25,102 +25,150 @@
 #include <med.h>
 #define MESGERR 1
 #include <med_utils.h>
+#include <string.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 int main (int argc, char **argv)
 
 {
   med_err ret=0;
-  med_idt fid;
-  char des[MED_TAILLE_DESC+1]="";
+  med_idt fid=0;
+  char des[MED_COMMENT_SIZE+1]="";
+  med_bool hdfok=MED_FALSE, medok=MED_FALSE;
+  char axisname[3*MED_SNAME_SIZE+1]="";
+  char axisunit[3*MED_SNAME_SIZE+1]="";
+
+  strcat(axisname,"x               ");
+  strcat(axisname,"y               ");
+  strcat(axisname,"z               ");
+  strcat(axisunit,"cm              ");
+  strcat(axisunit,"cm              ");
+  strcat(axisunit,"cm              ");
 
   /* Verification de la conformite du format med du fichier test1.med */
-  ret = MEDformatConforme("test1.med");
-  if (ret < 0) {
+  ret = MEDfileCompatibility("test1.med",&hdfok,&medok);
+  if (!hdfok) {
     MESSAGE("Format HDF non conforme ou fichier inexistant");
     return -1;
   }
+  if (!medok) {
+    MESSAGE("Format MED non conforme ou fichier inexistant");
+    return -1;
+  }
 
-  /* Ouverture en mode de lecture du fichier "test1.med" */
-  fid = MEDouvrir("test1.med",MED_LECTURE);
+/*   Ouverture en mode de lecture du fichier "test1.med"  */
+  fid = MEDfileOpen("test1.med",MED_ACC_RDONLY);
   if (fid < 0) {
       MESSAGE("Erreur a l'ouverture du fichier test1.med en mode MED_LECTURE");
       return -1;
   }
-  
-  /* Affiche de l'en-tete du fichier */
-  ret = MEDfichEntete(fid,MED_FICH_DES, des);
-  if (ret == 0) 
+
+/*    Affiche de l'en-tete du fichier  */
+  ret = MEDfileCommentRd(fid, des);
+  if (ret == 0)
     printf("En-tete du fichier test1.med : %s\n",des);
   else {
     MESSAGE("Erreur a la lecture de l'en-tete du fichier test1.med");
     ret = -1;
   }
-  
-  /* Fermeture du fichier test1.med */
-  ret = MEDfermer(fid); 
+
+/*   Fermeture du fichier test1.med */
+  ret = MEDfileClose(fid);
   if (ret < 0) {
     MESSAGE("Erreur a la fermeture du fichier test1.med");
     return -1;
   }
-  
+
   /* Ouverture en mode creation du fichier test2.med */
-  fid = MEDouvrir("test2.med",MODE_ACCES);
+  fid = MEDfileOpen("test2.med",MODE_ACCES);
   if (fid < 0) {
     MESSAGE("Erreur a la creation du fichier test2.med");
     return -1;
   }
-  
-  /* Creation du maillage "maa1" de type MED_NON_STRUCTURE
+
+  /* Creation du maillage "maa1" de type MED_UNSTRUCTURED_MESH
      et de dimension 3 */
-  if (MEDmaaCr(fid,"maa1",3,MED_NON_STRUCTURE,
-		      "un premier maillage") < 0) {
+  if (MEDmeshCr(fid,"maa1",3,3,MED_UNSTRUCTURED_MESH,
+		"un premier maillage","s",MED_SORT_DTIT,
+		MED_CARTESIAN,axisname,axisunit) < 0) {
     MESSAGE("Erreur a la creation du maillage maa1");
     ret = -1;
   }
 
   /* Ecriture du nom universel pour "maa1" */
-  if (MEDunvCr(fid,"maa1") < 0) {
+  if (MEDmeshUniversalNameWr(fid,"maa1") < 0) {
     MESSAGE("Erreur a la creation du nom universel de maa1");
     ret = -1;
   }
 
-  /* Creation du maillage "maa2" de type MED_NON_STRUCTURE
-     et de dimension 2 */
-  if (MEDmaaCr(fid,"maa2",2,MED_NON_STRUCTURE,
-		      "un second maillage") < 0) {
+  if ( MEDmeshComputationStepCr(fid,"maa1",MED_NO_DT,MED_NO_IT,
+			      MED_NO_DT,MED_NO_IT,0) < 0) {
+    MESSAGE("Erreur a la creation du premier pas de temps du maillage maa1");
+/*     ret = -1; */
+  }
+
+ if ( MEDmeshComputationStepCr(fid,"maa1",MED_NO_DT,MED_NO_IT,
+			      1,3,1.1) < 0) {
+    MESSAGE("Erreur a la creation du second pas de temps du maillage maa1");
+/*     ret = -1; */
+  }
+
+ if ( MEDmeshComputationStepCr(fid,"maa1",MED_NO_DT,MED_NO_IT,
+			      0,0,1.1) < 0) {
+    MESSAGE("Erreur a la creation du second pas de temps du maillage maa1");
+/*     ret = -1; */
+  }
+
+ if ( MEDmeshComputationStepCr(fid,"maa1",MED_NO_DT,MED_NO_IT,
+			      0,-1,1.1) < 0) {
+    MESSAGE("Erreur a la creation du second pas de temps du maillage maa1");
+/*     ret = -1; */
+  }
+
+ if ( MEDmeshComputationStepCr(fid,"maa1",MED_NO_DT,MED_NO_IT,
+			      -1,20,1.1) < 0) {
+    MESSAGE("Erreur a la creation du second pas de temps du maillage maa1");
+/*     ret = -1; */
+  }
+
+ if ( MEDmeshComputationStepCr(fid,"maa1",MED_NO_DT,MED_NO_IT,
+			      20,-1,1.1) < 0) {
+    MESSAGE("Erreur a la creation du second pas de temps du maillage maa1");
+/*     ret = -1; */
+  }
+
+
+  /* Creation du maillage "maa2" de type MED_UNSTRUCTURED_MESH
+     et de dimension 2 dans un espace de dimension 3*/
+  if (MEDmeshCr(fid,"maa2",3,2,MED_UNSTRUCTURED_MESH,
+		"un second maillage","s",MED_SORT_DTIT,
+		MED_CARTESIAN,axisname,axisunit) < 0) {
     MESSAGE("Erreur a la creation du maillage maa2");
     ret = -1;
   }
 
-  /* Ecriture de la dimension de l'espace : Maillage de 
-     dimension 2 dans un espace de dimension 3 */
-  if (MEDdimEspaceCr(fid,"maa2",3) < 0) {
-    MESSAGE("Erreur a l'ecriture de la dimension de l'espace"); 
-    ret = -1; 
-  }  
-
-  /* Creation du maillage "maa3" de type MED_STRUCTURE
+  /* Creation du maillage "maa3" de type MED_STRUCTURED_MESH
      et de dimension 1 */
-  if (MEDmaaCr(fid,"maa3",1,MED_STRUCTURE,
-		      "un troisieme maillage") < 0) {
+  if (MEDmeshCr(fid,"maa3",3,1,MED_UNSTRUCTURED_MESH,
+		"un troisieme maillage","s",MED_SORT_DTIT,
+		MED_CARTESIAN,axisname,axisunit) < 0) {
     MESSAGE("Erreur a la creation du maillage maa3");
     ret = -1;
   }
 
   /* Fermeture du fichier */
-  if ((ret = MEDfermer(fid))  < 0) {
+  if ( MEDfileClose(fid)  < 0) {
     MESSAGE("Erreur a la fermeture du fichier");
     return -1;
   }
-  
+
   return ret;
 }
 

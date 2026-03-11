@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -28,11 +28,11 @@
 #include <string.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 int main (int argc, char **argv)
@@ -46,119 +46,174 @@ int main (int argc, char **argv)
   med_int *se2_2;
   char *nomse2;
   med_int *numse2;
-  med_int *nufase2; 
+  med_int *nufase2;
   med_int ntr3;
   med_int *tr3;
   char *nomtr3;
   med_int *numtr3;
   med_int *nufatr3;
-  char maa[MED_TAILLE_NOM+1] ="maa1";
-  med_int mdim = 2;
-  med_booleen inoele,inuele;
+  char maa[MED_NAME_SIZE+1] ="maa1";
+  med_int mdim=0,sdim=0;
+  med_bool inoele=MED_FALSE,inuele=MED_FALSE,chgt=MED_FALSE,trsf=MED_FALSE;;
   med_int tse2,ttr3;
-  med_int i;
-  char str[MED_TAILLE_PNOM+1];
-  med_int profil[2] = { 2, 3 };
-  char desc[MED_TAILLE_DESC+1];
-  med_maillage type;
-  
+  char str[MED_SNAME_SIZE+1];
+  med_int flt[2] = { 2, 3 }, fltsize=2;
+  char desc[MED_COMMENT_SIZE+1];
+  char dtunit[MED_SNAME_SIZE+1]="";
+  char nomcoo[2*MED_SNAME_SIZE+1];
+  char unicoo[2*MED_SNAME_SIZE+1];
+  med_mesh_type type;
+  med_sorting_type sort;
+  med_int nstep=0,i=0;
+  med_filter filter=MED_FILTER_INIT;
+  med_axis_type rep;
+  med_int nname=0;
+
   /* Ouverture du fichier en mode lecture seule */
-  if ((fid = MEDouvrir("test6.med",MED_LECTURE)) < 0) {
+  if ((fid = MEDfileOpen("test6.med",MED_ACC_RDONLY)) < 0) {
     MESSAGE("Erreur a l'ouverture du fichier test6.med");
     return -1;
   }
-
-  /* Lecture des informations sur le premier maillage */
-  if (MEDmaaInfo(fid,1,maa,&mdim,&type,desc) < 0)  {
-    MESSAGE("Erreur a la lecture des information sur le 1er maillage");
+  if ((sdim=MEDmeshnAxis(fid, 1)) <0) {
+    MESSAGE("Erreur a la lecture de la dimension de l'espace du maillage :");
+    SSCRUTE(maa);
     return -1;
-  } else
-    printf("Maillage de nom : %s et de dimension %d \n",maa,mdim);
+  }
+
+  /* Lecture des infos concernant le premier maillage */
+  if ( MEDmeshInfo( fid, 1,  maa, &sdim, &mdim, &type, desc, dtunit, &sort,
+		    &nstep,  &rep, nomcoo,unicoo) < 0 ) {
+    MESSAGE("Erreur a la lecture des informations sur le maillage : ");SSCRUTE(maa);
+    return -1;
+  } else {
+    printf("Maillage de nom : |%s| , de dimension : "IFORMAT" , et de type %d\n",maa,mdim,type);
+    printf("\t -Dimension de l'espace : "IFORMAT"\n",sdim);
+    printf("\t -Description du maillage : %s\n",desc);
+    printf("\t -Noms des axes : |%s|\n",nomcoo);
+    printf("\t -Unités des axes : |%s|\n",unicoo);
+    printf("\t -Type de repère : %d\n",rep);
+    printf("\t -Nombre d'étapes de calcul : "IFORMAT"\n",nstep);
+    printf("\t -Unité des dates : |%s|\n",dtunit);
+  }
 
   /* Combien de triangles et de segments */
-  if ((nse2 = MEDnEntMaa(fid,maa,MED_CONN,MED_ARETE,MED_SEG2,MED_DESC)) < 0)  {
+  if ((nse2 = MEDmeshnEntity(fid, maa, MED_NO_DT, MED_NO_IT,
+			      MED_DESCENDING_EDGE, MED_SEG2,MED_CONNECTIVITY, MED_DESCENDING,
+			     &chgt, &trsf)) < 0)  {
     MESSAGE("Erreur a la lecture du nombre de faces MED_SEG2");
     return -1;
   }
-  if ((ntr3 = MEDnEntMaa(fid,maa,MED_CONN,MED_MAILLE,MED_TRIA3,MED_DESC))<0) {
+
+  if ((ntr3 = MEDmeshnEntity(fid, maa, MED_NO_DT, MED_NO_IT,
+			     MED_CELL,MED_TRIA3,MED_CONNECTIVITY, MED_DESCENDING,
+			     &chgt, &trsf))<0) {
     MESSAGE("Erreur a la lecture du nombre de mailles MED_TRIA3");
     return -1;
   }
   printf("Nombre de MED_SEG2 : "IFORMAT" - nombre de MED_TRIA3 : "IFORMAT"\n",nse2,ntr3);
 
+
   /* Allocations memoire */ 
-  tse2 = 2;
-  se2_1  = (med_int*) calloc(tse2*nse2,sizeof(med_int));
-  se2_2  = (med_int*) malloc(sizeof(med_int)*tse2*nse2);
-  nomse2 = (char*) malloc(MED_TAILLE_PNOM*nse2+1);
-  numse2 = (med_int*) malloc(sizeof(med_int)*nse2);
+  tse2    = 2;
+  se2_1   = (med_int*) calloc(tse2*nse2,sizeof(med_int));
+  se2_2   = (med_int*) malloc(sizeof(med_int)*tse2*nse2);
+  nomse2  = (char*)    malloc(MED_SNAME_SIZE*nse2+1);
+  numse2  = (med_int*) malloc(sizeof(med_int)*nse2);
   nufase2 = (med_int*) malloc(sizeof(med_int)*nse2);
 
-  ttr3 = 3;
-  tr3 = (med_int*) malloc(sizeof(med_int)*ntr3*ttr3);
-  nomtr3 = (char*) malloc(MED_TAILLE_PNOM*ntr3+1);
-  numtr3 = (med_int*) malloc(sizeof(med_int)*ntr3);
+  ttr3    = 3;
+  tr3     = (med_int*) malloc(sizeof(med_int)*ntr3*ttr3);
+  nomtr3  = (char*)    malloc(MED_SNAME_SIZE*ntr3+1);
+  numtr3  = (med_int*) malloc(sizeof(med_int)*ntr3);
   nufatr3 = (med_int*) malloc(sizeof(med_int)*ntr3);
 
-  /* Lecture des connectivites des segments avec profil */
-  if (MEDconnLire(fid,maa,mdim,se2_1,MED_FULL_INTERLACE,profil,2,
-		  MED_ARETE,MED_SEG2,MED_DESC) < 0) {
+  if ( MEDfilterEntityCr( fid, nse2, 1, sdim, 2,
+			  MED_FULL_INTERLACE, MED_GLOBAL_PFLMODE,
+			  MED_NO_PROFILE, fltsize,
+			  flt, &filter) < 0 ) {
+    MESSAGE("Erreur à la crétion du filtre 1.");
+  }
+
+
+  /* Lecture des connectivites des segments avec flt */
+  if (MEDmeshElementConnectivityAdvancedRd(fid, maa, MED_NO_DT, MED_NO_IT,
+					   MED_DESCENDING_EDGE, MED_SEG2, MED_DESCENDING, &filter,
+					   se2_1) < 0) {
     MESSAGE("Erreur a la lecture de la connectivite des segments");
     return -1;
   }
 
+  MEDfilterClose(&filter);
+
   /* Lecture de la connectivite des segments */
-  if (MEDconnLire(fid,maa,mdim,se2_2,MED_FULL_INTERLACE,NULL,0,
-		  MED_ARETE  ,MED_SEG2,MED_DESC) < 0) {
+  if (MEDmeshElementConnectivityRd(fid, maa, MED_NO_DT, MED_NO_IT,
+				   MED_DESCENDING_EDGE, MED_SEG2, MED_DESCENDING,
+				   MED_FULL_INTERLACE, se2_2) < 0) {
     MESSAGE("Erreur a la lecture de la connectivite des segments");
     return -1;
   }
 
   /* Lecture (optionnelle) des noms des segments */
-  if (MEDnomLire(fid,maa,nomse2,nse2,MED_ARETE,MED_SEG2) < 0)
-    inoele = MED_FAUX;
+  if (MEDmeshEntityNameRd(fid, maa, MED_NO_DT, MED_NO_IT,
+			  MED_DESCENDING_EDGE, MED_SEG2,nomse2) < 0)
+    inoele = MED_FALSE;
   else
-    inoele = MED_VRAI;
+    inoele = MED_TRUE;
+
+  /* Test complémentaire */
+  if ((nname = MEDmeshnEntity(fid, maa, MED_NO_DT, MED_NO_IT,
+			      MED_DESCENDING_EDGE,MED_SEG2,MED_NAME, MED_NO_CMODE,
+			      &chgt, &trsf))<0) {
+    MESSAGE("Erreur a la lecture du nombre de nom de mailles MED_SEG2");
+    return -1;
+  }
+  printf("Nombre de nom de MED_SEG2 : "IFORMAT" \n",nname);
 
   /* Lecture (optionnelle) des numeros des segments */
-  if (MEDnumLire(fid,maa,numse2,nse2,MED_ARETE,MED_SEG2) < 0)
-    inuele = MED_FAUX;
+  if ( MEDmeshEntityNumberRd(fid, maa, MED_NO_DT, MED_NO_IT,
+			    MED_DESCENDING_EDGE, MED_SEG2, numse2) < 0)
+    inuele = MED_FALSE;
   else
-    inuele = MED_VRAI;
+    inuele = MED_TRUE;
 
   /* Lecture des numeros des familles des segments */
-  if (MEDfamLire(fid,maa,nufase2,nse2,MED_ARETE,MED_SEG2) < 0) {
-    MESSAGE("Erreur a la lecture des num�ros de famille des segments");
+  if (MEDmeshEntityFamilyNumberRd(fid,maa, MED_NO_DT, MED_NO_IT,
+				  MED_DESCENDING_EDGE, MED_SEG2,nufase2) < 0) {
+    MESSAGE("Erreur a la lecture des numéros de famille des segments");
     return -1;
   }
 
   /* Lecture de la connectivite des triangles */
-  if (MEDconnLire(fid,maa,mdim,tr3,MED_NO_INTERLACE,NULL,0,MED_MAILLE,MED_TRIA3,
-		     MED_DESC) < 0) {
+  if (MEDmeshElementConnectivityRd(fid, maa, MED_NO_DT, MED_NO_IT,
+				   MED_CELL, MED_TRIA3, MED_DESCENDING,
+				   MED_FULL_INTERLACE, tr3) < 0) {
     MESSAGE("Erreur a la lecture de la connectivite des triangles");
     return -1;
   }
 
   /* Lecture (optionnelle) des noms des triangles */
-  if (MEDnomLire(fid,maa,nomtr3,ntr3,MED_MAILLE,MED_TRIA3) < 0)
-    inoele = MED_FAUX;
+  if (MEDmeshEntityNameRd(fid, maa, MED_NO_DT, MED_NO_IT,
+			  MED_CELL, MED_TRIA3, nomtr3) < 0)
+    inoele = MED_FALSE;
   else
-    inoele = MED_VRAI;
+    inoele = MED_TRUE;
 
   /* Lecture (optionnelle) des numeros des triangles */
-  if (MEDnumLire(fid,maa,numtr3,ntr3,MED_MAILLE,MED_TRIA3) < 0)
-    inuele = MED_FAUX;
+  if (MEDmeshEntityNumberRd(fid, maa, MED_NO_DT, MED_NO_IT,
+			    MED_CELL, MED_TRIA3, numtr3) < 0)
+    inuele = MED_FALSE;
   else
-    inuele = MED_VRAI;
+    inuele = MED_TRUE;
 
   /* Lecture des numeros des familles des triangles */
-  if (ret = MEDfamLire(fid,maa,nufatr3,ntr3,MED_MAILLE,MED_TRIA3) < 0) {
+  if ( (ret = MEDmeshEntityFamilyNumberRd(fid,maa, MED_NO_DT, MED_NO_IT,
+					  MED_CELL, MED_TRIA3,nufatr3)) < 0) {
     MESSAGE("Erreur a la lecture des numeros de famille des segments");
     return -1;
   }
 
   /* Fermeture du fichier */
-  if (MEDfermer(fid) < 0) {
+  if (MEDfileClose(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier");
     return -1;
   }
@@ -175,16 +230,16 @@ int main (int argc, char **argv)
     if (inoele) {
       printf("\nNoms des segments :\n");
       for (i=0;i<nse2;i++) {
-	strncpy(str,nomse2+i*MED_TAILLE_PNOM,MED_TAILLE_PNOM);
-	str[MED_TAILLE_PNOM] = '\0';
-	printf("%s ",str);
+	strncpy(str,nomse2+i*MED_SNAME_SIZE,MED_SNAME_SIZE);
+	str[MED_SNAME_SIZE] = '\0';
+	printf("|%s| ",str);
       }
     }
     if (inuele) {
       printf("\nNumeros des segments :\n");
       for (i=0;i<nse2;i++)
 	printf(IFORMAT" ",*(numse2+i));
-    }      
+    }
     printf("\nNumeros des familles des segments :\n");
     for (i=0;i<nse2;i++)
       printf(IFORMAT" ",*(nufase2+i));
@@ -195,20 +250,20 @@ int main (int argc, char **argv)
     if (inoele) {
       printf("\nNoms des triangles :\n");
       for (i=0;i<ntr3;i++) {
-	strncpy(str,nomtr3+i*MED_TAILLE_PNOM,MED_TAILLE_PNOM);
-	str[MED_TAILLE_PNOM] = '\0';
-	printf("%s ",str);
+	strncpy(str,nomtr3+i*MED_SNAME_SIZE,MED_SNAME_SIZE);
+	str[MED_SNAME_SIZE] = '\0';
+	printf("|%s| ",str);
       }
     }
     if (inuele) {
       printf("\nNumeros des triangles :\n");
       for (i=0;i<ntr3;i++)
 	printf(IFORMAT" ",*(numtr3+i));
-    }      
+    }
     printf("\nNumeros des familles des triangles :\n");
     for (i=0;i<ntr3;i++)
       printf(IFORMAT" ",*(nufatr3+i));
-    
+
     printf("\n");
   }
 

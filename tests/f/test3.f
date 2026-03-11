@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -29,13 +29,16 @@ C
 C
 C
       integer       cret,fid,cres,type,cnu
-      character*32  maa
+      character*64  maa
       character*80  nomu
       character*200 desc
-      integer       nmaa,i,mdim,edim
+      integer       nmaa,i,mdim,edim,nstep,stype,atype
+      character*16 nomcoo(2)
+      character*16 unicoo(2)
+      character*16 dtunit
       
 C ** Ouverture du fichier en lecture seule
-      call efouvr(fid,'test2.med',MED_LECTURE, cret)
+      call mfiope(fid,'test2.med',MED_ACC_RDONLY, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur ouverture du fichier en lecture'
@@ -43,7 +46,7 @@ C ** Ouverture du fichier en lecture seule
       endif      
 
 C ** lecture du nombre de maillage                      **
-      call efnmaa(fid,nmaa,cret)
+      call mmhnmh(fid,nmaa,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture du nombre de maillage'
@@ -55,10 +58,10 @@ C ** lecture des infos sur les maillages : **
 C ** - nom, dimension, type,description
 C ** - options : nom universel, dimension de l'espace
       do i=1,nmaa  
-         call efmaai(fid,i,maa,mdim,type,desc,cret)
-         edim = -1
-         call efespl(fid,maa,edim,cres)
-         call efunvl(fid,maa,nomu,cnu)
+         call mmhmii(fid,i,maa,edim,mdim,type,desc,
+     &               dtunit,stype,nstep,atype,
+     &               nomcoo,unicoo,cret)
+         call mmhunr(fid,maa,nomu,cnu)
          print *,cret
          if (cret .ne. 0 ) then
             print *,'Erreur acces au maillage'
@@ -67,25 +70,28 @@ C ** - options : nom universel, dimension de l'espace
          print '(A,I1,A,A4,A,I1,A,A65,A65)','maillage '
      &        ,i,' de nom ',maa,' et de dimension ',mdim,
      &        ' de description ',desc
-         if (type .eq. MED_NON_STRUCTURE) then
+         if (type.eq.MED_UNSTRUCTURED_MESH) then
             print *,'Maillage non structure'
          else
             print *,'Maillage structure'
          endif
-         if (cres .eq. 0) then
-            print *,'Dimension espace ', edim
-         else
-            print *,'Dimension espace ', mdim
-         endif
-         if (cnu .eq. 0) then
+         print *,'Dimension espace ', edim
+         print *,'Dimension espace ', mdim
+         if (cnu.eq.0) then
             print *,'Nom universel : ',nomu
          else
             print *,'Pas de nom universel'
          endif
+         print *,'dt unit = ', dtunit
+         print *,'sorting type =', stype
+         print *,'number of computing step =', nstep
+         print *,'coordinates axis type =', atype
+         print *,'coordinates axis name =', nomcoo
+         print *,'coordinates axis units =', unicoo
       enddo         
          
 C **  fermeture du fichier
-      call efferm (fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'

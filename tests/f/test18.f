@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -31,9 +31,10 @@ C
       integer      fid
       integer      cret
       integer      maj,min,rel
+      integer hdfok, medok
       
 C **  Creation du fichier test18.med
-      call efouvr(fid,'test18.med',MED_LECTURE_ECRITURE, cret)
+      call mfiope(fid,'test18.med',MED_ACC_RDWR, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation du fichier'
@@ -42,7 +43,7 @@ C **  Creation du fichier test18.med
       print *,'- Creation du fichier'
 
 C **  Fermeture du fichier
-      call efferm (fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'
@@ -51,7 +52,7 @@ C **  Fermeture du fichier
       print *,'- Fermeture du fichier'
 
 C ** Quelle version de la bibliotheque est utilisee ? **
-      call efvedo(maj,min,rel,cret)
+      call mlbnuv(maj,min,rel,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture version med'
@@ -60,19 +61,15 @@ C ** Quelle version de la bibliotheque est utilisee ? **
       print *,'- Version MED utilisee : ',maj,'.',min,'.',rel
  
 C ** Conformite du format HDF  **
-      call effoco('test18.med',cret)
+      call mficom('test18.med',hdfok, medok,cret)
       print *,cret
-      if (cret .eq. 0) then
+      if (hdfok .eq. 1) then
          print *,'- Format HDF conforme'
       else
          print *,'- Format HDF non conforme'
          call efexit(-1)
       endif   
-
-C ** Conformite de la bibliotheque MED
-      call efveco('test18.med',cret)
-      print *,cret
-      if (cret .eq. 0) then
+      if (medok .eq. 1) then
          print *,'- Version MED du fichier conforme'
       else
          print *,'- Version MED du fichier non conforme'
@@ -80,7 +77,7 @@ C ** Conformite de la bibliotheque MED
       endif           
 
 C **  Ouverture du fichier test18.med en lecture seule
-      call efouvr(fid,'test18.med',MED_LECTURE, cret)
+      call mfiope(fid,'test18.med',MED_ACC_RDONLY, cret)
       if (cret .ne. 0 ) then
          print *,'Erreur ouverture du fichier'
          call efexit(-1)
@@ -88,7 +85,7 @@ C **  Ouverture du fichier test18.med en lecture seule
       print *,'- Ouverture du fichier'
 
 C **  Lecture de la version de MED utilisee pour creer le fichier ? **
-      call efveli(fid,maj,min,rel,cret)
+      call  mfinvr(fid,maj,min,rel,cret)
       if (cret .ne. 0 ) then
          print *,'Erreur lecture version med du fichier'
          call efexit(-1)
@@ -97,7 +94,7 @@ C **  Lecture de la version de MED utilisee pour creer le fichier ? **
       print *,'- Fichier cree avec MED V',maj,'.',min,'.',rel
          
 C **  Fermeture du fichier
-      call efferm (fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'

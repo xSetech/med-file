@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,6 +15,7 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+
 #include <stdio.h>
 #include <med_config.h>
 #include <med_misc.h>
@@ -23,30 +24,30 @@
 
 typedef unsigned long   keyType;
 typedef keyType         fileNo;
-typedef med_mode_acces  valueType;
+typedef med_access_mode  valueType;
 
 extern valueType getModeAcces(keyType key);
 extern med_err   setModeAcces(keyType key,valueType v);
 
 /*
  * - Nom de la fonction : _MEDmodeAcces
- * - Description : Renvoi le mode d'accès du fichier contenant
-                   l'objet identifié par oid.
-		   Ce mode d'accès est positionné par MEDouvrir.
+ * - Description : Renvoi le mode d'accÃ¨s du fichier contenant
+                   l'objet identifiÃ© par oid.
+		   Ce mode d'accÃ¨s est positionnÃ© par MEDouvrir.
  * - Parametres :
  *     - id1    (IN)  : identificateur de l'objet
- * - Resultat : mode d'accès au fichier eventuellement
- *               MED_UNDEF_MODE_ACCES
+ * - Resultat : mode d'accÃ¨s au fichier eventuellement
+ *               MED_ACC_UNDEF
  */ 
 
-med_mode_acces _MEDmodeAcces(med_idt oid) {
+med_access_mode _MEDmodeAcces(med_idt oid) {
 
-  fileNo fileno;
+  fileNo fileno=0;
   
   if ( _MEDfichierNo(oid,&fileno) < 0 ) {
     ISCRUTE_id(oid);
     ISCRUTE_int((int)(fileno));
-    return MED_UNDEF_MODE_ACCES;
+    return MED_ACC_UNDEF;
   }  else {
 /*     ISCRUTE_id(oid); */
 /*     ISCRUTE(fileno); */
@@ -55,13 +56,13 @@ med_mode_acces _MEDmodeAcces(med_idt oid) {
   }
 }
 
-med_err _MEDsetModeAcces(med_idt fid, med_mode_acces mode) {
+med_err _MEDsetModeAcces(med_idt fid, med_access_mode mode) {
 
   fileNo fileno;
   med_err ret;
 
   if ( _MEDfichierNo(fid,&fileno) < 0 ) {
-    MESSAGE("Impossible de positioner le mode d'accès au fichier.");
+    MESSAGE("Impossible de positioner le mode d'accÃ¨s au fichier.");
     ISCRUTE_id(fid);
     ISCRUTE_int((int)(fileno));
     return -1;

@@ -1,0 +1,203 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier:  Fichier source de _MEDfieldnProfile30.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_fcfa33514a0b2dc319c6500a3d06641e.html">ci</a>
+  </div>
+</div>
+<div class="contents">
+<h1>_MEDfieldnProfile30.c</h1><a href="a00038.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
+<a name="l00002"></a>00002 <span class="comment"> *</span>
+<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2011  EDF R&amp;D, CEA/DEN</span>
+<a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<a name="l00007"></a>00007 <span class="comment"> *  (at your option) any later version.</span>
+<a name="l00008"></a>00008 <span class="comment"> *</span>
+<a name="l00009"></a>00009 <span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<a name="l00010"></a>00010 <span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<a name="l00011"></a>00011 <span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<a name="l00012"></a>00012 <span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<a name="l00013"></a>00013 <span class="comment"> *</span>
+<a name="l00014"></a>00014 <span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<a name="l00015"></a>00015 <span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<a name="l00016"></a>00016 <span class="comment"> */</span>
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 
+<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00174.html">med.h</a>&gt;</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00187.html">med_config.h</a>&gt;</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00198.html">med_outils.h</a>&gt;</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;string.h&gt;</span>
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024 <span class="keywordtype">void</span>
+<a name="l00025"></a><a class="code" href="a00038.html#aa874ddfcf3c0fdc0837195b5f9636df7">00025</a> <a class="code" href="a00211.html#a3f5991e445a41d136a9daa92cf6136cc">_MEDfieldnProfile30</a>(<span class="keywordtype">int</span> dummy, ...) {
+<a name="l00026"></a>00026 
+<a name="l00027"></a>00027   va_list params;
+<a name="l00028"></a>00028   va_start(params,dummy);
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031   <span class="keyword">const</span> <a class="code" href="a00173.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>           fid                     = va_arg(params, <span class="keyword">const</span> <a class="code" href="a00173.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>           );
+<a name="l00032"></a>00032   <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span>      fieldname               = va_arg(params, <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span>      );
+<a name="l00033"></a>00033   <span class="keyword">const</span> <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           numdt                   = va_arg(params, <span class="keyword">const</span> <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           );
+<a name="l00034"></a>00034   <span class="keyword">const</span> <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           numit                   = va_arg(params, <span class="keyword">const</span> <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>           );
+<a name="l00035"></a>00035   <span class="keyword">const</span> <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>   entitype                = va_arg(params, <span class="keyword">const</span> <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>   );
+<a name="l00036"></a>00036   <span class="keyword">const</span> <a class="code" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geotype                 = va_arg(params, <span class="keyword">const</span> <a class="code" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> );
+<a name="l00037"></a>00037         <span class="keywordtype">char</span> * <span class="keyword">const</span>      defaultprofilename      = va_arg(params,       <span class="keywordtype">char</span> * <span class="keyword">const</span>      );
+<a name="l00038"></a>00038         <span class="keywordtype">char</span> * <span class="keyword">const</span>      defaultlocalizationname = va_arg(params,       <span class="keywordtype">char</span> * <span class="keyword">const</span>      );
+<a name="l00039"></a>00039         <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *         fret                    = va_arg(params,       <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *         );
+<a name="l00040"></a>00040 
+<a name="l00041"></a>00041   <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>  _ret=-1,_err=-1;
+<a name="l00042"></a>00042   <a class="code" href="a00173.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>  _gid=0,_datagroup1=0;
+<a name="l00043"></a>00043   <span class="keywordtype">char</span>     _path[(<a class="code" href="a00197.html#a946e73da702a9124f741da789561d75c">MED_TAILLE_CHA</a>+<a class="code" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1)+(2*<a class="code" href="a00173.html#a5ad5e5ac777d6bc82bb6d4ad38d7af53">MED_MAX_PARA</a>+1)+1]=<a class="code" href="a00197.html#a85e63d51cfcc44545c55f6941555c5df">MED_CHA</a>;
+<a name="l00044"></a>00044   <span class="keywordtype">char</span>     _datagroupname1[2*<a class="code" href="a00197.html#a297272b5640494706d977f1a9f8ed27d">MED_TAILLE_NOM_ENTITE</a>+2]=<span class="stringliteral">&quot;&quot;</span>;
+<a name="l00045"></a>00045   <span class="keywordtype">char</span>     _geotypename      [<a class="code" href="a00197.html#a297272b5640494706d977f1a9f8ed27d">MED_TAILLE_NOM_ENTITE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
+<a name="l00046"></a>00046   <span class="keywordtype">char</span>     _profilename  [<a class="code" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;
+<a name="l00047"></a>00047   <a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>  _numdt=0, _numit=0;
+<a name="l00048"></a>00048   <a class="code" href="a00173.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> _n=0;
+<a name="l00049"></a>00049 
+<a name="l00050"></a>00050   <span class="comment">/*</span>
+<a name="l00051"></a>00051 <span class="comment">   * On inhibe le gestionnaire d&apos;erreur HDF 5</span>
+<a name="l00052"></a>00052 <span class="comment">   */</span>
+<a name="l00053"></a>00053   <a class="code" href="a00191.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();
+<a name="l00054"></a>00054 
+<a name="l00055"></a>00055   <a class="code" href="a00201.html#ac74d790a13110c04d37e8c7c374e6822">NOFINALBLANK</a>(fieldname,ERROR);
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057   <span class="comment">/*</span>
+<a name="l00058"></a>00058 <span class="comment">   * On construit le chemin d&apos;acc�s jusqu&apos;aux groupes &lt;type_ent&gt;[.&lt;type_geo&gt;]</span>
+<a name="l00059"></a>00059 <span class="comment">   */</span>
+<a name="l00060"></a>00060   strcat(_path,fieldname);
+<a name="l00061"></a>00061   strcat(_path,<span class="stringliteral">&quot;/&quot;</span>);
+<a name="l00062"></a>00062   <a class="code" href="a00192.html#ae7515a60429be6b0bb0d6d4ead060801">_MEDgetComputationStepName</a>(<a class="code" href="a00174.html#a5b97067a30629cd60470d074691d6798ae896b6adfbde9870b4e875e5167eddd0">MED_SORT_DTIT</a>,numdt,numit,&amp;_path[strlen(_path)]);
+<a name="l00063"></a>00063   strcat(_path,<span class="stringliteral">&quot;/&quot;</span>);
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065   <span class="keywordflow">if</span> ((_gid = <a class="code" href="a00191.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(fid,_path)) &lt; 0) {
+<a name="l00066"></a>00066     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a0bbda4699e6c5e9a9c3189b702e6f6e6">MED_ERR_OPEN</a>,<a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,<a class="code" href="a00188.html#ab4734b03e97f4abcfed59bcc87711a84">MED_ERR_FIELD_MSG</a>);
+<a name="l00067"></a>00067     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(fieldname);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path); <span class="keywordflow">goto</span> ERROR;
+<a name="l00068"></a>00068   }
+<a name="l00069"></a>00069 
+<a name="l00070"></a>00070 
+<a name="l00071"></a>00071   <span class="comment">/*Lit l&apos;attribut MED_NOM_NDT  */</span>
+<a name="l00072"></a>00072   <span class="keywordflow">if</span> ( <a class="code" href="a00191.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(_gid,<a class="code" href="a00197.html#aa3a64cb43a0aeb171d0bd70f3683667e">MED_NOM_NDT</a>, &amp;_numdt) &lt; 0) {
+<a name="l00073"></a>00073     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00188.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>,<a class="code" href="a00188.html#ab4734b03e97f4abcfed59bcc87711a84">MED_ERR_FIELD_MSG</a>);
+<a name="l00074"></a>00074     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(fieldname);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<a class="code" href="a00197.html#aa3a64cb43a0aeb171d0bd70f3683667e">MED_NOM_NDT</a>);
+<a name="l00075"></a>00075     <a class="code" href="a00201.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(_numdt);<span class="keywordflow">goto</span> ERROR;
+<a name="l00076"></a>00076   }
+<a name="l00077"></a>00077 
+<a name="l00078"></a>00078   <span class="keywordflow">if</span> ( _numdt != numdt) {
+<a name="l00079"></a>00079     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ab3653c4ca30e2111b25a0854a875f5f1">MED_ERR_NOTEQUAL</a>,<a class="code" href="a00188.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>,<a class="code" href="a00188.html#ab4734b03e97f4abcfed59bcc87711a84">MED_ERR_FIELD_MSG</a>);
+<a name="l00080"></a>00080     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(fieldname);<a class="code" href="a00201.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(_numdt);<a class="code" href="a00201.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numdt);<span class="keywordflow">goto</span> ERROR;
+<a name="l00081"></a>00081   }
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083   <span class="comment">/*Lit l&apos;attribut MED_NOM_NOR */</span>
+<a name="l00084"></a>00084   <span class="keywordflow">if</span> ( <a class="code" href="a00191.html#a652ae7052a4ac03bc148797be71d789d">_MEDattrEntierLire</a>(_gid,<a class="code" href="a00197.html#a03e032f40f4c23066535182ccb2b6931">MED_NOM_NOR</a>, &amp;_numit) &lt; 0) {
+<a name="l00085"></a>00085     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00188.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>,<a class="code" href="a00188.html#ab4734b03e97f4abcfed59bcc87711a84">MED_ERR_FIELD_MSG</a>);
+<a name="l00086"></a>00086     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(fieldname);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<a class="code" href="a00197.html#a03e032f40f4c23066535182ccb2b6931">MED_NOM_NOR</a>);
+<a name="l00087"></a>00087     <a class="code" href="a00201.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(_numit); <span class="keywordflow">goto</span> ERROR;
+<a name="l00088"></a>00088   }
+<a name="l00089"></a>00089 
+<a name="l00090"></a>00090   <span class="keywordflow">if</span> ( _numit != numit) {
+<a name="l00091"></a>00091     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ab3653c4ca30e2111b25a0854a875f5f1">MED_ERR_NOTEQUAL</a>,<a class="code" href="a00188.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>,<a class="code" href="a00188.html#ab4734b03e97f4abcfed59bcc87711a84">MED_ERR_FIELD_MSG</a>);
+<a name="l00092"></a>00092     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(fieldname);<a class="code" href="a00201.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(_numit);<a class="code" href="a00201.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(numit);<span class="keywordflow">goto</span> ERROR;
+<a name="l00093"></a>00093   }
+<a name="l00094"></a>00094 
+<a name="l00095"></a>00095   <span class="comment">/*</span>
+<a name="l00096"></a>00096 <span class="comment">   * Si le Data Group  de niveau &lt;type_ent&gt;[.&lt;type_geo&gt;] n&apos;existe pas retroune 0</span>
+<a name="l00097"></a>00097 <span class="comment">   */</span>
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099   <span class="keywordflow">if</span> (<a class="code" href="a00196.html#ab4e1c31aadc6ddd644b12f7837dbc64e">_MEDgetEntityTypeName</a>(_datagroupname1,entitype) &lt; 0) {
+<a name="l00100"></a>00100     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00188.html#ac6b822e8e8bbe20037191577a04a463e">MED_ERR_ENTITY</a>,_datagroupname1);
+<a name="l00101"></a>00101     <span class="keywordflow">goto</span> ERROR;
+<a name="l00102"></a>00102   }
+<a name="l00103"></a>00103 
+<a name="l00104"></a>00104   <span class="keywordflow">if</span> (entitype != <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>) {
+<a name="l00105"></a>00105     <span class="keywordflow">if</span> ( entitype == <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a> ) {
+<a name="l00106"></a>00106       <span class="keywordflow">if</span> ( <a class="code" href="a00816.html#gab6cc5a1b97bee5ee0126092dd9d65771" title="Cette routine renvoie le nom du modèle d&amp;#39;éléments de structure associé au...">MEDstructElementName</a>(fid,geotype,_geotypename) &lt; 0 ) {
+<a name="l00107"></a>00107         <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a377256003f35c6b58a85a2a465e36637">MED_ERR_CALL</a>,<a class="code" href="a00188.html#aaaf11c912310b2b8513c9afcbfb01f03">MED_ERR_API</a>,<span class="stringliteral">&quot;MEDstructElementName&quot;</span>);
+<a name="l00108"></a>00108         <a class="code" href="a00201.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(geotype);<span class="keywordflow">goto</span> ERROR;
+<a name="l00109"></a>00109       }
+<a name="l00110"></a>00110     } <span class="keywordflow">else</span> {
+<a name="l00111"></a>00111       <span class="keywordflow">if</span> (<a class="code" href="a00196.html#a5312810def07a432147f26efe4a69a52">_MEDgetGeometryTypeName</a>(_geotypename,geotype) &lt; 0) {
+<a name="l00112"></a>00112         <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00188.html#a975aed8d7eaf4771f23349886aa0ac79">MED_ERR_GEOMETRIC</a>,_geotypename);
+<a name="l00113"></a>00113         <span class="keywordflow">goto</span> ERROR;
+<a name="l00114"></a>00114       }
+<a name="l00115"></a>00115     }
+<a name="l00116"></a>00116     strcat(_datagroupname1,<span class="stringliteral">&quot;.&quot;</span>);
+<a name="l00117"></a>00117     strcat(_datagroupname1,_geotypename);
+<a name="l00118"></a>00118   }
+<a name="l00119"></a>00119 <span class="comment">/*   strcat(_path,_datagroupname1); */</span>
+<a name="l00120"></a>00120 <span class="comment">/*   strcat(_path,&quot;/&quot;); */</span>
+<a name="l00121"></a>00121 
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123   <span class="keywordflow">if</span> ((_datagroup1 = <a class="code" href="a00191.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(_gid,_datagroupname1)) &lt; 0) {
+<a name="l00124"></a>00124     *defaultprofilename=<span class="charliteral">&apos;\0&apos;</span>;
+<a name="l00125"></a>00125     *defaultlocalizationname=<span class="charliteral">&apos;\0&apos;</span>;
+<a name="l00126"></a>00126     _ret = 0;
+<a name="l00127"></a>00127     <span class="keywordflow">goto</span> ERROR;
+<a name="l00128"></a>00128   }
+<a name="l00129"></a>00129 
+<a name="l00130"></a>00130   <span class="keywordflow">if</span> ((_err=<a class="code" href="a00192.html#a4b30fc43a5ea43b9dd866ceb63cbbe49">_MEDnObjects</a>(_datagroup1,<span class="stringliteral">&quot;.&quot;</span>,&amp;_n)) &lt;0)
+<a name="l00131"></a>00131     <span class="keywordflow">if</span> ( _err == (<a class="code" href="a00188.html#a65ef0d86e6f6ff88cfe5757570c7cdcb">MED_ERR_COUNT</a> + <a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>) ) {
+<a name="l00132"></a>00132       <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a65ef0d86e6f6ff88cfe5757570c7cdcb">MED_ERR_COUNT</a>,<a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,_datagroupname1);
+<a name="l00133"></a>00133       <span class="keywordflow">goto</span> ERROR;
+<a name="l00134"></a>00134     }
+<a name="l00135"></a>00135 
+<a name="l00136"></a>00136   <span class="comment">/* Lit le nom du profil associ� s&apos;il en existe d�j� un */</span>
+<a name="l00137"></a>00137   <span class="keywordflow">if</span> ( <a class="code" href="a00191.html#af486580481f12d4792b3872780f5fb99">_MEDattrStringLire</a>(_datagroup1,<a class="code" href="a00197.html#a7f0b01d2c3f1b1530cac18f7e6d7c289">MED_NOM_PFL</a>,<a class="code" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>,_profilename) &lt; 0 ) {
+<a name="l00138"></a>00138     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00188.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>,<a class="code" href="a00188.html#ab4734b03e97f4abcfed59bcc87711a84">MED_ERR_FIELD_MSG</a>);
+<a name="l00139"></a>00139     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(fieldname);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<a class="code" href="a00197.html#a7f0b01d2c3f1b1530cac18f7e6d7c289">MED_NOM_PFL</a>);
+<a name="l00140"></a>00140     <span class="keywordflow">goto</span> ERROR;
+<a name="l00141"></a>00141   }
+<a name="l00142"></a>00142 
+<a name="l00143"></a>00143   <span class="keywordflow">if</span> ( strcmp(_profilename,<a class="code" href="a00174.html#a2b8d782c9838cbe5a5fdb89ed5af4381">MED_NO_PROFILE_INTERNAL</a>) ) {
+<a name="l00144"></a>00144     strncpy(defaultprofilename,_profilename,<a class="code" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1);
+<a name="l00145"></a>00145     defaultprofilename[<a class="code" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>]=<span class="charliteral">&apos;\0&apos;</span>;
+<a name="l00146"></a>00146   } <span class="keywordflow">else</span> {
+<a name="l00147"></a>00147     defaultprofilename[0]=<span class="charliteral">&apos;\0&apos;</span>;
+<a name="l00148"></a>00148   }
+<a name="l00149"></a>00149 
+<a name="l00150"></a>00150   <span class="comment">/* Lit le nom de la localization associ� s&apos;il en existe d�j� une */</span>
+<a name="l00151"></a>00151   <span class="keywordflow">if</span> ( <a class="code" href="a00191.html#af486580481f12d4792b3872780f5fb99">_MEDattrStringLire</a>(_datagroup1,<a class="code" href="a00197.html#a8ba5c0b3e75ccd59b263ed18837c4a94">MED_NOM_GAU</a>,<a class="code" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>,defaultlocalizationname) &lt; 0 ) {
+<a name="l00152"></a>00152     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#ac3d72eee2022402ffdc5851d2dc98584">MED_ERR_READ</a>,<a class="code" href="a00188.html#a839396052811187e23547f71d50ab39b">MED_ERR_ATTRIBUTE</a>,<a class="code" href="a00188.html#ab4734b03e97f4abcfed59bcc87711a84">MED_ERR_FIELD_MSG</a>);
+<a name="l00153"></a>00153     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(fieldname);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_path);<a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<a class="code" href="a00197.html#a8ba5c0b3e75ccd59b263ed18837c4a94">MED_NOM_GAU</a>);
+<a name="l00154"></a>00154     <span class="keywordflow">goto</span> ERROR;
+<a name="l00155"></a>00155   }
+<a name="l00156"></a>00156 
+<a name="l00157"></a>00157   _ret = (<a class="code" href="a00173.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>) _n;
+<a name="l00158"></a>00158 
+<a name="l00159"></a>00159  ERROR:
+<a name="l00160"></a>00160 
+<a name="l00161"></a>00161 
+<a name="l00162"></a>00162   <span class="keywordflow">if</span> (_datagroup1&gt;0)            <span class="keywordflow">if</span> (<a class="code" href="a00191.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(_datagroup1) &lt; 0) {
+<a name="l00163"></a>00163     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a444c5e2cb5b9f60b769909297300ac14">MED_ERR_CLOSE</a>,<a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,_path);
+<a name="l00164"></a>00164     <a class="code" href="a00201.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(_datagroupname1); <a class="code" href="a00201.html#a842c3eacac6f6ea4c36848cd7cd955c2">ISCRUTE_id</a>(_datagroup1);
+<a name="l00165"></a>00165   }
+<a name="l00166"></a>00166 
+<a name="l00167"></a>00167   <span class="keywordflow">if</span> (_gid&gt;0)            <span class="keywordflow">if</span> (<a class="code" href="a00191.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(_gid) &lt; 0) {
+<a name="l00168"></a>00168     <a class="code" href="a00202.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a00188.html#a444c5e2cb5b9f60b769909297300ac14">MED_ERR_CLOSE</a>,<a class="code" href="a00188.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,_path);
+<a name="l00169"></a>00169     <a class="code" href="a00201.html#a842c3eacac6f6ea4c36848cd7cd955c2">ISCRUTE_id</a>(_gid);
+<a name="l00170"></a>00170   }
+<a name="l00171"></a>00171 
+<a name="l00172"></a>00172   va_end(params);
+<a name="l00173"></a>00173   *fret = _ret;
+<a name="l00174"></a>00174   <span class="keywordflow">return</span>;
+<a name="l00175"></a>00175 }
+</pre></div></div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:22 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

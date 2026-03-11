@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -26,62 +26,77 @@
 #define MESGERR 1
 #include <med_utils.h>
 
+
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
-/* On prend en compte tous les types de mailles concernees
- *    par les equivalences */
-#define MED_NBR_MAILLE_EQU 8
- 
 int main (int argc, char **argv)
 
 
 {
   med_err ret = 0;
-  med_idt fid;
-  char maa[MED_TAILLE_NOM+1];
-  med_int mdim;
-  med_int nequ,ncor;
+  med_idt fid = 0;
+  char    maa[MED_NAME_SIZE+1]="";
+  med_int mdim=0,sdim=0;
+  med_int nequ=0,ncor=0,nstep=0,nocstpncor=0;
   med_int *cor;
-  char equ[MED_TAILLE_NOM+1];
-  char des[MED_TAILLE_DESC+1];
-  med_geometrie_element typmai[MED_NBR_GEOMETRIE_MAILLE+1] = {MED_POINT1,MED_SEG2, 
-							      MED_SEG3,MED_TRIA3,
-							      MED_TRIA6,MED_QUAD4,
-							      MED_QUAD8,MED_POLYGONE};
-  med_geometrie_element typfac[MED_NBR_GEOMETRIE_FACE+1] = {MED_TRIA3,MED_TRIA6,
-							    MED_QUAD4,MED_QUAD8,
-							    MED_POLYGONE};
-  med_geometrie_element typare[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};  
+  char equ[MED_NAME_SIZE+1]   ="";
+  char des[MED_COMMENT_SIZE+1]="";
+
   int i,j,k;
-  med_maillage type;
+  med_mesh_type type;
+  med_sorting_type sort;
+  char desc[MED_COMMENT_SIZE+1];
+  char dtunit[MED_SNAME_SIZE+1]="";
+  char nomcoo[3*MED_SNAME_SIZE+1];
+  char unicoo[3*MED_SNAME_SIZE+1];
+  med_axis_type rep;
+
+  med_geometry_type *typmai = MED_GET_CELL_GEOMETRY_TYPE;
+  med_geometry_type *typfac = MED_GET_FACE_GEOMETRY_TYPE;
+  med_geometry_type *typare = MED_GET_EDGE_GEOMETRY_TYPE;
 
   if (argc != 2) {
-    MESSAGE("Il faut passer un fichier MED en param�tre");
+    MESSAGE("Il faut passer un fichier MED en paramètre");
     return -1;
   }
 
   /* Ouverture du fichier passe en argument en lecture seule */
-  if ((fid = MEDouvrir(argv[1],MED_LECTURE)) < 0) {
+  if ((fid = MEDfileOpen(argv[1],MED_ACC_RDONLY)) < 0) {
     MESSAGE("Erreur a l'ouverture du fichier : "); SSCRUTE(argv[1]);
     return -1;
   }
-  
-  /* Lecture des infos sur le premier maillage */
-  if (MEDmaaInfo(fid,1,maa,&mdim,&type,des) < 0) {
-    MESSAGE("Erreur a lecture des infos sur le 1er maillage"); 
+
+  if ((sdim=MEDmeshnAxis(fid, 1)) <0) {
+    MESSAGE("Erreur a la lecture de la dimension de l'espace du maillage :");
+    SSCRUTE(maa);
     return -1;
   }
-  printf("Maillage de nom %s et de dimension "IFORMAT" \n",maa,mdim);
+
+  /* Lecture des infos concernant le premier maillage */
+  if ( MEDmeshInfo( fid, 1,  maa, &sdim, &mdim, &type, desc, dtunit, &sort,
+		    &nstep,  &rep, nomcoo,unicoo) < 0 ) {
+    MESSAGE("Erreur a la lecture des informations sur le maillage : ");SSCRUTE(maa);
+    return -1;
+  } else {
+    printf("Maillage de nom : |%s| , de dimension : "IFORMAT" , et de type %d\n",maa,mdim,type);
+    printf("\t -Dimension de l'espace : "IFORMAT"\n",sdim);
+    printf("\t -Description du maillage : %s\n",desc);
+    printf("\t -Noms des axes : |%s|\n",nomcoo);
+    printf("\t -Unités des axes : |%s|\n",unicoo);
+    printf("\t -Type de repère : %d\n",rep);
+    printf("\t -Nombre d'étapes de calcul : "IFORMAT"\n",nstep);
+    printf("\t -Unité des dates : |%s|\n",dtunit);
+  }
 
   /* Lecture du nombre d'equivalence */
-  if ((nequ = MEDnEquiv(fid,maa)) < 0) {
-    MESSAGE("Erreur a la lecture du nombre d'equivalence"); 
+  if ((nequ = MEDnEquivalence(fid,maa)) < 0) {
+    MESSAGE("Erreur a la lecture du nombre d'equivalence");
     return -1;
   }
   printf("Nombre d'equivalences : "IFORMAT" \n",nequ);
@@ -92,25 +107,28 @@ int main (int argc, char **argv)
       printf("Equivalence numero : %d \n",i+1);
 
       /* Lecture des infos sur l'equivalence */
-      if (MEDequivInfo(fid,maa,i+1,equ,des) < 0) {
+      if (MEDequivalenceInfo(fid,maa,i+1,equ,des,&nstep,&nocstpncor) < 0) {
 	MESSAGE("Erreur a la lecture de l'equivalence d'indice");
 	ISCRUTE_int(i+1);
 	return -1;
       }
-      printf("Nom de l'equivalence: %s \n",equ);
-      printf("Description de l'equivalence : %s \n",des);
+      printf("Nom de l'equivalence: |%s| \n",equ);
+      printf("Description de l'equivalence : |%s| \n",des);
+      printf("Nombre d'étapes de calcul : "IFORMAT" \n",nstep);
+      printf("Nombre de correspondances pour l'étape de calcul MED_NO_DT,MED_NO_IT : "IFORMAT" \n",nocstpncor);
 
       /* Lecture des correspondances sur les differents types d'entites */
 
       /* Les noeuds */
-      if ((ncor = MEDnCorres(fid,maa,equ,MED_NOEUD,0)) < 0) {
+      if ( MEDequivalenceCorrespondenceSize(fid,maa,equ,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,&ncor) < 0) {
 	MESSAGE("Erreur a la lecture du nombre de correspondance sur les noeuds");
 	return -1;
       }
       printf("Il y a "IFORMAT" correspondances sur les noeuds \n",ncor);
       if (ncor > 0) {
 	cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
-	if (MEDequivLire(fid,maa,equ,cor,ncor,MED_NOEUD,0) < 0) {
+	if (MEDequivalenceCorrespondenceRd(fid,maa,equ,MED_NO_DT,MED_NO_IT,
+					   MED_NODE,MED_NONE,cor) < 0) {
 	  MESSAGE("Erreur a la lecture des correspondances sur les noeuds");
 	  ret = -1;
 	}
@@ -120,24 +138,24 @@ int main (int argc, char **argv)
 		   *(cor+2*j+1));
 	free(cor);
       }
-	    
+
       /* Les mailles : on ne prend pas en compte les mailles 3D */
       if (ret == 0)
-	for (j=0;j<MED_NBR_MAILLE_EQU;j++) {
+	for (j=1;j<=MED_N_CELL_FIXED_GEO;j++) {
 
-	  if ((ncor = MEDnCorres(fid,maa,equ,MED_MAILLE,typmai[j])) < 0) {
+	  if ( MEDequivalenceCorrespondenceSize(fid,maa,equ,MED_NO_DT,MED_NO_IT,MED_CELL,typmai[j],&ncor) < 0) {
 	    MESSAGE("Erreur a la lecture du nombre de correspondance sur les mailles : ");
-	    ISCRUTE_int(typmai[j]);
+	    SSCRUTE(MED_GET_CELL_GEOMETRY_TYPENAME[j]);
 	    return -1;
 	  }
-	  printf("Il y a "IFORMAT" correspondances sur les mailles %d \n",ncor,
-		 typmai[j]);
+	  printf("Il y a "IFORMAT" correspondances sur les mailles %s \n",ncor,
+		 MED_GET_CELL_GEOMETRY_TYPENAME[j]);
 	  if (ncor > 0) {
 	    cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
-	    if (MEDequivLire(fid,maa,equ,cor,ncor,MED_MAILLE,
-			     typmai[j]) < 0) {
+	    if (MEDequivalenceCorrespondenceRd(fid,maa,equ,MED_NO_DT,MED_NO_IT,
+					       MED_CELL,typmai[j],cor) < 0) {
 	      MESSAGE("Erreur a la lecture des correspondances sur les mailles : ");
-	      ISCRUTE_int(typmai[j]);
+	      SSCRUTE(MED_GET_CELL_GEOMETRY_TYPENAME[j]);
 	      ret = -1;
 	    }
 	    if (ret == 0)
@@ -150,23 +168,24 @@ int main (int argc, char **argv)
 
       /* Les faces */
       if (ret == 0)
-	for (j=0;j<MED_NBR_GEOMETRIE_FACE+1;j++) {
-	  if ((ncor = MEDnCorres(fid,maa,equ,MED_FACE,typfac[j])) < 0) {
+	for (j=1;j<=MED_N_FACE_FIXED_GEO;j++) {
+	  if ( MEDequivalenceCorrespondenceSize(fid,maa,equ,MED_NO_DT,MED_NO_IT,
+						MED_DESCENDING_FACE,typfac[j],&ncor) < 0) {
 	    MESSAGE("Erreur a la lecture du nombre de correspondance sur les faces : ");
-	    ISCRUTE_int(typfac[j]);
+	    SSCRUTE(MED_GET_FACE_GEOMETRY_TYPENAME[j]);
 	    return -1;
 	  }
-	  printf("Il y a %d correspondances sur les faces "IFORMAT" \n",ncor,
-		 typfac[j]);
+	  printf("Il y a "IFORMAT" correspondances sur les faces %s \n",ncor,
+		 MED_GET_FACE_GEOMETRY_TYPENAME[j]);
 	  if (ncor > 0) {
 	    cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
-	    if (MEDequivLire(fid,maa,equ,cor,ncor,MED_FACE,
-			     typfac[j]) < 0) {
+	    if (MEDequivalenceCorrespondenceRd(fid,maa,equ,MED_NO_DT,MED_NO_IT,
+					       MED_DESCENDING_FACE,typfac[j],cor) < 0) {
 	      MESSAGE("Erreur a la lecture des correspondances sur les faces : ");
-	      ISCRUTE_int(typfac[j]);
+	      SSCRUTE(MED_GET_FACE_GEOMETRY_TYPENAME[j]);
 	      ret = -1;
 	    }
-	    if (ret == 0)  
+	    if (ret == 0)
 	      for (k=0;k<ncor;k++)
 		printf("Correspondance %d : "IFORMAT" et "IFORMAT" \n",k+1,*(cor+2*k),
 		       *(cor+2*k+1));
@@ -176,20 +195,21 @@ int main (int argc, char **argv)
 
       /*  Les aretes */
       if (ret == 0)
-	for (j=0;j<MED_NBR_GEOMETRIE_ARETE;j++) {
-	  if ((ncor = MEDnCorres(fid,maa,equ,MED_ARETE,typare[j])) < 0) {
+	for (j=1;j<=MED_N_EDGE_FIXED_GEO;j++) {
+	  if ( MEDequivalenceCorrespondenceSize(fid,maa,equ,MED_NO_DT,MED_NO_IT,
+						MED_DESCENDING_EDGE,typare[j],&ncor) < 0) {
 	    MESSAGE("Erreur a la lecture du nombre de correspondance sur les aretes : ");
-	    ISCRUTE_int(typare[j]);
+	    SSCRUTE(MED_GET_EDGE_GEOMETRY_TYPENAME[j]);
 	    return -1;
 	  }
-	  printf("Il y a "IFORMAT" correspondances sur les aretes %d \n",ncor,
-		 typare[j]);
+	  printf("Il y a "IFORMAT" correspondances sur les aretes %s \n",ncor,
+		 MED_GET_EDGE_GEOMETRY_TYPENAME[j]);
 	  if (ncor > 0) {
 	    cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
-	   if (MEDequivLire(fid,maa,equ,cor,ncor,MED_ARETE,
-			       typare[j]) < 0) {
+	    if (MEDequivalenceCorrespondenceRd(fid,maa,equ,MED_NO_DT,MED_NO_IT,
+					       MED_DESCENDING_EDGE,typare[j],cor) < 0) {
 	     MESSAGE("Erreur a la lecture des correspondances sur les faces : ");
-	     ISCRUTE_int(typare[j]);
+	     SSCRUTE(MED_GET_EDGE_GEOMETRY_TYPENAME[j]);
 	     ret = -1;
 	   }
 	   if (ret == 0)
@@ -200,10 +220,10 @@ int main (int argc, char **argv)
 	  }
 	}
 
-    }			    
+    }
 
   /* Fermeture du fichier */
-  if (MEDfermer(fid) < 0) {
+  if (MEDfileClose(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier ");
     return -1;
   }

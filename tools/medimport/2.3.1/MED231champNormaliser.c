@@ -1,36 +1,33 @@
-/*************************************************************************
-* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
-* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
-* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
-* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-*  
-* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-*
-* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
-*
-*************************************************************************/
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 #include <string.h>
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "MAJ_231_232.h"
 
@@ -60,9 +57,9 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
   med_geometrie_element typfac[MED_NBR_GEOMETRIE_FACE+1] = {MED_TRIA3,MED_TRIA6,
 							    MED_QUAD4,MED_QUAD8,
 							    MED_POLYGONE};
-  med_geometrie_element typare[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};  
+  med_geometrie_element typare[MED_NBR_GEOMETRIE_ARETE] = {MED_SEG2,MED_SEG3};
   
-  char ** AFF; 
+  char ** AFF;
 
   switch (entite) {
     case MED_NOEUD :
@@ -87,16 +84,16 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
      break;
   }
 
-      
+  
   for (k=0;k<nb_geo;k++) {
     
     /* Combien de (PDT,NOR) a lire */
-    nbpdtnor = MEDnPasdetemps(fid,nomcha,entite,type_geo[k]); 
+    nbpdtnor = MEDnPasdetemps(fid,nomcha,entite,type_geo[k]);
     if (nbpdtnor < 1 ) continue;
 
     for (j=0;j<nbpdtnor;j++) {
 
-      /*le nom du maillage associé va être modifié dans MED231champRefInfoEtRenMaa */
+      /*le nom du maillage associÃ© va Ãªtre modifiÃ© dans MED231champRefInfoEtRenMaa */
       rett = MEDpasdetempsInfo(fid,nomcha,entite,type_geo[k],
 			     j+1, &ngauss, &numdt, &numo, dt_unit,
 			     &dt, maa_ass_i, &local, &nbrefmaa);
@@ -121,8 +118,8 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
         rett = MED231champRefInfoEtRenMaa(fid,nomcha,entite,type_geo[k],
 					  l+1,numdt, numo, maa_ass, &local, &ngauss);
 	    if ( rett < 0 ) {
-	      MESSAGE("Erreur a la demande d'information sur le maillage utilise par le champ n° : ");
-	      ISCRUTE(l+1);
+	      MESSAGE("Erreur a la demande d'information sur le maillage utilise par le champ nÂ° : ");
+	      ISCRUTE_int(l+1);
 	      ret = -1; continue;
 	    };
 
@@ -131,7 +128,7 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
         nval = MEDnVal(fid,nomcha,entite,type_geo[k],numdt,numo,maa_ass,MED_GLOBAL);
 	    if (nval <= 0)   {
 	      MESSAGE("Erreur a la lecture du nombre de valeurs du champ : ");
-	      SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+	      SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
 	      ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
 	      ret = -1; continue;
 	    };
@@ -145,7 +142,7 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
 		    	    pflname,MED_GLOBAL,entite,type_geo[k],numdt,numo);
 	      if ( rett < 0 ) {
 	        MESSAGE("Erreur a la lecture des valeurs du champ : ");
-	        SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+	        SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
 	        ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
 	        ret = -1;
 	      };
@@ -159,7 +156,7 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
 		    	    pflname,MED_GLOBAL,entite,type_geo[k],numdt,numo);
 	      if ( rett < 0 ) {
 	        MESSAGE("Erreur a la lecture des valeurs du champ : ");
-	        SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+	        SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
 	        ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
 	        ret = -1;
 	      };
@@ -173,7 +170,7 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
     	                MED_ALL,pflname,MED_GLOBAL,entite,type_geo[k],numdt,dt_unit,dt,numo);
     	      if ( rett < 0 ) {
     	        MESSAGE("Erreur a l'ecriture du nombre de valeurs du champ : ");
-    	        SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+    	        SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
     	        ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
     	        ret = -1;
     	      };
@@ -185,7 +182,7 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
     	                MED_ALL,pflname,MED_GLOBAL,entite,type_geo[k],numdt,dt_unit,dt,numo);
     	      if ( rett < 0 ) {
     	        MESSAGE("Erreur a l'ecriture des valeurs du champ : ");
-    	        SSCRUTE(nomcha);ISCRUTE(entite);ISCRUTE(type_geo[k]);
+    	        SSCRUTE(nomcha);ISCRUTE_int(entite);ISCRUTE_int(type_geo[k]);
     	        ISCRUTE(numdt);ISCRUTE(numo);SSCRUTE(maa_ass);
     	        ret = -1;
     	      };

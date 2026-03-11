@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,21 +15,19 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 #include <string.h>
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "med21.h"
 #include "med_hdfi21.h"
@@ -90,7 +88,7 @@ void MAJ_21_22_localisation_Gauss(med_idt fid,char *nom_modele,med_int ngauss)
   edim = type / 100;
   nsom = type % 100;
 
-  /* On definit des coordonnées et des poids bidon */
+  /* On definit des coordonnÃ©es et des poids bidon */
   refcoo = (med_float*) malloc(sizeof(med_float)*edim*nsom);
   EXIT_IF(refcoo == NULL,NULL,NULL);
   for (i=0;i<edim*nsom;i++) *(refcoo+i) = 0.;

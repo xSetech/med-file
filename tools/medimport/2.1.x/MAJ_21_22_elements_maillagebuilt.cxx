@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,20 +15,18 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "med_hdfi21.h"
 #include "med_hdfi231.h"
@@ -55,7 +53,7 @@ void MAJ_21_22_elements_maillage(med_idt mid, med_int dimension)
   med_size dimd[1];
   med_int *old_conn,*conn;
   
-  /* On ne regarde que les mailles et la connectivité nodale */
+  /* On ne regarde que les mailles et la connectivitÃ© nodale */
   eid = _MEDdatagroupOuvrir(mid,(char *)(MED_NOM_MAI));
   EXIT_IF(eid < 0,"Ouverture du groupe HDF MED_NOM_MAI",NULL);
 
@@ -65,7 +63,7 @@ void MAJ_21_22_elements_maillage(med_idt mid, med_int dimension)
     /* On recupere le nom du groupe HDF */
     _MEDnomGeometrie(nomgroup,typmai[i]);
 
-    /* On accède au type s'il existe dans le fichier */
+    /* On accÃ¨de au type s'il existe dans le fichier */
     gid = _MEDdatagroupOuvrir(eid,nomgroup);
     if (gid < 0)
       continue;
@@ -78,7 +76,7 @@ void MAJ_21_22_elements_maillage(med_idt mid, med_int dimension)
     ret = _MEDdatasetFermer(did);
     EXIT_IF(ret < 0,"Fermeture du dataset HDF MED_NOM_NOD",NULL);
 
-    /* on normalise la connectivité si edim < dimension */
+    /* on normalise la connectivitÃ© si edim < dimension */
     edim = typmai[i] / 100;
     if (edim < dimension) {
       taille = typmai[i]%100 + 1;
@@ -103,15 +101,15 @@ void MAJ_21_22_elements_maillage(med_idt mid, med_int dimension)
 	*(conn+j) = *(old_conn+j);
       dimd[0] = n*taille;
 #if defined(HAVE_F77INT64)
-      ret = _MED231datasetNumEcrire(gid,"TMP",MED_INT64,MED_NO_INTERLACE,
+      ret = _MED231datasetNumEcrire(gid,(char *) "TMP",MED_INT64,MED_NO_INTERLACE,
 				    taille,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 				 (unsigned char*) conn);
 #else
-      ret = _MED231datasetNumEcrire(gid,"TMP",MED_INT32,MED_NO_INTERLACE,
+      ret = _MED231datasetNumEcrire(gid,(char *) "TMP",MED_INT32,MED_NO_INTERLACE,
 				    taille,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 				 (unsigned char*) conn);
 #endif
-      EXIT_IF(ret < 0,"Ecriture de la nouvelle connectivité des mailles",NULL);
+      EXIT_IF(ret < 0,"Ecriture de la nouvelle connectivitÃ© des mailles",NULL);
       
       /* Ecriture du nombre de mailles dans le dataset HDF TMP */
       tid = _MEDdatasetOuvrir(gid,"TMP");
@@ -121,11 +119,11 @@ void MAJ_21_22_elements_maillage(med_idt mid, med_int dimension)
       ret = _MEDdatasetFermer(tid);
       EXIT_IF(ret < 0,"Fermeture du dataset HDF TMP",NULL);
 
-      /* Fermeture de l'accès aux connectivites */
+      /* Fermeture de l'accÃ¨s aux connectivites */
       ret = H5Gunlink(gid,(char *)(MED_NOM_NOD));
-      EXIT_IF(ret < 0,"Suppression des anciennes connectivités",NULL);
+      EXIT_IF(ret < 0,"Suppression des anciennes connectivitÃ©s",NULL);
       ret = H5Gmove(gid,"TMP",(char *)(MED_NOM_NOD));
-      EXIT_IF(ret < 0,"Mise en place des nouvelles connectivités",NULL);
+      EXIT_IF(ret < 0,"Mise en place des nouvelles connectivitÃ©s",NULL);
 
       /* on libere la memoire */
       free(old_conn);
@@ -139,11 +137,13 @@ void MAJ_21_22_elements_maillage(med_idt mid, med_int dimension)
     EXIT_IF(nouvelle_chaine == NULL,NULL,NULL);
     ret = _MEDdatasetStringLire(gid,(char *)(MED_NOM_NOM),nom);
     if (ret == 0) {
-      MAJ_21_22_chaine(nom,nouvelle_chaine,n);
+      _MED23v30stringConvert(nouvelle_chaine, MED_TAILLE_PNOM,
+			     nom, ANCIEN_MED_TAILLE_PNOM, n );
+/*       MAJ_21_22_chaine(nom,nouvelle_chaine,n); */
       H5Gunlink(gid,(char *)(MED_NOM_NOM));
       dimd[0] = n*MED_TAILLE_PNOM+1;
       ret = _MEDdatasetStringEcrire(gid,(char *)(MED_NOM_NOM),dimd,nouvelle_chaine);  
-      EXIT_IF(ret < 0,"Ecriture des nouveaux noms des éléments",NULL);  
+      EXIT_IF(ret < 0,"Ecriture des nouveaux noms des Ã©lÃ©ments",NULL);  
       did = _MEDdatasetOuvrir(gid,(char *)(MED_NOM_NOM));
       ret = _MEDattrEntierEcrire(did,(char *)(MED_NOM_NBR),&n);
       ret = _MEDdatasetFermer(did);
@@ -153,10 +153,10 @@ void MAJ_21_22_elements_maillage(med_idt mid, med_int dimension)
 
     /* on ferme avant de passer au type geometrique suivant */
     ret = _MEDdatagroupFermer(gid);
-    EXIT_IF(ret < 0,"Fermeture de l'accès aux mailles",NULL);
+    EXIT_IF(ret < 0,"Fermeture de l'accÃ¨s aux mailles",NULL);
   }
 
   /* On ferme tout */
   ret = _MEDdatagroupFermer(eid);
-  EXIT_IF(ret < 0,"Fermeture de l'accès aux mailles",NULL);
+  EXIT_IF(ret < 0,"Fermeture de l'accÃ¨s aux mailles",NULL);
 }

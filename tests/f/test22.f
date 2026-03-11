@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -27,7 +27,7 @@ C
 C
       integer fid,cret
       character*16 dtunit
-      character*32 nom
+      character*64 nom
       character*200 desc
       integer vali
       real*8 valr,dt
@@ -35,7 +35,7 @@ C
 C     
 C     Ouverture du fichier test21.med en lecture seule
 C
-      call efouvr(fid,'test21.med',MED_LECTURE,cret)
+      call mfiope(fid,'test21.med',MED_ACC_RDONLY, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur ouverture du fichier'
@@ -45,7 +45,7 @@ C
 C
 C     Lecture du nombre de variable scalaire
 C
-      call efnsca(fid,n,cret)
+      call  mprnpr(fid,n,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur lecture du nombre de variable'
@@ -57,33 +57,28 @@ C     Lecture des infos (type,description) propres
 C     a chaque variable
 C
       do 10 i=1,n
-         call efscai(fid,i,nom,type,desc,cret)
+         call mprpri(fid,i,nom,type,desc, 
+     &               dtunit,npdt,cret)
          print *,cret
          if (cret .ne. 0 ) then
             print *,'Erreur lecture des infos'
             call efexit(-1)
          endif      
          print *,'- Scalaire de nom : ',nom
-         if (type .eq. MED_FLOAT64) then
+         if (type.eq.MED_FLOAT64) then
             print *,'  de type flottant' 
          else
             print *,'  de type entier'
          endif
          print *,'  Description associee : ',desc
+         print *,'  Nombre de valeurs : ',npdt
+         print *,'  Unite : ',dtunit
 C
 C     Pour chaque scalaire, on regarde les valeurs associees
 C     eventuellement a un pas de temps et/ou un numero d'ordre 
 C
-         call efnspd(fid,nom,npdt,cret)
-         if (cret .ne. 0 ) then
-            print *,'Erreur lecture du nombre de pas de temps'
-            call efexit(-1)
-         endif      
-         print *,cret
-         print *,'  Nombre de valeurs : ',npdt
-C
          do 20 j=1,npdt
-            call efspdi(fid,nom,j,numdt,dtunit,dt,numo,cret)
+            call mprcsi(fid,nom,j,numdt,numo,dt,cret)
             print *,cret
             if (cret .ne. 0 ) then
                print *,'Erreur infos pas de temps'
@@ -91,24 +86,23 @@ C
             endif      
             print *,'   Valeur ', j
 C
-            if (numdt .eq. MED_NOPDT) then
+            if (numdt.eq.MED_NO_DT) then
                print *,'     - Aucun pas de temps'
             else
                print *,'     - Pas de temps de numero ',numdt
                print *,'      de valeur : ',dt
-               print *,'      unite : ',dtunit
             endif
 C
-            if (numo .eq. MED_NONOR) then
+            if (numo.eq.MED_NO_IT) then
                print *,'     - Aucun numero ordre'
             else
                print *,'     - Numero ordre : ',numo
             endif
 C
-            if (type .eq. MED_FLOAT64) then
+            if (type.eq.MED_FLOAT64) then
 C           ** Lecture de la valeur flottante associee 
 C           ** au pas de temps
-               call efscfl(fid,nom,valr,numdt,numo,cret)
+               call mprrvr(fid,nom,numdt,numo,valr,cret)
                print *,cret
                if (cret .ne. 0 ) then
                   print *,'Erreur lecture valeur'
@@ -118,7 +112,7 @@ C           ** au pas de temps
             else
 C           ** Lecture de la valeur entiere associee 
 C           ** au pas de temps
-               call efscel(fid,nom,vali,numdt,numo,cret)
+               call mprivr(fid,nom,numdt,numo,vali,cret)
                print *,cret
                if (cret .ne. 0 ) then
                   print *,'Erreur lecture valeur'
@@ -133,7 +127,7 @@ C
 C
 C     Fermeture du fichier      
 C
-      call efferm(fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'

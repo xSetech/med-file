@@ -1,0 +1,321 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier MED23meshIterators.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_7dd3290af398970c9839caaeb582b431.html">mdump</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier MED23meshIterators.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de MED23meshIterators.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a00989.jpg" border="0" usemap="#MED23meshIterators_8c_map" alt=""/></div>
+<map name="MED23meshIterators_8c_map" id="MED23meshIterators_8c">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="56,80,115,107" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="139,80,240,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="88,155,184,181" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="79,229,193,256" /></map>
+</div>
+
+<p><a href="a00179_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Variables</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#a26adffc03739134d36767f9649c32d4e">MED23MESH_GET_ENTITY_TYPE</a> [MED_N_ENTITY_TYPES+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#a6010081961def7d7d61732532e67b9f5">MED23MESH_GET_ENTITY_TYPENAME</a> [MED_N_ENTITY_TYPES+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#af0e9e20a00e3b4594f67e408c2dbd1af">MED23MESH_GET_CELL_GEOMETRY_TYPE</a> [MED_N_CELL_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#a94fcf666992c8d2b9c2a244c8846597f">MED23MESH_GET_CELL_GEOMETRY_TYPENAME</a> [MED_N_CELL_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#a265caa1aa74e1e10e28dc178d4310169">MED23MESH_GET_FACE_GEOMETRY_TYPE</a> [MED_N_FACE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#aea28b0b954eb3078d94d72f94b9b8ecc">MED23MESH_GET_FACE_GEOMETRY_TYPENAME</a> [MED_N_FACE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#aa4166e33353c664eeb2433ee854326fd">MED23MESH_GET_EDGE_GEOMETRY_TYPE</a> [MED_N_EDGE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#a336ec5001b58647b03039bc154509be7">MED23MESH_GET_EDGE_GEOMETRY_TYPENAME</a> [MED_N_EDGE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#a4bde90e343b637303644dc778ad0ffdb">MED23MESH_GET_NODE_GEOMETRY_TYPE</a> [MED_N_NODE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00179.html#a6127a8d6e655f8263fdfda8361e91add">MED23MESH_GET_NODE_GEOMETRY_TYPENAME</a> [MED_N_NODE_FIXED_GEO+2]</td></tr>
+</table>
+<hr/><h2>Documentation des variables</h2>
+<a class="anchor" id="af0e9e20a00e3b4594f67e408c2dbd1af"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_CELL_GEOMETRY_TYPE" ref="af0e9e20a00e3b4594f67e408c2dbd1af" args="[MED_N_CELL_FIXED_GEO+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="el" href="a00179.html#af0e9e20a00e3b4594f67e408c2dbd1af">MED23MESH_GET_CELL_GEOMETRY_TYPE</a>[MED_N_CELL_FIXED_GEO+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+  <a class="code" href="a00174.html#aae1e86a4a1fce025bdadecb5e3e4a705">MED_POINT1</a>,
+  <a class="code" href="a00174.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,
+  <a class="code" href="a00174.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,
+  <a class="code" href="a00174.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
+  <a class="code" href="a00174.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+  <a class="code" href="a00174.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
+  <a class="code" href="a00174.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,
+  <a class="code" href="a00174.html#a8924ab0dac0ab1a0c090e0d7fe842a8f">MED_TETRA4</a>,
+  <a class="code" href="a00174.html#a75d946428ccdd04653de5eae5ecdcd9a">MED_TETRA10</a>,
+  <a class="code" href="a00174.html#ab17f50e219313c79659dabf1fe160dca">MED_HEXA8</a>,
+  <a class="code" href="a00174.html#ace855a144ec03695afcaa291b7fc9c3b">MED_HEXA20</a>,
+  <a class="code" href="a00174.html#ab7d645843b7016f7f36cb4c5af870683">MED_PENTA6</a>,
+  <a class="code" href="a00174.html#a775f9f630433766a8ee409075adce171">MED_PENTA15</a>,
+  <a class="code" href="a00174.html#afce5ab3f1962b80e2f9791b98d82bf9e">MED_PYRA5</a>,
+  <a class="code" href="a00174.html#ad210e6eb7da4ae0d169813c2979ed640">MED_PYRA13</a>,
+  <a class="code" href="a00174.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a>,
+  <a class="code" href="a00174.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a>,
+  <a class="code" href="a00174.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a>,
+  <a class="code" href="a00174.html#a10724d7331cfcd5f4cd066d025ed1469">MED_OCTA12</a>,
+  <a class="code" href="a00174.html#aebd94e8163062a93f3d013bfc76eab01">MED_HEXA27</a>,
+  <a class="code" href="a00174.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a>,
+  <a class="code" href="a00174.html#ae08587b134662b257542c6b64e6a998a">MED_POLYHEDRON</a>,
+  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00044">44</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a94fcf666992c8d2b9c2a244c8846597f"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_CELL_GEOMETRY_TYPENAME" ref="a94fcf666992c8d2b9c2a244c8846597f" args="[MED_N_CELL_FIXED_GEO+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* const <a class="el" href="a00179.html#a94fcf666992c8d2b9c2a244c8846597f">MED23MESH_GET_CELL_GEOMETRY_TYPENAME</a>[MED_N_CELL_FIXED_GEO+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,
+  <span class="stringliteral">&quot;MED_POINT1&quot;</span>,
+  <span class="stringliteral">&quot;MED_SEG2&quot;</span>,
+  <span class="stringliteral">&quot;MED_SEG3&quot;</span>,
+  <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,
+  <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,
+  <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,
+  <span class="stringliteral">&quot;MED_QUAD8&quot;</span>,
+  <span class="stringliteral">&quot;MED_TETRA4&quot;</span>,
+  <span class="stringliteral">&quot;MED_TETRA10&quot;</span>,
+  <span class="stringliteral">&quot;MED_HEXA8&quot;</span>,
+  <span class="stringliteral">&quot;MED_HEXA20&quot;</span>,
+  <span class="stringliteral">&quot;MED_PENTA6&quot;</span>,
+  <span class="stringliteral">&quot;MED_PENTA15&quot;</span>,
+  <span class="stringliteral">&quot;MED_PYRA5&quot;</span>,
+  <span class="stringliteral">&quot;MED_PYRA13&quot;</span>,
+  <span class="stringliteral">&quot;MED_SEG4&quot;</span>,
+  <span class="stringliteral">&quot;MED_TRIA7&quot;</span>,
+  <span class="stringliteral">&quot;MED_QUAD9&quot;</span>,
+  <span class="stringliteral">&quot;MED_OCTA12&quot;</span>,
+  <span class="stringliteral">&quot;MED_HEXA27&quot;</span>,
+  <span class="stringliteral">&quot;MED_POLYGONE&quot;</span>,
+  <span class="stringliteral">&quot;MED_POLYEDRE&quot;</span>,
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00071">71</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa4166e33353c664eeb2433ee854326fd"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_EDGE_GEOMETRY_TYPE" ref="aa4166e33353c664eeb2433ee854326fd" args="[MED_N_EDGE_FIXED_GEO+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="el" href="a00179.html#aa4166e33353c664eeb2433ee854326fd">MED23MESH_GET_EDGE_GEOMETRY_TYPE</a>[MED_N_EDGE_FIXED_GEO+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+  <a class="code" href="a00174.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,
+  <a class="code" href="a00174.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,
+  <a class="code" href="a00174.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a>,
+  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00123">123</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a336ec5001b58647b03039bc154509be7"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_EDGE_GEOMETRY_TYPENAME" ref="a336ec5001b58647b03039bc154509be7" args="[MED_N_EDGE_FIXED_GEO+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* <a class="el" href="a00179.html#a336ec5001b58647b03039bc154509be7">MED23MESH_GET_EDGE_GEOMETRY_TYPENAME</a>[MED_N_EDGE_FIXED_GEO+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,
+  <span class="stringliteral">&quot;MED_SEG2&quot;</span>,
+  <span class="stringliteral">&quot;MED_SEG3&quot;</span>,
+  <span class="stringliteral">&quot;MED_SEG4&quot;</span>,
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00131">131</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a26adffc03739134d36767f9649c32d4e"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_ENTITY_TYPE" ref="a26adffc03739134d36767f9649c32d4e" args="[MED_N_ENTITY_TYPES+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> <a class="el" href="a00179.html#a26adffc03739134d36767f9649c32d4e">MED23MESH_GET_ENTITY_TYPE</a>[MED_N_ENTITY_TYPES+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a>,
+  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,
+  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a9168c75d6fb79842aeb30740f5146d25">MED_DESCENDING_FACE</a>,
+  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e">MED_DESCENDING_EDGE</a>,
+  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>,
+  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a>,
+  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a>,
+  <a class="code" href="a00174.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00022">22</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6010081961def7d7d61732532e67b9f5"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_ENTITY_TYPENAME" ref="a6010081961def7d7d61732532e67b9f5" args="[MED_N_ENTITY_TYPES+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* const <a class="el" href="a00179.html#a6010081961def7d7d61732532e67b9f5">MED23MESH_GET_ENTITY_TYPENAME</a>[MED_N_ENTITY_TYPES+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <span class="stringliteral">&quot;MED_UNDEF_ENTITY_TYPE&quot;</span>,
+  <span class="stringliteral">&quot;MED_MAILLE&quot;</span>,
+  <span class="stringliteral">&quot;MED_FACE&quot;</span>,
+  <span class="stringliteral">&quot;MED_ARETE&quot;</span>,
+  <span class="stringliteral">&quot;MED_NOEUD&quot;</span>,
+  <span class="stringliteral">&quot;MED_NOEUD_MAILLE&quot;</span>,
+  <span class="stringliteral">&quot;MED_STRUCT_ELEMENT&quot;</span>,
+  <span class="stringliteral">&quot;MED_UNDEF_ENTITY_TYPE&quot;</span>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00033">33</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a265caa1aa74e1e10e28dc178d4310169"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_FACE_GEOMETRY_TYPE" ref="a265caa1aa74e1e10e28dc178d4310169" args="[MED_N_FACE_FIXED_GEO+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="el" href="a00179.html#a265caa1aa74e1e10e28dc178d4310169">MED23MESH_GET_FACE_GEOMETRY_TYPE</a>[MED_N_FACE_FIXED_GEO+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+  <a class="code" href="a00174.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
+  <a class="code" href="a00174.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+  <a class="code" href="a00174.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
+  <a class="code" href="a00174.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,
+  <a class="code" href="a00174.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a>,
+  <a class="code" href="a00174.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a>,
+  <a class="code" href="a00174.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a>,
+  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00099">99</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aea28b0b954eb3078d94d72f94b9b8ecc"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_FACE_GEOMETRY_TYPENAME" ref="aea28b0b954eb3078d94d72f94b9b8ecc" args="[MED_N_FACE_FIXED_GEO+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* const <a class="el" href="a00179.html#aea28b0b954eb3078d94d72f94b9b8ecc">MED23MESH_GET_FACE_GEOMETRY_TYPENAME</a>[MED_N_FACE_FIXED_GEO+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,
+  <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,
+  <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,
+  <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,
+  <span class="stringliteral">&quot;MED_QUAD8&quot;</span>,
+  <span class="stringliteral">&quot;MED_TRIA7&quot;</span>,
+  <span class="stringliteral">&quot;MED_QUAD9&quot;</span>,
+  <span class="stringliteral">&quot;MED_POLYGONE&quot;</span>,
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00111">111</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4bde90e343b637303644dc778ad0ffdb"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_NODE_GEOMETRY_TYPE" ref="a4bde90e343b637303644dc778ad0ffdb" args="[MED_N_NODE_FIXED_GEO+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="el" href="a00179.html#a4bde90e343b637303644dc778ad0ffdb">MED23MESH_GET_NODE_GEOMETRY_TYPE</a>[MED_N_NODE_FIXED_GEO+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+  <a class="code" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+  MED_NO_GEOTYPE
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00139">139</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6127a8d6e655f8263fdfda8361e91add"></a><!-- doxytag: member="MED23meshIterators.c::MED23MESH_GET_NODE_GEOMETRY_TYPENAME" ref="a6127a8d6e655f8263fdfda8361e91add" args="[MED_N_NODE_FIXED_GEO+2]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* <a class="el" href="a00179.html#a6127a8d6e655f8263fdfda8361e91add">MED23MESH_GET_NODE_GEOMETRY_TYPENAME</a>[MED_N_NODE_FIXED_GEO+2]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><pre class="fragment">{
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>,
+  <span class="stringliteral">&quot;(AUCUN)&quot;</span>
+}
+</pre></div>
+<p>Définition à la ligne <a class="el" href="a00179_source.html#l00145">145</a> du fichier <a class="el" href="a00179_source.html">MED23meshIterators.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:34 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

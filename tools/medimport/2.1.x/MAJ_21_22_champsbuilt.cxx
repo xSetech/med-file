@@ -1,36 +1,32 @@
-/*************************************************************************
-* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
-* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
-* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
-* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-*  
-* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-*
-* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
-*
-*************************************************************************/
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 
 #ifndef MESGERR
 #define MESGERR 1
-#endif
-
-#ifdef __cplusplus
-extern "C" {
 #endif
 
 #include "med_config.h"
 #include "med_outils.h"
 #include <string.h>
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "med_utils.h"
 
@@ -68,6 +64,7 @@ void MAJ_21_22_champs(med_idt fid)
   med_size dimd[1];
   med_float pdt;
   
+
   /* Lecture du nombre de champs */
   n = 0;
   _MEDnObjets(fid,(char *)(MED_CHA),&n);
@@ -75,7 +72,7 @@ void MAJ_21_22_champs(med_idt fid)
 
   for (i=0;i<n;i++) {
     /* on recupere le nom du champ */
-    ret = _MEDobjetIdentifier(fid,MED_CHA,i,nom);
+    ret = _MEDobjetIdentifier(fid,(char *) MED_CHA,i,nom);
     EXIT_IF(ret < 0,"Identification d'un champ",NULL);
     fprintf(stdout,"  >>> Normalisation du champ [%s] \n",nom);
 
@@ -83,7 +80,7 @@ void MAJ_21_22_champs(med_idt fid)
     strcpy(chemin,(char *)(MED_CHA));
     strcat(chemin,nom);
     gid = _MEDdatagroupOuvrir(fid,chemin); 
-    EXIT_IF(gid < 0,"Accès au champ",nom);
+    EXIT_IF(gid < 0,"AccÃ¨s au champ",nom);
 
     /* Lecture du nombre de composantes */ 
     ret = _MEDattrEntierLire(gid,(char *)(MED_NOM_NCO),&ncomp);
@@ -103,28 +100,32 @@ void MAJ_21_22_champs(med_idt fid)
 
     ret = _MEDattrStringLire(gid,(char *)(MED_NOM_NOM),ncomp*ANCIEN_MED_TAILLE_PNOM,comp);
     EXIT_IF(ret < 0,"Lecture des noms des composantes du champ",NULL);
-    MAJ_21_22_chaine(comp,nouvelle_chaine,ncomp);
+    _MED23v30stringConvert(nouvelle_chaine, MED_TAILLE_PNOM,
+			   comp, ANCIEN_MED_TAILLE_PNOM, ncomp );
+/*     MAJ_21_22_chaine(comp,nouvelle_chaine,ncomp); */
     H5Adelete(gid,(char *)(MED_NOM_NOM));
     ret = _MEDattrStringEcrire(gid,(char *)(MED_NOM_NOM),MED_TAILLE_PNOM*ncomp,nouvelle_chaine);
     EXIT_IF(ret < 0,"Ecriture des nouveaux noms des composantes du champ",NULL);  
     free(comp);
 
     ret = _MEDattrStringLire(gid,(char *)(MED_NOM_UNI),ncomp*ANCIEN_MED_TAILLE_PNOM,unit);
-    EXIT_IF(ret < 0,"Lecture des unités des composantes du champ",NULL);
-    MAJ_21_22_chaine(unit,nouvelle_chaine,ncomp);
+    EXIT_IF(ret < 0,"Lecture des unitÃ©s des composantes du champ",NULL);
+    _MED23v30stringConvert(nouvelle_chaine, MED_TAILLE_PNOM,
+			   unit, ANCIEN_MED_TAILLE_PNOM, ncomp );
+/*     MAJ_21_22_chaine(unit,nouvelle_chaine,ncomp); */
     H5Adelete(gid,(char *)(MED_NOM_UNI));
     ret = _MEDattrStringEcrire(gid,(char *)(MED_NOM_UNI),MED_TAILLE_PNOM*ncomp,nouvelle_chaine);
-    EXIT_IF(ret < 0,"Ecriture des nouvelles unités des composantes du champ",NULL);  
+    EXIT_IF(ret < 0,"Ecriture des nouvelles unitÃ©s des composantes du champ",NULL);  
     free(unit);
 
     free(nouvelle_chaine);
-    fprintf(stdout,"  ... Normalisation des noms et unités des composantes effectuée...\n");
+    fprintf(stdout,"  ... Normalisation des noms et unitÃ©s des composantes effectuÃ©e...\n");
 
     /* On ajoute le groupe HDF correspondant au maillage */
     /* On recupere le nom du maillage par defaut */
     nent = 0;
     _MEDnObjets(gid,(char *)("./"),&nent);
-    EXIT_IF(nent < 0,"Erreur a la lecture du nombre d'entité dans un champ",NULL);
+    EXIT_IF(nent < 0,"Erreur a la lecture du nombre d'entitÃ© dans un champ",NULL);
     for (j=0;j<nent;j++) {
       /* on recupere le nom du groupe HDF correspondant a l'entite */ 
       ret = _MEDobjetIdentifier(gid,(char *)("./"),j,noment);
@@ -143,7 +144,6 @@ void MAJ_21_22_champs(med_idt fid)
 	/* On recupere le nom du groupe HDF correspondant au pas de temps */ 
 	ret = _MEDobjetIdentifier(eid,(char *)("./"),k,nompdt);
 	EXIT_IF(ret < 0,"Identification des objets de niveau 2 dans le champ",NULL);
-	
 	/* On ouvre le groupe HDF correspondant au pas de temps */
 	pid = _MEDdatagroupOuvrir(eid,nompdt);
 	EXIT_IF(pid < 0,"Ouverture du groupe HDF de niveau 2",NULL);
@@ -162,37 +162,37 @@ void MAJ_21_22_champs(med_idt fid)
 	/* 	printf("Avant conversion : [%f]\n",pdt); */
 	if (! H5Tequal(hdf_type,H5T_NATIVE_DOUBLE)) {
 	  ret = H5Tconvert(hdf_type,H5T_NATIVE_DOUBLE,(hsize_t)*dimd,(void *)(&pdt),NULL,0);
-	  /* 	printf("Après conversion éventuelle : [%f] \n",pdt); */
+	  /* 	printf("AprÃ¨s conversion Ã©ventuelle : [%f] \n",pdt); */
 	  EXIT_IF(ret < 0,"Conversion du pas de temps",NULL);
 	}
 	H5Tclose(hdf_type);
-	/* 	printf("pdt = %f\n",pdt); */
 	H5Adelete(pid,(char *)(MED_NOM_PDT));
 	ret = _MEDattrFloatEcrire(pid,(char *)(MED_NOM_PDT),&pdt);
 	EXIT_IF(ret < 0,"Ecriture du nouveau pas de temps",NULL);
 
-	/* On met a jour l'unité du pas de temps : 8 -> 16 caractères 
+	/* On met a jour l'unitÃ© du pas de temps : 8 -> 16 caractÃ¨res 
            Si on rencontre "        " => on ecrit "" 
         */
 	ret = _MEDattrStringLire(pid,(char *)(MED_NOM_UNI),ANCIEN_MED_TAILLE_PNOM,oldunidt);
 	EXIT_IF(ret < 0,"Lecture de l'unite du pas de temps",NULL);
 	if (! strcmp(oldunidt,ANCIEN_MED_BLANC_PNOM))
 	  strcpy(unitdt,"");
-	else
-	  MAJ_21_22_chaine(oldunidt,unitdt,1);
+	else {
+/* 	  MAJ_21_22_chaine(oldunidt,unitdt,1); */
+	  _MED23v30stringConvert(unitdt, MED_TAILLE_PNOM,
+				 oldunidt, ANCIEN_MED_TAILLE_PNOM, 1 );
+
+	}
 	H5Adelete(pid,(char *)(MED_NOM_UNI));
 	ret = _MEDattrStringEcrire(pid,(char *)(MED_NOM_UNI),MED_TAILLE_PNOM,unitdt);
-	EXIT_IF(ret < 0,"Ecriture de la nouvelle unité du pas de temps",NULL);  
-
+	EXIT_IF(ret < 0,"Ecriture de la nouvelle unitÃ© du pas de temps",NULL);  
 	/* On recupere le nom du maillage */
 	ret = _MEDattrStringLire(pid,(char *)(MED_NOM_MAI),MED_TAILLE_NOM,maillage);
 	EXIT_IF(ret < 0,"Lecture du nom du maillage du pas de temps",NULL);
-
 	/* On cree le groupe HDF de niveau 3 qui porte le nom du maillage */
 	mid = _MEDdatagroupCreer(pid,maillage);
 	EXIT_IF(mid < 0,"Creation du groupe HDF de niveau 3",NULL);
-
-	/* Déplacement de l'attribut MED_NOM_NBR */
+	/* DÃ©placement de l'attribut MED_NOM_NBR */
 	ret = _MEDattrEntierLire(pid,(char *)(MED_NOM_NBR),&nval);
 	EXIT_IF(ret < 0,"Lecture de l'attribut MED_NOM_NBR",NULL);
 	ret = H5Adelete(pid,(char *)(MED_NOM_NBR));
@@ -203,6 +203,10 @@ void MAJ_21_22_champs(med_idt fid)
 	/* Deplacement de l'attribut MED_NOM_NGA */
 	ret = _MEDattrEntierLire(pid,(char *)(MED_NOM_NGA),&att);
 	EXIT_IF(ret < 0,"Lecture de l'attribut MED_NOM_NGA",NULL);
+	if ( (att > 100) || (att < 1)) {
+	  MESSAGE("Detection d'un nombre incorrect de nombre de points de gauss, rÃ©initialisation Ã  1");
+	  att=1;
+	}
 	ret = H5Adelete(pid,(char *)(MED_NOM_NGA));
 	EXIT_IF(ret < 0,"Destruction de l'attribut MED_NOM_NGA",NULL);
 	ret = _MEDattrEntierEcrire(mid,(char *)(MED_NOM_NGA),&att);
@@ -212,12 +216,12 @@ void MAJ_21_22_champs(med_idt fid)
 	if (att < 2)
 	  strcpy(gauss,(char *)(MED_NOM_BLANC));
 	else {
-	  /* on prend en compte que les 3 dernières lettres de noment + nb de points de Gauss : 
+	  /* on prend en compte que les 3 derniÃ¨res lettres de noment + nb de points de Gauss : 
 	     Exemple : "MAI.QU4" et 4 points => gauss="QU4_04_LocalisationDefaut_IMPORT */
 	  strcpy(gauss,noment+4);
 	  /* on recupere dans le nom, le nombre de points de Gauss */
 	  /*	  sprintf(modele,"%0*d",2,att);*/
-	  sprintf(modele,"%02d",att);
+	  sprintf(modele, "%02d"  ,(int) att);
 	  modele[2] = '\0';
 	  strcat(gauss,"_");
 	  strcat(gauss,modele);
@@ -245,6 +249,7 @@ void MAJ_21_22_champs(med_idt fid)
 	strcpy(tmp,maillage);
 	strcat(tmp,"/");
 	strcat(tmp,(char *)(MED_NOM_CO));
+
 	if (type != MED_FLOAT64) {
 	  ret = H5Gmove(pid,(char *)(MED_NOM_CO),tmp);
 	  EXIT_IF(ret < 0,"Transfert du dataset MED_NOM_CO",NULL);
@@ -271,7 +276,7 @@ void MAJ_21_22_champs(med_idt fid)
 	  ret = _MED231datasetNumEcrire(pid,tmp,MED_FLOAT64,MED_FULL_INTERLACE,
 					ncomp,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 					(unsigned char*) valr);
-	  EXIT_IF(ret < 0,"Ecriture des valeurs après conversion",NULL);
+	  EXIT_IF(ret < 0,"Ecriture des valeurs aprÃ¨s conversion",NULL);
 	  free(valr);
 	}
 	  
@@ -284,11 +289,11 @@ void MAJ_21_22_champs(med_idt fid)
       ret = _MEDdatagroupFermer(eid);
       EXIT_IF(ret < 0,"Fermeture du groupe HDF de niveau 1",NULL);
     }
-    fprintf(stdout,"  ... Normalisation de tous les pas de temps effectuée...\n");
+    fprintf(stdout,"  ... Normalisation de tous les pas de temps effectuÃ©e...\n");
 
     /* On ferme tout */
     ret = _MEDdatagroupFermer(gid);
-    EXIT_IF(ret < 0,"Fermeture de l'accès au champ",NULL);
+    EXIT_IF(ret < 0,"Fermeture de l'accÃ¨s au champ",NULL);
     
     fprintf(stdout,"  >>> Normalisation du champ [%s] : ... OK ... \n",nom);
   }

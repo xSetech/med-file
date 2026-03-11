@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -29,17 +29,24 @@ C
 C	
 	integer cret, fid
 	
-	integer     mdim,nse2,ntr3
-	parameter  (nse2 = 5, ntr3 = 2, mdim = 2)
+	integer     mdim,nse2,ntr3,sdim
+	parameter  (nse2=5, ntr3=2, mdim=2, sdim=2)
 	integer     se2 (2*nse2)
 	character*16 nomse2(nse2)
 	integer     numse2(nse2),nufase2(nse2)
 
+	character*16 nomcoo(2)
+	character*16 unicoo(2)
+
+
 	integer     tr3 (3*ntr3)
 	character*16 nomtr3(ntr3)
 	integer     numtr3(ntr3), nufatr3(ntr3) 
-	character*32 maa 
-
+	character*64 maa 
+        real*8 dt
+        parameter (dt = 0.0)
+    
+	data  nomcoo /"x","y"/, unicoo /"cm","cm"/
 	data se2     / 1,2,1,3,2,4,3,4,2,3 /    
 	data nomse2  /"se1","se2","se3","se4","se5" / 
 	data numse2  / 1,2,3,4,5 /, nufase2 /-1,-1,0,-2,-3/
@@ -47,8 +54,8 @@ C
      &                                  numtr3 /4,5/
 	data nufatr3 /0,-1/,  maa /"maa1"/
 
-C       ** Ouverture du fichier                            **
- 	call efouvr(fid,'test6.med',MED_LECTURE_ECRITURE, cret)
+C       ** Ouverture du fichier   
+        call mfiope(fid,'test6.med',MED_ACC_CREAT, cret) 
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du fichier'
@@ -56,8 +63,9 @@ C       ** Ouverture du fichier                            **
 	endif      
 
 C       ** Creation du maillage maa de dimension 2         **
-	call efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
-     &                 'un maillage pour test6',cret)
+        call mmhcre(fid,maa,mdim,sdim,
+     &     MED_UNSTRUCTURED_MESH,'un maillage pour test6', 
+     &     "",MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du maillage'
@@ -65,9 +73,9 @@ C       ** Creation du maillage maa de dimension 2         **
 	endif      
 
 C       ** Ecriture des connectivites des segments         **
-	call efcone(fid,maa,mdim,se2,MED_NO_INTERLACE,
-     &               nse2,MED_ARETE,
-     &               MED_SEG2,MED_DESC,cret ) 
+	call mmhcyw(fid,maa,MED_NO_DT,MED_NO_IT,dt,
+     &              MED_DESCENDING_EDGE,MED_SEG2,MED_DESCENDING,
+     &              MED_NO_INTERLACE,nse2,se2,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture de la connectivite'
@@ -75,8 +83,8 @@ C       ** Ecriture des connectivites des segments         **
 	endif      
 
 C       ** Ecriture (optionnelle) des noms des segments    **
-	call efnome(fid,maa,nomse2,nse2,MED_ARETE,
-     &	                      MED_SEG2 ,cret)
+	call mmheaw(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,
+     &              MED_SEG2,nse2,nomse2,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des noms'
@@ -84,8 +92,8 @@ C       ** Ecriture (optionnelle) des noms des segments    **
 	endif      
 
 C       ** Ecriture (optionnelle) des numeros des segments **
-	call efnume(fid,maa,numse2,nse2,
-     &              MED_ARETE ,MED_SEG2,cret)
+        call mmhenw(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,
+     &              MED_SEG2,nse2,numse2,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des numeros'
@@ -93,18 +101,18 @@ C       ** Ecriture (optionnelle) des numeros des segments **
 	endif      
 
 C	** Ecriture des numeros des familles des segments  **
-	call effame(fid,maa,nufase2,nse2,
-     &              MED_ARETE,MED_SEG2,cret)
+        call mmhfnw(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,
+     &              MED_SEG2,nse2,nufase2,cret)	    
 	print *,cret
 	if (cret .ne. 0 ) then
-	   print *,'Erreur ecriture des numéros de famille'
+	   print *,'Erreur ecriture des numÃ©ros de famille'
 	   call efexit(-1)
 	endif      
 
 C       ** Ecriture des connectivites des triangles        **
-	call efcone(fid,maa,mdim,tr3,MED_NO_INTERLACE,
-     &              ntr3,MED_MAILLE,
-     &	            MED_TRIA3,MED_DESC,cret ) 
+	call mmhcyw(fid,maa,MED_NO_DT,MED_NO_IT,dt,
+     &              MED_CELL,MED_TRIA3,MED_DESCENDING,
+     &              MED_NO_INTERLACE,ntr3,tr3,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture de la connectivite'
@@ -112,8 +120,8 @@ C       ** Ecriture des connectivites des triangles        **
 	endif      
 
 C       ** Ecriture (optionnelle) des noms des triangles   **
-	call efnome(fid,maa,nomtr3,ntr3,MED_MAILLE,
-     &	                      MED_TRIA3,cret)
+	call mmheaw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_TRIA3,ntr3,nomtr3,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des noms'
@@ -121,8 +129,8 @@ C       ** Ecriture (optionnelle) des noms des triangles   **
 	endif      
 
 C       ** Ecriture (optionnelle) des numeros des triangles **
-	call efnume(fid,maa,numtr3,ntr3,MED_MAILLE,
-     &                       MED_TRIA3,cret)
+        call mmhenw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_TRIA3,ntr3,numtr3,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des numeros'
@@ -130,8 +138,8 @@ C       ** Ecriture (optionnelle) des numeros des triangles **
 	endif      
 
 C      ** Ecriture des numeros des familles des triangles  **
-	call effame(fid,maa,nufatr3,ntr3,MED_MAILLE,
-     &                      MED_TRIA3,cret)
+        call mmhfnw(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &              MED_TRIA3,ntr3,nufatr3,cret)	  
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des numeros de famille'
@@ -139,7 +147,7 @@ C      ** Ecriture des numeros des familles des triangles  **
 	endif      
 
 C       ** Fermeture du fichier   **
-	call efferm (fid,cret)
+	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur a la fermeture du fichier'

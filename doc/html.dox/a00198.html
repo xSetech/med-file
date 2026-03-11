@@ -1,0 +1,2568 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier med_outils.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_7abccaf6b5c2e0bef9ff951597fbc54a.html">include</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier med_outils.h</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;malloc.h&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00196_source.html">med_misc.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00192_source.html">med_hdfi.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00202_source.html">med_utils.h</a>&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de med_outils.h:</div>
+<div class="dynsection">
+<div class="center"><img src="a01014.jpg" border="0" usemap="#med__outils_8h_map" alt=""/></div>
+<map name="med__outils_8h_map" id="med__outils_8h">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="148,155,207,181" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="264,80,357,107" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="152,80,240,107" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="400,80,491,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="236,229,332,256" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="271,304,385,331" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="324,155,425,181" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="537,155,620,181" /></map>
+</div>
+
+<p><a href="a00198_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#afa99ec4acc4ecb2dc3c2d05da15d0e3f">MAX</a>(a, b)&nbsp;&nbsp;&nbsp;((a) &gt; (b) ? (a) : (b))</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a3e189dc5c47ee35336da74f81eb87d9a">MED_MAJOR_NAME</a>&nbsp;&nbsp;&nbsp;&quot;MAJ&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#afc589f261ddabffb6bf949b714ffdbb4">MED_MINOR_NAME</a>&nbsp;&nbsp;&nbsp;&quot;MIN&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a7f66f1e5ab8864398cb855ce5f29629c">MED_RELEASE_NAME</a>&nbsp;&nbsp;&nbsp;&quot;REL&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a2fc317fa60165552c16922fd0467c34b">MED_NOM_MAJEUR</a>&nbsp;&nbsp;&nbsp;&quot;MAJ&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ac554701b6df3ccfc356318dbba93e260">MED_NOM_MINEUR</a>&nbsp;&nbsp;&nbsp;&quot;MIN&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a6286868e308260c55f3bf2821f412276">MED_NOM_RELEASE</a>&nbsp;&nbsp;&nbsp;&quot;REL&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a0e2aca95cd3c2884b29f806d0ca16e19">MED_NOM_DESCRIPTEUR</a>&nbsp;&nbsp;&nbsp;&quot;descripteur de fichier&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ac7ffbff111dea04648c3cbcd39105144">MED_COMMENT_NAME</a>&nbsp;&nbsp;&nbsp;MED_NOM_DESCRIPTEUR</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a297272b5640494706d977f1a9f8ed27d">MED_TAILLE_NOM_ENTITE</a>&nbsp;&nbsp;&nbsp;MED_NAME_SIZE</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a0909928ee0d42dcc5d7c5ded09d1fd7c">MED_NOM_NUM</a>&nbsp;&nbsp;&nbsp;&quot;NUM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae7f8e1e608e0720d32f83e43d77c2037">MED_NOM_NBR</a>&nbsp;&nbsp;&nbsp;&quot;NBR&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a4508ac800b43e951688ab10dfefb2fca">MED_NOM_NOM</a>&nbsp;&nbsp;&nbsp;&quot;NOM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aae54e067c6b8bbf123142abb9f4971e2">MED_NOM_UNV</a>&nbsp;&nbsp;&nbsp;&quot;UNV&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a3e754bbdcaab0650dbb95638756d7337">MED_NOM_NNS</a>&nbsp;&nbsp;&nbsp;&quot;NNS&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a6eda90fc8aa56ccaaf51d7d1fcfc59f3">MED_NOM_NNM</a>&nbsp;&nbsp;&nbsp;&quot;NNM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ac3779d152e9cc7fc4e196f86e2f3e86a">MED_NOM_NNI</a>&nbsp;&nbsp;&nbsp;&quot;NNI&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a814ce10b238baa2aa2834e5f59c5599c">MED_NOM_GRO</a>&nbsp;&nbsp;&nbsp;&quot;GRO&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa642829c3f9339a1a47a99b95b863b9a">MED_NOM_ATR</a>&nbsp;&nbsp;&nbsp;&quot;ATR&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae1a0cf8414f3272d019cf2b123cb172d">MED_NOM_ATT</a>&nbsp;&nbsp;&nbsp;&quot;ATT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a9093ad026ef70fb3ddfaf8059863df2c">MED_NOM_NCO</a>&nbsp;&nbsp;&nbsp;&quot;NCO&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a250e3f0930b3cfbb1dd27506e705e610">MED_NOM_DIM</a>&nbsp;&nbsp;&nbsp;&quot;DIM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a84a5a074c019b8a860aa18091a7f42b3">MED_NOM_ESP</a>&nbsp;&nbsp;&nbsp;&quot;ESP&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a2d47250778596477e8ebe6208401f549">MED_NOM_FAM</a>&nbsp;&nbsp;&nbsp;&quot;FAM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a25bd649a248a5a1b10b4490b2e2cb07c">MED_NOM_IDE</a>&nbsp;&nbsp;&nbsp;&quot;IDE&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a80b90f0462451b6baad34db2286ff7d3">MED_NOM_VAL</a>&nbsp;&nbsp;&nbsp;&quot;VAL&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a189acf72a03ccd9f2f2924b91e65c93e">MED_NOM_DES</a>&nbsp;&nbsp;&nbsp;&quot;DES&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa649000bcabde1aff4565a4bbdd67eb5">MED_NOM_COR</a>&nbsp;&nbsp;&nbsp;&quot;COR&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a250e3f0930b3cfbb1dd27506e705e610">MED_NOM_DIM</a>&nbsp;&nbsp;&nbsp;&quot;DIM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a57c0261a60b02e092702a75de824f39f">MED_NOM_COO</a>&nbsp;&nbsp;&nbsp;&quot;COO&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aac4adcde1df800341cfd8e4036c23543">MED_NOM_TRF</a>&nbsp;&nbsp;&nbsp;&quot;TRF&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ac0c677861066182821b2c77bfe512ab0">MED_NOM_IN1</a>&nbsp;&nbsp;&nbsp;&quot;IN1&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a02493b5739cb499e6e0b65857439ec29">MED_NOM_IN2</a>&nbsp;&nbsp;&nbsp;&quot;IN2&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a9775636faa2abec18d3d8c1eab1697f9">MED_NOM_IN3</a>&nbsp;&nbsp;&nbsp;&quot;IN3&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a862b687b8439610112da0babadf47b2f">MED_NOM_REP</a>&nbsp;&nbsp;&nbsp;&quot;REP&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a7f355209cf332de5221058705ca36fe0">MED_NOM_UNI</a>&nbsp;&nbsp;&nbsp;&quot;UNI&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a358132627a9d52f814d0d999c9458c3f">MED_NOM_UNT</a>&nbsp;&nbsp;&nbsp;&quot;UNT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a3fe347f641684d1e70232502bf4ea613">MED_NOM_NOD</a>&nbsp;&nbsp;&nbsp;&quot;NOD&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a975f2929c095d3a428cff4412176d47c">MED_NOM_TYP</a>&nbsp;&nbsp;&nbsp;&quot;TYP&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa4e0e0b832b9acdfcc5fb96a8a6fef8c">MED_NOM_GTY</a>&nbsp;&nbsp;&nbsp;&quot;GTY&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a7a46de84c260ed4c22887ace68ebf16f">MED_NOM_CO</a>&nbsp;&nbsp;&nbsp;&quot;CO&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aae07a4321fbc3ff6ed03aeedf33ea7a1">MED_NOM_NCW</a>&nbsp;&nbsp;&nbsp;&quot;NCW&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a64f390154c2344762e63cc34c80d5565">MED_NOM_TYW</a>&nbsp;&nbsp;&nbsp;&quot;TYW&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa36be0ed5fe941140b9f1f2de7bd6f0b">MED_NOM_NXT</a>&nbsp;&nbsp;&nbsp;&quot;NXT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a4d2320496eb85a57fc51cb36012b712a">MED_NOM_NXI</a>&nbsp;&nbsp;&nbsp;&quot;NXI&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a094f58d7524be9c5bc01cb2b60753ce9">MED_NOM_PVT</a>&nbsp;&nbsp;&nbsp;&quot;PVT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a393a3d47add407836c60e9c2950f171e">MED_NOM_PVI</a>&nbsp;&nbsp;&nbsp;&quot;PVI&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a591a6c2892bbf547d9f480d7c2a0ce70">MED_NOM_CGT</a>&nbsp;&nbsp;&nbsp;&quot;CGT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a8e2126a92890a55135bff028d8cc04fb">MED_NOM_CGS</a>&nbsp;&nbsp;&nbsp;&quot;CGS&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a10e10279274012d0cf57933e75eb96c6">MED_NOM_SRT</a>&nbsp;&nbsp;&nbsp;&quot;SRT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aec91ff655e907dd5a4be74dcf6b7ea06">MED_NOM_MAI</a>&nbsp;&nbsp;&nbsp;&quot;MAI&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a6ec21479b493caa5da2323b80da3ac2b">MED_NOM_FAC</a>&nbsp;&nbsp;&nbsp;&quot;FAC&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#acd9e3cca31d0a8891638abd4e1e21a52">MED_NOM_ARE</a>&nbsp;&nbsp;&nbsp;&quot;ARE&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#af8d5521e51d637f9e5fca248a8eb4ae4">MED_NOM_NOE</a>&nbsp;&nbsp;&nbsp;&quot;NOE&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae08ea7f38a08d45ff093dd1cecc1a961">MED_NOM_STR</a>&nbsp;&nbsp;&nbsp;&quot;STR&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa12b837c08f68b0cd4ab30c542a941b1">MED_NOM_PO1</a>&nbsp;&nbsp;&nbsp;&quot;PO1&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a757c8af24001948126e426745f0db3a9">MED_NOM_SE2</a>&nbsp;&nbsp;&nbsp;&quot;SE2&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#afd69626fe6a8bc80cab4d88ca8f1d848">MED_NOM_SE3</a>&nbsp;&nbsp;&nbsp;&quot;SE3&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a9176b2a0d612c12101e7df6a7232baf9">MED_NOM_SE4</a>&nbsp;&nbsp;&nbsp;&quot;SE4&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a019b4e26a54862b80b78a8a655cedd4b">MED_NOM_TR3</a>&nbsp;&nbsp;&nbsp;&quot;TR3&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a3d9b0787f46452ddc137e095b43c9361">MED_NOM_TR6</a>&nbsp;&nbsp;&nbsp;&quot;TR6&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#addfd6d3eacb2e79c6304c5e73e351251">MED_NOM_TR7</a>&nbsp;&nbsp;&nbsp;&quot;TR7&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a258e29e0681eb86091f054875e69f8fb">MED_NOM_QU4</a>&nbsp;&nbsp;&nbsp;&quot;QU4&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a52a6b22a10b107a9a1bfefd8c35cada6">MED_NOM_QU8</a>&nbsp;&nbsp;&nbsp;&quot;QU8&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a01c3e08c5bce5227d3f50b3d336985c6">MED_NOM_QU9</a>&nbsp;&nbsp;&nbsp;&quot;QU9&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aacd24e6926cba9e323491143a1d78076">MED_NOM_TE4</a>&nbsp;&nbsp;&nbsp;&quot;TE4&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#abaae30f0d6369bac8ad4e0d73ad68384">MED_NOM_T10</a>&nbsp;&nbsp;&nbsp;&quot;T10&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a70d83e2f3dd812662be0ad7873e56f39">MED_NOM_O12</a>&nbsp;&nbsp;&nbsp;&quot;O12&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa9e192560cfe93ee075b1b092c095169">MED_NOM_HE8</a>&nbsp;&nbsp;&nbsp;&quot;HE8&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#af6551c196ef13423a828b8c8285d37cd">MED_NOM_H20</a>&nbsp;&nbsp;&nbsp;&quot;H20&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ab1c9181ae4127adbaaa9419c1585c68b">MED_NOM_H27</a>&nbsp;&nbsp;&nbsp;&quot;H27&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a382769f5ccb0e5e7f6a7801e7783f128">MED_NOM_PE6</a>&nbsp;&nbsp;&nbsp;&quot;PE6&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a3231f9bb1f773a1d26fb6ff9c364406a">MED_NOM_P15</a>&nbsp;&nbsp;&nbsp;&quot;P15&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a11dfb51dc7f343f7d8ab5601bd66324a">MED_NOM_PY5</a>&nbsp;&nbsp;&nbsp;&quot;PY5&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aafb8720fd9a8de68bf742d78ca5602f8">MED_NOM_P13</a>&nbsp;&nbsp;&nbsp;&quot;P13&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a24aab065e1b7207cbccb9c63c733592f">MED_NOM_TAI</a>&nbsp;&nbsp;&nbsp;&quot;TAI&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ab27eb8e4377175df0f09e37c9596b9e3">MED_NOM_TTI</a>&nbsp;&nbsp;&nbsp;&quot;TTI&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aeee58c18c274c25217d3f5e62ea373eb">MED_NOM_IFN</a>&nbsp;&nbsp;&nbsp;&quot;IFN&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a7b72829df33e4c734230411652c402ed">MED_NOM_IFD</a>&nbsp;&nbsp;&nbsp;&quot;IFD&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#af4e22674204f90a8b26be201da576a16">MED_NOM_INN</a>&nbsp;&nbsp;&nbsp;&quot;INN&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aecfbeee42e664f9a936c7a771a43571a">MED_NOM_IND</a>&nbsp;&nbsp;&nbsp;&quot;IND&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae053418614d2c46f3ea3ce8d47298117">MED_NOM_POG</a>&nbsp;&nbsp;&nbsp;&quot;POG&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a51d9f755ef22ed2bc3c2e27a492b3fc2">MED_NOM_POE</a>&nbsp;&nbsp;&nbsp;&quot;POE&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ac1a95144a0aae3eb12db8e9966c386e7">MED_NOM_GEO</a>&nbsp;&nbsp;&nbsp;&quot;GEO&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a7da763e968af2f38184700010c60932a">MED_NOM_NEO</a>&nbsp;&nbsp;&nbsp;&quot;NEO&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a158b4e44dffbbb85d1fda74d2c953b25">MED_NOM_ENT</a>&nbsp;&nbsp;&nbsp;&quot;ENT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a9b0f2c22079865e422236e41dae113d1">MED_NOM_GED</a>&nbsp;&nbsp;&nbsp;&quot;GED&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa9ff5365de77112fef0ae9c644cffd3a">MED_NOM_END</a>&nbsp;&nbsp;&nbsp;&quot;END&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a8ba5c0b3e75ccd59b263ed18837c4a94">MED_NOM_GAU</a>&nbsp;&nbsp;&nbsp;&quot;GAU&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a1ef42826f0dd74bd2f6ef45f826dbcf1">MED_NOM_NGA</a>&nbsp;&nbsp;&nbsp;&quot;NGA&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a7f0b01d2c3f1b1530cac18f7e6d7c289">MED_NOM_PFL</a>&nbsp;&nbsp;&nbsp;&quot;PFL&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a8ec4b7479a65a0b11f772a0ff8714e41">MED_NOM_PFU</a>&nbsp;&nbsp;&nbsp;&quot;PFU&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa3a64cb43a0aeb171d0bd70f3683667e">MED_NOM_NDT</a>&nbsp;&nbsp;&nbsp;&quot;NDT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a9ca8c0354f5a380e301767100a3b472f">MED_NOM_RDT</a>&nbsp;&nbsp;&nbsp;&quot;RDT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae6057c18e4111fc0638ecc55d819f172">MED_NOM_PDT</a>&nbsp;&nbsp;&nbsp;&quot;PDT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a03e032f40f4c23066535182ccb2b6931">MED_NOM_NOR</a>&nbsp;&nbsp;&nbsp;&quot;NOR&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a5dbe5cae41efbf35ddf8f8cde63283fa">MED_NOM_ROR</a>&nbsp;&nbsp;&nbsp;&quot;ROR&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a3d6100dc673d8c91d8a0fe8c916981d2">MED_NOM_LIE</a>&nbsp;&nbsp;&nbsp;&quot;LIE&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a18fc768165a17a5a3e7c2f21c4f44503">MED_NOM_DOM</a>&nbsp;&nbsp;&nbsp;&quot;DOM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a758f1d350a6be5be33288a63fbec7706">MED_NOM_GLB</a>&nbsp;&nbsp;&nbsp;&quot;GLB&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a85b6824e7ebf76357b77c08e8b04c717">MED_NOM_PRM</a>&nbsp;&nbsp;&nbsp;&quot;PRM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aede32a496dc6797bc3349900009ea4ba">MED_NOM_INM</a>&nbsp;&nbsp;&nbsp;&quot;INM&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a76edb2c91b45248dd19f94932419d10c">MED_NOM_NBV</a>&nbsp;&nbsp;&nbsp;&quot;NBV&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a31e4acba9d6381b737c1aae175cb8a3c">MED_NOM_MDG</a>&nbsp;&nbsp;&nbsp;&quot;MDG&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a81d338ea1664db366bf3ebc76f745efe">MED_NOM_MCF</a>&nbsp;&nbsp;&nbsp;&quot;NCF&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a5638f26a8d713a1a49f1f569ff47cacd">MED_NOM_FCN</a>&nbsp;&nbsp;&nbsp;&quot;FCN&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a46843bfd692703cb652f352d2d5a44b4">MED_NOM_COE</a>&nbsp;&nbsp;&nbsp;&quot;COE&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae399c2522bf3d462118114291fa29abc">MED_NOM_POW</a>&nbsp;&nbsp;&nbsp;&quot;POW&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#af9de1807c569f067769f17249fc35c8b">MED_MAA</a>&nbsp;&nbsp;&nbsp;&quot;/ENS_MAA/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae7cf7e9299436565bcc7ebfe4820da01">MED_TAILLE_MAA</a>&nbsp;&nbsp;&nbsp;9</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a748df89ec539557ecb44847dd7156eda">MED_SUP_MAA</a>&nbsp;&nbsp;&nbsp;&quot;/ENS_SUP_MAA/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ac8ab57b09ddfe8c391a1687263f650db">MED_TAILLE_SUP_MAA</a>&nbsp;&nbsp;&nbsp;13</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a85e63d51cfcc44545c55f6941555c5df">MED_CHA</a>&nbsp;&nbsp;&nbsp;&quot;/CHA/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a946e73da702a9124f741da789561d75c">MED_TAILLE_CHA</a>&nbsp;&nbsp;&nbsp;5</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ac3421224f2dff6d30f07f7ba7970045e">MED_STRCT</a>&nbsp;&nbsp;&nbsp;&quot;/STRUCT/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a2b5d5c327cfde714f70a516a322d7cc4">MED_STRCT_NOM</a>&nbsp;&nbsp;&nbsp;&quot;STRUCT&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#af8e6d85621eb35ee998c5f6730b29029">MED_TAILLE_STRCT</a>&nbsp;&nbsp;&nbsp;8</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a9fae44a40d2643bd3e342bc3ccb7de4f">MED_INTERP</a>&nbsp;&nbsp;&nbsp;&quot;/INTERP/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a06dcea5a9eb69a255534ec694b176467">MED_INTERP_NOM</a>&nbsp;&nbsp;&nbsp;&quot;INTERP&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae83ed25c364ccecc4eee95b9181b538d">MED_TAILLE_INTERP</a>&nbsp;&nbsp;&nbsp;8</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a6cab65920891b63a2c428ca25a78c109">MED_CHA_INTERP</a>&nbsp;&nbsp;&nbsp;&quot;/CHA_INTERP/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#af6afaa2afbb98696a7bfecca408a63bd">MED_TAILLE_CHA_INTERP</a>&nbsp;&nbsp;&nbsp;12</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aefc3134bce158e184d4a79711c5452f5">MED_CSTATR</a>&nbsp;&nbsp;&nbsp;&quot;/CSTATR/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a0d623dbde513bca9208e1a32fb27a576">MED_CSTATR_NOM</a>&nbsp;&nbsp;&nbsp;&quot;CSTATR&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a9b62c71fbf56212a51b3ea6105c8dbcd">MED_TAILLE_CSTATR</a>&nbsp;&nbsp;&nbsp;8</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a53833736498a1f83f13c8e4e8a2d9c18">MED_VARATR</a>&nbsp;&nbsp;&nbsp;&quot;/VARATR/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a1037709bda60f8530d53e07dcf74f57f">MED_VARATR_NOM</a>&nbsp;&nbsp;&nbsp;&quot;VARATR&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ae750f7cbf26e9cb821b86779a4a1c510">MED_TAILLE_VARATR</a>&nbsp;&nbsp;&nbsp;8</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a0e625584b165b06d97b381e41747e19b">MED_COOTRF</a>&nbsp;&nbsp;&nbsp;&quot;/COOTRF/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#adadfb1df766c334f816df15e3e399d8b">MED_COOTRF_NOM</a>&nbsp;&nbsp;&nbsp;&quot;COOTRF&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a40d6a77e5cede7d9deaa7b17855b2eb8">MED_TAILLE_COOTRF</a>&nbsp;&nbsp;&nbsp;8</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa31e6ce64a29fc8edf743a8cc430e89a">MED_MNT</a>&nbsp;&nbsp;&nbsp;&quot;/MNT/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ac48bbf13c165750876241e4dbecb5a2c">MED_TAILLE_MNT</a>&nbsp;&nbsp;&nbsp;5</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ad880fef28b13f161527978ec7fd7daf6">FAMILLE_ZERO</a>&nbsp;&nbsp;&nbsp;&quot;FAMILLE_ZERO&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a20df7558c8143686f0e755db4da0c2b4">MED_FAS</a>&nbsp;&nbsp;&nbsp;&quot;/FAS/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a13940b370ab9ff3097795163882fe782">MED_FAS_NOM</a>&nbsp;&nbsp;&nbsp;&quot;FAS&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a7252f9a057a8cec38fc0b99eef3c05a9">MED_TAILLE_FAS</a>&nbsp;&nbsp;&nbsp;5</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a1a7273c62ad90c3e2c8ccaf19b6615a2">MED_FAS_NOEUD</a>&nbsp;&nbsp;&nbsp;&quot;/NOEUD/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ab7384c254175fc4b322795713c166917">MED_FAS_NOEUD_NOM</a>&nbsp;&nbsp;&nbsp;&quot;NOEUD&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a2d8108918d5b1433428c1683731bde8d">MED_FAS_ELEME</a>&nbsp;&nbsp;&nbsp;&quot;/ELEME/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#af092ee52e128dfa10fafc049911c4f73">MED_FAS_ELEME_NOM</a>&nbsp;&nbsp;&nbsp;&quot;ELEME&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a6621952e48366ef31c3dcfef3e1bbffe">MED_TAILLE_FAS_ENTITE</a>&nbsp;&nbsp;&nbsp;7</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a2e347227a0bd63c9170588f27bd2b309">MED_EQS</a>&nbsp;&nbsp;&nbsp;&quot;/EQS/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aabe2df309358295c75bdbb4641644d95">MED_EQS_NOM</a>&nbsp;&nbsp;&nbsp;&quot;EQS&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a1c5e28ed78fd1b5644b71573757f67ea">MED_TAILLE_EQS</a>&nbsp;&nbsp;&nbsp;5</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a9c0a51bba04c2e4908971dbe421d4bd2">MED_PROFILS</a>&nbsp;&nbsp;&nbsp;&quot;/PROFILS/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#adbf121c49d97dc40d72f6eb2e9f6ac76">MED_TAILLE_PROFILS</a>&nbsp;&nbsp;&nbsp;9</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a895dde524c533713afab641d6c14ecea">MED_GAUSS</a>&nbsp;&nbsp;&nbsp;&quot;/GAUSS/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a62222249d068f04a9b8fd3d8131850c4">MED_TAILLE_GAUSS</a>&nbsp;&nbsp;&nbsp;7</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a4bcb68834180a81cf5a3dabd3ae01353">MED_NUM_DATA</a>&nbsp;&nbsp;&nbsp;&quot;/NUM_DATA/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a180c9d5f648d9087ede1456c86b2f8f8">MED_TAILLE_NUM_DATA</a>&nbsp;&nbsp;&nbsp;10</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#ada084121b6ddc68a9598b85492ea7bcd">MED_LIENS</a>&nbsp;&nbsp;&nbsp;&quot;/LIENS/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a77423fcb79fcbc89f3123d2c45865631">MED_TAILLE_LIENS</a>&nbsp;&nbsp;&nbsp;7</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a875cbd87e555cc969ee9337178dbabca">MED_JNT</a>&nbsp;&nbsp;&nbsp;&quot;/JNT/&quot;</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a4bc9cf4d9d73063760580caa156307c6">MED_JNT_NOM</a>&nbsp;&nbsp;&nbsp;JNT</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#a2da7eb4540e2aacdf1593814cfaaea81">MED_TAILLE_JNT</a>&nbsp;&nbsp;&nbsp;5</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00198.html#aa20117f6a5f21377fc22cc248aba921a">MED_INFOS</a>&nbsp;&nbsp;&nbsp;&quot;/INFOS_GENERALES/&quot;</td></tr>
+</table>
+<hr/><h2>Documentation des macros</h2>
+<a class="anchor" id="ad880fef28b13f161527978ec7fd7daf6"></a><!-- doxytag: member="med_outils.h::FAMILLE_ZERO" ref="ad880fef28b13f161527978ec7fd7daf6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FAMILLE_ZERO&nbsp;&nbsp;&nbsp;&quot;FAMILLE_ZERO&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00199">199</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afa99ec4acc4ecb2dc3c2d05da15d0e3f"></a><!-- doxytag: member="med_outils.h::MAX" ref="afa99ec4acc4ecb2dc3c2d05da15d0e3f" args="(a, b)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX</td>
+          <td>(</td>
+          <td class="paramtype">a, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">b&nbsp;</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;((a) &gt; (b) ? (a) : (b))</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00022">22</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a85e63d51cfcc44545c55f6941555c5df"></a><!-- doxytag: member="med_outils.h::MED_CHA" ref="a85e63d51cfcc44545c55f6941555c5df" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_CHA&nbsp;&nbsp;&nbsp;&quot;/CHA/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00162">162</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6cab65920891b63a2c428ca25a78c109"></a><!-- doxytag: member="med_outils.h::MED_CHA_INTERP" ref="a6cab65920891b63a2c428ca25a78c109" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_CHA_INTERP&nbsp;&nbsp;&nbsp;&quot;/CHA_INTERP/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00176">176</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac7ffbff111dea04648c3cbcd39105144"></a><!-- doxytag: member="med_outils.h::MED_COMMENT_NAME" ref="ac7ffbff111dea04648c3cbcd39105144" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_COMMENT_NAME&nbsp;&nbsp;&nbsp;MED_NOM_DESCRIPTEUR</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00033">33</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0e625584b165b06d97b381e41747e19b"></a><!-- doxytag: member="med_outils.h::MED_COOTRF" ref="a0e625584b165b06d97b381e41747e19b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_COOTRF&nbsp;&nbsp;&nbsp;&quot;/COOTRF/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00190">190</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="adadfb1df766c334f816df15e3e399d8b"></a><!-- doxytag: member="med_outils.h::MED_COOTRF_NOM" ref="adadfb1df766c334f816df15e3e399d8b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_COOTRF_NOM&nbsp;&nbsp;&nbsp;&quot;COOTRF&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00191">191</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aefc3134bce158e184d4a79711c5452f5"></a><!-- doxytag: member="med_outils.h::MED_CSTATR" ref="aefc3134bce158e184d4a79711c5452f5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_CSTATR&nbsp;&nbsp;&nbsp;&quot;/CSTATR/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00180">180</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0d623dbde513bca9208e1a32fb27a576"></a><!-- doxytag: member="med_outils.h::MED_CSTATR_NOM" ref="a0d623dbde513bca9208e1a32fb27a576" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_CSTATR_NOM&nbsp;&nbsp;&nbsp;&quot;CSTATR&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00181">181</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2e347227a0bd63c9170588f27bd2b309"></a><!-- doxytag: member="med_outils.h::MED_EQS" ref="a2e347227a0bd63c9170588f27bd2b309" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_EQS&nbsp;&nbsp;&nbsp;&quot;/EQS/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00211">211</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aabe2df309358295c75bdbb4641644d95"></a><!-- doxytag: member="med_outils.h::MED_EQS_NOM" ref="aabe2df309358295c75bdbb4641644d95" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_EQS_NOM&nbsp;&nbsp;&nbsp;&quot;EQS&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00212">212</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a20df7558c8143686f0e755db4da0c2b4"></a><!-- doxytag: member="med_outils.h::MED_FAS" ref="a20df7558c8143686f0e755db4da0c2b4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_FAS&nbsp;&nbsp;&nbsp;&quot;/FAS/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00200">200</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2d8108918d5b1433428c1683731bde8d"></a><!-- doxytag: member="med_outils.h::MED_FAS_ELEME" ref="a2d8108918d5b1433428c1683731bde8d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_FAS_ELEME&nbsp;&nbsp;&nbsp;&quot;/ELEME/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00205">205</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af092ee52e128dfa10fafc049911c4f73"></a><!-- doxytag: member="med_outils.h::MED_FAS_ELEME_NOM" ref="af092ee52e128dfa10fafc049911c4f73" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_FAS_ELEME_NOM&nbsp;&nbsp;&nbsp;&quot;ELEME&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00206">206</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1a7273c62ad90c3e2c8ccaf19b6615a2"></a><!-- doxytag: member="med_outils.h::MED_FAS_NOEUD" ref="a1a7273c62ad90c3e2c8ccaf19b6615a2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_FAS_NOEUD&nbsp;&nbsp;&nbsp;&quot;/NOEUD/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00203">203</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab7384c254175fc4b322795713c166917"></a><!-- doxytag: member="med_outils.h::MED_FAS_NOEUD_NOM" ref="ab7384c254175fc4b322795713c166917" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_FAS_NOEUD_NOM&nbsp;&nbsp;&nbsp;&quot;NOEUD&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00204">204</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a13940b370ab9ff3097795163882fe782"></a><!-- doxytag: member="med_outils.h::MED_FAS_NOM" ref="a13940b370ab9ff3097795163882fe782" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_FAS_NOM&nbsp;&nbsp;&nbsp;&quot;FAS&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00201">201</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a895dde524c533713afab641d6c14ecea"></a><!-- doxytag: member="med_outils.h::MED_GAUSS" ref="a895dde524c533713afab641d6c14ecea" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_GAUSS&nbsp;&nbsp;&nbsp;&quot;/GAUSS/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00220">220</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa20117f6a5f21377fc22cc248aba921a"></a><!-- doxytag: member="med_outils.h::MED_INFOS" ref="aa20117f6a5f21377fc22cc248aba921a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_INFOS&nbsp;&nbsp;&nbsp;&quot;/INFOS_GENERALES/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00239">239</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9fae44a40d2643bd3e342bc3ccb7de4f"></a><!-- doxytag: member="med_outils.h::MED_INTERP" ref="a9fae44a40d2643bd3e342bc3ccb7de4f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_INTERP&nbsp;&nbsp;&nbsp;&quot;/INTERP/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00171">171</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a06dcea5a9eb69a255534ec694b176467"></a><!-- doxytag: member="med_outils.h::MED_INTERP_NOM" ref="a06dcea5a9eb69a255534ec694b176467" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_INTERP_NOM&nbsp;&nbsp;&nbsp;&quot;INTERP&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00172">172</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a875cbd87e555cc969ee9337178dbabca"></a><!-- doxytag: member="med_outils.h::MED_JNT" ref="a875cbd87e555cc969ee9337178dbabca" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_JNT&nbsp;&nbsp;&nbsp;&quot;/JNT/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00234">234</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4bc9cf4d9d73063760580caa156307c6"></a><!-- doxytag: member="med_outils.h::MED_JNT_NOM" ref="a4bc9cf4d9d73063760580caa156307c6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_JNT_NOM&nbsp;&nbsp;&nbsp;JNT</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00235">235</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ada084121b6ddc68a9598b85492ea7bcd"></a><!-- doxytag: member="med_outils.h::MED_LIENS" ref="ada084121b6ddc68a9598b85492ea7bcd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_LIENS&nbsp;&nbsp;&nbsp;&quot;/LIENS/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00230">230</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af9de1807c569f067769f17249fc35c8b"></a><!-- doxytag: member="med_outils.h::MED_MAA" ref="af9de1807c569f067769f17249fc35c8b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_MAA&nbsp;&nbsp;&nbsp;&quot;/ENS_MAA/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00154">154</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3e189dc5c47ee35336da74f81eb87d9a"></a><!-- doxytag: member="med_outils.h::MED_MAJOR_NAME" ref="a3e189dc5c47ee35336da74f81eb87d9a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_MAJOR_NAME&nbsp;&nbsp;&nbsp;&quot;MAJ&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00024">24</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afc589f261ddabffb6bf949b714ffdbb4"></a><!-- doxytag: member="med_outils.h::MED_MINOR_NAME" ref="afc589f261ddabffb6bf949b714ffdbb4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_MINOR_NAME&nbsp;&nbsp;&nbsp;&quot;MIN&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00025">25</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa31e6ce64a29fc8edf743a8cc430e89a"></a><!-- doxytag: member="med_outils.h::MED_MNT" ref="aa31e6ce64a29fc8edf743a8cc430e89a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_MNT&nbsp;&nbsp;&nbsp;&quot;/MNT/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00195">195</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="acd9e3cca31d0a8891638abd4e1e21a52"></a><!-- doxytag: member="med_outils.h::MED_NOM_ARE" ref="acd9e3cca31d0a8891638abd4e1e21a52" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_ARE&nbsp;&nbsp;&nbsp;&quot;ARE&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00082">82</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa642829c3f9339a1a47a99b95b863b9a"></a><!-- doxytag: member="med_outils.h::MED_NOM_ATR" ref="aa642829c3f9339a1a47a99b95b863b9a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_ATR&nbsp;&nbsp;&nbsp;&quot;ATR&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00046">46</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae1a0cf8414f3272d019cf2b123cb172d"></a><!-- doxytag: member="med_outils.h::MED_NOM_ATT" ref="ae1a0cf8414f3272d019cf2b123cb172d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_ATT&nbsp;&nbsp;&nbsp;&quot;ATT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00047">47</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8e2126a92890a55135bff028d8cc04fb"></a><!-- doxytag: member="med_outils.h::MED_NOM_CGS" ref="a8e2126a92890a55135bff028d8cc04fb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_CGS&nbsp;&nbsp;&nbsp;&quot;CGS&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00077">77</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a591a6c2892bbf547d9f480d7c2a0ce70"></a><!-- doxytag: member="med_outils.h::MED_NOM_CGT" ref="a591a6c2892bbf547d9f480d7c2a0ce70" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_CGT&nbsp;&nbsp;&nbsp;&quot;CGT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00076">76</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7a46de84c260ed4c22887ace68ebf16f"></a><!-- doxytag: member="med_outils.h::MED_NOM_CO" ref="a7a46de84c260ed4c22887ace68ebf16f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_CO&nbsp;&nbsp;&nbsp;&quot;CO&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00069">69</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a46843bfd692703cb652f352d2d5a44b4"></a><!-- doxytag: member="med_outils.h::MED_NOM_COE" ref="a46843bfd692703cb652f352d2d5a44b4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_COE&nbsp;&nbsp;&nbsp;&quot;COE&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00146">146</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a57c0261a60b02e092702a75de824f39f"></a><!-- doxytag: member="med_outils.h::MED_NOM_COO" ref="a57c0261a60b02e092702a75de824f39f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_COO&nbsp;&nbsp;&nbsp;&quot;COO&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00058">58</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa649000bcabde1aff4565a4bbdd67eb5"></a><!-- doxytag: member="med_outils.h::MED_NOM_COR" ref="aa649000bcabde1aff4565a4bbdd67eb5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_COR&nbsp;&nbsp;&nbsp;&quot;COR&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00056">56</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a189acf72a03ccd9f2f2924b91e65c93e"></a><!-- doxytag: member="med_outils.h::MED_NOM_DES" ref="a189acf72a03ccd9f2f2924b91e65c93e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_DES&nbsp;&nbsp;&nbsp;&quot;DES&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00055">55</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0e2aca95cd3c2884b29f806d0ca16e19"></a><!-- doxytag: member="med_outils.h::MED_NOM_DESCRIPTEUR" ref="a0e2aca95cd3c2884b29f806d0ca16e19" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_DESCRIPTEUR&nbsp;&nbsp;&nbsp;&quot;descripteur de fichier&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00032">32</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a250e3f0930b3cfbb1dd27506e705e610"></a><!-- doxytag: member="med_outils.h::MED_NOM_DIM" ref="a250e3f0930b3cfbb1dd27506e705e610" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_DIM&nbsp;&nbsp;&nbsp;&quot;DIM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00057">57</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a250e3f0930b3cfbb1dd27506e705e610"></a><!-- doxytag: member="med_outils.h::MED_NOM_DIM" ref="a250e3f0930b3cfbb1dd27506e705e610" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_DIM&nbsp;&nbsp;&nbsp;&quot;DIM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00057">57</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a18fc768165a17a5a3e7c2f21c4f44503"></a><!-- doxytag: member="med_outils.h::MED_NOM_DOM" ref="a18fc768165a17a5a3e7c2f21c4f44503" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_DOM&nbsp;&nbsp;&nbsp;&quot;DOM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00132">132</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa9ff5365de77112fef0ae9c644cffd3a"></a><!-- doxytag: member="med_outils.h::MED_NOM_END" ref="aa9ff5365de77112fef0ae9c644cffd3a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_END&nbsp;&nbsp;&nbsp;&quot;END&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00120">120</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a158b4e44dffbbb85d1fda74d2c953b25"></a><!-- doxytag: member="med_outils.h::MED_NOM_ENT" ref="a158b4e44dffbbb85d1fda74d2c953b25" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_ENT&nbsp;&nbsp;&nbsp;&quot;ENT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00118">118</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a84a5a074c019b8a860aa18091a7f42b3"></a><!-- doxytag: member="med_outils.h::MED_NOM_ESP" ref="a84a5a074c019b8a860aa18091a7f42b3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_ESP&nbsp;&nbsp;&nbsp;&quot;ESP&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00051">51</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6ec21479b493caa5da2323b80da3ac2b"></a><!-- doxytag: member="med_outils.h::MED_NOM_FAC" ref="a6ec21479b493caa5da2323b80da3ac2b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_FAC&nbsp;&nbsp;&nbsp;&quot;FAC&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00081">81</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2d47250778596477e8ebe6208401f549"></a><!-- doxytag: member="med_outils.h::MED_NOM_FAM" ref="a2d47250778596477e8ebe6208401f549" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_FAM&nbsp;&nbsp;&nbsp;&quot;FAM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00052">52</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5638f26a8d713a1a49f1f569ff47cacd"></a><!-- doxytag: member="med_outils.h::MED_NOM_FCN" ref="a5638f26a8d713a1a49f1f569ff47cacd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_FCN&nbsp;&nbsp;&nbsp;&quot;FCN&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00145">145</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8ba5c0b3e75ccd59b263ed18837c4a94"></a><!-- doxytag: member="med_outils.h::MED_NOM_GAU" ref="a8ba5c0b3e75ccd59b263ed18837c4a94" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_GAU&nbsp;&nbsp;&nbsp;&quot;GAU&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00121">121</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9b0f2c22079865e422236e41dae113d1"></a><!-- doxytag: member="med_outils.h::MED_NOM_GED" ref="a9b0f2c22079865e422236e41dae113d1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_GED&nbsp;&nbsp;&nbsp;&quot;GED&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00119">119</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac1a95144a0aae3eb12db8e9966c386e7"></a><!-- doxytag: member="med_outils.h::MED_NOM_GEO" ref="ac1a95144a0aae3eb12db8e9966c386e7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_GEO&nbsp;&nbsp;&nbsp;&quot;GEO&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00116">116</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a758f1d350a6be5be33288a63fbec7706"></a><!-- doxytag: member="med_outils.h::MED_NOM_GLB" ref="a758f1d350a6be5be33288a63fbec7706" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_GLB&nbsp;&nbsp;&nbsp;&quot;GLB&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00133">133</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a814ce10b238baa2aa2834e5f59c5599c"></a><!-- doxytag: member="med_outils.h::MED_NOM_GRO" ref="a814ce10b238baa2aa2834e5f59c5599c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_GRO&nbsp;&nbsp;&nbsp;&quot;GRO&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00044">44</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa4e0e0b832b9acdfcc5fb96a8a6fef8c"></a><!-- doxytag: member="med_outils.h::MED_NOM_GTY" ref="aa4e0e0b832b9acdfcc5fb96a8a6fef8c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_GTY&nbsp;&nbsp;&nbsp;&quot;GTY&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00068">68</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af6551c196ef13423a828b8c8285d37cd"></a><!-- doxytag: member="med_outils.h::MED_NOM_H20" ref="af6551c196ef13423a828b8c8285d37cd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_H20&nbsp;&nbsp;&nbsp;&quot;H20&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00100">100</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab1c9181ae4127adbaaa9419c1585c68b"></a><!-- doxytag: member="med_outils.h::MED_NOM_H27" ref="ab1c9181ae4127adbaaa9419c1585c68b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_H27&nbsp;&nbsp;&nbsp;&quot;H27&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00101">101</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa9e192560cfe93ee075b1b092c095169"></a><!-- doxytag: member="med_outils.h::MED_NOM_HE8" ref="aa9e192560cfe93ee075b1b092c095169" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_HE8&nbsp;&nbsp;&nbsp;&quot;HE8&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00099">99</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a25bd649a248a5a1b10b4490b2e2cb07c"></a><!-- doxytag: member="med_outils.h::MED_NOM_IDE" ref="a25bd649a248a5a1b10b4490b2e2cb07c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_IDE&nbsp;&nbsp;&nbsp;&quot;IDE&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00053">53</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7b72829df33e4c734230411652c402ed"></a><!-- doxytag: member="med_outils.h::MED_NOM_IFD" ref="a7b72829df33e4c734230411652c402ed" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_IFD&nbsp;&nbsp;&nbsp;&quot;IFD&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00110">110</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aeee58c18c274c25217d3f5e62ea373eb"></a><!-- doxytag: member="med_outils.h::MED_NOM_IFN" ref="aeee58c18c274c25217d3f5e62ea373eb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_IFN&nbsp;&nbsp;&nbsp;&quot;IFN&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00109">109</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac0c677861066182821b2c77bfe512ab0"></a><!-- doxytag: member="med_outils.h::MED_NOM_IN1" ref="ac0c677861066182821b2c77bfe512ab0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_IN1&nbsp;&nbsp;&nbsp;&quot;IN1&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00060">60</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a02493b5739cb499e6e0b65857439ec29"></a><!-- doxytag: member="med_outils.h::MED_NOM_IN2" ref="a02493b5739cb499e6e0b65857439ec29" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_IN2&nbsp;&nbsp;&nbsp;&quot;IN2&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00061">61</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9775636faa2abec18d3d8c1eab1697f9"></a><!-- doxytag: member="med_outils.h::MED_NOM_IN3" ref="a9775636faa2abec18d3d8c1eab1697f9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_IN3&nbsp;&nbsp;&nbsp;&quot;IN3&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00062">62</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aecfbeee42e664f9a936c7a771a43571a"></a><!-- doxytag: member="med_outils.h::MED_NOM_IND" ref="aecfbeee42e664f9a936c7a771a43571a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_IND&nbsp;&nbsp;&nbsp;&quot;IND&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00112">112</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aede32a496dc6797bc3349900009ea4ba"></a><!-- doxytag: member="med_outils.h::MED_NOM_INM" ref="aede32a496dc6797bc3349900009ea4ba" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_INM&nbsp;&nbsp;&nbsp;&quot;INM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00141">141</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af4e22674204f90a8b26be201da576a16"></a><!-- doxytag: member="med_outils.h::MED_NOM_INN" ref="af4e22674204f90a8b26be201da576a16" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_INN&nbsp;&nbsp;&nbsp;&quot;INN&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00111">111</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3d6100dc673d8c91d8a0fe8c916981d2"></a><!-- doxytag: member="med_outils.h::MED_NOM_LIE" ref="a3d6100dc673d8c91d8a0fe8c916981d2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_LIE&nbsp;&nbsp;&nbsp;&quot;LIE&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00130">130</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aec91ff655e907dd5a4be74dcf6b7ea06"></a><!-- doxytag: member="med_outils.h::MED_NOM_MAI" ref="aec91ff655e907dd5a4be74dcf6b7ea06" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_MAI&nbsp;&nbsp;&nbsp;&quot;MAI&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00080">80</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2fc317fa60165552c16922fd0467c34b"></a><!-- doxytag: member="med_outils.h::MED_NOM_MAJEUR" ref="a2fc317fa60165552c16922fd0467c34b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_MAJEUR&nbsp;&nbsp;&nbsp;&quot;MAJ&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00028">28</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a81d338ea1664db366bf3ebc76f745efe"></a><!-- doxytag: member="med_outils.h::MED_NOM_MCF" ref="a81d338ea1664db366bf3ebc76f745efe" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_MCF&nbsp;&nbsp;&nbsp;&quot;NCF&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00144">144</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a31e4acba9d6381b737c1aae175cb8a3c"></a><!-- doxytag: member="med_outils.h::MED_NOM_MDG" ref="a31e4acba9d6381b737c1aae175cb8a3c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_MDG&nbsp;&nbsp;&nbsp;&quot;MDG&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00143">143</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac554701b6df3ccfc356318dbba93e260"></a><!-- doxytag: member="med_outils.h::MED_NOM_MINEUR" ref="ac554701b6df3ccfc356318dbba93e260" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_MINEUR&nbsp;&nbsp;&nbsp;&quot;MIN&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00029">29</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae7f8e1e608e0720d32f83e43d77c2037"></a><!-- doxytag: member="med_outils.h::MED_NOM_NBR" ref="ae7f8e1e608e0720d32f83e43d77c2037" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NBR&nbsp;&nbsp;&nbsp;&quot;NBR&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00038">38</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a76edb2c91b45248dd19f94932419d10c"></a><!-- doxytag: member="med_outils.h::MED_NOM_NBV" ref="a76edb2c91b45248dd19f94932419d10c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NBV&nbsp;&nbsp;&nbsp;&quot;NBV&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00142">142</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9093ad026ef70fb3ddfaf8059863df2c"></a><!-- doxytag: member="med_outils.h::MED_NOM_NCO" ref="a9093ad026ef70fb3ddfaf8059863df2c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NCO&nbsp;&nbsp;&nbsp;&quot;NCO&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00049">49</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aae07a4321fbc3ff6ed03aeedf33ea7a1"></a><!-- doxytag: member="med_outils.h::MED_NOM_NCW" ref="aae07a4321fbc3ff6ed03aeedf33ea7a1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NCW&nbsp;&nbsp;&nbsp;&quot;NCW&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00070">70</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa3a64cb43a0aeb171d0bd70f3683667e"></a><!-- doxytag: member="med_outils.h::MED_NOM_NDT" ref="aa3a64cb43a0aeb171d0bd70f3683667e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NDT&nbsp;&nbsp;&nbsp;&quot;NDT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00125">125</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7da763e968af2f38184700010c60932a"></a><!-- doxytag: member="med_outils.h::MED_NOM_NEO" ref="a7da763e968af2f38184700010c60932a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NEO&nbsp;&nbsp;&nbsp;&quot;NEO&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00117">117</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1ef42826f0dd74bd2f6ef45f826dbcf1"></a><!-- doxytag: member="med_outils.h::MED_NOM_NGA" ref="a1ef42826f0dd74bd2f6ef45f826dbcf1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NGA&nbsp;&nbsp;&nbsp;&quot;NGA&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00122">122</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac3779d152e9cc7fc4e196f86e2f3e86a"></a><!-- doxytag: member="med_outils.h::MED_NOM_NNI" ref="ac3779d152e9cc7fc4e196f86e2f3e86a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NNI&nbsp;&nbsp;&nbsp;&quot;NNI&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00043">43</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6eda90fc8aa56ccaaf51d7d1fcfc59f3"></a><!-- doxytag: member="med_outils.h::MED_NOM_NNM" ref="a6eda90fc8aa56ccaaf51d7d1fcfc59f3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NNM&nbsp;&nbsp;&nbsp;&quot;NNM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00042">42</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3e754bbdcaab0650dbb95638756d7337"></a><!-- doxytag: member="med_outils.h::MED_NOM_NNS" ref="a3e754bbdcaab0650dbb95638756d7337" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NNS&nbsp;&nbsp;&nbsp;&quot;NNS&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00041">41</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3fe347f641684d1e70232502bf4ea613"></a><!-- doxytag: member="med_outils.h::MED_NOM_NOD" ref="a3fe347f641684d1e70232502bf4ea613" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NOD&nbsp;&nbsp;&nbsp;&quot;NOD&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00066">66</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af8d5521e51d637f9e5fca248a8eb4ae4"></a><!-- doxytag: member="med_outils.h::MED_NOM_NOE" ref="af8d5521e51d637f9e5fca248a8eb4ae4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NOE&nbsp;&nbsp;&nbsp;&quot;NOE&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00083">83</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4508ac800b43e951688ab10dfefb2fca"></a><!-- doxytag: member="med_outils.h::MED_NOM_NOM" ref="a4508ac800b43e951688ab10dfefb2fca" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NOM&nbsp;&nbsp;&nbsp;&quot;NOM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00039">39</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a03e032f40f4c23066535182ccb2b6931"></a><!-- doxytag: member="med_outils.h::MED_NOM_NOR" ref="a03e032f40f4c23066535182ccb2b6931" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NOR&nbsp;&nbsp;&nbsp;&quot;NOR&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00128">128</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0909928ee0d42dcc5d7c5ded09d1fd7c"></a><!-- doxytag: member="med_outils.h::MED_NOM_NUM" ref="a0909928ee0d42dcc5d7c5ded09d1fd7c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NUM&nbsp;&nbsp;&nbsp;&quot;NUM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00037">37</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4d2320496eb85a57fc51cb36012b712a"></a><!-- doxytag: member="med_outils.h::MED_NOM_NXI" ref="a4d2320496eb85a57fc51cb36012b712a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NXI&nbsp;&nbsp;&nbsp;&quot;NXI&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00073">73</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa36be0ed5fe941140b9f1f2de7bd6f0b"></a><!-- doxytag: member="med_outils.h::MED_NOM_NXT" ref="aa36be0ed5fe941140b9f1f2de7bd6f0b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_NXT&nbsp;&nbsp;&nbsp;&quot;NXT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00072">72</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a70d83e2f3dd812662be0ad7873e56f39"></a><!-- doxytag: member="med_outils.h::MED_NOM_O12" ref="a70d83e2f3dd812662be0ad7873e56f39" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_O12&nbsp;&nbsp;&nbsp;&quot;O12&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00098">98</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aafb8720fd9a8de68bf742d78ca5602f8"></a><!-- doxytag: member="med_outils.h::MED_NOM_P13" ref="aafb8720fd9a8de68bf742d78ca5602f8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_P13&nbsp;&nbsp;&nbsp;&quot;P13&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00105">105</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3231f9bb1f773a1d26fb6ff9c364406a"></a><!-- doxytag: member="med_outils.h::MED_NOM_P15" ref="a3231f9bb1f773a1d26fb6ff9c364406a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_P15&nbsp;&nbsp;&nbsp;&quot;P15&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00103">103</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae6057c18e4111fc0638ecc55d819f172"></a><!-- doxytag: member="med_outils.h::MED_NOM_PDT" ref="ae6057c18e4111fc0638ecc55d819f172" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PDT&nbsp;&nbsp;&nbsp;&quot;PDT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00127">127</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a382769f5ccb0e5e7f6a7801e7783f128"></a><!-- doxytag: member="med_outils.h::MED_NOM_PE6" ref="a382769f5ccb0e5e7f6a7801e7783f128" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PE6&nbsp;&nbsp;&nbsp;&quot;PE6&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00102">102</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7f0b01d2c3f1b1530cac18f7e6d7c289"></a><!-- doxytag: member="med_outils.h::MED_NOM_PFL" ref="a7f0b01d2c3f1b1530cac18f7e6d7c289" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PFL&nbsp;&nbsp;&nbsp;&quot;PFL&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00123">123</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8ec4b7479a65a0b11f772a0ff8714e41"></a><!-- doxytag: member="med_outils.h::MED_NOM_PFU" ref="a8ec4b7479a65a0b11f772a0ff8714e41" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PFU&nbsp;&nbsp;&nbsp;&quot;PFU&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00124">124</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa12b837c08f68b0cd4ab30c542a941b1"></a><!-- doxytag: member="med_outils.h::MED_NOM_PO1" ref="aa12b837c08f68b0cd4ab30c542a941b1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PO1&nbsp;&nbsp;&nbsp;&quot;PO1&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00086">86</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a51d9f755ef22ed2bc3c2e27a492b3fc2"></a><!-- doxytag: member="med_outils.h::MED_NOM_POE" ref="a51d9f755ef22ed2bc3c2e27a492b3fc2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_POE&nbsp;&nbsp;&nbsp;&quot;POE&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00114">114</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae053418614d2c46f3ea3ce8d47298117"></a><!-- doxytag: member="med_outils.h::MED_NOM_POG" ref="ae053418614d2c46f3ea3ce8d47298117" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_POG&nbsp;&nbsp;&nbsp;&quot;POG&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00113">113</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae399c2522bf3d462118114291fa29abc"></a><!-- doxytag: member="med_outils.h::MED_NOM_POW" ref="ae399c2522bf3d462118114291fa29abc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_POW&nbsp;&nbsp;&nbsp;&quot;POW&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00147">147</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a85b6824e7ebf76357b77c08e8b04c717"></a><!-- doxytag: member="med_outils.h::MED_NOM_PRM" ref="a85b6824e7ebf76357b77c08e8b04c717" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PRM&nbsp;&nbsp;&nbsp;&quot;PRM&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00138">138</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a393a3d47add407836c60e9c2950f171e"></a><!-- doxytag: member="med_outils.h::MED_NOM_PVI" ref="a393a3d47add407836c60e9c2950f171e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PVI&nbsp;&nbsp;&nbsp;&quot;PVI&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00075">75</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a094f58d7524be9c5bc01cb2b60753ce9"></a><!-- doxytag: member="med_outils.h::MED_NOM_PVT" ref="a094f58d7524be9c5bc01cb2b60753ce9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PVT&nbsp;&nbsp;&nbsp;&quot;PVT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00074">74</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a11dfb51dc7f343f7d8ab5601bd66324a"></a><!-- doxytag: member="med_outils.h::MED_NOM_PY5" ref="a11dfb51dc7f343f7d8ab5601bd66324a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_PY5&nbsp;&nbsp;&nbsp;&quot;PY5&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00104">104</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a258e29e0681eb86091f054875e69f8fb"></a><!-- doxytag: member="med_outils.h::MED_NOM_QU4" ref="a258e29e0681eb86091f054875e69f8fb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_QU4&nbsp;&nbsp;&nbsp;&quot;QU4&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00093">93</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a52a6b22a10b107a9a1bfefd8c35cada6"></a><!-- doxytag: member="med_outils.h::MED_NOM_QU8" ref="a52a6b22a10b107a9a1bfefd8c35cada6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_QU8&nbsp;&nbsp;&nbsp;&quot;QU8&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00094">94</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a01c3e08c5bce5227d3f50b3d336985c6"></a><!-- doxytag: member="med_outils.h::MED_NOM_QU9" ref="a01c3e08c5bce5227d3f50b3d336985c6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_QU9&nbsp;&nbsp;&nbsp;&quot;QU9&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00095">95</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9ca8c0354f5a380e301767100a3b472f"></a><!-- doxytag: member="med_outils.h::MED_NOM_RDT" ref="a9ca8c0354f5a380e301767100a3b472f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_RDT&nbsp;&nbsp;&nbsp;&quot;RDT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00126">126</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6286868e308260c55f3bf2821f412276"></a><!-- doxytag: member="med_outils.h::MED_NOM_RELEASE" ref="a6286868e308260c55f3bf2821f412276" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_RELEASE&nbsp;&nbsp;&nbsp;&quot;REL&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00030">30</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a862b687b8439610112da0babadf47b2f"></a><!-- doxytag: member="med_outils.h::MED_NOM_REP" ref="a862b687b8439610112da0babadf47b2f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_REP&nbsp;&nbsp;&nbsp;&quot;REP&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00063">63</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5dbe5cae41efbf35ddf8f8cde63283fa"></a><!-- doxytag: member="med_outils.h::MED_NOM_ROR" ref="a5dbe5cae41efbf35ddf8f8cde63283fa" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_ROR&nbsp;&nbsp;&nbsp;&quot;ROR&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00129">129</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a757c8af24001948126e426745f0db3a9"></a><!-- doxytag: member="med_outils.h::MED_NOM_SE2" ref="a757c8af24001948126e426745f0db3a9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_SE2&nbsp;&nbsp;&nbsp;&quot;SE2&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00087">87</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afd69626fe6a8bc80cab4d88ca8f1d848"></a><!-- doxytag: member="med_outils.h::MED_NOM_SE3" ref="afd69626fe6a8bc80cab4d88ca8f1d848" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_SE3&nbsp;&nbsp;&nbsp;&quot;SE3&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00088">88</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9176b2a0d612c12101e7df6a7232baf9"></a><!-- doxytag: member="med_outils.h::MED_NOM_SE4" ref="a9176b2a0d612c12101e7df6a7232baf9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_SE4&nbsp;&nbsp;&nbsp;&quot;SE4&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00089">89</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a10e10279274012d0cf57933e75eb96c6"></a><!-- doxytag: member="med_outils.h::MED_NOM_SRT" ref="a10e10279274012d0cf57933e75eb96c6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_SRT&nbsp;&nbsp;&nbsp;&quot;SRT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00078">78</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae08ea7f38a08d45ff093dd1cecc1a961"></a><!-- doxytag: member="med_outils.h::MED_NOM_STR" ref="ae08ea7f38a08d45ff093dd1cecc1a961" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_STR&nbsp;&nbsp;&nbsp;&quot;STR&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00084">84</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abaae30f0d6369bac8ad4e0d73ad68384"></a><!-- doxytag: member="med_outils.h::MED_NOM_T10" ref="abaae30f0d6369bac8ad4e0d73ad68384" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_T10&nbsp;&nbsp;&nbsp;&quot;T10&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00097">97</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a24aab065e1b7207cbccb9c63c733592f"></a><!-- doxytag: member="med_outils.h::MED_NOM_TAI" ref="a24aab065e1b7207cbccb9c63c733592f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TAI&nbsp;&nbsp;&nbsp;&quot;TAI&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00107">107</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aacd24e6926cba9e323491143a1d78076"></a><!-- doxytag: member="med_outils.h::MED_NOM_TE4" ref="aacd24e6926cba9e323491143a1d78076" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TE4&nbsp;&nbsp;&nbsp;&quot;TE4&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00096">96</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a019b4e26a54862b80b78a8a655cedd4b"></a><!-- doxytag: member="med_outils.h::MED_NOM_TR3" ref="a019b4e26a54862b80b78a8a655cedd4b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TR3&nbsp;&nbsp;&nbsp;&quot;TR3&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00090">90</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3d9b0787f46452ddc137e095b43c9361"></a><!-- doxytag: member="med_outils.h::MED_NOM_TR6" ref="a3d9b0787f46452ddc137e095b43c9361" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TR6&nbsp;&nbsp;&nbsp;&quot;TR6&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00091">91</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="addfd6d3eacb2e79c6304c5e73e351251"></a><!-- doxytag: member="med_outils.h::MED_NOM_TR7" ref="addfd6d3eacb2e79c6304c5e73e351251" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TR7&nbsp;&nbsp;&nbsp;&quot;TR7&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00092">92</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aac4adcde1df800341cfd8e4036c23543"></a><!-- doxytag: member="med_outils.h::MED_NOM_TRF" ref="aac4adcde1df800341cfd8e4036c23543" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TRF&nbsp;&nbsp;&nbsp;&quot;TRF&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00059">59</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab27eb8e4377175df0f09e37c9596b9e3"></a><!-- doxytag: member="med_outils.h::MED_NOM_TTI" ref="ab27eb8e4377175df0f09e37c9596b9e3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TTI&nbsp;&nbsp;&nbsp;&quot;TTI&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00108">108</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a975f2929c095d3a428cff4412176d47c"></a><!-- doxytag: member="med_outils.h::MED_NOM_TYP" ref="a975f2929c095d3a428cff4412176d47c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TYP&nbsp;&nbsp;&nbsp;&quot;TYP&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00067">67</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a64f390154c2344762e63cc34c80d5565"></a><!-- doxytag: member="med_outils.h::MED_NOM_TYW" ref="a64f390154c2344762e63cc34c80d5565" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_TYW&nbsp;&nbsp;&nbsp;&quot;TYW&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00071">71</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7f355209cf332de5221058705ca36fe0"></a><!-- doxytag: member="med_outils.h::MED_NOM_UNI" ref="a7f355209cf332de5221058705ca36fe0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_UNI&nbsp;&nbsp;&nbsp;&quot;UNI&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00064">64</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a358132627a9d52f814d0d999c9458c3f"></a><!-- doxytag: member="med_outils.h::MED_NOM_UNT" ref="a358132627a9d52f814d0d999c9458c3f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_UNT&nbsp;&nbsp;&nbsp;&quot;UNT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00065">65</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aae54e067c6b8bbf123142abb9f4971e2"></a><!-- doxytag: member="med_outils.h::MED_NOM_UNV" ref="aae54e067c6b8bbf123142abb9f4971e2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_UNV&nbsp;&nbsp;&nbsp;&quot;UNV&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00040">40</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a80b90f0462451b6baad34db2286ff7d3"></a><!-- doxytag: member="med_outils.h::MED_NOM_VAL" ref="a80b90f0462451b6baad34db2286ff7d3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NOM_VAL&nbsp;&nbsp;&nbsp;&quot;VAL&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00054">54</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4bcb68834180a81cf5a3dabd3ae01353"></a><!-- doxytag: member="med_outils.h::MED_NUM_DATA" ref="a4bcb68834180a81cf5a3dabd3ae01353" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_NUM_DATA&nbsp;&nbsp;&nbsp;&quot;/NUM_DATA/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00226">226</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9c0a51bba04c2e4908971dbe421d4bd2"></a><!-- doxytag: member="med_outils.h::MED_PROFILS" ref="a9c0a51bba04c2e4908971dbe421d4bd2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_PROFILS&nbsp;&nbsp;&nbsp;&quot;/PROFILS/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00216">216</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7f66f1e5ab8864398cb855ce5f29629c"></a><!-- doxytag: member="med_outils.h::MED_RELEASE_NAME" ref="a7f66f1e5ab8864398cb855ce5f29629c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_RELEASE_NAME&nbsp;&nbsp;&nbsp;&quot;REL&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00026">26</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac3421224f2dff6d30f07f7ba7970045e"></a><!-- doxytag: member="med_outils.h::MED_STRCT" ref="ac3421224f2dff6d30f07f7ba7970045e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_STRCT&nbsp;&nbsp;&nbsp;&quot;/STRUCT/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00166">166</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2b5d5c327cfde714f70a516a322d7cc4"></a><!-- doxytag: member="med_outils.h::MED_STRCT_NOM" ref="a2b5d5c327cfde714f70a516a322d7cc4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_STRCT_NOM&nbsp;&nbsp;&nbsp;&quot;STRUCT&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00167">167</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a748df89ec539557ecb44847dd7156eda"></a><!-- doxytag: member="med_outils.h::MED_SUP_MAA" ref="a748df89ec539557ecb44847dd7156eda" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_SUP_MAA&nbsp;&nbsp;&nbsp;&quot;/ENS_SUP_MAA/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00158">158</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a946e73da702a9124f741da789561d75c"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_CHA" ref="a946e73da702a9124f741da789561d75c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_CHA&nbsp;&nbsp;&nbsp;5</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00163">163</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af6afaa2afbb98696a7bfecca408a63bd"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_CHA_INTERP" ref="af6afaa2afbb98696a7bfecca408a63bd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_CHA_INTERP&nbsp;&nbsp;&nbsp;12</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00177">177</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a40d6a77e5cede7d9deaa7b17855b2eb8"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_COOTRF" ref="a40d6a77e5cede7d9deaa7b17855b2eb8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_COOTRF&nbsp;&nbsp;&nbsp;8</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00192">192</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9b62c71fbf56212a51b3ea6105c8dbcd"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_CSTATR" ref="a9b62c71fbf56212a51b3ea6105c8dbcd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_CSTATR&nbsp;&nbsp;&nbsp;8</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00182">182</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1c5e28ed78fd1b5644b71573757f67ea"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_EQS" ref="a1c5e28ed78fd1b5644b71573757f67ea" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_EQS&nbsp;&nbsp;&nbsp;5</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00213">213</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7252f9a057a8cec38fc0b99eef3c05a9"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_FAS" ref="a7252f9a057a8cec38fc0b99eef3c05a9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_FAS&nbsp;&nbsp;&nbsp;5</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00202">202</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6621952e48366ef31c3dcfef3e1bbffe"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_FAS_ENTITE" ref="a6621952e48366ef31c3dcfef3e1bbffe" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_FAS_ENTITE&nbsp;&nbsp;&nbsp;7</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00207">207</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a62222249d068f04a9b8fd3d8131850c4"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_GAUSS" ref="a62222249d068f04a9b8fd3d8131850c4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_GAUSS&nbsp;&nbsp;&nbsp;7</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00221">221</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae83ed25c364ccecc4eee95b9181b538d"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_INTERP" ref="ae83ed25c364ccecc4eee95b9181b538d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_INTERP&nbsp;&nbsp;&nbsp;8</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00173">173</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2da7eb4540e2aacdf1593814cfaaea81"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_JNT" ref="a2da7eb4540e2aacdf1593814cfaaea81" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_JNT&nbsp;&nbsp;&nbsp;5</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00236">236</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a77423fcb79fcbc89f3123d2c45865631"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_LIENS" ref="a77423fcb79fcbc89f3123d2c45865631" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_LIENS&nbsp;&nbsp;&nbsp;7</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00231">231</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae7cf7e9299436565bcc7ebfe4820da01"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_MAA" ref="ae7cf7e9299436565bcc7ebfe4820da01" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_MAA&nbsp;&nbsp;&nbsp;9</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00155">155</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac48bbf13c165750876241e4dbecb5a2c"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_MNT" ref="ac48bbf13c165750876241e4dbecb5a2c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_MNT&nbsp;&nbsp;&nbsp;5</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00196">196</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a297272b5640494706d977f1a9f8ed27d"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_NOM_ENTITE" ref="a297272b5640494706d977f1a9f8ed27d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_NOM_ENTITE&nbsp;&nbsp;&nbsp;MED_NAME_SIZE</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00036">36</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a180c9d5f648d9087ede1456c86b2f8f8"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_NUM_DATA" ref="a180c9d5f648d9087ede1456c86b2f8f8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_NUM_DATA&nbsp;&nbsp;&nbsp;10</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00227">227</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="adbf121c49d97dc40d72f6eb2e9f6ac76"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_PROFILS" ref="adbf121c49d97dc40d72f6eb2e9f6ac76" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_PROFILS&nbsp;&nbsp;&nbsp;9</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00217">217</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af8e6d85621eb35ee998c5f6730b29029"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_STRCT" ref="af8e6d85621eb35ee998c5f6730b29029" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_STRCT&nbsp;&nbsp;&nbsp;8</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00168">168</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac8ab57b09ddfe8c391a1687263f650db"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_SUP_MAA" ref="ac8ab57b09ddfe8c391a1687263f650db" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_SUP_MAA&nbsp;&nbsp;&nbsp;13</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00159">159</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae750f7cbf26e9cb821b86779a4a1c510"></a><!-- doxytag: member="med_outils.h::MED_TAILLE_VARATR" ref="ae750f7cbf26e9cb821b86779a4a1c510" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_TAILLE_VARATR&nbsp;&nbsp;&nbsp;8</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00187">187</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a53833736498a1f83f13c8e4e8a2d9c18"></a><!-- doxytag: member="med_outils.h::MED_VARATR" ref="a53833736498a1f83f13c8e4e8a2d9c18" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_VARATR&nbsp;&nbsp;&nbsp;&quot;/VARATR/&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00185">185</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1037709bda60f8530d53e07dcf74f57f"></a><!-- doxytag: member="med_outils.h::MED_VARATR_NOM" ref="a1037709bda60f8530d53e07dcf74f57f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_VARATR_NOM&nbsp;&nbsp;&nbsp;&quot;VARATR&quot;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00198_source.html#l00186">186</a> du fichier <a class="el" href="a00198_source.html">med_outils.h</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:37 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

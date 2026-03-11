@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -28,83 +28,79 @@ program test30
   include 'med.hf'
 !
 !
-  integer      ret,cret,fid
-  character*32 maa,maadst,corr, jnt
+  integer      ret,cret,fid,edim
+  character*64 maa,maadst,corr,jnt
   integer      mdim,njnt,ncor,domdst,nc,nent
-  character*32  equ,ent, nodenn, nodent
+  character*64  equ,ent, nodenn, nodent
   character*200 des, dcornn, dcornt
   integer       i,j,k
   character*255 argc
-   character*200 desc
-   integer type
-   
-   integer entlcl,geolcl, entdst, geodst
-
-   data nodent /"CorresTria3"/
-   data nodenn /"CorresNodes"/
- 
-   print '(A)',"Indiquez le fichier med a decrire : "
-   !!read(*,*) argc
-   argc = "test29.med"
-
-   !  ** Ouverture du fichier en lecture seule **
-   call efouvr(fid,argc,MED_LECTURE, cret)
-   print '(I1)',cret
-   
+  character*200 desc
+  integer type
+  integer nstep,stype,atype
+  character*16 nomcoo(2)
+  character*16 unicoo(2)
+  character*16 dtunit
+  integer entlcl,geolcl, entdst, geodst
+  
+  data nodent /"CorresTria3"/
+  data nodenn /"CorresNodes"/
+  
+  argc = "test29.med"
+  
+  !  ** Ouverture du fichier en lecture seule **
+  call mfiope(fid,argc,MED_ACC_RDONLY, cret)
+  print '(I1)',cret
+  
      
-   !  ** Lecture des infos sur le premier maillage **
-   if (cret.eq.0) then
-      call efmaai(fid,1,maa,mdim,type,desc,cret)
-      print '(A,A,A,I3)',"Maillage de nom : ",maa," et de dimension : ", mdim
+  !  ** Lecture des infos sur le premier maillage **
+  if (cret.eq.0) then
+      call mmhmii(fid,1,maa,edim,mdim,type,desc,dtunit,stype,nstep,atype,nomcoo,unicoo,cret)
+      print '(A,A,A,I3)',"Maillage de nom : ",maa
    endif
    print '(I1)',cret
-
+   
 
    !  ** Lecture du nombre de joints **
    if (cret.eq.0) then
-      call efnjnt(fid,maa,njnt,cret)
+      call  msdnjn(fid,maa,njnt,cret)
       if (cret.eq.0) then
          print '(A,I3)',"Nombre de joints : ",njnt
       endif
    endif
- 
+   
    !** Lecture de tous les joints **
    if (cret.eq.0) then
       do i=1,njnt
          print '(A,I3)',"Joint numero : ",i
          !** Lecture des infos sur le joint **
          if (cret.eq.0) then
-            call efjnti(fid,maa,i,jnt,des,domdst,maadst,cret)
+            call msdjni(fid,maa,i,jnt,des,domdst,maadst,nstep,ncor,cret)
          endif
          print '(I1)',cret
          if (cret.eq.0) then
-            print '(A,A)',"Nom du joint               : ",jnt          
-            print '(A,A)' ,"Description du joint       : ",des 
-            print '(A,I3)',"Domaine en regard          : ",domdst
-            print '(A,A)' ,"Maillage en regard         : ",maadst
+            print '(A,A)',"Nom du joint                              : ",jnt          
+            print '(A,A)' ,"Description du joint                     : ",des 
+            print '(A,I3)',"Domaine en regard                        : ",domdst
+            print '(A,A)' ,"Maillage en regard                       : ",maadst
+            print '(A,I3)',"Nombre de sequence                       : ",nstep
+            print '(A,I3)',"Nombre de correspondance (NO_DT,NO_IT)   : ",ncor
          endif
          
-         nc=1
-
-         do while (cret>=0)
-
-            call efjtco(fid,maa,jnt,nc,entlcl,geolcl,entdst,geodst,cret)
+         do nc=1,ncor
+            call msdszi(fid,maa,jnt,MED_NO_DT,MED_NO_IT,nc,entlcl,geolcl,entdst,geodst,ncor,cret)
             print '(I3)',cret
-           
-            nc=nc+1
             if (cret>=0) then
                call affCorr(fid,maa,jnt,entlcl,geolcl,entdst,geodst)
             endif
-
-         end do
-
+         enddo
 
          
       end do
    end if
 
 !  ** Fermeture du fichier   **
-   call efferm (fid,cret)
+   call mficlo (fid,cret)
    print '(I2)',cret
    
    call flush(6)
@@ -128,7 +124,7 @@ program test30
    integer, allocatable, dimension(:) :: cortab
 
    
-   call efjnco(fid,maa,jnt,entlcl,geolcl,entdst,geodst,ncor,cret)
+   call msdcsz(fid,maa,jnt,MED_NO_DT,MED_NO_IT,entlcl,geolcl,entdst,geodst,ncor,cret)
    print '(I3,i5)',cret,ncor
            
 
@@ -141,7 +137,7 @@ program test30
       call flush(6)
       
       allocate(cortab(ncor*2),STAT=ret)
-      call efjntl(fid,maa,jnt,cortab,ncor,entlcl,geolcl,entdst,geodst,cret)
+      call msdcrr(fid,maa,jnt,MED_NO_DT,MED_NO_IT,entlcl,geolcl,entdst,geodst,cortab,cret)
       do j=0,(ncor-1)
          print '(A,I3,A,I4,A,I4)',"Correspondance ",j+1," : ",cortab(2*j+1)," et ",cortab(2*j+2)
       end do

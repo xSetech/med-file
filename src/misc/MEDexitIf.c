@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -14,6 +14,7 @@
  *  You should have received a copy of the GNU Lesser General Public License
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -32,7 +33,7 @@
  *     - arg        (IN) : parametre en complement au message.
  *
  ******************************************************************************/
-void exit_if(char * fichier,int ligne, int condition,char * message, char * arg) 
+void exit_if(const char * const fichier,int ligne, int condition,const char * const message, const char * const arg) 
 {
   if (condition == 0)
     return;
@@ -46,5 +47,5 @@ void exit_if(char * fichier,int ligne, int condition,char * message, char * arg)
   else
     fprintf(stderr,"%s : %d : >>>> ERREUR d'allocation memoire \n",
 	    fichier,ligne);
-  exit(EXIT_FAILURE);
+  exit(condition);
 } 

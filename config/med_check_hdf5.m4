@@ -1,6 +1,22 @@
+dnl  This file is part of MED.
+dnl
+dnl  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+dnl  MED is free software: you can redistribute it and/or modify
+dnl  it under the terms of the GNU Lesser General Public License as published by
+dnl  the Free Software Foundation, either version 3 of the License, or
+dnl  (at your option) any later version.
+dnl
+dnl  MED is distributed in the hope that it will be useful,
+dnl  but WITHOUT ANY WARRANTY; without even the implied warranty of
+dnl  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+dnl  GNU Lesser General Public License for more details.
+dnl
+dnl  You should have received a copy of the GNU Lesser General Public License
+dnl  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+dnl
+
 AC_DEFUN([MED_CHECK_HDF5],dnl
 [
-
 ## Guess where as hdf5 is located by the HDF5HOME environement varaible
 ## or by the --with-hdf5 option
 
@@ -38,13 +54,8 @@ then
        CPPFLAGS="-I$hdf5home/include $CPPFLAGS "
       fi
 
-      AC_CHECK_LIB([hdf5],[H5open],[],[AC_MSG_ERROR([either use HDF5HOME env. var. or --with-hdf5=<path>])],[])
 
-      AC_PATH_PROG([H5DUMP],[h5dump],[no],[$hdf5home/bin$PATH_SEPARATOR$PATH$PATH_SEPARATOR])
-      if test "X$H5DUMP" = "Xno"; then
-         AC_MSG_ERROR([Can't find h5dump, please verify your env. var. PATH])
-      fi
-#      H5DUMP="h5dump"
+      MED_ENABLE_PMED
 
       AX_ABSOLUTE_HEADER([H5public.h])
       HDF5_ABS_PATH="$gl_cv_absolute_H5public_h"
@@ -52,6 +63,19 @@ then
       if test -n "$HDF5_ABS_PATH" ; then 
          HDF5_USED_VER=` grep H5_VERS_INFO $HDF5_ABS_PATH | sed  's/\([[^"]]*\)\(".*"\)\([[^"]]*\)/\2/g' `
       fi
+
+      AC_CHECK_HDF5_VERSION
+
+#      AC_CHECK_LIB([m],[sin],[],[AC_MSG_ERROR([Can't find C math library.])],[])
+#      AC_CHECK_LIB([z],[compress],[],[AC_MSG_ERROR([Can't find z library.])],[])
+      AC_CHECK_LIB([hdf5],[H5open],[],[AC_MSG_ERROR([either use HDF5HOME env. var. or --with-hdf5=<path>])],[-lm -lz])
+
+      AC_PATH_PROG([H5DUMP],[h5dump],[no],[$hdf5home/bin$PATH_SEPARATOR$PATH$PATH_SEPARATOR])
+      if test "X$H5DUMP" = "Xno"; then
+         AC_MSG_ERROR([Can't find h5dump, please verify your env. var. PATH])
+      fi
+#      H5DUMP="h5dump"
+
 
 
 #      AC_DEFINE(H5_USE_16_API,[],[Using HDF5-1.6 API compatibility with HDF5 1.8 libraries])
@@ -77,7 +101,7 @@ dnl        fi
 
       AC_SUBST(HDF5_CPPFLAGS)
       AC_SUBST(HDF5_LDFLAGS)
-#La ligne suivante est inutile car effectuée par AC_CHECK_PROG 
+#La ligne suivante est inutile car effectuï¿½e par AC_CHECK_PROG 
 #      AC_SUBST(H5DUMP)
       AC_SUBST([HDF5_USED_VER])
       HDF5_LIBS="-lhdf5"

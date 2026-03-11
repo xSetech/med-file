@@ -39,10 +39,17 @@ subdir = tests/f/dumps.ref
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
 	$(top_srcdir)/config/ax_absolute_header.m4 \
+	$(top_srcdir)/config/ax_mpi.m4 $(top_srcdir)/config/libtool.m4 \
+	$(top_srcdir)/config/ltoptions.m4 \
+	$(top_srcdir)/config/ltsugar.m4 \
+	$(top_srcdir)/config/ltversion.m4 \
+	$(top_srcdir)/config/lt~obsolete.m4 \
 	$(top_srcdir)/config/med_check_f90.m4 \
 	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_hdf5_version.m4 \
 	$(top_srcdir)/config/med_check_mesgerr.m4 \
 	$(top_srcdir)/config/med_check_typeof_medint.m4 \
+	$(top_srcdir)/config/med_enable_pmed.m4 \
 	$(top_srcdir)/config/med_summary.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
@@ -120,11 +127,16 @@ LN_S = @LN_S@
 LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
+MANIFEST_TOOL = @MANIFEST_TOOL@
 MED_NUM_MAJEUR = @MED_NUM_MAJEUR@
 MED_NUM_MINEUR = @MED_NUM_MINEUR@
 MED_NUM_RELEASE = @MED_NUM_RELEASE@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
+MPICC = @MPICC@
+MPICXX = @MPICXX@
+MPIF77 = @MPIF77@
+MPILIBS = @MPILIBS@
 NM = @NM@
 NMEDIT = @NMEDIT@
 OBJDUMP = @OBJDUMP@
@@ -136,6 +148,7 @@ PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
 PACKAGE_NAME = @PACKAGE_NAME@
 PACKAGE_STRING = @PACKAGE_STRING@
 PACKAGE_TARNAME = @PACKAGE_TARNAME@
+PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
 RANLIB = @RANLIB@
@@ -152,6 +165,7 @@ abs_srcdir = @abs_srcdir@
 abs_top_builddir = @abs_top_builddir@
 abs_top_srcdir = @abs_top_srcdir@
 ac_aux_dir = @ac_aux_dir@
+ac_ct_AR = @ac_ct_AR@
 ac_ct_CC = @ac_ct_CC@
 ac_ct_CXX = @ac_ct_CXX@
 ac_ct_DUMPBIN = @ac_ct_DUMPBIN@
@@ -189,7 +203,6 @@ libdir = @libdir@
 libexecdir = @libexecdir@
 localedir = @localedir@
 localstatedir = @localstatedir@
-lt_ECHO = @lt_ECHO@
 mandir = @mandir@
 mkdir_p = @mkdir_p@
 oldincludedir = @oldincludedir@
@@ -206,9 +219,10 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 MAINTAINERCLEANFILES = Makefile.in 
-AM_CPPFLAGS = -I$(top_srcdir)/include @HDF5_CPPFLAGS@
-AM_FFLAGS = -I$(top_srcdir)/include
-AM_FCFLAGS = -I$(top_srcdir)/include
+AM_CPPFLAGS = -I$(top_srcdir)/include -I$(top_builddir)/include \
+	@HDF5_CPPFLAGS@ $(am__empty)
+AM_FFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
+AM_FCFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
 AM_LDFLAGS = @HDF5_LDFLAGS@
 SUFFIXES = .med .dump .out
 CLEANFILES = \
@@ -217,22 +231,18 @@ CLEANFILES = \
 ./test14.dump\
 ./test16.dump\
 ./test18.dump\
-./test19.dump\
 ./test1.dump\
 ./test20.dump\
+./test2.dump\
+./test4.dump\
+./test6.dump\
+./test8.dump\
 ./test21.dump\
 ./test23.dump\
 ./test25.dump\
 ./test27.dump\
 ./test29.dump\
-./test31.dump\
-./test2.dump\
-./test4.dump\
-./test6.dump\
-./test8.dump\
-./test30.dump\
-./test32.dump\
-./test33.dump
+./test31.dump
 
 EXTRA_DIST = \
 ./test10.med\
@@ -240,22 +250,18 @@ EXTRA_DIST = \
 ./test14.med\
 ./test16.med\
 ./test18.med\
-./test19.med\
 ./test1.med\
 ./test20.med\
+./test2.med\
+./test4.med\
+./test6.med\
+./test8.med\
 ./test21.med\
 ./test23.med\
 ./test25.med\
 ./test27.med\
 ./test29.med\
-./test31.med\
-./test2.med\
-./test4.med\
-./test6.med\
-./test8.med\
-./test30.out\
-./test32.out\
-./test33.out
+./test31.med
 
 all: all-am
 
@@ -462,22 +468,18 @@ check-local:\
 ./test14.dump\
 ./test16.dump\
 ./test18.dump\
-./test19.dump\
 ./test1.dump\
 ./test20.dump\
 ./test21.dump\
+./test2.dump\
+./test4.dump\
+./test6.dump\
+./test8.dump\
 ./test23.dump\
 ./test25.dump\
 ./test27.dump\
 ./test29.dump\
-./test31.dump\
-./test2.dump\
-./test4.dump\
-./test6.dump\
-./test8.dump \
-./test30.dump \
-./test32.dump \
-./test33.dump
+./test31.dump
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

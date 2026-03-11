@@ -18,14 +18,18 @@
 #ifndef MED_HDFI21_H
 #define MED_HDFI21_H
 
-#ifdef __cplusplus
- extern "C" {
-#endif
+/* #ifdef __cplusplus */
+/*  extern "C" { */
+/* #endif */
 
 # include <med.h>
 
+/* #ifdef __cplusplus */
+/*  } */
+/* #endif */
+
 #ifdef __cplusplus
- }
+ extern "C" {
 #endif
 
 extern 
@@ -37,4 +41,7 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
 			     med_mode_switch interlace, med_size nbdim, med_size fixdim, 
 			     med_size psize, med_ssize * pfltab, med_int ngauss,
 			     unsigned char *val,hid_t hdf_file);
+#ifdef __cplusplus
+ }
+#endif
 #endif

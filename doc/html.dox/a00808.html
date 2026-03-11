@@ -1,0 +1,243 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Guide de référence du module MEDlibrary</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>Guide de référence du module MEDlibrary</h1><table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00808.html#ga4ae0b014dbc25d9a2178da1404f3c8f7">MEDlibraryClose</a> (void)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine force l'écriture des données sur disque, nettoie la mémoire et ferme tous les fichiers MED ouverts (de même que tous les fichiers HDF).  <a href="#ga4ae0b014dbc25d9a2178da1404f3c8f7"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00808.html#ga78dce6c654d97bc93c8f34c1aa5d357a">MEDlibraryHdfNumVersion</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const major, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const minor, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const release)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Renvoie les 3 numéros de version de la librairie HDF5 utilisée par MED.  <a href="#ga78dce6c654d97bc93c8f34c1aa5d357a"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00808.html#ga0ccb781af8d4308bc164012047efed43">MEDlibraryHdfStrVersion</a> (char *const hdfversion)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Renvoie le numéro de version de la librairie HDF utilisée par la bibliothèque MED dans une chaîne de caractères.  <a href="#ga0ccb781af8d4308bc164012047efed43"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00808.html#gaf2b28f5d2a2d5e0dbc2b03df9adbe4f1">MEDlibraryNumVersion</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const major, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const minor, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const release)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Renvoie les 3 numéros de version de la librairie MED.  <a href="#gaf2b28f5d2a2d5e0dbc2b03df9adbe4f1"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00808.html#gaca57a917869066297e11cd3fee0b8061">MEDlibraryStrVersion</a> (char *const medversion)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Renvoie le numéro de version de la librairie MED dans une chaîne de caractères.  <a href="#gaca57a917869066297e11cd3fee0b8061"></a><br/></td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="ga4ae0b014dbc25d9a2178da1404f3c8f7"></a><!-- doxytag: member="MEDlibraryClose.c::MEDlibraryClose" ref="ga4ae0b014dbc25d9a2178da1404f3c8f7" args="(void)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDlibraryClose </td>
+          <td>(</td>
+          <td class="paramtype">void&nbsp;</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine force l'écriture des données sur disque, nettoie la mémoire et ferme tous les fichiers MED ouverts (de même que tous les fichiers HDF). </p>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine force l'écriture des données sur disque, nettoie la mémoire et ferme tous les fichiers MED ouverts (de même que tous les fichiers HDF). Attention donc à l'emploi de cette routine qui doit utilisée en cas de force majeure dans un contexte d'E/S parallèles. </p>
+
+<p>Définition à la ligne <a class="el" href="a00361_source.html#l00031">31</a> du fichier <a class="el" href="a00361_source.html">MEDlibraryClose.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga78dce6c654d97bc93c8f34c1aa5d357a"></a><!-- doxytag: member="MEDlibraryHdfNumVersion.c::MEDlibraryHdfNumVersion" ref="ga78dce6c654d97bc93c8f34c1aa5d357a" args="(med_int *const major, med_int *const minor, med_int *const release)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDlibraryHdfNumVersion </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>major</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>minor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>release</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Renvoie les 3 numéros de version de la librairie HDF5 utilisée par MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>major</em>&nbsp;</td><td>Numéro de version majeur. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>minor</em>&nbsp;</td><td>Numéro de version mineur. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>release</em>&nbsp;</td><td>Numéro de release. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine retourne le numéro de version de la bibliothèque HDF5 utilisée par MED. Le numéro de version est renvoyé sous la forme de trois entiers (majeur, mineur, release). </p>
+
+<p>Définition à la ligne <a class="el" href="a00363_source.html#l00033">33</a> du fichier <a class="el" href="a00363_source.html">MEDlibraryHdfNumVersion.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga0ccb781af8d4308bc164012047efed43"></a><!-- doxytag: member="MEDlibraryHdfStrVersion.c::MEDlibraryHdfStrVersion" ref="ga0ccb781af8d4308bc164012047efed43" args="(char *const hdfversion)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDlibraryHdfStrVersion </td>
+          <td>(</td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>hdfversion</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Renvoie le numéro de version de la librairie HDF utilisée par la bibliothèque MED dans une chaîne de caractères. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>hdfversion</em>&nbsp;</td><td>Version de la bibliothèque HDF5 codée dans une chaîne de caractères </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine retourne le numéro de version de la bibliothèque HDF utilisée avec la bibliothèque MED. Le numéro de version est renvoyé sous la forme d'une chaîne de caractères. </p>
+
+<p>Définition à la ligne <a class="el" href="a00364_source.html#l00032">32</a> du fichier <a class="el" href="a00364_source.html">MEDlibraryHdfStrVersion.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaf2b28f5d2a2d5e0dbc2b03df9adbe4f1"></a><!-- doxytag: member="MEDlibraryNumVersion.c::MEDlibraryNumVersion" ref="gaf2b28f5d2a2d5e0dbc2b03df9adbe4f1" args="(med_int *const major, med_int *const minor, med_int *const release)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDlibraryNumVersion </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>major</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>minor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>release</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Renvoie les 3 numéros de version de la librairie MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>major</em>&nbsp;</td><td>Numéro de version majeur. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>minor</em>&nbsp;</td><td>Numéro de version mineur. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>release</em>&nbsp;</td><td>Numéro de release. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine retourne le numéro de version de la bibliothèque MED. Le numéro de version est renvoyé sous la forme de trois entiers (majeur, mineur, release). </p>
+
+<p>Définition à la ligne <a class="el" href="a00365_source.html#l00033">33</a> du fichier <a class="el" href="a00365_source.html">MEDlibraryNumVersion.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaca57a917869066297e11cd3fee0b8061"></a><!-- doxytag: member="MEDlibraryStrVersion.c::MEDlibraryStrVersion" ref="gaca57a917869066297e11cd3fee0b8061" args="(char *const medversion)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDlibraryStrVersion </td>
+          <td>(</td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>medversion</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Renvoie le numéro de version de la librairie MED dans une chaîne de caractères. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>medversion</em>&nbsp;</td><td>Numéro de version défini dans une chaîne de caractères. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine retourne le numéro de version de la bibliothèque MED. Le numéro de version est renvoyé sous la forme d'une chaîne de caractères. </p>
+
+<p>Définition à la ligne <a class="el" href="a00366_source.html#l00033">33</a> du fichier <a class="el" href="a00366_source.html">MEDlibraryStrVersion.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:08 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

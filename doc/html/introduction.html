@@ -1,234 +1,66 @@
-<HTML>
-<HEAD>
-
-   <TITLE>MED-fichier V2.3</TITLE>
-
-</HEAD>
-<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
-<!--debut bandeau-->&nbsp;
-
-<HR NOSHADE>
-
-<CENTER>
-<TABLE width=80%>
-<TR>
-<TD>
-<H2> <FONT COLOR="#FF0000">
-<CENTER>
-Documentation de la bibliothèque MED-fichier V2.3 : Qu'est-ce que MED-fichier ?
-</CENTER> 
-</FONT>
-</H2>
-</TD>
-</TR>
-</TABLE>
-</CENTER>
-
-<HR NOSHADE>
-
-<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
-<TR>
-<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la rubrique</font></TH>
-</TR>
-<TR>
-<TD>
-<UL>
-<LI> <A HREF="#1">La problématique des échanges de données</A>
-<LI> <A HREF="#2">Le modèle d'échange de données MED</A>
-<LI> <A HREF="#3">La bibliothèque MED-fichier et son intégration dans un code de calcul</A>
-<LI> <A HREF="#4">Cas d'utilisation</A>
-<LI> <A HREF="#5">Ce qu'il faut retenir</A>
-<LI> <A HREF="#6">Ce que MED-fichier apporte</A>
-<LI> <A HREF="#7">Historique des développements</A>
-</UL> 
-</TD>
-</TR>
-</TABLE>
-<HR NOSHADE>
-
-
-
-<H2>
-<A NAME="1">La probl&eacute;matique des &eacute;changes de donn&eacute;es</A>.
-</H2>
-
-<P>
-Les &eacute;changes de donn&eacute;es sont devenus une n&eacute;cessit&eacute; dans le cadre des &eacute;tudes 
-de simulation multi-physiques faisant collaborer diff&eacute;rents logiciels
-de calcul scientifique. Pour r&eacute;aliser ces &eacute;changes, il est n&eacute;cessaire 
-de d&eacute;velopper entre les codes des passerelles logicielles. Pour cela 
-deux approches sont possibles :
-<OL>
-<LI> L'approche au cas par cas o&ugrave; pour chaque couple de code devant 
-communiquer, on r&eacute;alise une passerelle sp&eacute;cifique et non r&eacute;utilisable.
-<LI> L'approche standardis&eacute;e qui consiste &agrave; r&eacute;aliser des passerelles
-logicielles &agrave; base de modules externes r&eacute;utilisables par diff&eacute;rents 
-couples de codes.
-</OL>
+<A NAME="____Introduction____">
+</A>
+<H3><A NAME="1."></A><A NAME="2.1"></A>Pourquoi MED ?</H3>
+<P STYLE="margin-bottom: 0cm">Les &eacute;changes de donn&eacute;es
+sont devenus une n&eacute;cessit&eacute; dans le cadre des &eacute;tudes
+de simulation multi-physiques faisant collaborer diff&eacute;rents
+logiciels de calcul scientifique. Pour r&eacute;aliser ces &eacute;changes,
+il est n&eacute;cessaire de d&eacute;velopper entre les codes des
+passerelles logicielles. Pour cela deux approches sont possibles.
+L'approche au cas par cas o&ugrave; pour chaque couple de code devant
+communiquer, on r&eacute;alise une passerelle sp&eacute;cifique et
+non r&eacute;utilisable. L'approche standardis&eacute;e qui consiste
+&agrave; r&eacute;aliser des passerelles logicielles &agrave; base de
+modules externes r&eacute;utilisables par diff&eacute;rents couples
+de codes. 
 </P>
-
-<P>
-La démarche MED (Modélisation et Echanges de Données) s'inscrit dans cette seconde optique. 
-Cette démarche consiste à :
-<OL>
-<LI> <b>ETAPE 1 :</b> Pr&eacute;ciser la nature des donn&eacute;es &eacute;chang&eacute;es. Cette &eacute;tude est guid&eacute;e par
-l'expression des besoins utilisateurs et doit aboutir &agrave; la d&eacute;finition d'un
-mod&egrave;le d'échange de donn&eacute;es balayant l'ensemble du spectre des donn&eacute;es &eacute;changeables.
-Ce travail doit s'accompagner d'une &eacute;valuation :
-<UL>
-<LI> Des volumes de donn&eacute;es &eacute;chang&eacute;es.
-<LI> Des fr&eacute;quences et des conditions d'&eacute;changes.
-</UL>
-<LI> <b>ETAPE 2 :</b> A l'issue de la premi&egrave;re &eacute;tape, il s'agit de d&eacute;finir un outil logiciel
-qui permette :
-<UL>
-<LI> De cr&eacute;er et repr&eacute;senter les donn&eacute;es du mod&egrave;le commun.
-<LI> De transf&eacute;rer ces donn&eacute;es d'un code vers un autre. Pour cela, il faut 
-d&eacute;finir les points suivants :
-<UL>
-<LI> Le support informatique des &eacute;changes.
-<LI> Le mode d'acc&egrave;s &agrave; ce support.
-<LI> Le mode de repr&eacute;sentation des donn&eacute;es du mod&egrave;le commun.
-<LI> Le mode d'acc&egrave;s aux donn&eacute;es du mod&egrave;le commun.
-<LI> Le mode d'int&eacute;gration et d'utilisation du logiciel au sein d'un code 
-de calcul.
-</UL>
-</UL>
-</OL>
+<P STYLE="margin-bottom: 0cm">La d&eacute;marche MED (Mod&eacute;lisation
+et Echange de Donn&eacute;es) s'inscrit dans cette seconde optique. 
 </P>
-
-<P>
-Pour MED, cela nous a conduit à :
-<ul>
-<li> Etape 1 : La définition du modèle de données MED.
-<li> Etape 2 : La spécification et au développement de la bibliothèque informatique MED-fichier.
-</ul> 
+<H3>Qu'est-ce que MED ?</H3>
+<P STYLE="margin-bottom: 0cm">Cette d&eacute;marche initi&eacute;e
+par EDF R&amp;D &agrave; la fin des ann&eacute;es 90, a consist&eacute;
+d'une part &agrave; pr&eacute;ciser la nature des donn&eacute;es
+&eacute;chang&eacute;es pour d&eacute;finir un mod&egrave;le
+d'&eacute;change de donn&eacute;es et d'autre part d&eacute;velopper
+une biblioth&egrave;que informatique permettant de cr&eacute;er et de
+repr&eacute;senter les donn&eacute;es du mod&egrave;le commun dans
+des fichiers.</P>
+<P STYLE="margin-bottom: 0cm">Le mod&egrave;le de donn&eacute;es MED
+offre une repr&eacute;sentation standardis&eacute;e des maillages et
+les champs de r&eacute;sultats. Ce mod&egrave;le est g&eacute;n&eacute;rique
+et r&eacute;pond aux besoins de beaucoup de codes de calculs
+scientifiques (thermo-m&eacute;canique, thermo-hydraulique,
+&eacute;lectromagn&eacute;tisme, etc). La biblioth&egrave;que MED
+d&eacute;velopp&eacute;e en C et offrant une API C et FORTRAN, permet
+de cr&eacute;er et lire les maillages et les champs tels que d&eacute;finis
+par le mod&egrave;le dans des fichiers au format HFD5
+(<A HREF="http://www.hdfgroup.org/HDF5">http://www.hdfgroup.org/HDF5</A>).
+HDF5 est un format de fichier binaire, portable sur la plupart des
+syst&egrave;mes d'exploitation (en particulier UNIX, LINUX et
+WINDOWS).</P>
+<P STYLE="margin-bottom: 0cm">HDF5 est &eacute;galement associ&eacute;
+&agrave; une biblioth&egrave;que informatique qui constitue un
+pr&eacute;-requis de la biblioth&egrave;que MED. Ces deux
+biblioth&egrave;ques sont &laquo;&nbsp;open source&nbsp;&raquo;, MED
+&eacute;tant diffus&eacute;e sous les termes de la licence L-GPL.</P>
+<P STYLE="margin-bottom: 0cm">Depuis le d&eacute;but des ann&eacute;es
+2000, MED est utilis&eacute;e pour standardiser les &eacute;changes
+de donn&eacute;es entre de nombreux codes de calcul scientifique en
+particulier &agrave; EDF et au CEA. MED est d'ailleurs depuis cette
+&eacute;poque co-propri&eacute;t&eacute; d'EDF et du CEA. MED
+constitue le mod&egrave;le d'&eacute;changes de donn&eacute;es de la
+plate-forme de simulation num&eacute;rique SALOME
+(<A HREF="http://www.salome-platform.org/">http://www.salome-platform.org</A>).
+Depuis 2001, SALOME est une plate-forme logicielle co-d&eacute;velopp&eacute;e
+par le CEA et EDF qui offre un environnement d'&eacute;tude int&eacute;gr&eacute;
+et standardis&eacute; pour les codes de calcul scientifique. 
 </P>
-
-<H2><A NAME="2">Le mod&egrave;le d'échange de donn&eacute;es MED</A></H2>
-
-<P>
-Le mod&egrave;le de donn&eacute;es MED repr&eacute;sente actuellement les maillages et les champs de r&eacute;sultats.
-Ce sont ces donn&eacute;es que MED propose d'&eacute;changer entre les codes. 
+<P><BR><BR>
 </P>
-
-<P>
-L'id&eacute;e est de pouvoir &eacute;changer lors d'&eacute;tudes multi-physiques des maillages de plusieurs
-millions de noeuds. 
+<P><BR><BR>
 </P>
-
-<p>
-Vous pouvez consulter la description complète du <a href="modele_de_donnees.html">modèle de données associé à la V2.3</A>.
-</p>
-
-<H2><A NAME="3">La bibliothèque MED-fichier et son intégration dans un code de calcul</A></H2>
-
-
-<P>
-L'id&eacute;e directrice a &eacute;t&eacute; de d&eacute;finir un module logiciel ré-utilisable
-(la bibliothèque MED-fichier) qui permette à des codes de calcul scientifique d'échanger
-des fichiers contenant les données du modèle. 
+<P><BR><BR>
 </P>
-<P>Intégrer la bibliothèque MED-fichier dans un code de calcul 
-revient à définir une architecture fonctionnelle comprenant les couches suivantes :
-<OL>
-<LI> La <b>couche basse</b> qui fournit les fonctions d'acc&egrave;s au support d'&eacute;change (fichier sur disque).
-<LI> La <b>couche interm&eacute;diaire</b> qui d&eacute;finit le mode de repr&eacute;sentation et d'acc&egrave;s aux donn&eacute;es du
-mod&egrave;le commun et utilise les services de la couche basse.
-<LI> La <b>couche haute</b> qui g&egrave;re l'import/export des donn&eacute;es du mod&egrave;le commun &agrave; partir
-ou vers les structures de donn&eacute;es propres &agrave; chaque code de calcul. La couche haute utilise
-les services de la couche interm&eacute;diaire.
-</OL>
-</P>
-
-<P>
-L'architecture technique d&eacute;coule tout naturellement de l'architecture
-fonctionnelle :
-<OL>
-<LI> La <b>couche basse</b> devient une couche logicielle adh&eacute;rente au support physique
-des &eacute;changes. Cette couche constitue un module r&eacute;utilisable et externe au code 
-de calcul. De plus elle est totalement ind&eacute;pendante du mod&egrave;le de donn&eacute;es commun : 
-elle offre uniquement un service d'acc&egrave;s &agrave; des structures de donn&eacute;es g&eacute;n&eacute;rales (tableaux,
-listes, matrices, ...). Dans le cadre de MED, &eacute;tant donn&eacute;s les volumes de donn&eacute;s cibl&eacute;s
-(maillages &agrave; plusieurs millions de noeuds), c'est le <b>format de fichier binaire HDF</B> qui a &eacute;t&eacute; choisi. 
-HDF est un format de fichier d&eacute;velopp&eacute; par le NCSA. Pour plus 
-d'informations vous pouvez consulter le 
-<A HREF="http://hdf.uiuc.edu" target="html">site WEB d&eacute;di&eacute; &agrave; HDF</A>.
-<LI> La <b>couche interm&eacute;diaire</b> est l'outil informatique d'acc&egrave;s aux donn&eacute;es du mod&egrave;le commun :
-<UL>
-<LI> Elle capitalise les connaissances m&eacute;tier du mod&egrave;le.
-<LI> Elle utilise les services de la couche basse pour repr&eacute;senter et transf&eacute;rer les
-donn&eacute;es du mod&egrave;le.
-</UL>
-Cette couche constitue &eacute;galement un module r&eacute;utilisable et externe au code de calcul.
-La <b>biblioth&egrave;que informatique MED-fichier constitue ce module. Elle 
-offre une API (Application Programming Interface) C et FORTRAN.</b>
-<LI> Enfin chaque code de calcul compatible avec le mod&egrave;le de donn&eacute;es commun peut
-int&eacute;grer en son sein une interface avec la couche interm&eacute;diaire. <b>Cette interface
-constitue la couche logicielle haute</b>. Une interface avec la biblioth&egrave;que MED 
-permet &agrave; un code de calcul de lire/&eacute;crire dans un fichier au format HDF les
-donn&eacute;es du mod&egrave;le commun.
-</OL> 
-</P>
-
-<H2><A NAME="4">Cas d'utilisation</A></H2>
-
-<P>
-<UL>
-<LI> Echanges de maillages et de r&eacute;sultats entre deux codes disposant
-d'une interface MED.
-<LI> Archivage de donn&eacute;es (maillages et champs de résultats).
-</UL>
-</P>
-
-
-
-<H2><A NAME="5">Ce qu'il faut retenir</A></H2>
-
-<UL>
-<LI> Le mod&egrave;le de donn&eacute;es d&eacute;finit les donn&eacute;es communes &eacute;chang&eacute;es entre les codes. Il permet de lever toute
-ambiguit&eacute; sur la nature et la s&eacute;mantique de ces donn&eacute;es.   
-<LI> L'API de MED-fichier permet d'acc&eacute;der aux donn&eacute;es d&eacute;finies dans ce mod&egrave;le commun.
-<LI> HDF est un format de fichier binaire, neutre, portable et compact qui est largement diffus&eacute; dans le monde de la communaut&eacute; scientifique.
-<LI> Chaque code disposant d'une interface avec MED-fichier 
-peut cr&eacute;er/lire des maillages et ou des r&eacute;sultats de calcul dans des fichiers MED au format HDF.
-L'int&eacute;r&ecirc;t d'une telle interface est sa r&eacute;utilisabilit&eacute; : si vous voulez communiquer
-avec un autre code disposant &eacute;galement de sa propre interface MED, vous n'avez rien &agrave; d&eacute;velopper.
-</UL>
-</P>
-
-<H2><A NAME="6">Ce que MED-fichier apporte</A></H2>
-
-<P>
-<UL>
-<LI> Un mod&egrave;le de donn&eacute;es externe standard.
-<LI> Une r&eacute;duction des co&ucirc;ts de d&eacute;veloppements.
-<LI> Des pratiques logicielles unifi&eacute;es :
-<UL>
-<LI> Pas d'ambiguit&eacute; sur les donn&eacute;es &eacute;chang&eacute;es.
-<LI> Des protocoles d'&eacute;changes de donn&eacute;es stricts.
-<LI> Des mod&egrave;les de programmation document&eacute;s.
-</UL>
-</UL>
-</P>
-
-<H2><A NAME="7">Historique des développements</H2>
-
-<P>
-<UL>
-<LI> <B>1997 : </B> Définition de la première version du mod&egrave;le de donn&eacute;es.
-<LI> <B>1997-1999 : </B> MED-fichier V1.0 (format HDF V4).
-<LI> <B>1999-2001 :</B> MED-fichier V2.0 (passage sous format HDF V5).
-<LI> <B>2001-2003 :</B> MED-fichier V2.1. (évolution du modèle de données).
-<LI> <B>2003-2005 : </B> MED-fichier V2.2. (nouvelle évolution du modèle de données).
-<LI> <B>2006 : </B> MED-fichier V2.3 (dernière évolution du modèle de données (E/S //).
-</UL>
-</P>
-
-
-
-<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
-
-
 </BODY>
 </HTML>

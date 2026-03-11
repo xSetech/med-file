@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -27,27 +27,28 @@
 #include <med_utils.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 int main (int argc, char **argv)
 
 {
-  med_idt fid;
-  med_int majeur, mineur, release;
+  med_idt   fid=0;
+  med_int   majeur=0, mineur=0, release=0;
+  med_bool  hdfok=MED_FALSE,medok=MED_FALSE;
 
   /* Creation du fichier test18.med */
-  if ((fid = MEDouvrir("test18.med",MODE_ACCES)) < 0) {
+  if ((fid = MEDfileOpen("test18.med",MODE_ACCES)) < 0) {
     MESSAGE("Erreur a la creation du fichier test18.med");
     return -1;
   }
   fprintf(stdout,"- Creation du fichier test18.med \n");
-  
-  if (MEDfermer(fid) < 0) {
+
+  if (MEDfileClose(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier");
     return -1;
   }
@@ -56,26 +57,30 @@ int main (int argc, char **argv)
   /*
    * Quelle version de la bibliotheque MED est utilisee ?
    */
-  MEDversionDonner(&majeur, &mineur, &release);
+  MEDlibraryNumVersion(&majeur, &mineur, &release);
   fprintf(stdout,"- Version de MED utilisee pour lire le fichier : "IFORMAT"."IFORMAT"."IFORMAT" \n",majeur,mineur,release); 
   /*
-   * Le fichier à lire est-il au bon format de fichier HDF ?
+   * Le fichier Ã  lire est-il au bon format de fichier HDF ?
    */
-  if (! MEDformatConforme("test18.med"))
+  if (MEDfileCompatibility("test18.med",&hdfok,&medok)<0 ) {
+    MESSAGE("Erreur Ã  la vÃ©rification de la compatibilitÃ© du fichier avec les bibliothÃ¨ques med et hdf.");
+    return -1;
+  }
+  if ( hdfok )
     fprintf(stdout,"- Format HDF du fichier MED conforme au format HDF utilise par la bibliotheque \n");
   else
     fprintf(stdout,"- Format HDF du fichier MED non conforme au format HDF utilise par la bibliotheque \n");
-  
+
   /*
-   * Le fichier a lire a-t-il été créé avec une version de la bibliothèque MED conforme avec celle utilise ?
-   * (Numéros majeur et mineur identiques).
+   * Le fichier a lire a-t-il Ã©tÃ© crÃ©Ã© avec une version de la bibliothÃ¨que MED conforme avec celle utilise ?
+   * (NumÃ©ros majeur et mineur identiques).
    */
-  if (! MEDversionConforme("test18.med"))
+  if ( medok)
     fprintf(stdout,"- Version MED du fichier conforme a la bibliotheque MED utilisee \n");
   else
     fprintf(stdout,"- Version MED du fichier non conforme a la bibliotheque MED utilisee \n");
 
-  if ((fid = MEDouvrir("test18.med",MED_LECTURE)) < 0) {
+  if ((fid = MEDfileOpen("test18.med",MED_ACC_RDONLY)) < 0) {
     MESSAGE("Erreur a l'ouverture du fichier test18.med");
     return -1;
   }
@@ -84,17 +89,17 @@ int main (int argc, char **argv)
   /*
    * Une fois le fichier ouvert on peut avoir acces au numero de version complet
    */
-  if (MEDversionLire(fid, &majeur, &mineur, &release) < 0) {
-    MESSAGE("Erreur a la lecture du numero de version de la bibliothèque ");
+  if (MEDfileNumVersionRd(fid, &majeur, &mineur, &release) < 0) {
+    MESSAGE("Erreur a la lecture du numero de version de la bibliothÃ¨que ");
     return -1;
   }
   fprintf(stdout,"- Ce fichier a ete cree avec MED "IFORMAT"."IFORMAT"."IFORMAT" \n",majeur,mineur,release); 
 
-  if (MEDfermer(fid) < 0) {
+  if (MEDfileClose(fid) < 0) {
     MESSAGE("Erreur a la fermeture du fichier");
     return -1;
   }
   fprintf(stdout,"- Fermeture du fichier \n");
-  
+
   return 0;
 }

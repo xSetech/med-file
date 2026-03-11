@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -14,6 +14,7 @@
  *  You should have received a copy of the GNU Lesser General Public License
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 
 
 #include <med.h>
@@ -30,33 +31,33 @@
  * - Resultat : l'ID du fils en cas de succes, -1 sinon
  */ 
 med_idt
-_MEDdatagroupCreer(med_idt pid, char *nom)
+_MEDdatagroupCreer(med_idt pid, const char * const nom)
 {
   med_idt id;
   med_err ret=0;
-  med_mode_acces MED_MODE_ACCES;
+  med_access_mode MED_ACCESS_MODE;
 
-  if ( (MED_MODE_ACCES = _MEDmodeAcces(pid) ) == MED_UNDEF_MODE_ACCES ) {
-    MESSAGE("Impossible de déterminer le mode d'acces au fichier.");
+  if ( (MED_ACCESS_MODE = _MEDmodeAcces(pid) ) == MED_ACC_UNDEF ) {
+    MESSAGE("Impossible de dÃ©terminer le mode d'acces au fichier.");
     return -1;
   }
 
-  if ( MED_MODE_ACCES == MED_LECTURE) {
-    MESSAGE("Impossible de créer un datagroup en mode MED_LECTURE.");
+  if ( MED_ACCESS_MODE == MED_ACC_RDONLY) {
+    MESSAGE("Impossible de crÃ©er un datagroup en mode MED_ACC_RDONLY.");
     return -1;
   };
 
 
   id = _MEDdatagroupOuvrir(pid,nom);
   if (id > 0)
-    if (MED_MODE_ACCES == MED_LECTURE_AJOUT) {
-      MESSAGE("Création d'un datagroup existant impossible en mode MED_LECTURE_AJOUT.");
+    if (MED_ACCESS_MODE == MED_ACC_RDEXT) {
+      MESSAGE("CrÃ©ation d'un datagroup existant impossible en mode MED_ACC_RDEXT.");
       return -1;
     };
-  /* sinon on le crée */
+  /* sinon on le crÃ©e */
   if (id <= 0)
     if ((id = H5Gcreate(pid,nom,0)) < 0) {
-      MESSAGE("Impossible de créer le datagroup : ");
+      MESSAGE("Impossible de crÃ©er le datagroup : ");
       SSCRUTE(nom);
       return -1;
     }

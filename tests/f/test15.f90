@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -32,9 +32,9 @@ program test15
 !
   integer  ret,cret, fid;
   !  ** la dimension du maillage                        **
-  integer mdim
+  integer mdim,sdim
   !  ** nom du maillage de longueur maxi MED_TAILLE_NOM **
-  character*32 maa
+  character*64 maa
   character*200 desc
   !  ** le nombre de noeuds                             **
   integer :: nnoe = 0
@@ -44,37 +44,35 @@ program test15
   !     profil : (dimension)                            **
   character*16 nomcoo(2)
   character*16 unicoo(2)
+  character*16 dtunit
   !  ** tables des noms, numeros, numeros de familles des noeuds
   !     autant d'elements que de noeuds - les noms ont pout longueur
-  !     MED_TAILLE_PNOM **
+  !     MED_SNAME_SIZE **
   character*16, allocatable, dimension(:) ::  nomnoe
   integer,      allocatable, dimension(:) ::  numnoe,nufano
   integer rep
-  logical inonoe,inunoe
+  integer inonoe,inunoe,inufa
   character*16 str
   integer i
   character*255 argc
-  integer type
-
-  print *,"Indiquez le fichier med a decrire : "
-  !! read(*,*) argc 
-  argc = "test14.med"
+  integer type,nstep,stype
+  integer chgt,tsf
 
   !  ** Ouverture du fichier **
-  call efouvr(fid,argc,MED_LECTURE, cret)
+  call mfiope(fid,"test14.med",MED_ACC_RDONLY, cret)
   print *,cret
    
 
   !  ** Lecture des infos concernant le premier maillage **
   if (cret.eq.0) then
-     call efmaai(fid,1,maa,mdim,type,desc,cret)
+     call mmhmii(fid,1,maa,sdim,mdim,type,desc,dtunit,stype,nstep,rep,nomcoo,unicoo,cret)
      print *,"Maillage de nom : ",maa," et de dimension : ",mdim
   endif
   print *,cret
   
   ! ** Lecture du nombre de noeud **
   if (cret.eq.0) then
-     call efnema(fid,maa,MED_COOR,MED_NOEUD,0,0,nnoe,cret)
+     call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,MED_COORDINATE,MED_NO_CMODE,chgt,tsf,nnoe,cret)
      print *,"Nombre de noeuds : ",nnoe
   endif
   print *,cret
@@ -82,7 +80,7 @@ program test15
   ! ** Allocations memoires **
   ! ** table des coordonnees 
   ! ** profil : (dimension * nombre de noeuds ) **
-  allocate (coo(nnoe*mdim),STAT=ret)
+  allocate (coo(nnoe*sdim),STAT=ret)
   ! ** table des des numeros, des numeros de familles des noeuds
   !   profil : (nombre de noeuds) **
   allocate (numnoe(nnoe),nufano(nnoe),STAT=ret)
@@ -96,8 +94,7 @@ program test15
   !     - Numeros (optionnel dans un fichier MED) 
   !     - Numeros de familles	**
   if (cret.eq.0) then
-     call efnoel(fid,maa,mdim,coo,MED_FULL_INTERLACE,rep,nomcoo,unicoo, &
- &			nomnoe,inonoe,numnoe,inunoe,nufano,nnoe,cret)
+     call mmhnor(fid,maa,MED_NO_DT,MED_NO_IT,MED_FULL_INTERLACE,coo,inonoe,nomnoe,inunoe,numnoe,inufa,nufano,cret)    
   endif
   
   ! ** Affichage des resulats **
@@ -109,22 +106,27 @@ program test15
      
       print *,"Coordonnees des noeuds : ",coo
      
-      if (inonoe) then
+      if (inonoe .eq. MED_TRUE) then
          print *,"Noms des noeuds : |",nomnoe,"|"
       endif
 
-      if (inunoe) then
+      if (inunoe .eq. MED_TRUE) then
          print *,"Numeros des noeuds : ",numnoe
       endif
 
-      print *,"Numeros des familles des noeuds : ",nufano
+      if (inufa .eq. MED_TRUE) then
+         print *,"Numeros des familles des noeuds : ",nufano
+      else
+         print *,"Numeros des familles des noeuds : 0"
+      endif
+
    endif
 
   ! ** Liberation memoire **
    deallocate(coo,nomnoe,numnoe,nufano)
  
   ! ** Fermeture du fichier **
-   call efferm (fid,cret)
+   call mficlo(fid,cret)
    print *,cret
 
   ! **Code retour

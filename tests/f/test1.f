@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -16,9 +16,7 @@ C*  along with MED.  If not, see <http://www.gnu.org/licenses/>.
 C*
 
 C******************************************************************************
-C * - Nom du fichier : test1.f
-C *
-C * - Description : exemples d'ouverture/fermeture de fichiers MED 
+C * - Description : open/close med files
 C *
 C *****************************************************************************
       program test1
@@ -34,31 +32,31 @@ C
      1     // " du fichier test1.med")  
       
 C     Creation du fichier "test1.med"
-      call efouvr(fid,'test1.med',MED_LECTURE_ECRITURE, cret)
+      call mfiope(fid,'test1.med',MED_ACC_CREAT, cret)
       print *,cret
       if (cret .ne. 0 ) then
-         print *,'Erreur à la création du fichier'
+         print *,'Erreur Ã  la crÃ©ation du fichier'
          call efexit(-1)
       endif      
 
 C     Ecriture d'un en-tete dans le fichier
-      call effide (fid,des,cret)
+      call mficow(fid,des,cret)
       print *,cret
       if (cret .ne. 0 ) then
-         print *,'Erreur à ecriture en-tete'
+         print *,'Erreur Ã  ecriture en-tete'
          call efexit(-1)
       endif      
       
 C     Fermeture du fichier
-      call efferm (fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
-         print *,'Erreur à la fermeture du fichier'
+         print *,'Erreur Ã  la fermeture du fichier'
          call efexit(-1)
       endif      
 
 C     Re-ouverture du fichier en lecture seule      
-      call efouvr(fid,'test1.med',MED_LECTURE, cret)
+      call mfiope(fid,'test1.med',MED_ACC_RDONLY, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur ouverture du fichier en lecture'
@@ -66,10 +64,10 @@ C     Re-ouverture du fichier en lecture seule
       endif      
 
 C     Fermeture du fichier
-      call efferm (fid,cret)
+      call mficlo(fid,cret)
       print *,cret
       if (cret .ne. 0 ) then
-         print *,'Erreur à la fermeture du fichier'
+         print *,'Erreur Ã  la fermeture du fichier'
          call efexit(-1)
       endif      
 

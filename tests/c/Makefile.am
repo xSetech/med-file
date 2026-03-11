@@ -1,25 +1,29 @@
 include $(top_srcdir)/config/automake.common
 
+DEFAULT_INCLUDES = -I. -I$(srcdir)
+
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no"
 
-#TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="valgrind"
+#TESTS_ENVIRONMENT += OUTPUT="yes"
+#TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool\ --mode=execute\ valgrind"
 
 testcdir = $(bindir)/testc
 
 ##check_PROGRAMS
 ##bin_PROGRAMS
 
-AM_CFLAGS = -DDEF_LECT_ECR
-#-DUSER_INTERLACE=MED_FULL_INTERLACE
-#-DDEF_LECT_AJOUT
+AM_CFLAGS = -DDEF_LECT_ECR 
+#-DUSER_INTERLACE=MED_NO_INTERLACE
+#-DDEF_LECT_AJOUT 
 
 
 testc_PROGRAMS = test1 test2 test3 test4 test5 test6  \
-test7  test8  test9  test10 test11 test12 \
+test7  test8  test9  test10 test11 test11b test12 \
 test13  test14 test15 test16 test17 test18 \
-test19 test20 test21 test22 test23 test24 test25 test26 test27 test28 \
-test29 test30 test31 test32 test33
+test20 test23 test24 test25 test26 test27 test28 \
+test29 test30 test31 test32 test33 test21 test22
+#test19
 
 LDADD = $(top_builddir)/src/libmedC.la
 
@@ -34,6 +38,7 @@ nodist_EXTRA_test8_SOURCES = dummy.cxx
 nodist_EXTRA_test9_SOURCES = dummy.cxx
 nodist_EXTRA_test10_SOURCES = dummy.cxx
 nodist_EXTRA_test11_SOURCES = dummy.cxx
+nodist_EXTRA_test11b_SOURCES = dummy.cxx
 nodist_EXTRA_test12_SOURCES = dummy.cxx
 nodist_EXTRA_test13_SOURCES = dummy.cxx
 nodist_EXTRA_test14_SOURCES = dummy.cxx
@@ -41,7 +46,7 @@ nodist_EXTRA_test15_SOURCES = dummy.cxx
 nodist_EXTRA_test16_SOURCES = dummy.cxx
 nodist_EXTRA_test17_SOURCES = dummy.cxx
 nodist_EXTRA_test18_SOURCES = dummy.cxx
-nodist_EXTRA_test19_SOURCES = dummy.cxx
+#nodist_EXTRA_test19_SOURCES = dummy.cxx
 nodist_EXTRA_test20_SOURCES = dummy.cxx
 nodist_EXTRA_test21_SOURCES = dummy.cxx
 nodist_EXTRA_test22_SOURCES = dummy.cxx
@@ -58,23 +63,25 @@ nodist_EXTRA_test32_SOURCES = dummy.cxx
 nodist_EXTRA_test33_SOURCES = dummy.cxx
 
 TESTS_LEC = test3.sh test5.sh test7.sh test9.sh \
-	test11.sh test13.sh test15.sh test17.sh \
+	test11.sh test11b.sh test13.sh test15.sh test17.sh \
 	test22.sh test24.sh test26.sh test28.sh \
 	test30.sh test32.sh test33.sh
 
 TESTS_ECR = test1.sh test2.sh test4.sh test6.sh \
 	test8.sh test10.sh test12.sh test14.sh test16.sh \
-	test18.sh test19.sh test20.sh test21.sh test23.sh \
+	test20.sh test21.sh test18.sh  test23.sh \
 	test25.sh test27.sh test29.sh test31.sh
+#test19.sh
 
 TESTS = $(TESTS_ECR) $(TESTS_LEC)
 
 EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test5.sh test6.sh  \
-test7.sh  test8.sh  test9.sh  test10.sh test11.sh test12.sh \
+test7.sh  test8.sh  test9.sh  test10.sh test11.sh test11b.sh test12.sh \
 test13.sh  test14.sh test15.sh test16.sh test17.sh test18.sh \
-test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh \
+test20.sh test23.sh test24.sh \
 test25.sh test26.sh test27.sh test28.sh \
-test29.sh test30.sh test31.sh test32.sh test33.sh
+test29.sh test30.sh test31.sh test32.sh test33.sh test21.sh test22.sh
+#test19.sh
 
 #check_local:
 #	$(MAKE) check_test_ecr
@@ -133,4 +140,4 @@ CLEANFILES = \
 ./test6.dump\
 ./test8.dump
 
-SUBDIRS = dumps.ref . 2.3.1 2.3.2
+SUBDIRS = dumps.ref . 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0

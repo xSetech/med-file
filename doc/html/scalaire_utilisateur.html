@@ -1,320 +1,47 @@
-<HTML>
-<HEAD>
-
-   <TITLE>MED-fichier V2.3</TITLE>
-
-</HEAD>
-<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
-<!--debut bandeau-->&nbsp;
-
-<HR NOSHADE>
-
-<CENTER>
-<TABLE width=80%>
-<TR>
-<TD>
-<H2> <FONT COLOR="#FF0000">
-<CENTER>
-  Documentation de la bibliothèque MED-fichier V2.3 : Guide d'utilisation - Module "MED_Variable_Scalaire".
-</CENTER> 
-</FONT>
-</H2>
-</TD>
-</TR>
-</TABLE>
-</CENTER>
-
-<HR NOSHADE>
-
-<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
-<TR>
-<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
-</TR>
-<TR>
-<TD>
-<UL>
-<LI> <A HREF="#1.">Introduction</A>
-<LI> <A HREF="#2.">Modèles de programmation</A>
-<UL>
-<LI> <A HREF="#2.1">Mode de définition des variables scalaire dans un fichier</A>
-<LI> <A HREF="#2.2">Créer une variable scalaire dans un fichier</A>
-<LI> <A HREF="#2.3">Ecrire une valeur dans une variable scalaire</A>
-<LI> <A HREF="#2.4">Lire le nombre de variable scalaire dans un fichier</A>
-<LI> <A HREF="#2.5">Accès aux variables scalaire d'un fichier</A>
-<LI> <A HREF="#2.6">Lire les informations sur une variable scalaire</A>
-<LI> <A HREF="#2.9">Accès au(x) valeur(s) d'une variable scalaire</A>
-<LI> <A HREF="#2.7">Lire le nombre de pas de temps dans une variable scalaire</A>
-<LI> <A HREF="#2.11">Lire les informations sur un pas de temps dans une variable scalaire</A>
-<LI> <A HREF="#2.8">Lire une valeur dans une variable scalaire</A>
-</UL>
-<LI> <A HREF="#3.">Exemples de programmation</A>
-<ul>
-<LI> <A HREF="#3.1">Exemple d'écriture de variables scalaire dans un fichier</A>
-<LI> <A HREF="#3.2">Exemple de lecture des variables scalaire d'un fichier</A>
-</UL>
-</UL>
-</TD>
-</TR>
-</TABLE>
-
-<P>
-<A HREF="user_guide.html">Retour à la page de garde du guide d'utilisation</A>
+<A NAME="____Concepts et fonctionnalit&eacute;s de base pour cr&eacute;er et lire un param&egrave;tre num&eacute;rique____">
+</A>
+<BR>
 </P>
-
-<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
-
-<H1> <A NAME="1.">Introduction</A></H1>
-
-<P>
-Les routines disponibles permettent de :
-<UL>
-<LI> Créer une variable scalaire de type entier ou flottant dans un fichier.
-<LI> Ecrire une valeur entière ou flottante dans une variable scalaire du type correspondant
-     selon éventuellement un pas de temps et/ou un numéro d'ordre.
-<LI> Lire le nombre de variables scalaires dans un fichier.
-<LI> Lire les informations sur une variable scalaire (nom, type, description associée).
-<LI> Lire le nombre de pas de temps/numéro d'ordre dans un variable scalaire.
-<LI> Lire les informations sur un pas de temps et/ou un numéro d'ordre.
-<LI> Lire une valeur entière ou flottante dans une variable scalaire du type correspondant
-     selon éventuellement un pas de temps et/ou un numéro d'ordre.
-</UL>
-Ces routines sont détaillées dans le <A HREF="scalaire_reference.html" target="root">guide de référence du module "MED_Variable_Scalaire"</A>.
+<H3>Cr&eacute;er un param&egrave;tre num&eacute;rique</H3>
+<P>L'&eacute;criture de param&egrave;tres num&eacute;riques dans un
+fichier MED est optionnelle : un fichier MED peut en contenir de 0 &agrave;
+plusieurs. Le mode d'&eacute;criture pour chaque param&egrave;tre
+consiste &agrave; cr&eacute;er le param&egrave;tre dont le type peut
+&ecirc;tre entier ou r&eacute;el comme pour les champs de r&eacute;sultats.
+La cr&eacute;ation d'un param&egrave;tre num&eacute;rique se fait via
+la routine \ref MEDparameterCr / \ref mprcre. Il est possible ensuite
+d'&eacute;crire des valeurs pour un param&egrave;tre selon plusieurs
+s&eacute;quences de calcul avec la routine \ref MEDparameterValueWr /
+\ref mprrvw \ref mprivw. 
 </P>
-
-
-<H1> <A NAME="2.">Modèles de programmation</A></H1>
-
-<H3> <A NAME="2.1">Mode de définition des variables scalaire dans un fichier</A></H3>
-
-<P>
-L'écriture de variables scalaire dans un fichier MED est optionnelle :
-un fichier MED peut contenir de 0 à plusieurs variables.
+<P>\include test21.c 
 </P>
-
-<P>
-Le mode d'écriture pour chaque variable scalaire consiste à :
-<ul>
-<li> Créer la variable. Cette variable peut être de type entier ou réel.
-<li> Ecrire dans la variable une ou plusieurs valeurs du type correspondant.
-     Chaque valeur peut être éventuellement associée à un pas de temps et ou un numéro d'ordre.
-</ul>
+<H3>Lire un param&egrave;tre num&eacute;rique</H3>
+<P>Le mode de lecture des param&egrave;tres num&eacute;riques se
+calque sur celui des champs et des maillages. L'acc&egrave;s aux
+param&egrave;tres stock&eacute;s dans un fichier peut se faire via
+deux approches possibles : acc&egrave;s par le nom ou via un
+it&eacute;rateur. La routine \ref MEDparameterInfoByName / \ref
+mprpin permet de lire les informations relatives &agrave; un
+param&egrave;tre dont on conna&icirc;t le nom. Les informations lues
+correspondent &agrave; celles &eacute;crites par la routine \ref
+MEDparameterCr / \ref mprcre. 
 </P>
+<P>Si on utilise l'approche it&eacute;rative, il est tout d'abord
+n&eacute;cessaire de lire le nombre de param&egrave;tre dans le
+fichier avec la routine \ref MEDnParameter / \ref mprnpr, avant
+d'it&eacute;rer sur tous ces param&egrave;tres. La routine \ref
+MEDparameterInfo / \ref mprpri permet de r&eacute;cup&eacute;rer les
+informations relative &agrave; chaque param&egrave;tre dont le nombre
+de s&eacute;quence de calcul (au m&ecirc;me titre que
+MEDparameterInfoByName / mprpin). Il s'agit ensuite d'it&eacute;rer
+sur chaque s&eacute;quence de calcul afin d'une part de r&eacute;cup&eacute;rer
+les informations relatives &agrave; cette s&eacute;quence avec la
+routine \ref MEDparameterComputationStepInfo / \ref mprcsi et d'autre
+part de lire la valeur du param&egrave;tre avec la routine \ref
+MEDparameterValueRd / \ref mprrvr \ref mprivr.</P>
+<P>Le cas d'utilisation suivant donne une approche g&eacute;n&eacute;rique
+pour lire tous les param&egrave;tres num&eacute;riques d'un fichier
+MED.</P>
+<P>\include test22.c</P>
 
-<H3> <A NAME="2.2">Créer une variable scalaire dans un fichier</A></H3>
-
-<P>
-La routine <i>MEDscalaireCr/efscac</i> permet de créer
-une variable scalaire dans un fichier. </P>
-
-<P>
-Le type de la variable est au choix :
-  <ul>
-  <li> <i>MED_FLOAT64</i> : flottant 64 bits IEEE.
-  <li> <i>MED_INT32</i> : entier 32 bits.
-  <li> <i>MED_INT64</i> : entier 64 bits 
-  </ul>
-</P>
-
-<H3> <A NAME="2.3">Ecrire une valeur dans une variable scalaire</A></H3>
-
-<P>
-On dispose de 2 routines selon le type de la variable :
-<ul>
-<li>
-La routine <i>MEDscalaireEntierEcr/efscee</i> permet 
-d'écrire une valeur dans un variable scalaire de type entier.
-
-
-<li>
-La routine <i>MEDscalaireFlottantEcr/efscfe</i> permet 
-d'écrire une valeur dans un variable scalaire de type réel.
-</UL>
-
-Dans les 2 cas, la valeur est éventuellement associée
-à un pas de temps et/ou un numéro d'ordre.
-La présence du pas de temps et celle
-du numéro d'ordre sont optionnelles :
-<UL>
-<LI> La constante MED_NOPDT (-1)
-     permet d'indiquer qu'il n'y a pas de pas de temps. 
-<LI> La constante MED_NONOR (-1)
-     permet d'indiquer qu'il n'y a pas de numéro d'ordre.
-</UL>
-</P>
-
-<H3> <A NAME="2.4">Lire le nombre de variable scalaire dans un fichier</A></H3>
-
-<P>
-La routine <i>MEDnScalaire/efnsca</i> permet de lire le nombre
-de variables scalaire dans un fichier.
-</P>
-
-<P>
-Remarque :
-<ul>
-<lI> La présence de variable scalaire dans un maillage est optionnelle : un maillage
-     peut contenir de zéro à plusieurs variables.
-</ul>
-</P>
-
-<H3> <A NAME="2.5">Accès aux variables scalaire d'un fichier</A></H3>
-
-<P>
-Dès que l'on connaît le nombre de variables scalaire, il est possible d'accéder 
-à chacune d'entre elles  par l'intermédiaire d'une boucle.
-Si on a "N" variables, cette boucle ira de 1 à N. A chaque itération, 
-la valeur du compteur de la boucle est un indice permettant 
-l'accès à une variable donnée. 
-</P>
-
-<H3> <A NAME="2.6">Lire les informations sur une variable scalaire</A></H3>
-
-<P>
-La routine <i>MEDscalaireInfo/efscai</i> permet de lire les informations 
-sur une variable scalaire repérée selon un indice dans le fichier -i.e. :
-<ul>
-<li> Le nom.
-<LI> Le type.
-<LI> La description associée.
-</UL>
-</P>
-
-
-
-<H3> <A NAME="2.9">Accès au(x) valeur(s) d'une variable scalaire</A></H3>
-
-<P>
-Pour accéder à l'ensemble des valeurs d'une variable scalaire, il faut :
-<ul>
-<LI> Lire le nombre de valeur, ce nombre est donné par le nombre 
-     pas de temps. Une valeur associée 
-     à aucun pas de temps est comptabilisée par cette opération.
-<LI> Pour chaque pas de temps (boucle) :
-<ul>
-<li> Lire les informations sur le pas de temps.
-<li> Lire la valeur associée au pas de temps.
-</ul>
-</ul>
-</P>
-
-<H3> <A NAME="2.7">Lire le nombre de pas de temps dans une variable scalaire</A></H3>
-
-<P>
-La routine <i>MEDnScalairePasdeTemps/efnspd</i> permet de lire
-le nombre de pas de temps dans une variable scalaire.
-</P>
-
-<H3> <A NAME="2.11">Lire les informations sur un pas de temps dans une variable scalaire</A></H3>
-
-<P>
-La routine <i>MEDscalairePasdetempsInfo/efspdi</i> permet de lire les informations
-sur un pas de temps. Il s'agit en fait d'un couple (pas de temps, numéro d'ordre). On lit :
-<ul>
-<li> Le numéro du pas de temps.
-<LI> L'unité du pas de temps.
-<LI> La valeur du pas de temps.
-<LI> La valeur du numéro d'ordre.
-</UL>
-</P>
-
-<P>
-La présence du pas de temps et celle
-du numéro d'ordre sont optionnelles. Dans ce cas, 
-on récupère 
-<UL>
-<LI> La constante MED_NOPDT (-1)
-     pour indiquer qu'il n'y a pas de pas de temps
-     à la place du numéro de pas de temps.
-<LI> La constante MED_NONOR (-1)
-     pour indiquer qu'il n'y a pas de numéro d'ordre.
-</UL>
-</P>
-
-<H3> <A NAME="2.8">Lire une valeur dans une variable scalaire</A></H3>
-
-<P>
-On dispose de 2 routines selon le type de la variable :
-<ul>
-<li>
-La routine <i>MEDscalaireEntierLire/efscel</i> permet 
-de lire une valeur dans un variable scalaire de type entier.
-
-
-<li>
-La routine <i>MEDscalaireFlottantLire/efscfl</i> permet 
-de lire une valeur dans un variable scalaire de type réel.
-</UL>
-
-Dans les 2 cas, la valeur est éventuellement associée
-à un pas de temps et/ou un numéro d'ordre.
-La présence du pas de temps et celle
-du numéro d'ordre sont optionnelles :
-<UL>
-<LI> La constante MED_NOPDT (-1)
-     permet d'indiquer qu'il n'y a pas de pas de temps. 
-<LI> La constante MED_NONOR (-1)
-     permet d'indiquer qu'il n'y a pas de numéro d'ordre.
-</UL>
-</P>
-
-<H1> <A NAME="3.">Exemples de programmation</A></H1>
-
-<H3> <A NAME="3.1">Exemple d'écriture de variables scalaire dans un fichier</A></H3>
-
-<P>
-Le programme suivant permet de :
-<ul>
-<Li> Créer le fichier "test21.med".
-<li> Créer dans ce fichier une variable scalaire entière.
-<LI> Ecrire dans cette variable :
-<ul>
-<li> Une valeur sans pas de temps et sans numéro d'ordre.
-<li> Une valeur avec un pas de temps et sans numéro d'ordre.
-</ul>
-<li> Créer dans le fichier une variable scalaire de type réel :
-<li> Ecrire dans cette variable un valeur avec un pas de temps et un numéro d'ordre.
-<li> Fermer le fichier "test21.med".
-</ul>
-</P>
-
-<P>
-Accès aux sources :
-<ul>
-<li> <A TARGET="top" HREF="../tests/test21.c.html">Version C</A>.
-<li> <A TARGET="top" HREF="../tests/test21.f.html">Version FORTRAN</A>.
-</ul>
-</P>
-
-<H3> <A NAME="3.2">Exemple de lecture des variables scalaire d'un fichier</A></H3>
-
-<P>
-Le programme suivant permet de : 
-<ul>
-<li> Ouvrir le fichier "test21.med" en mode MED_LECTURE.
-<LI> Lire dans le fichier le nombre de variable scalaire.
-<LI> Pour chaque variable :
-<ul>
-<li> Lire les informations sur la variable.
-<li> Lire le nombre de pas de temps.
-<li> Pour chaque pas de temps :
-<ul>
-<li> Lire les informations sur le pas de temps.
-<li> Lire la valeur associée.
-</ul> 
-</ul>
-<li> Fermer le fichier "test21.med".
-</ul>
-</P>
-
-<P>
-Accès aux sources :
-<ul>
-<li> <A TARGET="top" HREF="../tests/test22.c.html">Version C</A>.
-<li> <A TARGET="top" HREF="../tests/test22.f.html">Version FORTRAN</A>.
-</ul>
-</P>
-
-<HR NOSHADE>
-
-</BODY>
-</HTML>

@@ -1,4 +1,6 @@
-include $(top_srcdir)/config/automake.common
+include $(top_srcdir)/config/automake.common.2.3.6
+
+DEFAULT_INCLUDES = -I. -I$(srcdir)
 
 AM_CFLAGS = -DDEF_LECT_ECR
 #AM_CFLAGS = -DDEF_LECT_AJOUT
@@ -12,17 +14,17 @@ EXTRA_DIST = test2.sh test10.sh test11.sh test27.sh test31.sh
 
 
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
-		EXECDIR="$(abs_builddir)/.." CP=${CP} CPYMED="yes" AWK=${AWK}
+		EXECDIR="$(abs_builddir)/../2.3.6/" CP=${CP} CPYMED="yes" AWK=${AWK}
 
-TESTS_LEC = ../test3.sh ../test5.sh ../test7.sh ../test9.sh \
-	test11.sh ../test13.sh ../test15.sh ../test17.sh \
-	../test22.sh ../test24.sh ../test26.sh ../test28.sh \
-	../test30.sh ../test32.sh ../test33.sh
+TESTS_LEC = ../2.3.6/test3.sh ../2.3.6/test5.sh ../2.3.6/test7.sh ../2.3.6/test9.sh \
+	test11.sh ../2.3.6/test13.sh ../2.3.6/test15.sh ../2.3.6/test17.sh \
+	../2.3.6/test22.sh ../2.3.6/test24.sh ../2.3.6/test26.sh ../2.3.6/test28.sh \
+	../2.3.6/test30.sh ../2.3.6/test32.sh ../2.3.6/test33.sh
 
-TESTS_ECR = ../test1.sh test2.sh ../test4.sh ../test6.sh \
-	../test8.sh test10.sh ../test12.sh ../test14.sh ../test16.sh \
-	../test18.sh ../test19.sh ../test20.sh ../test21.sh ../test23.sh \
-	../test25.sh test27.sh ../test29.sh test31.sh
+TESTS_ECR = ../2.3.6/test1.sh test2.sh ../2.3.6/test4.sh ../2.3.6/test6.sh \
+	../2.3.6/test8.sh test10.sh ../2.3.6/test12.sh ../2.3.6/test14.sh ../2.3.6/test16.sh \
+	../2.3.6/test18.sh ../2.3.6/test19.sh ../2.3.6/test20.sh ../2.3.6/test21.sh ../2.3.6/test23.sh \
+	../2.3.6/test25.sh test27.sh ../2.3.6/test29.sh test31.sh
 
 TESTS =  $(TESTS_ECR) $(TESTS_LEC)
 

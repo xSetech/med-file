@@ -35,16 +35,23 @@ POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
 DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
-	$(top_srcdir)/config/automake.common
+	$(top_srcdir)/config/automake.common.2.3.6
 noinst_PROGRAMS = test10$(EXEEXT) test11$(EXEEXT)
 subdir = tests/c/2.3.2
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
 	$(top_srcdir)/config/ax_absolute_header.m4 \
+	$(top_srcdir)/config/ax_mpi.m4 $(top_srcdir)/config/libtool.m4 \
+	$(top_srcdir)/config/ltoptions.m4 \
+	$(top_srcdir)/config/ltsugar.m4 \
+	$(top_srcdir)/config/ltversion.m4 \
+	$(top_srcdir)/config/lt~obsolete.m4 \
 	$(top_srcdir)/config/med_check_f90.m4 \
 	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_hdf5_version.m4 \
 	$(top_srcdir)/config/med_check_mesgerr.m4 \
 	$(top_srcdir)/config/med_check_typeof_medint.m4 \
+	$(top_srcdir)/config/med_enable_pmed.m4 \
 	$(top_srcdir)/config/med_summary.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
@@ -61,7 +68,6 @@ test11_SOURCES = test11.c
 test11_OBJECTS = test11.$(OBJEXT)
 test11_LDADD = $(LDADD)
 test11_DEPENDENCIES = $(top_builddir)/src/libmedC.la
-DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/include
 depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__depfiles_maybe = depfiles
 am__mv = mv -f
@@ -196,11 +202,16 @@ LN_S = @LN_S@
 LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
+MANIFEST_TOOL = @MANIFEST_TOOL@
 MED_NUM_MAJEUR = @MED_NUM_MAJEUR@
 MED_NUM_MINEUR = @MED_NUM_MINEUR@
 MED_NUM_RELEASE = @MED_NUM_RELEASE@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
+MPICC = @MPICC@
+MPICXX = @MPICXX@
+MPIF77 = @MPIF77@
+MPILIBS = @MPILIBS@
 NM = @NM@
 NMEDIT = @NMEDIT@
 OBJDUMP = @OBJDUMP@
@@ -212,6 +223,7 @@ PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
 PACKAGE_NAME = @PACKAGE_NAME@
 PACKAGE_STRING = @PACKAGE_STRING@
 PACKAGE_TARNAME = @PACKAGE_TARNAME@
+PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
 RANLIB = @RANLIB@
@@ -228,6 +240,7 @@ abs_srcdir = @abs_srcdir@
 abs_top_builddir = @abs_top_builddir@
 abs_top_srcdir = @abs_top_srcdir@
 ac_aux_dir = @ac_aux_dir@
+ac_ct_AR = @ac_ct_AR@
 ac_ct_CC = @ac_ct_CC@
 ac_ct_CXX = @ac_ct_CXX@
 ac_ct_DUMPBIN = @ac_ct_DUMPBIN@
@@ -265,7 +278,6 @@ libdir = @libdir@
 libexecdir = @libexecdir@
 localedir = @localedir@
 localstatedir = @localstatedir@
-lt_ECHO = @lt_ECHO@
 mandir = @mandir@
 mkdir_p = @mkdir_p@
 oldincludedir = @oldincludedir@
@@ -282,27 +294,29 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 MAINTAINERCLEANFILES = Makefile.in 
-AM_CPPFLAGS = -I$(top_srcdir)/include @HDF5_CPPFLAGS@
-AM_FFLAGS = -I$(top_srcdir)/include
-AM_FCFLAGS = -I$(top_srcdir)/include
+AM_CPPFLAGS = -I$(top_srcdir)/include/2.3.6 \
+	-I$(top_builddir)/include/2.3.6 @HDF5_CPPFLAGS@
+AM_FFLAGS = -I$(top_srcdir)/include/2.3.6 -I$(top_builddir)/include/2.3.6
+AM_FCFLAGS = -I$(top_srcdir)/include/2.3.6 -I$(top_builddir)/include/2.3.6
 AM_LDFLAGS = @HDF5_LDFLAGS@
+DEFAULT_INCLUDES = -I. -I$(srcdir)
 AM_CFLAGS = -DDEF_LECT_ECR
 nodist_EXTRA_test10_SOURCES = dummy.cxx
 nodist_EXTRA_test11_SOURCES = dummy.cxx
 LDADD = $(top_builddir)/src/libmedC.la
 EXTRA_DIST = test10.sh test11.sh test31.sh test.med.ref
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
-		EXECDIR="$(abs_builddir)/.." CP=${CP} CPYMED="yes" AWK=${AWK}
+		EXECDIR="$(abs_builddir)/../2.3.6/" CP=${CP} CPYMED="yes" AWK=${AWK}
 
-TESTS_LEC = ../test3.sh ../test5.sh ../test7.sh ../test9.sh \
-	test11.sh ../test13.sh ../test15.sh ../test17.sh \
-	../test22.sh ../test24.sh ../test26.sh ../test28.sh \
-	../test30.sh ../test32.sh ../test33.sh
+TESTS_LEC = ../2.3.6/test3.sh ../2.3.6/test5.sh ../2.3.6/test7.sh ../2.3.6/test9.sh \
+	test11.sh ../2.3.6/test13.sh ../2.3.6/test15.sh ../2.3.6/test17.sh \
+	../2.3.6/test22.sh ../2.3.6/test24.sh ../2.3.6/test26.sh ../2.3.6/test28.sh \
+	../2.3.6/test30.sh ../2.3.6/test32.sh ../2.3.6/test33.sh
 
-TESTS_ECR = ../test1.sh ../test2.sh ../test4.sh ../test6.sh \
-	../test8.sh test10.sh ../test12.sh ../test14.sh ../test16.sh \
-	../test18.sh ../test19.sh ../test20.sh ../test21.sh ../test23.sh \
-	../test25.sh ../test27.sh ../test29.sh test31.sh
+TESTS_ECR = ../2.3.6/test1.sh ../2.3.6/test2.sh ../2.3.6/test4.sh ../2.3.6/test6.sh \
+	../2.3.6/test8.sh test10.sh ../2.3.6/test12.sh ../2.3.6/test14.sh ../2.3.6/test16.sh \
+	../2.3.6/test18.sh ../2.3.6/test19.sh ../2.3.6/test20.sh ../2.3.6/test21.sh ../2.3.6/test23.sh \
+	../2.3.6/test25.sh ../2.3.6/test27.sh ../2.3.6/test29.sh test31.sh
 
 TESTS = $(TESTS_ECR) $(TESTS_LEC)
 CLEANFILES = \
@@ -349,7 +363,7 @@ all: all-recursive
 
 .SUFFIXES:
 .SUFFIXES: .c .cxx .lo .o .obj
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(top_srcdir)/config/automake.common $(am__configure_deps)
+$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(top_srcdir)/config/automake.common.2.3.6 $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \

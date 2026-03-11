@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -30,49 +30,55 @@
       integer cret, ret
       integer fid
       
-!     ** la dimension du maillage                         **
-      integer mdim
-!     ** nom du maillage de longueur maxi MED_TAILLE_NOM  **
-      character*32 maa
+!     ** la dimension du maillage et de l'espace de calcul**
+      integer mdim, sdim
+!     ** nom du maillage de longueur maxi MED_SIZE_NAME  **
+      character*64 maa
       character*200 desc
 !     ** le nombre de noeuds                              **
       integer nnoe 
 !     ** table des coordonnees                            **
-      real*8, allocatable, dimension (:) ::  coo
-      real*8, allocatable, dimension (:) ::  coo2
+      real*8, allocatable, dimension (:) ::  coo,coo1
 !     ** tables des noms et des unites des coordonnees    **
       character*16 nomcoo(2)   
       character*16 unicoo(2)
 !     ** tables des noms, numeros, numeros de familles des noeuds  **
 !     autant d'elements que de noeuds - les noms ont pout longueur **
-!     MED_TAILLE_PNOM=8                                            
+!     MED_SNAME_SIZE=16                                            
       character*16, allocatable, dimension (:) :: nomnoe
       integer,     allocatable, dimension (:) :: numnoe
       integer,     allocatable, dimension (:) :: nufano
-      integer,     parameter                  :: profil(2) =  (/ 2, 3 /)
- 
-      integer i,rep
+      integer i
       logical inonoe,inunoe
-      integer type
+      integer type,chgt,tsf
+      integer flta(1)
+      integer*8 flt(1)
+      character(16)  :: dtunit
+      integer nstep, stype, atype
+      integer swm
 
 !     Ouverture du fichier en lecture seule             **
-      call efouvr(fid,'test4.med',MED_LECTURE, cret)
+      call mfiope(fid,'test4.med',MED_ACC_RDONLY, cret)
       print *,cret
 
 !   ** Lecture des infos concernant le premier maillage **
       if (cret.eq.0) then
-         call efmaai(fid,1,maa,mdim,type,desc,cret)
+         call mmhmii(fid,1,maa,sdim,mdim,type,desc,dtunit,stype,nstep,atype,nomcoo,unicoo,cret)
       endif
-      print *,cret
-    
+      if (cret.ne.0) then
+         call efexit(-1)
+      endif
+
 
 !   ** Combien de noeuds a lire  **
       if (cret.eq.0) then
          nnoe = 0
-         call efnema(fid,maa,MED_COOR,MED_NOEUD,0,0,        &
-     &        nnoe,cret)   
+         call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,MED_COORDINATE,MED_NO_CMODE,chgt,tsf,nnoe,cret)   
       endif
       print *,cret,' Nombre de noeuds : ',nnoe
+      if (cret.ne.0) then
+         call efexit(-1)
+      endif
 
        
 !   ** Allocations memoires :  **
@@ -81,51 +87,55 @@
 !   ** table des des numeros, des numeros de familles des noeuds
 !   ** table des noms des noeuds ** 
       
-      allocate( coo(nnoe*mdim),coo2(nnoe*mdim), numnoe(nnoe),nufano(nnoe),  &
-     &     nomnoe(nnoe),STAT=ret )
+      allocate( coo(nnoe*sdim),coo1(nnoe*sdim),numnoe(nnoe),nufano(nnoe),nomnoe(nnoe),STAT=ret )
       print *,ret
-      
+      coo1(:)=0.0
 
-!   ** Lecture des composantes n°2 des coordonnees des noeuds      **
+!   ** Lecture des composantes des coordonnees des noeuds  avec et sans filtre     **
       if (cret.eq.0) then
-         call efcool(fid,maa,mdim,coo,MED_FULL_INTERLACE,   & 
-     &        2,profil,0,rep,nomcoo,unicoo,cret)
+         call mmhcor(fid,maa,MED_NO_DT,MED_NO_IT,MED_FULL_INTERLACE,coo,cret) 
       endif
-      print *,cret
-      print *,'Lecture des composantes 2 des coordonnees : '
-      print *,coo
-
-!   ** Lecture des composantes n°1 des coordonnees des noeuds      **
-      if (cret.eq.0) then
-         call efcool(fid,maa,mdim,coo,MED_FULL_INTERLACE,   & 
-     &        1,profil,0,rep,nomcoo,unicoo,cret)
-      endif
-      print *,cret
-      print *,'Lecture des composantes 1 des coordonnees : '
-      print *,coo
-
-!   ** Lecture des composantes n°1 des coordonnees des noeuds du profil  **
-      if (cret.eq.0) then
-         call efcool(fid,maa,mdim,coo2,MED_FULL_INTERLACE,   & 
-     &        1,profil,2,rep,nomcoo,unicoo,cret)
-      endif
-      print *,cret
-      print *,'Lecture des composantes 1 des coordonnees avec le profil : '
-      print *,coo2
-
-!   ** Lecture des toutes les composantes des coordonnees des noeuds      **
-      if (cret.eq.0) then
-         call efcool(fid,maa,mdim,coo2,MED_FULL_INTERLACE,   & 
-     &        MED_ALL,profil,0,rep,nomcoo,unicoo,cret)
-      endif
-      print *,cret
       print *,'Lecture des toutes les composantes des coordonnees : '
-      print *,coo2
+      print *,coo
+      if (cret.ne.0) then
+         call efexit(-1)
+      endif
+
+!    ** On cree un filtre  
+     if (cret .eq. 0) then
+        call mfrall(1,flt,cret)
+     endif
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
+
+     if (cret .eq. 0) then
+        call mfrcre(fid,nnoe,1,sdim,2,MED_FULL_INTERLACE,MED_GLOBAL_PFLMODE, &
+                    MED_NO_PROFILE,MED_UNDEF_SIZE,flta,flt(1),cret)
+     endif
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
+
+!   ** Lecture des composantes nÂ°2 des coordonnees des noeuds
+      if (cret.eq.0) then
+         call mmhcar(fid,maa,MED_NO_DT,MED_NO_IT,flt(1),coo1,cret) 
+      endif
+      print *,'Lecture de la composante numero 2 des coordonnees : '
+      print *,coo1
+
+!   ** On desalloue le filtre
+     if (cret .eq. 0) then
+        call mfrdea(1,flt,cret)
+     endif
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
+
  
 !   ** Lecture des noms des noeuds (optionnel dans un fichier MED)  **
       if (cret.eq.0) then
-         call efnoml(fid,maa,nomnoe,nnoe,MED_NOEUD,         &
-     &               0,ret)
+         call mmhear(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,nomnoe,cret) 
       endif
     
       if (ret <0) then
@@ -136,7 +146,7 @@
 
 !  ** Lecture des numeros des noeuds (optionnel dans un fichier MED) **
       if (cret.eq.0) then
-         call efnuml(fid,maa,numnoe,nnoe,MED_NOEUD,0,ret)
+         call mmhenr(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,numnoe,cret)
       endif
       if (ret <0) then
          inunoe = .FALSE.
@@ -146,20 +156,23 @@
       
 !   ** Lecture des numeros de familles des noeuds                  **	   
       if (cret.eq.0) then
-         call effaml(fid,maa,nufano,nnoe,MED_NOEUD,0,cret)
+         call mmhfnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_NODE,MED_NONE,nufano,cret)
       endif
       print *,cret
+ 
 
 !   ** Fermeture du fichier
-      call efferm (fid,cret)
-      print *,cret
+      call mficlo(fid,cret)
+      if (cret.ne.0) then
+         call efexit(-1)
+      endif
       
 
 !  ** Affichage des resulats                                         **
       if (cret.eq.0) then
 
          
-         print *,"Type de repere         : ", rep
+         print *,"Type de repere         : ", atype
          print *,"Nom des coordonnees    : "
          print *, nomcoo
          
@@ -185,7 +198,8 @@
       endif
       
 ! ** Liberation memoire                                            **
-      deallocate(coo,nomnoe,numnoe,nufano);
+      deallocate(coo,coo1,nomnoe,numnoe,nufano);
+
 
 ! **  Code retour
       call efexit(cret)

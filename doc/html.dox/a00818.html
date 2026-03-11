@@ -1,0 +1,283 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Guide de référence du module MEDlink</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>Guide de référence du module MEDlink</h1><table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00818.html#ga01f23204f72d19459c7c96b4b91b018e">MEDlinkInfo</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const int linkit, char *const meshname, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const linksize)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur un lien dans un fichier MED.  <a href="#ga01f23204f72d19459c7c96b4b91b018e"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00818.html#ga8b2e785cb3126e02569c8b4f5564cd3d">MEDlinkInfoByName</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur un lien dans un fichier MED.  <a href="#ga8b2e785cb3126e02569c8b4f5564cd3d"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00818.html#gabdf9a46ed125db6ae1df407e7bf1342d">MEDlinkRd</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, char *const link)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire un lien dans un fichier MED.  <a href="#gabdf9a46ed125db6ae1df407e7bf1342d"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00818.html#ga08d1c8b15fbab77a11c6b59a0c600c4e">MEDlinkWr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const char *const link)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet d'écrire un lien dans un fichier MED.  <a href="#ga08d1c8b15fbab77a11c6b59a0c600c4e"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00818.html#gafa53d1b44d84d4253e83af686857715d">MEDnLink</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture du nombre de lien dans un fichier MED.  <a href="#gafa53d1b44d84d4253e83af686857715d"></a><br/></td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="ga01f23204f72d19459c7c96b4b91b018e"></a><!-- doxytag: member="MEDlinkInfo.c::MEDlinkInfo" ref="ga01f23204f72d19459c7c96b4b91b018e" args="(const med_idt fid, const int linkit, char *const meshname, med_int *const linksize)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDlinkInfo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>linkit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>linksize</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations sur un lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>linkit</em>&nbsp;</td><td>Itérateur sur les liens du fichier. Un itérateur commence à 1. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>linksize</em>&nbsp;</td><td>Taille de la chaîne de caractères correspondant au lien. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire les informations sur un lien dans un fichier MED. L'accès au lien se fait via un itérateur. Les informations lues sont le nom du lien (nom du maillage dans le fichier référencé par le lien) ainsi que la taille de la chaîne de caractères correspondant au lien. </p>
+
+<p>Définition à la ligne <a class="el" href="a00372_source.html#l00038">38</a> du fichier <a class="el" href="a00372_source.html">MEDlinkInfo.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga8b2e785cb3126e02569c8b4f5564cd3d"></a><!-- doxytag: member="MEDlinkInfoByName.c::MEDlinkInfoByName" ref="ga8b2e785cb3126e02569c8b4f5564cd3d" args="(const med_idt fid, const char *const meshname)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> MEDlinkInfoByName </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations sur un lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_int</em>&nbsp;</td><td>Taille de la chaîne de caractères correspondant au lien.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire les informations sur un lien dans un fichier MED. L'accès au lien se fait via le nom du lien (nom du maillage dans le fichier référencé par le lien). Le résultat renvoyé correspond à la taille de la chaîne de caractères correspondant au lien. </p>
+
+<p>Définition à la ligne <a class="el" href="a00373_source.html#l00036">36</a> du fichier <a class="el" href="a00373_source.html">MEDlinkInfoByName.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gabdf9a46ed125db6ae1df407e7bf1342d"></a><!-- doxytag: member="MEDlinkRd.c::MEDlinkRd" ref="gabdf9a46ed125db6ae1df407e7bf1342d" args="(const med_idt fid, const char *const meshname, char *const link)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDlinkRd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>link</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire un lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>link</em>&nbsp;</td><td>Lien vers le fichier contenant le maillage. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire un lien dans un fichier MED. Dans MED, un champ et un maillage peuvent être dans deux fichiers différents. Dans le fichier contenant le champ, il est nécessaire de créer un lien spécifiant le chemin d'accès et le nom du fichier MED contenant le maillage. Le lien porte le nom du maillage. </p>
+
+<p>Définition à la ligne <a class="el" href="a00374_source.html#l00037">37</a> du fichier <a class="el" href="a00374_source.html">MEDlinkRd.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga08d1c8b15fbab77a11c6b59a0c600c4e"></a><!-- doxytag: member="MEDlinkWr.c::MEDlinkWr" ref="ga08d1c8b15fbab77a11c6b59a0c600c4e" args="(const med_idt fid, const char *const meshname, const char *const link)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDlinkWr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>link</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet d'écrire un lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>link</em>&nbsp;</td><td>Lien vers le fichier contenant le maillage. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet d'écrire un lien dans un fichier MED. Dans MED, un champ et un maillage peuvent être dans deux fichiers différents. Dans le fichier contenant le champ, il est nécessaire de créer un lien spécifiant le chemin d'accès et le nom du fichier MED contenant le maillage. Le lien porte le nom du maillage. </p>
+
+<p>Définition à la ligne <a class="el" href="a00375_source.html#l00036">36</a> du fichier <a class="el" href="a00375_source.html">MEDlinkWr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gafa53d1b44d84d4253e83af686857715d"></a><!-- doxytag: member="MEDnLink.c::MEDnLink" ref="gafa53d1b44d84d4253e83af686857715d" args="(const med_idt fid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> MEDnLink </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet la lecture du nombre de lien dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>medint</em>&nbsp;</td><td>Nombre de lien dans le fichier.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet la lecture du nombre de lien dans un fichier MED. Dans MED, un champ et un maillage peuvent être dans deux fichiers différents. Dans le fichier contenant le champ, il est nécessaire de créer un lien spécifiant le chemin d'accès et le nom du fichier MED contenant le maillage. Le lien porte le nom du maillage. </p>
+
+<p>Définition à la ligne <a class="el" href="a00471_source.html#l00034">34</a> du fichier <a class="el" href="a00471_source.html">MEDnLink.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:09 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

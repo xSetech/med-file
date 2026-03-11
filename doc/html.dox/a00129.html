@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier filterBlockOfentities.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_ba46011aeafd781e3c350f50ac4ad407.html">tests</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_5124420abfaa3d1f7b40d5fd87968e2e.html">parallel</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier filterBlockOfentities.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &quot;<a class="el" href="a00202_source.html">med_utils.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00187_source.html">med_config.h</a>&quot;</code><br/>
+<code>#include &lt;stdlib.h&gt;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
+<code>#include &lt;assert.h&gt;</code><br/>
+<code>#include &lt;time.h&gt;</code><br/>
+<code>#include &quot;<a class="el" href="a00139_source.html">getBlocksOfEntitiesPartition.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00135_source.html">generateDatas.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00137_source.html">generateFilterArray.h</a>&quot;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de filterBlockOfentities.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a00945.jpg" border="0" usemap="#filterBlockOfentities_8c_map" alt=""/></div>
+<map name="filterBlockOfentities_8c_map" id="filterBlockOfentities_8c">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="701,155,760,181" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="75,80,165,107" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="240,80,341,107" /><area shape="rect" href="a00139.html" title="getBlocksOfEntitiesPartition.h" alt="" coords="632,80,829,107" /><area shape="rect" href="a00135.html" title="generateDatas.h" alt="" coords="877,80,997,107" /><area shape="rect" href="a00137.html" title="generateFilterArray.h" alt="" coords="1021,80,1168,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="435,229,531,256" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="327,304,441,331" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="236,229,337,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="93,155,176,181" /></map>
+</div>
+
+<p><a href="a00129_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00129.html#afa99ec4acc4ecb2dc3c2d05da15d0e3f">MAX</a>(a, b)&nbsp;&nbsp;&nbsp;((a) &gt; (b) ? (a) : (b))</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00129.html#aeb9b3274043f344b418b899bcc33b9c0">MED_HAVE_MPI</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00129.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&nbsp;&nbsp;&nbsp;1</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00129.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>&nbsp;&nbsp;&nbsp;MED_ACC_CREAT</td></tr>
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00129.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+</table>
+<hr/><h2>Documentation des macros</h2>
+<a class="anchor" id="afa99ec4acc4ecb2dc3c2d05da15d0e3f"></a><!-- doxytag: member="filterBlockOfentities.c::MAX" ref="afa99ec4acc4ecb2dc3c2d05da15d0e3f" args="(a, b)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX</td>
+          <td>(</td>
+          <td class="paramtype">a, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">b&nbsp;</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;((a) &gt; (b) ? (a) : (b))</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00129_source.html#l00018">18</a> du fichier <a class="el" href="a00129_source.html">filterBlockOfentities.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aeb9b3274043f344b418b899bcc33b9c0"></a><!-- doxytag: member="filterBlockOfentities.c::MED_HAVE_MPI" ref="aeb9b3274043f344b418b899bcc33b9c0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MED_HAVE_MPI</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00129_source.html#l00020">20</a> du fichier <a class="el" href="a00129_source.html">filterBlockOfentities.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8e315da8f14d473c025c8a1f6af2f979"></a><!-- doxytag: member="filterBlockOfentities.c::MESGERR" ref="a8e315da8f14d473c025c8a1f6af2f979" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MESGERR&nbsp;&nbsp;&nbsp;1</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00129_source.html#l00023">23</a> du fichier <a class="el" href="a00129_source.html">filterBlockOfentities.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a29a43500a889d39744e184ece0d749be"></a><!-- doxytag: member="filterBlockOfentities.c::MODE_ACCES" ref="a29a43500a889d39744e184ece0d749be" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MODE_ACCES&nbsp;&nbsp;&nbsp;MED_ACC_CREAT</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00129_source.html#l00056">56</a> du fichier <a class="el" href="a00129_source.html">filterBlockOfentities.c</a>.</p>
+
+</div>
+</div>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="a3c04138a5bfe5d72780bb7e82a18e627"></a><!-- doxytag: member="filterBlockOfentities.c::main" ref="a3c04138a5bfe5d72780bb7e82a18e627" args="(int argc, char **argv)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>argc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>argv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00129_source.html#l00082">82</a> du fichier <a class="el" href="a00129_source.html">filterBlockOfentities.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:31 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

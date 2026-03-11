@@ -1,0 +1,14 @@
+<map id="G" name="G">
+<area shape="rect" href="$a00187.html" title="med_config.h" alt="" coords="23,80,124,107" />
+<area shape="rect" href="$a00198.html" title="med_outils.h" alt="" coords="148,80,244,107" />
+<area shape="rect" href="$a00160.html" title="MAJ_236_300.h" alt="" coords="359,80,476,107" />
+<area shape="rect" href="$a00171.html" title="MAJ_version.h" alt="" coords="500,80,609,107" />
+<area shape="rect" href="$a00174.html" title="med.h" alt="" coords="148,230,207,256" />
+<area shape="rect" href="$a00196.html" title="med_misc.h" alt="" coords="264,155,357,182" />
+<area shape="rect" href="$a00192.html" title="med_hdfi.h" alt="" coords="152,155,240,182" />
+<area shape="rect" href="$a00202.html" title="med_utils.h" alt="" coords="400,155,491,182" />
+<area shape="rect" href="$a00200.html" title="med_proto.h" alt="" coords="236,304,332,331" />
+<area shape="rect" href="$a00216.html" title="medC_win_dll.h" alt="" coords="271,379,385,406" />
+<area shape="rect" href="$a00190.html" title="med_exit_if.h" alt="" coords="324,230,425,256" />
+<area shape="rect" href="$a00188.html" title="med_err.h" alt="" coords="537,230,620,256" />
+</map>

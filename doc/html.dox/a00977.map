@@ -1,0 +1,23 @@
+<map id="G" name="G">
+<area shape="rect" href="$a00187.html" title="med_config.h" alt="" coords="704,230,805,256" />
+<area shape="rect" href="$a00198.html" title="med_outils.h" alt="" coords="425,80,521,107" />
+<area shape="rect" href="$a00204.html" title="med_versioned.h" alt="" coords="1021,80,1144,107" />
+<area shape="rect" href="$a00180.html" title="2.3.6/med23v30.h" alt="" coords="68,155,196,182" />
+<area shape="rect" href="$a00183.html" title="2.3.6/med23v30_proto.h" alt="" coords="5,230,171,256" />
+<area shape="rect" href="$a00199.html" title="2.3.6/med_proto.h" alt="" coords="1421,304,1552,331" />
+<area shape="rect" href="$a00182.html" title="2.3.6/med23v30_misc.h" alt="" coords="835,80,997,107" />
+<area shape="rect" href="$a00160.html" title="MAJ_236_300.h" alt="" coords="1513,80,1631,107" />
+<area shape="rect" href="$a00171.html" title="MAJ_version.h" alt="" coords="1655,80,1764,107" />
+<area shape="rect" href="$a00174.html" title="med.h" alt="" coords="463,230,521,256" />
+<area shape="rect" href="$a00196.html" title="med_misc.h" alt="" coords="593,155,687,182" />
+<area shape="rect" href="$a00192.html" title="med_hdfi.h" alt="" coords="481,155,569,182" />
+<area shape="rect" href="$a00202.html" title="med_utils.h" alt="" coords="220,155,311,182" />
+<area shape="rect" href="$a00200.html" title="med_proto.h" alt="" coords="343,304,439,331" />
+<area shape="rect" href="$a00216.html" title="medC_win_dll.h" alt="" coords="785,379,900,406" />
+<area shape="rect" href="$a00190.html" title="med_exit_if.h" alt="" coords="579,230,680,256" />
+<area shape="rect" href="$a00188.html" title="med_err.h" alt="" coords="245,230,328,256" />
+<area shape="rect" href="$a00211.html" title="med_versioned_proto_en.h" alt="" coords="1343,155,1527,182" />
+<area shape="rect" href="$a00210.html" title="med_versioned_proto.h" alt="" coords="1156,155,1319,182" />
+<area shape="rect" href="$a00208.html" title="med_versioned_hdfi.h" alt="" coords="980,155,1132,182" />
+<area shape="rect" href="$a00206.html" title="med_versioned_cfi.h" alt="" coords="761,155,905,182" />
+</map>

@@ -39,20 +39,26 @@ DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
 testf_PROGRAMS = test1$(EXEEXT) test2$(EXEEXT) test3$(EXEEXT) \
 	test4$(EXEEXT) test6$(EXEEXT) test8$(EXEEXT) test10$(EXEEXT) \
 	test12$(EXEEXT) test14$(EXEEXT) test16$(EXEEXT) \
-	test18$(EXEEXT) test19$(EXEEXT) test20$(EXEEXT) \
-	test21$(EXEEXT) test22$(EXEEXT) test23$(EXEEXT) \
-	test24$(EXEEXT) test25$(EXEEXT) test26$(EXEEXT) \
-	test27$(EXEEXT) test28$(EXEEXT) test29$(EXEEXT) \
-	test31$(EXEEXT) test32$(EXEEXT) test33$(EXEEXT) \
-	$(am__EXEEXT_1)
+	test18$(EXEEXT) test20$(EXEEXT) test21$(EXEEXT) \
+	test22$(EXEEXT) test23$(EXEEXT) test24$(EXEEXT) \
+	test25$(EXEEXT) test26$(EXEEXT) test27$(EXEEXT) \
+	test28$(EXEEXT) test29$(EXEEXT) test31$(EXEEXT) \
+	test32$(EXEEXT) test33$(EXEEXT) $(am__EXEEXT_1)
 subdir = tests/f
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
 	$(top_srcdir)/config/ax_absolute_header.m4 \
+	$(top_srcdir)/config/ax_mpi.m4 $(top_srcdir)/config/libtool.m4 \
+	$(top_srcdir)/config/ltoptions.m4 \
+	$(top_srcdir)/config/ltsugar.m4 \
+	$(top_srcdir)/config/ltversion.m4 \
+	$(top_srcdir)/config/lt~obsolete.m4 \
 	$(top_srcdir)/config/med_check_f90.m4 \
 	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_hdf5_version.m4 \
 	$(top_srcdir)/config/med_check_mesgerr.m4 \
 	$(top_srcdir)/config/med_check_typeof_medint.m4 \
+	$(top_srcdir)/config/med_enable_pmed.m4 \
 	$(top_srcdir)/config/med_summary.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
@@ -61,8 +67,9 @@ CONFIG_HEADER = $(top_builddir)/include/med_config.h
 CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
 @WITHF90_TRUE@am__EXEEXT_1 = test5$(EXEEXT) test7$(EXEEXT) \
-@WITHF90_TRUE@	test9$(EXEEXT) test11$(EXEEXT) test13$(EXEEXT) \
-@WITHF90_TRUE@	test15$(EXEEXT) test17$(EXEEXT) test30$(EXEEXT)
+@WITHF90_TRUE@	test9$(EXEEXT) test11$(EXEEXT) test11b$(EXEEXT) \
+@WITHF90_TRUE@	test13$(EXEEXT) test15$(EXEEXT) test17$(EXEEXT) \
+@WITHF90_TRUE@	test30$(EXEEXT)
 am__installdirs = "$(DESTDIR)$(testfdir)"
 PROGRAMS = $(testf_PROGRAMS)
 am_test1_OBJECTS = test1.$(OBJEXT)
@@ -78,6 +85,11 @@ am__test11_SOURCES_DIST = test11.f90
 test11_OBJECTS = $(am_test11_OBJECTS)
 test11_LDADD = $(LDADD)
 test11_DEPENDENCIES = $(top_builddir)/src/libmed.la
+am__test11b_SOURCES_DIST = test11b.f90
+@WITHF90_TRUE@am_test11b_OBJECTS = test11b.$(OBJEXT)
+test11b_OBJECTS = $(am_test11b_OBJECTS)
+test11b_LDADD = $(LDADD)
+test11b_DEPENDENCIES = $(top_builddir)/src/libmed.la
 am_test12_OBJECTS = test12.$(OBJEXT)
 test12_OBJECTS = $(am_test12_OBJECTS)
 test12_LDADD = $(LDADD)
@@ -109,10 +121,6 @@ am_test18_OBJECTS = test18.$(OBJEXT)
 test18_OBJECTS = $(am_test18_OBJECTS)
 test18_LDADD = $(LDADD)
 test18_DEPENDENCIES = $(top_builddir)/src/libmed.la
-am_test19_OBJECTS = test19.$(OBJEXT)
-test19_OBJECTS = $(am_test19_OBJECTS)
-test19_LDADD = $(LDADD)
-test19_DEPENDENCIES = $(top_builddir)/src/libmed.la
 am_test2_OBJECTS = test2.$(OBJEXT)
 test2_OBJECTS = $(am_test2_OBJECTS)
 test2_LDADD = $(LDADD)
@@ -205,7 +213,6 @@ am__test9_SOURCES_DIST = test9.f90
 test9_OBJECTS = $(am_test9_OBJECTS)
 test9_LDADD = $(LDADD)
 test9_DEPENDENCIES = $(top_builddir)/src/libmed.la
-DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/include
 F77COMPILE = $(F77) $(AM_FFLAGS) $(FFLAGS)
 LTF77COMPILE = $(LIBTOOL) --tag=F77 $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
 	--mode=compile $(F77) $(AM_FFLAGS) $(FFLAGS)
@@ -221,9 +228,9 @@ FCLINK = $(LIBTOOL) --tag=FC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
 	--mode=link $(FCLD) $(AM_FCFLAGS) $(FCFLAGS) $(AM_LDFLAGS) \
 	$(LDFLAGS) -o $@
 SOURCES = $(test1_SOURCES) $(test10_SOURCES) $(test11_SOURCES) \
-	$(test12_SOURCES) $(test13_SOURCES) $(test14_SOURCES) \
-	$(test15_SOURCES) $(test16_SOURCES) $(test17_SOURCES) \
-	$(test18_SOURCES) $(test19_SOURCES) $(test2_SOURCES) \
+	$(test11b_SOURCES) $(test12_SOURCES) $(test13_SOURCES) \
+	$(test14_SOURCES) $(test15_SOURCES) $(test16_SOURCES) \
+	$(test17_SOURCES) $(test18_SOURCES) $(test2_SOURCES) \
 	$(test20_SOURCES) $(test21_SOURCES) $(test22_SOURCES) \
 	$(test23_SOURCES) $(test24_SOURCES) $(test25_SOURCES) \
 	$(test26_SOURCES) $(test27_SOURCES) $(test28_SOURCES) \
@@ -232,17 +239,17 @@ SOURCES = $(test1_SOURCES) $(test10_SOURCES) $(test11_SOURCES) \
 	$(test4_SOURCES) $(test5_SOURCES) $(test6_SOURCES) \
 	$(test7_SOURCES) $(test8_SOURCES) $(test9_SOURCES)
 DIST_SOURCES = $(test1_SOURCES) $(test10_SOURCES) \
-	$(am__test11_SOURCES_DIST) $(test12_SOURCES) \
-	$(am__test13_SOURCES_DIST) $(test14_SOURCES) \
+	$(am__test11_SOURCES_DIST) $(am__test11b_SOURCES_DIST) \
+	$(test12_SOURCES) $(am__test13_SOURCES_DIST) $(test14_SOURCES) \
 	$(am__test15_SOURCES_DIST) $(test16_SOURCES) \
-	$(am__test17_SOURCES_DIST) $(test18_SOURCES) $(test19_SOURCES) \
-	$(test2_SOURCES) $(test20_SOURCES) $(test21_SOURCES) \
-	$(test22_SOURCES) $(test23_SOURCES) $(test24_SOURCES) \
-	$(test25_SOURCES) $(test26_SOURCES) $(test27_SOURCES) \
-	$(test28_SOURCES) $(test29_SOURCES) $(test3_SOURCES) \
-	$(am__test30_SOURCES_DIST) $(test31_SOURCES) $(test32_SOURCES) \
-	$(test33_SOURCES) $(test4_SOURCES) $(am__test5_SOURCES_DIST) \
-	$(test6_SOURCES) $(am__test7_SOURCES_DIST) $(test8_SOURCES) \
+	$(am__test17_SOURCES_DIST) $(test18_SOURCES) $(test2_SOURCES) \
+	$(test20_SOURCES) $(test21_SOURCES) $(test22_SOURCES) \
+	$(test23_SOURCES) $(test24_SOURCES) $(test25_SOURCES) \
+	$(test26_SOURCES) $(test27_SOURCES) $(test28_SOURCES) \
+	$(test29_SOURCES) $(test3_SOURCES) $(am__test30_SOURCES_DIST) \
+	$(test31_SOURCES) $(test32_SOURCES) $(test33_SOURCES) \
+	$(test4_SOURCES) $(am__test5_SOURCES_DIST) $(test6_SOURCES) \
+	$(am__test7_SOURCES_DIST) $(test8_SOURCES) \
 	$(am__test9_SOURCES_DIST)
 RECURSIVE_TARGETS = all-recursive check-recursive dvi-recursive \
 	html-recursive info-recursive install-data-recursive \
@@ -354,11 +361,16 @@ LN_S = @LN_S@
 LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
+MANIFEST_TOOL = @MANIFEST_TOOL@
 MED_NUM_MAJEUR = @MED_NUM_MAJEUR@
 MED_NUM_MINEUR = @MED_NUM_MINEUR@
 MED_NUM_RELEASE = @MED_NUM_RELEASE@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
+MPICC = @MPICC@
+MPICXX = @MPICXX@
+MPIF77 = @MPIF77@
+MPILIBS = @MPILIBS@
 NM = @NM@
 NMEDIT = @NMEDIT@
 OBJDUMP = @OBJDUMP@
@@ -370,6 +382,7 @@ PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
 PACKAGE_NAME = @PACKAGE_NAME@
 PACKAGE_STRING = @PACKAGE_STRING@
 PACKAGE_TARNAME = @PACKAGE_TARNAME@
+PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
 RANLIB = @RANLIB@
@@ -386,6 +399,7 @@ abs_srcdir = @abs_srcdir@
 abs_top_builddir = @abs_top_builddir@
 abs_top_srcdir = @abs_top_srcdir@
 ac_aux_dir = @ac_aux_dir@
+ac_ct_AR = @ac_ct_AR@
 ac_ct_CC = @ac_ct_CC@
 ac_ct_CXX = @ac_ct_CXX@
 ac_ct_DUMPBIN = @ac_ct_DUMPBIN@
@@ -423,7 +437,6 @@ libdir = @libdir@
 libexecdir = @libexecdir@
 localedir = @localedir@
 localstatedir = @localstatedir@
-lt_ECHO = @lt_ECHO@
 mandir = @mandir@
 mkdir_p = @mkdir_p@
 oldincludedir = @oldincludedir@
@@ -440,36 +453,40 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 MAINTAINERCLEANFILES = Makefile.in 
-AM_CPPFLAGS = -I$(top_srcdir)/include @HDF5_CPPFLAGS@
-AM_FFLAGS = -I$(top_srcdir)/include
-AM_FCFLAGS = -I$(top_srcdir)/include
+AM_CPPFLAGS = -I$(top_srcdir)/include -I$(top_builddir)/include \
+	@HDF5_CPPFLAGS@ $(am__empty)
+AM_FFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
+AM_FCFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
+#TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool\ --mode=execute\ valgrind\ --error-limit=no"
 AM_LDFLAGS = @HDF5_LDFLAGS@ $(FTLDFLAGS)
+DEFAULT_INCLUDES = -I. -I$(srcdir)
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no"
 
 AM_LIBTOOLFLAGS = --tag=F77
 testfdir = $(bindir)/testf
-@WITHF90_TRUE@mycheckPROGRAMS = test5 test7 test9 test11 test13 test15 test17 test30
-@WITHF90_TRUE@myTESTS_LEC = test5.sh test7.sh test9.sh test11.sh test13.sh test15.sh test17.sh test30.sh
+@WITHF90_TRUE@mycheckPROGRAMS = test5 test7 test9 test11 test11b test13 test15 test17 test30
+@WITHF90_TRUE@myTESTS_LEC = test5.sh test7.sh test9.sh test11.sh test11b.sh test13.sh test15.sh test17.sh test30.sh
 @WITHF90_TRUE@test5_SOURCES = test5.f90
 @WITHF90_TRUE@test7_SOURCES = test7.f90
 @WITHF90_TRUE@test9_SOURCES = test9.f90
 @WITHF90_TRUE@test11_SOURCES = test11.f90
+@WITHF90_TRUE@test11b_SOURCES = test11b.f90
 @WITHF90_TRUE@test13_SOURCES = test13.f90
 @WITHF90_TRUE@test15_SOURCES = test15.f90
 @WITHF90_TRUE@test17_SOURCES = test17.f90
 @WITHF90_TRUE@test30_SOURCES = test30.f90
-TESTS_LEC = test3.sh test22.sh test24.sh test26.sh test28.sh \
-	 test32.sh test33.sh $(myTESTS_LEC)
-
-TESTS_ECR = test1.sh test2.sh test4.sh test6.sh \
+TESTS_LEC = test3.sh  test22.sh test24.sh  test26.sh test28.sh  test32.sh test33.sh $(myTESTS_LEC)
+TESTS_ECR = test1.sh test2.sh \
+	test4.sh test6.sh \
 	test8.sh test10.sh test12.sh test14.sh test16.sh \
-	test18.sh test19.sh test20.sh test21.sh test23.sh \
-	test25.sh test27.sh test29.sh test31.sh
+	test18.sh test20.sh test21.sh test23.sh test25.sh test27.sh test29.sh test31.sh
 
 TESTS = $(TESTS_ECR) $(TESTS_LEC)
-EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh test29.sh test5.sh test7.sh test9.sh test11.sh test13.sh test15.sh test17.sh test30.sh test31.sh test32.sh test33.sh
+EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test20.sh test5.sh test7.sh test9.sh test11.sh test11b.sh test13.sh test15.sh test17.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh test29.sh test30.sh test31.sh test32.sh test33.sh
+#test19.sh      
 LDADD = $(top_builddir)/src/libmed.la
+#test19  
 test1_SOURCES = test1.f
 test2_SOURCES = test2.f
 test3_SOURCES = test3.f
@@ -481,7 +498,6 @@ test12_SOURCES = test12.f
 test14_SOURCES = test14.f
 test16_SOURCES = test16.f
 test18_SOURCES = test18.f
-test19_SOURCES = test19.f
 test20_SOURCES = test20.f
 test21_SOURCES = test21.f
 test22_SOURCES = test22.f
@@ -506,7 +522,6 @@ CLEANFILES = \
 ./test14.med\
 ./test16.med\
 ./test18.med\
-./test19.med\
 ./test20.med\
 ./test21.med\
 ./test23.med\
@@ -522,22 +537,19 @@ CLEANFILES = \
 ./test19.dump\
 ./test1.dump\
 ./test20.dump\
+./test2.dump\
+./test4.dump\
+./test6.dump\
+./test8.dump\
 ./test21.dump\
 ./test23.dump\
 ./test25.dump\
 ./test27.dump\
 ./test28.dump\
 ./test29.dump\
-./test30.dump\
-./test31.dump\
-./test32.dump\
-./test33.dump\
-./test2.dump\
-./test4.dump\
-./test6.dump\
-./test8.dump
+./test31.dump
 
-SUBDIRS = dumps.ref . 2.3.1 2.3.2
+SUBDIRS = dumps.ref . 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
 all: all-recursive
 
 .SUFFIXES:
@@ -624,6 +636,9 @@ test10$(EXEEXT): $(test10_OBJECTS) $(test10_DEPENDENCIES)
 test11$(EXEEXT): $(test11_OBJECTS) $(test11_DEPENDENCIES) 
 	@rm -f test11$(EXEEXT)
 	$(FCLINK) $(test11_OBJECTS) $(test11_LDADD) $(LIBS)
+test11b$(EXEEXT): $(test11b_OBJECTS) $(test11b_DEPENDENCIES) 
+	@rm -f test11b$(EXEEXT)
+	$(FCLINK) $(test11b_OBJECTS) $(test11b_LDADD) $(LIBS)
 test12$(EXEEXT): $(test12_OBJECTS) $(test12_DEPENDENCIES) 
 	@rm -f test12$(EXEEXT)
 	$(F77LINK) $(test12_OBJECTS) $(test12_LDADD) $(LIBS)
@@ -645,9 +660,6 @@ test17$(EXEEXT): $(test17_OBJECTS) $(test17_DEPENDENCIES)
 test18$(EXEEXT): $(test18_OBJECTS) $(test18_DEPENDENCIES) 
 	@rm -f test18$(EXEEXT)
 	$(F77LINK) $(test18_OBJECTS) $(test18_LDADD) $(LIBS)
-test19$(EXEEXT): $(test19_OBJECTS) $(test19_DEPENDENCIES) 
-	@rm -f test19$(EXEEXT)
-	$(F77LINK) $(test19_OBJECTS) $(test19_LDADD) $(LIBS)
 test2$(EXEEXT): $(test2_OBJECTS) $(test2_DEPENDENCIES) 
 	@rm -f test2$(EXEEXT)
 	$(F77LINK) $(test2_OBJECTS) $(test2_LDADD) $(LIBS)

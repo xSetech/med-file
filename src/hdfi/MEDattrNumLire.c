@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -14,6 +14,7 @@
  *  You should have received a copy of the GNU Lesser General Public License
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 
 
 #include <med.h>
@@ -31,16 +32,20 @@
  *     - val  (OUT) : la valeur de l'attribut
  * - Resultat : 0 en cas de succes, -1 sinon
  */ 
-med_err _MEDattrNumLire(med_idt pere,med_type_champ type,char *nom,unsigned char *val)
+med_err _MEDattrNumLire(med_idt pere,med_field_type type,char *nom,unsigned char *val)
 {
   med_idt attid;
   med_err ret;
-  int type_hdf;
+  hid_t   type_hdf;
+
+/*   ISCRUTE(sizeof(med_int)); */
+/*   ISCRUTE_id(pere); */
+/*   SSCRUTE(nom); */
 
   if ((attid = H5Aopen_name(pere,nom)) < 0)
     return -1;
 
-  switch(type) 
+  switch(type)
     {
     case MED_FLOAT64 :
       type_hdf = H5T_NATIVE_DOUBLE;
@@ -48,7 +53,7 @@ med_err _MEDattrNumLire(med_idt pere,med_type_champ type,char *nom,unsigned char
       
     case MED_INT :
 #if defined(HAVE_F77INT64)
-      type_hdf = H5T_NATIVE_LONG; 
+      type_hdf = H5T_NATIVE_LONG;
 #else
       type_hdf = H5T_NATIVE_INT;
 #endif
@@ -58,7 +63,7 @@ med_err _MEDattrNumLire(med_idt pere,med_type_champ type,char *nom,unsigned char
       return -1;
     }
 
-  if ((ret = H5Aread(attid,type_hdf,val)) < 0)
+  if ((ret = H5Aread(attid,type_hdf, val)) < 0)
     return -1;
 
   if ((ret = H5Aclose(attid)) < 0)

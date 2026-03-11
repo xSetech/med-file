@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -18,8 +18,8 @@
 /* L'utilisation des med_utils n'est pas optionelle
    dans l'outil medimport, elle revet cependant deux
    formes :
-   - Si -DWITH_EXCEPTION EXITIF renvoie une exception MEDerreur 
-   - Sinon exÈcute l'instruction return */
+   - Si -DWITH_EXCEPTION EXITIF renvoie une exception MEDerreur
+   - Sinon ex√©cute l'instruction return */
 
 #ifndef MESGERR
 #define MESGERR 1
@@ -42,20 +42,25 @@ typedef bool _Bool;
 # define __bool_true_false_are_defined 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+/* #ifdef __cplusplus */
+/* extern "C" { */
+/* #endif */
 
 /* Pour faciliter la detection autotools */
 int HAVE_MEDimport=1;
 
-/*Inclusion des .h de la version de la bibliothËque courante*/
-#include <med.h>
+/*Inclusion des .h de la version de la biblioth√®que courante*/
 #include <med_config.h>
+#include <med.h>
 #include <med_outils.h>
 
 #include <stdio.h>
 #include <string.h>
+
+/*TODO : En attendant une conversion totale de l'outil libmedimport en 3.0*/
+#include <2.3.6/med23v30.h>
+#include <2.3.6/med23v30_proto.h>
+#include "2.3.6/med23v30_misc.h"
 
 #ifdef PPRO_NT
 # include <stdlib.h>
@@ -63,19 +68,21 @@ int HAVE_MEDimport=1;
 # include <libgen.h>
 #endif
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
-/*Inclusion des .h spÈcifiques ‡ medimport */
+/*Inclusion des .h sp√©cifiques √† medimport */
 
 /* Interface publique de l'outil medimport */
 /* MEDimport.h == MEDimport.hxx */
 #include "MEDimport.h"
+#include "MAJ_version.h"
 
-/* Interfaces privÈes ‡ l'outil medimport  */
+/* Interfaces priv√©es √† l'outil medimport  */
 #include "MAJ_21_22.h"
 #include "MAJ_231_232.h"
+#include "MAJ_236_300.h"
 
 
 #ifdef __cplusplus
@@ -83,36 +90,15 @@ extern "C" void _MEDmodeErreurVerrouiller(void);
 #endif
 
 
-static void MAJ_version(med_idt fid)
-{
-  med_err ret;
-  med_idt gid;
-  med_int majeur, mineur, release;
-
-  /* On ecrit le bon numero de version */
-  majeur  = MED_NUM_MAJEUR ;
-  mineur  = MED_NUM_MINEUR ;
-  release = MED_NUM_RELEASE;
-  gid = _MEDdatagroupOuvrir(fid,MED_INFOS);
-  if (gid < 0)
-    gid = _MEDdatagroupCreer(fid,MED_INFOS);
-  ret = _MEDattrEntierEcrire(gid,MED_NOM_MAJEUR,&majeur);
-  EXIT_IF(ret < 0,"Ecriture du numÈro majeur",NULL);
-  ret = _MEDattrEntierEcrire(gid,MED_NOM_MINEUR,&mineur);
-  EXIT_IF(ret < 0,"Ecriture du numÈro mineur",NULL);
-  ret = _MEDattrEntierEcrire(gid,MED_NOM_RELEASE,&release);
-  EXIT_IF(ret < 0,"Ecrriture du numÈro de release",NULL);
-  ret = _MEDdatagroupFermer(gid);
-  EXIT_IF(ret < 0,"Fermeture du groupe HDF MED_INFOS",NULL);
-}
-
 
 int MEDimport(char * filein, char *  fileout) {
 
   med_idt fid, gid;
   med_err ret;
   med_int majeur, mineur, release;
-  char *_fileout,*tmp;
+  med_bool hdfok=MED_FALSE;
+  med_bool medok=MED_FALSE;
+  char *_fileout,*tmp=NULL;
   int   _fileoutsize;
   bool  hasfileout=false;
   char *commande;
@@ -120,22 +106,24 @@ int MEDimport(char * filein, char *  fileout) {
   char chemin_profils[MED_TAILLE_PROFILS+1];
   char chemin_liens[MED_TAILLE_LIENS+1];
   char version[9];
-  int MAJ_21_22 = 0, MAJ_231_232 = 0;
+  int MAJ_21_22 = 0, MAJ_231_232 = 0, MAJ_236_300 = 0;
 #ifdef PPRO_NT
   char *drive, *dir, *ext;
 #endif
+  unsigned char reponse='o';
+  med_bool      _noversion=MED_FALSE;
 
-  EXIT_IF(filein == NULL,"Le nom du fichier d'entrÈe est vide : ", filein);
+  EXIT_IF(filein == NULL,"Le nom du fichier d'entr√©e est vide : ", filein);
 
   hasfileout = strcmp(fileout,"");
   if ( hasfileout ) {
     _fileoutsize = strlen(fileout);
     _fileout     = fileout;
   } else {
-    _fileoutsize = strlen(filein)+strlen("2.3");
+    _fileoutsize = strlen(filein)+strlen(PACKAGE_VERSION);
     tmp          = (char *) malloc(sizeof(char)*(_fileoutsize+1));
     strcpy(tmp,filein);
-    strcat(tmp,"2.3");
+    strcat(tmp,PACKAGE_VERSION);
 #ifdef PPRO_NT
     _splitpath( tmp, drive, dir, _fileout, ext );
 #else
@@ -144,12 +132,30 @@ int MEDimport(char * filein, char *  fileout) {
     _fileoutsize = strlen(_fileout);
 
   }
-  
-  /* Test du format du fichier */
-  EXIT_IF(MEDformatConforme(filein) < 0,
-	  "Le fichier d'entrÈe n'est pas au format HDF 5 : ", filein);
 
-  /* Creation et ouverture du fichier que l'on va convertir au format MED V2.3 */
+  /* Test du format du fichier */
+
+  ret = MEDfileCompatibility(filein,&hdfok,&medok);
+
+  if (ret < 0 ) {
+    fprintf(stdout,">>> Attention le fichier %s ne contient pas de num√©ro de version. \n",filein);
+    fprintf(stdout,">>> Le fichier  %s est suppos√© √™tre en version 2.1.1. \n",filein);
+    /* PAs d'interactif dans une biblioth√®que !*/
+/*     fprintf(stdout,">>> Voulez-vous essayer une conversion d'un fichier  < 2.2 (o/n) ? "); */
+/*     scanf("%c",&reponse); */
+    if ( (reponse != 'o') && (reponse != 'O') && (reponse != 'y') && (reponse != 'Y') ) {
+      EXIT_IF(MEDfileCompatibility(filein,&hdfok,&medok) < 0,
+	      "Erreur d'appel de  MEDfileCompatibility : ", filein);
+    }
+    _noversion = MED_TRUE;
+  }
+  EXIT_IF( !hdfok ,
+	  "Le fichier d'entr√©e n'est pas dans un  format HDF compatible : ", filein);
+
+/*   EXIT_IF( !medok , */
+/* 	  "MEDimport ne g√®re pas le format  MED de ce fichier : ", filein); */
+
+  /* Creation et ouverture du fichier que l'on va convertir au format MED actuel */
   commande = (char *) malloc(sizeof(char)*(strlen("cp ")+strlen(filein)+
 					   strlen(" ")+_fileoutsize + 4 +1  ) );
   EXIT_IF(commande == NULL,NULL,NULL);
@@ -170,51 +176,66 @@ int MEDimport(char * filein, char *  fileout) {
   system(commande);
   free(commande);
 
-  fid = MEDouvrir(_fileout,MED_LECTURE_ECRITURE);
+  fid = MEDfileOpen(_fileout,MED_ACC_RDWR);
   EXIT_IF(fid < 0,"Ouverture du fichier : ", _fileout);
 
   /* Verification du numero de version */
-  ret = MEDversionLire(fid,&majeur,&mineur,&release);
+  if (! _noversion)
+    ret = MEDfileNumVersionRd(fid,&majeur,&mineur,&release);
+  else {
+    ret=0;
+    majeur=2;
+    mineur=1;
+    release=1;
+  }
   sprintf(version, IFORMAT"_"IFORMAT"_"IFORMAT, majeur, mineur, release);
   EXIT_IF(ret < 0,"Lecture du numero de version de MED-fichier",NULL);
   if (strcmp(version, "2_2_0") < 0)
     MAJ_21_22 = 1;
   if (strcmp(version, "2_3_2") < 0)
     MAJ_231_232 = 1;
-  if (MAJ_231_232 == 0) {
-    fprintf(stdout,"Le fichier %s est dÈj‡ au bon format !!! \n",_fileout);
-    ret = MEDfermer(fid);
-    EXIT_IF(ret < 0,"Fermeture du fichier",filein); 
+  if (strcmp(version, "3_0_0") < 0)
+    MAJ_236_300 = 1;
+
+/*   SSCRUTE(version); */
+
+  if (MAJ_236_300 == 0) {
+    fprintf(stdout,"Le fichier %s est d√©j√† au bon format !!! \n",_fileout);
+    ret = MEDfileClose(fid);
+    EXIT_IF(ret < 0,"Fermeture du fichier",filein);
     return 0;
   }
-  
+
   /* On avertit qu'on commence la conversion */
   fprintf(stdout,">>> Lancement de la normalisation du fichier selon le format " PACKAGE_VERSION " ...\n");
 
   /* On inhibe le gestionnaire d'erreur HDF5 */
-  _MEDmodeErreurVerrouiller();  
+  _MEDmodeErreurVerrouiller();
 
   /* Mise a jour du numero de version */
-  fprintf(stdout,"- Lancement de la mise ‡ jour du numÈro de version ... \n");
-  MAJ_version(fid);
-  fprintf(stdout,"  NumÈro de version : ... OK ... \n");
+  fprintf(stdout,"- Lancement de la mise √† jour du num√©ro de version ... \n");
+/*   La mise √† jour MAJ_version(fid); doit √™tre diff√©r√©e pour que les majs des fichiers anciens
+ fonctionnent correctement*/
+/*   MAJ_version(fid); */
+  MAJ_version_num(fid,2,3,6);
+  fprintf(stdout,"  Num√©ro de version : ... OK ... \n");
 
   if (MAJ_21_22) {
 
     /* Mise a jour des maillages : type = MED_NON_STRUCTURE, description, ... */
-    fprintf(stdout,"- Lancement de la mise ‡ jour des maillages ... \n"); 
-    MAJ_21_22_maillages(fid); 
-    fprintf(stdout,"  Maillage(s) : ... OK ...\n"); 
+    fprintf(stdout,"- Lancement de la mise √† jour des maillages ... \n");
+    MAJ_21_22_maillages(fid);
+    fprintf(stdout,"  Maillage(s) : ... OK ...\n");
 
     /* Mise a jour des champs */
-    fprintf(stdout,"- Lancement de la mise ‡ jour des champs de rÈsultats ... \n");
+    fprintf(stdout,"- Lancement de la mise √† jour des champs de r√©sultats ... \n");
     MAJ_21_22_champs(fid);
     fprintf(stdout,"  Champs(s) : ... OK ...\n");
 
     /* Mise a jour des profils eventuels */
     nprofil = MEDnProfil(fid);
     if (nprofil > 0) {
-      fprintf(stdout,"- Lancement de la mise ‡ jour des profils ... \n");
+      fprintf(stdout,"- Lancement de la mise √† jour des profils ... \n");
       MAJ_21_22_profils(fid,nprofil);
       fprintf(stdout,"  Profils(s) : ... OK ...\n");
     } else {
@@ -237,20 +258,36 @@ int MEDimport(char * filein, char *  fileout) {
 
   if (MAJ_231_232) {
     /* Mise a jour des champs */
-    fprintf(stdout,"- Lancement de la mise ‡ jour des champs de rÈsultats ... \n");
+    fprintf(stdout,"- Lancement de la mise √† jour des champs de r√©sultats ... \n");
     MAJ_231_232_champs(fid);
     fprintf(stdout,"  Champs(s) : ... OK ...\n");
-    fprintf(stdout,"- Lancement de la mise ‡ jour des noms de maillages ... \n");
+    fprintf(stdout,"- Lancement de la mise √† jour des noms de maillages ... \n");
     MAJ_231_232_maillages(fid);
     fprintf(stdout,"  Noms(s) de maillage(s): ... OK ...\n");
   }
 
+  if (MAJ_236_300) {
+    /* Mise a jour des champs */
+    fprintf(stdout,"- Lancement de la mise √† jour des champs de r√©sultats ... \n");
+    MAJ_236_300_champs(fid);
+    fprintf(stdout,"  Champs(s) : ... OK ...\n");
+
+    MAJ_version(fid);
+
+    fprintf(stdout,"- Lancement de la mise √† jour des maillages ... \n");
+    MAJ_236_300_maillages(fid);
+    fprintf(stdout,"  Maillage(s): ... OK ...\n");
+
+    MAJ_version(fid);
+
+  }
+
   /* Fermeture du fichier */
-  ret = MEDfermer(fid);
+  ret = MEDfileClose(fid);
   EXIT_IF(ret < 0,"Fermeture du fichier",_fileout);
 
   /* On avertit que c'est fini */
-  fprintf(stdout,">>> Conversion du fichier %s au format MED V" PACKAGE_VERSION " terminÈe\n",
+  fprintf(stdout,">>> Conversion du fichier %s au format MED V" PACKAGE_VERSION " termin√©e\n",
 	  _fileout);
 
   /* On libere la memoire */

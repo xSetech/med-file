@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,6 +15,7 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+
 #include <med.h>
 #include "med_config.h"
 #include "med_outils.h"
@@ -25,8 +26,8 @@
  * - Nom de la fonction _MEDcstring
  * - Description : convertit une chaine de caracteres C en 
  *                 nouvelle chaine de caracteres sans blancs terminaux
- *                 Cette opÈration est rÈalisÈe ‡ partir du buffer source
- *                 dans le buffer destination dÈj‡ allouÈ de taille supposÈe
+ *                 Cette op√©ration est r√©alis√©e √† partir du buffer source
+ *                 dans le buffer destination d√©j√† allou√© de taille suppos√©e
  *                 suffisante.
  * - Parametres :
  *     - source (IN)          : la chaine C
@@ -51,7 +52,7 @@ med_err _MEDcstring(char *source, char *dest)
       long_reelle--;
     }
   if ( *temoin == ' ') long_reelle = 0;
-  ISCRUTE(long_reelle);
+/*   ISCRUTE_int(long_reelle); */
 
   for (i=0;i<long_reelle+1;i++)
     *(dest+i) = *(source+i);

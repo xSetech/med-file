@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,21 +15,19 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 #include <string.h>
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "med21.h"
 #include "med_hdfi21.h"
@@ -48,7 +46,7 @@ void MAJ_21_22_maillages(med_idt fid)
   
   /* Lecture du nombre de maillages */
   n = 0;
-  _MEDnObjets(fid,MED_MAA,&n);
+  _MEDnObjets(fid,(char *) MED_MAA,&n);
   EXIT_IF(n < 0,"Erreur a la lecture du nombre de maillage",NULL);
 
   /* 
@@ -58,7 +56,7 @@ void MAJ_21_22_maillages(med_idt fid)
    */
   for (i=0;i<n;i++) {
     /* on recupere le nom du maillage */
-    ret = _MEDobjetIdentifier(fid,MED_MAA,i,nom);
+    ret = _MEDobjetIdentifier(fid,(char *) MED_MAA,i,nom);
     EXIT_IF(ret < 0,"Identification d'un maillage",NULL);
     fprintf(stdout,"  >>> Normalisation du maillage [%s] \n",nom);
 
@@ -66,7 +64,7 @@ void MAJ_21_22_maillages(med_idt fid)
     strcpy(chemin,MED_MAA);
     strcat(chemin,nom);
     gid = _MEDdatagroupOuvrir(fid,chemin); 
-    EXIT_IF(gid < 0,"Accès au maillage",nom);
+    EXIT_IF(gid < 0,"AccÃ¨s au maillage",nom);
 
     /* lecture de la dimension du maillage */
     ret = _MEDattrEntierLire(gid,(char *)(MED_NOM_DIM),&dimension);
@@ -80,19 +78,19 @@ void MAJ_21_22_maillages(med_idt fid)
     
     /* Mise a jour des noeuds du maillage */ 
     MAJ_21_22_noeuds_maillage(gid,dimension);  
-    fprintf(stdout,"  ... Normalisation des noeuds effectuée ... \n");
+    fprintf(stdout,"  ... Normalisation des noeuds effectuÃ©e ... \n");
     
-    /* Mise a jour des éléments du maillage */ 
+    /* Mise a jour des Ã©lÃ©ments du maillage */ 
     MAJ_21_22_elements_maillage(gid,dimension);  
-    fprintf(stdout,"  ... Normalisation des éléments effectuée ... \n");
+    fprintf(stdout,"  ... Normalisation des Ã©lÃ©ments effectuÃ©e ... \n");
     
     /* Mise a jour des familles du maillage */
     MAJ_21_22_familles_maillage(gid);
-    fprintf(stdout,"  ... Normalisation des familles effectuée ... \n");
+    fprintf(stdout,"  ... Normalisation des familles effectuÃ©e ... \n");
     
     /* On ferme tout */
     ret = _MEDdatagroupFermer(gid);
-    EXIT_IF(ret < 0,"Fermeture de l'accès au maillage",NULL);
+    EXIT_IF(ret < 0,"Fermeture de l'accÃ¨s au maillage",NULL);
 
     fprintf(stdout,"  >>> Normalisation du maillage [%s] ... OK ... \n",nom);
   }

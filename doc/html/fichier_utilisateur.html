@@ -1,320 +1,39 @@
-<HTML>
-<HEAD>
-
-   <TITLE>MED-fichier V2.3</TITLE>
-
-</HEAD>
-<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
-<!--debut bandeau-->&nbsp;
-<HR NOSHADE>
-
-<CENTER>
-<TABLE width=80%>
-<TR>
-<TD>
-<H2> <FONT COLOR="#FF0000">
-<CENTER>
-Documentation de la biliothèque MED-fichier V2.3 : Guide d'utilisation - Module "MED_Fichier".
-</CENTER> 
-</FONT>
-</H2>
-</TD>
-</TR>
-</TABLE>
-</CENTER>
-
-<HR NOSHADE>
-
-<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
-<TR>
-<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
-</TR>
-<TR>
-<TD>
-<UL>
-<LI> <A HREF="#1.">Introduction</A>
-<LI> <A HREF="#2.">Modèles de programmation</A>
-<UL>
-<LI> <A HREF="#2.1">Mode d'accès à un fichier</A>
-<LI> <A HREF="#2.2">Créer, ouvrir, fermer un fichier</A>
-<LI> <A HREF="#2.8">Ecrire, lire un en-tête de fichier</A>
-<LI> <A HREF="#2.4">Tester la conformité d'un fichier</A>
-<LI> <A HREF="#2.6">Monter, démonter un fichier</A>
-</UL>
-<LI> <A HREF="#3.">Exemples de programmation</A>
-<UL>
-<LI> <A HREF="#3.3">Exemples d'accès à un fichier</A>
-<LI> <A HREF="#3.5">Exemple de test de la conformité d'un fichier</A>
-<LI> <A HREF="#3.7">Exemple de montage et démontage de fichier</A>
-</UL>
-</UL>
-</TD>
-</TR>
-</TABLE>
-
-<P>
-<A HREF="user_guide.html">Retour à la page de garde du guide d'utilisation</A>
+<A NAME="____Ouvrir et fermer un fichier MED____">
+<P><A NAME="2.2"></A><SPAN STYLE="font-style: normal">La d&eacute;finition
+du mode d'acc&egrave;s &agrave; un fichier se fait lors de
+l'ouverture de ce fichier avec la routine \ref MEDfileOpen / \ref
+mfiope. Les diff&eacute;rents modes d'acc&egrave;s possibles sont :
+cr&eacute;ation (\ref MED_ACC_CREAT) ouverture en lecture seule (\ref
+</SPAN><EM><SPAN STYLE="font-style: normal">MED_ACC_RDONLY),
+ouverture en lecture/&eacute;criture (\ref MED_ACC_RDWR), ouverture
+en lecture/&eacute;criture avec ajout (\ref MED_ACC_RDEXT). Dans ce
+dernier mode, l'&eacute;criture n'est possible que pour ajouter dans
+le fichier de nouvelles donn&eacute;es (un erreur est g&eacute;n&eacute;r&eacute;e
+si la donn&eacute;e existe d&eacute;j&agrave;). </SPAN></EM><SPAN STYLE="font-style: normal">Cette
+routine renvoie un identificateur entier (ID) qui sera utilis&eacute;
+par les autres routines de l'API pour acc&eacute;der aux donn&eacute;es
+internes du fichier. </SPAN>
 </P>
-
-<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
-
-<H1> <A NAME="1.">Introduction</A></H1>
-
-<P>
-Les routines disponibles permettent de :
-<UL>
-<LI> Créer un fichier MED.
-<LI> Ouvrir (en lecture ou en écriture) un fichier existant.
-<LI> Fermer un fichier.
-<LI> Accéder au numéro de version de la bibliothèque MED que l'on utilise.
-<LI> Lire dans un fichier le numéro de version de la bibliothèque MED qui a été utilisée  pour
-     le créer.
-<LI> Tester si le fichier que l'on veut lire a été créé avec la même version de bibliothèque MED
-     que celle qu'on utilise pour le lire.
-<LI> Tester si le fichier que l'on veut lire est au format HDF V5. 
-<LI> Monter dans le fichier MED courant le contenu d'un autre fichier MED.
-<LI> Démonter un fichier précédemment monté.
-<LI> Ecrire/lire un en-tête de fichier.
-</UL>
+<P STYLE="font-style: normal">La routine \ref MEDfileClose / \ref
+mficlo permet de fermer un fichier.</P>
+<P STYLE="font-style: normal"><A NAME="2.8"></A>Il est possible
+d'&eacute;crire dans le fichier un en-t&ecirc;te qui comporte au plus
+\ref MED_COMMENT_SIZE caract&egrave;res. Cet en-t&ecirc;te est
+purement descriptif et &agrave; usage optionnel. La routine \ref
+MEDfileCommentWr / \ref mficow permet d'&eacute;crire un en-t&ecirc;te
+dans un fichier, la routine \ref MEDfileCommentRd / \ref mficor en
+permet la lecture.</P>
+<P STYLE="font-style: normal">\include test1.c</P>
+<P STYLE="font-style: normal"><A NAME="____Cr&eacute;er ouvrir et fermer un fichier MED____"></A>
+Diff&eacute;rentes routines permettent de v&eacute;rifier la
+compatibilit&eacute; d'un fichier. La routine \ref
+MEDfileCompatibility / \ref mficom permet de v&eacute;rifier &agrave;
+la fois si le fichier est au format HDF5 et s'il correspond &agrave;
+un fichier MED compatible avec la biblioth&egrave;que. L'appel &agrave;
+cette routine doit se faire avant ouverture du fichier. Les routines
+\ref MEDfileNumVersionRd / \ref mfinvr et \ref MEDfileStrVersionRd /
+\ref mfisvr vont lire avec quelle version de MED le fichier a &eacute;t&eacute;
+cr&eacute;&eacute;. 
 </P>
+<P STYLE="font-style: normal">\include test18.c</P>
 
-<P>
-Le détail de ces routines est précisé dans la rubrique du <A HREF="fichier_reference.html">guide de référence du module "MED_Fichier"</A>.
-</P>
-
-<H1> <A NAME="2.">Modèles de programmation</A></H1>
-
-<H3> <A NAME="2.1">Mode d'accès à un fichier</A></H3>
-
-<P>
-La définition du mode d'accès à un fichier se fait lors de l'ouverture de ce fichier
-avec la routine <I>MEDouvrir/efouvr</i>. 
-Les différents modes d'accès possibles sont :
-<UL>
-<LI> <i>MED_LECTURE</i> : Ouverture en lecture seule. Il est alors impossible de modifier le contenu du fichier. 
-<LI> <i>MED_LECTURE_ECRITURE</i> : Ouverture en lecture/écriture du fichier. Si une donnée existe
-     déjà et qu'on la réécrit, elle est écrasée. 
-<LI> <i>MED_LECTURE_AJOUT</i> : Ouverture en lecture/écriture du fichier. L'écriture n'est possible que pour
-     ajouter de nouvelles données : si une donnée existe et qu'on tente de la réécrire dans le fichier, une erreur est générée.
-<LI> <i>MED_CREATION</i> : Création du fichier s'il n'existe pas, écrasement sinon.
-</UL>
-</P>
-
-<P>
-Si on ouvre plusieurs fichiers MED en même temps, ces fichiers doivent être ouverts
-selon le même mode d'accès.
-</P>
-
-<H3> <A NAME="2.2">Créer, ouvrir, fermer un fichier</A></H3>
-
-<P>
-La création d'un nouveau fichier ou l'ouverture d'un fichier existant se
-fait par l'intermédiaire de la routine <i>MEDouvrir/efouvr</i>. Le 
-mode d'accès est spécifié par la valeur du paramètre <i>acces</i>. 
-Cette routine renvoie un identificateur entier (ID) qui sera
-utilisé par les autres routines de l'API pour accéder aux 
-données internes du fichier. 
-</P>
-
-<P>
-La routine <i>MEDfermer/efferm</i> permet de fermer
-le fichier dont l'identificateur (ID) lui est passé en paramètre. 
-</P>
-
-<H3> <A NAME="2.8">Ecrire, lire un en-tête de fichier</A></H3>
-
-<P>
-Lors de la création ou de l'ouverture d'un fichier
-selon un des différents modes d'écriture possibles, 
-on peut écrire dans le fichier un en-tête qui comporte au plus
-MED_TAILLE_DESC (200) caractères. Cet en-tête est
-purement descriptif et est à la discrétion de l'utilisateur.
-</P>
-<P>
-L'écriture d'un en-tête de fichier se fait par l'intermédiaire 
-de la routine <i>MEDfichDesEcr/effide</i>. L'écriture
-d'un en-tête dans un fichier MED est optionnelle.
-</P>
-
-<P>
-Pour lire un en-tête dans un fichier, on dispose de deux routines :
-<ul>
-<li> La première <i>MEDlFichDes/eflfde</i> permet
-     lire la taille exacte de l'en-tête.
-<Li> La seconde <i>MEDfichEntete/effien</i>
-     permet de lire l'en-tête.
-</ul>
-La lecture d'un en-tête d'un fichier MED est optionnelle.
-</P>
-
-<H3> <A NAME="2.4">Tester la conformité d'un fichier</A></H3>
-
-<P>
-Avant d'ouvrir un fichier existant, il est possible de tester sa conformité
-avec le format MED-fichier V2.3 :
-<ul>
-<li> La routine <i>MEDformatConforme/effoco</i> permet de vérifier si 
-     le fichier est au bon format HDF (HDF 5). Cela permet de détecter 
-     par exemple un fichier MED V1.0 au format HDF V4.
-<li> La routine <i>MEDversionConforme/efveco</i> permet de vérifier si le
-     fichier a été créé avec la bibliothèque MED-fichier V2.3. 
-     Avertissement : il y a pas de compatibilité entre un fichier MED V2.1 et un fichier V2.3.
-     L'utilitaire "medimport" permet de convertir un fichier au format MED-fichier V2.1
-     dans un fichier au format V2.3.  
-</ul>
-</P>
-
-<P>
-De plus les deux fonctionnalités suivantes sont fournies par l'API :
-<ul>
-<li> La routine <i>MEDversionDonner/efvedo</i> permet de récupérer 
-     les trois entiers composant le numéro de version de la bibliothèque MED-fichier utilisée :
-     <ul>
-     <li> numéro majeur.
-     <li> numéro mineur.
-     <li> numéro de release.
-     </ul>
-<li> La routine <i>MEDversionLire/efveli</i> permet de lire dans un fichier 
-     MED que l'on a ouvert au préalable, les entiers composant le numéro de version 
-     de la bibliothèque MED-fichier qui a été utilisée pour créer ce fichier. 
-     Par exemple, dans le cas d'un fichier créé avec MED-fichier V2.2.2, on obtient :
-     <ul>
-     <li> numéro majeur : 2.
-     <li> numéro mineur : 2.
-     <li> numéro de release : 2.
-     </ul>
-     
-</ul>
-Ces 2 routines seront à terme utiles si doivent coexister différentes releases
-de MED-fichier V2.2. Elles permettront de voir si le fichier lu a été créé ou
-non avec la même release. 
-</P>
-
-<H3> <A NAME="2.6">Monter, démonter un fichier</A></H3>
-
-<P>
-Les données d'une étude peuvent être réparties dans des fichiers
-différents : 
-<ul>
-<li> Les maillages peuvent être dans un premier fichier.
-<LI> Les champs de résultat peuvent être dans un second fichier.
-</ul>
-</P>
-
-<P>
-Le mécanisme de montage de fichier fourni par l'API de MED-fichier
-permet de monter dans un fichier MED (que l'on a au préalable ouvert)
-les données contenues dans un autre fichier. 
-Le montage est sélectif : on monte soit les maillages, soit les champs.
-</P>
-
-<p>
-Le mécanisme de montage dépend de 2 routines :
-<ul>
-<li> La routine <i>MEDmonter/efmont</i> permet de créer un point 
-     de montage dans le fichier courant. Ce point de montage permet
-     d'accéder de manière transparente soit aux maillages, soit aux champs
-     de résultats d'un fichier distinct du fichier courant. 
-<LI> La routine <i>MEDdemonter/efdemo</I> permet de desactiver
-     un point de montage. 
-</ul>
-</p>
-
-<P> 
-Remarques  : 
-<ul>
-<li> Un point de montage masque temporairement les données
-     du fichier courant. Exemple : si on monte dans le fichier courant les 
-     maillages d'un autre fichier, les propres maillages du fichier courant sont 
-     inaccessibles tant que le montage est actif. 
-<LI> Pour un type de donnée (champ ou maillage), on ne peut avoir qu'un seul
-     point de montage actif. Ce la signifie que dans un fichier on a au plus
-     deux points de montages actifs : un sur les maillages, un sur les champs.
-<LI> Une fois le démontage effectué, les données 
-     précédemment montées ne sont plus accessibles et les données 
-     du fichier local qui étaient éventuellement masquées redeviennent 
-     visibles. 
-</ul>
-</P>
-
-<H1> <A NAME="3.">Exemples de programmation</A></H1>
-
-<H3> <A NAME="3.3">Exemples d'accès à un fichier</A></H3>
-
-<P>
-Le programme suivant :
-<UL>
-<LI> Crée un fichier de nom "test1.med".
-<LI> Y dépose un en-tête.
-<LI> Ferme le fichier.
-<LI> Ouvre le fichier en mode MED_LECTURE.
-<LI> Ferme le fichier.
-</UL>
-</P>
-<P>
-Accès aux sources :
-<ul>
-<li> Version <A TARGET="top" HREF="../tests/test1.c.html">C</A>.
-<li> Version <A TARGET="top" HREF="../tests/test1.f.html">FORTRAN</A>.
-</ul>
-</P>
-
-<H3> <A NAME="3.5">Exemple de test de la conformité d'un fichier</A></H3>
-
-<P>
-Le programme suivant :
-<ul>
-<li> Crée puis ferme un fichier de nom "test18.med".
-<li> Récupère et affiche le numéro de version de la bibliothèque MED-fichier.
-<li> Teste la conformité du fichier "test18.med" vis-à-vis du format HDF 5.
-<li> Teste la conformité du fichier "test18.med" vis-à-vis de la version de MED-fichier utilisée.
-<li> Ouvre le fichier "test18.med" en mode MED_LECTURE.
-<li> Lit dans "test18.med" le numéro de version de MED-fichier qui a été utilisée
-     pour créer ce fichier. En l'occurence, on récupère les entiers : 2,2 et 3.
-<li> Ferme le fichier "test18.med".
-</ul>
-</P>
-
-<P>
-Accès aux sources :
-<ul>
-<li> En <A TARGET="top" HREF="../tests/test18.c.html">C</A>.
-<li> En <A TARGET="top" HREF="../tests/test18.f.html">FORTRAN</A>.
-</ul>
-</P>
-
-<H3> <A NAME="3.7">Exemple de montage et démontage de fichier</A></H3>
-
-<P>
-Le programme suivant :
-<ul>
-<LI> Ouvre en mode MED_LECTURE_AJOUT le fichier de nom "test2.med".
-     Ce fichier existe déjà et contient des maillages.
-<LI> Monte dans "test2.med" les champs du fichier de nom "test10.med".
-     Le fichier "test10.med" existe déjà.
-<LI> Consulte les champs désormais visibles dans "test2.med" suite au montage.
-<LI> Désactive le point de montage.
-<LI> Vérifie que les champs de ne sont plus visibles dans "test2.med".
-<LI> Ferme le fichier "test2.med".
-<LI> Crée un fichier "test20.med".
-<LI> Monte dans "test20.med" les champs du fichier "test10.med"
-     et les maillages de "test2.med" 
-<LI> Vérifie que les maillages et champs ainsi montés sont visibles dans
-     "test20.med".
-<LI> Désactive les deux points de montage.
-<LI> Ferme le fichier "test20.med".
-</ul>
-</P>
-
-<P>
-Accès aux sources :
-<ul>
-<li> En <A TARGET="top" HREF="../tests/test20.c.html">C</A>.
-<li> En <A TARGET="top" HREF="../tests/test20.f.html">FORTRAN</A>.
-</ul>
-</P>
-
-<HR NOSHADE>
-
-</BODY>
-</HTML>

@@ -1,0 +1,1304 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Guide de référence du module MEDstructElement</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>Guide de référence du module MEDstructElement</h1><table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gadaad15d6beac5cd36a36587894afa35c">MEDmeshStructElementVarAttRd</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> mgeotype, const char *const varattname, void *const value)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine lit les valeurs d'un attribut caractéristique variable sur les éléments de structure d'un maillage de calcul.  <a href="#gadaad15d6beac5cd36a36587894afa35c"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gaed9f6190a4592f72c603a15b53c5f697">MEDmeshStructElementVarAttWr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> mgeotype, const char *const varattname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nbofentity, const void *const value)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine écrit les valeurs d'un attribut caractéristique variable sur les éléments de structure d'un maillage de calcul.  <a href="#gaed9f6190a4592f72c603a15b53c5f697"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#ga09f7085855b24af662c32291d0816a59">MEDnStructElement</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine renvoie le nombre de modèles d'éléments de structure.  <a href="#ga09f7085855b24af662c32291d0816a59"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#ga40d7f05b412bc08666b765a25c0388a1">MEDstructElementAttSizeof</a> (<a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> atttype)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine renvoie la taille en octets du type élémentaire <em>atttype</em>.  <a href="#ga40d7f05b412bc08666b765a25c0388a1"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gae5ba3a85f2dd523d8ada99e725687f2e">MEDstructElementConstAttInfo</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const int attit, char *const constattname, <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> *const constatttype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofcomponent, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const sentitytype, char *const profilename, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const profilesize)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un attribut constant de modèle d'élément de structure par itération.  <a href="#gae5ba3a85f2dd523d8ada99e725687f2e"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gaf3b2f7703510572b40c2bdfce8aae5b8">MEDstructElementConstAttInfoByName</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const char *const constattname, <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> *const constatttype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofcomponent, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const sentitytype, char *const profilename, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const profilesize)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un attribut constant de modèle d'élément de structure à partir de son nom.  <a href="#gaf3b2f7703510572b40c2bdfce8aae5b8"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gad1ed6ae520fcf95a45b6496b32a7a530">MEDstructElementConstAttRd</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const char *const constattname, void *const value)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine lit la valeur d'un attribut caractéristique constant d'un modèle d'éléments de structure.  <a href="#gad1ed6ae520fcf95a45b6496b32a7a530"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gac306e3cc102e8929395023a87b3583c9">MEDstructElementConstAttWithProfileWr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const char *const constattname, const <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> constatttype, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nbofcomponent, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> sentitytype, const char *const profilename, const void *const value)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure.  <a href="#gac306e3cc102e8929395023a87b3583c9"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gab8e4a89056e222612289ec3a1a7d841b">MEDstructElementConstAttWr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const elementname, const char *const constattname, const <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> constatttype, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nbofcomponent, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> sentitytype, const void *const value)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure.  <a href="#gab8e4a89056e222612289ec3a1a7d841b"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#ga018cf42798055d8cd2a8ec80f733d31d">MEDstructElementCr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> modeldim, const char *const supportmeshname, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> sentitytype, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> sgeotype)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de créer un nouveau modèle d'éléments de structure dans un fichier MED.  <a href="#ga018cf42798055d8cd2a8ec80f733d31d"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gaf49779dbddeb78a562de0f913d3d087c">MEDstructElementGeotype</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine renvoie le type géométrique <em>mgeotype</em> associé au modèle d'éléments de structure de nom <em>modelname</em>.  <a href="#gaf49779dbddeb78a562de0f913d3d087c"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#ga8a4ac6e71346374adb493581a91a70cd">MEDstructElementInfo</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const int mit, char *const modelname, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const mgeotype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const modeldim, char *const supportmeshname, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const sentitytype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const snbofnode, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const snbofcell, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const sgeotype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofconstantattribute, <a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const anyprofile, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofvariableattribute)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un modèle d'élément de structure par itération.  <a href="#ga8a4ac6e71346374adb493581a91a70cd"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gad39e4da074b1bad6bb7a76c65cce36c0">MEDstructElementInfoByName</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const mgeotype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const modeldim, char *const supportmeshname, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const sentitytype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const snbofnode, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const snbofcell, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const sgeotype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofconstantattribute, <a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const anyprofile, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofvariableattribute)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un modèle d'élément de structure à partir de son nom.  <a href="#gad39e4da074b1bad6bb7a76c65cce36c0"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gab6cc5a1b97bee5ee0126092dd9d65771">MEDstructElementName</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> mgeotype, char *const modelname)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine renvoie le nom du modèle d'éléments de structure associé au type <em>mgeotype</em>.  <a href="#gab6cc5a1b97bee5ee0126092dd9d65771"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gafac315a6f5c947127f1c1db180201765">MEDstructElementVarAttCr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const char *const varattname, const <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> varatttype, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nbofcomponent)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine déclare la présence d'un attribut caractéristique variable attaché aux éléments de type <em>modelname</em>.  <a href="#gafac315a6f5c947127f1c1db180201765"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gab02e71f26301fd6a9710f759751000f6">MEDstructElementVarAttInfo</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const int attit, char *const varattname, <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> *const varatttype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofcomponent)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un attribut variable de modèle d'élément de structure par itération.  <a href="#gab02e71f26301fd6a9710f759751000f6"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00816.html#gacd6b20b0900bd33b3fff6c6c1220b990">MEDstructElementVarAttInfoByName</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const modelname, const char *const varattname, <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> *const varatttype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nbofcomponent)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine décrit les caractéristiques d'un attribut variable de modèle d'élément de structure à partir de son nom.  <a href="#gacd6b20b0900bd33b3fff6c6c1220b990"></a><br/></td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="gadaad15d6beac5cd36a36587894afa35c"></a><!-- doxytag: member="MEDmeshStructElementVarAttRd.c::MEDmeshStructElementVarAttRd" ref="gadaad15d6beac5cd36a36587894afa35c" args="(const med_idt fid, const char *const meshname, const med_int numdt, const med_int numit, const med_geometry_type mgeotype, const char *const varattname, void *const value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDmeshStructElementVarAttRd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>mgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>varattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const &nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine lit les valeurs d'un attribut caractéristique variable sur les éléments de structure d'un maillage de calcul. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mgeotype</em>&nbsp;</td><td>Type géométrique associé au modèle d'éléments de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>varattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique variable (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>value</em>&nbsp;</td><td>Tableau des valeurs. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine lit les valeurs de l'attribut caractéristique variable <em>varattname</em> sur les éléments de structure de type <em>mgeotype</em> du maillage de calcul <em>meshname</em> . Si la connectivité de ces éléments est écrite en suivant un profil, les éléments concernés par la lecture de l'attribut sont ceux du profil. Si le type de l'attribut est <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8af8c39990c775c4813629cfb6947cbc9e">MED_ATT_NAME</a> , chaque chaîne de caractères est de taille <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </p>
+
+<p>Définition à la ligne <a class="el" href="a00438_source.html#l00043">43</a> du fichier <a class="el" href="a00438_source.html">MEDmeshStructElementVarAttRd.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaed9f6190a4592f72c603a15b53c5f697"></a><!-- doxytag: member="MEDmeshStructElementVarAttWr.c::MEDmeshStructElementVarAttWr" ref="gaed9f6190a4592f72c603a15b53c5f697" args="(const med_idt fid, const char *const meshname, const med_int numdt, const med_int numit, const med_geometry_type mgeotype, const char *const varattname, const med_int nbofentity, const void *const value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDmeshStructElementVarAttWr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>mgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>varattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>nbofentity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *const &nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine écrit les valeurs d'un attribut caractéristique variable sur les éléments de structure d'un maillage de calcul. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mgeotype</em>&nbsp;</td><td>Type géométrique associé au modèle d'éléments de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>varattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique variable (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofentity</em>&nbsp;</td><td>Nombre d'entités de même type géométrique constituant globalement le maillage. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>value</em>&nbsp;</td><td>Tableau des valeurs. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine écrit les valeurs de l'attribut caractéristique variable <em>varattname</em> sur les éléments de structure de type <em>mgeotype</em> du maillage de calcul <em>meshname</em> . Si la connectivité de ces éléments est écrite en suivant un profil, les éléments concernés par l'écriture de l'attribut sont ceux du profil. Si le type de l'attribut est <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8af8c39990c775c4813629cfb6947cbc9e">MED_ATT_NAME</a> , chaque chaîne de caractères est de taille <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </p>
+
+<p>Définition à la ligne <a class="el" href="a00439_source.html#l00042">42</a> du fichier <a class="el" href="a00439_source.html">MEDmeshStructElementVarAttWr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga09f7085855b24af662c32291d0816a59"></a><!-- doxytag: member="MEDnStructElement.c::MEDnStructElement" ref="ga09f7085855b24af662c32291d0816a59" args="(const med_idt fid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> MEDnStructElement </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine renvoie le nombre de modèles d'éléments de structure. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_int</em>&nbsp;</td><td>Nombre de modèles d'éléments de structure</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine renvoie le nombre de modèles d'éléments de structure. </p>
+
+<p>Définition à la ligne <a class="el" href="a00490_source.html#l00035">35</a> du fichier <a class="el" href="a00490_source.html">MEDnStructElement.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga40d7f05b412bc08666b765a25c0388a1"></a><!-- doxytag: member="MEDstructElementAttSizeof.c::MEDstructElementAttSizeof" ref="ga40d7f05b412bc08666b765a25c0388a1" args="(med_attribute_type atttype)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MEDstructElementAttSizeof </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a>&nbsp;</td>
+          <td class="paramname"> <em>atttype</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine renvoie la taille en octets du type élémentaire <em>atttype</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>atttype</em>&nbsp;</td><td>Type MED de l'attribut caractéristique </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>int</em>&nbsp;</td><td>Taille du type d'attribut </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine renvoie la taille en octets du type élémentaire <em>atttype</em>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00535_source.html#l00036">36</a> du fichier <a class="el" href="a00535_source.html">MEDstructElementAttSizeof.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gae5ba3a85f2dd523d8ada99e725687f2e"></a><!-- doxytag: member="MEDstructElementConstAttInfo.c::MEDstructElementConstAttInfo" ref="gae5ba3a85f2dd523d8ada99e725687f2e" args="(const med_idt fid, const char *const modelname, const int attit, char *const constattname, med_attribute_type *const constatttype, med_int *const nbofcomponent, med_entity_type *const sentitytype, char *const profilename, med_int *const profilesize)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementConstAttInfo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>attit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>constattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>constatttype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nbofcomponent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>sentitytype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>profilename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>profilesize</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine décrit les caractéristiques d'un attribut constant de modèle d'élément de structure par itération. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>attit</em>&nbsp;</td><td>Itérateur sur les attributs caractéristiques </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique constant (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constatttype</em>&nbsp;</td><td>Type MED de l'attribut caractéristique constant </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofcomponent</em>&nbsp;</td><td>Nombre de composantes. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sentitytype</em>&nbsp;</td><td><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a> si des mailles sont présentes dans <em>supportmeshname</em>, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a> sinon </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>profilename</em>&nbsp;</td><td>Nom du profil utilisé (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> ) ou (<a class="el" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a> | <a class="el" href="a00174.html#a35f886ccd78c3f756148e02b768dae9c">MED_ALLENTITIES_PROFILE</a> ) s'il n'y a pas de profil. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>profilesize</em>&nbsp;</td><td>Taille du profil.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine décrit les caractéristiques d'un attribut constant de modèle d'élément de structure par itération. A chaque itération <em>attit</em> (&gt;0) la routine décrit l'attribut constant <em>constattname</em> du modèle d'élément de structure <em>modelname</em> en indiquant le type MED de l'attribut <em>constatttype</em> et son nombre de composantes <em>nbofcomponent</em>. Les entités du maillage support concernées sont de type <em>sentitytype</em> et éventuellement énumérées par un profile <em>profilename</em> de taille <em>profilesize</em>. </p>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gaf3b2f7703510572b40c2bdfce8aae5b8" title="Cette routine décrit les caractéristiques d&#39;un attribut constant de modèle...">MEDstructElementConstAttInfoByName</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00537_source.html#l00045">45</a> du fichier <a class="el" href="a00537_source.html">MEDstructElementConstAttInfo.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaf3b2f7703510572b40c2bdfce8aae5b8"></a><!-- doxytag: member="MEDstructElementConstAttInfoByName.c::MEDstructElementConstAttInfoByName" ref="gaf3b2f7703510572b40c2bdfce8aae5b8" args="(const med_idt fid, const char *const modelname, const char *const constattname, med_attribute_type *const constatttype, med_int *const nbofcomponent, med_entity_type *const sentitytype, char *const profilename, med_int *const profilesize)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementConstAttInfoByName </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>constattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>constatttype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nbofcomponent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>sentitytype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>profilename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>profilesize</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine décrit les caractéristiques d'un attribut constant de modèle d'élément de structure à partir de son nom. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique constant (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constatttype</em>&nbsp;</td><td>Type MED de l'attribut caractéristique constant </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofcomponent</em>&nbsp;</td><td>Nombre de composantes. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sentitytype</em>&nbsp;</td><td><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a> si des mailles sont présentes dans <em>supportmeshname</em>, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a> sinon </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>profilename</em>&nbsp;</td><td>Nom du profil utilisé (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> ) ou (<a class="el" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a> | <a class="el" href="a00174.html#a35f886ccd78c3f756148e02b768dae9c">MED_ALLENTITIES_PROFILE</a> ) s'il n'y a pas de profil. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>profilesize</em>&nbsp;</td><td>Taille du profil.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine décrit les caractéristiques d'un attribut constant de modèle d'élément de structure à partir de son nom. A partir du nom de l'attribut constant <em>constattname</em> du modèle d'élément de structure <em>modelname</em>, la routine indique le type MED de l'attribut <em>constatttype</em> et son nombre de composantes <em>nbofcomponent</em>. Les entités du maillage support concernées sont de type <em>sentitytype</em> et éventuellement énumérées par un profile <em>profilename</em> de taille <em>profilesize</em>. </p>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gae5ba3a85f2dd523d8ada99e725687f2e" title="Cette routine décrit les caractéristiques d&#39;un attribut constant de modèle...">MEDstructElementConstAttInfo</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00538_source.html#l00044">44</a> du fichier <a class="el" href="a00538_source.html">MEDstructElementConstAttInfoByName.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gad1ed6ae520fcf95a45b6496b32a7a530"></a><!-- doxytag: member="MEDstructElementConstAttRd.c::MEDstructElementConstAttRd" ref="gad1ed6ae520fcf95a45b6496b32a7a530" args="(const med_idt fid, const char *const modelname, const char *const constattname, void *const value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementConstAttRd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>constattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const &nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine lit la valeur d'un attribut caractéristique constant d'un modèle d'éléments de structure. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique constant (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>value</em>&nbsp;</td><td>Tableau des valeurs.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine lit la valeur de l'attribut caractéristique constant <em>constattname</em> attaché à un (sous)ensemble d'entités de type <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a> ou <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a> du maillage support du modèle d'éléments de structure <em>modelname</em>. </p>
+<dl class="remark"><dt><b>Remarques:</b></dt><dd>L'entrelacement des valeurs est toujours en mode <a class="el" href="a00174.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>. </dd></dl>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gac306e3cc102e8929395023a87b3583c9" title="Cette routine définit un attribut caractéristique constant d&#39;un modèle d&#39;éléments...">MEDstructElementConstAttWithProfileWr</a> </dd>
+<dd>
+<a class="el" href="a00816.html#gab8e4a89056e222612289ec3a1a7d841b" title="Cette routine définit un attribut caractéristique constant d&#39;un modèle d&#39;éléments...">MEDstructElementConstAttWr</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00539_source.html#l00042">42</a> du fichier <a class="el" href="a00539_source.html">MEDstructElementConstAttRd.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gac306e3cc102e8929395023a87b3583c9"></a><!-- doxytag: member="MEDstructElementConstAttWithProfileWr.c::MEDstructElementConstAttWithProfileWr" ref="gac306e3cc102e8929395023a87b3583c9" args="(const med_idt fid, const char *const modelname, const char *const constattname, const med_attribute_type constatttype, const med_int nbofcomponent, const med_entity_type sentitytype, const char *const profilename, const void *const value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementConstAttWithProfileWr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>constattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a>&nbsp;</td>
+          <td class="paramname"> <em>constatttype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>nbofcomponent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>sentitytype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>profilename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *const &nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique constant (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constatttype</em>&nbsp;</td><td>Type MED de l'attribut caractéristique constant </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofcomponent</em>&nbsp;</td><td>Nombre de composantes. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sentitytype</em>&nbsp;</td><td><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a> si des mailles sont présentes dans <em>supportmeshname</em>, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a> sinon </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>profilename</em>&nbsp;</td><td>Nom du profil utilisé (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> ) ou (<a class="el" href="a00174.html#aaa89a5e5e6d32de69614b70cf74e29cc">MED_NO_PROFILE</a> | <a class="el" href="a00174.html#a35f886ccd78c3f756148e02b768dae9c">MED_ALLENTITIES_PROFILE</a> ) s'il n'y a pas de profil. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>value</em>&nbsp;</td><td>Tableau des valeurs. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine définit l'attribut <em>constattname</em> de valeur constante <em>value</em> à <em>nbofcomponent</em> composantes. Cette valeur est affectée aux entités du type <em>sentitytype</em> du modèle <em>modelname</em> choisies selon le profil <em>profilename</em>. Si l'attribut caractéristique possède une valeur différente sur certaines entités du maillage support il est necessaire de créer une suite de nom d'attributs avec des profils différents. </p>
+<dl class="remark"><dt><b>Remarques:</b></dt><dd>L'entrelacement des valeurs est toujours en mode <a class="el" href="a00174.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>. </dd></dl>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gab8e4a89056e222612289ec3a1a7d841b" title="Cette routine définit un attribut caractéristique constant d&#39;un modèle d&#39;éléments...">MEDstructElementConstAttWr</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00540_source.html#l00044">44</a> du fichier <a class="el" href="a00540_source.html">MEDstructElementConstAttWithProfileWr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gab8e4a89056e222612289ec3a1a7d841b"></a><!-- doxytag: member="MEDstructElementConstAttWr.c::MEDstructElementConstAttWr" ref="gab8e4a89056e222612289ec3a1a7d841b" args="(const med_idt fid, const char *const elementname, const char *const constattname, const med_attribute_type constatttype, const med_int nbofcomponent, const med_entity_type sentitytype, const void *const value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementConstAttWr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>elementname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>constattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a>&nbsp;</td>
+          <td class="paramname"> <em>constatttype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>nbofcomponent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>sentitytype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *const &nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine définit un attribut caractéristique constant d'un modèle d'éléments de structure. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>elementname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique constant (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>constatttype</em>&nbsp;</td><td>Type MED de l'attribut caractéristique constant </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofcomponent</em>&nbsp;</td><td>Nombre de composantes. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sentitytype</em>&nbsp;</td><td><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a> si des mailles sont présentes dans <em>supportmeshname</em>, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a> sinon </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>value</em>&nbsp;</td><td>Tableau des valeurs. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine définit l'attribut <em>constattname</em> de valeur constante <em>value</em> à <em>nbofcomponent</em> composantes. </p>
+<dl class="remark"><dt><b>Remarques:</b></dt><dd>L'entrelacement des valeurs est toujours en mode <a class="el" href="a00174.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>. </dd></dl>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gac306e3cc102e8929395023a87b3583c9" title="Cette routine définit un attribut caractéristique constant d&#39;un modèle d&#39;éléments...">MEDstructElementConstAttWithProfileWr</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00541_source.html#l00043">43</a> du fichier <a class="el" href="a00541_source.html">MEDstructElementConstAttWr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga018cf42798055d8cd2a8ec80f733d31d"></a><!-- doxytag: member="MEDstructElementCr.c::MEDstructElementCr" ref="ga018cf42798055d8cd2a8ec80f733d31d" args="(const med_idt fid, const char *const modelname, const med_int modeldim, const char *const supportmeshname, const med_entity_type sentitytype, const med_geometry_type sgeotype)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> MEDstructElementCr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>modeldim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>supportmeshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>sentitytype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>sgeotype</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de créer un nouveau modèle d'éléments de structure dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modeldim</em>&nbsp;</td><td>La dimension du modèle d'élément de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>supportmeshname</em>&nbsp;</td><td>Nom du maillage support utilisé ou <a class="el" href="a00174.html#afd1f2684a3484575283e2a46f2d809da">MED_NO_NAME</a> </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sentitytype</em>&nbsp;</td><td><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a> si des mailles sont présentes dans <em>supportmeshname</em>, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a> sinon </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sgeotype</em>&nbsp;</td><td>Type géométrique des mailles utilisées dans <em>supportmeshname</em> ou <a class="el" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_geometry_type</em>&nbsp;</td><td>mgeotype Type géométrique associé au modèle d'éléments de structure </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine permet la création d'un nouveau modèle d'élément de structure nommé <em>modelname</em> et de type géométrique associé <em>mgeotype</em>. La création d'un nouveau modèle d'éléments de structure permet de définir par la suite des éléments de ce type dans les maillages de calcul ( <a class="el" href="a00811.html#gaff3f798edc063ea2264c9850389fc743">MEDmeshElementConnectivityWr</a> ). Le type d'entité de maillage des éléments de structure est <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a>. Le type géométrique de ces éléments est le type géométrique du modèle utilisé tel que retourné par MEDstructElementCr. </p>
+<dl class="remark"><dt><b>Remarques:</b></dt><dd><ul>
+<li>Le type géométrique crée est associé au nom du modèle <em>modelname</em>, sa valeur est locale au fichier MED. </li>
+<li>Les noms de modèles MED_.* sont réservés au modèle MED. </li>
+<li>Le maillage support MED_NO_NAME indique que le support est constitué d'un noeud du maillage de calcul (implique <em>sentitytype==MED_NODE</em>.) La connectivité implicite des éléments de ce type est constitué des noeuds du maillage de calcul (cf. MED_PARTICLE). </li>
+<li>Pour un maillage support constitué uniquement de n noeuds (implique <em>sentitytype==MED_NODE</em>), la connectivité des éléments de ce type est constitué de n noeuds pour chaque élément de structure du maillage de calcul. </li>
+<li>Pour un maillage support constitué de m mailles (implique <em>sentitytype==MED_CELL</em>), la connectivité des éléments de ce type dans le maillag de calcul est constitué de m numéros de mailles (du maillage de calcul) pour chaque élément de structure défini. Ces numéros de mailles apparaissent dans le même ordre que celui défini dans la connectivité du modèle. </li>
+</ul>
+</dd></dl>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gab6cc5a1b97bee5ee0126092dd9d65771" title="Cette routine renvoie le nom du modèle d&#39;éléments de structure associé au...">MEDstructElementName</a> </dd>
+<dd>
+<a class="el" href="a00816.html#gaf49779dbddeb78a562de0f913d3d087c" title="Cette routine renvoie le type géométrique mgeotype associé au modèle d&#39;éléments...">MEDstructElementGeotype</a> </dd>
+<dd>
+<a class="el" href="a00811.html#gaff3f798edc063ea2264c9850389fc743" title="Cette routine permet d&#39;écrire dans un maillage le tableau des connectivités...">MEDmeshElementConnectivityWr</a> </dd>
+<dd>
+<a class="el" href="a00811.html#gac5b9136db8c5f8a3c347eae677ad31d6" title="Cette routine permet d&#39;écrire dans un maillage le tableau des connectivités...">MEDmeshElementConnectivityAdvancedWr</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00542_source.html#l00050">50</a> du fichier <a class="el" href="a00542_source.html">MEDstructElementCr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaf49779dbddeb78a562de0f913d3d087c"></a><!-- doxytag: member="MEDstructElementGeotype.c::MEDstructElementGeotype" ref="gaf49779dbddeb78a562de0f913d3d087c" args="(const med_idt fid, const char *const modelname)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> MEDstructElementGeotype </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine renvoie le type géométrique <em>mgeotype</em> associé au modèle d'éléments de structure de nom <em>modelname</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>mgeotype</em>&nbsp;</td><td>Type géométrique associé au modèle d'éléments de structure </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine renvoie le type géométrique <em>mgeotype</em> associé au modèle d'éléments de structure de nom <em>modelname</em>. </p>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gab6cc5a1b97bee5ee0126092dd9d65771" title="Cette routine renvoie le nom du modèle d&#39;éléments de structure associé au...">MEDstructElementName</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00544_source.html#l00038">38</a> du fichier <a class="el" href="a00544_source.html">MEDstructElementGeotype.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga8a4ac6e71346374adb493581a91a70cd"></a><!-- doxytag: member="MEDstructElementInfo.c::MEDstructElementInfo" ref="ga8a4ac6e71346374adb493581a91a70cd" args="(const med_idt fid, const int mit, char *const modelname, med_geometry_type *const mgeotype, med_int *const modeldim, char *const supportmeshname, med_entity_type *const sentitytype, med_int *const snbofnode, med_int *const snbofcell, med_geometry_type *const sgeotype, med_int *const nbofconstantattribute, med_bool *const anyprofile, med_int *const nbofvariableattribute)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementInfo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>mit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>mgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>modeldim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>supportmeshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>sentitytype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>snbofnode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>snbofcell</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>sgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nbofconstantattribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const &nbsp;</td>
+          <td class="paramname"> <em>anyprofile</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nbofvariableattribute</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine décrit les caractéristiques d'un modèle d'élément de structure par itération. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mit</em>&nbsp;</td><td>Itérateur sur les modèles d'éléments de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mgeotype</em>&nbsp;</td><td>Type géométrique associé au modèle d'éléments de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modeldim</em>&nbsp;</td><td>La dimension du modèle d'élément de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>supportmeshname</em>&nbsp;</td><td>Nom du maillage support utilisé ou <a class="el" href="a00174.html#afd1f2684a3484575283e2a46f2d809da">MED_NO_NAME</a> </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sentitytype</em>&nbsp;</td><td><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a> si des mailles sont présentes dans <em>supportmeshname</em>, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a> sinon </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>snbofnode</em>&nbsp;</td><td>Nombre de noeuds du maillage support </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>snbofcell</em>&nbsp;</td><td>Nombre de mailles du maillage support </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sgeotype</em>&nbsp;</td><td>Type géométrique des mailles utilisées dans <em>supportmeshname</em> ou <a class="el" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a> </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofconstantattribute</em>&nbsp;</td><td>Nombre d'attributs caractéristiques constants </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>anyprofile</em>&nbsp;</td><td>Présence d'un profil quelconque </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofvariableattribute</em>&nbsp;</td><td>Nombre d'attributs caractéristiques variables</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine décrit les caractéristiques d'un modèle d'élément de structure par itération. A chaque itération <em>mit</em> (&gt;0) la routine décrit le modèle d'élément de structure <em>modelname</em> en indiquant le type géométrique <em>mgeotype</em> associé et la dimension <em>mdim</em> du modèle. Elle renseigne également le nom du maillage support utilisé <em>supportmeshname</em> et les caractéristiques générales de ce maillage. Le maillage support est constitué de <em>snbofcell</em> mailles de type <em>sgeotype</em> et de <em>snbofnode</em> noeuds. Ce modèle d'élément possède <em>nbofconstantattribute</em> attributs constants dont au moins un est décrit en utilisant des profils si <em>anyprofile</em> est vrai. Le maillage de calcul peut contenir jusqu'à <em>nbofvariableattribute</em> attributs variables pour les éléments de ce type géométrique. </p>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#ga09f7085855b24af662c32291d0816a59" title="Cette routine renvoie le nombre de modèles d&#39;éléments de structure.">MEDnStructElement</a> </dd>
+<dd>
+<a class="el" href="a00816.html#ga8a4ac6e71346374adb493581a91a70cd" title="Cette routine décrit les caractéristiques d&#39;un modèle d&#39;élément de structure...">MEDstructElementInfo</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00545_source.html#l00050">50</a> du fichier <a class="el" href="a00545_source.html">MEDstructElementInfo.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gad39e4da074b1bad6bb7a76c65cce36c0"></a><!-- doxytag: member="MEDstructElementInfoByName.c::MEDstructElementInfoByName" ref="gad39e4da074b1bad6bb7a76c65cce36c0" args="(const med_idt fid, const char *const modelname, med_geometry_type *const mgeotype, med_int *const modeldim, char *const supportmeshname, med_entity_type *const sentitytype, med_int *const snbofnode, med_int *const snbofcell, med_geometry_type *const sgeotype, med_int *const nbofconstantattribute, med_bool *const anyprofile, med_int *const nbofvariableattribute)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementInfoByName </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>mgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>modeldim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>supportmeshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>sentitytype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>snbofnode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>snbofcell</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>sgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nbofconstantattribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const &nbsp;</td>
+          <td class="paramname"> <em>anyprofile</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nbofvariableattribute</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine décrit les caractéristiques d'un modèle d'élément de structure à partir de son nom. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mgeotype</em>&nbsp;</td><td>Type géométrique associé au modèle d'éléments de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modeldim</em>&nbsp;</td><td>La dimension du modèle d'élément de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>supportmeshname</em>&nbsp;</td><td>Nom du maillage support utilisé ou <a class="el" href="a00174.html#afd1f2684a3484575283e2a46f2d809da">MED_NO_NAME</a> </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sentitytype</em>&nbsp;</td><td><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a> si des mailles sont présentes dans <em>supportmeshname</em>, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a> sinon </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>snbofnode</em>&nbsp;</td><td>Nombre de noeuds du maillage support </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>snbofcell</em>&nbsp;</td><td>Nombre de mailles du maillage support </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>sgeotype</em>&nbsp;</td><td>Type géométrique des mailles utilisées dans <em>supportmeshname</em> ou <a class="el" href="a00174.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a> </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofconstantattribute</em>&nbsp;</td><td>Nombre d'attributs caractéristiques constants </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>anyprofile</em>&nbsp;</td><td>Présence d'un profil quelconque </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofvariableattribute</em>&nbsp;</td><td>Nombre d'attributs caractéristiques variables</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine décrit les caractéristiques d'un modèle d'élément de structure à partir de son nom. A partir du nom du modèle d'élément de structure <em>modelname</em>, la routine indique le type géométrique <em>mgeotype</em> associé et la dimension <em>mdim</em> du modèle. Elle renseigne également le nom du maillage support utilisé <em>supportmeshname</em> et les caractéristiques générales de ce maillage. Le maillage support est constitué de <em>snbofcell</em> mailles de type <em>sgeotype</em> et de <em>snbofnode</em> noeuds. Ce modèle d'élément possède <em>nbofconstantattribute</em> attributs constants dont au moins un est décrit en utilisant des profils si <em>anyprofile</em> est vrai. Le maillage de calcul peut contenir jusqu'à <em>nbofvariableattribute</em> attributs variables pour les éléments de ce type géométrique. </p>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00811.html#ga2f2759063b94d0b418dff7aa7a985891" title="Cette routine indique de façon itérative les types géométriques disponibles dans...">MEDmeshEntityInfo</a> </dd>
+<dd>
+<a class="el" href="a00816.html#ga8a4ac6e71346374adb493581a91a70cd" title="Cette routine décrit les caractéristiques d&#39;un modèle d&#39;élément de structure...">MEDstructElementInfo</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00546_source.html#l00049">49</a> du fichier <a class="el" href="a00546_source.html">MEDstructElementInfoByName.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gab6cc5a1b97bee5ee0126092dd9d65771"></a><!-- doxytag: member="MEDstructElementName.c::MEDstructElementName" ref="gab6cc5a1b97bee5ee0126092dd9d65771" args="(const med_idt fid, const med_geometry_type mgeotype, char *const modelname)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementName </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>mgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine renvoie le nom du modèle d'éléments de structure associé au type <em>mgeotype</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mgeotype</em>&nbsp;</td><td>Type géométrique associé au modèle d'éléments de structure </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine renvoie le nom du modèle d'éléments de structure associé au type <em>mgeotype</em>. </p>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gaf49779dbddeb78a562de0f913d3d087c" title="Cette routine renvoie le type géométrique mgeotype associé au modèle d&#39;éléments...">MEDstructElementGeotype</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00547_source.html#l00037">37</a> du fichier <a class="el" href="a00547_source.html">MEDstructElementName.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gafac315a6f5c947127f1c1db180201765"></a><!-- doxytag: member="MEDstructElementVarAttCr.c::MEDstructElementVarAttCr" ref="gafac315a6f5c947127f1c1db180201765" args="(const med_idt fid, const char *const modelname, const char *const varattname, const med_attribute_type varatttype, const med_int nbofcomponent)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementVarAttCr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>varattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a>&nbsp;</td>
+          <td class="paramname"> <em>varatttype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>nbofcomponent</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine déclare la présence d'un attribut caractéristique variable attaché aux éléments de type <em>modelname</em>. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>varattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique variable (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>varatttype</em>&nbsp;</td><td>Type MED de l'attribut caractéristique variable </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofcomponent</em>&nbsp;</td><td>Nombre de composantes.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine déclare la présence d'un attribut caractéristique variable <em>varattname</em> attaché aux éléments de type <em>modelname</em>. Cet attribut est de type <em>varaattype</em> et possède <em>nbcomponent</em>. L'écriture effective des valeurs de cet attribut sur les éléments de maillage de calcul se fait par appel à <a class="el" href="a00816.html#gaed9f6190a4592f72c603a15b53c5f697">MEDmeshStructElementVarAttWr</a> . Si la connectivité de ces éléments du maillage de calcul est écrite en suivant un profil, les éléments concernés par l'écriture de l'attribut sont ceux de ce profil. </p>
+<dl class="see"><dt><b>Voir également:</b></dt><dd><a class="el" href="a00816.html#gaed9f6190a4592f72c603a15b53c5f697" title="Cette routine écrit les valeurs d&#39;un attribut caractéristique variable sur...">MEDmeshStructElementVarAttWr</a> </dd>
+<dd>
+<a class="el" href="a00816.html#gadaad15d6beac5cd36a36587894afa35c" title="Cette routine lit les valeurs d&#39;un attribut caractéristique variable sur les...">MEDmeshStructElementVarAttRd</a> </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00548_source.html#l00042">42</a> du fichier <a class="el" href="a00548_source.html">MEDstructElementVarAttCr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gab02e71f26301fd6a9710f759751000f6"></a><!-- doxytag: member="MEDstructElementVarAttInfo.c::MEDstructElementVarAttInfo" ref="gab02e71f26301fd6a9710f759751000f6" args="(const med_idt fid, const char *const modelname, const int attit, char *const varattname, med_attribute_type *const varatttype, med_int *const nbofcomponent)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementVarAttInfo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>attit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>varattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>varatttype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nbofcomponent</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine décrit les caractéristiques d'un attribut variable de modèle d'élément de structure par itération. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>attit</em>&nbsp;</td><td>Itérateur sur les attributs caractéristiques </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>varattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique variable (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>varatttype</em>&nbsp;</td><td>Type MED de l'attribut caractéristique variable </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofcomponent</em>&nbsp;</td><td>Nombre de composantes.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine décrit les caractéristiques d'un attribut variable de modèle d'élément de structure par itération. A chaque itération <em>attit</em> (&gt;0) la routine décrit l'attribut variable <em>varattname</em> du modèle d'élément de structure <em>modelname</em>. La routine indique le type MED <em>varatttype</em> de l'attribut et son nombre de composantes <em>nbofcomponent</em>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00549_source.html#l00041">41</a> du fichier <a class="el" href="a00549_source.html">MEDstructElementVarAttInfo.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gacd6b20b0900bd33b3fff6c6c1220b990"></a><!-- doxytag: member="MEDstructElementVarAttInfoByName.c::MEDstructElementVarAttInfoByName" ref="gacd6b20b0900bd33b3fff6c6c1220b990" args="(const med_idt fid, const char *const modelname, const char *const varattname, med_attribute_type *const varatttype, med_int *const nbofcomponent)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDstructElementVarAttInfoByName </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>modelname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>varattname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6689ff0f472c1b88f02f030d34825b8">med_attribute_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>varatttype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nbofcomponent</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine décrit les caractéristiques d'un attribut variable de modèle d'élément de structure à partir de son nom. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>modelname</em>&nbsp;</td><td>Nom du modèle d'éléments de structure (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>varattname</em>&nbsp;</td><td>Nom de l'attribut caractéristique variable (de taille maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>varatttype</em>&nbsp;</td><td>Type MED de l'attribut caractéristique variable </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nbofcomponent</em>&nbsp;</td><td>Nombre de composantes.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>A partir du nom de l'attribut variable <em>varattname</em> du modèle d'élément de structure <em>modelname</em>, la routine indique le type MED <em>varatttype</em> de l'attribut et son nombre de composantes <em>nbofcomponent</em>. </p>
+
+<p>Définition à la ligne <a class="el" href="a00550_source.html#l00040">40</a> du fichier <a class="el" href="a00550_source.html">MEDstructElementVarAttInfoByName.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:09 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

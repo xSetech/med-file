@@ -1,3 +1,3 @@
 include $(top_srcdir)/config/automake.common
 
-SUBDIRS = c f
+SUBDIRS = c f parallel unittests usecases

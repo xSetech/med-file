@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -32,92 +32,98 @@
 #include <string.h>
 
 #ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_LECTURE_ECRITURE
+#define MODE_ACCES MED_ACC_RDWR
 #elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_LECTURE_AJOUT
+#define MODE_ACCES MED_ACC_RDEXT
 #else
-#define MODE_ACCES MED_CREATION
+#define MODE_ACCES MED_ACC_CREAT
 #endif
 
 #ifndef USER_INTERLACE
 #define USER_INTERLACE MED_FULL_INTERLACE
 #endif
 
-#define USER_MODE MED_COMPACT
- 
+#define USER_MODE MED_COMPACT_PFLMODE
+
 int main (int argc, char **argv)
 
 
 {
   med_err ret=0;
   med_idt fid;
-  
+
 
 
   /* Maillage support aux champs*/
   /* Ces maillages sont vides*/
-  char maa1[MED_TAILLE_NOM+1]= "maa1";
-  char maa2[MED_TAILLE_NOM+1]= "maa2";
+  char maa1[MED_NAME_SIZE+1]= "maa1";
+  char maa2[MED_NAME_SIZE+1]= "maa2";
   char * lien_maa2 = "./testfoo.med";
-  char maa3[MED_TAILLE_NOM+1]= "maa3";
+  char maa3[MED_NAME_SIZE+1]= "maa3";
 
 
-  /* Caractéristiques du champ n° 1 sur TRIA6 */
-  char nomcha1[MED_TAILLE_NOM+1]  = "champ reel";
-  char comp1[2*MED_TAILLE_PNOM+1] = "comp1           comp2           ";
+  /* Caractï¿½ristiques du champ nï¿½ 1 sur TRIA6 */
+  char nomcha1[MED_NAME_SIZE+1]  = "champ reel";
+  char comp1[2*MED_SNAME_SIZE+1] = "comp1           comp2           ";
                                    /*12345678901234561234567890123456*/
-  char unit1[2*MED_TAILLE_PNOM+1] = "unit1           unit2           ";
-  med_int ncomp1  = 2; 
-  /* Caractéristiques du model n° 1 de localisation des points de gauss pour le champ n°1*/
+  char unit1[2*MED_SNAME_SIZE+1] = "unit1           unit2           ";
+  med_int ncomp1  = 2;
+  /* Caractï¿½ristiques du model nï¿½ 1 de localisation des points de gauss pour le champ nï¿½1*/
   med_int ngauss1_1 = 6;
-  char gauss1_1[MED_TAILLE_NOM+1]  = "Model n1";
-  med_float refcoo1[12] = { -1.0,1.0, -1.0,-1.0, 1.0,-1.0, -1.0,0.0, 0.0,-1.0, 0.0,0.0 }; 
+  char gauss1_1[MED_NAME_SIZE+1]  = "Model n1";
+  med_float refcoo1[12] = { -1.0,1.0, -1.0,-1.0, 1.0,-1.0, -1.0,0.0, 0.0,-1.0, 0.0,0.0 };
 
   /* Constantes */
 
-  med_float gscoo1_1[12] = { 2*_b-1, 1-4*_b, 2*_b-1, 2*_b-1, 1-4*_b, 
-                             2*_b-1, 1-4*_a, 2*_a-1, 2*_a-1, 1-4*_a, 2*_a-1, 2*_a-1 }; 
-  med_float wg1_1[6] = { 4*_p2, 4*_p2, 4*_p2, 4*_p1, 4*_p1, 4*_p1 }; 
+  med_float gscoo1_1[12] = { 2*_b-1, 1-4*_b, 2*_b-1, 2*_b-1, 1-4*_b,
+                             2*_b-1, 1-4*_a, 2*_a-1, 2*_a-1, 1-4*_a, 2*_a-1, 2*_a-1 };
+  med_float wg1_1[6] = { 4*_p2, 4*_p2, 4*_p2, 4*_p1, 4*_p1, 4*_p1 };
 
   med_int   nval1_1= 1*6; /*1 valeurs et 6 points de gauss par valeur */
+  med_int   _nent1_1= 1; /*1 valeurs et 6 points de gauss par valeur */
   med_float valr1_1[1*6*2]  = {0.0,1.0, 2.0,3.0, 10.0,11.0, 12.0,13.0, 20.0,21.0, 22.0,23.0};  /* 2 composantes*/
-  /* Caractéristiques du model n° 2 de localisation des points de gauss pour le champ n°1*/
+  /* Caractï¿½ristiques du model nï¿½ 2 de localisation des points de gauss pour le champ nï¿½1*/
   med_int ngauss1_2 = 3;
-  char gauss1_2[MED_TAILLE_NOM+1]  = "Model n2";
-  med_float gscoo1_2[6] = { -2.0/3,1.0/3, -2.0/3,-2.0/3, 1.0/3,-2.0/3  }; 
-  med_float wg1_2[3] = { 2.0/3, 2.0/3, 2.0/3 }; 
+  char gauss1_2[MED_NAME_SIZE+1]  = "Model n2";
+  med_float gscoo1_2[6] = { -2.0/3,1.0/3, -2.0/3,-2.0/3, 1.0/3,-2.0/3  };
+  med_float wg1_2[3] = { 2.0/3, 2.0/3, 2.0/3 };
   med_int   nval1_2= 2*3; /*2 valeurs et 3 points de gauss par valeur */
+  med_int   _nent1_2= 2; /*2 valeurs et 3 points de gauss par valeur */
   med_float valr1_2[2*3*2]  = {0.0,1.0, 2.0,3.0, 10.0,11.0,   12.0,13.0, 20.0,21.0, 22.0,23.0};  /* 2 composantes*/
   med_float valr1_2p[2*3*2]  = {                              12.0,13.0, 20.0,21.0, 22.0,23.0};  /* 2 composantes*/
- /* Caractéristiques du model n° 3 sans points de gauss pour le champ n°1*/
+ /* Caractï¿½ristiques du model nï¿½ 3 sans points de gauss pour le champ nï¿½1*/
   med_int   nval1_3= 6; /*6 valeurs et pas de points de gauss */
+  med_int   _nent1_3= 6; /*6 valeurs et pas de points de gauss */
   med_float valr1_3[2*3*2]  = {0.0,1.0, 2.0,3.0, 10.0,11.0, 12.0,13.0, 20.0,21.0, 22.0,23.0};  /* 2 composantes*/
   med_float valr1_3p[2*2*2] = {         2.0,3.0, 10.0,11.0                                 };  /* 2 composantes profil1 */
-  
-  /* Caractéristiques du champ n° 2 */
-  char nomcha2[MED_TAILLE_NOM+1]  = "champ entier";
-  char comp2[3*MED_TAILLE_PNOM+1] = "comp1           comp2           comp3           ";
+
+  /* Caractï¿½ristiques du champ nï¿½ 2 */
+  char nomcha2[MED_NAME_SIZE+1]  = "champ entier";
+  char comp2[3*MED_SNAME_SIZE+1] = "comp1           comp2           comp3           ";
                                    /*123456789012345612345678901234561234567890123456*/
-  char unit2[3*MED_TAILLE_PNOM+1] = "unit1           unit2           unit3           ";
+  char unit2[3*MED_SNAME_SIZE+1] = "unit1           unit2           unit3           ";
   med_int ncomp2  = 3; 
   med_int nval2 = 5;   /*5 valeurs */
   med_int   valr2[5*3  ]  = {0,1,2, 10,11,12, 20,21,22, 30,31,32, 40,41,42};              /* 3 composantes*/
   med_int   valr2p[3*3  ] = {0,1,2,           20,21,22,           40,41,42};              /* 3 composantes*/
 
-  /* Profils utilisés */
-  char nomprofil1[MED_TAILLE_NOM+1]  = "PROFIL(champ(1))";
-  char nomprofil2[MED_TAILLE_NOM+1]  = "PROFIL(champ2)";
+  /* Profils utilisï¿½s */
+  char nomprofil1[MED_NAME_SIZE+1]  = "PROFIL(champ(1))";
+  char nomprofil1b[MED_NAME_SIZE+1] = "PROFIL(champ(1b))";
+  char nomprofil2[MED_NAME_SIZE+1]  = "PROFIL(champ2)";
   med_int profil1[2] = { 2, 3 };
   med_int profil2[3] = { 1, 3, 5 };
 
 
-  /* Caractéristiques du champ n° 3 */
-  char nomcha3[MED_TAILLE_NOM+1]  = "champ entier 3";
-  char comp3[3*MED_TAILLE_PNOM+1] = "comp1           comp2           ";
+  /* Caractï¿½ristiques du champ nï¿½ 3 */
+  char nomcha3[MED_NAME_SIZE+1]  = "champ entier 3";
+  char comp3[3*MED_SNAME_SIZE+1] = "comp1           comp2           ";
                                    /*123456789012345612345678901234561234567890123456*/
-  char unit3[3*MED_TAILLE_PNOM+1] = "unit1           unit2           ";
+  char unit3[3*MED_SNAME_SIZE+1] = "unit1           unit2           ";
+  char dtunit[MED_SNAME_SIZE+1] = "s";
   med_int ncomp3  = 2;
   med_int nval3 = 5*4;     /*5 valeurs et 4 noeuds par element*/
+  med_int _nent3 = 5;     /*5 valeurs et 4 noeuds par element*/
   med_int valr3[5*4*2]   = {0,1, 10,11, 20,21, 30,31,
                             40,41, 50,51, 60,61, 70,71,
                             80,81, 90,91, 100,101, 110,111,
@@ -128,241 +134,261 @@ int main (int argc, char **argv)
                             160,161, 170,171, 180,181, 190,191};    /* 2 composantes*/
 
 
+  char nomcoo[3*MED_SNAME_SIZE+1] = "x               y               z               ";
+  char unicoo[3*MED_SNAME_SIZE+1] = "cm              cm              cm              ";
 
 
 
 
   /* ouverture du fichier */
-  if ((fid = MEDouvrir("test10.med",MODE_ACCES)) < 0){
-    MESSAGE("Erreur à l'ouverture du fichier : ");
+  if ((fid = MEDfileOpen("test10.med",MODE_ACCES)) < 0){
+    MESSAGE("Erreur Ã  l'ouverture du fichier : ");
     return -1;
   }
-  
+
   /* creation de maa1 de dimension 3*/
-  if ( MEDmaaCr(fid,maa1,3,MED_NON_STRUCTURE,"Maillage vide") < 0) {
-    MESSAGE("Erreur à la création du maillage : ");SSCRUTE(maa1);
+  if (MEDmeshCr( fid, maa1, 3, 3, MED_UNSTRUCTURED_MESH,
+		 "Maillage vide","s", MED_SORT_DTIT,
+		 MED_CARTESIAN, nomcoo, unicoo) < 0) {
+    MESSAGE("Erreur a la creation du maillage : "); SSCRUTE(maa1);
     ret = -1;
-  };
+  }
+
 
   /* creation de maa3 de dimension 3*/
-  if ( MEDmaaCr(fid,maa3,3,MED_NON_STRUCTURE,"Maillage vide") < 0) {
-    MESSAGE("Erreur à la création du maillage : ");SSCRUTE(maa3);
+  if (MEDmeshCr( fid, maa3, 3, 3, MED_UNSTRUCTURED_MESH,
+		 "Maillage vide","s", MED_SORT_DTIT,
+		 MED_CARTESIAN, nomcoo, unicoo) < 0) {
+    MESSAGE("Erreur a la creation du maillage : "); SSCRUTE(maa3);
+    ret = -1;
+  }
+
+
+  /* creation du champ rï¿½el nï¿½1 */
+  if ( MEDfieldCr(fid,nomcha1,MED_FLOAT64,ncomp1,comp1,unit1,dtunit,maa1 ) < 0) {
+    MESSAGE("Erreur Ã  la crÃ©ation du champ : ");SSCRUTE(nomcha1);
     ret = -1;
   };
-    
-  /* creation du champ réel n°1 */
-  if ( MEDchampCr(fid,nomcha1,MED_FLOAT64,comp1,unit1,ncomp1) < 0) {
-    MESSAGE("Erreur à la création du champ : ");SSCRUTE(nomcha1);
+
+  /* creation du champ entier nï¿½2 */
+  if ( MEDfieldCr(fid,nomcha2,MED_INT32,ncomp2,comp2,unit2,dtunit,maa2 ) < 0) {
+    MESSAGE("Erreur Ã  la crÃ©ation du champ : ");SSCRUTE(nomcha2);
     ret = -1;
   };
-  
-  /* creation du champ entier n°2 */
-  if ( MEDchampCr(fid,nomcha2,MED_INT32,comp2,unit2,ncomp2) < 0) {
-    MESSAGE("Erreur à la création du champ : ");SSCRUTE(nomcha2);
-    ret = -1;
-  };
-  
+
   /* creation du lien au fichier distant contenant maa2 */
-  if (MEDlienEcr(fid,lien_maa2,maa2) < 0) {
-    MESSAGE("Erreur à la création du lien : ");SSCRUTE(lien_maa2);
+  if (MEDlinkWr(fid,maa2,lien_maa2) < 0) {
+    MESSAGE("Erreur Ã  la crÃ©ation du lien : ");SSCRUTE(lien_maa2);
     ret = -1;
   };
 
-  /* creation de la localisation des points de Gauss modèle n°1 */
-  if (MEDgaussEcr(fid, MED_TRIA6, refcoo1, USER_INTERLACE,
-		  ngauss1_1, gscoo1_1, wg1_1, gauss1_1) < 0) {
-    MESSAGE("Erreur à la création du modèle n°1 : ");SSCRUTE(gauss1_1);
+  /* creation de la localisation des points de Gauss modï¿½le nï¿½1 */
+  if (MEDlocalizationWr(fid, gauss1_1, MED_TRIA6, MED_TRIA6/100, refcoo1, USER_INTERLACE,
+			ngauss1_1, gscoo1_1, wg1_1,
+			MED_NO_INTERPOLATION, MED_NO_MESH_SUPPORT ) < 0) {
+    MESSAGE("Erreur Ã  la crÃ©ation du modï¿½le nï¿½1 : ");SSCRUTE(gauss1_1);
     ret = -1;
   };
 
-   /* creation de la localisation des points de Gauss modèle n°2 */
-  if (MEDgaussEcr(fid, MED_TRIA6, refcoo1, USER_INTERLACE,
-		  ngauss1_2, gscoo1_2, wg1_2, gauss1_2) < 0) {
-    MESSAGE("Erreur à la création du modèle n°1 : ");SSCRUTE(gauss1_2);
+   /* creation de la localisation des points de Gauss modï¿½le nï¿½2 */
+  if (MEDlocalizationWr(fid, gauss1_2, MED_TRIA6, MED_TRIA6/100, refcoo1, USER_INTERLACE,
+			ngauss1_2, gscoo1_2, wg1_2,
+			MED_NO_INTERPOLATION, MED_NO_MESH_SUPPORT) < 0) {
+    MESSAGE("Erreur Ã  la crÃ©ation du modï¿½le nï¿½1 : ");SSCRUTE(gauss1_2);
     ret = -1;
   };
  
-  /* ecriture du champ n°1*/
-  /* enregistre uniquement les composantes n°2 de valr1_1, et n'utilise ni pas de temps ni n° d'ordre*/
-  if ( MEDchampEcr(fid,maa1,nomcha1,(unsigned char*)valr1_1,USER_INTERLACE,nval1_1,gauss1_1,
-		   2,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,MED_NOPDT,"",0.0,MED_NONOR ) < 0) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha1);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
+  /* ecriture du champ nï¿½1*/
+  /* enregistre uniquement les composantes nï¿½2 de valr1_1, et n'utilise ni pas de temps ni nï¿½ d'ordre*/
+
+  if ( MEDfieldValueWithProfileWr(fid, nomcha1,MED_NO_DT,MED_NO_IT,0.0,MED_CELL,MED_TRIA6,USER_MODE,MED_ALLENTITIES_PROFILE,
+		       gauss1_1,USER_INTERLACE, 2, _nent1_1, (unsigned char*)valr1_1 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
     SSCRUTE(maa1);
     ret = -1;
   };
+
   
 
-  /* enregistre uniquement les composantes n°1 de valr1_1, et n'utilise ni pas de temps ni n° d'ordre */
-  if ( MEDchampEcr(fid,maa1,nomcha1,(unsigned char*)valr1_1,USER_INTERLACE,nval1_1,gauss1_1,
-		      1,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,MED_NOPDT,"",0.0,MED_NONOR) < 0) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha1);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
+  /* enregistre uniquement les composantes nï¿½1 de valr1_1, et n'utilise ni pas de temps ni nï¿½ d'ordre */
+
+  if ( MEDfieldValueWithProfileWr(fid, nomcha1,MED_NO_DT,MED_NO_IT,0.0,MED_CELL,MED_TRIA6,USER_MODE,MED_ALLENTITIES_PROFILE,
+		       gauss1_1,USER_INTERLACE, 1, _nent1_1, (unsigned char*)valr1_1 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
     SSCRUTE(maa1);
     ret = -1;
   };
 
-
-  /* enregistre uniquement les composantes n°1 de valr1_2, au pas de temps n°1(5.5), n'utilise pas de n°d'ordre*/
+  /* enregistre uniquement les composantes nï¿½1 de valr1_2, au pas de temps nï¿½1(5.5), n'utilise pas de nï¿½d'ordre*/
   /* ce champ repose sur le maillage maa2 qui est distant */
-  if ( MEDchampEcr(fid,maa2,nomcha1,(unsigned char*)valr1_2,USER_INTERLACE,nval1_2,gauss1_2,
-		      1,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,1,"ms",5.5,MED_NONOR) < 0) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha1);ISCRUTE_int(1);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
-    SSCRUTE(maa2);
-    ret = -1;
-  };
 
-  /* enregistre uniquement les composantes n°2 de valr1_2, au pas de temps n°1(5.5), n'utilise pas de n°d'ordre*/
-  /* ce champ repose sur le maillage maa1 qui est local */
-  if ( MEDchampEcr(fid,maa1,nomcha1,(unsigned char*)valr1_1,USER_INTERLACE,nval1_1,gauss1_1,
-		      2,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,1,"ms",5.5,MED_NONOR) < 0) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha1);ISCRUTE_int(1);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
+  if ( MEDfieldValueWithProfileWr(fid, nomcha1,1,MED_NO_IT,5.5,MED_CELL,MED_TRIA6,USER_MODE,MED_ALLENTITIES_PROFILE,
+		       gauss1_2,USER_INTERLACE, 1, _nent1_2, (unsigned char*)valr1_2 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
     SSCRUTE(maa1);
     ret = -1;
   };
 
-    /* enregistre uniquement les composantes n°1 de valr1_1, au pas de temps n°1(5.5), et n°d'itération n°2*/
-    /* ce champ repose sur le maillage maa3 qui est local */
-  if ( MEDchampEcr(fid,maa3,nomcha1,(unsigned char*)valr1_2,USER_INTERLACE,nval1_2,gauss1_2,
-		   1,MED_NOPFL,MED_NO_PFLMOD,MED_MAILLE,MED_TRIA6,1,"ms",5.5,2) < 0) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha1);ISCRUTE_int(1);ISCRUTE_int(2);SSCRUTE(MED_NOPFL);
-    SSCRUTE(maa3);
+/*Ce test utilise un deuxiï¿½me maillag epour un mï¿½me champ, ceci n'existe plus en 3.0*/
+  /* enregistre uniquement les composantes nï¿½2 de valr1_2, au pas de temps nï¿½1(5.5), n'utilise pas de nï¿½d'ordre*/
+  /* ce champ repose sur le maillage maa1 qui est local */
+
+  /*Ce test utilise un deuxiï¿½me maillag epour un mï¿½me champ, ceci n'existe plus en 3.0*/
+  if ( MEDfieldValueWithProfileWr(fid, nomcha1,1,1,5.5,MED_CELL,MED_TRIA6,USER_MODE,MED_ALLENTITIES_PROFILE,
+		       gauss1_1,USER_INTERLACE, 2, _nent1_1, (unsigned char*)valr1_1 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
-  
-  /* Creation d'un profil (selection  du deuxieme élément de valr1_1) */
-  /* On n'utilise que la première valeur (2) du profil */
-  if ( MEDprofilEcr(fid,profil1,1,nomprofil1) < 0) {
-    MESSAGE("Erreur à l'écriture du profil : ");
+
+
+    /* enregistre uniquement les composantes nï¿½1 de valr1_1, au pas de temps nï¿½1(5.5), et nï¿½d'itï¿½ration nï¿½2*/
+    /* ce champ repose sur le maillage maa3 qui est local */
+
+  if ( MEDfieldValueWithProfileWr(fid, nomcha1,1,2,5.5,MED_CELL,MED_TRIA6,USER_MODE,MED_ALLENTITIES_PROFILE,
+		       gauss1_2,USER_INTERLACE, 1, _nent1_2, (unsigned char*)valr1_2 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
+    ret = -1;
+  };
+
+  /* Creation d'un profil (selection  du deuxieme ï¿½lï¿½ment de valr1_1) */
+  /* On n'utilise que la premiï¿½re valeur (2) du profil */
+  if ( MEDprofileWr(fid,nomprofil1,1,profil1) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du profil : ");
     SSCRUTE(nomprofil1);
     ret = -1;
   };
 
 
-  /* enregistre toutes les composantes du deuxième élément de valr1_1 (premier élément en stockage compact de valr1p),
-     au pas de temps n°2(5.6), et n°d'itération n°2*/
-  if ( MEDchampEcr(fid,maa1, nomcha1,(unsigned char*)valr1_3p,USER_INTERLACE,nval1_3,MED_NOGAUSS,
-		   MED_ALL,nomprofil1,USER_MODE,MED_MAILLE,MED_TRIA6,2,"ms",5.6,2) < 0) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha1);ISCRUTE_int(2);ISCRUTE_int(2);SSCRUTE(nomprofil1);
-    SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+  if ( MEDprofileWr(fid,nomprofil1b,1,profil1) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du profil : ");
+    SSCRUTE(nomprofil1b);
     ret = -1;
   };
 
-  /* enregistre toutes les composantes du deuxième élément de valr1_1 (premier élément en stockage compact de valr1p),
-     au pas de temps n°2(5.6), et n°d'itération n°2 */
-  if ( MEDchampEcr(fid,maa2, nomcha1,(unsigned char*)valr1_2p,USER_INTERLACE,nval1_2,gauss1_2,
-		   MED_ALL,nomprofil1,USER_MODE,MED_MAILLE,MED_TRIA6,2,"ms",5.6,2) < 0) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha1);ISCRUTE_int(2);ISCRUTE_int(2);SSCRUTE(nomprofil1);
-    SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
-    ret = -1;
-  }; 
 
 
-  /* enregistre la composante n°2 du deuxième élément de valr1, au pas de temps n°2(5.7), et n°d'itération n°2*/
-  if ( MEDchampEcr(fid,maa1,nomcha1,(unsigned char*)valr1_3p,USER_INTERLACE,nval1_3,MED_NOGAUSS,
-		   2,nomprofil1,USER_MODE,MED_MAILLE,MED_TRIA6,3,"ms",5.7,2) < 0)  {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha1);ISCRUTE_int(2);ISCRUTE_int(2);SSCRUTE(nomprofil1);
-    SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+
+  /* enregistre toutes les composantes du deuxiï¿½me ï¿½lï¿½ment de valr1_1 (premier ï¿½lï¿½ment en stockage compact de valr1p),
+     au pas de temps nï¿½2(5.6), et nï¿½d'itï¿½ration nï¿½2*/
+  if ( MEDfieldValueWithProfileWr(fid, nomcha1,2,2,5.6,MED_CELL,MED_TRIA6,USER_MODE,nomprofil1,
+		       MED_NO_LOCALIZATION,USER_INTERLACE, MED_ALL_CONSTITUENT, nval1_3, (unsigned char*)valr1_3p ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
+
+  /* enregistre toutes les composantes du deuxiï¿½me ï¿½lï¿½ment de valr1_1 (premier ï¿½lï¿½ment en stockage compact de valr1p),
+     au pas de temps nï¿½2(5.6), et nï¿½d'itï¿½ration nï¿½2 */
+
+  if ( MEDfieldValueWithProfileWr(fid, nomcha1,2,2,5.6,MED_CELL,MED_TRIA6,USER_MODE,nomprofil1b,
+		       gauss1_2,USER_INTERLACE, MED_ALL_CONSTITUENT, _nent1_2, (unsigned char*)valr1_2p ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
+    ret = -1;
+  };
+
+
+  if ( MEDfieldValueWithProfileWr(fid, nomcha1,3,2,5.7,MED_CELL,MED_TRIA6,USER_MODE,nomprofil1,
+		       MED_NO_LOCALIZATION,USER_INTERLACE, 2, _nent1_3, (unsigned char*)valr1_3p ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
+    ret = -1;
+  };
+
+
+  /* Ecriture du champ nï¿½ 2 */
     
-    
-    
-  /* Ecriture du champ n° 2 */
-  /* TESTER EGALEMENT EN MODE FULL_INTERLACE EN MODIFIANT LA SIGNATURE DE LA ROUTINE */
-    
-  /* enregistre la composante n°1 des éléments de valr2, et n'utilise ni pas de temps ni n° d'ordre */
-  if (MEDchampEcr(fid,maa1,nomcha2,(unsigned char*)valr2,USER_INTERLACE,nval2,MED_NOGAUSS,
-		  1,MED_NOPFL,MED_NO_PFLMOD,MED_ARETE,MED_SEG2,MED_NOPDT,"",0.0,MED_NONOR) < 0)  {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha2);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
-    SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+
+  if ( MEDfieldValueWr(fid, nomcha2,MED_NO_DT,MED_NO_IT,0,
+				  MED_DESCENDING_EDGE,MED_SEG2,
+				  USER_INTERLACE, 1, nval2, (unsigned char*)valr2 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
 
 
-  /* enregistre la composante n°2 des éléments de valr2, et n'utilise ni pas de temps ni n° d'ordre */
-  /*        pour des raisons de complétude des tests on change le type d'élément (aucun sens phys.))*/
-  if (MEDchampEcr(fid,maa1,nomcha2,(unsigned char*)valr2,USER_INTERLACE,nval2,MED_NOGAUSS,
-                      2,MED_NOPFL,MED_NO_PFLMOD,MED_NOEUD,0,MED_NOPDT,"",0.0,MED_NONOR) < 0)  {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha2);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
-    SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+  if ( MEDfieldValueWr(fid, nomcha2,MED_NO_DT,MED_NO_IT,0,MED_NODE,MED_NONE,
+				  USER_INTERLACE, 2, nval2, (unsigned char*)valr2 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
 
-  /* enregistre la composante n°3 des éléments de valr2, et n'utilise ni pas de temps ni n° d'ordre */
-  /*        pour des raisons de complétude des tests on change le type d'élément (aucun sens phys.))*/
-  if ( MEDchampEcr(fid,maa1,nomcha2,(unsigned char*)valr2,USER_INTERLACE,nval2,MED_NOGAUSS,
-		   3,MED_NOPFL,MED_NO_PFLMOD,MED_FACE,MED_TRIA6,MED_NOPDT,"",0.0,MED_NONOR) < 0 ) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha2);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
-    SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+
+  if ( MEDfieldValueWr(fid, nomcha2,MED_NO_DT,MED_NO_IT,0,MED_DESCENDING_FACE,MED_TRIA6,
+				  USER_INTERLACE, 3, nval2, (unsigned char*)valr2 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
 
-  /* Creation d'un profil (selection  des éléments 1,3,5 de valr2) */
+  /* Creation d'un profil (selection  des ï¿½lï¿½ments 1,3,5 de valr2) */
   /* On utilise les trois valeurs du profil */
-  if ( MEDprofilEcr(fid,profil2,3,nomprofil2) < 0) {
-    MESSAGE("Erreur à l'écriture du profil : ");
+  if ( MEDprofileWr(fid,nomprofil2,3,profil2) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du profil : ");
     SSCRUTE(nomprofil2);
     ret = -1;
   };
 
-  /* enregistre la composante n°3 des éléments du profil2 de valr2, et n'utilise ni pas de temps ni n° d'ordre */
-  if ( MEDchampEcr(fid,maa1,nomcha2,(unsigned char*)valr2p,USER_INTERLACE,nval2,MED_NOGAUSS,
-                      3,nomprofil2,USER_MODE,MED_MAILLE,MED_TRIA6,MED_NOPDT,"",0.0,MED_NONOR) < 0 ) {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha2);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
-    SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+
+  if ( MEDfieldValueWithProfileWr(fid, nomcha2,MED_NO_DT,MED_NO_IT,0,MED_CELL,MED_TRIA6,USER_MODE,nomprofil2,
+		       MED_NO_LOCALIZATION,USER_INTERLACE, 3, nval2, (unsigned char*)valr2p ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
 
-  /* creation du champ entier n°3 */
-  if ( MEDchampCr(fid,nomcha3,MED_INT32,comp3,unit3,ncomp3) < 0) {
-    MESSAGE("Erreur à la création du champ : ");SSCRUTE(nomcha3);
+  /* creation du champ entier nï¿½3 */
+  if ( MEDfieldCr(fid,nomcha3,MED_INT32,ncomp3,comp3,unit3,dtunit,maa1) < 0) {
+    MESSAGE("Erreur Ã  la crÃ©ation du champ : ");SSCRUTE(nomcha3);
     ret = -1;
   };
   
-  /* Ecriture du champ n° 3 */
+  /* Ecriture du champ nï¿½ 3 */
 
-  /* enregistre la composante n°1 des éléments de valr3, et n'utilise ni pas de temps ni n° d'ordre */
-  if (MEDchampEcr(fid,maa1,nomcha3,(unsigned char*)valr3,USER_INTERLACE,nval3,MED_NOGAUSS,
-		  1,MED_NOPFL,MED_NO_PFLMOD,MED_NOEUD_MAILLE,MED_QUAD4,MED_NOPDT,"",0.0,MED_NONOR) < 0)  {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha3);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
-    SSCRUTE(maa1);SSCRUTE(MED_NOLIEN);
+  if ( MEDfieldValueWr(fid, nomcha3,MED_NO_DT,MED_NO_IT,0,MED_CELL,MED_QUAD4,
+				  USER_INTERLACE, 1, nval3, (unsigned char*)valr3 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
 
-  /* enregistre les composantes des éléments de valr3, et n'utilise ni pas de temps ni n° d'ordre */
-  if (MEDchampEcr(fid,maa2,nomcha3,(unsigned char*)valr3,USER_INTERLACE,nval3,MED_NOGAUSS,
-		  MED_ALL,MED_NOPFL,MED_NO_PFLMOD,MED_NOEUD_MAILLE,MED_QUAD4,MED_NOPDT,"",0.0,MED_NONOR) < 0)  {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha3);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(MED_NOPFL);
-    SSCRUTE(maa2);SSCRUTE(MED_NOLIEN);
+  if ( MEDfieldValueWr(fid, nomcha3,MED_NO_DT,MED_NO_IT,0,MED_NODE_ELEMENT,MED_QUAD4,
+				  USER_INTERLACE, MED_ALL_CONSTITUENT, _nent3, (unsigned char*)valr3 ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
 
-  /* enregistre les composantes des éléments de valr3, et n'utilise ni pas de temps ni n° d'ordre */
-  if (MEDchampEcr(fid,maa3,nomcha3,(unsigned char*)valr3p,USER_INTERLACE,nval3,MED_NOGAUSS,
-		  MED_ALL,nomprofil2,USER_MODE,MED_NOEUD_MAILLE,MED_QUAD4,MED_NOPDT,"",0.0,MED_NONOR) < 0)  {
-    MESSAGE("Erreur à l'écriture du champ : ");
-    SSCRUTE(nomcha3);ISCRUTE_int(MED_NOPDT);ISCRUTE_int(MED_NONOR);SSCRUTE(nomprofil2);
-    SSCRUTE(maa3);SSCRUTE(MED_NOLIEN);
+  if ( MEDfieldValueWithProfileWr(fid, nomcha3,MED_NO_DT,MED_NO_IT,0,MED_NODE_ELEMENT,MED_QUAD4,USER_MODE,nomprofil2,
+		       MED_NO_LOCALIZATION,USER_INTERLACE, MED_ALL_CONSTITUENT, _nent3, (unsigned char*)valr3p ) < 0) {
+    MESSAGE("Erreur Ã  l'Ã©criture du champ : ");
+    SSCRUTE(nomcha1);ISCRUTE_int(MED_NO_DT);ISCRUTE_int(MED_NO_IT);SSCRUTE(MED_NO_PROFILE);
+    SSCRUTE(maa1);
     ret = -1;
   };
 
 
   /* fermeture du fichier */
-  if ( MEDfermer(fid) < 0 ) ret=-1;
-  
+  if ( MEDfileClose(fid) < 0 ) ret=-1;
+
   return ret;
 }
 

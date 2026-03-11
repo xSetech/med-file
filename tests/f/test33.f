@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -30,45 +30,28 @@ C
 C
 C
         integer cret,fid
-        character*32 maa 
+        character*64 maa 
 	character*200 desc
-        integer nmaa,mdim,type,narr
+        integer nmaa,mdim,type,narr,chgt,tsf
         integer numglb(100)
 
 
 
 
 C  ** Ouverture du fichier test31.med **
-	call efouvr(fid,'test31.med',MED_LECTURE, cret)
+	call mfiope(fid,'test31.med',MED_ACC_RDONLY, cret)
 	print '(I1)',cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ouverture du fichier test31.med'
 	   call efexit(-1)
 	endif      
 
-  
-C ** lecture du nombre de maillage                      **
-	
-	call efnmaa(fid,nmaa,cret)
-	print '(I1)',cret
-	if (cret .ne. 0 ) then
-	   print *,'Erreur lecture du nombre de maillage'
-	   call efexit(-1)
-	endif      
-	print '(A,I2)','Nombre de maillages = ',nmaa
 
 C ** lecture des infos pour le premier maillage
-
-
-	call efmaai(fid,1,maa,mdim,type,desc,cret)
-	print '(I1)',cret
-	if (cret .ne. 0 ) then
-	   print *,'Erreur acces au premier maillage'
-	   call efexit(-1)
-	endif      
-
-	call efnema(fid,maa,MED_CONN,MED_ARETE,MED_SEG2,MED_DESC
-     1    ,narr,cret)   
+        call mmhnme(fid,'maa1',MED_NO_DT,MED_NO_IT,
+     &              MED_DESCENDING_EDGE,MED_SEG2,
+     &              MED_CONNECTIVITY,MED_DESCENDING,
+     &              chgt,tsf,narr,cret)   
 	if (cret .ne. 0 ) then
 	   print *,'Erreur acces au nombre d''arretes',
      &	           ' du premier maillage'
@@ -77,24 +60,23 @@ C ** lecture des infos pour le premier maillage
 
 
          print '(A,I1,A,A4,A,I1,A,I4)','maillage '
-     &        ,0,' de nom ',maa,' et de dimension ',mdim,
+     &        ,0,' de nom ','maa1',' et de dimension ',mdim,
      &        ' comportant le nombre d''arretes ',narr
 
 
-C ** lecture de la numerotation globale li�e aux arretes 
-
-	 call efgnml(fid,maa,numglb,max(narr,100),
-     &     MED_ARETE,MED_TRIA3,cret)
+C ** lecture de la numerotation globale liée aux arretes 
+	 call  mmhgnr(fid,'maa1',MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,
+     &                MED_SEG2,numglb,cret)
 
 	if (cret .ge. 0 ) then
 	   print '(A)','Erreur lecture numerotation globale ARRETE'
 	   print '(A)','cette numerotation devait etre inexistante '
 	   call efexit(-1)
 	endif      
-
+	print *,"Ce test doit générer une erreur."
 
 C ** Fermeture du fichier                                **
- 	call efferm (fid,cret)
+ 	call mficlo(fid,cret)
 	print '(I1)',cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

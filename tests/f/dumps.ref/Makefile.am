@@ -17,22 +17,18 @@ check-local:\
 ./test14.dump\
 ./test16.dump\
 ./test18.dump\
-./test19.dump\
 ./test1.dump\
 ./test20.dump\
 ./test21.dump\
+./test2.dump\
+./test4.dump\
+./test6.dump\
+./test8.dump\
 ./test23.dump\
 ./test25.dump\
 ./test27.dump\
 ./test29.dump\
-./test31.dump\
-./test2.dump\
-./test4.dump\
-./test6.dump\
-./test8.dump \
-./test30.dump \
-./test32.dump \
-./test33.dump
+./test31.dump
 
 CLEANFILES = \
 ./test10.dump\
@@ -40,23 +36,18 @@ CLEANFILES = \
 ./test14.dump\
 ./test16.dump\
 ./test18.dump\
-./test19.dump\
 ./test1.dump\
 ./test20.dump\
+./test2.dump\
+./test4.dump\
+./test6.dump\
+./test8.dump\
 ./test21.dump\
 ./test23.dump\
 ./test25.dump\
 ./test27.dump\
 ./test29.dump\
-./test31.dump\
-./test2.dump\
-./test4.dump\
-./test6.dump\
-./test8.dump\
-./test30.dump\
-./test32.dump\
-./test33.dump
-
+./test31.dump
 
 EXTRA_DIST = \
 ./test10.med\
@@ -64,22 +55,18 @@ EXTRA_DIST = \
 ./test14.med\
 ./test16.med\
 ./test18.med\
-./test19.med\
 ./test1.med\
 ./test20.med\
+./test2.med\
+./test4.med\
+./test6.med\
+./test8.med\
 ./test21.med\
 ./test23.med\
 ./test25.med\
 ./test27.med\
 ./test29.med\
-./test31.med\
-./test2.med\
-./test4.med\
-./test6.med\
-./test8.med\
-./test30.out\
-./test32.out\
-./test33.out
+./test31.med
 
 
 

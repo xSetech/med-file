@@ -1,0 +1,722 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Guide de référence du module fortran MEDequivalence</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>Guide de référence du module fortran MEDequivalence</h1><table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00828.html#ga714cd2d9b5e681645022e227a0eee1aa">meqcre</a> (fid, maa, eq, des, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la création d'une équivalence portant sur les entités d'un maillage.  <a href="#ga714cd2d9b5e681645022e227a0eee1aa"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00828.html#ga71cde7e41d1b7f5b26b2d38b6cacf40a">meqcow</a> (fid, maa, eq, numdt, numit, typent, typgeo, n, corr, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet d'écrire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une séquence de calcul et un type d'entité donnés.  <a href="#ga71cde7e41d1b7f5b26b2d38b6cacf40a"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00828.html#ga0d0e9aa2b68a9fa2eba636d811021fbc">meqneq</a> (fid, maa, n, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire le nombre d'équivalence dans un fichier.  <a href="#ga0d0e9aa2b68a9fa2eba636d811021fbc"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00828.html#ga8c9298d26896331de56706dddfbeedf3">meqeqi</a> (fid, maa, ind, eq, des, nstep, nctcor, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet lire les informations d'une équivalence portant sur les entités d'un maillage.  <a href="#ga8c9298d26896331de56706dddfbeedf3"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00828.html#gab361acdc44d8ab629d6c0a73972698c0">meqcsz</a> (fid, maa, eq, numdt, numit, typent, typgeo, n, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire le nombre de correspondances dans une équivalence pour une séquence de calcul et un type d'entité donnés.  <a href="#gab361acdc44d8ab629d6c0a73972698c0"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00828.html#gae1c637e5158d5d3ae8fc064586e4a155">meqszi</a> (fid, maa, eq, numdt, numit, corit, typent, typgeo, n, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à un tableau de correspondances dans une équivalence pour une séquence de calcul donnée.  <a href="#gae1c637e5158d5d3ae8fc064586e4a155"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00828.html#ga8168ef8d17b74cf728642f9036c555c5">meqcor</a> (fid, maa, eq, numdt, mumit, typent, typgeo, corr, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une séquence de calcul et un type d'entité donnés.  <a href="#ga8168ef8d17b74cf728642f9036c555c5"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">subroutine&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00828.html#ga24c25697bae26305400669efae7e121c">meqcsi</a> (fid, maa, eq, ind, numdt, numit, ncor, cret)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à une équivalence pour une séquence de calcul donnée.  <a href="#ga24c25697bae26305400669efae7e121c"></a><br/></td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="ga8168ef8d17b74cf728642f9036c555c5"></a><!-- doxytag: member="medequivalence.f::meqcor" ref="ga8168ef8d17b74cf728642f9036c555c5" args="(fid, maa, eq, numdt, mumit, typent, typgeo, corr, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine meqcor </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>typent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>typgeo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer:dimension(*)&nbsp;</td>
+          <td class="paramname"> <em>corr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une séquence de calcul et un type d'entité donnés. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maa</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>eq</em>&nbsp;</td><td>Nom de l'équivalence de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>typent</em>&nbsp;</td><td>Type d'entité (<a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>typgeo</em>&nbsp;</td><td>Type géométrique de l'entité (<a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>corr</em>&nbsp;</td><td>Tableau de correspondances sur les entités. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une séquence de calcul et un type d'entité donnés. Le tableau des correspondances est un tableau à 1 dimension où les correspondances sont rangées 2 à 2. Le type géométrique peut être : </p>
+<ul>
+<li>Pour les noeuds (MED_NODE) : MED_NONE. </li>
+<li>Pour les mailles (MED_CELL) : MED_POINT1, MED_SEG2, MED_SEG3, MED_SEG4, MED_TRIA3, MED_TRIA6, MED_TRIA7, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les faces (MED_DESCENDING_FACE) : MED_TRIA3, MED_TRIA6, MED_TRIA7, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les arêtes (MED_DESCENDING_EDGE) : MED_SEG2, MED_SEG3, MED_SEG4. </li>
+</ul>
+
+<p>Définition à la ligne <a class="el" href="a00245_source.html#l00136">136</a> du fichier <a class="el" href="a00245_source.html">medequivalence.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga71cde7e41d1b7f5b26b2d38b6cacf40a"></a><!-- doxytag: member="medequivalence.f::meqcow" ref="ga71cde7e41d1b7f5b26b2d38b6cacf40a" args="(fid, maa, eq, numdt, numit, typent, typgeo, n, corr, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine meqcow </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>typent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>typgeo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer:dimension(*)&nbsp;</td>
+          <td class="paramname"> <em>corr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet d'écrire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une séquence de calcul et un type d'entité donnés. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maa</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>eq</em>&nbsp;</td><td>Nom de l'équivalence de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>typent</em>&nbsp;</td><td>Type d'entité (<a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>typgeo</em>&nbsp;</td><td>Type géométrique de l'entité (<a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>n</em>&nbsp;</td><td>Nombre de correspondance. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>corr</em>&nbsp;</td><td>Tableau de correspondances sur les entités. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet d'écrire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une séquence de calcul et un type d'entité donnés. Le tableau des correspondances est un tableau à 1 dimension où les correspondances sont rangées 2 à 2. Le type géométrique peut être : </p>
+<ul>
+<li>Pour les noeuds (MED_NODE) : MED_NONE. </li>
+<li>Pour les mailles (MED_CELL) : MED_POINT1, MED_SEG2, MED_SEG3, MED_SEG4, MED_TRIA3, MED_TRIA6, MED_TRIA7, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les faces (MED_DESCENDING_FACE) : MED_TRIA3, MED_TRIA6, MED_TRIA7, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les arêtes (MED_DESCENDING_EDGE) : MED_SEG2, MED_SEG3, MED_SEG4. </li>
+</ul>
+
+<p>Définition à la ligne <a class="el" href="a00245_source.html#l00034">34</a> du fichier <a class="el" href="a00245_source.html">medequivalence.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga714cd2d9b5e681645022e227a0eee1aa"></a><!-- doxytag: member="medequivalence.f::meqcre" ref="ga714cd2d9b5e681645022e227a0eee1aa" args="(fid, maa, eq, des, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine meqcre </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>des</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet la création d'une équivalence portant sur les entités d'un maillage. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maa</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>eq</em>&nbsp;</td><td>Nom de l'équivalence de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>des</em>&nbsp;</td><td>Description, chaîne de caractères de taille maximum <a class="el" href="a00174.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a> caractères. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet la création d'une équivalence portant sur les entités d'un maillage. Une équivalence est identifiée par son nom et se voit associée une description. </p>
+
+<p>Définition à la ligne <a class="el" href="a00245_source.html#l00018">18</a> du fichier <a class="el" href="a00245_source.html">medequivalence.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga24c25697bae26305400669efae7e121c"></a><!-- doxytag: member="medequivalence.f::meqcsi" ref="ga24c25697bae26305400669efae7e121c" args="(fid, maa, eq, ind, numdt, numit, ncor, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine meqcsi </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>ind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>ncor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations relatives à une équivalence pour une séquence de calcul donnée. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maa</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>eq</em>&nbsp;</td><td>Nom de l'équivalence de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>ind</em>&nbsp;</td><td>Itérateur sur le numéro de séquence de calcul. L'itérateur commence à 1. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>ncor</em>&nbsp;</td><td>Nombre de tableau de correspondances sur la séquence de calcul. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire les informations relatives à une équivalence pour une séquence de calcul donnée. L'accès à la séquence de calcul se fait via un itérateur. Les informations lues sont : </p>
+<ul>
+<li>Le numéro de pas de temps de la séquence de calcul, </li>
+<li>Le numéro d'ordre de la séquence de calcul, </li>
+<li>Le nombre de tableau de correspondances dans cette séquence de calcul. </li>
+</ul>
+
+<p>Définition à la ligne <a class="el" href="a00245_source.html#l00154">154</a> du fichier <a class="el" href="a00245_source.html">medequivalence.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gab361acdc44d8ab629d6c0a73972698c0"></a><!-- doxytag: member="medequivalence.f::meqcsz" ref="gab361acdc44d8ab629d6c0a73972698c0" args="(fid, maa, eq, numdt, numit, typent, typgeo, n, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine meqcsz </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>typent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>typgeo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire le nombre de correspondances dans une équivalence pour une séquence de calcul et un type d'entité donnés. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maa</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>eq</em>&nbsp;</td><td>Nom de l'équivalence de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>typent</em>&nbsp;</td><td>Type d'entité (<a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>typgeo</em>&nbsp;</td><td>Type géométrique de l'entité (<a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>n</em>&nbsp;</td><td>Nombre de correspondance. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire le nombre de correspondances dans une équivalence pour une séquence de calcul et un type d'entité donnés. Le type géométrique peut être : </p>
+<ul>
+<li>Pour les noeuds (MED_NODE) : MED_NONE. </li>
+<li>Pour les mailles (MED_CELL) : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGON. </li>
+<li>Pour les faces (MED_DESCENDING_FACE) : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGON. </li>
+<li>Pour les arêtes (MED_DESCENDING_EDGE) : MED_SEG2 et MED_SEG3. </li>
+</ul>
+
+<p>Définition à la ligne <a class="el" href="a00245_source.html#l00093">93</a> du fichier <a class="el" href="a00245_source.html">medequivalence.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga8c9298d26896331de56706dddfbeedf3"></a><!-- doxytag: member="medequivalence.f::meqeqi" ref="ga8c9298d26896331de56706dddfbeedf3" args="(fid, maa, ind, eq, des, nstep, nctcor, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine meqeqi </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>ind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>des</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nstep</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>nctcor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet lire les informations d'une équivalence portant sur les entités d'un maillage. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maa</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>ind</em>&nbsp;</td><td>Itérateur sur les équivalences du maillage. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>eq</em>&nbsp;</td><td>Nom de l'équivalence de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>des</em>&nbsp;</td><td>Description, chaîne de caractères de taille maximum <a class="el" href="a00174.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a> caractères. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nstep</em>&nbsp;</td><td>Nombre de séquence de calcul. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nctcor</em>&nbsp;</td><td>Nombre de tableau de correspondances sur la séquence de calcul. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet lire les informations d'une équivalence portant sur les entités d'un maillage. L'accès à chaque équivalence se fait via un itérateur. Les informations lues sont : </p>
+<ul>
+<li>Le nom de l'équivalence (une équivalence est identifiée par son nom), </li>
+<li>La description de l'équivalence, </li>
+<li>Le nombre de séquence de calcul dans le maillage sur lesquelles sont dédinies des tableaux de correspondance pour cette équivalence, </li>
+<li>Le nombre de tableau de correspondances sur la première séquence de calcul. </li>
+</ul>
+
+<p>Définition à la ligne <a class="el" href="a00245_source.html#l00076">76</a> du fichier <a class="el" href="a00245_source.html">medequivalence.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga0d0e9aa2b68a9fa2eba636d811021fbc"></a><!-- doxytag: member="medequivalence.f::meqneq" ref="ga0d0e9aa2b68a9fa2eba636d811021fbc" args="(fid, maa, n, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine meqneq </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire le nombre d'équivalence dans un fichier. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maa</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>n</em>&nbsp;</td><td>Nombre d'équivalence </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire le nombre d'équivalence dans un fichier. </p>
+
+<p>Définition à la ligne <a class="el" href="a00245_source.html#l00055">55</a> du fichier <a class="el" href="a00245_source.html">medequivalence.f</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gae1c637e5158d5d3ae8fc064586e4a155"></a><!-- doxytag: member="medequivalence.f::meqszi" ref="gae1c637e5158d5d3ae8fc064586e4a155" args="(fid, maa, eq, numdt, numit, corit, typent, typgeo, n, cret)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine meqszi </td>
+          <td>(</td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character *(*)&nbsp;</td>
+          <td class="paramname"> <em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>corit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>typent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>typgeo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer&nbsp;</td>
+          <td class="paramname"> <em>cret</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations relatives à un tableau de correspondances dans une équivalence pour une séquence de calcul donnée. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>maa</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>eq</em>&nbsp;</td><td>Nom de l'équivalence de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>corit</em>&nbsp;</td><td>Itérateur sur les tableaux de correspondances. L'itérateur commence à 1. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>typent</em>&nbsp;</td><td>Type d'entité (<a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>typgeo</em>&nbsp;</td><td>Type géométrique de l'entité (<a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>n</em>&nbsp;</td><td>Nombre de correspondance. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>cret</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire les informations relatives à un tableau de correspondances dans une équivalence pour une séquence de calcul donnée. L'accès au tableau de correspondances se fait via un itérateur, les informations lues sont : le type d'entité, le type géométrique de l'entité, le nombre de correspondances. Le type géométrique peut être : </p>
+<ul>
+<li>Pour les noeuds (MED_NODE) : MED_NONE. </li>
+<li>Pour les mailles (MED_CELL) : MED_POINT1, MED_SEG2, MED_SEG3, MED_SEG4, MED_TRIA3, MED_TRIA6, MED_TRIA7, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les faces (MED_DESCENDING_FACE) : MED_TRIA3, MED_TRIA6, MED_TRIA7, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les arêtes (MED_DESCENDING_EDGE) : MED_SEG2, MED_SEG3, MED_SEG4. </li>
+</ul>
+
+<p>Définition à la ligne <a class="el" href="a00245_source.html#l00117">117</a> du fichier <a class="el" href="a00245_source.html">medequivalence.f</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:09 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

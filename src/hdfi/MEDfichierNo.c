@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -15,6 +15,7 @@
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+
 #include <med.h>
 #include <med_config.h>
 #include <med_outils.h>
@@ -22,20 +23,20 @@
 
 /*
  * - Nom de la fonction : _MEDfichierNo
- * - Description : Renvoi le numéro de fichier contenant l'objet
- *                 identifiés par id1 
+ * - Description : Renvoi le numÃ©ro de fichier contenant l'objet
+ *                 identifiÃ©s par id1
  * - Parametres :
  *     - id     (IN)  : identificateur de l'objet1
- *     - fileno (OUT) : numéro de fichier unique 
- * - Resultat : numéro hdf du fichier en cas de succes, -1 sinon
- */ 
+ *     - fileno (OUT) : numÃ©ro de fichier unique
+ * - Resultat : numÃ©ro hdf du fichier en cas de succes, -1 sinon
+ */
 med_err _MEDfichierNo(med_idt id, unsigned long * fileno )
-{ 
+{
 
   H5G_stat_t statbuf;
 
   if ( H5Gget_objinfo(id, "/", 1 , &statbuf ) < 0 ) {
-    MESSAGE("Impossible d'identifier un numéro de fichier correct à partir de l'indentifiant :");
+    MESSAGE("Impossible d'identifier un numÃ©ro de fichier correct Ã  partir de l'identifiant :");
     ISCRUTE_id(id);
     return -1;
   };

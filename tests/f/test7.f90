@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -30,7 +30,7 @@
       integer cret, ret, fid
 
       integer nse2
-      integer,     allocatable, dimension (:) :: se2
+      integer,     allocatable, dimension (:) :: se2,se21
       character*16, allocatable, dimension (:) :: nomse2
       integer,     allocatable, dimension (:) :: numse2,nufase2
  
@@ -40,39 +40,48 @@
       integer,     allocatable, dimension (:) :: numtr3,nufatr3
    
 !     ** nom du maillage de longueur maxi MED_TAILLE_NOM    **
-      character*32  :: maa  = "maa1"
+      character*64  :: maa
       character*200 :: desc
-      integer       :: mdim
+      integer       :: mdim,edim,nstep,stype,atype
       logical inoele,inuele
       integer, parameter :: profil (2) = (/ 2,3 /) 
       integer type
       integer tse2,ttr3, i
+      character*16 nomcoo(2)
+      character*16 unicoo(2)
+      character*16 dtunit
+      integer :: chgt,tsf
+      integer flta(1)
+      integer*8 flt(1)
 
 !   ** Ouverture du fichier test6.med en lecture seule       **
-      call efouvr(fid,'test6.med',MED_LECTURE, cret)
+      call mfiope(fid,'test6.med',MED_ACC_RDONLY, cret)     
       print *,cret
 
 !   ** Lecture des infos concernant le premier maillage      **
       if (cret.eq.0) then
-         call efmaai(fid,1,maa,mdim,type,desc,cret)
+         call mmhmii(fid,1,maa,edim,mdim,type,desc,dtunit,stype,nstep,atype,nomcoo,unicoo,cret)
          print *,"Maillage de nom : ",maa," et de dimension :", mdim
       endif
-      print *,cret
-
+      if (cret.ne.0) then
+         call efexit(-1)
+      endif
 !   ** Combien de segments et de triangles                   **
       if (cret.eq.0) then
          nse2 = 0
-         call efnema(fid,maa,MED_CONN,MED_ARETE,MED_SEG2,MED_DESC,        &
-     &        nse2,cret)   
+         call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,MED_SEG2,MED_CONNECTIVITY,MED_DESCENDING,chgt,tsf,nse2,cret)   
       endif
-      print *,cret
+      if (cret.ne.0) then
+         call efexit(-1)
+      endif
 
       if (cret.eq.0) then
          ntr3 = 0
-         call efnema(fid,maa,MED_CONN,MED_MAILLE,MED_TRIA3,MED_DESC,        &
-     &        ntr3,cret)   
+         call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_TRIA3,MED_CONNECTIVITY,MED_DESCENDING,chgt,tsf,ntr3,cret)  
       endif
-      print *,cret
+      if (cret.ne.0) then
+         call efexit(-1)
+      endif
 
       if (cret.eq.0) then
          print *,"Nombre de MED_SEG2 : ",nse2," - nombre de MED_TRIA3 : ",ntr3 
@@ -80,26 +89,64 @@
 
 !   ** Allocations memoire                                 **
       tse2 = 2
-      allocate ( se2(tse2*nse2), nomse2(nse2),numse2(nse2), nufase2(nse2),STAT=ret )
+      allocate (se2(tse2*nse2),se21(tse2*nse2),nomse2(nse2),numse2(nse2), nufase2(nse2),STAT=ret )
+      se2(:)=0; se21(:)=0
 !      print *,ret
 
       ttr3 = 3
-      allocate ( tr3(ntr3*ttr3), nomtr3(ntr3), numtr3(ntr3),nufatr3(ntr3),STAT=ret )
+      allocate (tr3(ntr3*ttr3), nomtr3(ntr3), numtr3(ntr3),nufatr3(ntr3),STAT=ret )
+      tr3(:)=0
 !      print *,ret
 
 
-!   ** Lecture de la connectivite des segments avec profil           **   
+!   ** Lecture de la connectivite des segments           **   
       if (cret.eq.0) then
-         call efconl(fid,maa,mdim,se2,MED_NO_INTERLACE,profil,2,MED_ARETE, &
-     &               MED_SEG2,MED_DESC,cret)
+	call mmhcyr(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,MED_SEG2,MED_DESCENDING,MED_FULL_INTERLACE,se2,cret)
       endif
-      print *,cret
+      if (cret.ne.0) then
+         call efexit(-1)
+      endif
       print *,se2
+
+!    ** Lecture de de la composante 2 de la connectivite des segments           **  
+!    ** On cree un filtre  associe
+     if (cret .eq. 0) then
+        call mfrall(1,flt,cret)
+     endif
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
+
+!    ** on initialise le filtre pour lire uniquement la deuxième composante.
+     if (cret .eq. 0) then
+        call mfrcre(fid,nse2,1,edim,2,MED_FULL_INTERLACE,MED_GLOBAL_PFLMODE, &
+                    MED_NO_PROFILE,MED_UNDEF_SIZE,flta,flt(1),cret)
+     endif
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
+
+!   ** Lecture des composantes n°2 des segments
+     if (cret.eq.0) then
+	call mmhyar(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,MED_SEG2,MED_DESCENDING, &
+                    flt(1),se21,cret)
+     endif
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
+     print *,se21
+
+!   ** On desalloue le filtre
+     if (cret .eq. 0) then
+        call mfrdea(1,flt,cret)
+     endif
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
 
 !   ** Lecture (optionnelle) des noms des segments         **
       if (cret.eq.0) then
-         call efnoml(fid,maa,nomse2,nse2,MED_ARETE,         &
-     &               MED_SEG2,ret)
+         call mmhear(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,MED_SEG2,nomse2,cret) 
       endif
     
       if (ret <0) then
@@ -110,7 +157,7 @@
 
 !  ** Lecture (optionnelle) des numeros des segments       **
       if (cret.eq.0) then
-         call efnuml(fid,maa,numse2,nse2,MED_ARETE,MED_SEG2,ret)
+         call mmhenr(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,MED_SEG2,numse2,cret)
      endif
 
      if (ret <0) then
@@ -121,21 +168,23 @@
 
 !  ** Lecture des numeros des familles des segments         **
      if (cret.eq.0) then
-         call effaml(fid,maa,nufase2,nse2,MED_ARETE,MED_SEG2,cret)
+        call mmhfnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_DESCENDING_EDGE,MED_SEG2,nufase2,cret)
       endif
-      print *,cret
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
 
 !  ** Lecture de la connectivite des triangles sans profil **
       if (cret.eq.0) then
-         call efconl(fid,maa,mdim,tr3,MED_NO_INTERLACE,profil,0,MED_MAILLE, &
-     &               MED_TRIA3,MED_DESC,cret)
+	call mmhcyr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_TRIA3,MED_DESCENDING,MED_NO_INTERLACE,tr3,cret)
       endif
-      print *,cret
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
 
 !  ** Lecture (optionnelle) des noms des triangles          **
       if (cret.eq.0) then
-         call efnoml(fid,maa,nomtr3,ntr3,MED_MAILLE,         &
-     &               MED_TRIA3,ret)
+         call mmhear(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_TRIA3,nomtr3,cret) 
       endif
     
       if (ret <0) then
@@ -147,7 +196,7 @@
 
 !  ** Lecture (optionnelle) des numeros des segments       **
       if (cret.eq.0) then
-         call efnuml(fid,maa,numtr3,ntr3,MED_MAILLE,MED_TRIA3,ret)
+        call mmhenr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_TRIA3,numtr3,cret)
      endif
 
      if (ret <0) then
@@ -159,13 +208,15 @@
 
 !  ** Lecture des numeros des familles des segments         **
      if (cret.eq.0) then
-         call effaml(fid,maa,nufatr3,ntr3,MED_MAILLE,MED_TRIA3,cret)
+        call mmhfnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,MED_TRIA3,nufatr3,cret)
       endif
       print *,cret
 
 !  ** Fermeture du fichier                                           **
-     call efferm (fid,cret)
-     print *,cret
+     call mficlo(fid,cret)
+     if (cret.ne.0) then
+        call efexit(-1)
+     endif
  
 !  ** Affichage des resulats                                         **
      if (cret.eq.0) then
@@ -205,7 +256,7 @@
      endif
 
 !  ** Nettoyage memoire                                          **
-      deallocate (se2,nomse2,numse2,nufase2,tr3,nomtr3,numtr3,nufatr3)
+      deallocate (se2,se21,nomse2,numse2,nufase2,tr3,nomtr3,numtr3,nufatr3)
 
 !  ** Code retour
       call efexit(cret)

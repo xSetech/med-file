@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -14,6 +14,7 @@
  *  You should have received a copy of the GNU Lesser General Public License
  *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 
 #include <stdlib.h>
 #include "med_config.h"
@@ -48,7 +49,7 @@ char *_MED2cstring(char *chaine, int longueur)
   if ((nouvelle = (char *) malloc(sizeof(char)*(long_reelle+1))) == NULL)
     return NULL;
 
-  /* +1 en trop mais caractère écrasé par le caractère null */
+  /* +1 en trop mais caractÃ¨re Ã©crasÃ© par le caractÃ¨re null */
   for (i=0;i<long_reelle+1 ;i++)
     *(nouvelle+i) = *(chaine+i);
   *(nouvelle+long_reelle) = '\0';

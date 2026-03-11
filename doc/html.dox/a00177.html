@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier MED21datasetNumLire.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_85294a8a9f196cdbd7e42569a8b43d43.html">tools</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_a46d7e16343b264a6f70ad9d6544d474.html">medimport</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_6cd109759b619ae6907274d629cffda6.html">2.1.x</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier MED21datasetNumLire.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
+<code>#include &lt;hdf5.h&gt;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de MED21datasetNumLire.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a00987.jpg" border="0" usemap="#MED21datasetNumLire_8c_map" alt=""/></div>
+<map name="MED21datasetNumLire_8c_map" id="MED21datasetNumLire_8c">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="110,230,168,256" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="107,80,208,107" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="232,80,328,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="142,304,238,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="190,379,304,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="270,155,363,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="107,155,195,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="387,155,478,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="286,230,387,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="499,230,582,256" /></map>
+</div>
+
+<p><a href="a00177_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00177.html#ae2b1efc679b05b6a7e210495e2f757e2">_MED21datasetNumLire</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> pere, char *nom, <a class="el" href="a00173.html#a7d730da9417184bffcdccc90a1749e27">med_type_champ</a> type, <a class="el" href="a00173.html#a0ac861d71fe5e0be056a86f9212f1c6a">med_mode_switch</a> interlace, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nbdim, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> fixdim, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> psize, <a class="el" href="a00174.html#a988c4e1ecc73f4efb5e03b903ddfe80b">med_ssize</a> *pfltab, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ngauss, unsigned char *val, hid_t hdf_file)</td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="ae2b1efc679b05b6a7e210495e2f757e2"></a><!-- doxytag: member="MED21datasetNumLire.c::_MED21datasetNumLire" ref="ae2b1efc679b05b6a7e210495e2f757e2" args="(med_idt pere, char *nom, med_type_champ type, med_mode_switch interlace, med_size nbdim, med_size fixdim, med_size psize, med_ssize *pfltab, med_int ngauss, unsigned char *val, hid_t hdf_file)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MED21datasetNumLire </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>pere</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nom</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#a7d730da9417184bffcdccc90a1749e27">med_type_champ</a>&nbsp;</td>
+          <td class="paramname"> <em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#a0ac861d71fe5e0be056a86f9212f1c6a">med_mode_switch</a>&nbsp;</td>
+          <td class="paramname"> <em>interlace</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>nbdim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>fixdim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>&nbsp;</td>
+          <td class="paramname"> <em>psize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a988c4e1ecc73f4efb5e03b903ddfe80b">med_ssize</a> *&nbsp;</td>
+          <td class="paramname"> <em>pfltab</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>ngauss</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned char *&nbsp;</td>
+          <td class="paramname"> <em>val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">hid_t&nbsp;</td>
+          <td class="paramname"> <em>hdf_file</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00177_source.html#l00029">29</a> du fichier <a class="el" href="a00177_source.html">MED21datasetNumLire.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:34 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

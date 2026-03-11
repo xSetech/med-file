@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,7 @@ C
 C
       integer cret, fid
       character*16 edtuni,dtunit1
-      character*32 nom1, nom2
+      character*64 nom1, nom2
       character*200 desc1, desc2
       integer vali1, vali2
       real*8 valr1,dt
@@ -46,7 +46,7 @@ C
 C     
 C     Creation du fichier test21.med
 C
-      call efouvr(fid,'test21.med',MED_LECTURE_ECRITURE,cret)
+      call mfiope(fid,'test21.med',MED_ACC_RDWR, cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation du fichier'
@@ -56,7 +56,8 @@ C
 C
 C     Creation d'une variable scalaire entiere 
 C
-      call efscac(fid,nom1,MED_INT,desc1,cret)
+      call mprcre(fid,nom1,MED_INT,desc1,dtunit1,
+     &            cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation variable scalaire'
@@ -66,8 +67,8 @@ C
 C
 C     Ecriture d'une valeur sans pas de temps ni numero d'ordre
 C
-      dt =0.0D0
-      call efscee(fid,nom1,vali1,MED_NOPDT,edtuni,dt,MED_NONOR,cret)
+      call mprivw(fid,nom1,MED_NO_DT,MED_NO_IT,MED_UNDEF_DT,
+     &            vali1,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur ecriture valeur scalaire'
@@ -78,7 +79,7 @@ C
 C     Ecriture d'une valeur avec pas de temps et sans numero d'ordre
 C
       dt = 5.5D0
-      call efscee(fid,nom1,vali2,1,dtunit1,dt,MED_NONOR,cret)
+      call mprivw(fid,nom1,1,MED_NO_IT,dt,vali2,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur ecriture valeur scalaire'
@@ -88,7 +89,8 @@ C
 C
 C     Creation d'une variable scalaire flottante
 C
-      call efscac(fid,nom2,MED_FLOAT64,desc2,cret)
+      call mprcre(fid,nom2,MED_FLOAT64,desc2,dtunit1,
+     &            cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur creation variable sclaire'
@@ -98,7 +100,7 @@ C
 C
 C     Ecriture d'une valeur flottante avec pas de temps et numero d'ordre
 C
-      call efscfe(fid,nom2,valr1,1,dtunit1,dt,2,cret)
+      call mprrvw(fid,nom2,1,2,dt,valr1,cret)
       print *,cret
       if (cret .ne. 0 ) then
          print *,'Erreur ecriture valeur scalaire'
@@ -108,7 +110,7 @@ C
 C
 C     Fermeture du fichier      
 C
-      call efferm(fid,cret)
+      call mficlo(fid,cret)
       if (cret .ne. 0 ) then
          print *,'Erreur fermeture du fichier'
          call efexit(-1)

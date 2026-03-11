@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -27,10 +27,11 @@ C
 	implicit none
 	include 'med.hf'
 C	
-	integer cret,fid,mdim,nmaa,npoly,i,j,k,l
+	integer cret,fid,mdim,nmaa,npoly,i,j,k,l,nfindex
+        integer edim,nstep,stype,atype, chgt, tsf
 	integer nfaces, nnoeuds
 	integer ind1, ind2
-	character*32 maa
+	character*64 maa
  	character*200 desc
 	integer n
 	parameter (n=2)
@@ -43,9 +44,12 @@ C
 	character*16 nom(n)
 	integer num(n),fam(n)
 	integer type
+	character*16 nomcoo(3)
+	character*16 unicoo(3)
+	character(16)  :: dtunit
 C
 C       Ouverture du fichier test25.med en lecture seule
- 	call efouvr(fid,'test25.med',MED_LECTURE, cret)
+	call mfiope(fid,'test25.med',MED_ACC_RDONLY, cret)
         print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ouverture du fichier'
@@ -54,7 +58,7 @@ C       Ouverture du fichier test25.med en lecture seule
         print *,'Ouverture du fichier test25.med'
 C
 C       Combien de maillage
-	call efnmaa(fid,nmaa,cret)
+	call mmhnmh(fid,nmaa,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur lecture du nombre de maillage'
@@ -67,7 +71,9 @@ C       dans chaque maillage
 	do 10 i=1,nmaa
 C
 C          Info sur chaque maillage
-	   call efmaai(fid,i,maa,mdim,type,desc,cret)
+	   call mmhmii(fid,i,maa,edim,mdim,type,desc,
+     &	               dtunit,stype,nstep,atype,
+     &		       nomcoo,unicoo,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur infos maillage'
@@ -76,9 +82,12 @@ C          Info sur chaque maillage
 	   print *,'Maillage : ',maa
 	   print *,'Dimension : ',mdim
 C     
-C          Combien de mailles polyedres
-	   call efnema(fid,maa,MED_CONN,MED_MAILLE,MED_POLYEDRE,
-     &                       MED_NOD,npoly,cret)
+C          Combien de mailles polyedres a partir de la taille du tableau
+C          d'indexation des faces en connectivite nodale
+           call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,
+     &                 MED_CELL,MED_POLYHEDRON,MED_INDEX_FACE,MED_NODAL,
+     &                 chgt,tsf,nfindex,cret) 
+	   npoly = nfindex - 1
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture nombre de polyedre'
@@ -86,19 +95,23 @@ C          Combien de mailles polyedres
 	   endif      
 	   print *,'Nombre de mailles MED_POLYEDRE : ',npoly
 C
-C          Taille des connectivites et du tableau d'indexation
-	   call efpyei(fid,maa,MED_NOD,tmp,taille,cret)
+C          Taille des connectivites et du tableau d'indexation des faces
+C          en connectivite nodale
+           call mmhnme(fid,maa,MED_NO_DT,MED_NO_IT,
+     &                 MED_CELL,MED_POLYHEDRON,
+     &                 MED_INDEX_NODE,MED_NODAL,
+     &                 chgt,tsf,taille,cret) 
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur infos sur les polyedres'
 	      call efexit(-1)
 	   endif      
 	   print *,'Taille de la connectivite : ',taille
-	   print *,'Taille du tableau indexf : ',tmp
+	   print *,'Taille du tableau indexf : ', nfindex
 C
 C          Lecture de la connectivite en mode nodal
-	   call efpecl(fid,maa,indexp,npoly+1,indexf,tmp,conn,
-     &                       MED_NOD,cret)
+	   call mmhphr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &                 MED_NODAL,indexp,indexf,conn,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture connectivites polyedres'
@@ -108,8 +121,8 @@ C          Lecture de la connectivite en mode nodal
 	   print *,'Connectivite nodale'
 C
 C          Lecture de la connectivite en mode descendant
-	   call efpecl(fid,maa,indexp2,npoly+1,indexf2,tmp,conn2,
-     &                       MED_DESC,cret)
+	   call mmhphr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &                 MED_DESCENDING,indexp2,indexf2,conn2,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture connectivite des polyedres'
@@ -119,8 +132,8 @@ C          Lecture de la connectivite en mode descendant
 	   print *,'Connectivite descendante'
 C
 C          Lecture des noms
-	   call efnoml(fid,maa,nom,npoly,MED_MAILLE,MED_POLYEDRE,
-     &                       cret)
+	   call mmhear(fid,maa,MED_NO_DT,MED_NO_IT,
+     &                 MED_CELL,MED_POLYHEDRON,nom,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture noms des polyedres'
@@ -129,8 +142,8 @@ C          Lecture des noms
 	   print *,'Lecture des noms'
 C
 C          Lecture des numeros
-	   call efnuml(fid,maa,num,npoly,MED_MAILLE,MED_POLYEDRE,
-     &                       cret)
+	   call mmhfnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &                 MED_POLYHEDRON,num,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture des numeros des polyedres'
@@ -139,8 +152,8 @@ C          Lecture des numeros
 	   print *,'Lecture des numeros'
 C
 C          Lecture des numeros de familles
-	   call effaml(fid,maa,fam,npoly,MED_MAILLE,MED_POLYEDRE,
-     &                       cret)
+	   call mmhfnr(fid,maa,MED_NO_DT,MED_NO_IT,MED_CELL,
+     &                 MED_POLYHEDRON,fam,cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
 	      print *,'Erreur lecture numeros de famille polyedres'
@@ -152,7 +165,7 @@ C          Affichage des resultats
 	   print *,'Affichage des resultats'
 	   do 20 j=1,npoly
 C
-	      print *,'>> Maille polygone ',j
+	      print *,'>> Maille polyhedre ',j
 	      print *,'---- Connectivite nodale    ---- : '
 	      nfaces = indexp(j+1) - indexp(j)
 C             ind1 = indice dans "indexf" pour acceder aux
@@ -185,7 +198,7 @@ C
  10	continue
 C
 C       Fermeture du fichier
-	call efferm (fid,cret)
+	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

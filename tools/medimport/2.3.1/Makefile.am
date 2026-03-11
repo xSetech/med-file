@@ -1,5 +1,7 @@
-include $(top_srcdir)/config/automake.common
+include $(top_srcdir)/config/automake.common.2.3.6
 include $(srcdir)/../config/medimport.common
+
+DEFAULT_INCLUDES = -I. -I$(srcdir)
 
 AM_CPPFLAGS+=-I$(srcdir)/../include
 

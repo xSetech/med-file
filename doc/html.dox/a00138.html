@@ -1,0 +1,206 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier getBlocksOfEntitiesPartition.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_ba46011aeafd781e3c350f50ac4ad407.html">tests</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_5124420abfaa3d1f7b40d5fd87968e2e.html">parallel</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier getBlocksOfEntitiesPartition.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &quot;<a class="el" href="a00202_source.html">med_utils.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="a00139_source.html">getBlocksOfEntitiesPartition.h</a>&quot;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de getBlocksOfEntitiesPartition.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a00953.jpg" border="0" usemap="#getBlocksOfEntitiesPartition_8c_map" alt=""/></div>
+<map name="getBlocksOfEntitiesPartition_8c_map" id="getBlocksOfEntitiesPartition_8c">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="109,155,168,181" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="301,80,392,107" /><area shape="rect" href="a00139.html" title="getBlocksOfEntitiesPartition.h" alt="" coords="56,80,253,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="176,229,272,256" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="228,304,343,331" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="296,229,397,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="384,155,467,181" /></map>
+</div>
+
+<p><a href="a00138_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00138.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&nbsp;&nbsp;&nbsp;1</td></tr>
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00138.html#a062918b62402fd9ccf7ac16c149b2bf8">getContinuousBlocksOfEntities</a> (const int myrank, const int nproc, const int nbofentities, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const start, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const stride, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const count, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *blocksize, int *const lastusedrank, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const lastblocksize)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00138.html#ae99d5882ec555e2fd968264556dde443">getCyclicBlocksOfEntities</a> (const int myrank, const int nproc, const int nbofentities, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const start, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const stride, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const io_count, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *blocksize, int *const lastusedrank, <a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const lastblocksize)</td></tr>
+</table>
+<hr/><h2>Documentation des macros</h2>
+<a class="anchor" id="a8e315da8f14d473c025c8a1f6af2f979"></a><!-- doxytag: member="getBlocksOfEntitiesPartition.c::MESGERR" ref="a8e315da8f14d473c025c8a1f6af2f979" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MESGERR&nbsp;&nbsp;&nbsp;1</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00138_source.html#l00020">20</a> du fichier <a class="el" href="a00138_source.html">getBlocksOfEntitiesPartition.c</a>.</p>
+
+</div>
+</div>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="a062918b62402fd9ccf7ac16c149b2bf8"></a><!-- doxytag: member="getBlocksOfEntitiesPartition.c::getContinuousBlocksOfEntities" ref="a062918b62402fd9ccf7ac16c149b2bf8" args="(const int myrank, const int nproc, const int nbofentities, med_size *const start, med_size *const stride, med_size *const count, med_size *blocksize, int *const lastusedrank, med_size *const lastblocksize)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void getContinuousBlocksOfEntities </td>
+          <td>(</td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>myrank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nproc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nbofentities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const &nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const &nbsp;</td>
+          <td class="paramname"> <em>stride</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const &nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *&nbsp;</td>
+          <td class="paramname"> <em>blocksize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *const &nbsp;</td>
+          <td class="paramname"> <em>lastusedrank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const &nbsp;</td>
+          <td class="paramname"> <em>lastblocksize</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00138_source.html#l00027">27</a> du fichier <a class="el" href="a00138_source.html">getBlocksOfEntitiesPartition.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae99d5882ec555e2fd968264556dde443"></a><!-- doxytag: member="getBlocksOfEntitiesPartition.c::getCyclicBlocksOfEntities" ref="ae99d5882ec555e2fd968264556dde443" args="(const int myrank, const int nproc, const int nbofentities, med_size *const start, med_size *const stride, med_size *const io_count, med_size *blocksize, int *const lastusedrank, med_size *const lastblocksize)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void getCyclicBlocksOfEntities </td>
+          <td>(</td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>myrank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nproc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>nbofentities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const &nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const &nbsp;</td>
+          <td class="paramname"> <em>stride</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const &nbsp;</td>
+          <td class="paramname"> <em>io_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *&nbsp;</td>
+          <td class="paramname"> <em>blocksize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *const &nbsp;</td>
+          <td class="paramname"> <em>lastusedrank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> *const &nbsp;</td>
+          <td class="paramname"> <em>lastblocksize</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00138_source.html#l00062">62</a> du fichier <a class="el" href="a00138_source.html">getBlocksOfEntitiesPartition.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:32 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

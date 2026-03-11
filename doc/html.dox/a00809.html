@@ -1,0 +1,540 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Guide de référence du module MEDfile</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>Guide de référence du module MEDfile</h1><table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Fermeture d'un fichier MED.  <a href="#ga12a0e901c376be997a41a073ce426283"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#ga9c728192b1e39a31a7da0005fb4a8a41">MEDfileCommentRd</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, char *const comment)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Lecture d'un descripteur dans un fichier MED.  <a href="#ga9c728192b1e39a31a7da0005fb4a8a41"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#ga08d625f5403fefb9deb7d47f9a915c41">MEDfileCommentWr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const comment)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Ecriture d'un descripteur dans un fichier MED.  <a href="#ga08d625f5403fefb9deb7d47f9a915c41"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#gac3e0eb335c4d611cbbeaf7688050f054">MEDfileCompatibility</a> (const char *const filename, <a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const hdfok, <a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const medok)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Vérification de la compatibilité d'un fichier avec HDF et MED.  <a href="#gac3e0eb335c4d611cbbeaf7688050f054"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#gaec83c9561b5640ca32a12e58c5d2e10d">MEDfileNumVersionRd</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const major, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const minor, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const release)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier.  <a href="#gaec83c9561b5640ca32a12e58c5d2e10d"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#ga48b7eb3761d58928eb0e0b12d481e05a">MEDfileObjectsMount</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const mountfilename, const <a class="el" href="a00174.html#a5e06cfaa421118c530bd15f0628dc648">med_class</a> medclass)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de monter dans le fichier courant un type de données (exemples les maillages, les champs) d'un autre fichier MED.  <a href="#ga48b7eb3761d58928eb0e0b12d481e05a"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#ga73ad912a369c3da7f22caf482093e47b">MEDfileObjectsUnmount</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> mid, const <a class="el" href="a00174.html#a5e06cfaa421118c530bd15f0628dc648">med_class</a> medclass)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Une fois le démontage effectué, les données précédemment montées ne sont plus accessibles.  <a href="#ga73ad912a369c3da7f22caf482093e47b"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a> (const char *const filename, const <a class="el" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85">med_access_mode</a> accessmode)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Ouverture d'un fichier MED.  <a href="#ga9376a1654b7bf099c3f8941074c5fdfb"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#gab157547245a875e72a53847f64468855">MEDfileStrVersionRd</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, char *const medversion)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier (renvoyé sous la forme d'une chaîne de caractères).  <a href="#gab157547245a875e72a53847f64468855"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00809.html#gad5a6655e312d3e5146f358c42c7c904f">MEDparFileOpen</a> (const char *const filename, const <a class="el" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85">med_access_mode</a> accessmode, const MPI_Comm comm, const MPI_Info info)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Ouverture d'un fichier MED pour une utilisation parallèle.  <a href="#gad5a6655e312d3e5146f358c42c7c904f"></a><br/></td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="ga12a0e901c376be997a41a073ce426283"></a><!-- doxytag: member="MEDfileClose.c::MEDfileClose" ref="ga12a0e901c376be997a41a073ce426283" args="(med_idt fid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDfileClose </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Fermeture d'un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de fermer un fichier MED. En cas d'accès en écriture, la garantie que les données sont physiquement écrites dans le fichier, n'est donnée que suite à l'exécution de cette routine. </p>
+
+<p>Définition à la ligne <a class="el" href="a00304_source.html#l00030">30</a> du fichier <a class="el" href="a00304_source.html">MEDfileClose.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga9c728192b1e39a31a7da0005fb4a8a41"></a><!-- doxytag: member="MEDfileCommentRd.c::MEDfileCommentRd" ref="ga9c728192b1e39a31a7da0005fb4a8a41" args="(const med_idt fid, char *const comment)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDfileCommentRd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>comment</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Lecture d'un descripteur dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>comment</em>&nbsp;</td><td>Descripteur du fichier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de lire un descripteur dans un fichier MED. Ce descripteur est une chaîne de caratères de MED_COMMENT_SIZE (200) caractères </p>
+
+<p>Définition à la ligne <a class="el" href="a00305_source.html#l00033">33</a> du fichier <a class="el" href="a00305_source.html">MEDfileCommentRd.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga08d625f5403fefb9deb7d47f9a915c41"></a><!-- doxytag: member="MEDfileCommentWr.c::MEDfileCommentWr" ref="ga08d625f5403fefb9deb7d47f9a915c41" args="(const med_idt fid, const char *const comment)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDfileCommentWr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>comment</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Ecriture d'un descripteur dans un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>comment</em>&nbsp;</td><td>Descripteur du fichier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet d'écrire un descripteur dans un fichier MED. Ce descripteur est une chaîne de caratères de MED_COMMENT_SIZE (200) caractères </p>
+
+<p>Définition à la ligne <a class="el" href="a00306_source.html#l00034">34</a> du fichier <a class="el" href="a00306_source.html">MEDfileCommentWr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gac3e0eb335c4d611cbbeaf7688050f054"></a><!-- doxytag: member="MEDfileCompatibility.c::MEDfileCompatibility" ref="gac3e0eb335c4d611cbbeaf7688050f054" args="(const char *const filename, med_bool *const hdfok, med_bool *const medok)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDfileCompatibility </td>
+          <td>(</td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>filename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const &nbsp;</td>
+          <td class="paramname"> <em>hdfok</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a> *const &nbsp;</td>
+          <td class="paramname"> <em>medok</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Vérification de la compatibilité d'un fichier avec HDF et MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>filename</em>&nbsp;</td><td>Nom du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>hdfok</em>&nbsp;</td><td>Indicateur booleen indiquant si le fichier est dans un format HDF compatible. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>medok</em>&nbsp;</td><td>Indicateur booleen indiquant si le fichier un fichier MED compatible. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de vérifier la compatibilité du fichier passé en argument avec HDF5 (est-ce un fichier HDF5 ?) et MED (est-ce un fichier MED que je peux lire ?). </p>
+
+<p>Définition à la ligne <a class="el" href="a00307_source.html#l00034">34</a> du fichier <a class="el" href="a00307_source.html">MEDfileCompatibility.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gaec83c9561b5640ca32a12e58c5d2e10d"></a><!-- doxytag: member="MEDfileNumVersionRd.c::MEDfileNumVersionRd" ref="gaec83c9561b5640ca32a12e58c5d2e10d" args="(const med_idt fid, med_int *const major, med_int *const minor, med_int *const release)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDfileNumVersionRd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>major</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>minor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>release</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>major</em>&nbsp;</td><td>Numéro de version majeur. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>minor</em>&nbsp;</td><td>Numéro de version mineur. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>release</em>&nbsp;</td><td>Numéro de release. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine lit le numéro de version de la bibliothèque MED qui a été utilisée pour créer le fichier auquel on accède via le paramètre fid. Le numéro de version est renvoyé sous la forme de trois entiers : numéro de version majeur, numéro de version mineur, numéro de relase </p>
+
+<p>Définition à la ligne <a class="el" href="a00309_source.html#l00035">35</a> du fichier <a class="el" href="a00309_source.html">MEDfileNumVersionRd.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga48b7eb3761d58928eb0e0b12d481e05a"></a><!-- doxytag: member="MEDfileObjectsMount.c::MEDfileObjectsMount" ref="ga48b7eb3761d58928eb0e0b12d481e05a" args="(const med_idt fid, const char *const mountfilename, const med_class medclass)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> MEDfileObjectsMount </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>mountfilename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a5e06cfaa421118c530bd15f0628dc648">med_class</a>&nbsp;</td>
+          <td class="paramname"> <em>medclass</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de monter dans le fichier courant un type de données (exemples les maillages, les champs) d'un autre fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mountfilename</em>&nbsp;</td><td>Nom du fichier à monter. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>medclass</em>&nbsp;</td><td>Type d'objet de haut niveau MED (champ ou maillage) . </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_idt</em>&nbsp;</td><td>Identificateur du fichier monté.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet de monter dans le fichier courant un type de données (exemples les maillages, les champs) d'un autre fichier MED. Cette routine est utile par exemple quand les champs et les maillages d'une étude se situent dans des fichiers différents. Une fois le montage effectué, l'accès aux données montées est transparent. </p>
+
+<p>Définition à la ligne <a class="el" href="a00310_source.html#l00040">40</a> du fichier <a class="el" href="a00310_source.html">MEDfileObjectsMount.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga73ad912a369c3da7f22caf482093e47b"></a><!-- doxytag: member="MEDfileObjectsUnmount.c::MEDfileObjectsUnmount" ref="ga73ad912a369c3da7f22caf482093e47b" args="(const med_idt fid, const med_idt mid, const med_class medclass)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDfileObjectsUnmount </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>mid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a5e06cfaa421118c530bd15f0628dc648">med_class</a>&nbsp;</td>
+          <td class="paramname"> <em>medclass</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Une fois le démontage effectué, les données précédemment montées ne sont plus accessibles. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>mid</em>&nbsp;</td><td>Identificateur du fichier à démonter. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>medclass</em>&nbsp;</td><td>Type d'objet de haut niveau MED (champ ou maillage) . </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>retour</em>&nbsp;</td><td>négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet désactiver un point de montage. </p>
+
+<p>Définition à la ligne <a class="el" href="a00311_source.html#l00033">33</a> du fichier <a class="el" href="a00311_source.html">MEDfileObjectsUnmount.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga9376a1654b7bf099c3f8941074c5fdfb"></a><!-- doxytag: member="MEDfileOpen.c::MEDfileOpen" ref="ga9376a1654b7bf099c3f8941074c5fdfb" args="(const char *const filename, const med_access_mode accessmode)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> MEDfileOpen </td>
+          <td>(</td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>filename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85">med_access_mode</a>&nbsp;</td>
+          <td class="paramname"> <em>accessmode</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Ouverture d'un fichier MED. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>filename</em>&nbsp;</td><td>Nom du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>accessmode</em>&nbsp;</td><td>Mode d'acces au fichier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_idt</em>&nbsp;</td><td>Identificateur du fichier.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine permet d'ouvrir un fichier MED selon le mode d'accès souhaité. </p>
+<dl class="user"><dt><b>Remarques</b></dt><dd>résultat i.e. l'identificateur entier (ID) retourné sera utilisé par les routines de l'API pour accéder au contenu du fichier. </dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00312_source.html#l00041">41</a> du fichier <a class="el" href="a00312_source.html">MEDfileOpen.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gab157547245a875e72a53847f64468855"></a><!-- doxytag: member="MEDfileStrVersionRd.c::MEDfileStrVersionRd" ref="gab157547245a875e72a53847f64468855" args="(const med_idt fid, char *const medversion)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDfileStrVersionRd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>medversion</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier (renvoyé sous la forme d'une chaîne de caractères). </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>medversion</em>&nbsp;</td><td>Numéro de version défini dans une chaîne de caractères. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl><dt><b>Valeurs retournées:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>med_err</em>&nbsp;</td><td>retour négatif en cas d'erreur, Zéro sinon.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cette routine lit le numéro de version de la bibliothèque MED qui a été utilisée pour créer le fichier auquel on accède via le paramètre fid. Le numéro de version est renvoyé sous la forme d'une chaîne de caractères. Exemple de chaîne renvoyé : 'MED-3.0.0'. </p>
+
+<p>Définition à la ligne <a class="el" href="a00313_source.html#l00035">35</a> du fichier <a class="el" href="a00313_source.html">MEDfileStrVersionRd.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gad5a6655e312d3e5146f358c42c7c904f"></a><!-- doxytag: member="MEDparFileOpen.c::MEDparFileOpen" ref="gad5a6655e312d3e5146f358c42c7c904f" args="(const char *const filename, const med_access_mode accessmode, const MPI_Comm comm, const MPI_Info info)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> MEDparFileOpen </td>
+          <td>(</td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>filename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#adcd0322de9fec3b5e199ffeda3f44c85">med_access_mode</a>&nbsp;</td>
+          <td class="paramname"> <em>accessmode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MPI_Comm&nbsp;</td>
+          <td class="paramname"> <em>comm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MPI_Info&nbsp;</td>
+          <td class="paramname"> <em>info</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Ouverture d'un fichier MED pour une utilisation parallèle. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>filename</em>&nbsp;</td><td>Nom du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>accessmode</em>&nbsp;</td><td>Mode d'acces au fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>comm</em>&nbsp;</td><td>Communicateur mpi du groupe de processus participant à des appels parallèles sur le fichier MED. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>info</em>&nbsp;</td><td>Le paramètre mpi_info obtenu de la biblitohèque MPI . </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>med_idt Identificateur du fichier.</dd></dl>
+<p>Cette routine permet d'ouvrir un fichier MED pour une utilisation parallèle selon le mode d'accès souhaité. </p>
+<dl class="user"><dt><b>Remarques</b></dt><dd>résultat i.e. l'identificateur entier (ID) retourné sera utilisé par les routines de l'API pour accéder au contenu du fichier. <ul>
+<li>Tous les appels à l'API MED via un descripteur de fichier parallèle doit être exécuté par tous les processus du comminicateur. </li>
+<li>Si un processus veut travailler indépendament des autres il doit également ouvrir le fichier via <a class="el" href="a00809.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a> pour avoir un descripteur séquentiel. </li>
+</ul>
+</dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00510_source.html#l00052">52</a> du fichier <a class="el" href="a00510_source.html">MEDparFileOpen.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:08 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

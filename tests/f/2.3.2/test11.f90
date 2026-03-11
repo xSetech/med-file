@@ -1,6 +1,6 @@
 !*  This file is part of MED.
 !*
-!*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+!*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 !*  MED is free software: you can redistribute it and/or modify
 !*  it under the terms of the GNU Lesser General Public License as published by
 !*  the Free Software Foundation, either version 3 of the License, or
@@ -92,7 +92,7 @@ program test11
      ! ** allocation memoire de comp et unit **
      allocate(comp(ncomp),unit(ncomp),STAT=retmem)
      if (retmem .ne. 0) then
-        print *, "Erreur a l'allocation mémoire de comp et unit : "
+        print *, "Erreur a l'allocation mÃ©moire de comp et unit : "
         call efexit(-1)
      endif
 
@@ -141,7 +141,7 @@ program test11
 
 
   call efnpro(fid,nval,ret)
-  write (*,'(5X,A,I2)') 'Nombre de profils stockés : ', nval
+  write (*,'(5X,A,I2)') 'Nombre de profils stockÃ©s : ', nval
 
   if (nval .gt. 0 ) then
      do i=1,nval
@@ -162,10 +162,10 @@ program test11
      do i=1,nln
         call efliei(fid, i, nomlien, nval, ret)
         if (ret.ne.0) then
-           print *,"Erreur a la demande d'information sur le lien n° : ",i
+           print *,"Erreur a la demande d'information sur le lien nÂ° : ",i
            cret = -1;continue;
         endif
-        write (*,'(5X,A,I4,A,A,A,I4)') "- Lien n°",i," de nom |",TRIM(nomlien),"| et de taille ",nval
+        write (*,'(5X,A,I4,A,A,A,I4)') "- Lien nÂ°",i," de nom |",TRIM(nomlien),"| et de taille ",nval
         !! allocate
         lien = ""
         call efliel(fid,lien,nval,nomlien,ret)
@@ -190,27 +190,27 @@ program test11
      do i=1,nloc
         call efgaui(fid, i, locname, type_geo, ngauss, ret)
         if (ret.ne.0) then
-           print *,"Erreur a la demande d'information sur la localisation n° : ",i
+           print *,"Erreur a la demande d'information sur la localisation nÂ° : ",i
            cret = -1;continue;
         endif
-        write (*,'(5X,A,I4,A,A,A,I4)') "- Loc n°",i," de nom |",TRIM(locname) &
+        write (*,'(5X,A,I4,A,A,A,I4)') "- Loc nÂ°",i," de nom |",TRIM(locname) &
              &,"| et nbr. de pts Gauss ",ngauss
         t1 = MOD(type_geo,100)*(type_geo/100)
         t2 = ngauss*(type_geo/100)
         t3 = ngauss
         allocate(refcoo(t1),STAT=retmem)
         if (retmem .ne. 0) then
-           print *, "Erreur a l'allocation mémoire de refcoo : "
+           print *, "Erreur a l'allocation mÃ©moire de refcoo : "
            call efexit(-1)
         endif;
         allocate(gscoo(t2),STAT=retmem)
         if (retmem .ne. 0) then
-           print *, "Erreur a l'allocation mémoire de gscoo : "
+           print *, "Erreur a l'allocation mÃ©moire de gscoo : "
            call efexit(-1)
         endif;
         allocate(wg(t3),STAT=retmem)
         if (retmem .ne. 0) then
-           print *, "Erreur a l'allocation mémoire de wg : "
+           print *, "Erreur a l'allocation mÃ©moire de wg : "
            call efexit(-1)
         endif;
         call efgaul(fid, refcoo, gscoo, wg, USER_INTERLACE, locname, ret )
@@ -386,7 +386,7 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
                     if (numdt .eq. MED_NOPDT) then
                        write(*,'(5X,A)') 'Pas de pas de temps'
                     else
-                       write(*,'(5X,A,I5,A,E20.8,A,A,A)') 'Pas de temps n° ' &
+                       write(*,'(5X,A,I5,A,E20.8,A,A,A)') 'Pas de temps nÂ° ' &
                             &  ,numdt,' (', dt ,') ', 'et d''unite ',TRIM(dt_unit)
                     endif
                     if (numo .eq. MED_NONOR) then
@@ -407,7 +407,7 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
                        end if
                        !! allocate(lien(nvl),STAT=retmem)
                        if (retmem .ne. 0) then
-                          print *, "Erreur a l'allocation mémoire de lien : "
+                          print *, "Erreur a l'allocation mÃ©moire de lien : "
                           call efexit(-1)
                        endif
                        lien =""
@@ -439,7 +439,7 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
                        call efrefi(fid,nomcha,entite,type_geo(k), &
                             & l,numdt, numo, maa_ass, local, ngauss, ret)
                        if (ret.ne.0) then
-                          print *,"Erreur a la demande d'information sur le maillage utilise par le champ n° : " & 
+                          print *,"Erreur a la demande d'information sur le maillage utilise par le champ nÂ° : " & 
                                & ,nomcha,entite,type_geo(k), &
                                & l,numdt, numo, maa_ass
                           cret = -1; continue
@@ -471,7 +471,7 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
 
                           !! allocate(lien(nvl),STAT=retmem)
                           if (retmem .ne. 0) then
-                             print *, "Erreur a l'allocation mémoire de comp et unit : "
+                             print *, "Erreur a l'allocation mÃ©moire de comp et unit : "
                              call efexit(-1)
                           endif
 
@@ -515,7 +515,7 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
                        endif
 
                        if (ngauss .gt. 1 ) then
-                          write (*,'(5X,A,A,A)') "- Modèle de localisation des ", &
+                          write (*,'(5X,A,A,A)') "- ModÃ¨le de localisation des ", &
                                & "points de Gauss de nom ", TRIM(locname)
                        end if
 
@@ -569,7 +569,7 @@ integer function getFieldsOn(fid, nomcha, typcha, ncomp, entite, stockage)
                           ! ** allocation memoire de pflval **
                           allocate(pflval(pflsize),STAT=retmem)
                           if (retmem .ne. 0) then
-                             print *, "Erreur a l'allocation mémoire de pflsize : "
+                             print *, "Erreur a l'allocation mÃ©moire de pflsize : "
                              call efexit(-1)
                           endif
 

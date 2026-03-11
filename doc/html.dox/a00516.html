@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier MEDpolygoneConnLire.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_0ee583a61dcfc27056bc3bd5b0f76fbb.html">ci</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier MEDpolygoneConnLire.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
+<code>#include &lt;stdlib.h&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de MEDpolygoneConnLire.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a01315.jpg" border="0" usemap="#MEDpolygoneConnLire_8c_map" alt=""/></div>
+<map name="MEDpolygoneConnLire_8c_map" id="MEDpolygoneConnLire_8c">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="135,230,193,256" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="131,80,232,107" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="256,80,352,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="223,304,319,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="257,379,372,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="315,155,408,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="203,155,291,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="432,155,523,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="311,230,412,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="436,230,519,256" /></map>
+</div>
+
+<p><a href="a00516_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00516.html#aec0361eb8b3ae2403da99f0e2fea479d">MEDpolygoneConnLire</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *index, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ni, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *con, <a class="el" href="a00173.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> type_ent, <a class="el" href="a00173.html#a00d5b148b07dc761d3c5cbb130ae26a8">med_connectivite</a> type_conn)</td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="aec0361eb8b3ae2403da99f0e2fea479d"></a><!-- doxytag: member="MEDpolygoneConnLire.c::MEDpolygoneConnLire" ref="aec0361eb8b3ae2403da99f0e2fea479d" args="(med_idt fid, char *maa, med_int *index, med_int ni, med_int *con, med_entite_maillage type_ent, med_connectivite type_conn)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDpolygoneConnLire </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>ni</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>con</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a>&nbsp;</td>
+          <td class="paramname"> <em>type_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#a00d5b148b07dc761d3c5cbb130ae26a8">med_connectivite</a>&nbsp;</td>
+          <td class="paramname"> <em>type_conn</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00516_source.html#l00027">27</a> du fichier <a class="el" href="a00516_source.html">MEDpolygoneConnLire.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:56 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

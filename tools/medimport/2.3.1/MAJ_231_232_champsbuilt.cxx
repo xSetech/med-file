@@ -1,35 +1,32 @@
-/*************************************************************************
-* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
-* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
-* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
-* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-*  
-* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-*
-* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
-*
-*************************************************************************/
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "med_hdfi231.h"
 #include "MAJ_231_232.h"
@@ -58,11 +55,11 @@ void MAJ_231_232_champs(med_idt fid)
     /* Lecture du nombre de composantes */
     ncomp = MEDnChamp(fid,i+1);
     if (ncomp < 0) {
-      MESSAGE("Erreur à la lecture du nombre de composantes : "); ISCRUTE(ncomp); 
+      MESSAGE("Erreur Ã  la lecture du nombre de composantes : "); ISCRUTE(ncomp); 
       exit(1);
     }
     
-    /* Lecture du type du champ, des noms des composantes et du nom de l'unité*/
+    /* Lecture du type du champ, des noms des composantes et du nom de l'unitÃ©*/
     comp = (char*) malloc(ncomp*MED_TAILLE_PNOM+1);
     EXIT_IF(comp == NULL,NULL,NULL);
     unit = (char*) malloc(ncomp*MED_TAILLE_PNOM+1);
@@ -70,7 +67,7 @@ void MAJ_231_232_champs(med_idt fid)
       
     rett = MED231champInfoEtRen(fid,i+1,nomcha,&typcha,comp,unit,ncomp);
     if ( rett < 0 ) {
-      MESSAGE("Erreur à la demande d'information sur les champs ");
+      MESSAGE("Erreur Ã  la demande d'information sur les champs ");
       exit(1);
     }
       
@@ -80,22 +77,22 @@ void MAJ_231_232_champs(med_idt fid)
       
     lret = MED231champNormaliser(fid, nomcha, typcha, ncomp, MED_NOEUD);
     if (lret != 0) {
-      MESSAGE("Erreur à la lecture des champs aux noeuds "); exit(1);
+      MESSAGE("Erreur Ã  la lecture des champs aux noeuds "); exit(1);
     }
 
     lret = MED231champNormaliser(fid, nomcha, typcha, ncomp, MED_MAILLE);
     if (lret != 0) {
-      MESSAGE("Erreur à la lecture des champs aux mailles "); exit(1);
+      MESSAGE("Erreur Ã  la lecture des champs aux mailles "); exit(1);
     }
 
     lret = MED231champNormaliser(fid, nomcha, typcha, ncomp, MED_FACE);
     if (lret != 0) {
-      MESSAGE("Erreur à la lecture des champs aux faces "); exit(1);
+      MESSAGE("Erreur Ã  la lecture des champs aux faces "); exit(1);
     }
 
     lret = MED231champNormaliser(fid, nomcha, typcha, ncomp, MED_ARETE);
     if (lret != 0) {
-      MESSAGE("Erreur à la lecture des champs aux aretes "); exit(1);
+      MESSAGE("Erreur Ã  la lecture des champs aux aretes "); exit(1);
     }
   }
 }

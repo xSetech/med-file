@@ -1,0 +1,775 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Guide de référence du module MEDsubdomainJoint</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>Guide de référence du module MEDsubdomainJoint</h1><table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#ga90067f55ea12412a0688c6c304204e65">MEDnSubdomainJoint</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture du nombre de joint dans un maillage.  <a href="#ga90067f55ea12412a0688c6c304204e65"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#gafcee5c816538dcc38fabe842ee00c1c7">MEDsubdomainComputingStepInfo</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const char *const jointname, const int csit, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const numdt, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const numit, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const ncorrespondence)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur les correspondances entre types d'entités dans un maillage pour chaque séquence de calcul.  <a href="#gafcee5c816538dcc38fabe842ee00c1c7"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#ga5170722fcd38ed65987bea79c4ac9d3b">MEDsubdomainCorrespondenceRd</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const localmeshname, const char *const jointname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> localentitype, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> localgeotype, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> remoteentitype, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> remotegeotype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const correspondence)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture d'une correspondance dans un joint pour un type de couple d'entité en regard et une séquence de calcul donnés.  <a href="#ga5170722fcd38ed65987bea79c4ac9d3b"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#ga47aeb9b5072799cc4a3a0e672ad5d29f">MEDsubdomainCorrespondenceSize</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const char *const jointname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> localentitype, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> localgeotype, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> remoteentitype, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> remotegeotype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nentitycor)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet la lecture du nombre d'entités en correspondance dans un joint pour un couple d'entités et une séquence de calcul donnés.  <a href="#ga47aeb9b5072799cc4a3a0e672ad5d29f"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#gae6262eba284cc7118a1c6b2617d471b4">MEDsubdomainCorrespondenceSizeInfo</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const meshname, const char *const jointname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit, const int corit, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const localentitype, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const localgeotype, <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const remoteentitype, <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const remotegeotype, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nentitycor)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur les couples d'entités en correspondance dans un joint pour une séquence de calcul donnée.  <a href="#gae6262eba284cc7118a1c6b2617d471b4"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#ga78dd95846735f895e33876bf69e1d5a4">MEDsubdomainCorrespondenceWr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const localmeshname, const char *const jointname, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numdt, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> numit, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> localentitype, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> localgeotype, const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> remoteentitype, const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> remotegeotype, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nentity, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const correspondence)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet l'écriture d'une correspondance dans un joint pour un type de couple d'entité en regard et une séquence de calcul donnés.  <a href="#ga78dd95846735f895e33876bf69e1d5a4"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#gab139ed60d40b7a61416f46eb5ff2dac2">MEDsubdomainJointCr</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const localmeshname, const char *const jointname, const char *const description, const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> domainnumber, const char *const remotemeshname)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de créer un joint dans un maillage.  <a href="#gab139ed60d40b7a61416f46eb5ff2dac2"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00814.html#ga25a6e4dff83d09a8f46ed161136bf44c">MEDsubdomainJointInfo</a> (const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const char *const localmeshname, const int jointit, char *const jointname, char *const description, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const domainnumber, char *const remotemeshname, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nstep, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const nocstpncorrespondence)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Cette routine permet de lire les informations sur un joint dans un maillage.  <a href="#ga25a6e4dff83d09a8f46ed161136bf44c"></a><br/></td></tr>
+</table>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="ga90067f55ea12412a0688c6c304204e65"></a><!-- doxytag: member="MEDnSubdomainJoint.c::MEDnSubdomainJoint" ref="ga90067f55ea12412a0688c6c304204e65" args="(const med_idt fid, const char *const meshname)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> MEDnSubdomainJoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet la lecture du nombre de joint dans un maillage. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd><ul>
+<li>med_int Nombre de joint. </li>
+<li>med_int retour négatif en cas d'erreur, Zéro sinon.</li>
+</ul>
+Cette routine permet la lecture du nombre de joint dans un maillage. </dd></dl>
+<dl class="user"><dt><b>Remarques</b></dt><dd>Du point de vue du stockage, un maillage distribué a la même structure qu'un maillage MED classique mais ses composantes (entités géométrique, familles, groupes) peuvent être réparties sur plusieurs sous-domaines affectés à des processeurs disjoints. Lors de cette distribution certains sommets, faces, arêtes ou mailles se retrouvent sur la frontière commune de deux sous-domaines. L'ensemble de ces éléments communs à deux sous-domaines constitue un joint. Dans un cadre très général, les éléments communs à deux sous-domaines peuvent apparaître comme : <ul>
+<li>La jointure de deux maillages qui se correspondent parfaitement : on parle alors de raccordement conforme, </li>
+<li>La jointure de deux maillages de pavage différent : raccordement non conforme, </li>
+<li>Le recouvrement de deux maillages qu'il soit conforme ou non. </li>
+</ul>
+</dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00491_source.html#l00038">38</a> du fichier <a class="el" href="a00491_source.html">MEDnSubdomainJoint.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gafcee5c816538dcc38fabe842ee00c1c7"></a><!-- doxytag: member="MEDsubdomainComputingStepInfo.c::MEDsubdomainComputingStepInfo" ref="gafcee5c816538dcc38fabe842ee00c1c7" args="(const med_idt fid, const char *const meshname, const char *const jointname, const int csit, med_int *const numdt, med_int *const numit, med_int *const ncorrespondence)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDsubdomainComputingStepInfo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>jointname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>csit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>ncorrespondence</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations sur les correspondances entre types d'entités dans un maillage pour chaque séquence de calcul. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>jointname</em>&nbsp;</td><td>Nom du joint, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>csit</em>&nbsp;</td><td>Itérateur sur le numéro de séquence de calcul. L'itérateur commence à 1. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>ncorrespondence</em>&nbsp;</td><td>Nombre de correspondance. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine permet de lire les informations sur les correspondances entre types d'entités dans un maillage pour chaque séquence de calcul. L'accès à chaque correspondance se fait via un itérateur, les informations lues sont : le numéro d'itération, le pas de temps et le nombre de correspondances. </p>
+<dl class="user"><dt><b>Remarques</b></dt><dd>Du point de vue du stockage, un maillage distribué a la même structure qu'un maillage MED classique mais ses composantes (entités géométrique, familles, groupes) peuvent être réparties sur plusieurs sous-domaines affectés à des processeurs disjoints. Lors de cette distribution certains sommets, faces, arêtes ou mailles se retrouvent sur la frontière commune de deux sous-domaines. L'ensemble de ces éléments communs à deux sous-domaines constitue un joint. Dans un cadre très général, les éléments communs à deux sous-domaines peuvent apparaître comme : <ul>
+<li>La jointure de deux maillages qui se correspondent parfaitement : on parle alors de raccordement conforme, </li>
+<li>La jointure de deux maillages de pavage différent : raccordement non conforme, </li>
+<li>Le recouvrement de deux maillages qu'il soit conforme ou non. </li>
+</ul>
+</dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00553_source.html#l00043">43</a> du fichier <a class="el" href="a00553_source.html">MEDsubdomainComputingStepInfo.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga5170722fcd38ed65987bea79c4ac9d3b"></a><!-- doxytag: member="MEDsubdomainCorrespondenceRd.c::MEDsubdomainCorrespondenceRd" ref="ga5170722fcd38ed65987bea79c4ac9d3b" args="(const med_idt fid, const char *const localmeshname, const char *const jointname, const med_int numdt, const med_int numit, const med_entity_type localentitype, const med_geometry_type localgeotype, const med_entity_type remoteentitype, const med_geometry_type remotegeotype, med_int *const correspondence)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDsubdomainCorrespondenceRd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>localmeshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>jointname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>localentitype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>localgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>remoteentitype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>remotegeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>correspondence</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet la lecture d'une correspondance dans un joint pour un type de couple d'entité en regard et une séquence de calcul donnés. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localmeshname</em>&nbsp;</td><td>Nom du maillage local, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>jointname</em>&nbsp;</td><td>Nom du joint, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localentitype</em>&nbsp;</td><td>Type des entités du sous-domaine local mises en correspondance </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localgeotype</em>&nbsp;</td><td>Type géométrique des entités du sous-domaine local. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remoteentitype</em>&nbsp;</td><td>Type des entités du sous-domaine en vis à vis mises en correspondance. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remotegeotype</em>&nbsp;</td><td>Type géométrique des entités du sous-domaine en vis à vis. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>correspondence</em>&nbsp;</td><td>Tableau de correspondances sur les entités. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine permet la lecture d'un tableau de correspondance dans un joint pour un type de couple d'entité en regard, les correspondances y sont rangées 2 à 2. Le type géométrique peut être : </p>
+<ul>
+<li>Pour les noeuds (MED_NODE) : MED_NONE. </li>
+<li>Pour les mailles (MED_CELL) : MED_POINT1, MED_SEG2, MED_SEG3, MED_SEG4, MED_TRIA3, MED_TRIA7, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les faces (MED_DESCENDING_FACE) : MED_TRIA3, MED_TRIA6, MED_TRIA7, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les arêtes (MED_DESCENDING_EDGE) : MED_SEG2, MED_SEG3, MED_SEG4. <dl class="user"><dt><b>Remarques</b></dt><dd>Du point de vue du stockage, un maillage distribué a la même structure qu'un maillage MED classique mais ses composantes (entités géométrique, familles, groupes) peuvent être réparties sur plusieurs sous-domaines affectés à des processeurs disjoints. Lors de cette distribution certains sommets, faces, arêtes ou mailles se retrouvent sur la frontière commune de deux sous-domaines. L'ensemble de ces éléments communs à deux sous-domaines constitue un joint. Dans un cadre très général, les éléments communs à deux sous-domaines peuvent apparaître comme : </dd></dl>
+</li>
+<li>La jointure de deux maillages qui se correspondent parfaitement : on parle alors de raccordement conforme, </li>
+<li>La jointure de deux maillages de pavage différent : raccordement non conforme, </li>
+<li>Le recouvrement de deux maillages qu'il soit conforme ou non. </li>
+</ul>
+
+<p>Définition à la ligne <a class="el" href="a00554_source.html#l00046">46</a> du fichier <a class="el" href="a00554_source.html">MEDsubdomainCorrespondenceRd.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga47aeb9b5072799cc4a3a0e672ad5d29f"></a><!-- doxytag: member="MEDsubdomainCorrespondenceSize.c::MEDsubdomainCorrespondenceSize" ref="ga47aeb9b5072799cc4a3a0e672ad5d29f" args="(const med_idt fid, const char *const meshname, const char *const jointname, const med_int numdt, const med_int numit, const med_entity_type localentitype, const med_geometry_type localgeotype, const med_entity_type remoteentitype, const med_geometry_type remotegeotype, med_int *const nentitycor)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDsubdomainCorrespondenceSize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>jointname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>localentitype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>localgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>remoteentitype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>remotegeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nentitycor</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet la lecture du nombre d'entités en correspondance dans un joint pour un couple d'entités et une séquence de calcul donnés. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>jointname</em>&nbsp;</td><td>Nom du joint, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localentitype</em>&nbsp;</td><td>Type des entités du sous-domaine local mises en correspondance </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localgeotype</em>&nbsp;</td><td>Type géométrique des entités du sous-domaine local. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remoteentitype</em>&nbsp;</td><td>Type des entités du sous-domaine en vis à vis mises en correspondance. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remotegeotype</em>&nbsp;</td><td>Type géométrique des entités du sous-domaine en vis à vis. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nentitycor</em>&nbsp;</td><td>Nombre d'entités en correspondance. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine permet la lecture du nombre d'entités en correspondance dans un joint pour un couple d'entités et une séquence de calcul donnés. </p>
+<dl class="user"><dt><b>Remarques</b></dt><dd>Du point de vue du stockage, un maillage distribué a la même structure qu'un maillage MED classique mais ses composantes (entités géométrique, familles, groupes) peuvent être réparties sur plusieurs sous-domaines affectés à des processeurs disjoints. Lors de cette distribution certains sommets, faces, arêtes ou mailles se retrouvent sur la frontière commune de deux sous-domaines. L'ensemble de ces éléments communs à deux sous-domaines constitue un joint. Dans un cadre très général, les éléments communs à deux sous-domaines peuvent apparaître comme : <ul>
+<li>La jointure de deux maillages qui se correspondent parfaitement : on parle alors de raccordement conforme, </li>
+<li>La jointure de deux maillages de pavage différent : raccordement non conforme, </li>
+<li>Le recouvrement de deux maillages qu'il soit conforme ou non. </li>
+</ul>
+</dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00555_source.html#l00047">47</a> du fichier <a class="el" href="a00555_source.html">MEDsubdomainCorrespondenceSize.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gae6262eba284cc7118a1c6b2617d471b4"></a><!-- doxytag: member="MEDsubdomainCorrespondenceSizeInfo.c::MEDsubdomainCorrespondenceSizeInfo" ref="gae6262eba284cc7118a1c6b2617d471b4" args="(const med_idt fid, const char *const meshname, const char *const jointname, const med_int numdt, const med_int numit, const int corit, med_entity_type *const localentitype, med_geometry_type *const localgeotype, med_entity_type *const remoteentitype, med_geometry_type *const remotegeotype, med_int *const nentitycor)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDsubdomainCorrespondenceSizeInfo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>meshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>jointname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>corit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>localentitype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>localgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>remoteentitype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> *const &nbsp;</td>
+          <td class="paramname"> <em>remotegeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nentitycor</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations sur les couples d'entités en correspondance dans un joint pour une séquence de calcul donnée. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>meshname</em>&nbsp;</td><td>Nom du maillage, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>jointname</em>&nbsp;</td><td>Nom du joint, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>corit</em>&nbsp;</td><td>Itérateur sur les tableaux de correspondances. L'itérateur commence à 1. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localentitype</em>&nbsp;</td><td>Type des entités du sous-domaine local mises en correspondance </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localgeotype</em>&nbsp;</td><td>Type géométrique des entités du sous-domaine local. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remoteentitype</em>&nbsp;</td><td>Type des entités du sous-domaine en vis à vis mises en correspondance. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remotegeotype</em>&nbsp;</td><td>Type géométrique des entités du sous-domaine en vis à vis. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nentitycor</em>&nbsp;</td><td>Nombre d'entités en correspondance. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine permet de lire les informations sur les couples d'entités en correspondance dans un joint pour une séquence de calcul donnée. L'accès aux correspondances se fait via un itérateur, les informations lues sont : les types d'entités en correspondance entre les sous-domaines et le nombre d'entités en correspondance. </p>
+<dl class="user"><dt><b>Remarques</b></dt><dd>Du point de vue du stockage, un maillage distribué a la même structure qu'un maillage MED classique mais ses composantes (entités géométrique, familles, groupes) peuvent être réparties sur plusieurs sous-domaines affectés à des processeurs disjoints. Lors de cette distribution certains sommets, faces, arêtes ou mailles se retrouvent sur la frontière commune de deux sous-domaines. L'ensemble de ces éléments communs à deux sous-domaines constitue un joint. Dans un cadre très général, les éléments communs à deux sous-domaines peuvent apparaître comme : <ul>
+<li>La jointure de deux maillages qui se correspondent parfaitement : on parle alors de raccordement conforme, </li>
+<li>La jointure de deux maillages de pavage différent : raccordement non conforme, </li>
+<li>Le recouvrement de deux maillages qu'il soit conforme ou non. </li>
+</ul>
+</dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00556_source.html#l00048">48</a> du fichier <a class="el" href="a00556_source.html">MEDsubdomainCorrespondenceSizeInfo.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga78dd95846735f895e33876bf69e1d5a4"></a><!-- doxytag: member="MEDsubdomainCorrespondenceWr.c::MEDsubdomainCorrespondenceWr" ref="ga78dd95846735f895e33876bf69e1d5a4" args="(const med_idt fid, const char *const localmeshname, const char *const jointname, const med_int numdt, const med_int numit, const med_entity_type localentitype, const med_geometry_type localgeotype, const med_entity_type remoteentitype, const med_geometry_type remotegeotype, const med_int nentity, const med_int *const correspondence)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDsubdomainCorrespondenceWr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>localmeshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>jointname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numdt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>numit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>localentitype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>localgeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td>
+          <td class="paramname"> <em>remoteentitype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td>
+          <td class="paramname"> <em>remotegeotype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>nentity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>correspondence</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet l'écriture d'une correspondance dans un joint pour un type de couple d'entité en regard et une séquence de calcul donnés. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localmeshname</em>&nbsp;</td><td>Nom du maillage local, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>jointname</em>&nbsp;</td><td>Nom du joint, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numdt</em>&nbsp;</td><td>Numéro de pas de temps de la séquence de calcul (<a class="el" href="a00174.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a> si pas de pas de temps). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>numit</em>&nbsp;</td><td>Numéro d'itération de la séquence de calcul (<a class="el" href="a00174.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a> si pas de numéro d'itération). </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localentitype</em>&nbsp;</td><td>Type des entités du sous-domaine local mises en correspondance </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localgeotype</em>&nbsp;</td><td>Type géométrique des entités du sous-domaine local. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remoteentitype</em>&nbsp;</td><td>Type des entités du sous-domaine en vis à vis mises en correspondance. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remotegeotype</em>&nbsp;</td><td>Type géométrique des entités du sous-domaine en vis à vis. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nentity</em>&nbsp;</td><td>Nombre de correspondance. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>correspondence</em>&nbsp;</td><td>Tableau de correspondances sur les entités. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine permet l'écriture d'un tableau de correspondance dans un joint pour un type de couple d'entité en regard, les correspondances y sont rangées 2 à 2. Le type géométrique peut être : </p>
+<ul>
+<li>Pour les noeuds (MED_NODE) : MED_NONE. </li>
+<li>Pour les mailles (MED_CELL) : MED_POINT1, MED_SEG2, MED_SEG3, MED_SEG4, MED_TRIA3, MED_TRIA7, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les faces (MED_DESCENDING_FACE) : MED_TRIA3, MED_TRIA6, MED_TRIA7, MED_QUAD4, MED_QUAD8, MED_QUAD9, MED_POLYGON. </li>
+<li>Pour les arêtes (MED_DESCENDING_EDGE) : MED_SEG2, MED_SEG3, MED_SEG4. <dl class="user"><dt><b>Remarques</b></dt><dd>Du point de vue du stockage, un maillage distribué a la même structure qu'un maillage MED classique mais ses composantes (entités géométrique, familles, groupes) peuvent être réparties sur plusieurs sous-domaines affectés à des processeurs disjoints. Lors de cette distribution certains sommets, faces, arêtes ou mailles se retrouvent sur la frontière commune de deux sous-domaines. L'ensemble de ces éléments communs à deux sous-domaines constitue un joint. Dans un cadre très général, les éléments communs à deux sous-domaines peuvent apparaître comme : </dd></dl>
+</li>
+<li>La jointure de deux maillages qui se correspondent parfaitement : on parle alors de raccordement conforme, </li>
+<li>La jointure de deux maillages de pavage différent : raccordement non conforme, </li>
+<li>Le recouvrement de deux maillages qu'il soit conforme ou non. </li>
+</ul>
+
+<p>Définition à la ligne <a class="el" href="a00557_source.html#l00047">47</a> du fichier <a class="el" href="a00557_source.html">MEDsubdomainCorrespondenceWr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="gab139ed60d40b7a61416f46eb5ff2dac2"></a><!-- doxytag: member="MEDsubdomainJointCr.c::MEDsubdomainJointCr" ref="gab139ed60d40b7a61416f46eb5ff2dac2" args="(const med_idt fid, const char *const localmeshname, const char *const jointname, const char *const description, const med_int domainnumber, const char *const remotemeshname)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDsubdomainJointCr </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>localmeshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>jointname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>description</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>domainnumber</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>remotemeshname</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de créer un joint dans un maillage. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localmeshname</em>&nbsp;</td><td>Nom du maillage local, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>jointname</em>&nbsp;</td><td>Nom du joint, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>description</em>&nbsp;</td><td>Description, chaîne de caractères de taille maximum <a class="el" href="a00174.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a> caractères. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>domainnumber</em>&nbsp;</td><td>Numéro du sous-domaine distant. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remotemeshname</em>&nbsp;</td><td>Nom du maillage distant, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine permet de créer un joint dans un maillage. Un joint est identifié par son nom. On précise à la création du joint les noms des maillages local et distant auquel il se rapporte ainsi que le numéro du domaine distant. </p>
+<dl class="user"><dt><b>Remarques</b></dt><dd>Du point de vue du stockage, un maillage distribué a la même structure qu'un maillage MED classique mais ses composantes (entités géométrique, familles, groupes) peuvent être réparties sur plusieurs sous-domaines affectés à des processeurs disjoints. Lors de cette distribution certains sommets, faces, arêtes ou mailles se retrouvent sur la frontière commune de deux sous-domaines. L'ensemble de ces éléments communs à deux sous-domaines constitue un joint. Dans un cadre très général, les éléments communs à deux sous-domaines peuvent apparaître comme : <ul>
+<li>La jointure de deux maillages qui se correspondent parfaitement : on parle alors de raccordement conforme, </li>
+<li>La jointure de deux maillages de pavage différent : raccordement non conforme, </li>
+<li>Le recouvrement de deux maillages qu'il soit conforme ou non. </li>
+</ul>
+</dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00558_source.html#l00043">43</a> du fichier <a class="el" href="a00558_source.html">MEDsubdomainJointCr.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ga25a6e4dff83d09a8f46ed161136bf44c"></a><!-- doxytag: member="MEDsubdomainJointInfo.c::MEDsubdomainJointInfo" ref="ga25a6e4dff83d09a8f46ed161136bf44c" args="(const med_idt fid, const char *const localmeshname, const int jointit, char *const jointname, char *const description, med_int *const domainnumber, char *const remotemeshname, med_int *const nstep, med_int *const nocstpncorrespondence)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDsubdomainJointInfo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *const &nbsp;</td>
+          <td class="paramname"> <em>localmeshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>jointit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>jointname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>description</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>domainnumber</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *const &nbsp;</td>
+          <td class="paramname"> <em>remotemeshname</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nstep</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *const &nbsp;</td>
+          <td class="paramname"> <em>nocstpncorrespondence</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Cette routine permet de lire les informations sur un joint dans un maillage. </p>
+<dl><dt><b>Paramètres:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>fid</em>&nbsp;</td><td>Identificateur du fichier. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>localmeshname</em>&nbsp;</td><td>Nom du maillage local, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>jointit</em>&nbsp;</td><td>Itérateur sur les joints. Un itérateur a pour valeur initiale 1. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>jointname</em>&nbsp;</td><td>Nom du joint, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>description</em>&nbsp;</td><td>Description, chaîne de caractères de taille maximum <a class="el" href="a00174.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a> caractères. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>domainnumber</em>&nbsp;</td><td>Numéro du sous-domaine distant. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>remotemeshname</em>&nbsp;</td><td>Nom du maillage distant, de longueur maximum <a class="el" href="a00174.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a> . </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nstep</em>&nbsp;</td><td>Nombre de séquence de calcul. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nocstpncorrespondence</em>&nbsp;</td><td>Nombre de tableau de correspondances sur la séquence de calcul. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Renvoie:</b></dt><dd>retour négatif en cas d'erreur, Zéro sinon.</dd></dl>
+<p>Cette routine permet de lire les informations sur un joint dans un maillage. L'accès au joint se fait via un itérateur. Les informations lues sont : le nom du joint, la description associée au joint, le numéro du domaine distant, le nom du maillage distant, le nombre de séquence de calcul, le nombre de types d'entités en correspondance pour la première séquence de calcul. </p>
+<dl class="user"><dt><b>Remarques</b></dt><dd>Du point de vue du stockage, un maillage distribué a la même structure qu'un maillage MED classique mais ses composantes (entités géométrique, familles, groupes) peuvent être réparties sur plusieurs sous-domaines affectés à des processeurs disjoints. Lors de cette distribution certains sommets, faces, arêtes ou mailles se retrouvent sur la frontière commune de deux sous-domaines. L'ensemble de ces éléments communs à deux sous-domaines constitue un joint. Dans un cadre très général, les éléments communs à deux sous-domaines peuvent apparaître comme : <ul>
+<li>La jointure de deux maillages qui se correspondent parfaitement : on parle alors de raccordement conforme, </li>
+<li>La jointure de deux maillages de pavage différent : raccordement non conforme, </li>
+<li>Le recouvrement de deux maillages qu'il soit conforme ou non. </li>
+</ul>
+</dd></dl>
+
+<p>Définition à la ligne <a class="el" href="a00559_source.html#l00045">45</a> du fichier <a class="el" href="a00559_source.html">MEDsubdomainJointInfo.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:11:09 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

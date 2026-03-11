@@ -1,37 +1,34 @@
-/*************************************************************************
-* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
-* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
-* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
-* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-*  
-* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-*
-* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
-*
-*************************************************************************/
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 
 
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 #include <string.h>
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "med_hdfi231.h"
 #include "MAJ_231_232.h"
@@ -117,7 +114,7 @@ MED231champLireEtUnlink(med_idt fid,char *maa, char *cha, unsigned char *val,med
   if (_MEDattrStringLire(datagroup3,(char *)(MED_NOM_PFL),MED_TAILLE_NOM,pfltmp) < 0)
     goto ERROR;
 
-  if ( pfluse = (strcmp(pfltmp,MED_NOPFLi) && strcmp(pfltmp,"")) ) /* le test MED_NOPFLi pour des raisons de compatibilité */
+  if ( ( pfluse = (strcmp(pfltmp,MED_NOPFLi) && strcmp(pfltmp,"")) ) ) /* le test MED_NOPFLi pour des raisons de compatibilitÃ© */
     {
       strcpy(profil,pfltmp);
       if ( (i = MEDnValProfil(fid,profil)) < 0 )
@@ -141,17 +138,17 @@ MED231champLireEtUnlink(med_idt fid,char *maa, char *cha, unsigned char *val,med
   
   /* Lire le nbre des points de GAUSS*/
   if (_MEDattrEntierLire(datagroup3,(char *)(MED_NOM_NGA),&ngauss) < 0) {
-    MESSAGE("Erreur à la lecture de l'attribut MED_NOM_NGA : ");
+    MESSAGE("Erreur Ã  la lecture de l'attribut MED_NOM_NGA : ");
     ISCRUTE(ngauss);goto ERROR;
   };
 
   /* Lire l'identificateur de localisation des points de GAUSS*/
   if ( _MEDattrStringLire(datagroup3,(char *)(MED_NOM_GAU),MED_TAILLE_NOM,locname) < 0) {
-    MESSAGE("Erreur à la lecture de l'attribut MED_NOM_GAU : ");
+    MESSAGE("Erreur Ã  la lecture de l'attribut MED_NOM_GAU : ");
     SSCRUTE(locname); goto ERROR;
   }
 
-  /* FT 108 : on rétablit la bonne valeur externe de locname : MED_NOGAUSS */
+  /* FT 108 : on rÃ©tablit la bonne valeur externe de locname : MED_NOGAUSS */
   if ( ! strcmp(locname,MED_NOGAUSSi))
     strcpy(locname,MED_NOGAUSS);
 
@@ -248,7 +245,7 @@ MED231champLireEtUnlink(med_idt fid,char *maa, char *cha, unsigned char *val,med
   
   if (gid>0)     if (_MEDdatagroupFermer(gid) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
-    ISCRUTE(gid); ret = -1; 
+    ISCRUTE_id(gid); ret = -1; 
   }
 
   return ret;

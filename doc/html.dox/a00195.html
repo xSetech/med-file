@@ -1,0 +1,513 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier med_misc.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_7abccaf6b5c2e0bef9ff951597fbc54a.html">include</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f522c0aea396afb6ab690bcb47780737.html">2.3.6</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier 2.3.6/med_misc.h</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;stdarg.h&gt;</code><br/>
+<code>#include &quot;<a class="el" href="a00190_source.html">med_exit_if.h</a>&quot;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de 2.3.6/med_misc.h:</div>
+<div class="dynsection">
+<div class="center"><img src="a01010.jpg" border="0" usemap="#med__misc_8h_map" alt=""/></div>
+<map name="med__misc_8h_map" id="med__misc_8h">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="70,80,128,107" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="208,155,310,181" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="88,155,184,181" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="140,229,255,256" /></map>
+</div>
+
+<p><a href="a00195_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Définition de type</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a> )(int,...)</td></tr>
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00196.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#a477d77bffcd0b9682a2c038fab687aea">_MEDversionedApi</a> (char *name, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> majeur, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> mineur, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> release)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00173.html#a6412dbfba9619f1b121a97a4ccfaff00">med_mode_acces</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#a9041638d8648f7e5b2596000974d9e6e">_MEDmodeAcces</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> oid)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#abf5ca3317c3654ea316a167e37ca5c55">_MEDsetModeAcces</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <a class="el" href="a00173.html#a6412dbfba9619f1b121a97a4ccfaff00">med_mode_acces</a> mode)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#aeb99bd96bc13c689ab70befe05a84a88">_MEDcstring</a> (char *source, char *dest)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#a4094a59f2efada3124f69f9b3ae8f785">_MED1cstring</a> (char *chaine, int longueur_reelle, int longueur_fixee)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#ad9fbdd2fe9e8a3ad492a674d3def67b7">_MED2cstring</a> (char *chaine, int longueur)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#a992df60eb088b3e3138a7c59596b8339">_MEDcstringFree</a> (char *chaine)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#acaf1de91642347cf35032cfab90afb1c">_MEDfstring</a> (char *chaine, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> longueur_fixee)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#aecea9ce7979ccc45fb2c56896993511a">_MEDnomEntite</a> (char *nom_ent, <a class="el" href="a00173.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> type_ent)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#ab5ce842056c14eb4b8d93171e9ce7393">_MEDnomGeometrie</a> (char *nom_geo, <a class="el" href="a00173.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> type_geo)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#a314319efe602621ddcc72b43feb644e0">_MEDnomGeometrie30</a> (char *nom_geo, <a class="el" href="a00173.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> type_geo)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#a6ffc2a9efd026871a84798accdf4eeb8">_MEDparametresGeometrie</a> (<a class="el" href="a00173.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> type_ent, <a class="el" href="a00173.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> type_geo, int *dim, int *nnoe, int *ndes)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#a817ea5513d986c4d9a6b45ddd6ba3bd8">_MEDnomDataset</a> (char *nom_dataset, <a class="el" href="a00173.html#a646b5c79451d55ea9cda40bd16f090dd">med_table</a> quoi, <a class="el" href="a00173.html#a00d5b148b07dc761d3c5cbb130ae26a8">med_connectivite</a> type_conn)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#a242f191f8994972f884225017f3401e4">_MEDGeometrieElement</a> (<a class="el" href="a00173.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a> typ_geo[], <a class="el" href="a00173.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a> typ_ent)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00195.html#abd440542a0ffed874ed0d25bfb18f914">MEDcheckVersion</a> (<a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)</td></tr>
+</table>
+<hr/><h2>Documentation des définition de type</h2>
+<a class="anchor" id="aa896a5dd96c1794c04cfe5d0f174c4e1"></a><!-- doxytag: member="2.3.6/med_misc.h::MedFuncType" ref="aa896a5dd96c1794c04cfe5d0f174c4e1" args=")(int,...)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="a00196.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a>)(int,...)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00195_source.html#l00029">29</a> du fichier <a class="el" href="a00195_source.html">2.3.6/med_misc.h</a>.</p>
+
+</div>
+</div>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="a4094a59f2efada3124f69f9b3ae8f785"></a><!-- doxytag: member="2.3.6/med_misc.h::_MED1cstring" ref="a4094a59f2efada3124f69f9b3ae8f785" args="(char *chaine, int longueur_reelle, int longueur_fixee)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT char* _MED1cstring </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>chaine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>longueur_reelle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>longueur_fixee</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="ad9fbdd2fe9e8a3ad492a674d3def67b7"></a><!-- doxytag: member="2.3.6/med_misc.h::_MED2cstring" ref="ad9fbdd2fe9e8a3ad492a674d3def67b7" args="(char *chaine, int longueur)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT char* _MED2cstring </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>chaine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>longueur</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="aeb99bd96bc13c689ab70befe05a84a88"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDcstring" ref="aeb99bd96bc13c689ab70befe05a84a88" args="(char *source, char *dest)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDcstring </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>dest</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="a992df60eb088b3e3138a7c59596b8339"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDcstringFree" ref="a992df60eb088b3e3138a7c59596b8339" args="(char *chaine)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDcstringFree </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>chaine</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="acaf1de91642347cf35032cfab90afb1c"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDfstring" ref="acaf1de91642347cf35032cfab90afb1c" args="(char *chaine, med_int longueur_fixee)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDfstring </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>chaine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>longueur_fixee</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="a242f191f8994972f884225017f3401e4"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDGeometrieElement" ref="a242f191f8994972f884225017f3401e4" args="(med_geometrie_element typ_geo[], med_entite_maillage typ_ent)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDGeometrieElement </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00173.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a>&nbsp;</td>
+          <td class="paramname"> <em>typ_geo</em>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a>&nbsp;</td>
+          <td class="paramname"> <em>typ_ent</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00326_source.html#l00023">23</a> du fichier <a class="el" href="a00326_source.html">MEDGeometrieElement.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9041638d8648f7e5b2596000974d9e6e"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDmodeAcces" ref="a9041638d8648f7e5b2596000974d9e6e" args="(med_idt oid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00173.html#a6412dbfba9619f1b121a97a4ccfaff00">med_mode_acces</a> _MEDmodeAcces </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>oid</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="a817ea5513d986c4d9a6b45ddd6ba3bd8"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDnomDataset" ref="a817ea5513d986c4d9a6b45ddd6ba3bd8" args="(char *nom_dataset, med_table quoi, med_connectivite type_conn)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDnomDataset </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nom_dataset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#a646b5c79451d55ea9cda40bd16f090dd">med_table</a>&nbsp;</td>
+          <td class="paramname"> <em>quoi</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#a00d5b148b07dc761d3c5cbb130ae26a8">med_connectivite</a>&nbsp;</td>
+          <td class="paramname"> <em>type_conn</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00478_source.html#l00034">34</a> du fichier <a class="el" href="a00478_source.html">MEDnomDataset.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aecea9ce7979ccc45fb2c56896993511a"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDnomEntite" ref="aecea9ce7979ccc45fb2c56896993511a" args="(char *nom_ent, med_entite_maillage type_ent)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDnomEntite </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nom_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a>&nbsp;</td>
+          <td class="paramname"> <em>type_ent</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00480_source.html#l00032">32</a> du fichier <a class="el" href="a00480_source.html">MEDnomEntite.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab5ce842056c14eb4b8d93171e9ce7393"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDnomGeometrie" ref="ab5ce842056c14eb4b8d93171e9ce7393" args="(char *nom_geo, med_geometrie_element type_geo)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDnomGeometrie </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nom_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a>&nbsp;</td>
+          <td class="paramname"> <em>type_geo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00481_source.html#l00033">33</a> du fichier <a class="el" href="a00481_source.html">MEDnomGeometrie.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a314319efe602621ddcc72b43feb644e0"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDnomGeometrie30" ref="a314319efe602621ddcc72b43feb644e0" args="(char *nom_geo, med_geometrie_element type_geo)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDnomGeometrie30 </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nom_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a>&nbsp;</td>
+          <td class="paramname"> <em>type_geo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00482_source.html#l00033">33</a> du fichier <a class="el" href="a00482_source.html">MEDnomGeometrie30.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6ffc2a9efd026871a84798accdf4eeb8"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDparametresGeometrie" ref="a6ffc2a9efd026871a84798accdf4eeb8" args="(med_entite_maillage type_ent, med_geometrie_element type_geo, int *dim, int *nnoe, int *ndes)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDparametresGeometrie </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00173.html#ab8d5af112dbaeca64aa1d1965030ff08">med_entite_maillage</a>&nbsp;</td>
+          <td class="paramname"> <em>type_ent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#ab93ab4475f81e2db98705aca718115a9">med_geometrie_element</a>&nbsp;</td>
+          <td class="paramname"> <em>type_geo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *&nbsp;</td>
+          <td class="paramname"> <em>dim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *&nbsp;</td>
+          <td class="paramname"> <em>nnoe</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *&nbsp;</td>
+          <td class="paramname"> <em>ndes</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00508_source.html#l00037">37</a> du fichier <a class="el" href="a00508_source.html">MEDparametresGeometrie.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abf5ca3317c3654ea316a167e37ca5c55"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDsetModeAcces" ref="abf5ca3317c3654ea316a167e37ca5c55" args="(med_idt fid, med_mode_acces mode)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> _MEDsetModeAcces </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00173.html#a6412dbfba9619f1b121a97a4ccfaff00">med_mode_acces</a>&nbsp;</td>
+          <td class="paramname"> <em>mode</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="a477d77bffcd0b9682a2c038fab687aea"></a><!-- doxytag: member="2.3.6/med_misc.h::_MEDversionedApi" ref="a477d77bffcd0b9682a2c038fab687aea" args="(char *name, med_int majeur, med_int mineur, med_int release)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00196.html#aa896a5dd96c1794c04cfe5d0f174c4e1">MedFuncType</a> _MEDversionedApi </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>majeur</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>mineur</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td>
+          <td class="paramname"> <em>release</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00572_source.html#l00030">30</a> du fichier <a class="el" href="a00572_source.html">MEDversionedApiC.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abd440542a0ffed874ed0d25bfb18f914"></a><!-- doxytag: member="2.3.6/med_misc.h::MEDcheckVersion" ref="abd440542a0ffed874ed0d25bfb18f914" args="(med_idt fid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MEDC_EXPORT <a class="el" href="a00174.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> MEDcheckVersion </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>&nbsp;</td>
+          <td class="paramname"> <em>fid</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00225_source.html#l00024">24</a> du fichier <a class="el" href="a00225_source.html">MEDcheckVersion.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:36 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>

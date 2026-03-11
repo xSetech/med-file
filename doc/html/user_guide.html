@@ -1,213 +1,23 @@
-<HTML>
-<HEAD>
-
-   <TITLE>MED-fichier V2.3</TITLE>
-
-</HEAD>
-<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
-<!--debut bandeau-->&nbsp;
-
-<HR NOSHADE>
-
-<CENTER>
-<TABLE width=80%>
-<TR>
-<TD>
-<H2> <FONT COLOR="#FF0000">
-<CENTER>
-Documentation de la biblioth&egrave;que MED-fichier V2.3 : Guide d'utilisation
-</CENTER> 
-</FONT>
-</H2>
-</TD>
-</TR>
-</TABLE>
-</CENTER>
-
-<HR NOSHADE>
-
-<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
-<TR>
-<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la rubrique</font></TH>
-</TR>
-<TR>
-<TD>
-<UL>
-<LI> <A HREF="#1.">Introduction</A>
-<LI> <A HREF="#3.">Mod&egrave;les de programmation</A>
-</UL>
-</TD>
-</TR>
-</TABLE>
-<HR NOSHADE>
-
-<H1> <A NAME="1.">Introduction</A></H1>
-
-<P>
-Le guide d'utilisation fournit des mod&egrave;les de programmation pour l'utilisation
-de l'API de la biblioth&egrave;que MED-fichier. Ce sont ces mod&egrave;les de programmation
-dont il faut s'inspirer pour d&eacute;finir une interface avec la biblioth&egrave;que MED au sein d'un code de calcul.
+<A NAME="____Sommaire du guide d'utilisation____">
+</A>
+Ce guide d'utilisation permet &agrave; l'utilisateur de la
+biblioth&egrave;que MED (Mod&eacute;lisation et Echange de Donn&eacute;es)
+de r&eacute;aliser une interface d'&eacute;criture et de lecture de
+fichier au format MED dans un code de calcul. Ce guide peut &ecirc;tre
+vu comme un tutoriel avec de nombreux cas et conseils d'utilisation.</P>
+<P><A NAME="____Introduction du guide d'utilisation____"></A>La
+d&eacute;couverte de l'utilisation de la biblioth&egrave;que MED se
+veut progressive. Apr&egrave;s une rapide introduction pr&eacute;sentant
+le mod&egrave;le d'&eacute;changes de donn&eacute;es et la
+biblioth&egrave;que, le chapitre 2 permet de d&eacute;couvrir les
+fonctionnalit&eacute;s de base, le chapitre 3 pr&eacute;sente les
+concepts et les fonctionnalit&eacute;s avanc&eacute;s. L'usage de ces
+fonctionnalit&eacute;s avanc&eacute;es d&eacute;pend des capacit&eacute;s
+de chaque code de calcul &agrave; pouvoir les exploiter. 
 </P>
-
-<P>
-Nous proposons des mod&egrave;les de programmation pour chacun des modules fonctionnels
-de l'API de MED-fichier.
+<P>Chapitre 1 : \ref introduction &agrave; ce guide.</P>
+<P>Chapitre 2 : \ref base.</P>
+<P>Chapitre 3 : \ref avances. 
 </P>
-
-<H1> <A NAME="3.">Mod&egrave;les de programmation</A></H1>
-
-<P>
-Le d&eacute;coupage en modules fonctionnels de l'API de MED-fichier d&eacute;coule tout naturellement
-du d&eacute;coupage en <a target=root href="modele_de_donnees.html#2.2">packages du mod&egrave;le de donn&eacute;es</A>.
+<P><BR><BR>
 </P>
-
-<P>
-<TABLE BGCOLOR=cyan width="100%" border="1" cellspacing="1" cellpading="3">
-<TR>
-<TH bgcolor=steelblue>Nom du module fonctionnel</TH>
-<TH bgcolor=steelblue>Description</TH>
-<TH bgcolor=steelblue>Package(s) correspondant(s) dans le mod&egrave;le d'&eacute;changes de donn&eacute;es</TH>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="fichier_utilisateur.html">MED_fichier</A>"
-</TD>
-<TD>
-Interface sur les fichiers.
-</TD>
-<TD>
-"<A HREF="modele_de_donnees.html#2.3">Etude</A>".
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="maillage_utilisateur.html">MED_maillage</A>"
-</TD>
-<TD>
-Interface sur les maillages.
-<TD>
-"<a target=root href="modele_de_donnees.html#2.4">Maillage</A>".
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="entite_utilisateur.html">MED_Entit&eacute;</A>"
-</TD>
-<TD>
-Interface sur les entit&eacute;s g&eacute;om&eacute;triques
-d'un maillage (noeuds, mailles, faces
-et ar&ecirc;tes).
-</TD>
-<TD>
-"<a target=root href="modele_de_donnees.html#2.5">Noeud</A>", 
-"<a target=root href="modele_de_donnees.html#2.6">Maille</A>", 
-"<a target=root href="modele_de_donnees.html#2.11">Face</A>" 
-et "<a target=root href="modele_de_donnees.html#2.12">Ar&ecirc;te</A>".
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="famille_utilisateur.html">MED_Famille</A>"
-</TD>
-<TD>
-Interface sur les familles d'un maillage.
-</TD>
-<TD>
-"<a target=root href="modele_de_donnees.html#2.13">Famille"</A>.
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="equivalence_utilisateur.html">MED_Equivalence</A>"
-</TD>
-<TD>
-Interface sur les &eacute;quivalences d'un maillage.
-</TD>
-<TD>
-"<a target=root href="modele_de_donnees.html#2.14">Equivalence</A>".
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="joint_utilisateur.html">MED_Joint</A>"
-</TD>
-<TD>
-Interface sur les joints d'un maillage et la numérotation globale d'entités.
-</TD>
-<TD>
-"<a target=root href="modele_de_donnees.html#package_joint">Joint</A>".
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="champ_utilisateur.html">MED_Champ</A>"
-</TD>
-<TD>
-Interface sur les champs de r&eacute;sultats.
-</TD>
-<TD>
-"<a target=root href="modele_de_donnees.html#2.15">R&eacute;sultat</A>", 
-"<a target=root href="modele_de_donnees.html#2.16">S&eacute;quence de valeur sur entit&eacute;</A>",
-"<a target=root href="modele_de_donnees.html#2.17">Valeur sur entit&eacute;</A>", 
-"<a target=root href="modele_de_donnees.html#2.20">Evolution temporelle</A>".
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="profil_utilisateur.html">MED_Profil</A>"
-</TD>
-<TD>
-Interface sur les profils.
-</TD>
-<TD>
-"<a target=root href="modele_de_donnees.html#2.18">Profil</A>".
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="point_de_gauss_utilisateur.html">MED_Point_De_Gauss</A>"
-</TD>
-<TD>
-Interface sur la localisation 
-des points de Gauss par type
-d'&eacute;l&eacute;ment.
-</TD>
-<TD>
-"<a target=root href="modele_de_donnees.html#2.21">Localisation des points de Gauss
-par type d'&eacute;l&eacute;ment</A>".
-</TD>
-</TR>
-
-<TR>
-<TD>
-"<A HREF="scalaire_utilisateur.html">MED_Variable_Scalaire</A>"
-</TD>
-<TD>
-Interface sur les variables
-scalaires num&eacute;riques.
-</TD>
-<TD>
-"<a target=root href="modele_de_donnees.html#2.19">Variable scalaire num&eacute;rique</A>", 
-"<a target=root href="modele_de_donnees.html#2.20">Evolution temporelle</A>".
-</TD>
-</TR>
-
-</TABLE>
-
-</P>
-
-
-<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
-
-
-</BODY>
-</HTML>

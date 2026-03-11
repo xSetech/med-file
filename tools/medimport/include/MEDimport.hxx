@@ -20,7 +20,8 @@
 
 #include "medimportcxx_win_dll.h"
 
-extern MEDIMPORTCXX_EXPORT
-int MEDimport(char * filein, char *  fileout);
-
+extern "C" {
+  extern MEDIMPORTCXX_EXPORT
+  int MEDimport(char * filein, char *  fileout);
+}
 #endif

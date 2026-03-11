@@ -1,37 +1,34 @@
-/*************************************************************************
-* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
-* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
-* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
-* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-*  
-* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-*
-* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
-*
-*************************************************************************/
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 
 #ifndef MESGERR
 #define MESGERR 1
 #endif
 
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #include "med_config.h"
 #include "med_outils.h"
 #include "string.h"
 
-#ifdef __cplusplus
-}
-#endif
+/* #ifdef __cplusplus */
+/* } */
+/* #endif */
 
 #include "med_hdfi231.h"
 #include "MAJ_231_232.h"
@@ -90,11 +87,11 @@ MED231champRefInfoEtRenMaa(med_idt fid,char *champ,
   strcat(chemin,nomdatagroup2);
 
   /*
-   * Modifie le nom de la  première référence à un maillage
+   * Modifie le nom de la  premiÃ¨re rÃ©fÃ©rence Ã  un maillage
    * si besoin est
    */  
   if ( (datagroup2 = _MEDdatagroupOuvrir(fid,chemin)) < 0 ) {
-    MESSAGE("Erreur à l'ouverture du datagroup : ");
+    MESSAGE("Erreur Ã  l'ouverture du datagroup : ");
     SSCRUTE(chemin); goto ERROR;
   }
   if ( _MEDattrStringLire(datagroup2,MED_NOM_MAI,MED_TAILLE_NOM,maai) < 0 ) {
@@ -102,10 +99,10 @@ MED231champRefInfoEtRenMaa(med_idt fid,char *champ,
     SSCRUTE(maai); goto ERROR;
   }
   if ( MAJ_231_232_chaine(maai,maaf) ) {
-    fprintf(stdout,"  >>> Normalisation du nom de maillage par défaut [%s] associé au champ [%s] pour (n°dt,n°it) (%d,%d)\n",maai,champ,numdt,numo);
+    fprintf(stdout,"  >>> Normalisation du nom de maillage par dÃ©faut [%s] associÃ© au champ [%s] pour (nÂ°dt,nÂ°it) ("IFORMAT","IFORMAT")\n",maai,champ,numdt,numo);
     ret = _MEDattrStringEcrire(datagroup2,MED_NOM_MAI,MED_TAILLE_NOM,maaf);
     EXIT_IF(ret < 0,"Renommage du maillage en",maaf);
-    fprintf(stdout,"  >>> Normalisation du nom du maillage par défaut [%s] ... OK ... \n",maaf);
+    fprintf(stdout,"  >>> Normalisation du nom du maillage par dÃ©faut [%s] ... OK ... \n",maaf);
   }
   if (_MEDdatagroupFermer(datagroup2) < 0) {
     MESSAGE("Impossible de fermer le datagroup : ");
@@ -117,17 +114,17 @@ MED231champRefInfoEtRenMaa(med_idt fid,char *champ,
 
 
   /*
-   * Cherche le datagroup de niveau 3 <maa> correspondant à l'indice <num>
+   * Cherche le datagroup de niveau 3 <maa> correspondant Ã  l'indice <num>
    */
   num = indice - 1;
   if (_MEDobjetIdentifier(fid,chemin,num,maa) < 0) {
-    MESSAGE("Impossible de trouver un groupe à l'indice spécifié : ");
+    MESSAGE("Impossible de trouver un groupe Ã  l'indice spÃ©cifiÃ© : ");
     SSCRUTE(chemin); ISCRUTE_int(num); goto ERROR;
   };
   
   if ( MAJ_231_232_chaine(maa,maaf) ) {
   
-    fprintf(stdout,"  >>> Normalisation du nom de maillage [%s] associé au champ [%s] pour (n°dt,n°it) (%d,%d)\n",maa,champ,numdt,numo);
+    fprintf(stdout,"  >>> Normalisation du nom de maillage [%s] associÃ© au champ [%s] pour (nÂ°dt,nÂ°it) ("IFORMAT","IFORMAT")\n",maa,champ,numdt,numo);
     /* on accede au maillage */
     strcpy(chemini,chemin);
     strcat(chemini,maa);
@@ -152,25 +149,26 @@ MED231champRefInfoEtRenMaa(med_idt fid,char *champ,
 
   /* Lire le nbre des points de GAUSS*/
   if (_MEDattrEntierLire(datagroup3,MED_NOM_NGA,ngauss) < 0) {
-    MESSAGE("Erreur à la lecture de l'attribut MED_NOM_NGA : ");
+    MESSAGE("Erreur Ã  la lecture de l'attribut MED_NOM_NGA : ");
     ISCRUTE(*ngauss);goto ERROR;
   };
 
 
   /* Maillage local ou distant */
-  /* Les noms de maillages n'ayant pas encore été mis à jour
+  /* Les noms de maillages n'ayant pas encore Ã©tÃ© mis Ã  jour
      on garde l'ancien nom pour le test local/distant */
   strcpy(chemin_maa,MED_MAA);
   strcat(chemin_maa,maa);
   /* Le maillage est il distant */
   if ( (gid_maa = _MEDdatagroupOuvrir(fid,chemin_maa)) < 0)  {
     
-    /* Verifie que le maillage est bien référencé comme distant */  
+    /* Verifie que le maillage est bien rÃ©fÃ©rencÃ© comme distant */  
     strcpy(chemin_lien,MED_LIENS);
     strcat(chemin_lien,maa); 
     if ((gid_lien = _MEDdatagroupOuvrir(fid,chemin_lien)) < 0) {
-      MESSAGE("Le maillage n'est ni local, ni distant : ");
-       SSCRUTE(chemin_maa);SSCRUTE(chemin_lien); goto ERROR;
+/*       MESSAGE("Le maillage n'est ni local, ni distant : "); */
+/*        SSCRUTE(chemin_maa);SSCRUTE(chemin_lien); goto ERROR; */
+      *local = MED_FAUX;
     }
   
     *local = MED_FAUX;

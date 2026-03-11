@@ -44,10 +44,17 @@ subdir = tools/medimport
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
 	$(top_srcdir)/config/ax_absolute_header.m4 \
+	$(top_srcdir)/config/ax_mpi.m4 $(top_srcdir)/config/libtool.m4 \
+	$(top_srcdir)/config/ltoptions.m4 \
+	$(top_srcdir)/config/ltsugar.m4 \
+	$(top_srcdir)/config/ltversion.m4 \
+	$(top_srcdir)/config/lt~obsolete.m4 \
 	$(top_srcdir)/config/med_check_f90.m4 \
 	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_hdf5_version.m4 \
 	$(top_srcdir)/config/med_check_mesgerr.m4 \
 	$(top_srcdir)/config/med_check_typeof_medint.m4 \
+	$(top_srcdir)/config/med_enable_pmed.m4 \
 	$(top_srcdir)/config/med_summary.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
@@ -79,19 +86,12 @@ am__base_list = \
 am__installdirs = "$(DESTDIR)$(libdir)" "$(DESTDIR)$(bindir)"
 LTLIBRARIES = $(lib_LTLIBRARIES)
 libmedimport_la_DEPENDENCIES = 2.1.x/libMaj21To22.la \
-	2.3.1/libMaj231To232.la
-am_libmedimport_la_OBJECTS = libmedimport.lo
+	2.3.1/libMaj231To232.la 2.3.6/libMaj236To300.la
+am_libmedimport_la_OBJECTS = libmedimport.lo MAJ_version.lo
 libmedimport_la_OBJECTS = $(am_libmedimport_la_OBJECTS)
 libmedimport_la_LINK = $(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) \
 	$(LIBTOOLFLAGS) --mode=link $(CXXLD) $(AM_CXXFLAGS) \
 	$(CXXFLAGS) $(libmedimport_la_LDFLAGS) $(LDFLAGS) -o $@
-libmedimportcxx_la_DEPENDENCIES = 2.1.x/libMaj21To22cxx.la \
-	2.3.1/libMaj231To232cxx.la
-am_libmedimportcxx_la_OBJECTS = libmedimportbuilt.lo
-libmedimportcxx_la_OBJECTS = $(am_libmedimportcxx_la_OBJECTS)
-libmedimportcxx_la_LINK = $(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) \
-	$(LIBTOOLFLAGS) --mode=link $(CXXLD) $(AM_CXXFLAGS) \
-	$(CXXFLAGS) $(libmedimportcxx_la_LDFLAGS) $(LDFLAGS) -o $@
 PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
 am_medimport_OBJECTS = medimport.$(OBJEXT)
 medimport_OBJECTS = $(am_medimport_OBJECTS)
@@ -99,9 +99,8 @@ medimport_DEPENDENCIES = ./libmedimport.la \
 	$(top_builddir)/src/libmed.la
 am_medimportcxx_OBJECTS = medimportcxx.$(OBJEXT)
 medimportcxx_OBJECTS = $(am_medimportcxx_OBJECTS)
-medimportcxx_DEPENDENCIES = ./libmedimportcxx.la \
+medimportcxx_DEPENDENCIES = ./libmedimport.la \
 	$(top_builddir)/src/libmed.la
-DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/include
 depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__depfiles_maybe = depfiles
 am__mv = mv -f
@@ -124,11 +123,9 @@ CXXLINK = $(LIBTOOL) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
 	--mode=link $(CXXLD) $(AM_CXXFLAGS) $(CXXFLAGS) $(AM_LDFLAGS) \
 	$(LDFLAGS) -o $@
 SOURCES = $(libmedimport_la_SOURCES) \
-	$(nodist_EXTRA_libmedimport_la_SOURCES) \
-	$(libmedimportcxx_la_SOURCES) $(medimport_SOURCES) \
+	$(nodist_EXTRA_libmedimport_la_SOURCES) $(medimport_SOURCES) \
 	$(nodist_EXTRA_medimport_SOURCES) $(medimportcxx_SOURCES)
-DIST_SOURCES = $(libmedimport_la_SOURCES) \
-	$(libmedimportcxx_la_SOURCES) $(medimport_SOURCES) \
+DIST_SOURCES = $(libmedimport_la_SOURCES) $(medimport_SOURCES) \
 	$(medimportcxx_SOURCES)
 RECURSIVE_TARGETS = all-recursive check-recursive dvi-recursive \
 	html-recursive info-recursive install-data-recursive \
@@ -238,11 +235,16 @@ LN_S = @LN_S@
 LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
+MANIFEST_TOOL = @MANIFEST_TOOL@
 MED_NUM_MAJEUR = @MED_NUM_MAJEUR@
 MED_NUM_MINEUR = @MED_NUM_MINEUR@
 MED_NUM_RELEASE = @MED_NUM_RELEASE@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
+MPICC = @MPICC@
+MPICXX = @MPICXX@
+MPIF77 = @MPIF77@
+MPILIBS = @MPILIBS@
 NM = @NM@
 NMEDIT = @NMEDIT@
 OBJDUMP = @OBJDUMP@
@@ -254,6 +256,7 @@ PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
 PACKAGE_NAME = @PACKAGE_NAME@
 PACKAGE_STRING = @PACKAGE_STRING@
 PACKAGE_TARNAME = @PACKAGE_TARNAME@
+PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
 RANLIB = @RANLIB@
@@ -270,6 +273,7 @@ abs_srcdir = @abs_srcdir@
 abs_top_builddir = @abs_top_builddir@
 abs_top_srcdir = @abs_top_srcdir@
 ac_aux_dir = @ac_aux_dir@
+ac_ct_AR = @ac_ct_AR@
 ac_ct_CC = @ac_ct_CC@
 ac_ct_CXX = @ac_ct_CXX@
 ac_ct_DUMPBIN = @ac_ct_DUMPBIN@
@@ -307,7 +311,6 @@ libdir = @libdir@
 libexecdir = @libexecdir@
 localedir = @localedir@
 localstatedir = @localstatedir@
-lt_ECHO = @lt_ECHO@
 mandir = @mandir@
 mkdir_p = @mkdir_p@
 oldincludedir = @oldincludedir@
@@ -324,29 +327,29 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 MAINTAINERCLEANFILES = Makefile.in 
-AM_CPPFLAGS = -I$(top_srcdir)/include @HDF5_CPPFLAGS@ \
-	-I$(srcdir)/include
-AM_FFLAGS = -I$(top_srcdir)/include
-AM_FCFLAGS = -I$(top_srcdir)/include
+AM_CPPFLAGS = -I$(top_srcdir)/include -I$(top_builddir)/include \
+	@HDF5_CPPFLAGS@ -I$(srcdir)/include
+AM_FFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
+AM_FCFLAGS = -I$(top_srcdir)/include  -I$(top_builddir)/include
 AM_LDFLAGS = @HDF5_LDFLAGS@
 SUFFIXES = built.cxx
 AM_CXXFLAGS = -DWITH_EXCEPTIONS
+
+#include $(top_srcdir)/config/automake.common.2.3.6
+DEFAULT_INCLUDES = -I. -I$(srcdir)
 AUTOMAKE_OPTIONS = foreign
-SUBDIRS = include 2.1.x 2.3.1 .
-lib_LTLIBRARIES = libmedimport.la libmedimportcxx.la
-libmedimport_la_SOURCES = libmedimport.c
+SUBDIRS = include 2.1.x 2.3.1 2.3.6 .
+lib_LTLIBRARIES = libmedimport.la 
+libmedimport_la_SOURCES = libmedimport.c MAJ_version.c
 nodist_EXTRA_libmedimport_la_SOURCES = dummy1.cxx
-libmedimport_la_LDFLAGS = -L$(top_builddir)/src/ -lmed -no-undefined -version-info 0:0:0
-libmedimport_la_LIBADD = 2.1.x/libMaj21To22.la 2.3.1/libMaj231To232.la
-libmedimportcxx_la_SOURCES = libmedimportbuilt.cxx
-libmedimportcxx_la_LDFLAGS = -L$(top_builddir)/src/ -lmed -no-undefined -version-info 0:0:0
-libmedimportcxx_la_LIBADD = 2.1.x/libMaj21To22cxx.la 2.3.1/libMaj231To232cxx.la
-CLEANFILES = libmedimportbuilt.cxx
+libmedimport_la_LDFLAGS = -L$(top_builddir)/src/ -lmed -no-undefined -version-info 1:1:1
+libmedimport_la_LIBADD = 2.1.x/libMaj21To22.la 2.3.1/libMaj231To232.la 2.3.6/libMaj236To300.la
 medimport_SOURCES = medimport.c
 nodist_EXTRA_medimport_SOURCES = dummy2.cxx
 medimport_LDADD = ./libmedimport.la $(top_builddir)/src/libmed.la
 medimportcxx_SOURCES = medimportcxx.cxx
-medimportcxx_LDADD = ./libmedimportcxx.la $(top_builddir)/src/libmed.la
+#medimportcxx_LDADD  = ./libmedimportcxx.la $(top_builddir)/src/libmed.la
+medimportcxx_LDADD = ./libmedimport.la $(top_builddir)/src/libmed.la
 EXTRA_DIST = Makefile.am.cmake
 all: all-recursive
 
@@ -415,8 +418,6 @@ clean-libLTLIBRARIES:
 	done
 libmedimport.la: $(libmedimport_la_OBJECTS) $(libmedimport_la_DEPENDENCIES) 
 	$(libmedimport_la_LINK) -rpath $(libdir) $(libmedimport_la_OBJECTS) $(libmedimport_la_LIBADD) $(LIBS)
-libmedimportcxx.la: $(libmedimportcxx_la_OBJECTS) $(libmedimportcxx_la_DEPENDENCIES) 
-	$(libmedimportcxx_la_LINK) -rpath $(libdir) $(libmedimportcxx_la_OBJECTS) $(libmedimportcxx_la_LIBADD) $(LIBS)
 install-binPROGRAMS: $(bin_PROGRAMS)
 	@$(NORMAL_INSTALL)
 	test -z "$(bindir)" || $(MKDIR_P) "$(DESTDIR)$(bindir)"
@@ -482,10 +483,10 @@ mostlyclean-compile:
 distclean-compile:
 	-rm -f *.tab.c
 
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MAJ_version.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/dummy1.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/dummy2.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libmedimport.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libmedimportbuilt.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medimport.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/medimportcxx.Po@am__quote@
 
@@ -757,7 +758,6 @@ install-strip:
 mostlyclean-generic:
 
 clean-generic:
-	-test -z "$(CLEANFILES)" || rm -f $(CLEANFILES)
 
 distclean-generic:
 	-test -z "$(CONFIG_CLEAN_FILES)" || rm -f $(CONFIG_CLEAN_FILES)

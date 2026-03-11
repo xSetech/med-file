@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2011  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -30,9 +30,9 @@ C
 	include 'med.hf'
 C	
 C
-	integer      cret, fid, mdim, nse2, ntr3
-	character*32 maa
-	parameter    (mdim = 2,nse2 = 5,maa = "maa1", ntr3 = 2)
+	integer      cret, fid, mdim, nse2, ntr3, sdim
+	character*64 maa
+	parameter    (mdim = 2,nse2 = 5,maa = "maa1", ntr3 = 2, sdim=2)
 	integer      se2   (2*nse2)
 	character*16  nomse2(nse2)
 	integer      numse2(nse2),nufase2(nse2)
@@ -44,9 +44,14 @@ C
 	data numse2 /1,2,3,4,5/, nufase2 /-1,-1,0,-2,-3/
 	data tr3    /1,2,-5,-5,3,-4/
 	data nomtr3 /"tr1","tr2"/,numtr3/4,5/,nufatr3/0,-1/
+	character*16 nomcoo(2)
+	character*16 unicoo(2)
+	real*8 dt
+	data  nomcoo /"x","y"/, unicoo /"cm","cm"/
+        parameter (dt=0.0)
 	
 C       ** Creation du fichier test16.med **
-	call efouvr(fid,'test16.med',MED_LECTURE_ECRITURE, cret)
+	call mfiope(fid,'test16.med',MED_ACC_CREAT, cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du fichier'
@@ -54,8 +59,9 @@ C       ** Creation du fichier test16.med **
 	endif      
 	
 C       ** Creation du maillage **
-	call efmaac(fid,maa,mdim,MED_NON_STRUCTURE,
-     C                  'Un maillage pour test16',cret)
+	call mmhcre(fid,maa,mdim,sdim,MED_UNSTRUCTURED_MESH,
+     &              'Un maillage pour test16',"",
+     &              MED_SORT_DTIT,MED_CARTESIAN,nomcoo,unicoo,cret)
 	print *,cret  
 	if (cret .ne. 0 ) then
 	   print *,'Erreur creation du maillage'
@@ -67,9 +73,10 @@ C       - Connectivite
 C       - Noms (optionnel) 
 C       - Numeros (optionnel)
 C       - Numeros des familles **
-	call efelee(fid,maa,mdim,se2,MED_NO_INTERLACE,
-     C         nomse2,MED_VRAI,numse2,MED_VRAI,
-     C         nufase2,nse2,MED_ARETE,MED_SEG2,MED_DESC,cret)
+        call mmhelw(fid,maa,MED_NO_DT,MED_NO_IT,dt,MED_DESCENDING_EDGE,
+     &              MED_SEG2,MED_DESCENDING,MED_NO_INTERLACE,nse2,se2,
+     &              MED_TRUE,nomse2,MED_TRUE,numse2,MED_TRUE,nufase2,
+     &              cret)
 	print *,cret  
 	if (cret .ne. 0 ) then
 	   print *,'Erreur des  elements'
@@ -81,9 +88,10 @@ C     - Connectivite
 C     - Noms (optionnel) 
 C     - Numeros (optionnel)
 C     - Numeros des familles **
-	call efelee(fid,maa,mdim,tr3,MED_NO_INTERLACE,
-     C      nomtr3,MED_VRAI,numtr3,MED_VRAI,
-     C      nufatr3,ntr3,MED_MAILLE,MED_TRIA3,MED_DESC,cret)
+        call mmhelw(fid,maa,MED_NO_DT,MED_NO_IT,dt,MED_CELL,
+     &              MED_TRIA3,MED_DESCENDING,MED_NO_INTERLACE,ntr3,tr3,
+     &              MED_TRUE,nomtr3,MED_TRUE,numtr3,MED_TRUE,nufatr3,
+     &              cret)
 	print *,cret  
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture des elements'
@@ -91,7 +99,7 @@ C     - Numeros des familles **
 	endif      
 	
 C       ** Fermeture du fichier **
-	call efferm (fid,cret)
+	call mficlo(fid,cret)
 	print *,cret
 	if (cret .ne. 0 ) then
 	   print *,'Erreur fermeture du fichier'

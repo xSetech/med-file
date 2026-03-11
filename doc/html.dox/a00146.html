@@ -1,0 +1,955 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>MED fichier: Référence du fichier maacf.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!-- Généré par Doxygen 1.6.1 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>Documentation&nbsp;MED</span></a></li>
+      <li><a href="pages.html"><span>Guides&nbsp;d'utilisation</span></a></li>
+      <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_7ff86333d626dd172d748ad70fa2d230.html">cfi</a>
+  </div>
+</div>
+<div class="contents">
+<h1>Référence du fichier maacf.c</h1><code>#include &lt;<a class="el" href="a00174_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00187_source.html">med_config.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00198_source.html">med_outils.h</a>&gt;</code><br/>
+<code>#include &lt;stdlib.h&gt;</code><br/>
+<code>#include &lt;string.h&gt;</code><br/>
+<div class="dynheader">
+Graphe des dépendances par inclusion de maacf.c:</div>
+<div class="dynsection">
+<div class="center"><img src="a00959.jpg" border="0" usemap="#maacf_8c_map" alt=""/></div>
+<map name="maacf_8c_map" id="maacf_8c">
+<area shape="rect" href="a00174.html" title="med.h" alt="" coords="135,230,193,256" /><area shape="rect" href="a00187.html" title="med_config.h" alt="" coords="131,80,232,107" /><area shape="rect" href="a00198.html" title="med_outils.h" alt="" coords="256,80,352,107" /><area shape="rect" href="a00200.html" title="med_proto.h" alt="" coords="223,304,319,331" /><area shape="rect" href="a00216.html" title="medC_win_dll.h" alt="" coords="257,379,372,406" /><area shape="rect" href="a00196.html" title="med_misc.h" alt="" coords="315,155,408,182" /><area shape="rect" href="a00192.html" title="med_hdfi.h" alt="" coords="203,155,291,182" /><area shape="rect" href="a00202.html" title="med_utils.h" alt="" coords="432,155,523,182" /><area shape="rect" href="a00190.html" title="med_exit_if.h" alt="" coords="311,230,412,256" /><area shape="rect" href="a00188.html" title="med_err.h" alt="" coords="436,230,519,256" /></map>
+</div>
+
+<p><a href="a00146_source.html">Aller au code source de ce fichier.</a></p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2"><h2>Macros</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a01d4b74039c25a62f02425088144cca4">nedfdiml</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfdiml,EDFDIML)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#abfb7868110736a825afdebf4747a9384">nedfmaac</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfmaac,EDFMAAC)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a0ab55ab77df68adbf14bd1efe31e4191">nedfnmaa</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnmaa,EDFNMAA)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a1b34bed15bcd63ee514712243a4fd4a6">nedfmaai</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfmaai,EDFMAAI)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a045f4fd5c157b475825d1a47cdae9652">nedfnnsl</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnsl,EDFNNSL)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a40cb2589017966895ab76c3ba2ca7b92">nedfnnse</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnse,EDFNNSE)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#aab0a197fa71c0038b23a0fcf043a4c58">nedfnnil</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnil,EDFNNIL)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a64643cf9a0863fd25731b2d959f2ad3c">nedfnnie</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnie,EDFNNIE)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a975b0008daf534c5491880fbfdca2ac0">nedfnnml</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnml,EDFNNML)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a73038aa6a959d51a0024eb18228df0fd">nedfnnme</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnme,EDFNNME)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#aa0915bad85a6fca3d1f1a6d108bb2c1a">nedfunvc</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfunvc,EDFUNVC)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a19a31de3e47fe2a568a4b3c747ca3b3e">nedfunvl</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfunvl,EDFUNVL)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a96d34b5b414cb1f24b4a957000b0fcf3">nedfespc</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfespc,EDFESPC)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#ac7a3ed0d819a2b3d17abb7e7f1c055b8">nedfespl</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfespl,EDFESPL)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a38e7cfe2835dbac9b38154df7e410450">nedfnage</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnage,EDFNAGE)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#ad6f1291afb6d102689d2b18e32fc999b">nedfnagl</a>&nbsp;&nbsp;&nbsp;F77_FUNC(edfnagl,EDFNAGL)</td></tr>
+<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a8b2b5eea92a970e6260cadfb9abb849e">nedfdiml</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a3ac6573e602a18a994e51439f5ce9271">nedfmaac</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *nom, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *dim, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type, char *desc, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon2)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a0467e537049af6c0219a55a77c212deb">nedfmaai</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *indice, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *dim, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type, char *desc)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a18ab349a8e885a31f7aa1a186163b81c">nedfnmaa</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#af5fa173dc9201d263d5bf7b254412cb8">nedfnnsl</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#adeff78193d9deecb4a6560f774d9b957">nedfnnse</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *n)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#ab3fe4d0d14df1b70d66c87645f4eeeab">nedfnnil</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#aef8b90399c74530f41043bcb857e5f05">nedfnnie</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *n)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#aa2eaca671bdaa71da8fad76b0fd60aad">nedfnnml</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a0ef87a7931d0f2d6914868c12bf073b7">nedfnnme</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *n)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#ae7a40108d43288aeed25bd337ff1d3c9">nedfunvc</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *nom, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a09cd5b464f22c89c8357919e8d1efe5b">nedfunvl</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *nom, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon, char *nomu, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lonu)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#ad6fba4b22de4625c86abd2b579c9df2b">nedfespc</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *dim)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#ab19cab7778503f9bc949985d80f4dc50">nedfespl</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#ae401e99238c836e18ad37eb38cad9705">nedfnage</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00146.html#a377e32e6419059329a9c7afb0fcf1341">nedfnagl</a> (<a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *fid, char *maa, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *lon1, <a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *type)</td></tr>
+</table>
+<hr/><h2>Documentation des macros</h2>
+<a class="anchor" id="a01d4b74039c25a62f02425088144cca4"></a><!-- doxytag: member="maacf.c::nedfdiml" ref="a01d4b74039c25a62f02425088144cca4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfdiml&nbsp;&nbsp;&nbsp;F77_FUNC(edfdiml,EDFDIML)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00026">26</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a96d34b5b414cb1f24b4a957000b0fcf3"></a><!-- doxytag: member="maacf.c::nedfespc" ref="a96d34b5b414cb1f24b4a957000b0fcf3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfespc&nbsp;&nbsp;&nbsp;F77_FUNC(edfespc,EDFESPC)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00038">38</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac7a3ed0d819a2b3d17abb7e7f1c055b8"></a><!-- doxytag: member="maacf.c::nedfespl" ref="ac7a3ed0d819a2b3d17abb7e7f1c055b8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfespl&nbsp;&nbsp;&nbsp;F77_FUNC(edfespl,EDFESPL)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00039">39</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abfb7868110736a825afdebf4747a9384"></a><!-- doxytag: member="maacf.c::nedfmaac" ref="abfb7868110736a825afdebf4747a9384" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfmaac&nbsp;&nbsp;&nbsp;F77_FUNC(edfmaac,EDFMAAC)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00027">27</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1b34bed15bcd63ee514712243a4fd4a6"></a><!-- doxytag: member="maacf.c::nedfmaai" ref="a1b34bed15bcd63ee514712243a4fd4a6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfmaai&nbsp;&nbsp;&nbsp;F77_FUNC(edfmaai,EDFMAAI)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00029">29</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a38e7cfe2835dbac9b38154df7e410450"></a><!-- doxytag: member="maacf.c::nedfnage" ref="a38e7cfe2835dbac9b38154df7e410450" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnage&nbsp;&nbsp;&nbsp;F77_FUNC(edfnage,EDFNAGE)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00040">40</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad6f1291afb6d102689d2b18e32fc999b"></a><!-- doxytag: member="maacf.c::nedfnagl" ref="ad6f1291afb6d102689d2b18e32fc999b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnagl&nbsp;&nbsp;&nbsp;F77_FUNC(edfnagl,EDFNAGL)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00041">41</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0ab55ab77df68adbf14bd1efe31e4191"></a><!-- doxytag: member="maacf.c::nedfnmaa" ref="a0ab55ab77df68adbf14bd1efe31e4191" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnmaa&nbsp;&nbsp;&nbsp;F77_FUNC(edfnmaa,EDFNMAA)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00028">28</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a64643cf9a0863fd25731b2d959f2ad3c"></a><!-- doxytag: member="maacf.c::nedfnnie" ref="a64643cf9a0863fd25731b2d959f2ad3c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnnie&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnie,EDFNNIE)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00033">33</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aab0a197fa71c0038b23a0fcf043a4c58"></a><!-- doxytag: member="maacf.c::nedfnnil" ref="aab0a197fa71c0038b23a0fcf043a4c58" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnnil&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnil,EDFNNIL)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00032">32</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a73038aa6a959d51a0024eb18228df0fd"></a><!-- doxytag: member="maacf.c::nedfnnme" ref="a73038aa6a959d51a0024eb18228df0fd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnnme&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnme,EDFNNME)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00035">35</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a975b0008daf534c5491880fbfdca2ac0"></a><!-- doxytag: member="maacf.c::nedfnnml" ref="a975b0008daf534c5491880fbfdca2ac0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnnml&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnml,EDFNNML)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00034">34</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a40cb2589017966895ab76c3ba2ca7b92"></a><!-- doxytag: member="maacf.c::nedfnnse" ref="a40cb2589017966895ab76c3ba2ca7b92" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnnse&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnse,EDFNNSE)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00031">31</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a045f4fd5c157b475825d1a47cdae9652"></a><!-- doxytag: member="maacf.c::nedfnnsl" ref="a045f4fd5c157b475825d1a47cdae9652" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfnnsl&nbsp;&nbsp;&nbsp;F77_FUNC(edfnnsl,EDFNNSL)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00030">30</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa0915bad85a6fca3d1f1a6d108bb2c1a"></a><!-- doxytag: member="maacf.c::nedfunvc" ref="aa0915bad85a6fca3d1f1a6d108bb2c1a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfunvc&nbsp;&nbsp;&nbsp;F77_FUNC(edfunvc,EDFUNVC)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00036">36</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a19a31de3e47fe2a568a4b3c747ca3b3e"></a><!-- doxytag: member="maacf.c::nedfunvl" ref="a19a31de3e47fe2a568a4b3c747ca3b3e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define nedfunvl&nbsp;&nbsp;&nbsp;F77_FUNC(edfunvl,EDFUNVL)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00037">37</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<hr/><h2>Documentation des fonctions</h2>
+<a class="anchor" id="a8b2b5eea92a970e6260cadfb9abb849e"></a><!-- doxytag: member="maacf.c::nedfdiml" ref="a8b2b5eea92a970e6260cadfb9abb849e" args="(med_int *fid, char *maa, med_int *lon)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfdiml </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00050">50</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad6fba4b22de4625c86abd2b579c9df2b"></a><!-- doxytag: member="maacf.c::nedfespc" ref="ad6fba4b22de4625c86abd2b579c9df2b" args="(med_int *fid, char *maa, med_int *lon, med_int *dim)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfespc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>dim</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00347">347</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab19cab7778503f9bc949985d80f4dc50"></a><!-- doxytag: member="maacf.c::nedfespl" ref="ab19cab7778503f9bc949985d80f4dc50" args="(med_int *fid, char *maa, med_int *lon)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfespl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00371">371</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3ac6573e602a18a994e51439f5ce9271"></a><!-- doxytag: member="maacf.c::nedfmaac" ref="a3ac6573e602a18a994e51439f5ce9271" args="(med_int *fid, char *nom, med_int *lon, med_int *dim, med_int *type, char *desc, med_int *lon2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfmaac </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nom</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>dim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>desc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon2</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00074">74</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0467e537049af6c0219a55a77c212deb"></a><!-- doxytag: member="maacf.c::nedfmaai" ref="a0467e537049af6c0219a55a77c212deb" args="(med_int *fid, med_int *indice, char *maa, med_int *dim, med_int *type, char *desc)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfmaai </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>indice</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>dim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>desc</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00106">106</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae401e99238c836e18ad37eb38cad9705"></a><!-- doxytag: member="maacf.c::nedfnage" ref="ae401e99238c836e18ad37eb38cad9705" args="(med_int *fid, char *maa, med_int *lon1, med_int *type)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00395">395</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a377e32e6419059329a9c7afb0fcf1341"></a><!-- doxytag: member="maacf.c::nedfnagl" ref="a377e32e6419059329a9c7afb0fcf1341" args="(med_int *fid, char *maa, med_int *lon1, med_int *type)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnagl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>type</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00419">419</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a18ab349a8e885a31f7aa1a186163b81c"></a><!-- doxytag: member="maacf.c::nedfnmaa" ref="a18ab349a8e885a31f7aa1a186163b81c" args="(med_int *fid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnmaa </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00135">135</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aef8b90399c74530f41043bcb857e5f05"></a><!-- doxytag: member="maacf.c::nedfnnie" ref="aef8b90399c74530f41043bcb857e5f05" args="(med_int *fid, char *maa, med_int *lon1, med_int *n)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnnie </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>n</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00222">222</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab3fe4d0d14df1b70d66c87645f4eeeab"></a><!-- doxytag: member="maacf.c::nedfnnil" ref="ab3fe4d0d14df1b70d66c87645f4eeeab" args="(med_int *fid, char *maa, med_int *lon1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnnil </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00197">197</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0ef87a7931d0f2d6914868c12bf073b7"></a><!-- doxytag: member="maacf.c::nedfnnme" ref="a0ef87a7931d0f2d6914868c12bf073b7" args="(med_int *fid, char *maa, med_int *lon1, med_int *n)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnnme </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>n</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00269">269</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa2eaca671bdaa71da8fad76b0fd60aad"></a><!-- doxytag: member="maacf.c::nedfnnml" ref="aa2eaca671bdaa71da8fad76b0fd60aad" args="(med_int *fid, char *maa, med_int *lon1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnnml </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00245">245</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="adeff78193d9deecb4a6560f774d9b957"></a><!-- doxytag: member="maacf.c::nedfnnse" ref="adeff78193d9deecb4a6560f774d9b957" args="(med_int *fid, char *maa, med_int *lon1, med_int *n)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnnse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>n</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00174">174</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af5fa173dc9201d263d5bf7b254412cb8"></a><!-- doxytag: member="maacf.c::nedfnnsl" ref="af5fa173dc9201d263d5bf7b254412cb8" args="(med_int *fid, char *maa, med_int *lon1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfnnsl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>maa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon1</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00150">150</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae7a40108d43288aeed25bd337ff1d3c9"></a><!-- doxytag: member="maacf.c::nedfunvc" ref="ae7a40108d43288aeed25bd337ff1d3c9" args="(med_int *fid, char *nom, med_int *lon)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfunvc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nom</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00293">293</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a09cd5b464f22c89c8357919e8d1efe5b"></a><!-- doxytag: member="maacf.c::nedfunvl" ref="a09cd5b464f22c89c8357919e8d1efe5b" args="(med_int *fid, char *nom, med_int *lon, char *nomu, med_int *lonu)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nedfunvl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>fid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nom</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lon</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>nomu</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="a00174.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *&nbsp;</td>
+          <td class="paramname"> <em>lonu</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Définition à la ligne <a class="el" href="a00146_source.html#l00317">317</a> du fichier <a class="el" href="a00146_source.html">maacf.c</a>.</p>
+
+</div>
+</div>
+</div>
+<hr size="1"/><address style="text-align: right;"><small>Généré le Mon May 16 17:10:32 2011 pour MED fichier par&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
+</body>
+</html>
