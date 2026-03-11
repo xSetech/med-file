@@ -181,8 +181,8 @@ med_idt _MEDfileCreate(const char * const filename, const med_access_mode access
     {
     case 0: _release = MED_60_LATEST_RELEASE; break;
 
-/* Vérification de MED_50_LATEST_RELEASE */
-#if (MED_NUM_MINEUR == 0) && (MED_NUM_RELEASE > 0)
+/* Vérification de MED_60_LATEST_RELEASE */
+#if (MED_NUM_MINEUR == 0) && (MED_NUM_RELEASE > 1)
 #error "Don't forget to change the value of MED_60_LATEST_RELEASE when you change the release of version 6.0 of the library !"
 #endif
 

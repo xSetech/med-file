@@ -27,7 +27,6 @@
 
 #define USER_MODE MED_COMPACT_STMODE
 
-#include "_MEDvisit.c"
 
 med_err _MEDadd_dataset_attr(med_idt id,const char *lname, const H5L_info_t *linfo, visitordatas *data) {
 

@@ -1,3 +1,7 @@
+Modifications dans la version 6.0.1 :
+
+- Supression d'un symbole en double dans la libmedimport
+
 Modifications dans la version 6.0.0 :
 
 - Portage HDF5-1.14: med-6 est capable de lire/modifier/créer les fichier med 3.y.z/4.y.z/5.y.z 

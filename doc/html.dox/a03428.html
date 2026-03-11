@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier: Référence du fichier test10.c</title>
+<title>MED fichier: Créer/Ouvrir/Fermer un fichier MED</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -36,84 +36,137 @@ $(function() {
 });
 /* @license-end */</script>
 <div id="main-nav"></div>
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="dir_01481c7df664068c58d37dedb521129e.html">tests</a></li><li class="navelem"><a class="el" href="dir_517beb192a12cac3b5feeca26d133e9b.html">c</a></li><li class="navelem"><a class="el" href="dir_77e9b7dc1440bc929bb51dff5442a553.html">3.0.8</a></li>  </ul>
-</div>
 </div><!-- top -->
-<div class="header">
-  <div class="summary">
-<a href="#define-members">Macros</a> &#124;
-<a href="#func-members">Fonctions</a>  </div>
+<div class="PageDoc"><div class="header">
   <div class="headertitle">
-<div class="title">Référence du fichier 3.0.8/test10.c</div>  </div>
+<div class="title">Créer/Ouvrir/Fermer un fichier MED </div>  </div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="a02408_source.html">med.h</a>&gt;</code><br />
-<code>#include &quot;<a class="el" href="a02414_source.html">med_utils.h</a>&quot;</code><br />
-<code>#include &lt;string.h&gt;</code><br />
-</div><div class="textblock"><div class="dynheader">
-Graphe des dépendances par inclusion de 3.0.8/test10.c:</div>
-<div class="dyncontent">
-<div class="center"><img src="a03429.jpg" border="0" usemap="#test10_8c" alt=""/></div>
-<map name="test10_8c" id="test10_8c">
-<area shape="rect" title=" " alt="" coords="1366,5,1435,32"/>
-<area shape="rect" href="a02408.html" title=" " alt="" coords="825,80,883,107"/>
-<area shape="rect" href="a02414.html" title=" " alt="" coords="1356,80,1445,107"/>
-<area shape="rect" title=" " alt="" coords="1469,80,1535,107"/>
-<area shape="rect" title=" " alt="" coords="723,155,782,181"/>
-<area shape="rect" href="a01409.html" title=" " alt="" coords="807,155,901,181"/>
-<area shape="rect" href="a01433.html" title=" " alt="" coords="797,304,911,331"/>
-<area shape="rect" href="a01466.html" title=" " alt="" coords="24,229,116,256"/>
-<area shape="rect" href="a01451.html" title=" " alt="" coords="141,229,215,256"/>
-<area shape="rect" href="a01478.html" title=" " alt="" coords="239,229,330,256"/>
-<area shape="rect" href="a01445.html" title=" " alt="" coords="354,229,437,256"/>
-<area shape="rect" href="a01442.html" title=" " alt="" coords="461,229,553,256"/>
-<area shape="rect" href="a01436.html" title=" " alt="" coords="577,229,704,256"/>
-<area shape="rect" href="a01493.html" title=" " alt="" coords="728,229,849,256"/>
-<area shape="rect" href="a01487.html" title=" " alt="" coords="874,229,967,256"/>
-<area shape="rect" href="a01457.html" title=" " alt="" coords="991,229,1074,256"/>
-<area shape="rect" href="a01472.html" title=" " alt="" coords="1098,229,1221,256"/>
-<area shape="rect" href="a01469.html" title=" " alt="" coords="1245,229,1324,256"/>
-<area shape="rect" href="a01490.html" title=" " alt="" coords="1348,229,1485,256"/>
-<area shape="rect" href="a01484.html" title=" " alt="" coords="1509,229,1625,256"/>
-<area shape="rect" href="a01463.html" title=" " alt="" coords="1650,229,1741,256"/>
-<area shape="rect" title=" " alt="" coords="1315,155,1379,181"/>
-<area shape="rect" href="a01391.html" title=" " alt="" coords="1404,155,1504,181"/>
-<area shape="rect" href="a01388.html" title=" " alt="" coords="1527,155,1607,181"/>
-</map>
-</div>
-</div>
-<p><a href="a03428_source.html">Aller au code source de ce fichier.</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:a66e8c69544bb616df4c032285a048027"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_a66e8c69544bb616df4c032285a048027.html#a66e8c69544bb616df4c032285a048027">_a</a>&#160;&#160;&#160;0.446948490915965</td></tr>
-<tr class="separator:a66e8c69544bb616df4c032285a048027"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a411c254b9ecc678779ea0a0ff41880f5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_a411c254b9ecc678779ea0a0ff41880f5.html#a411c254b9ecc678779ea0a0ff41880f5">_b</a>&#160;&#160;&#160;0.091576213509771</td></tr>
-<tr class="separator:a411c254b9ecc678779ea0a0ff41880f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a61f8a0d9ca0645c5c5928f80f7500f33"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_a61f8a0d9ca0645c5c5928f80f7500f33.html#a61f8a0d9ca0645c5c5928f80f7500f33">_p1</a>&#160;&#160;&#160;0.11169079483905</td></tr>
-<tr class="separator:a61f8a0d9ca0645c5c5928f80f7500f33"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a43574c809ac0f3c4b3055b8dbf3fcc63"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_a43574c809ac0f3c4b3055b8dbf3fcc63.html#a43574c809ac0f3c4b3055b8dbf3fcc63">_p2</a>&#160;&#160;&#160;0.0549758718227661</td></tr>
-<tr class="separator:a43574c809ac0f3c4b3055b8dbf3fcc63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8e315da8f14d473c025c8a1f6af2f979"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_a8e315da8f14d473c025c8a1f6af2f979.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&#160;&#160;&#160;1</td></tr>
-<tr class="separator:a8e315da8f14d473c025c8a1f6af2f979"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a29a43500a889d39744e184ece0d749be"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>&#160;&#160;&#160;<a class="el" href="a02408_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a></td></tr>
-<tr class="separator:a29a43500a889d39744e184ece0d749be"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac09b07847abc434cc4a161e367e6b9b0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>&#160;&#160;&#160;<a class="el" href="a02408_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a></td></tr>
-<tr class="separator:ac09b07847abc434cc4a161e367e6b9b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4590bc240c9d6d928eecc7484553c2e7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>&#160;&#160;&#160;<a class="el" href="a02408_a3f7b3a3c5ddcaba3fa1741a367503c8d.html#a3f7b3a3c5ddcaba3fa1741a367503c8dae0059ae013bcbd618f9d688a4f15354c">MED_COMPACT_STMODE</a></td></tr>
-<tr class="separator:a4590bc240c9d6d928eecc7484553c2e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
-Fonctions</h2></td></tr>
-<tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a03428_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
-<tr class="separator:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table>
-</div><!-- contents -->
+<div class="textblock"><p><a class="anchor" id="____Créer/Ouvrir/Fermer un fichier MED____"></a>  </p><h1>Ouverture/Création d'un fichier MED</h1>
+<p>L'ouverture/création d'un fichier MED s'effectue avec la routine <a class="el" href="a02426_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a> (C) / <a class="el" href="a02441_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a> (F).</p>
+<p>Cette routine renvoie un identificateur ( <code>fid</code> ) utilisé par les autres routines de l'API pour accéder aux données du fichier. </p>
+<p>Les différents modes d'accès possibles sont : </p>
+<ul>
+<li>
+<p class="startli"></p>
+<p class="interli">Création (<em><a class="el" href="a02414_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85aa23dd1c18b596924d5f50c8402b84c8e">MED_ACC_CREAT</a>) </em></p>
+<p class="endli"></p>
+</li>
+<li>
+<p class="startli"></p>
+<p class="interli">Ouverture en lecture seule (<em><a class="el" href="a02414_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>)</em></p>
+<p class="endli"></p>
+</li>
+<li>
+<p class="startli"></p>
+<p class="interli">Ouverture en lecture/écriture (<em><a class="el" href="a02414_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85ab53f10a6b700d1087d7a50710fe29f00">MED_ACC_RDWR</a>)</em></p>
+<p class="endli"></p>
+</li>
+<li>
+<p class="startli"></p>
+<p class="interli">Ouverture en lecture/écriture avec ajout (<em><a class="el" href="a02414_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a09bafcc9e6dad89588c12c9d6a9efa12">MED_ACC_RDEXT</a>)</em></p>
+<p class="endli"></p>
+</li>
+</ul>
+<p>Dans ce dernier mode, l'écriture n'est possible que pour ajouter dans le fichier de nouvelles données (une erreur est générée si la donnée existe déjà).</p>
+ <div class="fragment"><div class="line">  fid = <a class="code" href="a02426_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a>(<span class="stringliteral">&quot;test1.med&quot;</span>,<a class="code" href="a00587_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>);</div>
+</div><!-- fragment --><p> <small> <a class="el" href="a03071.html">Fichier d'exemple associé</a> </small> </p>
+<h1>Fermeture d'un fichier MED</h1>
+<p>La routine <a class="el" href="a02426_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a> (C) / <a class="el" href="a02441_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a> (F) permet de fermer un fichier.</p>
+ <div class="fragment"><div class="line">  <span class="keywordflow">if</span> ((ret = <a class="code" href="a02426_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a>(fid)) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a02420_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur à la fermeture du fichier&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> -1;</div>
+<div class="line">  }</div>
+</div><!-- fragment --><p> <small> <a class="el" href="a03071.html">Fichier d'exemple associé</a> </small> </p>
+<h1>Entête de fichier</h1>
+<p>La routine <a class="el" href="a02426_ga431a4a1d1f95d4b2b6786db002c6c1be.html#ga431a4a1d1f95d4b2b6786db002c6c1be">MEDfileCommentWr</a> (C) / <a class="el" href="a02441_gab78133f6c93fe7753df1825b03e71a0c.html#gab78133f6c93fe7753df1825b03e71a0c">mficow</a> (F) permet l'écriture d'un en-tête de fichier, la routine <a class="el" href="a02426_gab910dc00d8363d511671e464777703ab.html#gab910dc00d8363d511671e464777703ab">MEDfileCommentRd</a> (C) / <a class="el" href="a02441_gab26d974190257fbd793fe0ea03b7efe0.html#gab26d974190257fbd793fe0ea03b7efe0">mficor</a> (F) la lecture. </p>
+<p>Cet en-tête à usage optionnel est purement descriptif. Il comporte au plus <a class="el" href="a02414_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a> caractères. </p>
+ <div class="fragment"><div class="line">  <span class="keywordtype">char</span> des[<a class="code" href="a02414_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a>+1]=<span class="stringliteral">&quot;Ceci est une courte description de mon fichier test1.med&quot;</span>;</div>
+</div><!-- fragment --><p> <small> <a class="el" href="a03071.html">Fichier d'exemple associé</a> </small>  </p><div class="fragment"><div class="line">  <span class="keywordtype">char</span> des[<a class="code" href="a02414_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
+</div><!-- fragment --><p> <small> <a class="el" href="a03097.html">Fichier d'exemple associé</a> </small> </p>
+<h1>Compatibilité entre la version du fichier et la version de la bibliothèque</h1>
+<p>La routine <a class="el" href="a02426_gac3e0eb335c4d611cbbeaf7688050f054.html#gac3e0eb335c4d611cbbeaf7688050f054">MEDfileCompatibility</a> / <a class="el" href="a02441_gafe8966708bfc658ffa1b8b83550624c1.html#gafe8966708bfc658ffa1b8b83550624c1">mficom</a> permet de vérifier :</p>
+<ul>
+<li>
+<p class="startli"></p>
+<p class="interli">Si le fichier est au format HDF5 </p>
+<p class="endli"></p>
+</li>
+<li>
+<p class="startli"></p>
+<p class="interli">S'il correspond à un fichier MED compatible avec la bibliothèque.</p>
+<p class="endli"></p>
+</li>
+</ul>
+<p>L'appel à cette routine se fait généralement avant l'ouverture du fichier. </p>
+ <div class="fragment"><div class="line">  <a class="code" href="a02414_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a>  hdfok=<a class="code" href="a02414_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>,medok=<a class="code" href="a02414_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a>;</div>
+<div class="line">  <span class="keywordflow">if</span> (<a class="code" href="a02426_gac3e0eb335c4d611cbbeaf7688050f054.html#gac3e0eb335c4d611cbbeaf7688050f054">MEDfileCompatibility</a>(<span class="stringliteral">&quot;test18.med&quot;</span>,&amp;hdfok,&amp;medok)&lt;0 ) {</div>
+<div class="line">    <a class="code" href="a02420_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur à la vérification de la compatibilité du fichier avec les bibliothèques med et hdf.&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> -1;</div>
+<div class="line">  }</div>
+</div><!-- fragment --><p> <small> <a class="el" href="a03135.html">Fichier d'exemple associé</a> </small> </p>
+<h1>Lecture de la version du fichier</h1>
+<p>Les routines <a class="el" href="a02426_gaec83c9561b5640ca32a12e58c5d2e10d.html#gaec83c9561b5640ca32a12e58c5d2e10d">MEDfileNumVersionRd</a> / <a class="el" href="a02441_ga52a5889f86eb89357c467bcf14259cc9.html#ga52a5889f86eb89357c467bcf14259cc9">mfinvr</a> et <a class="el" href="a02426_gab157547245a875e72a53847f64468855.html#gab157547245a875e72a53847f64468855">MEDfileStrVersionRd</a> / <a class="el" href="a02441_ga27a2052435f1d113a3b6a12233796f58.html#ga27a2052435f1d113a3b6a12233796f58">mfisvr</a> lisent la version de la bibliothèque MED utilisée à la création du fichier. </p>
+<ul>
+<li>
+<p class="startli"></p>
+<p class="interli"><a class="el" href="a02426_gaec83c9561b5640ca32a12e58c5d2e10d.html#gaec83c9561b5640ca32a12e58c5d2e10d">MEDfileNumVersionRd</a> / <a class="el" href="a02441_ga52a5889f86eb89357c467bcf14259cc9.html#ga52a5889f86eb89357c467bcf14259cc9">mfinvr</a> lit la version sous forme de trois scalaire majeur,mineur,release  </p><div class="fragment"><div class="line">  <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>   majeur=0, mineur=0, release=0;</div>
+<div class="line">  <span class="keywordflow">if</span> (<a class="code" href="a02426_gaec83c9561b5640ca32a12e58c5d2e10d.html#gaec83c9561b5640ca32a12e58c5d2e10d">MEDfileNumVersionRd</a>(fid, &amp;majeur, &amp;mineur, &amp;release) &lt; 0) {</div>
+<div class="line">    <a class="code" href="a02420_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la lecture du numero de version de la bibliothèque &quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> -1;</div>
+<div class="line">  }</div>
+<div class="line">  fprintf(stdout,<span class="stringliteral">&quot;- Ce fichier a ete cree avec MED &quot;</span><a class="code" href="a02420_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot;.&quot;</span><a class="code" href="a02420_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot;.&quot;</span><a class="code" href="a02420_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a><span class="stringliteral">&quot; \n&quot;</span>,majeur,mineur,release); </div>
+</div><!-- fragment --><p> <small> <a class="el" href="a03135.html">Fichier d'exemple associé</a> </small> </p>
+<p class="endli"></p>
+</li>
+<li>
+<p class="startli"></p>
+<p class="interli"><a class="el" href="a02426_gab157547245a875e72a53847f64468855.html#gab157547245a875e72a53847f64468855">MEDfileStrVersionRd</a> / <a class="el" href="a02441_ga27a2052435f1d113a3b6a12233796f58.html#ga27a2052435f1d113a3b6a12233796f58">mfisvr</a> lit la version sous forme de chaîne de caractère  </p><div class="fragment"><div class="line">  <span class="keywordtype">char</span>      medversion[<a class="code" href="a02414_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1]=<span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">if</span> ( <a class="code" href="a02426_gab157547245a875e72a53847f64468855.html#gab157547245a875e72a53847f64468855">MEDfileStrVersionRd</a>(fid, medversion) &lt; 0 ) {</div>
+<div class="line">    <a class="code" href="a02420_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur à la lecture de la version du fichier MED&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> -1;</div>
+<div class="line">  }</div>
+<div class="line">  fprintf(stdout,<span class="stringliteral">&quot;- Ce fichier a ete cree avec %s\n&quot;</span>,medversion);</div>
+</div><!-- fragment --><p> <small> <a class="el" href="a03135.html">Fichier d'exemple associé</a> </small> </p>
+<p class="endli"></p>
+</li>
+</ul>
+<h1>Liens vers les fichiers exemples utilisés</h1>
+<ul>
+<li>
+<p class="startli"></p>
+<p class="interli"><a class="el" href="a03071.html">Fichier d'exemple test1.c</a> </p>
+<p class="endli"></p>
+</li>
+<li>
+<p class="startli"></p>
+<p class="interli"><a class="el" href="a03097.html">Fichier d'exemple test2.c</a> </p>
+<p class="endli"></p>
+</li>
+<li>
+<p class="startli"></p>
+<p class="interli"><a class="el" href="a03135.html">Fichier d'exemple test18.c</a> </p>
+<p class="endli"></p>
+</li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+<div class="ttc" id="aa02414_a23f7fa6d76886ed3c91dc33b59190dee_html_a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046"><div class="ttname"><a href="a02414_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deea30b70cc2a253ed4141db9a78ba696046">MED_FALSE</a></div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00271">med.h:271</a></div></div>
+<div class="ttc" id="aa02414_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00361">med.h:361</a></div></div>
+<div class="ttc" id="aa02414_a213ecd1a546eb96092b980a870bc386b_html_a213ecd1a546eb96092b980a870bc386b"><div class="ttname"><a href="a02414_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a></div><div class="ttdeci">#define MED_SNAME_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00090">med.h:90</a></div></div>
+<div class="ttc" id="aa02414_ab69710ecf9f5257080a943579852d0f0_html_ab69710ecf9f5257080a943579852d0f0"><div class="ttname"><a href="a02414_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a></div><div class="ttdeci">#define MED_COMMENT_SIZE</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00087">med.h:87</a></div></div>
+<div class="ttc" id="aa02420_a3756046b0a6a7e51b8eb544d0d77c17c_html_a3756046b0a6a7e51b8eb544d0d77c17c"><div class="ttname"><a href="a02420_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a></div><div class="ttdeci">#define MESSAGE(chaine)</div><div class="ttdef"><b>Definition:</b> <a href="a02420_source.html#l00324">med_utils.h:324</a></div></div>
+<div class="ttc" id="aa02426_ga12a0e901c376be997a41a073ce426283_html_ga12a0e901c376be997a41a073ce426283"><div class="ttname"><a href="a02426_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfileClose(med_idt fid)</div><div class="ttdoc">Fermeture d'un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01622_source.html#l00030">MEDfileClose.c:30</a></div></div>
+<div class="ttc" id="aa02426_gab157547245a875e72a53847f64468855_html_gab157547245a875e72a53847f64468855"><div class="ttname"><a href="a02426_gab157547245a875e72a53847f64468855.html#gab157547245a875e72a53847f64468855">MEDfileStrVersionRd</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfileStrVersionRd(const med_idt fid, char *const version)</div><div class="ttdoc">Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier (renvoyé sous la f...</div><div class="ttdef"><b>Definition:</b> <a href="a01682_source.html#l00035">MEDfileStrVersionRd.c:35</a></div></div>
+<div class="ttc" id="aa02426_gac3e0eb335c4d611cbbeaf7688050f054_html_gac3e0eb335c4d611cbbeaf7688050f054"><div class="ttname"><a href="a02426_gac3e0eb335c4d611cbbeaf7688050f054.html#gac3e0eb335c4d611cbbeaf7688050f054">MEDfileCompatibility</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfileCompatibility(const char *const filename, med_bool *const hdfok, med_bool *const medok)</div><div class="ttdoc">Vérification de la compatibilité d'un fichier avec HDF et MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01631_source.html#l00034">MEDfileCompatibility.c:34</a></div></div>
+<div class="ttc" id="aa00587_a29a43500a889d39744e184ece0d749be_html_a29a43500a889d39744e184ece0d749be"><div class="ttname"><a href="a00587_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a></div><div class="ttdeci">#define MODE_ACCES</div><div class="ttdef"><b>Definition:</b> <a href="a00587_source.html#l00034">test1.c:34</a></div></div>
+<div class="ttc" id="aa02426_gaec83c9561b5640ca32a12e58c5d2e10d_html_gaec83c9561b5640ca32a12e58c5d2e10d"><div class="ttname"><a href="a02426_gaec83c9561b5640ca32a12e58c5d2e10d.html#gaec83c9561b5640ca32a12e58c5d2e10d">MEDfileNumVersionRd</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfileNumVersionRd(const med_idt fid, med_int *const major, med_int *const minor, med_int *const release)</div><div class="ttdoc">Lecture du numéro de version de la bibliothèque MED utilisée pour créer le fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a01646_source.html#l00034">MEDfileNumVersionRd.c:34</a></div></div>
+<div class="ttc" id="aa02426_ga9376a1654b7bf099c3f8941074c5fdfb_html_ga9376a1654b7bf099c3f8941074c5fdfb"><div class="ttname"><a href="a02426_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a></div><div class="ttdeci">MEDC_EXPORT med_idt MEDfileOpen(const char *const filename, const med_access_mode accessmode)</div><div class="ttdoc">Ouverture d'un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01679_source.html#l00042">MEDfileOpen.c:42</a></div></div>
+<div class="ttc" id="aa02414_a23f7fa6d76886ed3c91dc33b59190dee_html_a23f7fa6d76886ed3c91dc33b59190dee"><div class="ttname"><a href="a02414_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190dee">med_bool</a></div><div class="ttdeci">med_bool</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00271">med.h:271</a></div></div>
+<div class="ttc" id="aa02420_ad1c568efb9ee28e7f3b0e20bf7e79ff4_html_ad1c568efb9ee28e7f3b0e20bf7e79ff4"><div class="ttname"><a href="a02420_ad1c568efb9ee28e7f3b0e20bf7e79ff4.html#ad1c568efb9ee28e7f3b0e20bf7e79ff4">IFORMAT</a></div><div class="ttdeci">#define IFORMAT</div><div class="ttdef"><b>Definition:</b> <a href="a02420_source.html#l00145">med_utils.h:145</a></div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Vendredi 10 Octobre 2025 15:57:09 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Jeudi 6 Novembre 2025 14:24:59 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

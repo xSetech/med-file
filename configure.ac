@@ -3,7 +3,7 @@
 ## Initialize Autoconf & defined package name...
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],[6.0.0],[eric.fayolle@edf.fr],[med])
+AC_INIT([MED Fichier],[6.0.1],[eric.fayolle@edf.fr],[med])
 
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am 
@@ -15,9 +15,9 @@ AC_INIT([MED Fichier],[6.0.0],[eric.fayolle@edf.fr],[med])
 ##Mettre à jour les tests de compatibilité dans MEDfileCompatibility (chgt de majeur/mineur)
 MED_NUM_MAJEUR=6
 MED_NUM_MINEUR=0
-MED_NUM_RELEASE=0
+MED_NUM_RELEASE=1
 MED_6_LATEST_MINOR=0
-MED_60_LATEST_RELEASE=0
+MED_60_LATEST_RELEASE=1
 
 #Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-4 (après intégration des developpements de la version 4 dans la version 5).
 #Ceci est pour avoir la capacité de créer des fichier de mineurs antérieurs.
@@ -94,7 +94,7 @@ AC_SUBST(MED_60_LATEST_RELEASE)
 #
 #MAJ : Changer le versionement libtool et mettre à jour celui de cmake
 MED_LIBTOOL_MAJ=14
-MED_LIBTOOL_MIN=0
+MED_LIBTOOL_MIN=1
 MED_LIBTOOL_REL=0
 AC_SUBST(MED_LIBTOOL_MAJ)
 AC_SUBST(MED_LIBTOOL_MIN)
@@ -108,7 +108,7 @@ AC_SUBST(MED_LIBTOOL_REL)
 #TODO : A METTRE A JOUR !!!!!
 MED_CMAKE_SO_MAJ=14
 MED_CMAKE_SO_MIN=0
-MED_CMAKE_SO_REL=0
+MED_CMAKE_SO_REL=1
 dnl MED_CMAKE_SO_VERSION="14.0.0"
 AC_SUBST(MED_CMAKE_SO_MAJ)
 AC_SUBST(MED_CMAKE_SO_MIN)

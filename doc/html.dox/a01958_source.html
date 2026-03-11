@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier:  Fichier source de MEDnLink.c</title>
+<title>MED fichier:  Fichier source de MEDnField.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -43,7 +43,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">MEDnLink.c</div>  </div>
+<div class="title">MEDnField.c</div>  </div>
 </div><!--header-->
 <div class="contents">
 <a href="a01958.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
@@ -64,59 +64,54 @@ $(function() {
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
 <div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160; </div>
 <div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160; </div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02408.html">med.h</a>&gt;</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02411.html">med_config.h</a>&gt;</span></div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a01406.html">med_outils.h</a>&gt;</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160; </div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#include &lt;string.h&gt;</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160; </div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div>
-<div class="line"><a name="l00034"></a><span class="lineno"><a class="line" href="a02424_gafa53d1b44d84d4253e83af686857715d.html#gafa53d1b44d84d4253e83af686857715d">   34</a></span>&#160;<a class="code" href="a02424_gafa53d1b44d84d4253e83af686857715d.html#gafa53d1b44d84d4253e83af686857715d">MEDnLink</a>(<span class="keyword">const</span> <a class="code" href="a02408_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid )</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;{</div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;  <a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>        _ret=-1,_err=-1;</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;  <span class="keywordtype">char</span>           _path[<a class="code" href="a01406_a77423fcb79fcbc89f3123d2c45865631.html#a77423fcb79fcbc89f3123d2c45865631">MED_TAILLE_LIENS</a>+1]=<a class="code" href="a01406_ada084121b6ddc68a9598b85492ea7bcd.html#ada084121b6ddc68a9598b85492ea7bcd">MED_LIENS</a>;</div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;  <a class="code" href="a02408_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a>       _tmpn=0;</div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02414.html">med.h</a>&gt;</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02417.html">med_config.h</a>&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a01412.html">med_outils.h</a>&gt;</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160; </div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div>
+<div class="line"><a name="l00035"></a><span class="lineno"><a class="line" href="a02425_ga0d8be6c1b6b24ff150a5adcb58831d93.html#ga0d8be6c1b6b24ff150a5adcb58831d93">   35</a></span>&#160;<a class="code" href="a02425_ga0d8be6c1b6b24ff150a5adcb58831d93.html#ga0d8be6c1b6b24ff150a5adcb58831d93">MEDnField</a>(<span class="keyword">const</span> <a class="code" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;{</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;  <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> _n=0;</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;  <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>  _ret=-1,_err=-1;</div>
 <div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
 <div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;  <span class="comment">/*</span></div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">   * On inhibe le gestionnaire d&#39;erreur HDF 5</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">   * On inhibe le gestionnaire d&#39;erreur HDF</span></div>
 <div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">   */</span></div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;  <a class="code" href="a01397_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;  <a class="code" href="a01403_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();</div>
 <div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160; </div>
 <div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;  <span class="comment">/*</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">   *  nombre de link</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">   *  nombre de champs</span></div>
 <div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">   */</span></div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;  <span class="keywordflow">if</span> ((_err=<a class="code" href="a01397_a4b30fc43a5ea43b9dd866ceb63cbbe49.html#a4b30fc43a5ea43b9dd866ceb63cbbe49">_MEDnObjects</a>(fid,_path,&amp;_tmpn)) &lt;0)</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="keywordflow">if</span> ( _err == (<a class="code" href="a01388_a65ef0d86e6f6ff88cfe5757570c7cdcb.html#a65ef0d86e6f6ff88cfe5757570c7cdcb">MED_ERR_COUNT</a> + <a class="code" href="a01388_a3e3ac48003b7eac5a1aecac139bcc201.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>) ) {</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;      <a class="code" href="a02414_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a01388_a65ef0d86e6f6ff88cfe5757570c7cdcb.html#a65ef0d86e6f6ff88cfe5757570c7cdcb">MED_ERR_COUNT</a>,<a class="code" href="a01388_a1202baa7f8e5463f0f1f342a775da0a0.html#a1202baa7f8e5463f0f1f342a775da0a0">MED_ERR_LINK</a>,_path);</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;  <span class="keywordflow">if</span> ((_err=<a class="code" href="a01403_a4b30fc43a5ea43b9dd866ceb63cbbe49.html#a4b30fc43a5ea43b9dd866ceb63cbbe49">_MEDnObjects</a>(fid,<a class="code" href="a01412_a5896fab90cb61bcd9b3383aa2f2da897.html#a5896fab90cb61bcd9b3383aa2f2da897">MED_FIELD_GRP</a>,&amp;_n)) &lt;0)</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="keywordflow">if</span> ( _err == (<a class="code" href="a01394_a65ef0d86e6f6ff88cfe5757570c7cdcb.html#a65ef0d86e6f6ff88cfe5757570c7cdcb">MED_ERR_COUNT</a> + <a class="code" href="a01394_a3e3ac48003b7eac5a1aecac139bcc201.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>) ) {</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;      <a class="code" href="a02420_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a>(_ret,<a class="code" href="a01394_a65ef0d86e6f6ff88cfe5757570c7cdcb.html#a65ef0d86e6f6ff88cfe5757570c7cdcb">MED_ERR_COUNT</a>,<a class="code" href="a01394_a3e3ac48003b7eac5a1aecac139bcc201.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a>,<a class="code" href="a01412_a5896fab90cb61bcd9b3383aa2f2da897.html#a5896fab90cb61bcd9b3383aa2f2da897">MED_FIELD_GRP</a>);</div>
 <div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;      <span class="keywordflow">goto</span> ERROR;</div>
 <div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    }</div>
 <div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;  _ret = (<a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>) _tmpn;</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;  _ret = (<a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>) _n;</div>
 <div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; ERROR:</div>
 <div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;  <span class="keywordflow">return</span> _ret;</div>
 <div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;}</div>
 <div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
 </div><!-- fragment --></div><!-- contents -->
-<div class="ttc" id="aa02414_a07852156956867e0134fc219d370b8d4_html_a07852156956867e0134fc219d370b8d4"><div class="ttname"><a href="a02414_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a></div><div class="ttdeci">#define MED_ERR_(rt, r1, r2, r3)</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00160">med_utils.h:160</a></div></div>
-<div class="ttc" id="aa01406_a77423fcb79fcbc89f3123d2c45865631_html_a77423fcb79fcbc89f3123d2c45865631"><div class="ttname"><a href="a01406_a77423fcb79fcbc89f3123d2c45865631.html#a77423fcb79fcbc89f3123d2c45865631">MED_TAILLE_LIENS</a></div><div class="ttdeci">#define MED_TAILLE_LIENS</div><div class="ttdef"><b>Definition:</b> <a href="a01406_source.html#l00281">med_outils.h:281</a></div></div>
-<div class="ttc" id="aa01397_aa645db37de32784a120a8deb350095e1_html_aa645db37de32784a120a8deb350095e1"><div class="ttname"><a href="a01397_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a></div><div class="ttdeci">MEDC_EXPORT void _MEDmodeErreurVerrouiller(void)</div></div>
-<div class="ttc" id="aa01406_ada084121b6ddc68a9598b85492ea7bcd_html_ada084121b6ddc68a9598b85492ea7bcd"><div class="ttname"><a href="a01406_ada084121b6ddc68a9598b85492ea7bcd.html#ada084121b6ddc68a9598b85492ea7bcd">MED_LIENS</a></div><div class="ttdeci">#define MED_LIENS</div><div class="ttdef"><b>Definition:</b> <a href="a01406_source.html#l00280">med_outils.h:280</a></div></div>
-<div class="ttc" id="aa02408_afa4ec8284026c8c5545e5333475fb65a_html_afa4ec8284026c8c5545e5333475fb65a"><div class="ttname"><a href="a02408_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a></div><div class="ttdeci">hid_t med_idt</div><div class="ttdef"><b>Definition:</b> <a href="a02408_source.html#l00350">med.h:350</a></div></div>
-<div class="ttc" id="aa02408_html"><div class="ttname"><a href="a02408.html">med.h</a></div></div>
-<div class="ttc" id="aa02408_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02408_source.html#l00361">med.h:361</a></div></div>
-<div class="ttc" id="aa02424_gafa53d1b44d84d4253e83af686857715d_html_gafa53d1b44d84d4253e83af686857715d"><div class="ttname"><a href="a02424_gafa53d1b44d84d4253e83af686857715d.html#gafa53d1b44d84d4253e83af686857715d">MEDnLink</a></div><div class="ttdeci">med_int MEDnLink(const med_idt fid)</div><div class="ttdoc">Cette routine permet la lecture du nombre de lien dans un fichier MED.</div><div class="ttdef"><b>Definition:</b> <a href="a01958_source.html#l00034">MEDnLink.c:34</a></div></div>
-<div class="ttc" id="aa01388_a65ef0d86e6f6ff88cfe5757570c7cdcb_html_a65ef0d86e6f6ff88cfe5757570c7cdcb"><div class="ttname"><a href="a01388_a65ef0d86e6f6ff88cfe5757570c7cdcb.html#a65ef0d86e6f6ff88cfe5757570c7cdcb">MED_ERR_COUNT</a></div><div class="ttdeci">#define MED_ERR_COUNT</div><div class="ttdef"><b>Definition:</b> <a href="a01388_source.html#l00047">med_err.h:47</a></div></div>
-<div class="ttc" id="aa02408_abc4b2f6b68a545b7b3441b0d3d860629_html_abc4b2f6b68a545b7b3441b0d3d860629"><div class="ttname"><a href="a02408_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a></div><div class="ttdeci">hsize_t med_size</div><div class="ttdef"><b>Definition:</b> <a href="a02408_source.html#l00348">med.h:348</a></div></div>
-<div class="ttc" id="aa02411_html"><div class="ttname"><a href="a02411.html">med_config.h</a></div></div>
-<div class="ttc" id="aa01406_html"><div class="ttname"><a href="a01406.html">med_outils.h</a></div></div>
-<div class="ttc" id="aa01397_a4b30fc43a5ea43b9dd866ceb63cbbe49_html_a4b30fc43a5ea43b9dd866ceb63cbbe49"><div class="ttname"><a href="a01397_a4b30fc43a5ea43b9dd866ceb63cbbe49.html#a4b30fc43a5ea43b9dd866ceb63cbbe49">_MEDnObjects</a></div><div class="ttdeci">MEDC_EXPORT med_err _MEDnObjects(const med_idt fid, const char *const path, med_size *n)</div></div>
-<div class="ttc" id="aa01388_a3e3ac48003b7eac5a1aecac139bcc201_html_a3e3ac48003b7eac5a1aecac139bcc201"><div class="ttname"><a href="a01388_a3e3ac48003b7eac5a1aecac139bcc201.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a></div><div class="ttdeci">#define MED_ERR_DATAGROUP</div><div class="ttdef"><b>Definition:</b> <a href="a01388_source.html#l00099">med_err.h:99</a></div></div>
-<div class="ttc" id="aa01388_a1202baa7f8e5463f0f1f342a775da0a0_html_a1202baa7f8e5463f0f1f342a775da0a0"><div class="ttname"><a href="a01388_a1202baa7f8e5463f0f1f342a775da0a0.html#a1202baa7f8e5463f0f1f342a775da0a0">MED_ERR_LINK</a></div><div class="ttdeci">#define MED_ERR_LINK</div><div class="ttdef"><b>Definition:</b> <a href="a01388_source.html#l00115">med_err.h:115</a></div></div>
+<div class="ttc" id="aa02420_a07852156956867e0134fc219d370b8d4_html_a07852156956867e0134fc219d370b8d4"><div class="ttname"><a href="a02420_a07852156956867e0134fc219d370b8d4.html#a07852156956867e0134fc219d370b8d4">MED_ERR_</a></div><div class="ttdeci">#define MED_ERR_(rt, r1, r2, r3)</div><div class="ttdef"><b>Definition:</b> <a href="a02420_source.html#l00160">med_utils.h:160</a></div></div>
+<div class="ttc" id="aa01394_a65ef0d86e6f6ff88cfe5757570c7cdcb_html_a65ef0d86e6f6ff88cfe5757570c7cdcb"><div class="ttname"><a href="a01394_a65ef0d86e6f6ff88cfe5757570c7cdcb.html#a65ef0d86e6f6ff88cfe5757570c7cdcb">MED_ERR_COUNT</a></div><div class="ttdeci">#define MED_ERR_COUNT</div><div class="ttdef"><b>Definition:</b> <a href="a01394_source.html#l00047">med_err.h:47</a></div></div>
+<div class="ttc" id="aa02414_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00361">med.h:361</a></div></div>
+<div class="ttc" id="aa01412_a5896fab90cb61bcd9b3383aa2f2da897_html_a5896fab90cb61bcd9b3383aa2f2da897"><div class="ttname"><a href="a01412_a5896fab90cb61bcd9b3383aa2f2da897.html#a5896fab90cb61bcd9b3383aa2f2da897">MED_FIELD_GRP</a></div><div class="ttdeci">#define MED_FIELD_GRP</div><div class="ttdef"><b>Definition:</b> <a href="a01412_source.html#l00176">med_outils.h:176</a></div></div>
+<div class="ttc" id="aa02414_abc4b2f6b68a545b7b3441b0d3d860629_html_abc4b2f6b68a545b7b3441b0d3d860629"><div class="ttname"><a href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a></div><div class="ttdeci">hsize_t med_size</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00348">med.h:348</a></div></div>
+<div class="ttc" id="aa02414_afa4ec8284026c8c5545e5333475fb65a_html_afa4ec8284026c8c5545e5333475fb65a"><div class="ttname"><a href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a></div><div class="ttdeci">hid_t med_idt</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00350">med.h:350</a></div></div>
+<div class="ttc" id="aa02417_html"><div class="ttname"><a href="a02417.html">med_config.h</a></div></div>
+<div class="ttc" id="aa01403_a4b30fc43a5ea43b9dd866ceb63cbbe49_html_a4b30fc43a5ea43b9dd866ceb63cbbe49"><div class="ttname"><a href="a01403_a4b30fc43a5ea43b9dd866ceb63cbbe49.html#a4b30fc43a5ea43b9dd866ceb63cbbe49">_MEDnObjects</a></div><div class="ttdeci">MEDC_EXPORT med_err _MEDnObjects(const med_idt fid, const char *const path, med_size *n)</div></div>
+<div class="ttc" id="aa01412_html"><div class="ttname"><a href="a01412.html">med_outils.h</a></div></div>
+<div class="ttc" id="aa02414_html"><div class="ttname"><a href="a02414.html">med.h</a></div></div>
+<div class="ttc" id="aa01394_a3e3ac48003b7eac5a1aecac139bcc201_html_a3e3ac48003b7eac5a1aecac139bcc201"><div class="ttname"><a href="a01394_a3e3ac48003b7eac5a1aecac139bcc201.html#a3e3ac48003b7eac5a1aecac139bcc201">MED_ERR_DATAGROUP</a></div><div class="ttdeci">#define MED_ERR_DATAGROUP</div><div class="ttdef"><b>Definition:</b> <a href="a01394_source.html#l00099">med_err.h:99</a></div></div>
+<div class="ttc" id="aa02425_ga0d8be6c1b6b24ff150a5adcb58831d93_html_ga0d8be6c1b6b24ff150a5adcb58831d93"><div class="ttname"><a href="a02425_ga0d8be6c1b6b24ff150a5adcb58831d93.html#ga0d8be6c1b6b24ff150a5adcb58831d93">MEDnField</a></div><div class="ttdeci">med_int MEDnField(const med_idt fid)</div><div class="ttdoc">Cette fonction permet de lire le nombre de champs dans un fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a01958_source.html#l00035">MEDnField.c:35</a></div></div>
+<div class="ttc" id="aa01403_aa645db37de32784a120a8deb350095e1_html_aa645db37de32784a120a8deb350095e1"><div class="ttname"><a href="a01403_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a></div><div class="ttdeci">MEDC_EXPORT void _MEDmodeErreurVerrouiller(void)</div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Vendredi 10 Octobre 2025 15:57:06 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Jeudi 6 Novembre 2025 14:24:56 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

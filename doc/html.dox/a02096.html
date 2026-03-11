@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier: Référence du fichier medequivalence.f</title>
+<title>MED fichier: Référence du fichier MEDsupportMeshnAxis.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -38,50 +38,72 @@ $(function() {
 <div id="main-nav"></div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_d13814d81c052db3ce859a649fa4ed86.html">src</a></li><li class="navelem"><a class="el" href="dir_354214c617d8728cf12eaf7204f4742c.html">fi</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_d13814d81c052db3ce859a649fa4ed86.html">src</a></li><li class="navelem"><a class="el" href="dir_a97b591ba4405f239729d98f157c4378.html">ci</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#func-members">Fonctions/Subroutines</a>  </div>
+<a href="#func-members">Fonctions</a>  </div>
   <div class="headertitle">
-<div class="title">Référence du fichier medequivalence.f</div>  </div>
+<div class="title">Référence du fichier MEDsupportMeshnAxis.c</div>  </div>
 </div><!--header-->
 <div class="contents">
-
+<div class="textblock"><code>#include &lt;<a class="el" href="a02414_source.html">med.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02417_source.html">med_config.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a01412_source.html">med_outils.h</a>&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de MEDsupportMeshnAxis.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="a02097.jpg" border="0" usemap="#MEDsupportMeshnAxis_8c" alt=""/></div>
+<map name="MEDsupportMeshnAxis_8c" id="MEDsupportMeshnAxis_8c">
+<area shape="rect" title=" " alt="" coords="1347,5,1518,32"/>
+<area shape="rect" href="a02414.html" title=" " alt="" coords="1281,229,1339,256"/>
+<area shape="rect" href="a02417.html" title=" " alt="" coords="1076,229,1176,256"/>
+<area shape="rect" href="a01412.html" title=" " alt="" coords="1385,80,1481,107"/>
+<area shape="rect" title=" " alt="" coords="1737,229,1801,256"/>
+<area shape="rect" title=" " alt="" coords="1807,80,1872,107"/>
+<area shape="rect" title=" " alt="" coords="1281,304,1339,331"/>
+<area shape="rect" href="a01415.html" title=" " alt="" coords="911,304,1005,331"/>
+<area shape="rect" href="a01439.html" title=" " alt="" coords="901,453,1015,480"/>
+<area shape="rect" href="a01472.html" title=" " alt="" coords="5,379,97,405"/>
+<area shape="rect" href="a01457.html" title=" " alt="" coords="122,379,197,405"/>
+<area shape="rect" href="a01484.html" title=" " alt="" coords="221,379,311,405"/>
+<area shape="rect" href="a01451.html" title=" " alt="" coords="335,379,418,405"/>
+<area shape="rect" href="a01448.html" title=" " alt="" coords="443,379,535,405"/>
+<area shape="rect" href="a01442.html" title=" " alt="" coords="559,379,685,405"/>
+<area shape="rect" href="a01499.html" title=" " alt="" coords="709,379,831,405"/>
+<area shape="rect" href="a01493.html" title=" " alt="" coords="855,379,949,405"/>
+<area shape="rect" href="a01463.html" title=" " alt="" coords="973,379,1055,405"/>
+<area shape="rect" href="a01478.html" title=" " alt="" coords="1079,379,1202,405"/>
+<area shape="rect" href="a01475.html" title=" " alt="" coords="1227,379,1305,405"/>
+<area shape="rect" href="a01496.html" title=" " alt="" coords="1329,379,1467,405"/>
+<area shape="rect" href="a01490.html" title=" " alt="" coords="1491,379,1607,405"/>
+<area shape="rect" href="a01469.html" title=" " alt="" coords="1631,379,1722,405"/>
+<area shape="rect" href="a01418.html" title=" " alt="" coords="1145,155,1243,181"/>
+<area shape="rect" title=" " alt="" coords="1660,155,1731,181"/>
+<area shape="rect" href="a01409.html" title=" " alt="" coords="1429,155,1522,181"/>
+<area shape="rect" href="a01403.html" title=" " alt="" coords="1267,155,1353,181"/>
+<area shape="rect" href="a02420.html" title=" " alt="" coords="1547,155,1636,181"/>
+<area shape="rect" title=" " alt="" coords="1415,229,1485,256"/>
+<area shape="rect" href="a01397.html" title=" " alt="" coords="1509,229,1609,256"/>
+<area shape="rect" href="a01394.html" title=" " alt="" coords="1633,229,1713,256"/>
+</map>
+</div>
+</div>
 <p><a href="a02096_source.html">Aller au code source de ce fichier.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
-Fonctions/Subroutines</h2></td></tr>
-<tr class="memitem:ga714cd2d9b5e681645022e227a0eee1aa"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02432_ga714cd2d9b5e681645022e227a0eee1aa.html#ga714cd2d9b5e681645022e227a0eee1aa">meqcre</a> (fid, maa, eq, des, cret)</td></tr>
-<tr class="memdesc:ga714cd2d9b5e681645022e227a0eee1aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet la création d'une équivalence portant sur les entités d'un maillage.  <a href="a02432_ga714cd2d9b5e681645022e227a0eee1aa.html#ga714cd2d9b5e681645022e227a0eee1aa">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga714cd2d9b5e681645022e227a0eee1aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga71cde7e41d1b7f5b26b2d38b6cacf40a"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02432_ga71cde7e41d1b7f5b26b2d38b6cacf40a.html#ga71cde7e41d1b7f5b26b2d38b6cacf40a">meqcow</a> (fid, maa, eq, numdt, numit, typent, typgeo, n, corr, cret)</td></tr>
-<tr class="memdesc:ga71cde7e41d1b7f5b26b2d38b6cacf40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet d'écrire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une étape de calcul et un type d'entité donnés.  <a href="a02432_ga71cde7e41d1b7f5b26b2d38b6cacf40a.html#ga71cde7e41d1b7f5b26b2d38b6cacf40a">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga71cde7e41d1b7f5b26b2d38b6cacf40a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga0d0e9aa2b68a9fa2eba636d811021fbc"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02432_ga0d0e9aa2b68a9fa2eba636d811021fbc.html#ga0d0e9aa2b68a9fa2eba636d811021fbc">meqneq</a> (fid, maa, n, cret)</td></tr>
-<tr class="memdesc:ga0d0e9aa2b68a9fa2eba636d811021fbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire le nombre d'équivalence dans un fichier.  <a href="a02432_ga0d0e9aa2b68a9fa2eba636d811021fbc.html#ga0d0e9aa2b68a9fa2eba636d811021fbc">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga0d0e9aa2b68a9fa2eba636d811021fbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga8c9298d26896331de56706dddfbeedf3"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02432_ga8c9298d26896331de56706dddfbeedf3.html#ga8c9298d26896331de56706dddfbeedf3">meqeqi</a> (fid, maa, ind, eq, des, nstep, nctcor, cret)</td></tr>
-<tr class="memdesc:ga8c9298d26896331de56706dddfbeedf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet lire les informations d'une équivalence portant sur les entités d'un maillage.  <a href="a02432_ga8c9298d26896331de56706dddfbeedf3.html#ga8c9298d26896331de56706dddfbeedf3">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga8c9298d26896331de56706dddfbeedf3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gab361acdc44d8ab629d6c0a73972698c0"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02432_gab361acdc44d8ab629d6c0a73972698c0.html#gab361acdc44d8ab629d6c0a73972698c0">meqcsz</a> (fid, maa, eq, numdt, numit, typent, typgeo, n, cret)</td></tr>
-<tr class="memdesc:gab361acdc44d8ab629d6c0a73972698c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire le nombre de correspondances dans une équivalence pour une étape de calcul et un type d'entité donnés.  <a href="a02432_gab361acdc44d8ab629d6c0a73972698c0.html#gab361acdc44d8ab629d6c0a73972698c0">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gab361acdc44d8ab629d6c0a73972698c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gae1c637e5158d5d3ae8fc064586e4a155"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02432_gae1c637e5158d5d3ae8fc064586e4a155.html#gae1c637e5158d5d3ae8fc064586e4a155">meqszi</a> (fid, maa, eq, numdt, numit, corit, typent, typgeo, n, cret)</td></tr>
-<tr class="memdesc:gae1c637e5158d5d3ae8fc064586e4a155"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à un tableau de correspondances dans une équivalence pour une étape de calcul donnée.  <a href="a02432_gae1c637e5158d5d3ae8fc064586e4a155.html#gae1c637e5158d5d3ae8fc064586e4a155">Plus de détails...</a><br /></td></tr>
-<tr class="separator:gae1c637e5158d5d3ae8fc064586e4a155"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga8168ef8d17b74cf728642f9036c555c5"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02432_ga8168ef8d17b74cf728642f9036c555c5.html#ga8168ef8d17b74cf728642f9036c555c5">meqcor</a> (fid, maa, eq, numdt, mumit, typent, typgeo, corr, cret)</td></tr>
-<tr class="memdesc:ga8168ef8d17b74cf728642f9036c555c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire un tableau de correspondances entre les entités d'un maillage dans une équivalence pour une étape de calcul et un type d'entité donnés.  <a href="a02432_ga8168ef8d17b74cf728642f9036c555c5.html#ga8168ef8d17b74cf728642f9036c555c5">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga8168ef8d17b74cf728642f9036c555c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga24c25697bae26305400669efae7e121c"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02432_ga24c25697bae26305400669efae7e121c.html#ga24c25697bae26305400669efae7e121c">meqcsi</a> (fid, maa, eq, ind, numdt, numit, ncor, cret)</td></tr>
-<tr class="memdesc:ga24c25697bae26305400669efae7e121c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire les informations relatives à une équivalence pour une étape de calcul donnée.  <a href="a02432_ga24c25697bae26305400669efae7e121c.html#ga24c25697bae26305400669efae7e121c">Plus de détails...</a><br /></td></tr>
-<tr class="separator:ga24c25697bae26305400669efae7e121c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+Fonctions</h2></td></tr>
+<tr class="memitem:gaab5578305923abb968afd66e17e9d0e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02437_gaab5578305923abb968afd66e17e9d0e4.html#gaab5578305923abb968afd66e17e9d0e4">MEDsupportMeshnAxis</a> (const <a class="el" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, const int meshit)</td></tr>
+<tr class="memdesc:gaab5578305923abb968afd66e17e9d0e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cette routine permet de lire dans un maillage support le nombre d'axes du repère des coordonnées des noeuds.  <a href="a02437_gaab5578305923abb968afd66e17e9d0e4.html#gaab5578305923abb968afd66e17e9d0e4">Plus de détails...</a><br /></td></tr>
+<tr class="separator:gaab5578305923abb968afd66e17e9d0e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Vendredi 10 Octobre 2025 15:57:07 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Jeudi 6 Novembre 2025 14:24:59 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>
