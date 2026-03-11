@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: Référence du fichier MEDlFichDes.c</title>
+<title>MED fichier: Référence du fichier MEDiterators.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,29 +16,36 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_0ee583a61dcfc27056bc3bd5b0f76fbb.html">ci</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>
   </div>
 </div>
 <div class="contents">
-<h1>Référence du fichier MEDlFichDes.c</h1><code>#include &lt;<a class="el" href="a00321_source.html">med.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00334_source.html">med_config.h</a>&gt;</code><br/>
-<code>#include &lt;<a class="el" href="a00345_source.html">med_outils.h</a>&gt;</code><br/>
-<code>#include &lt;string.h&gt;</code><br/>
+<h1>Référence du fichier MEDiterators.c</h1><code>#include &lt;<a class="el" href="a00326_source.html">med.h</a>&gt;</code><br/>
+<code>#include &lt;<a class="el" href="a00339_source.html">med_config.h</a>&gt;</code><br/>
 <div class="dynheader">
-Graphe des dépendances par inclusion de MEDlFichDes.c:</div>
+Graphe des dépendances par inclusion de MEDiterators.c:</div>
 <div class="dynsection">
-<div class="center"><img src="a01450.jpg" border="0" usemap="#MEDlFichDes_8c_map" alt=""/></div>
-<map name="MEDlFichDes_8c_map" id="MEDlFichDes_8c">
-<area shape="rect" id="node3" href="a00321.html" title="med.h" alt="" coords="5,246,64,277"/><area shape="rect" id="node11" href="a00334.html" title="med_config.h" alt="" coords="539,246,637,277"/><area shape="rect" id="node13" href="a00345.html" title="med_outils.h" alt="" coords="288,86,384,117"/><area shape="rect" id="node7" href="a00347.html" title="med_proto.h" alt="" coords="93,326,187,357"/><area shape="rect" id="node9" href="a00364.html" title="medC_win_dll.h" alt="" coords="127,406,239,437"/><area shape="rect" id="node16" href="a00350.html" title="med_vargs.h" alt="" coords="404,166,500,197"/><area shape="rect" id="node21" href="a00343.html" title="med_misc.h" alt="" coords="175,166,268,197"/><area shape="rect" id="node29" href="a00339.html" title="med_hdfi.h" alt="" coords="65,166,151,197"/><area shape="rect" id="node32" href="a00349.html" title="med_utils.h" alt="" coords="292,166,380,197"/><area shape="rect" id="node26" href="a00337.html" title="med_exit_if.h" alt="" coords="181,246,280,277"/><area shape="rect" id="node37" href="a00335.html" title="med_err.h" alt="" coords="392,246,472,277"/></map>
+<div class="center"><img src="a01487.jpg" border="0" usemap="#MEDiterators_8c_map" alt=""/></div>
+<map name="MEDiterators_8c_map" id="MEDiterators_8c">
+<area shape="rect" id="node3" href="a00326.html" title="med.h" alt="" coords="635,86,694,117"/><area shape="rect" id="node50" href="a00339.html" title="med_config.h" alt="" coords="718,86,817,117"/><area shape="rect" id="node7" href="a00352.html" title="med_proto.h" alt="" coords="669,166,762,197"/><area shape="rect" id="node9" href="a00369.html" title="medC_win_dll.h" alt="" coords="659,326,771,357"/><area shape="rect" id="node11" href="a00524.html" title="medlibrary.h" alt="" coords="25,246,118,277"/><area shape="rect" id="node14" href="a00461.html" title="medfile.h" alt="" coords="142,246,217,277"/><area shape="rect" id="node17" href="a00551.html" title="medmesh.h" alt="" coords="241,246,331,277"/><area shape="rect" id="node20" href="a00432.html" title="medfield.h" alt="" coords="355,246,438,277"/><area shape="rect" id="node23" href="a00419.html" title="medfamily.h" alt="" coords="462,246,555,277"/><area shape="rect" id="node26" href="a00399.html" title="medequivalence.h" alt="" coords="579,246,705,277"/><area shape="rect" id="node29" href="a00727.html" title="medsubdomain.h" alt="" coords="729,246,849,277"/><area shape="rect" id="node32" href="a00692.html" title="medprofile.h" alt="" coords="873,246,966,277"/><area shape="rect" id="node35" href="a00475.html" title="medfilter.h" alt="" coords="990,246,1073,277"/><area shape="rect" id="node38" href="a00542.html" title="medlocalization.h" alt="" coords="1097,246,1219,277"/><area shape="rect" id="node41" href="a00535.html" title="medlink.h" alt="" coords="1243,246,1321,277"/><area shape="rect" id="node44" href="a00673.html" title="medparameter.h" alt="" coords="1345,246,1459,277"/><area shape="rect" id="node47" href="a00503.html" title="medinterp.h" alt="" coords="1483,246,1574,277"/></map>
 </div>
 
 <p><a href="a00511_source.html">Aller au code source de ce fichier.</a></p>
 <table border="0" cellpadding="0" cellspacing="0">
-<tr><td colspan="2"><h2>Fonctions</h2></td></tr>
-<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00321_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_a9044056f97ddc1ef82028454ab5ee3e3.html#a9044056f97ddc1ef82028454ab5ee3e3">MEDlFichDes</a> (<a class="el" href="a00321_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)</td></tr>
+<tr><td colspan="2"><h2>Variables</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_aa99d379a35977f3f3b043177fc162fd9.html#aa99d379a35977f3f3b043177fc162fd9">MED_GET_ENTITY_TYPE</a> [MED_N_ENTITY_TYPES+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_ad72c4ec2628b95b86e62e893bdfc4d3a.html#ad72c4ec2628b95b86e62e893bdfc4d3a">MED_GET_ENTITY_TYPENAME</a> [MED_N_ENTITY_TYPES+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a> [MED_N_CELL_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_af132d1ce1d5887f7a690eae70010a9e6.html#af132d1ce1d5887f7a690eae70010a9e6">MED_GET_CELL_GEOMETRY_TYPENAME</a> [MED_N_CELL_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_afd26706c57b29262890b417e48a360e6.html#afd26706c57b29262890b417e48a360e6">MED_GET_FACE_GEOMETRY_TYPE</a> [MED_N_FACE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *const&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_ab2c7c692304448d9b705889ade145e56.html#ab2c7c692304448d9b705889ade145e56">MED_GET_FACE_GEOMETRY_TYPENAME</a> [MED_N_FACE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_a824a6a6383128fcc9df409d0d12cfef0.html#a824a6a6383128fcc9df409d0d12cfef0">MED_GET_EDGE_GEOMETRY_TYPE</a> [MED_N_EDGE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_ac7b61e15c064e78b7cec77aeabd7532e.html#ac7b61e15c064e78b7cec77aeabd7532e">MED_GET_EDGE_GEOMETRY_TYPENAME</a> [MED_N_EDGE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_a9afaa32b2a595015d236efffd6a6b8f1.html#a9afaa32b2a595015d236efffd6a6b8f1">MED_GET_NODE_GEOMETRY_TYPE</a> [MED_N_NODE_FIXED_GEO+2]</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00511_a80fceccb749c149ed5226f53596182e2.html#a80fceccb749c149ed5226f53596182e2">MED_GET_NODE_GEOMETRY_TYPENAME</a> [MED_N_NODE_FIXED_GEO+2]</td></tr>
 </table>
 </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:41 2012 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:35 2013 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

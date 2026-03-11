@@ -15,6 +15,8 @@
 "mid=Identificateur du fichier à démonter." \
 "medclass=Type d'objet de haut niveau MED (champ ou maillage)". \
 "mountId=Identificateur du fichier monté." \
+"chfid=Identificateur du fichier à monter (fichier enfant)." \
+"chpath=Chemin à partir duquel se trouve la structure au format MED à monter dans le fichier hôte (parent)." \
 "error=retour négatif en cas d'erreur, Zéro sinon." \
 \
 "MEDfileOpenBrief=Ouverture d'un fichier MED." \
@@ -39,5 +41,7 @@
 "MEDfileObjectsMountBrief=Cette routine permet de monter dans le fichier courant un type de données (exemples les maillages, les champs) d'un autre fichier MED." \
 "MEDfileObjectsUnmountDetails=Cette routine permet désactiver un point de montage." \
 "MEDfileObjectsUnmountBrief=Une fois le démontage effectué, les données précédemment montées ne sont plus accessibles." \
+"MEDfileObjectsMountByIdBrief=Cette routine permet le montage d'une collection d'objets de type \a medclass dans le fichier associé à \a fid." \
+"MEDfileObjectsMountByIdDetails=\MEDfileObjectsMountByIdBrief La collection au format MED est encapsulée dans un fichier HDF associé à \a chfid à partir du chemin \a chpath." \
 "MEDmpifileOpenBrief=Texte ..." \
 "MEDmpifileOpenDetails=Texte ..." \

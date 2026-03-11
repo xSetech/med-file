@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de MEDlFichDes.c</title>
+<title>MED fichier:  Fichier source de MEDiterators.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -16,13 +16,13 @@
       <li><a href="modules.html"><span>Guides&nbsp;de&nbsp;référence</span></a></li>
     </ul>
   </div>
-  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_f28a13a54b2ea19aa3beea3b98c6f442.html">2.3.6</a>&nbsp;&raquo&nbsp;<a class="el" href="dir_0ee583a61dcfc27056bc3bd5b0f76fbb.html">ci</a>
+  <div class="navpath"><a class="el" href="dir_6d8408d9855f99d1b33e274ba7d15ec1.html">src</a>
   </div>
 </div>
 <div class="contents">
-<h1>MEDlFichDes.c</h1><a href="a00511.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
+<h1>MEDiterators.c</h1><a href="a00511.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
 <a name="l00002"></a>00002 <span class="comment"> *</span>
-<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
 <a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
 <a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
 <a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
@@ -38,71 +38,144 @@
 <a name="l00016"></a>00016 <span class="comment"> */</span>
 <a name="l00017"></a>00017 
 <a name="l00018"></a>00018 
-<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00321.html">med.h</a>&gt;</span>
-<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00334.html">med_config.h</a>&gt;</span>
-<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00345.html">med_outils.h</a>&gt;</span>
-<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;string.h&gt;</span>
-<a name="l00023"></a>00023 
-<a name="l00024"></a>00024 <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>
-<a name="l00025"></a><a class="code" href="a00511_a9044056f97ddc1ef82028454ab5ee3e3.html#a9044056f97ddc1ef82028454ab5ee3e3">00025</a> <a class="code" href="a00346_a68aadcaf755fa052397dbd01d326fd23.html#a68aadcaf755fa052397dbd01d326fd23">MEDlFichDes</a>(<a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid)
-<a name="l00026"></a>00026 {
-<a name="l00027"></a>00027   <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> attr, root;
-<a name="l00028"></a>00028   <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret=0;
-<a name="l00029"></a>00029   <span class="keywordtype">char</span> des[<a class="code" href="a00320_aecfdcbb63702f8a9b97643d05cc63888.html#aecfdcbb63702f8a9b97643d05cc63888">MED_TAILLE_DESC</a>+1];
-<a name="l00030"></a>00030   <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> longueur=0;
-<a name="l00031"></a>00031   <span class="keywordtype">char</span> nom[<a class="code" href="a00320_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
-<a name="l00032"></a>00032   <span class="keywordtype">char</span> chemin[<a class="code" href="a00344_ae7cf7e9299436565bcc7ebfe4820da01.html#ae7cf7e9299436565bcc7ebfe4820da01">MED_TAILLE_MAA</a>+1];
-<a name="l00033"></a>00033 
-<a name="l00034"></a>00034   <span class="comment">/*</span>
-<a name="l00035"></a>00035 <span class="comment">   * On inhibe le gestionnaire d&apos;erreur HDF</span>
-<a name="l00036"></a>00036 <span class="comment">   */</span>
-<a name="l00037"></a>00037   <a class="code" href="a00338_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();
-<a name="l00038"></a>00038 <span class="keywordflow">if</span> (<a class="code" href="a00342_abd440542a0ffed874ed0d25bfb18f914.html#abd440542a0ffed874ed0d25bfb18f914">MEDcheckVersion</a>(fid) &lt; 0) <span class="keywordflow">return</span> -1;
-<a name="l00039"></a>00039 
-<a name="l00040"></a>00040 
-<a name="l00041"></a>00041   <span class="comment">/*</span>
-<a name="l00042"></a>00042 <span class="comment">   * On ouvre le Data Group racine</span>
-<a name="l00043"></a>00043 <span class="comment">   */</span>
-<a name="l00044"></a>00044   strncpy(chemin,<a class="code" href="a00344_af9de1807c569f067769f17249fc35c8b.html#af9de1807c569f067769f17249fc35c8b">MED_MAA</a>,<a class="code" href="a00344_ae7cf7e9299436565bcc7ebfe4820da01.html#ae7cf7e9299436565bcc7ebfe4820da01">MED_TAILLE_MAA</a>-1);
-<a name="l00045"></a>00045   chemin[<a class="code" href="a00344_ae7cf7e9299436565bcc7ebfe4820da01.html#ae7cf7e9299436565bcc7ebfe4820da01">MED_TAILLE_MAA</a>-1] = <span class="charliteral">&apos;\0&apos;</span>;
-<a name="l00046"></a>00046   <span class="keywordflow">if</span> ((root = <a class="code" href="a00338_a0d7b9bf5192f404a570f775351a8a536.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(fid,chemin)) &lt; 0)
-<a name="l00047"></a>00047     <span class="keywordflow">return</span> -1;
-<a name="l00048"></a>00048 
-<a name="l00049"></a>00049   <span class="comment">/*</span>
-<a name="l00050"></a>00050 <span class="comment">   * On regarde si l&apos;attribut existe</span>
-<a name="l00051"></a>00051 <span class="comment">   * Si non =&gt; erreur</span>
-<a name="l00052"></a>00052 <span class="comment">   * Si oui =&gt; on retourne sa longueur</span>
-<a name="l00053"></a>00053 <span class="comment">   */</span>
-<a name="l00054"></a>00054   strcpy(nom,<a class="code" href="a00344_a0e2aca95cd3c2884b29f806d0ca16e19.html#a0e2aca95cd3c2884b29f806d0ca16e19">MED_NOM_DESCRIPTEUR</a>);
-<a name="l00055"></a>00055  
-<a name="l00056"></a>00056   <span class="keywordflow">if</span> ((attr = <a class="code" href="a00338_a95e5b27e353695aadfefee7d70f160f1.html#a95e5b27e353695aadfefee7d70f160f1">_MEDattrOuvrir</a>(root,nom)) &lt; 0) {
-<a name="l00057"></a>00057     <a class="code" href="a00338_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(root);
-<a name="l00058"></a>00058     longueur=0;
-<a name="l00059"></a>00059     <span class="keywordflow">return</span> 0;
-<a name="l00060"></a>00060   }
-<a name="l00061"></a>00061  
-<a name="l00062"></a>00062   <span class="keywordflow">if</span> ((ret = <a class="code" href="a00338_a1bac2a8f962767687128ad4de7bd1a41.html#a1bac2a8f962767687128ad4de7bd1a41">_MEDattrFermer</a>(attr)) &lt; 0) {
-<a name="l00063"></a>00063     <a class="code" href="a00338_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(root);
-<a name="l00064"></a>00064     <span class="keywordflow">return</span> -1;
-<a name="l00065"></a>00065   }
-<a name="l00066"></a>00066   
-<a name="l00067"></a>00067   <span class="keywordflow">if</span> ((ret = <a class="code" href="a00338_af486580481f12d4792b3872780f5fb99.html#af486580481f12d4792b3872780f5fb99">_MEDattrStringLire</a>(root,nom,<a class="code" href="a00320_aecfdcbb63702f8a9b97643d05cc63888.html#aecfdcbb63702f8a9b97643d05cc63888">MED_TAILLE_DESC</a>,des)) &lt; 0) {
-<a name="l00068"></a>00068     <a class="code" href="a00338_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(root);
-<a name="l00069"></a>00069     <span class="keywordflow">return</span> -1;
-<a name="l00070"></a>00070   }
-<a name="l00071"></a>00071   
-<a name="l00072"></a>00072   longueur = strlen(des);
-<a name="l00073"></a>00073 
-<a name="l00074"></a>00074   <span class="comment">/*</span>
-<a name="l00075"></a>00075 <span class="comment">   * fermetures </span>
-<a name="l00076"></a>00076 <span class="comment">   */</span>
-<a name="l00077"></a>00077   <span class="keywordflow">if</span> ( <a class="code" href="a00338_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(root) &lt; 0)
-<a name="l00078"></a>00078     <span class="keywordflow">return</span> -1;
-<a name="l00079"></a>00079 
-<a name="l00080"></a>00080   <span class="keywordflow">return</span> longueur;
-<a name="l00081"></a>00081 }
+<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00326.html">med.h</a>&gt;</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00339.html">med_config.h</a>&gt;</span>
+<a name="l00021"></a>00021 
+<a name="l00022"></a><a class="code" href="a00326_a06539d1b2cc814b20d8f032fb41487c1.html#a06539d1b2cc814b20d8f032fb41487c1">00022</a> <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470">med_entity_type</a> <a class="code" href="a00511_aa99d379a35977f3f3b043177fc162fd9.html#aa99d379a35977f3f3b043177fc162fd9">MED_GET_ENTITY_TYPE</a>[<a class="code" href="a00326_aa44c5ecb51943c3feac8fbe5ce8b6783.html#aa44c5ecb51943c3feac8fbe5ce8b6783">MED_N_ENTITY_TYPES</a>+2]={
+<a name="l00023"></a>00023   <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a>,
+<a name="l00024"></a>00024   <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,
+<a name="l00025"></a>00025   <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a9168c75d6fb79842aeb30740f5146d25">MED_DESCENDING_FACE</a>,
+<a name="l00026"></a>00026   <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e">MED_DESCENDING_EDGE</a>,
+<a name="l00027"></a>00027   <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>,
+<a name="l00028"></a>00028   <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a809ee1b85589bf7c0cf796b7212abc25">MED_NODE_ELEMENT</a>,
+<a name="l00029"></a>00029   <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470abdd6b14142920f599bbe4e97c4bb921e">MED_STRUCT_ELEMENT</a>,
+<a name="l00030"></a>00030   <a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a21532aedbec80567c572e5105766b5e9">MED_UNDEF_ENTITY_TYPE</a>
+<a name="l00031"></a>00031 };
+<a name="l00032"></a>00032 
+<a name="l00033"></a><a class="code" href="a00326_a314518e02c6635a48c0e09b2b802c027.html#a314518e02c6635a48c0e09b2b802c027">00033</a> <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> <a class="code" href="a00511_ad72c4ec2628b95b86e62e893bdfc4d3a.html#ad72c4ec2628b95b86e62e893bdfc4d3a">MED_GET_ENTITY_TYPENAME</a>[<a class="code" href="a00326_aa44c5ecb51943c3feac8fbe5ce8b6783.html#aa44c5ecb51943c3feac8fbe5ce8b6783">MED_N_ENTITY_TYPES</a>+2]={
+<a name="l00034"></a>00034   <span class="stringliteral">&quot;MED_UNDEF_ENTITY_TYPE&quot;</span>,
+<a name="l00035"></a>00035   <span class="stringliteral">&quot;MED_CELL&quot;</span>,
+<a name="l00036"></a>00036   <span class="stringliteral">&quot;MED_DESCENDING_FACE&quot;</span>,
+<a name="l00037"></a>00037   <span class="stringliteral">&quot;MED_DESCENDING_EDGE&quot;</span>,
+<a name="l00038"></a>00038   <span class="stringliteral">&quot;MED_NODE&quot;</span>,
+<a name="l00039"></a>00039   <span class="stringliteral">&quot;MED_NODE_ELEMENT&quot;</span>,
+<a name="l00040"></a>00040   <span class="stringliteral">&quot;MED_STRUCT_ELEMENT&quot;</span>,
+<a name="l00041"></a>00041   <span class="stringliteral">&quot;MED_UNDEF_ENTITY_TYPE&quot;</span>
+<a name="l00042"></a>00042 };
+<a name="l00043"></a>00043 
+<a name="l00044"></a><a class="code" href="a00326_af92135d6395e7db32dca88ae95dc9b5e.html#af92135d6395e7db32dca88ae95dc9b5e">00044</a> <a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00511_a54c2e34174a890046d0a204fa1a918a8.html#a54c2e34174a890046d0a204fa1a918a8">MED_GET_CELL_GEOMETRY_TYPE</a>[<a class="code" href="a00326_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a>+2]={
+<a name="l00045"></a>00045   <a class="code" href="a00326_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+<a name="l00046"></a>00046   <a class="code" href="a00326_aae1e86a4a1fce025bdadecb5e3e4a705.html#aae1e86a4a1fce025bdadecb5e3e4a705">MED_POINT1</a>,
+<a name="l00047"></a>00047   <a class="code" href="a00326_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,
+<a name="l00048"></a>00048   <a class="code" href="a00326_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,
+<a name="l00049"></a>00049   <a class="code" href="a00326_a16443cb756f57ecfa39bcdd58f0edf54.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a>,
+<a name="l00050"></a>00050   <a class="code" href="a00326_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
+<a name="l00051"></a>00051   <a class="code" href="a00326_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
+<a name="l00052"></a>00052   <a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00053"></a>00053   <a class="code" href="a00326_a17766b9d3ba4c1c46576a97d24e74236.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a>,
+<a name="l00054"></a>00054   <a class="code" href="a00326_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,
+<a name="l00055"></a>00055   <a class="code" href="a00326_affd84bc502815e1d695a5a1254b1017c.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a>,
+<a name="l00056"></a>00056   <a class="code" href="a00326_a8924ab0dac0ab1a0c090e0d7fe842a8f.html#a8924ab0dac0ab1a0c090e0d7fe842a8f">MED_TETRA4</a>,
+<a name="l00057"></a>00057   <a class="code" href="a00326_afce5ab3f1962b80e2f9791b98d82bf9e.html#afce5ab3f1962b80e2f9791b98d82bf9e">MED_PYRA5</a>,
+<a name="l00058"></a>00058   <a class="code" href="a00326_ab7d645843b7016f7f36cb4c5af870683.html#ab7d645843b7016f7f36cb4c5af870683">MED_PENTA6</a>,
+<a name="l00059"></a>00059   <a class="code" href="a00326_ab17f50e219313c79659dabf1fe160dca.html#ab17f50e219313c79659dabf1fe160dca">MED_HEXA8</a>,
+<a name="l00060"></a>00060   <a class="code" href="a00326_a75d946428ccdd04653de5eae5ecdcd9a.html#a75d946428ccdd04653de5eae5ecdcd9a">MED_TETRA10</a>,
+<a name="l00061"></a>00061   <a class="code" href="a00326_a10724d7331cfcd5f4cd066d025ed1469.html#a10724d7331cfcd5f4cd066d025ed1469">MED_OCTA12</a>,
+<a name="l00062"></a>00062   <a class="code" href="a00326_ad210e6eb7da4ae0d169813c2979ed640.html#ad210e6eb7da4ae0d169813c2979ed640">MED_PYRA13</a>,
+<a name="l00063"></a>00063   <a class="code" href="a00326_a775f9f630433766a8ee409075adce171.html#a775f9f630433766a8ee409075adce171">MED_PENTA15</a>,
+<a name="l00064"></a>00064   <a class="code" href="a00326_ace855a144ec03695afcaa291b7fc9c3b.html#ace855a144ec03695afcaa291b7fc9c3b">MED_HEXA20</a>,
+<a name="l00065"></a>00065   <a class="code" href="a00326_aebd94e8163062a93f3d013bfc76eab01.html#aebd94e8163062a93f3d013bfc76eab01">MED_HEXA27</a>,
+<a name="l00066"></a>00066   <a class="code" href="a00326_a85eec62d6ac09df04ee4e0ca89586273.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a>,
+<a name="l00067"></a>00067   <a class="code" href="a00326_a7def769876447072a38f819eb69bcda5.html#a7def769876447072a38f819eb69bcda5">MED_POLYGON2</a>,
+<a name="l00068"></a>00068   <a class="code" href="a00326_ae08587b134662b257542c6b64e6a998a.html#ae08587b134662b257542c6b64e6a998a">MED_POLYHEDRON</a>,
+<a name="l00069"></a>00069   <a class="code" href="a00326_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
+<a name="l00070"></a>00070 };
+<a name="l00071"></a>00071 
+<a name="l00072"></a><a class="code" href="a00326_a591f630692993ddd8c55789fcd1a6c7c.html#a591f630692993ddd8c55789fcd1a6c7c">00072</a> <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> <a class="code" href="a00511_af132d1ce1d5887f7a690eae70010a9e6.html#af132d1ce1d5887f7a690eae70010a9e6">MED_GET_CELL_GEOMETRY_TYPENAME</a>[<a class="code" href="a00326_abd42d91233c317ca8eb9b592e4502053.html#abd42d91233c317ca8eb9b592e4502053">MED_N_CELL_FIXED_GEO</a>+2]={
+<a name="l00073"></a>00073   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
+<a name="l00074"></a>00074   <span class="stringliteral">&quot;MED_POINT1&quot;</span>,
+<a name="l00075"></a>00075   <span class="stringliteral">&quot;MED_SEG2&quot;</span>,
+<a name="l00076"></a>00076   <span class="stringliteral">&quot;MED_SEG3&quot;</span>,
+<a name="l00077"></a>00077   <span class="stringliteral">&quot;MED_SEG4&quot;</span>,
+<a name="l00078"></a>00078   <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,
+<a name="l00079"></a>00079   <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,
+<a name="l00080"></a>00080   <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,
+<a name="l00081"></a>00081   <span class="stringliteral">&quot;MED_TRIA7&quot;</span>,
+<a name="l00082"></a>00082   <span class="stringliteral">&quot;MED_QUAD8&quot;</span>,
+<a name="l00083"></a>00083   <span class="stringliteral">&quot;MED_QUAD9&quot;</span>,
+<a name="l00084"></a>00084   <span class="stringliteral">&quot;MED_TETRA4&quot;</span>,
+<a name="l00085"></a>00085   <span class="stringliteral">&quot;MED_PYRA5&quot;</span>,
+<a name="l00086"></a>00086   <span class="stringliteral">&quot;MED_PENTA6&quot;</span>,
+<a name="l00087"></a>00087   <span class="stringliteral">&quot;MED_HEXA8&quot;</span>,
+<a name="l00088"></a>00088   <span class="stringliteral">&quot;MED_TETRA10&quot;</span>,
+<a name="l00089"></a>00089   <span class="stringliteral">&quot;MED_OCTA12&quot;</span>,
+<a name="l00090"></a>00090   <span class="stringliteral">&quot;MED_PYRA13&quot;</span>,
+<a name="l00091"></a>00091   <span class="stringliteral">&quot;MED_PENTA15&quot;</span>,
+<a name="l00092"></a>00092   <span class="stringliteral">&quot;MED_HEXA20&quot;</span>,
+<a name="l00093"></a>00093   <span class="stringliteral">&quot;MED_HEXA27&quot;</span>,
+<a name="l00094"></a>00094   <span class="stringliteral">&quot;MED_POLYGON&quot;</span>,
+<a name="l00095"></a>00095   <span class="stringliteral">&quot;MED_POLYGON2&quot;</span>,
+<a name="l00096"></a>00096   <span class="stringliteral">&quot;MED_POLYHEDRON&quot;</span>,
+<a name="l00097"></a>00097   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>
+<a name="l00098"></a>00098 };
+<a name="l00099"></a>00099 
+<a name="l00100"></a>00100 
+<a name="l00101"></a><a class="code" href="a00326_aaf3a552072c639e155996d21bf415126.html#aaf3a552072c639e155996d21bf415126">00101</a> <a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00511_afd26706c57b29262890b417e48a360e6.html#afd26706c57b29262890b417e48a360e6">MED_GET_FACE_GEOMETRY_TYPE</a>[<a class="code" href="a00326_ab0fae842b07280cb7fb20f10a68076ee.html#ab0fae842b07280cb7fb20f10a68076ee">MED_N_FACE_FIXED_GEO</a>+2]={
+<a name="l00102"></a>00102   <a class="code" href="a00326_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+<a name="l00103"></a>00103   <a class="code" href="a00326_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,
+<a name="l00104"></a>00104   <a class="code" href="a00326_a24ea9c52f5bde41d9a072925249ec06c.html#a24ea9c52f5bde41d9a072925249ec06c">MED_QUAD4</a>,
+<a name="l00105"></a>00105   <a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00106"></a>00106   <a class="code" href="a00326_a17766b9d3ba4c1c46576a97d24e74236.html#a17766b9d3ba4c1c46576a97d24e74236">MED_TRIA7</a>,
+<a name="l00107"></a>00107   <a class="code" href="a00326_ac44f7967364889697b30b672df222578.html#ac44f7967364889697b30b672df222578">MED_QUAD8</a>,
+<a name="l00108"></a>00108   <a class="code" href="a00326_affd84bc502815e1d695a5a1254b1017c.html#affd84bc502815e1d695a5a1254b1017c">MED_QUAD9</a>,
+<a name="l00109"></a>00109   <a class="code" href="a00326_a85eec62d6ac09df04ee4e0ca89586273.html#a85eec62d6ac09df04ee4e0ca89586273">MED_POLYGON</a>,
+<a name="l00110"></a>00110   <a class="code" href="a00326_a7def769876447072a38f819eb69bcda5.html#a7def769876447072a38f819eb69bcda5">MED_POLYGON2</a>,
+<a name="l00111"></a>00111   <a class="code" href="a00326_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
+<a name="l00112"></a>00112 };
+<a name="l00113"></a>00113 
+<a name="l00114"></a><a class="code" href="a00326_a66a53d3f1ae917a1a361f801e2d07eaf.html#a66a53d3f1ae917a1a361f801e2d07eaf">00114</a> <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> <a class="code" href="a00511_ab2c7c692304448d9b705889ade145e56.html#ab2c7c692304448d9b705889ade145e56">MED_GET_FACE_GEOMETRY_TYPENAME</a>[<a class="code" href="a00326_ab0fae842b07280cb7fb20f10a68076ee.html#ab0fae842b07280cb7fb20f10a68076ee">MED_N_FACE_FIXED_GEO</a>+2]={
+<a name="l00115"></a>00115   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
+<a name="l00116"></a>00116   <span class="stringliteral">&quot;MED_TRIA3&quot;</span>,
+<a name="l00117"></a>00117   <span class="stringliteral">&quot;MED_QUAD4&quot;</span>,
+<a name="l00118"></a>00118   <span class="stringliteral">&quot;MED_TRIA6&quot;</span>,
+<a name="l00119"></a>00119   <span class="stringliteral">&quot;MED_TRIA7&quot;</span>,
+<a name="l00120"></a>00120   <span class="stringliteral">&quot;MED_QUAD8&quot;</span>,
+<a name="l00121"></a>00121   <span class="stringliteral">&quot;MED_QUAD9&quot;</span>,
+<a name="l00122"></a>00122   <span class="stringliteral">&quot;MED_POLYGON&quot;</span>,
+<a name="l00123"></a>00123   <span class="stringliteral">&quot;MED_POLYGON2&quot;</span>,
+<a name="l00124"></a>00124   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>
+<a name="l00125"></a>00125 };
+<a name="l00126"></a>00126 
+<a name="l00127"></a><a class="code" href="a00326_a2b2782d4469a9641f02bdca45571f1ea.html#a2b2782d4469a9641f02bdca45571f1ea">00127</a> <a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00511_a824a6a6383128fcc9df409d0d12cfef0.html#a824a6a6383128fcc9df409d0d12cfef0">MED_GET_EDGE_GEOMETRY_TYPE</a>[<a class="code" href="a00326_abc947dde9b1b8982162dde8888a79ab4.html#abc947dde9b1b8982162dde8888a79ab4">MED_N_EDGE_FIXED_GEO</a>+2]={
+<a name="l00128"></a>00128   <a class="code" href="a00326_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+<a name="l00129"></a>00129   <a class="code" href="a00326_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,
+<a name="l00130"></a>00130   <a class="code" href="a00326_abcdb0eb0e7fc585c10f8986c105135fb.html#abcdb0eb0e7fc585c10f8986c105135fb">MED_SEG3</a>,
+<a name="l00131"></a>00131   <a class="code" href="a00326_a16443cb756f57ecfa39bcdd58f0edf54.html#a16443cb756f57ecfa39bcdd58f0edf54">MED_SEG4</a>,
+<a name="l00132"></a>00132   <a class="code" href="a00326_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>
+<a name="l00133"></a>00133 };
+<a name="l00134"></a>00134 
+<a name="l00135"></a><a class="code" href="a00326_aebd9a413b36aacbe312b95620d3f06a6.html#aebd9a413b36aacbe312b95620d3f06a6">00135</a> <span class="keyword">const</span> <span class="keywordtype">char</span> * <a class="code" href="a00511_ac7b61e15c064e78b7cec77aeabd7532e.html#ac7b61e15c064e78b7cec77aeabd7532e">MED_GET_EDGE_GEOMETRY_TYPENAME</a>[<a class="code" href="a00326_abc947dde9b1b8982162dde8888a79ab4.html#abc947dde9b1b8982162dde8888a79ab4">MED_N_EDGE_FIXED_GEO</a>+2]={
+<a name="l00136"></a>00136   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
+<a name="l00137"></a>00137   <span class="stringliteral">&quot;MED_SEG2&quot;</span>,
+<a name="l00138"></a>00138   <span class="stringliteral">&quot;MED_SEG3&quot;</span>,
+<a name="l00139"></a>00139   <span class="stringliteral">&quot;MED_SEG4&quot;</span>,
+<a name="l00140"></a>00140   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>
+<a name="l00141"></a>00141 };
+<a name="l00142"></a>00142 
+<a name="l00143"></a><a class="code" href="a00326_aab0b87500b4062f4997df68440b43e0a.html#aab0b87500b4062f4997df68440b43e0a">00143</a> <a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> <a class="code" href="a00511_a9afaa32b2a595015d236efffd6a6b8f1.html#a9afaa32b2a595015d236efffd6a6b8f1">MED_GET_NODE_GEOMETRY_TYPE</a>[<a class="code" href="a00326_a94482e307ec77322dcfd9bde0e8f705f.html#a94482e307ec77322dcfd9bde0e8f705f">MED_N_NODE_FIXED_GEO</a>+2]={
+<a name="l00144"></a>00144   <a class="code" href="a00326_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+<a name="l00145"></a>00145   <a class="code" href="a00326_a865361460bec98f2ec3f5bb3237b9264.html#a865361460bec98f2ec3f5bb3237b9264">MED_NO_GEOTYPE</a>,
+<a name="l00146"></a>00146   MED_NO_GEOTYPE
+<a name="l00147"></a>00147 };
+<a name="l00148"></a>00148 
+<a name="l00149"></a><a class="code" href="a00326_a732aed79051c2fe12e7ef57fd3dc46cf.html#a732aed79051c2fe12e7ef57fd3dc46cf">00149</a> <span class="keyword">const</span> <span class="keywordtype">char</span> * <a class="code" href="a00511_a80fceccb749c149ed5226f53596182e2.html#a80fceccb749c149ed5226f53596182e2">MED_GET_NODE_GEOMETRY_TYPENAME</a>[<a class="code" href="a00326_a94482e307ec77322dcfd9bde0e8f705f.html#a94482e307ec77322dcfd9bde0e8f705f">MED_N_NODE_FIXED_GEO</a>+2]={
+<a name="l00150"></a>00150   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
+<a name="l00151"></a>00151   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>,
+<a name="l00152"></a>00152   <span class="stringliteral">&quot;MED_NO_GEOTYPE&quot;</span>
+<a name="l00153"></a>00153 };
+<a name="l00154"></a>00154 
 </pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:34 2012 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:32 2013 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

@@ -77,6 +77,7 @@
 \example usecases/c/UsesCase_MEDfield_6.c
 \example usecases/c/UsesCase_MEDmesh_9.c
 \example usecases/c/UsesCase_MEDinterp_2.c
+\example usecases/c/UsesCase_MEDfield_15b.c
 \example usecases/c/UsesCase_MEDmesh_12.c
 \example usecases/c/UsesCase_MEDfield_14.c
 \example usecases/c/UsesCase_MEDstructElement_1.c
@@ -104,8 +105,11 @@
 \example usecases/c/UsesCase_MEDfield_3.c
 \example usecases/f/UsesCase_MEDmesh_10.f
 \example usecases/f/UsesCase_MEDfield_4.f
+\example usecases/f/UsesCase_MEDmesh_6.f
 \example usecases/f/UsesCase_MEDmesh_1.f
+\example usecases/f/UsesCase_MEDmesh_13.f
 \example usecases/f/UsesCase_MEDmesh_4.f
+\example usecases/f/UsesCase_MEDmesh_9.f
 \example usecases/f/UsesCase_MEDfield_1.f
 \example c/test11.c
 \example c/test2.c

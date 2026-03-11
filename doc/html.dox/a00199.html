@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: f/2.3.1/test10.f</title>
+<title>MED fichier: f/2.3.2/test10.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,9 +18,9 @@
   </div>
 </div>
 <div class="contents">
-<h1>f/2.3.1/test10.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
+<h1>f/2.3.2/test10.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
 <a name="l00002"></a>00002 <span class="comment">C*</span>
-<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
 <a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
 <a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
 <a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
@@ -41,7 +41,7 @@
 <a name="l00021"></a>00021 <span class="comment">C * - Description : ecriture de champs de resultats MED </span>
 <a name="l00022"></a>00022 <span class="comment">C *</span>
 <a name="l00023"></a>00023 <span class="comment">C ******************************************************************************</span>
-<a name="l00024"></a>00024         <span class="keyword">program</span> <a class="code" href="a00748_ac13effbe09771570de9a29b0bff34387.html#ac13effbe09771570de9a29b0bff34387">test10</a>
+<a name="l00024"></a>00024         <span class="keyword">program</span> <a class="code" href="a00769_ac13effbe09771570de9a29b0bff34387.html#ac13effbe09771570de9a29b0bff34387">test10</a>
 <a name="l00025"></a>00025 <span class="comment">C     </span>
 <a name="l00026"></a>00026         <span class="keyword">implicit none</span>
 <a name="l00027"></a>00027         include <span class="stringliteral">&apos;med.hf&apos;</span>
@@ -84,8 +84,8 @@
 <a name="l00064"></a>00064         <span class="keywordtype">character*32</span> nomprofil1
 <a name="l00065"></a>00065         <span class="keywordtype">integer</span>      profil1(2) , profil2(3)
 <a name="l00066"></a>00066 
-<a name="l00067"></a>00067         parameter (<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a> = <a class="code" href="a00320_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>)
-<a name="l00068"></a>00068         parameter (<a class="code" href="a00750_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a> = <a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a08ab0ed3632a34f0bc42548cd5133f0b">MED_COMPACT</a> )
+<a name="l00067"></a>00067         parameter (<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a> = <a class="code" href="a00325_a0ac861d71fe5e0be056a86f9212f1c6a.html#a0ac861d71fe5e0be056a86f9212f1c6aa9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>)
+<a name="l00068"></a>00068         parameter (<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a> = <a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a08ab0ed3632a34f0bc42548cd5133f0b">MED_COMPACT</a> )
 <a name="l00069"></a>00069         parameter ( a=0.446948490915965D0, b=0.091576213509771D0    )
 <a name="l00070"></a>00070         parameter ( p1=0.11169079483905D0, p2=0.0549758718227661D0  )
 <a name="l00071"></a>00071 <span class="comment">C       MAILLAGES</span>
@@ -173,52 +173,52 @@
 <a name="l00153"></a>00153         wg1_2(3) =  2.0D0/3 
 <a name="l00154"></a>00154                    
 <a name="l00155"></a>00155 <span class="comment">C     ** ouverture du fichier                            **</span>
-<a name="l00156"></a>00156         call <a class="code" href="a00272_a52258574889f45fa4f8ddafa9f1a4889.html#a52258574889f45fa4f8ddafa9f1a4889">efouvr</a>(fid,<span class="stringliteral">&apos;test10.med&apos;</span>,<a class="code" href="a00320_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a76ce30d5569e6fffd12ce5cae0d7f9c0">MED_LECTURE_ECRITURE</a>, ret)
+<a name="l00156"></a>00156         call <a class="code" href="a00276_a52258574889f45fa4f8ddafa9f1a4889.html#a52258574889f45fa4f8ddafa9f1a4889">efouvr</a>(fid,<span class="stringliteral">&apos;test10.med&apos;</span>,<a class="code" href="a00325_a6412dbfba9619f1b121a97a4ccfaff00.html#a6412dbfba9619f1b121a97a4ccfaff00a76ce30d5569e6fffd12ce5cae0d7f9c0">MED_LECTURE_ECRITURE</a>, ret)
 <a name="l00157"></a>00157         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00158"></a>00158            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;ouverture du fichier  : &apos;</span>,<span class="stringliteral">&apos;test10.med&apos;</span>
-<a name="l00159"></a>00159            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00159"></a>00159            call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
 <a name="l00160"></a>00160         <span class="keyword">endif</span>
 <a name="l00161"></a>00161         
 <a name="l00162"></a>00162 <span class="comment">C     ** creation du maillage maa1 de dimension 3         **</span>
-<a name="l00163"></a>00163         call <a class="code" href="a00293_a0ee2994bb76e8658c28bcc56149a75f4.html#a0ee2994bb76e8658c28bcc56149a75f4">efmaac</a>(fid,maa1,3,<a class="code" href="a00320_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aab7d4f368e2ca5acd022e6e16fefafcb7">MED_NON_STRUCTURE</a>,
+<a name="l00163"></a>00163         call <a class="code" href="a00298_a0ee2994bb76e8658c28bcc56149a75f4.html#a0ee2994bb76e8658c28bcc56149a75f4">efmaac</a>(fid,maa1,3,<a class="code" href="a00325_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aab7d4f368e2ca5acd022e6e16fefafcb7">MED_NON_STRUCTURE</a>,
 <a name="l00164"></a>00164      1                 <span class="stringliteral">&quot;Maillage vide&quot;</span>,ret)
 <a name="l00165"></a>00165         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00166"></a>00166            print *,<span class="stringliteral">&apos;Erreur à la création du maillage : &apos;</span>, maa1
-<a name="l00167"></a>00167            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00167"></a>00167            call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
 <a name="l00168"></a>00168         <span class="keyword">endif</span>
 <a name="l00169"></a>00169              
 <a name="l00170"></a>00170 <span class="comment">C     ** creation du maillage maa3 de dimension 3         **</span>
-<a name="l00171"></a>00171         call <a class="code" href="a00293_a0ee2994bb76e8658c28bcc56149a75f4.html#a0ee2994bb76e8658c28bcc56149a75f4">efmaac</a>(fid,maa3,3,<a class="code" href="a00320_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aab7d4f368e2ca5acd022e6e16fefafcb7">MED_NON_STRUCTURE</a>,
+<a name="l00171"></a>00171         call <a class="code" href="a00298_a0ee2994bb76e8658c28bcc56149a75f4.html#a0ee2994bb76e8658c28bcc56149a75f4">efmaac</a>(fid,maa3,3,<a class="code" href="a00325_a921e2f33296e6bef48bbce3be3ae005a.html#a921e2f33296e6bef48bbce3be3ae005aab7d4f368e2ca5acd022e6e16fefafcb7">MED_NON_STRUCTURE</a>,
 <a name="l00172"></a>00172      1                 <span class="stringliteral">&quot;Maillage vide&quot;</span>,ret)
 <a name="l00173"></a>00173         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00174"></a>00174            print *,<span class="stringliteral">&apos;Erreur à la création du maillage : &apos;</span>, maa3
-<a name="l00175"></a>00175            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00175"></a>00175            call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
 <a name="l00176"></a>00176         <span class="keyword">endif</span>
 <a name="l00177"></a>00177              
 <a name="l00178"></a>00178 
 <a name="l00179"></a>00179 <span class="comment">C     ** creation du champ réel n°1                        **</span>
-<a name="l00180"></a>00180         call <a class="code" href="a00736_a34ff0c1e1dd902feb6c9941ce8673d49.html#a34ff0c1e1dd902feb6c9941ce8673d49">efchac</a>(fid,nomcha1,<a class="code" href="a00320_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>,comp1,unit1,ncomp1,ret)
+<a name="l00180"></a>00180         call <a class="code" href="a00757_a34ff0c1e1dd902feb6c9941ce8673d49.html#a34ff0c1e1dd902feb6c9941ce8673d49">efchac</a>(fid,nomcha1,<a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27ad44e111629f7a5811626b87c8b42b3ea">MED_FLOAT64</a>,comp1,unit1,ncomp1,ret)
 <a name="l00181"></a>00181         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00182"></a>00182            print *,<span class="stringliteral">&apos;Erreur à la création du champ : &apos;</span>, nomcha1
 <a name="l00183"></a>00183            ret = -1
 <a name="l00184"></a>00184         <span class="keyword">endif</span>
 <a name="l00185"></a>00185              
 <a name="l00186"></a>00186 <span class="comment">C     ** creation du champ entier n°2                      **</span>
-<a name="l00187"></a>00187         call <a class="code" href="a00736_a34ff0c1e1dd902feb6c9941ce8673d49.html#a34ff0c1e1dd902feb6c9941ce8673d49">efchac</a>(fid,nomcha2,<a class="code" href="a00320_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27a85e4da6c28118e5123533970f8dae48d">MED_INT32</a>,comp2,unit2,ncomp2,ret)
+<a name="l00187"></a>00187         call <a class="code" href="a00757_a34ff0c1e1dd902feb6c9941ce8673d49.html#a34ff0c1e1dd902feb6c9941ce8673d49">efchac</a>(fid,nomcha2,<a class="code" href="a00325_a7d730da9417184bffcdccc90a1749e27.html#a7d730da9417184bffcdccc90a1749e27a85e4da6c28118e5123533970f8dae48d">MED_INT32</a>,comp2,unit2,ncomp2,ret)
 <a name="l00188"></a>00188         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00189"></a>00189            print *,<span class="stringliteral">&apos;Erreur à la création du champ : &apos;</span>, nomcha2
 <a name="l00190"></a>00190            ret = -1
 <a name="l00191"></a>00191         <span class="keyword">endif</span>
 <a name="l00192"></a>00192  
 <a name="l00193"></a>00193 <span class="comment">C     ** creation du lien au fichier distant contenant maa2 **</span>
-<a name="l00194"></a>00194         call <a class="code" href="a00736_ad6b6aaf4603cac91d4a564f992afeaa9.html#ad6b6aaf4603cac91d4a564f992afeaa9">efliee</a>(fid,lien_maa2,maa2,ret)
+<a name="l00194"></a>00194         call <a class="code" href="a00757_ad6b6aaf4603cac91d4a564f992afeaa9.html#ad6b6aaf4603cac91d4a564f992afeaa9">efliee</a>(fid,lien_maa2,maa2,ret)
 <a name="l00195"></a>00195         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00196"></a>00196            print *,<span class="stringliteral">&apos;Erreur à la création du lien : &apos;</span>, lien_maa2
 <a name="l00197"></a>00197            ret = -1
 <a name="l00198"></a>00198         <span class="keyword">endif</span>
 <a name="l00199"></a>00199  
 <a name="l00200"></a>00200 <span class="comment">C     ** creation de la localisation des points de Gauss modèle n°1 **</span>
-<a name="l00201"></a>00201         call <a class="code" href="a00278_a047b2a6642cf87090fceae4e22f410e1.html#a047b2a6642cf87090fceae4e22f410e1">efgaue</a>(fid, <a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>, refcoo1, <a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,
+<a name="l00201"></a>00201         call <a class="code" href="a00282_a047b2a6642cf87090fceae4e22f410e1.html#a047b2a6642cf87090fceae4e22f410e1">efgaue</a>(fid, <a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>, refcoo1, <a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,
 <a name="l00202"></a>00202      1               ngauss1_1, gscoo1_1, wg1_1, gauss1_1, ret)
 <a name="l00203"></a>00203         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00204"></a>00204            print *,<span class="stringliteral">&apos;Erreur à la création du modèle n°1 : &apos;</span>, gauss1_1
@@ -226,7 +226,7 @@
 <a name="l00206"></a>00206         <span class="keyword">endif</span>
 <a name="l00207"></a>00207 
 <a name="l00208"></a>00208 <span class="comment">C     ** creation de la localisation des points de Gauss modèle n°2 **</span>
-<a name="l00209"></a>00209         call <a class="code" href="a00278_a047b2a6642cf87090fceae4e22f410e1.html#a047b2a6642cf87090fceae4e22f410e1">efgaue</a>(fid, <a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>, refcoo1, <a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,
+<a name="l00209"></a>00209         call <a class="code" href="a00282_a047b2a6642cf87090fceae4e22f410e1.html#a047b2a6642cf87090fceae4e22f410e1">efgaue</a>(fid, <a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>, refcoo1, <a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,
 <a name="l00210"></a>00210      1               ngauss1_2, gscoo1_2, wg1_2, gauss1_2, ret)
 <a name="l00211"></a>00211         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00212"></a>00212            print *,<span class="stringliteral">&apos;Erreur à la création du modèle n°2 : &apos;</span>, gauss1_2
@@ -238,10 +238,10 @@
 <a name="l00218"></a>00218 <span class="comment">C     ** - enregistre uniquement la composante n°2 de valr1_1</span>
 <a name="l00219"></a>00219 <span class="comment">C     ** - pas de pas de temps, ni de numero d&apos;ordre</span>
 <a name="l00220"></a>00220         dt = 0.0D0
-<a name="l00221"></a>00221         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_1,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_1,
-<a name="l00222"></a>00222      1               gauss1_1,2,<a class="code" href="a00320_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
-<a name="l00223"></a>00223      2               <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
-<a name="l00224"></a>00224      3               <a class="code" href="a00320_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,dtunit1,dt,<a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
+<a name="l00221"></a>00221         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_1,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_1,
+<a name="l00222"></a>00222      1               gauss1_1,2,<a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
+<a name="l00223"></a>00223      2               <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00224"></a>00224      3               <a class="code" href="a00325_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,dtunit1,dt,<a class="code" href="a00325_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
 <a name="l00225"></a>00225         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00226"></a>00226            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha1,<span class="stringliteral">&apos;et.1&apos;</span>
 <a name="l00227"></a>00227            ret = -1
@@ -250,10 +250,10 @@
 <a name="l00230"></a>00230 <span class="comment">C     ** Nouvelle Ecriture du champ reel en mode remplacement</span>
 <a name="l00231"></a>00231 <span class="comment">C     ** - complete le champ precedent en enregistrant les composantes 1</span>
 <a name="l00232"></a>00232 <span class="comment">C     ** - pas de pas de temps, ni de numero d&apos;ordre </span>
-<a name="l00233"></a>00233         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_1,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_1,
-<a name="l00234"></a>00234      1               gauss1_1,1,<a class="code" href="a00320_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
-<a name="l00235"></a>00235      2               <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
-<a name="l00236"></a>00236      3               <a class="code" href="a00320_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,dtunit1,dt,<a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
+<a name="l00233"></a>00233         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_1,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_1,
+<a name="l00234"></a>00234      1               gauss1_1,1,<a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
+<a name="l00235"></a>00235      2               <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00236"></a>00236      3               <a class="code" href="a00325_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,dtunit1,dt,<a class="code" href="a00325_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
 <a name="l00237"></a>00237         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00238"></a>00238            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha1,<span class="stringliteral">&apos;et.2&apos;</span>
 <a name="l00239"></a>00239            ret = -1
@@ -265,10 +265,10 @@
 <a name="l00245"></a>00245 <span class="comment">C     ** - Pas de numero d&apos;ordre</span>
 <a name="l00246"></a>00246 <span class="comment">C     ** - maa2 est distant</span>
 <a name="l00247"></a>00247         dt = 5.5D0
-<a name="l00248"></a>00248         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa2,nomcha1,valr1_2,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_2,
-<a name="l00249"></a>00249      1               gauss1_2,1,<a class="code" href="a00320_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
-<a name="l00250"></a>00250      2               <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
-<a name="l00251"></a>00251      3               1,<span class="stringliteral">&quot;ms&quot;</span>,dt,<a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
+<a name="l00248"></a>00248         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa2,nomcha1,valr1_2,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_2,
+<a name="l00249"></a>00249      1               gauss1_2,1,<a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
+<a name="l00250"></a>00250      2               <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00251"></a>00251      3               1,<span class="stringliteral">&quot;ms&quot;</span>,dt,<a class="code" href="a00325_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
 <a name="l00252"></a>00252         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00253"></a>00253            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha1,<span class="stringliteral">&apos;et.3&apos;</span>
 <a name="l00254"></a>00254            ret = -1
@@ -280,10 +280,10 @@
 <a name="l00260"></a>00260 <span class="comment">C     ** - Pas de numero d&apos;ordre</span>
 <a name="l00261"></a>00261 <span class="comment">C     ** - maa1 est local</span>
 <a name="l00262"></a>00262         dt = 5.5D0
-<a name="l00263"></a>00263         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_1,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_1,
-<a name="l00264"></a>00264      1               gauss1_1,2,<a class="code" href="a00320_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
-<a name="l00265"></a>00265      2               <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
-<a name="l00266"></a>00266      3               1,<span class="stringliteral">&quot;ms&quot;</span>,dt,<a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
+<a name="l00263"></a>00263         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_1,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_1,
+<a name="l00264"></a>00264      1               gauss1_1,2,<a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
+<a name="l00265"></a>00265      2               <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00266"></a>00266      3               1,<span class="stringliteral">&quot;ms&quot;</span>,dt,<a class="code" href="a00325_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
 <a name="l00267"></a>00267         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00268"></a>00268            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha1,<span class="stringliteral">&apos;et.4&apos;</span>
 <a name="l00269"></a>00269            ret = -1
@@ -296,9 +296,9 @@
 <a name="l00276"></a>00276 <span class="comment">C     ** - Numero d&apos;ordre egal a 2</span>
 <a name="l00277"></a>00277 <span class="comment">C     ** - maa3 est local</span>
 <a name="l00278"></a>00278         dt = 5.5D0
-<a name="l00279"></a>00279         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa3,nomcha1,valr1_2,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_2,
-<a name="l00280"></a>00280      1               gauss1_2,1,<a class="code" href="a00320_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
-<a name="l00281"></a>00281      2               <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00279"></a>00279         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa3,nomcha1,valr1_2,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_2,
+<a name="l00280"></a>00280      1               gauss1_2,1,<a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,
+<a name="l00281"></a>00281      2               <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
 <a name="l00282"></a>00282      3               1,<span class="stringliteral">&quot;ms&quot;</span>,dt,2,ret)
 <a name="l00283"></a>00283         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00284"></a>00284            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha1,<span class="stringliteral">&apos;et.5&apos;</span>
@@ -307,7 +307,7 @@
 <a name="l00287"></a>00287     
 <a name="l00288"></a>00288 <span class="comment">C     ** Creation de profil</span>
 <a name="l00289"></a>00289 <span class="comment">C     ** - qui selectionne uniquement le 2e element du tableau valr1</span>
-<a name="l00290"></a>00290         call <a class="code" href="a00734_a55486d3499f60799417f5570eeba1567.html#a55486d3499f60799417f5570eeba1567">efpfle</a>(fid,profil1,1,nomprofil1,ret)
+<a name="l00290"></a>00290         call <a class="code" href="a00755_a55486d3499f60799417f5570eeba1567.html#a55486d3499f60799417f5570eeba1567">efpfle</a>(fid,profil1,1,nomprofil1,ret)
 <a name="l00291"></a>00291         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00292"></a>00292            print *,<span class="stringliteral">&apos;Erreur à la création du profil : &apos;</span>, nomprofil1
 <a name="l00293"></a>00293            ret = -1
@@ -320,9 +320,9 @@
 <a name="l00300"></a>00300 <span class="comment">C     ** - Pas de temps = 5.6</span>
 <a name="l00301"></a>00301 <span class="comment">C     ** - Numero d&apos;ordre = 2 </span>
 <a name="l00302"></a>00302         dt = 5.6D0
-<a name="l00303"></a>00303         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_3p,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_3,
-<a name="l00304"></a>00304      1               <a class="code" href="a00320_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,<a class="code" href="a00320_a35be9cde013c9b7c347dfd0e821a1bcb.html#a35be9cde013c9b7c347dfd0e821a1bcb">MED_ALL</a>,nomprofil1,<a class="code" href="a00750_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,
-<a name="l00305"></a>00305      2               <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00303"></a>00303         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_3p,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_3,
+<a name="l00304"></a>00304      1               <a class="code" href="a00325_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,<a class="code" href="a00325_a35be9cde013c9b7c347dfd0e821a1bcb.html#a35be9cde013c9b7c347dfd0e821a1bcb">MED_ALL</a>,nomprofil1,<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,
+<a name="l00305"></a>00305      2               <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
 <a name="l00306"></a>00306      3               2,<span class="stringliteral">&quot;ms&quot;</span>,dt,2,ret)
 <a name="l00307"></a>00307         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00308"></a>00308            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha1,<span class="stringliteral">&apos;et.6&apos;</span>
@@ -335,9 +335,9 @@
 <a name="l00315"></a>00315 <span class="comment">C     ** - Pas de temps = 5.6</span>
 <a name="l00316"></a>00316 <span class="comment">C     ** - Numero d&apos;ordre = 2 </span>
 <a name="l00317"></a>00317         dt = 5.6D0
-<a name="l00318"></a>00318         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa2,nomcha1,valr1_2p,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_2,
-<a name="l00319"></a>00319      1               gauss1_2,<a class="code" href="a00320_a35be9cde013c9b7c347dfd0e821a1bcb.html#a35be9cde013c9b7c347dfd0e821a1bcb">MED_ALL</a>,nomprofil1,<a class="code" href="a00750_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,
-<a name="l00320"></a>00320      2               <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00318"></a>00318         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa2,nomcha1,valr1_2p,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_2,
+<a name="l00319"></a>00319      1               gauss1_2,<a class="code" href="a00325_a35be9cde013c9b7c347dfd0e821a1bcb.html#a35be9cde013c9b7c347dfd0e821a1bcb">MED_ALL</a>,nomprofil1,<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,
+<a name="l00320"></a>00320      2               <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
 <a name="l00321"></a>00321      3               2,<span class="stringliteral">&quot;ms&quot;</span>,dt,2,ret)
 <a name="l00322"></a>00322         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00323"></a>00323            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha1,<span class="stringliteral">&apos;et.7&apos;</span>
@@ -351,9 +351,9 @@
 <a name="l00331"></a>00331 <span class="comment">C     ** - Pas de temps = 5.7</span>
 <a name="l00332"></a>00332 <span class="comment">C     ** - Numero d&apos;ordre = 2 </span>
 <a name="l00333"></a>00333         dt = 5.7D0
-<a name="l00334"></a>00334         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_3p,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_3,
-<a name="l00335"></a>00335      1               <a class="code" href="a00320_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,2,nomprofil1,<a class="code" href="a00750_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,
-<a name="l00336"></a>00336      2               <a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
+<a name="l00334"></a>00334         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha1,valr1_3p,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval1_3,
+<a name="l00335"></a>00335      1               <a class="code" href="a00325_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,2,nomprofil1,<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,
+<a name="l00336"></a>00336      2               <a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,<a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,
 <a name="l00337"></a>00337      3               3,<span class="stringliteral">&quot;ms&quot;</span>,dt,2,ret)
 <a name="l00338"></a>00338         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00339"></a>00339            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha1,<span class="stringliteral">&apos;et.8&apos;</span>
@@ -365,9 +365,9 @@
 <a name="l00345"></a>00345 <span class="comment">C     ** - 1ere composante des éléments de valr2</span>
 <a name="l00346"></a>00346 <span class="comment">C     ** - pas de pas de temps, ni de numero d&apos;ordre</span>
 <a name="l00347"></a>00347         dt = 0.0D0
-<a name="l00348"></a>00348         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha2,valr2,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval2,
-<a name="l00349"></a>00349      1     <a class="code" href="a00320_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,1,<a class="code" href="a00320_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,<a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08ace31cb42b6f0ecacdafc847f04f89cce">MED_ARETE</a>,
-<a name="l00350"></a>00350      1               <a class="code" href="a00321_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,<a class="code" href="a00320_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,nounit,dt,<a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
+<a name="l00348"></a>00348         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha2,valr2,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval2,
+<a name="l00349"></a>00349      1     <a class="code" href="a00325_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,1,<a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,<a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08ace31cb42b6f0ecacdafc847f04f89cce">MED_ARETE</a>,
+<a name="l00350"></a>00350      1               <a class="code" href="a00326_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,<a class="code" href="a00325_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,nounit,dt,<a class="code" href="a00325_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
 <a name="l00351"></a>00351         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00352"></a>00352            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha2,<span class="stringliteral">&apos;et.1&apos;</span>
 <a name="l00353"></a>00353            ret = -1
@@ -378,9 +378,9 @@
 <a name="l00358"></a>00358 <span class="comment">C     ** - pas de pas de temps, ni de numero d&apos;ordre</span>
 <a name="l00359"></a>00359 <span class="comment">C     ** - pour des raisons de complétude des tests on change </span>
 <a name="l00360"></a>00360 <span class="comment">C     **   le type d&apos;élément (aucun sens phys.))</span>
-<a name="l00361"></a>00361         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha2,valr2,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval2,
-<a name="l00362"></a>00362      1     <a class="code" href="a00320_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,2,<a class="code" href="a00320_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,<a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a>,
-<a name="l00363"></a>00363      1               0,<a class="code" href="a00320_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,nounit,dt,<a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
+<a name="l00361"></a>00361         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha2,valr2,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval2,
+<a name="l00362"></a>00362      1     <a class="code" href="a00325_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,2,<a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,<a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08a1403b108df73119422ccabd619560c4c">MED_NOEUD</a>,
+<a name="l00363"></a>00363      1               0,<a class="code" href="a00325_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,nounit,dt,<a class="code" href="a00325_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
 <a name="l00364"></a>00364         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00365"></a>00365            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha2,<span class="stringliteral">&apos;et.2&apos;</span>
 <a name="l00366"></a>00366            ret = -1
@@ -392,9 +392,9 @@
 <a name="l00372"></a>00372 <span class="comment">C     ** - pas de pas de temps, ni de numero d&apos;ordre</span>
 <a name="l00373"></a>00373 <span class="comment">C     ** - pour des raisons de complétude des tests on change </span>
 <a name="l00374"></a>00374 <span class="comment">C     **   le type d&apos;élément (aucun sens phys.))</span>
-<a name="l00375"></a>00375         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha2,valr2,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval2,
-<a name="l00376"></a>00376      1     <a class="code" href="a00320_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,3,<a class="code" href="a00320_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00320_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,<a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08ab0641799ff99918e8e95edca23114f83">MED_FACE</a>,
-<a name="l00377"></a>00377      1               <a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,<a class="code" href="a00320_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,nounit,dt,<a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
+<a name="l00375"></a>00375         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha2,valr2,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval2,
+<a name="l00376"></a>00376      1     <a class="code" href="a00325_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,3,<a class="code" href="a00325_a3b1b979f4501376d6e3d6138fd24e201.html#a3b1b979f4501376d6e3d6138fd24e201">MED_NOPFL</a>,<a class="code" href="a00325_afc7ce1d801c10d9348a0349e664fb9e5.html#afc7ce1d801c10d9348a0349e664fb9e5a0b41b82b290c4e291f71cbeb220a348d">MED_NO_PFLMOD</a>,<a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08ab0641799ff99918e8e95edca23114f83">MED_FACE</a>,
+<a name="l00377"></a>00377      1               <a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,<a class="code" href="a00325_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,nounit,dt,<a class="code" href="a00325_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
 <a name="l00378"></a>00378         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00379"></a>00379            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du champ : &apos;</span>, nomcha2,<span class="stringliteral">&apos;et.3&apos;</span>
 <a name="l00380"></a>00380            ret = -1
@@ -402,7 +402,7 @@
 <a name="l00382"></a>00382 
 <a name="l00383"></a>00383 <span class="comment">C     ** Creation de profil</span>
 <a name="l00384"></a>00384 <span class="comment">C     ** - selectionne les elements 1,3,5 du tableau valr2</span>
-<a name="l00385"></a>00385         call <a class="code" href="a00734_a55486d3499f60799417f5570eeba1567.html#a55486d3499f60799417f5570eeba1567">efpfle</a>(fid,profil2,3,<span class="stringliteral">&quot;PROFIL(champ2)&quot;</span>,ret)
+<a name="l00385"></a>00385         call <a class="code" href="a00755_a55486d3499f60799417f5570eeba1567.html#a55486d3499f60799417f5570eeba1567">efpfle</a>(fid,profil2,3,<span class="stringliteral">&quot;PROFIL(champ2)&quot;</span>,ret)
 <a name="l00386"></a>00386         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00387"></a>00387            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du profil : &apos;</span>,
 <a name="l00388"></a>00388      1              <span class="stringliteral">&apos;profil2(champ2)&apos;</span>
@@ -416,9 +416,9 @@
 <a name="l00396"></a>00396 <span class="comment">C     ** - profils </span>
 <a name="l00397"></a>00397 <span class="comment">C     ** - pour des raisons de complétude des tests on change </span>
 <a name="l00398"></a>00398 <span class="comment">C     **   le type d&apos;élément (aucun sens phys.))</span>
-<a name="l00399"></a>00399         call <a class="code" href="a00736_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha2,valr2p,<a class="code" href="a00750_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval2,
-<a name="l00400"></a>00400      1     <a class="code" href="a00320_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,3,<span class="stringliteral">&quot;PROFIL(champ2)&quot;</span>,<a class="code" href="a00750_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,<a class="code" href="a00320_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,
-<a name="l00401"></a>00401      1               <a class="code" href="a00321_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,<a class="code" href="a00320_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,nounit,dt,<a class="code" href="a00320_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
+<a name="l00399"></a>00399         call <a class="code" href="a00757_a9dd35932e7b99a5dec1151bdd6929085.html#a9dd35932e7b99a5dec1151bdd6929085">efchae</a>(fid,maa1,nomcha2,valr2p,<a class="code" href="a00771_ac09b07847abc434cc4a161e367e6b9b0.html#ac09b07847abc434cc4a161e367e6b9b0">USER_INTERLACE</a>,nval2,
+<a name="l00400"></a>00400      1     <a class="code" href="a00325_a2452e5af3a3fffb3ee5e85d7d8c38a9b.html#a2452e5af3a3fffb3ee5e85d7d8c38a9b">MED_NOGAUSS</a>,3,<span class="stringliteral">&quot;PROFIL(champ2)&quot;</span>,<a class="code" href="a00771_a4590bc240c9d6d928eecc7484553c2e7.html#a4590bc240c9d6d928eecc7484553c2e7">USER_MODE</a>,<a class="code" href="a00325_ab8d5af112dbaeca64aa1d1965030ff08.html#ab8d5af112dbaeca64aa1d1965030ff08aa99fcc0abf1e176a8c7ef5453bd1f446">MED_MAILLE</a>,
+<a name="l00401"></a>00401      1               <a class="code" href="a00326_a85970ad0ffaf58419c2afa36e43b1ea3.html#a85970ad0ffaf58419c2afa36e43b1ea3">MED_TRIA6</a>,<a class="code" href="a00325_a165f3d5665b9244b25cb34636021b0f1.html#a165f3d5665b9244b25cb34636021b0f1">MED_NOPDT</a>,nounit,dt,<a class="code" href="a00325_a1ed6680c50a9d4592ec6a3aa3a332f99.html#a1ed6680c50a9d4592ec6a3aa3a332f99">MED_NONOR</a>,ret)
 <a name="l00402"></a>00402         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00403"></a>00403            print *,<span class="stringliteral">&apos;Erreur à l&apos;</span><span class="stringliteral">&apos;écriture du profil : &apos;</span>,
 <a name="l00404"></a>00404      1             <span class="stringliteral">&apos;profil2(champ2)&apos;</span>
@@ -426,21 +426,21 @@
 <a name="l00406"></a>00406         <span class="keyword">endif</span>   
 <a name="l00407"></a>00407 
 <a name="l00408"></a>00408 <span class="comment">C     ** Fermeture du fichier *</span>
-<a name="l00409"></a>00409         call <a class="code" href="a00272_ae1883f4493e1cbf51239c485ce88937d.html#ae1883f4493e1cbf51239c485ce88937d">efferm </a>(fid,ret)
+<a name="l00409"></a>00409         call <a class="code" href="a00276_ae1883f4493e1cbf51239c485ce88937d.html#ae1883f4493e1cbf51239c485ce88937d">efferm </a>(fid,ret)
 <a name="l00410"></a>00410         <span class="keyword">if</span> (ret .ne. 0 ) <span class="keyword">then</span>
 <a name="l00411"></a>00411            print *,<span class="stringliteral">&apos;Erreur à la fermeture du fichier : &apos;</span>
 <a name="l00412"></a>00412            ret = -1
 <a name="l00413"></a>00413         <span class="keyword">endif</span>   
 <a name="l00414"></a>00414 
 <a name="l00415"></a>00415         print *,<span class="stringliteral">&quot;Le code retour : &quot;</span>,ret
-<a name="l00416"></a>00416         call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(ret)
+<a name="l00416"></a>00416         call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(ret)
 <a name="l00417"></a>00417 
 <a name="l00418"></a>00418 <span class="keyword">        end </span>
 <a name="l00419"></a>00419 
 <a name="l00420"></a>00420 
 <a name="l00421"></a>00421 
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

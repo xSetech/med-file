@@ -20,7 +20,7 @@
 <div class="contents">
 <h1>parallel/generateFilterArray.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
 <span class="comment"> *</span>
-<span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
@@ -45,16 +45,16 @@
 <span class="preprocessor">#include &lt;assert.h&gt;</span>
 <span class="preprocessor">#include &lt;stdlib.h&gt;</span>
 
-<span class="keyword">static</span> <span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00282_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>(<span class="keyword">const</span> <a name="a1"></a><a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *p1, <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *p2) { <span class="keywordflow">return</span> *p1-*p2; }
+<span class="keyword">static</span> <span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00286_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>(<span class="keyword">const</span> <a name="a1"></a><a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *p1, <span class="keyword">const</span> <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> *p2) { <span class="keywordflow">return</span> *p1-*p2; }
 
-<a name="a2"></a><a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a name="a3"></a><a class="code" href="a00282_a388c7cc13e2d139b5518828c5979b041.html#a388c7cc13e2d139b5518828c5979b041">generateFilterArray</a>( <span class="keyword">const</span> <a name="a4"></a><a class="code" href="a00320_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nentities, <span class="keyword">const</span> <a class="code" href="a00320_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nvaluesperentity, <span class="keyword">const</span> <a class="code" href="a00320_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nconstituentpervalue,
-                             <span class="keyword">const</span> <a class="code" href="a00320_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> profilearraysize, <span class="keyword">const</span> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span> profilearray,
-                             <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>  * <span class="keyword">const</span> nentitiesfiltered, <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> **filterarray ) {
+<a name="a2"></a><a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a name="a3"></a><a class="code" href="a00286_a388c7cc13e2d139b5518828c5979b041.html#a388c7cc13e2d139b5518828c5979b041">generateFilterArray</a>( <span class="keyword">const</span> <a name="a4"></a><a class="code" href="a00325_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nentities, <span class="keyword">const</span> <a class="code" href="a00325_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nvaluesperentity, <span class="keyword">const</span> <a class="code" href="a00325_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nconstituentpervalue,
+                             <span class="keyword">const</span> <a class="code" href="a00325_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> profilearraysize, <span class="keyword">const</span> <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> * <span class="keyword">const</span> profilearray,
+                             <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>  * <span class="keyword">const</span> nentitiesfiltered, <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> **filterarray ) {
 
 
-  <a class="code" href="a00320_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>    _ret=-1;
-  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    _nentitiesfiltered=0,_maxfilternentities=0;
-  <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    *_indexarray=NULL;
+  <a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>    _ret=-1;
+  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>    _nentitiesfiltered=0,_maxfilternentities=0;
+  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>    *_indexarray=NULL;
   <span class="keywordtype">int</span>        _i=0;
   <span class="keyword">struct </span>tm  *_tm ;
   time_t _tt=time(0);
@@ -75,7 +75,7 @@
   _nentitiesfiltered         = 1 + (int) ((<span class="keywordtype">float</span>)(_maxfilternentities) * (random() / (RAND_MAX + 1.0)));
   <span class="comment">/*       _nentitiesfiltered         = 2; */</span>
 
-  (*filterarray)         = malloc(_nentitiesfiltered*<span class="keyword">sizeof</span>(<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>));
+  (*filterarray)         = malloc(_nentitiesfiltered*<span class="keyword">sizeof</span>(<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>));
 
 <span class="comment">/*   if ( profilearraysize) { */</span>
 <span class="comment">/*     _indexarray     = malloc(_nentitiesfiltered*sizeof(med_int)); */</span>
@@ -90,7 +90,7 @@
   }
 
   <span class="comment">/*N&apos;enlève pas les doublons, mais celà fonctionne*/</span>
-  qsort(_indexarray, _nentitiesfiltered, <span class="keyword">sizeof</span>(<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>), (<span class="keywordtype">int</span>(*)(<span class="keyword">const</span> <span class="keywordtype">void</span> *, <span class="keyword">const</span> <span class="keywordtype">void</span> *) ) <a class="code" href="a00282_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>);
+  qsort(_indexarray, _nentitiesfiltered, <span class="keyword">sizeof</span>(<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a>), (<span class="keywordtype">int</span>(*)(<span class="keyword">const</span> <span class="keywordtype">void</span> *, <span class="keyword">const</span> <span class="keywordtype">void</span> *) ) <a class="code" href="a00286_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>);
 
 <span class="comment">/*   for (_i=0; _i &lt; _nentitiesfiltered; ++_i ) { */</span>
 <span class="comment">/*     ISCRUTE(_indexarray[_i]); */</span>
@@ -114,7 +114,7 @@
 
 }
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

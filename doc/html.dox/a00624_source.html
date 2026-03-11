@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier:  Fichier source de MEDnLien.c</title>
+<title>MED fichier:  Fichier source de MEDnbnosoEcr.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -20,9 +20,9 @@
   </div>
 </div>
 <div class="contents">
-<h1>MEDnLien.c</h1><a href="a00624.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
+<h1>MEDnbnosoEcr.c</h1><a href="a00624.html">Aller à la documentation de ce fichier.</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/*  This file is part of MED.</span>
 <a name="l00002"></a>00002 <span class="comment"> *</span>
-<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<a name="l00003"></a>00003 <span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
 <a name="l00004"></a>00004 <span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
 <a name="l00005"></a>00005 <span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
 <a name="l00006"></a>00006 <span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
@@ -38,34 +38,54 @@
 <a name="l00016"></a>00016 <span class="comment"> */</span>
 <a name="l00017"></a>00017 
 <a name="l00018"></a>00018 
-<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00321.html">med.h</a>&gt;</span>
-<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00334.html">med_config.h</a>&gt;</span>
-<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00345.html">med_outils.h</a>&gt;</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;<a class="code" href="a00326.html">med.h</a>&gt;</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;<a class="code" href="a00339.html">med_config.h</a>&gt;</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;<a class="code" href="a00350.html">med_outils.h</a>&gt;</span>
 <a name="l00022"></a>00022 
-<a name="l00023"></a><a class="code" href="a00624_a43016b8adc80652232a2b5e8a8b68d98.html#a43016b8adc80652232a2b5e8a8b68d98">00023</a> <a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> <a class="code" href="a00346_ac3cddc53a48826220f8dd8cdd8adf297.html#ac3cddc53a48826220f8dd8cdd8adf297">MEDnLien</a>   (_IN <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid ) {
-<a name="l00024"></a>00024 
-<a name="l00025"></a>00025   <span class="keywordtype">int</span> n=0;
-<a name="l00026"></a>00026   <a class="code" href="a00320_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> datagroup=0;
-<a name="l00027"></a>00027 
-<a name="l00028"></a>00028   <a class="code" href="a00338_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();
-<a name="l00029"></a>00029 <span class="keywordflow">if</span> (<a class="code" href="a00342_abd440542a0ffed874ed0d25bfb18f914.html#abd440542a0ffed874ed0d25bfb18f914">MEDcheckVersion</a>(fid) &lt; 0) <span class="keywordflow">return</span> -1;
-<a name="l00030"></a>00030 
-<a name="l00031"></a>00031 
-<a name="l00032"></a>00032   <span class="keywordflow">if</span> ( (datagroup = <a class="code" href="a00338_a0d7b9bf5192f404a570f775351a8a536.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(fid,<a class="code" href="a00344_ada084121b6ddc68a9598b85492ea7bcd.html#ada084121b6ddc68a9598b85492ea7bcd">MED_LIENS</a>)) &lt; 0) 
-<a name="l00033"></a>00033     <span class="keywordflow">return</span> 0;
-<a name="l00034"></a>00034   <span class="keywordflow">else</span>
-<a name="l00035"></a>00035     <span class="keywordflow">if</span> (datagroup) <span class="keywordflow">if</span> ( <a class="code" href="a00338_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(datagroup) &lt; 0) {
-<a name="l00036"></a>00036       <a class="code" href="a00348_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Impossible de fermer le datagroup : &quot;</span>);
-<a name="l00037"></a>00037       <a class="code" href="a00348_ae7ba0433e91c450cd44c3808c2acb497.html#ae7ba0433e91c450cd44c3808c2acb497">ISCRUTE_int</a>(datagroup); <span class="keywordflow">return</span> -1; 
-<a name="l00038"></a>00038     }
-<a name="l00039"></a>00039   
-<a name="l00040"></a>00040   <span class="keywordflow">if</span> (  <a class="code" href="a00338_a53a598540b189068e5b56a67dfe1320a.html#a53a598540b189068e5b56a67dfe1320a">_MEDnObjets</a>(fid,<a class="code" href="a00344_ada084121b6ddc68a9598b85492ea7bcd.html#ada084121b6ddc68a9598b85492ea7bcd">MED_LIENS</a>,&amp;n) &lt; 0 ) <span class="keywordflow">return</span> -1;
-<a name="l00041"></a>00041 
-<a name="l00042"></a>00042   <span class="keywordflow">return</span> (<a class="code" href="a00320_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>) n;
-<a name="l00043"></a>00043 
-<a name="l00044"></a>00044 }
+<a name="l00023"></a>00023 <span class="preprocessor">#include &lt;string.h&gt;</span>
+<a name="l00024"></a>00024 <span class="preprocessor">#include &lt;stdlib.h&gt;</span>
+<a name="l00025"></a>00025 
+<a name="l00026"></a>00026 <a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> 
+<a name="l00027"></a><a class="code" href="a00624_ad30fc2c52f805239d61062cdf315a1c4.html#ad30fc2c52f805239d61062cdf315a1c4">00027</a> <a class="code" href="a00351_afdfa0b8cb755628207512ff81303bbe3.html#afdfa0b8cb755628207512ff81303bbe3">MEDnbnosoEcr</a>(<a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid, <span class="keywordtype">char</span> *nom_maillage,<a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> n)
+<a name="l00028"></a>00028 {
+<a name="l00029"></a>00029   <a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> maaid;
+<a name="l00030"></a>00030   <span class="keywordtype">char</span> chemin[<a class="code" href="a00349_ae7cf7e9299436565bcc7ebfe4820da01.html#ae7cf7e9299436565bcc7ebfe4820da01">MED_TAILLE_MAA</a>+<a class="code" href="a00325_a194b9a1675c23f66fc766e206cc9a019.html#a194b9a1675c23f66fc766e206cc9a019">MED_TAILLE_NOM</a>+1];
+<a name="l00031"></a>00031   <a class="code" href="a00325_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> ret;
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033   <span class="comment">/*</span>
+<a name="l00034"></a>00034 <span class="comment">   * On inhibe le gestionnaire d&apos;erreur HDF</span>
+<a name="l00035"></a>00035 <span class="comment">   */</span>
+<a name="l00036"></a>00036   <a class="code" href="a00343_aa645db37de32784a120a8deb350095e1.html#aa645db37de32784a120a8deb350095e1">_MEDmodeErreurVerrouiller</a>();
+<a name="l00037"></a>00037 <span class="keywordflow">if</span> (<a class="code" href="a00347_abd440542a0ffed874ed0d25bfb18f914.html#abd440542a0ffed874ed0d25bfb18f914">MEDcheckVersion</a>(fid) &lt; 0) <span class="keywordflow">return</span> -1;
+<a name="l00038"></a>00038 
+<a name="l00039"></a>00039 
+<a name="l00040"></a>00040   <span class="comment">/*</span>
+<a name="l00041"></a>00041 <span class="comment">   * Si le maillage n&apos;existe pas =&gt; erreur</span>
+<a name="l00042"></a>00042 <span class="comment">   */</span>
+<a name="l00043"></a>00043   strcpy(chemin,<a class="code" href="a00349_af9de1807c569f067769f17249fc35c8b.html#af9de1807c569f067769f17249fc35c8b">MED_MAA</a>);
+<a name="l00044"></a>00044   strcat(chemin,nom_maillage);
+<a name="l00045"></a>00045   <span class="keywordflow">if</span> ((maaid = <a class="code" href="a00343_a0d7b9bf5192f404a570f775351a8a536.html#a0d7b9bf5192f404a570f775351a8a536">_MEDdatagroupOuvrir</a>(fid,chemin)) &lt; 0)
+<a name="l00046"></a>00046       <span class="keywordflow">return</span> -1;
+<a name="l00047"></a>00047 
+<a name="l00048"></a>00048   <span class="comment">/*</span>
+<a name="l00049"></a>00049 <span class="comment">   * Creation de l&apos;attribut &quot;Nombre de Noeuds Sommets&quot;</span>
+<a name="l00050"></a>00050 <span class="comment">   */</span>
+<a name="l00051"></a>00051   <span class="keywordflow">if</span> ((ret = <a class="code" href="a00343_a99537f106bc622b016c85f7f4d7f387f.html#a99537f106bc622b016c85f7f4d7f387f">_MEDattrEntierEcrire</a>(maaid,<a class="code" href="a00349_a3e754bbdcaab0650dbb95638756d7337.html#a3e754bbdcaab0650dbb95638756d7337">MED_NOM_NNS</a>,&amp;n)) &lt; 0)
+<a name="l00052"></a>00052     <span class="keywordflow">return</span> -1;
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054   <span class="comment">/* </span>
+<a name="l00055"></a>00055 <span class="comment">   * Fermetures</span>
+<a name="l00056"></a>00056 <span class="comment">   */</span>
+<a name="l00057"></a>00057   <span class="keywordflow">if</span> ((ret = <a class="code" href="a00343_ae3ba55fd16381090e93f0ee8e3f9e6c6.html#ae3ba55fd16381090e93f0ee8e3f9e6c6">_MEDdatagroupFermer</a>(maaid)) &lt; 0)
+<a name="l00058"></a>00058     <span class="keywordflow">return</span> -1;
+<a name="l00059"></a>00059 
+<a name="l00060"></a>00060   <span class="keywordflow">return</span> 0;
+<a name="l00061"></a>00061 }
+<a name="l00062"></a>00062   
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064   
 </pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:34 2012 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:32 2013 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

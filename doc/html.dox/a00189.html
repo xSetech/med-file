@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: f/test32.f</title>
+<title>MED fichier: c/test19.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,108 +18,147 @@
   </div>
 </div>
 <div class="contents">
-<h1>f/test32.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
-<a name="l00002"></a>00002 <span class="comment">C*</span>
-<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
-<a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
-<a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
-<a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
-<a name="l00007"></a>00007 <span class="comment">C*  (at your option) any later version.</span>
-<a name="l00008"></a>00008 <span class="comment">C*</span>
-<a name="l00009"></a>00009 <span class="comment">C*  MED is distributed in the hope that it will be useful,</span>
-<a name="l00010"></a>00010 <span class="comment">C*  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
-<a name="l00011"></a>00011 <span class="comment">C*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
-<a name="l00012"></a>00012 <span class="comment">C*  GNU Lesser General Public License for more details.</span>
-<a name="l00013"></a>00013 <span class="comment">C*</span>
-<a name="l00014"></a>00014 <span class="comment">C*  You should have received a copy of the GNU Lesser General Public License</span>
-<a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
-<a name="l00016"></a>00016 <span class="comment">C*</span>
-<a name="l00017"></a>00017 
-<a name="l00018"></a>00018 
-<a name="l00019"></a>00019 <span class="comment">C ******************************************************************************</span>
-<a name="l00020"></a>00020 <span class="comment">C * - Nom du fichier : test32.f</span>
-<a name="l00021"></a>00021 <span class="comment">C *</span>
-<a name="l00022"></a>00022 <span class="comment">C * - Description : lecture nominale d&apos;une numerotation globale dans un maillage MED</span>
-<a name="l00023"></a>00023 <span class="comment">C *</span>
-<a name="l00024"></a>00024 <span class="comment">C ******************************************************************************</span>
-<a name="l00025"></a>00025         <span class="keyword">program</span> <a class="code" href="a00858_a14b802a0334dced0d3e6814a57f5dee2.html#a14b802a0334dced0d3e6814a57f5dee2">test32</a>
-<a name="l00026"></a>00026 <span class="comment">C     </span>
-<a name="l00027"></a>00027         <span class="keyword">implicit none</span>
-<a name="l00028"></a>00028         include <span class="stringliteral">&apos;med.hf&apos;</span>
-<a name="l00029"></a>00029 <span class="comment">C</span>
-<a name="l00030"></a>00030 <span class="comment">C</span>
-<a name="l00031"></a>00031         <span class="keywordtype">integer</span> cret,fid
-<a name="l00032"></a>00032         <span class="keywordtype">character*64</span> maa
-<a name="l00033"></a>00033         <span class="keywordtype">character*200</span> des
-<a name="l00034"></a>00034         <span class="keywordtype">integer</span> nmaa, mdim ,nnoe,type,sdim
-<a name="l00035"></a>00035         <span class="keywordtype">character*16</span> nomcoo(2)   
-<a name="l00036"></a>00036         <span class="keywordtype">character*16</span> unicoo(2)
-<a name="l00037"></a>00037         <span class="keywordtype">character(16)  </span>:: dtunit
-<a name="l00038"></a>00038         <span class="keywordtype">integer</span> nstep, stype, atype,chgt,tsf
-<a name="l00039"></a>00039         <span class="keywordtype">integer</span> numglb(100),i
-<a name="l00040"></a>00040 
-<a name="l00041"></a>00041 
-<a name="l00042"></a>00042 <span class="comment">C  ** Ouverture du fichier test31.med **</span>
-<a name="l00043"></a>00043         call <a class="code" href="a01020_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&apos;test31.med&apos;</span>,<a class="code" href="a00321_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>, cret)
-<a name="l00044"></a>00044         print <span class="stringliteral">&apos;(I1)&apos;</span>,cret
-<a name="l00045"></a>00045         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00046"></a>00046            print *,<span class="stringliteral">&apos;Erreur ouverture du fichier test31.med&apos;</span>
-<a name="l00047"></a>00047            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00048"></a>00048         <span class="keyword">endif</span>      
-<a name="l00049"></a>00049 
-<a name="l00050"></a>00050 <span class="comment">C ** lecture des infos pour le premier maillage</span>
-<a name="l00051"></a>00051 
-<a name="l00052"></a>00052         call <a class="code" href="a01026_gaf119a6264944d32e884b6d148bf17bcf.html#gaf119a6264944d32e884b6d148bf17bcf">mmhmii</a>(fid,1,maa,sdim,mdim,type,des,dtunit,
-<a name="l00053"></a>00053      &amp;              stype,nstep,atype,nomcoo,unicoo,cret)
-<a name="l00054"></a>00054         print <span class="stringliteral">&apos;(I1)&apos;</span>,cret
-<a name="l00055"></a>00055         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00056"></a>00056            print *,<span class="stringliteral">&apos;Erreur acces au premier maillage&apos;</span>
-<a name="l00057"></a>00057            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00058"></a>00058         <span class="keyword">endif</span>      
-<a name="l00059"></a>00059 
-<a name="l00060"></a>00060         nnoe = 0
-<a name="l00061"></a>00061         call <a class="code" href="a01026_gad8041d49270c560eb727621625424759.html#gad8041d49270c560eb727621625424759">mmhnme</a>(fid,maa,<a class="code" href="a00321_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>,<a class="code" href="a00321_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>,<a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>,<a class="code" href="a00321_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>,
-<a name="l00062"></a>00062      &amp;              <a class="code" href="a00321_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bad78949eab3c743083dfbf687c92bbdcb">MED_COORDINATE</a>,<a class="code" href="a00321_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a2b1e772016688b78b808e96a44d1ee02">MED_NO_CMODE</a>,chgt,tsf,nnoe,cret)  
-<a name="l00063"></a>00063         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00064"></a>00064            print *,<span class="stringliteral">&apos;Erreur acces au nombre de noeud du premier maillage&apos;</span>
-<a name="l00065"></a>00065            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00066"></a>00066         <span class="keyword">endif</span>      
-<a name="l00067"></a>00067 
-<a name="l00068"></a>00068 
-<a name="l00069"></a>00069          print <span class="stringliteral">&apos;(A,I1,A,A4,A,I1,A,I4)&apos;</span>,<span class="stringliteral">&apos;maillage &apos;</span>
-<a name="l00070"></a>00070      &amp;        ,0,<span class="stringliteral">&apos; de nom &apos;</span>,maa,<span class="stringliteral">&apos; et de dimension &apos;</span>,mdim,
-<a name="l00071"></a>00071      &amp;        <span class="stringliteral">&apos; comportant le nombre de noeud &apos;</span>,nnoe
-<a name="l00072"></a>00072 
-<a name="l00073"></a>00073 
-<a name="l00074"></a>00074 <span class="comment">C ** lecture de la numerotation globale</span>
-<a name="l00075"></a>00075          call  <a class="code" href="a01026_gaad05a0bbb3dd90936857ce5b0dfecb8e.html#gaad05a0bbb3dd90936857ce5b0dfecb8e">mmhgnr</a>(fid,maa,<a class="code" href="a00321_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>,<a class="code" href="a00321_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>,<a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>,<a class="code" href="a00321_a9a2843c7d6eacffdd9377b5bfb8a6de3.html#a9a2843c7d6eacffdd9377b5bfb8a6de3">MED_NONE</a>, 
-<a name="l00076"></a>00076      &amp;                numglb,cret)
-<a name="l00077"></a>00077 
-<a name="l00078"></a>00078         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00079"></a>00079            print *,<span class="stringliteral">&apos;Erreur lecture numerotation globale &apos;</span>
-<a name="l00080"></a>00080            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00081"></a>00081         <span class="keyword">endif</span>      
-<a name="l00082"></a>00082 
-<a name="l00083"></a>00083 
-<a name="l00084"></a>00084 <span class="comment">C ** Ecriture à l&apos;ecran des numeros globaux</span>
-<a name="l00085"></a>00085 
-<a name="l00086"></a>00086          <span class="keyword">do</span> i=1,min(nnoe,100)
-<a name="l00087"></a>00087             print <span class="stringliteral">&apos;(A,I3,A,I4)&apos;</span>,
-<a name="l00088"></a>00088      &amp;   <span class="stringliteral">&apos;Numero global du noeud &apos;</span>,i,<span class="stringliteral">&apos; : &apos;</span>,numglb(i)
-<a name="l00089"></a>00089          <span class="keyword">enddo</span>
-<a name="l00090"></a>00090 
-<a name="l00091"></a>00091 
-<a name="l00092"></a>00092 <span class="comment">C ** Fermeture du fichier                                **</span>
-<a name="l00093"></a>00093         call <a class="code" href="a01020_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
-<a name="l00094"></a>00094         print <span class="stringliteral">&apos;(I1)&apos;</span>,cret
-<a name="l00095"></a>00095         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00096"></a>00096            print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
-<a name="l00097"></a>00097            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00098"></a>00098         <span class="keyword">endif</span>      
-<a name="l00099"></a>00099 <span class="comment">C     </span>
-<a name="l00100"></a>00100 <span class="keyword">        end</span>
+<h1>c/test19.c</h1><div class="fragment"><pre class="fragment"><span class="comment">/*  This file is part of MED.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
+<span class="comment"> *  MED is free software: you can redistribute it and/or modify</span>
+<span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span>
+<span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="comment"> *  (at your option) any later version.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  MED is distributed in the hope that it will be useful,</span>
+<span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="comment"> *  GNU Lesser General Public License for more details.</span>
+<span class="comment"> *</span>
+<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span>
+<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="comment"> */</span>
+
+<span class="comment">/******************************************************************************</span>
+<span class="comment"> * - Nom du fichier : test19.c</span>
+<span class="comment"> *</span>
+<span class="comment"> * - Description : conversion groupes =&gt; famille </span>
+<span class="comment"> *</span>
+<span class="comment"> *****************************************************************************/</span>
+
+<span class="preprocessor">#include &lt;med.h&gt;</span>
+<span class="preprocessor">#define MESGERR 1</span>
+<span class="preprocessor"></span><span class="preprocessor">#include &quot;med_utils.h&quot;</span>
+<span class="preprocessor">#include &lt;string.h&gt;</span>
+
+<span class="preprocessor">#ifdef DEF_LECT_ECR</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_RDWR</span>
+<span class="preprocessor"></span><span class="preprocessor">#elif DEF_LECT_AJOUT</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_RDEXT</span>
+<span class="preprocessor"></span><span class="preprocessor">#else</span>
+<span class="preprocessor"></span><span class="preprocessor">#define MODE_ACCES MED_ACC_CREAT</span>
+<span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<span class="preprocessor"></span>
+<span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00771_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+
+
+{
+  <a name="a1"></a><a class="code" href="a00325_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;
+  <span class="keywordtype">char</span> maa[<a name="a2"></a><a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;maillage_test19&quot;</span>;
+  <span class="keywordtype">char</span> desc[<a name="a3"></a><a class="code" href="a00326_ab69710ecf9f5257080a943579852d0f0.html#ab69710ecf9f5257080a943579852d0f0">MED_COMMENT_SIZE</a>+1]=<span class="stringliteral">&quot;un maillage pour test19.med&quot;</span>;
+  <a name="a4"></a><a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> mdim=2;
+  <span class="comment">/* Donnees de tests pour MEDgro2FamCr() </span>
+<span class="comment">     Les noeuds/mailles sont numerotes de 1 a 5 et les</span>
+<span class="comment">     groupes de 1 a 3.</span>
+<span class="comment">     Au depart, on a :</span>
+<span class="comment">     - G1 : 1,2</span>
+<span class="comment">     - G2 : 3,4,6</span>
+<span class="comment">     - G3 : 1,4</span>
+<span class="comment">     Au retour, on foit avoir 4 familles de noeuds + 4 familles de mailles </span>
+<span class="comment">     + la famille 0 dans le fichier :</span>
+<span class="comment">     - F0 : 5       - groupes : aucun groupe par defaut (convention habituelle).</span>
+<span class="comment">     - F1 : 1       - groupes : G1,G3  </span>
+<span class="comment">     - F2 : 2       - groupes : G1</span>
+<span class="comment">     - F3 : 3,6     - groupes : G2</span>
+<span class="comment">     - F4 : 4       - groupes : G2,G3</span>
+<span class="comment">  */</span>
+  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ngroup = 3;
+  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> nent = 6;
+  <span class="keywordtype">char</span> nom_groupes[<a name="a5"></a><a class="code" href="a00326_a1d420c1b5fb1b2933059b81a1f2e1491.html#a1d420c1b5fb1b2933059b81a1f2e1491">MED_LNAME_SIZE</a>*3+1];
+  <span class="comment">/*                     0 1  2 3 4  5 6 */</span>
+  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> entites[7] = { 1,2, 3,4,6, 1,4};
+  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> index[4] =   { 1,   3,     6,   8};
+  <span class="keywordtype">int</span> i;
+  <span class="keywordtype">char</span> nom_famille0[<a class="code" href="a00326_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;FAMILLE0&quot;</span>;
+  <span class="comment">/* on fait la meme distribution pour des mailles */</span>
+  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> ngeo = 3;
+  <a name="a6"></a><a class="code" href="a00326_a1043613afc3cd2e24785dfc7c0452ab8.html#a1043613afc3cd2e24785dfc7c0452ab8">med_geometry_type</a> geo[3] = {<a name="a7"></a><a class="code" href="a00326_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,<a name="a8"></a><a class="code" href="a00326_a4a1eb7ba296742a6f5eb8b5b23b39670.html#a4a1eb7ba296742a6f5eb8b5b23b39670">MED_TRIA3</a>,<a name="a9"></a><a class="code" href="a00326_a8924ab0dac0ab1a0c090e0d7fe842a8f.html#a8924ab0dac0ab1a0c090e0d7fe842a8f">MED_TETRA4</a>};
+  <span class="comment">/* MED_SEG2 : M1,M2,M3 - MED_TRI3 : M4,M5 - MED_TETRA4 : M6 */</span>
+  <a class="code" href="a00325_ab6d6c3b347a7440e306f23a81871c103.html#ab6d6c3b347a7440e306f23a81871c103">med_int</a> index_geo[4] = {1,4,6,7};
+
+  <span class="comment">/* Creation du fichier test19.med */</span>
+  <span class="keywordflow">if</span> ((fid = <a name="a10"></a><a class="code" href="a01034_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb" title="Ouverture d&amp;#39;un fichier MED.">MEDfileOpen</a>(<span class="stringliteral">&quot;test19.med&quot;</span>,<a name="a11"></a><a class="code" href="a00771_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>)) &lt; 0) {
+    <a name="a12"></a><a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du fichier test19.med&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Creation du fichier test19.med \n&quot;</span>);
+
+  <span class="comment">/* Creation du maillage */</span>
+  <span class="keywordflow">if</span> (<a name="a13"></a><a class="code" href="a00351_a213e35ef8bd6594c0a006caf44e95207.html#a213e35ef8bd6594c0a006caf44e95207">MEDmaaCr</a>(fid,maa,mdim,<a name="a14"></a><a class="code" href="a00326_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1a3719e53a4838d222f0a58148292fda41">MED_UNSTRUCTURED_MESH</a>,desc) &lt; 0) {
+    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du maillage&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Creation du maillage \n&quot;</span>);
+
+  <span class="comment">/* on teste la fonction MEDgro2fam() */</span>
+  <span class="comment">/* on definit les noms des groupes */</span>
+  strcpy(nom_groupes,<span class="stringliteral">&quot;GROUPE 1&quot;</span>);
+  <span class="keywordflow">for</span> (i=8;i&lt;<a class="code" href="a00326_a1d420c1b5fb1b2933059b81a1f2e1491.html#a1d420c1b5fb1b2933059b81a1f2e1491">MED_LNAME_SIZE</a>;i++)
+    nom_groupes[i] = <span class="charliteral">&apos; &apos;</span>;
+  nom_groupes[MED_LNAME_SIZE] = <span class="charliteral">&apos;\0&apos;</span>;
+  strcat(nom_groupes,<span class="stringliteral">&quot;GROUPE 2&quot;</span>);
+  <span class="keywordflow">for</span> (i=8;i&lt;MED_LNAME_SIZE;i++)
+    nom_groupes[MED_LNAME_SIZE+i] = <span class="charliteral">&apos; &apos;</span>;
+  nom_groupes[2*MED_LNAME_SIZE] = <span class="charliteral">&apos;\0&apos;</span>;
+  strcat(nom_groupes,<span class="stringliteral">&quot;GROUPE 3&quot;</span>);
+  <span class="keywordflow">for</span> (i=8;i&lt;MED_LNAME_SIZE;i++)
+    nom_groupes[2*MED_LNAME_SIZE+i] = <span class="charliteral">&apos; &apos;</span>;
+  nom_groupes[3*MED_LNAME_SIZE] = <span class="charliteral">&apos;\0&apos;</span>;
+
+  <span class="comment">/* On cree la famille 0 */</span>
+  <span class="keywordflow">if</span> (<a name="a15"></a><a class="code" href="a00351_aa01be35dec21d9ac33bb866583abff16.html#aa01be35dec21d9ac33bb866583abff16">MEDfamCr</a>(fid,maa,nom_famille0,0,NULL,NULL,NULL,0,NULL,0) &lt; 0) {
+    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation de la famille 0&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Creation de la famille 0 \n&quot;</span>);
+
+  <span class="comment">/* </span>
+<span class="comment">   * On definit et on archive les familles de noeuds dans test.19.med </span>
+<span class="comment">   */</span>
+  <span class="keywordflow">if</span> (<a name="a16"></a><a class="code" href="a00351_abffa9ecfbd9d62107cad8a8faf2b9dae.html#abffa9ecfbd9d62107cad8a8faf2b9dae">MEDgro2famCr</a>(fid,maa,nom_groupes,index,ngroup,entites,nent,
+                   <a name="a17"></a><a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a074507163b07b6d764823a78c5c07f0f">MED_NODE</a>,NULL,NULL,0) &lt; 0) {
+    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation des familles de noeuds &quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;On constuit les familles de noeuds et on les stocke dans test19.med \n&quot;</span>);
+
+  <span class="comment">/* </span>
+<span class="comment">   * On fait la meme chose pour des mailles de differents types </span>
+<span class="comment">   */</span>
+  <span class="keywordflow">if</span> (<a class="code" href="a00351_abffa9ecfbd9d62107cad8a8faf2b9dae.html#abffa9ecfbd9d62107cad8a8faf2b9dae">MEDgro2famCr</a>(fid,maa,nom_groupes,index,ngroup,entites,nent,
+                   <a name="a18"></a><a class="code" href="a00326_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470a227d14957ec5f221685cb1d6ec3b6c67">MED_CELL</a>,geo,index_geo,ngeo) &lt; 0) {
+    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation des familles d&apos;elements &quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;On constuit les familles d&apos;elements et on les stocke dans test19.med \n&quot;</span>);  
+
+  <span class="comment">/* Fermeture du fichier */</span>
+  <span class="keywordflow">if</span> (<a name="a19"></a><a class="code" href="a00351_ac4f893f1942397b74f4fb57f5ff99ca6.html#ac4f893f1942397b74f4fb57f5ff99ca6">MEDfermer</a>(fid) &lt;0) {
+    <a class="code" href="a00353_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier&quot;</span>);
+    <span class="keywordflow">return</span> -1;
+  }
+  printf(<span class="stringliteral">&quot;Fermeture du fichier \n&quot;</span>);
+  
+  <span class="keywordflow">return</span> 0;
+}
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

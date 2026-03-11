@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
-<title>MED fichier: f/test33.f</title>
+<title>MED fichier: f/2.3.1v3.0/test2.f</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -18,9 +18,9 @@
   </div>
 </div>
 <div class="contents">
-<h1>f/test33.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
+<h1>f/2.3.1v3.0/test2.f</h1><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">C*  This file is part of MED.</span>
 <a name="l00002"></a>00002 <span class="comment">C*</span>
-<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2012  EDF R&amp;D, CEA/DEN</span>
+<a name="l00003"></a>00003 <span class="comment">C*  COPYRIGHT (C) 1999 - 2013  EDF R&amp;D, CEA/DEN</span>
 <a name="l00004"></a>00004 <span class="comment">C*  MED is free software: you can redistribute it and/or modify</span>
 <a name="l00005"></a>00005 <span class="comment">C*  it under the terms of the GNU Lesser General Public License as published by</span>
 <a name="l00006"></a>00006 <span class="comment">C*  the Free Software Foundation, either version 3 of the License, or</span>
@@ -35,77 +35,68 @@
 <a name="l00015"></a>00015 <span class="comment">C*  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <a name="l00016"></a>00016 <span class="comment">C*</span>
 <a name="l00017"></a>00017 
-<a name="l00018"></a>00018 
-<a name="l00019"></a>00019 <span class="comment">C ******************************************************************************</span>
-<a name="l00020"></a>00020 <span class="comment">C * - Nom du fichier : test33.f</span>
-<a name="l00021"></a>00021 <span class="comment">C *</span>
-<a name="l00022"></a>00022 <span class="comment">C * - Description : lecture d&apos;une numerotation globale inexistante dans un maillage MED</span>
-<a name="l00023"></a>00023 <span class="comment">C *</span>
-<a name="l00024"></a>00024 <span class="comment">C ******************************************************************************</span>
-<a name="l00025"></a>00025         <span class="keyword">program</span> <a class="code" href="a00862_a2a8cc034d327a4c37783dc1b29bd6d71.html#a2a8cc034d327a4c37783dc1b29bd6d71">test33</a>
-<a name="l00026"></a>00026 
-<a name="l00027"></a>00027 <span class="comment">C     </span>
-<a name="l00028"></a>00028         <span class="keyword">implicit none</span>
-<a name="l00029"></a>00029         include <span class="stringliteral">&apos;med.hf&apos;</span>
-<a name="l00030"></a>00030 <span class="comment">C</span>
-<a name="l00031"></a>00031 <span class="comment">C</span>
-<a name="l00032"></a>00032         <span class="keywordtype">integer</span> cret,fid
-<a name="l00033"></a>00033         <span class="keywordtype">character*64</span> maa 
-<a name="l00034"></a>00034         <span class="keywordtype">character*200</span> desc
-<a name="l00035"></a>00035         <span class="keywordtype">integer</span> nmaa,mdim,type,narr,chgt,tsf
-<a name="l00036"></a>00036         <span class="keywordtype">integer</span> numglb(100)
+<a name="l00018"></a>00018 <span class="comment">C ******************************************************************************</span>
+<a name="l00019"></a>00019 <span class="comment">C * - Nom du fichier : test2.f</span>
+<a name="l00020"></a>00020 <span class="comment">C *</span>
+<a name="l00021"></a>00021 <span class="comment">C * - Description : exemples de creations de maillage MED</span>
+<a name="l00022"></a>00022 <span class="comment">C *</span>
+<a name="l00023"></a>00023 <span class="comment">C ******************************************************************************</span>
+<a name="l00024"></a>00024       <span class="keyword">program</span> <a class="code" href="a00820_a9b25640dcd682d50a16889ca355954bb.html#a9b25640dcd682d50a16889ca355954bb">test2</a>
+<a name="l00025"></a>00025 <span class="comment">C     </span>
+<a name="l00026"></a>00026       <span class="keyword">implicit none</span>
+<a name="l00027"></a>00027       include <span class="stringliteral">&apos;med.hf&apos;</span>
+<a name="l00028"></a>00028 <span class="comment">C</span>
+<a name="l00029"></a>00029 <span class="comment">C</span>
+<a name="l00030"></a>00030       <span class="keywordtype">integer</span> cret,ret
+<a name="l00031"></a>00031       <span class="keywordtype">integer</span> fid
+<a name="l00032"></a>00032       <span class="keywordtype">character*200</span> des
+<a name="l00033"></a>00033       <span class="keywordtype">integer</span> hdfok, medok
+<a name="l00034"></a>00034       <span class="keywordtype">character*16</span> nomcoo(2)
+<a name="l00035"></a>00035       <span class="keywordtype">character*16</span> unicoo(2)
+<a name="l00036"></a>00036       <span class="keyword">data</span>  nomcoo /<span class="stringliteral">&quot;x&quot;</span>,<span class="stringliteral">&quot;y&quot;</span>/, unicoo /<span class="stringliteral">&quot;cm&quot;</span>,<span class="stringliteral">&quot;cm&quot;</span>/
 <a name="l00037"></a>00037 
-<a name="l00038"></a>00038 
-<a name="l00039"></a>00039 
-<a name="l00040"></a>00040 
-<a name="l00041"></a>00041 <span class="comment">C  ** Ouverture du fichier test31.med **</span>
-<a name="l00042"></a>00042         call <a class="code" href="a01020_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&apos;test31.med&apos;</span>,<a class="code" href="a00321_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>, cret)
-<a name="l00043"></a>00043         print <span class="stringliteral">&apos;(I1)&apos;</span>,cret
-<a name="l00044"></a>00044         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00045"></a>00045            print *,<span class="stringliteral">&apos;Erreur ouverture du fichier test31.med&apos;</span>
-<a name="l00046"></a>00046            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00047"></a>00047         <span class="keyword">endif</span>      
-<a name="l00048"></a>00048 
-<a name="l00049"></a>00049 
-<a name="l00050"></a>00050 <span class="comment">C ** lecture des infos pour le premier maillage</span>
-<a name="l00051"></a>00051         call <a class="code" href="a01026_gad8041d49270c560eb727621625424759.html#gad8041d49270c560eb727621625424759">mmhnme</a>(fid,<span class="stringliteral">&apos;maa1&apos;</span>,<a class="code" href="a00321_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>,<a class="code" href="a00321_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>,
-<a name="l00052"></a>00052      &amp;              <a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e">MED_DESCENDING_EDGE</a>,<a class="code" href="a00321_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,
-<a name="l00053"></a>00053      &amp;              <a class="code" href="a00321_a25ee4b3675737fc23511b28b3245c61b.html#a25ee4b3675737fc23511b28b3245c61bac845229e0179819897411d7cb9186824">MED_CONNECTIVITY</a>,<a class="code" href="a00321_afcd26ca66a179b9aa82f5c90602c4ed8.html#afcd26ca66a179b9aa82f5c90602c4ed8a4eb55627c1d0cb8d008396813de45f2a">MED_DESCENDING</a>,
-<a name="l00054"></a>00054      &amp;              chgt,tsf,narr,cret)   
-<a name="l00055"></a>00055         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00056"></a>00056            print *,<span class="stringliteral">&apos;Erreur acces au nombre d&apos;</span><span class="stringliteral">&apos;arretes&apos;</span>,
-<a name="l00057"></a>00057      &amp;             <span class="stringliteral">&apos; du premier maillage&apos;</span>
-<a name="l00058"></a>00058            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00059"></a>00059         <span class="keyword">endif</span>      
-<a name="l00060"></a>00060 
-<a name="l00061"></a>00061 
-<a name="l00062"></a>00062          print <span class="stringliteral">&apos;(A,I1,A,A4,A,I1,A,I4)&apos;</span>,<span class="stringliteral">&apos;maillage &apos;</span>
-<a name="l00063"></a>00063      &amp;        ,0,<span class="stringliteral">&apos; de nom &apos;</span>,<span class="stringliteral">&apos;maa1&apos;</span>,<span class="stringliteral">&apos; et de dimension &apos;</span>,mdim,
-<a name="l00064"></a>00064      &amp;        <span class="stringliteral">&apos; comportant le nombre d&apos;</span><span class="stringliteral">&apos;arretes &apos;</span>,narr
-<a name="l00065"></a>00065 
-<a name="l00066"></a>00066 
-<a name="l00067"></a>00067 <span class="comment">C ** lecture de la numerotation globale liée aux arretes </span>
-<a name="l00068"></a>00068          call  <a class="code" href="a01026_gaad05a0bbb3dd90936857ce5b0dfecb8e.html#gaad05a0bbb3dd90936857ce5b0dfecb8e">mmhgnr</a>(fid,<span class="stringliteral">&apos;maa1&apos;</span>,<a class="code" href="a00321_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>,<a class="code" href="a00321_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>,<a class="code" href="a00321_aab0e957294723517d5c3641bb71b0470.html#aab0e957294723517d5c3641bb71b0470aecea01a443c5512ff49ddba9f992aa0e">MED_DESCENDING_EDGE</a>,
-<a name="l00069"></a>00069      &amp;                <a class="code" href="a00321_a29927daaa1a87f2129295a68264ad526.html#a29927daaa1a87f2129295a68264ad526">MED_SEG2</a>,numglb,cret)
-<a name="l00070"></a>00070 
-<a name="l00071"></a>00071         <span class="keyword">if</span> (cret .ge. 0 ) <span class="keyword">then</span>
-<a name="l00072"></a>00072            print <span class="stringliteral">&apos;(A)&apos;</span>,<span class="stringliteral">&apos;Erreur lecture numerotation globale ARRETE&apos;</span>
-<a name="l00073"></a>00073            print <span class="stringliteral">&apos;(A)&apos;</span>,<span class="stringliteral">&apos;cette numerotation devait etre inexistante &apos;</span>
-<a name="l00074"></a>00074            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00075"></a>00075         <span class="keyword">endif</span>      
-<a name="l00076"></a>00076         print *,<span class="stringliteral">&quot;Ce test doit générer une erreur.&quot;</span>
+<a name="l00038"></a>00038 <span class="comment">C  ** verifie que le fichier test1.med est au bon format **</span>
+<a name="l00039"></a>00039       call <a class="code" href="a01049_gafe8966708bfc658ffa1b8b83550624c1.html#gafe8966708bfc658ffa1b8b83550624c1">mficom</a>(<span class="stringliteral">&apos;test1.med&apos;</span>,hdfok,medok,cret)
+<a name="l00040"></a>00040       print *,hdfok, medok, cret
+<a name="l00041"></a>00041       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00042"></a>00042          print *,<span class="stringliteral">&apos;Erreur à la vérification du format&apos;</span>
+<a name="l00043"></a>00043          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00044"></a>00044       <span class="keyword">endif</span>      
+<a name="l00045"></a>00045 
+<a name="l00046"></a>00046 <span class="comment">C  ** Ouverture en mode de lecture du fichier test1.med</span>
+<a name="l00047"></a>00047       call <a class="code" href="a01049_ga68bd28216f39b6aac3f3cdeb58ca0343.html#ga68bd28216f39b6aac3f3cdeb58ca0343">mfiope</a>(fid,<span class="stringliteral">&apos;test1.med&apos;</span>,<a class="code" href="a00326_adcd0322de9fec3b5e199ffeda3f44c85.html#adcd0322de9fec3b5e199ffeda3f44c85a616bf8345c622a34f0787f42eb400f25">MED_ACC_RDONLY</a>, cret)
+<a name="l00048"></a>00048       print *,cret
+<a name="l00049"></a>00049       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00050"></a>00050          print *,<span class="stringliteral">&apos;Erreur ouverture du fichier en lecture&apos;</span>
+<a name="l00051"></a>00051          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00052"></a>00052       <span class="keyword">endif</span>      
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054 <span class="comment">C  ** Lecture de l&apos;en-tete du fichier</span>
+<a name="l00055"></a>00055       call <a class="code" href="a01049_gab26d974190257fbd793fe0ea03b7efe0.html#gab26d974190257fbd793fe0ea03b7efe0">mficor</a>(fid,des,cret)
+<a name="l00056"></a>00056       print *,cret
+<a name="l00057"></a>00057       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00058"></a>00058          print *,<span class="stringliteral">&apos;Erreur lecture en-tete du fichier&apos;</span>
+<a name="l00059"></a>00059          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00060"></a>00060       <span class="keyword">endif</span>      
+<a name="l00061"></a>00061       print *,<span class="stringliteral">&quot;DESCRIPTEUR DE FICHIER : &quot;</span>,des
+<a name="l00062"></a>00062 
+<a name="l00063"></a>00063  
+<a name="l00064"></a>00064 <span class="comment">C  ** Fermeture du fichier test1.med </span>
+<a name="l00065"></a>00065       call <a class="code" href="a01049_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
+<a name="l00066"></a>00066       print *,cret
+<a name="l00067"></a>00067       <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
+<a name="l00068"></a>00068          print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
+<a name="l00069"></a>00069          call <a class="code" href="a00268_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
+<a name="l00070"></a>00070       <span class="keyword">endif</span>    
+<a name="l00071"></a>00071 <span class="comment">C      </span>
+<a name="l00072"></a>00072 <span class="keyword">      end </span>
+<a name="l00073"></a>00073 
+<a name="l00074"></a>00074 
+<a name="l00075"></a>00075 
+<a name="l00076"></a>00076 
 <a name="l00077"></a>00077 
-<a name="l00078"></a>00078 <span class="comment">C ** Fermeture du fichier                                **</span>
-<a name="l00079"></a>00079         call <a class="code" href="a01020_gabaf92f77da8cad332344587fca32c410.html#gabaf92f77da8cad332344587fca32c410">mficlo</a>(fid,cret)
-<a name="l00080"></a>00080         print <span class="stringliteral">&apos;(I1)&apos;</span>,cret
-<a name="l00081"></a>00081         <span class="keyword">if</span> (cret .ne. 0 ) <span class="keyword">then</span>
-<a name="l00082"></a>00082            print *,<span class="stringliteral">&apos;Erreur fermeture du fichier&apos;</span>
-<a name="l00083"></a>00083            call <a class="code" href="a00264_a4702607ffef0e46107f67ed28b53bdef.html#a4702607ffef0e46107f67ed28b53bdef">efexit</a>(-1)
-<a name="l00084"></a>00084         <span class="keyword">endif</span>      
-<a name="l00085"></a>00085 <span class="comment">C     </span>
-<a name="l00086"></a>00086 <span class="keyword">        end</span>
 </pre></div> </div>
-<hr size="1"/><address style="text-align: right;"><small>Généré le Mon Nov 19 15:43:33 2012 pour MED fichier par&nbsp;
+<hr size="1"/><address style="text-align: right;"><small>Généré le Thu Nov 28 17:41:31 2013 pour MED fichier par&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.6.1 </small></address>
 </body>

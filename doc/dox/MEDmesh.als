@@ -47,6 +47,7 @@
 "nstep=Nombre de séquence de calcul." \
 "coordinate=Tableau des coordonnées." \
 "polyindex=Tableau d'index des polygones." \
+"polytype=Type de polygon #MED_POLYGON | #MED_POLYGON2." \
 "faceindexsize=Taille du tableau d'index des faces des polyèdres." \
 "faceindex=Tableau d'index des faces des polyèdres." \
 "nodeindexsize=Taille du tableau d'index des noeuds des faces des polyèdres." \
@@ -266,8 +267,22 @@ Le choix du mode de tri est obligatoire, même si le maillage ne contient que l'
 \li Quelque soit le mode de connectivité (nodale/descendante), la numérotation optionnelle n'est jamais utilisée dans la définition des connectivités. \ 
 \li Le seul mode de stockage du tableau \a connectivity possible est le mode non entrelacé." \
 \
+"MEDmeshPolygon2RdBrief= \MEDmeshPolygonRdBrief " \
+"MEDmeshPolygon2RdDetails=Cette routine permet la lecture des connectivités de polygones simple et quadratique." \
+"MEDmeshPolygon2Rem= \
+\MEDmeshPolygonRem \
+\li Polygones Quadratiques :\n \
+Exemples de deux polygones quadratiques : poly1 : 12,1,2,3,4,5 + 6,7,8,9,10,11 et poly2 : 1,14,3,2 + 13,15,8,7 \
+\n \n \image html exemple_connectivite+index_polygones2.png \n \
+\li Les polygones quadratiques s'utilisent comme les polygones simples mais uniquement en connectivité #MED_NODAL . \
+\li Pour les polygones quadratiques l' \a indexsize est de même taille que pour les polygones simples. \
+\li Pour chaque polygones quadratiques, les noeuds milieux apparaissent après l'ensemble des noeuds du polygone simple associé." \
+\
 "MEDmeshPolygonWrBrief=Cette routine permet l'écriture des connectivités de polygones." \
 "MEDmeshPolygonWrDetails=Cette routine permet l'écriture des connectivités de polygones (polygones à nombre de noeuds quelconques non référencés dans les éléments géométriques de base)." \
+\
+"MEDmeshPolygon2WrBrief= \MEDmeshPolygonWrBrief " \
+"MEDmeshPolygon2WrDetails=Cette routine permet l'écriture des connectivités de polygones simple et quadratique." \
 \
 "MEDmeshPolyhedronWrBrief=Cette routine permet l'écriture dans un maillage des connectivités de polyèdres." \
 "MEDmeshPolyhedronWrDetails=Cette routine permet l'écriture dans un maillage des connectivités de polyèdres (polyèdres quelconques non référencés dans les éléments géométriques de base). " \
