@@ -15,9 +15,10 @@
 * INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
 *
 *************************************************************************/
-#include <string.h>
 
-#define MESGERR
+#ifndef MESGERR
+#define MESGERR 1
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -25,6 +26,7 @@ extern "C" {
 
 #include "med_config.h"
 #include "med_outils.h"
+#include <string.h>
 
 #ifdef __cplusplus
 }
@@ -41,10 +43,11 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
   med_float *valr=NULL,dt=0.0;
   med_err ret=0, rett;
   med_booleen local;
-  char pflname [MED_TAILLE_NOM+1]="";
-  char locname [MED_TAILLE_NOM+1]="";
-  char maa_ass [MED_TAILLE_NOM+1]="";
-  char dt_unit [MED_TAILLE_PNOM+1]="";
+  char pflname   [MED_TAILLE_NOM+1]="";
+  char locname   [MED_TAILLE_NOM+1]="";
+  char maa_ass_i [MED_TAILLE_NOM+1]="";
+  char maa_ass   [MED_TAILLE_NOM+1]="";
+  char dt_unit   [MED_TAILLE_PNOM+1]="";
 
 
   med_geometrie_element * type_geo;
@@ -93,9 +96,10 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
 
     for (j=0;j<nbpdtnor;j++) {
 
+      /*le nom du maillage associé va être modifié dans MED231champRefInfoEtRenMaa */
       rett = MEDpasdetempsInfo(fid,nomcha,entite,type_geo[k],
 			     j+1, &ngauss, &numdt, &numo, dt_unit,
-			     &dt, maa_ass, &local, &nbrefmaa);
+			     &dt, maa_ass_i, &local, &nbrefmaa);
       if ( rett <0) {
 	    MESSAGE("Erreur a la demande d'information sur (pdt,nor) : ");
 	    ISCRUTE(numdt); ISCRUTE(numo);
@@ -114,14 +118,15 @@ med_err MED231champNormaliser(med_idt fid, char * nomcha, med_type_champ typcha,
 
       for (l=0;l<nbrefmaa;l++) {
 
-        rett = MEDchampRefInfo(fid,nomcha,entite,type_geo[k],
-			     l+1,numdt, numo, maa_ass, &local, &ngauss);
+        rett = MED231champRefInfoEtRenMaa(fid,nomcha,entite,type_geo[k],
+					  l+1,numdt, numo, maa_ass, &local, &ngauss);
 	    if ( rett < 0 ) {
 	      MESSAGE("Erreur a la demande d'information sur le maillage utilise par le champ n° : ");
 	      ISCRUTE(l+1);
 	      ret = -1; continue;
 	    };
 
+	    
 	    /* Prend en compte le nbre de pt de gauss automatiquement */
         nval = MEDnVal(fid,nomcha,entite,type_geo[k],numdt,numo,maa_ass,MED_GLOBAL);
 	    if (nval <= 0)   {

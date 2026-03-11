@@ -16,9 +16,10 @@
 *
 *************************************************************************/
 
+#include "med_config.h"
 #include <med.h>
-#include <med_config.h>
-#include <med_outils.h>
+#include "med_outils.h"
+#include <string.h>
 
 med_err MEDchampInfo(med_idt fid,int indice,char *champ,
 		     med_type_champ *type,char *comp,char *unit, 

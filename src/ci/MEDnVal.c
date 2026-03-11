@@ -1,20 +1,19 @@
-/*************************************************************************
-* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
-* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
-* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
-* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-*  
-* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-*
-* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
-*
-*************************************************************************/
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
 
 #include <med.h>
 #include <med_config.h>
@@ -24,16 +23,16 @@
 
 /*
  * - Nom de la fonction : MEDnVal
- * - Description :Renvoie le nbre d'élément d'un champ
+ * - Description :Renvoie le nbre d'ï¿½lï¿½ment d'un champ
  * - Parametres :
  *     - fid      (IN)  : ID du fichier HDF courant
  *     - cha      (IN)  : le nom du champ 
- *     - type_ent (IN)  : entité concerné par le champ {MED_NOEUD,MED_ARETE,MED_FACE,MED_MAILLE}
- *     - type_geo (IN)  : type géométrique de l'entité concerné {MED_POINT,MED_SEG2 ......}
- *     - numdt    (IN)  : n° du pas de temps (MED_NOPDT si aucun)
- *     - numo     (IN)  : n° d'ordre utilisé MED_NONOR si inutile
+ *     - type_ent (IN)  : entitï¿½ concernï¿½ par le champ {MED_NOEUD,MED_ARETE,MED_FACE,MED_MAILLE}
+ *     - type_geo (IN)  : type gï¿½omï¿½trique de l'entitï¿½ concernï¿½ {MED_POINT,MED_SEG2 ......}
+ *     - numdt    (IN)  : nï¿½ du pas de temps (MED_NOPDT si aucun)
+ *     - numo     (IN)  : nï¿½ d'ordre utilisï¿½ MED_NONOR si inutile
  *     - maa      (IN)  : le nom du maillage sur lequel s'applique le champ, eventuellemnt MED_NOREF 
- *     - pflmod   (IN)  : Indique s'il faut calculer la taille mémoire pour un mode MED_COMPACT ou MED_GLOBAL . 
+ *     - pflmod   (IN)  : Indique s'il faut calculer la taille mï¿½moire pour un mode MED_COMPACT ou MED_GLOBAL . 
  * - Resultat : 0 en cas de succes, -1 sinon
  */ 
 
@@ -58,7 +57,7 @@ MEDnVal(med_idt fid, char *cha, med_entite_maillage type_ent,
   _MEDmodeErreurVerrouiller();
 
   /*
-   * On cree le chemin d'accès
+   * On cree le chemin d'accï¿½s
    */
   strcpy(chemin,MED_CHA);
   strcat(chemin,cha);
@@ -105,30 +104,30 @@ MEDnVal(med_idt fid, char *cha, med_entite_maillage type_ent,
   case MED_GLOBAL :
     
     if ( _MEDattrEntierLire(datagroup3,MED_NOM_NBR,&n) < 0) {
-      MESSAGE("Erreur à la lecture de l'attribut MED_NOM_NBR : ");
+      MESSAGE("Erreur ï¿½ la lecture de l'attribut MED_NOM_NBR : ");
       ISCRUTE(n);goto ERROR;
     };    
     break;
     
   case MED_COMPACT :
  
-    /* Vérifier l'existence d'un profil*/
+    /* Vï¿½rifier l'existence d'un profil*/
     
     if (_MEDattrStringLire(datagroup3,MED_NOM_PFL,MED_TAILLE_NOM,pfltmp) < 0){
-      MESSAGE("Erreur à la lecture de l'attribut MED_NOM_PFL : ");
+      MESSAGE("Erreur ï¿½ la lecture de l'attribut MED_NOM_PFL : ");
       SSCRUTE(pfltmp);goto ERROR;
     };   
 
-    /* Si un profil est trouvé la taille est calculée en fonction du nbre d'éléments du profil*/
-    /* Sinon l'appel est équivalent au mode MED_GLOBAL ); */
+    /* Si un profil est trouvï¿½ la taille est calculï¿½e en fonction du nbre d'ï¿½lï¿½ments du profil*/
+    /* Sinon l'appel est ï¿½quivalent au mode MED_GLOBAL ); */
     if ( pfluse = (strcmp(pfltmp,MED_NOPFLi) && strcmp(pfltmp,"")) ) {
       if ( (psize = MEDnValProfil(fid,pfltmp)) < 0 ) {
-	MESSAGE("Erreur à l'appel de MEDnValProfil : ");
+	MESSAGE("Erreur ï¿½ l'appel de MEDnValProfil : ");
 	SSCRUTE(pfltmp);goto ERROR;
       };
     } else {
       if ( _MEDattrEntierLire(datagroup3,MED_NOM_NBR,&n) < 0) {
-	MESSAGE("Erreur à la lecture de l'attribut MED_NOM_NBR : ");
+	MESSAGE("Erreur ï¿½ la lecture de l'attribut MED_NOM_NBR : ");
 	ISCRUTE(n);goto ERROR;
       };    
        break;     
@@ -136,10 +135,11 @@ MEDnVal(med_idt fid, char *cha, med_entite_maillage type_ent,
     
     /* Lire le nbre des points de GAUSS*/
     if (_MEDattrEntierLire(datagroup3,MED_NOM_NGA,&ngauss) < 0) {
-      MESSAGE("Erreur à la lecture de l'attribut MED_NOM_NGA : ");
+      MESSAGE("Erreur ï¿½ la lecture de l'attribut MED_NOM_NGA : ");
       ISCRUTE(ngauss);goto ERROR;
     };   
 
+    /* NE PAS REMPLACER ICI type_ent par type_ent */
     if (type_ent == MED_NOEUD_MAILLE )
       ngauss = type_geo % 100;
 
@@ -148,7 +148,7 @@ MEDnVal(med_idt fid, char *cha, med_entite_maillage type_ent,
     break;
     
   default :
-      MESSAGE("Erreur : <pflmod> doit etre positionné soit à MED_GLOBAL soit à MED_COMPACT ");
+      MESSAGE("Erreur : <pflmod> doit etre positionnï¿½ soit ï¿½ MED_GLOBAL soit ï¿½ MED_COMPACT ");
     break;
     
   }

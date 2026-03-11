@@ -1,5 +1,8 @@
 /* include/med_config.h.in.  Generated from configure.ac by autoheader.  */
 
+/* Define this to an absolute name of <H5public.h>. */
+#undef ABSOLUTE_H5PUBLIC_H
+
 /* Define to dummy `main' function (if any) required to link to the Fortran
    libraries. */
 #undef F77_DUMMY_MAIN
@@ -25,6 +28,9 @@
 
 /* Define to 1 if you have the `gettimeofday' function. */
 #undef HAVE_GETTIMEOFDAY
+
+/* Define to 1 if you have the <H5public.h> header file. */
+#undef HAVE_H5PUBLIC_H
 
 /* Define to 1 if you have the <inttypes.h> header file. */
 #undef HAVE_INTTYPES_H

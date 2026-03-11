@@ -1,18 +1,19 @@
 # Process this file with autoconf to produce a configure script.
 
 ## Initialize Autoconf & defined package name...
-##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
-AC_INIT([MED Fichier],2.3.5,[eric.fayolle@edf.fr],med)
+##Lors de la sortie d'une nouvelle release mettre ï¿½ jour les champs suivants
+##Mettre Ã  jour le numÃ©ro de package
+AC_INIT([MED Fichier],2.3.6,[eric.fayolle@edf.fr],med)
 
-##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
+##Lors de la sortie d'une nouvelle release mettre ï¿½ jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am
-##Modifiez si necessaire les numéros de versions dans la documentation
-##Ne pas oubliez d'utiliser la dernière version des autotools
-##Mettre à jour le ChangeLog et le README
-##Mettre à jour la table de versionement des APIs internes (en C et en F)
+##Modifiez si necessaire les numï¿½ros de versions dans la documentation
+##Ne pas oubliez d'utiliser la derniï¿½re version des autotools
+##Mettre ï¿½ jour le ChangeLog et le README
+##Mettre ï¿½ jour la table de versionement des APIs internes (en C et en F)
 MED_NUM_MAJEUR=2
 MED_NUM_MINEUR=3
-MED_NUM_RELEASE=5
+MED_NUM_RELEASE=6
 AC_SUBST(MED_NUM_MAJEUR)
 AC_SUBST(MED_NUM_MINEUR)
 AC_SUBST(MED_NUM_RELEASE)
@@ -47,13 +48,21 @@ MED_CHECK_MESGERR
 
 # Checks for programs.
 AC_LIBTOOL_WIN32_DLL
-AC_PROG_LIBTOOL
+#DEPRECATED AC_PROG_LIBTOOL
+LT_INIT
 AC_PROG_CPP
 AC_PROG_CC
 AC_PROG_F77
-AC_PROG_CXX
 AC_F77_LIBRARY_LDFLAGS
 AC_F77_WRAPPERS
+
+AC_PROG_CXX
+CXX_DIRNAME=`AS_DIRNAME(["$CXX"])`
+CXX_BASENAME=`AS_BASENAME(["$CXX"])`
+AC_CHECK_PROG([CXXOK],[$CXX_BASENAME],[yes],[no],[$PATH$PATH_SEPARATOR$CXX_DIRNAME$PATH_SEPARATOR],[])
+if test "X$CXXOK" = "Xno"; then
+  AC_MSG_ERROR([Can't find a valid CXX compiler, please verify your env. var. PATH])
+fi
 
 MED_CHECK_F90
 AM_CONDITIONAL([WITHF90],[ test -n "$FC" ])
@@ -73,6 +82,12 @@ AC_CHECK_PROG([SED],[sed],[yes],[no],[],[])
 
 if test "X$SED" = "Xno"; then
   AC_MSG_ERROR([Can't find sed command, please verify your env. var. PATH])
+fi
+
+## LOOKING FOR awk program
+AC_PROG_AWK
+if test "X$AWK" = "X"; then
+  AC_MSG_ERROR([Can't find awk command, please verify your env. var. PATH])
 fi
 
 ## Check for cp  
@@ -111,11 +126,15 @@ AC_CHECK_FUNCS([ftime gettimeofday])
 ## Check For HDF5
 MED_CHECK_HDF5
 
+LT_OUTPUT
 
-AC_OUTPUT([Makefile
+MED_SUMMARY
+
+AC_CONFIG_FILES([Makefile
 	   include/Makefile
 	   include/med.h
 	   include/med_utils.h
+           src/libmed2.settings
            src/Makefile
 	   src/ci/Makefile
            src/fi/Makefile
@@ -152,4 +171,8 @@ AC_OUTPUT([Makefile
 	   doc/png/Makefile
 	   doc/tests/Makefile])
 
+
+AC_OUTPUT
+
+cat src/libmed2.settings
 

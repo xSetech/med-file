@@ -15,10 +15,11 @@
 * INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
 *
 *************************************************************************/
-#include <string.h>
 
 
-#define MESGERR
+#ifndef MESGERR
+#define MESGERR 1
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -26,6 +27,7 @@ extern "C" {
 
 #include "med_config.h"
 #include "med_outils.h"
+#include <string.h>
 
 #ifdef __cplusplus
 }

@@ -8,11 +8,11 @@ nodist_EXTRA_test10_SOURCES = dummy.cxx
 nodist_EXTRA_test11_SOURCES = dummy.cxx
 
 LDADD = $(top_builddir)/src/libmedC.la
-EXTRA_DIST = test10.sh test11.sh
+EXTRA_DIST = test10.sh test11.sh test31.sh
 
 
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
-		EXECDIR="$(abs_builddir)/.." CP=${CP} CPYMED="yes"
+		EXECDIR="$(abs_builddir)/.." CP=${CP} CPYMED="yes" AWK=${AWK}
 
 TESTS_LEC = ../test3.sh ../test5.sh ../test7.sh ../test9.sh \
 	test11.sh ../test13.sh ../test15.sh ../test17.sh \
@@ -22,7 +22,7 @@ TESTS_LEC = ../test3.sh ../test5.sh ../test7.sh ../test9.sh \
 TESTS_ECR = ../test1.sh ../test2.sh ../test4.sh ../test6.sh \
 	../test8.sh test10.sh ../test12.sh ../test14.sh ../test16.sh \
 	../test18.sh ../test19.sh ../test20.sh ../test21.sh ../test23.sh \
-	../test25.sh ../test27.sh ../test29.sh ../test31.sh
+	../test25.sh ../test27.sh ../test29.sh test31.sh
 
 TESTS =  $(TESTS_ECR) $(TESTS_LEC)
 
@@ -41,6 +41,7 @@ CLEANFILES = \
 ./test18.med\
 ./test19.med\
 ./test20.med\
+./test20-0.med\
 ./test21.med\
 ./test23.med\
 ./test25.med\
@@ -66,4 +67,4 @@ CLEANFILES = \
 ./test6.dump\
 ./test8.dump
 
-SUBDIRS = dumps.ref
+SUBDIRS = dumps.ref .

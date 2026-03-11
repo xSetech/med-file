@@ -1,3 +1,17 @@
+Modification dans la version 2.3.6 :
+
+- ID 59 : Support HDF5-1.6.8 ou 1.6 au choix
+
+- ID 73 : Fonctionnement des tests MED identique quelque soit la version de HDF utilisée
+
+- ID 35 : Suppression des blancs terminaux dans les noms de maillages/champs par medimport
+
+- ID 68 : Corrections diverses pour portage GCC4.4.0
+
+- ID 74 : Modifications pour faciliter le portage Windows
+
+- ID 61 : Taille des noms des variables scalaires
+
 Modification dans la version 2.3.5 :
 
 - ID 67 : Problème de lecture des types géométriques en correspondance dans des joints en F90 avec int64

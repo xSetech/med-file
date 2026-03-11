@@ -1,3 +1,20 @@
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 #include <stdio.h>
 #include <med_config.h>
 #include <med_misc.h>
@@ -52,7 +69,11 @@ MedFuncType _MEDversionedApi( char * key, med_int majeur,
     itrelease = irelease; 
     while ( ( func == (MedFuncType)NULL) && (minrelease <= itrelease ) ) {
 
+#ifdef PPRO_NT
+      n = _snprintf(version,4,"%d%d%d",imajeur,imineur,itrelease);
+#else
       n = snprintf(version,4,"%d%d%d",imajeur,imineur,itrelease);
+#endif
       if ( (n < 0) || (n > 3) ) {
 	MESSAGE("Impossible d'obtenir un numéro de version valide : ");
 	version[3]='\0';
@@ -70,7 +91,11 @@ MedFuncType _MEDversionedApi( char * key, med_int majeur,
      uniquement des routines en x.y.0 ;  x.y+1.* et x.y.* étant incompatible 
      et  x.y.0 et x.y.a étant compatible, x.y.a n'apparait pas dans la table
      de versionement */
+#ifdef PPRO_NT
+  n = _snprintf(version,4, IFORMAT IFORMAT IFORMAT,majeur,mineur,0);
+#else
   n = snprintf(version,4, IFORMAT IFORMAT IFORMAT,majeur,mineur,0);
+#endif
   if ( (n < 0) || (n > 3) ) {
     MESSAGE("Impossible d'obtenir un numéro de version valide : ");
     version[3]='\0';

@@ -16,7 +16,9 @@
 *
 *************************************************************************/
 
-#define MESGERR
+#ifndef MESGERR
+#define MESGERR 1
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,6 +26,7 @@ extern "C" {
 
 #include "med_config.h"
 #include "med_outils.h"
+#include <string.h>
 
 #ifdef __cplusplus
 }

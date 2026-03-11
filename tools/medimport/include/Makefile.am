@@ -1,5 +1,7 @@
 ## For having included files in DISTribution & INSTallation
 include_HEADERS = \
+medimport_win_dll.h \
+medimportcxx_win_dll.h \
 MEDimport.h \
 MEDimport.hxx 
 
@@ -9,3 +11,5 @@ MAJ_231_232.h \
 med21.h \
 med_hdfi21.h \
 med_hdfi231.h
+
+MAINTAINERCLEANFILES = Makefile.in

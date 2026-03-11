@@ -1,3 +1,19 @@
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
 #include "MEDversionedApi.hxx"
 
 extern "C" {
@@ -17,7 +33,7 @@ MED_VERSIONED_API& MED_VERSIONED_API::Instance() {
 void MED_VERSIONED_API::f77ApiIsSet() {
   //SSCRUTE ("initMedVersionedApiF thing");
   _f77ApiIsSet=true;
-};
+}
 
 // Le mécanisme de driver permet de faire évoluer la représentation des informations 
 // dans les fichiers MED nouvellement crées en restant
@@ -132,12 +148,13 @@ MedFuncType MED_VERSIONED_API::operator[]( const keyType & c ) const
 }
 
 
-extern "C" MedFuncType 
-getVersionedApi(const char * const keycharpart,
-		const char * const keynumpart) {
-  return MedVersionedApi[std::string(keycharpart)+std::string(keynumpart)];
-}
+extern "C" {
+  MedFuncType getVersionedApi(const char * const keycharpart,
+			      const char * const keynumpart) {
+    return MedVersionedApi[std::string(keycharpart)+std::string(keynumpart)];
+  }
 
-extern "C" void f77ApiIsSet(void * obj) {
-  static_cast<MED_VERSIONED_API*>(obj)->f77ApiIsSet();
+  void f77ApiIsSet(void * obj) {
+    static_cast<MED_VERSIONED_API*>(obj)->f77ApiIsSet();
+  }
 }

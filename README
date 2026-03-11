@@ -42,13 +42,13 @@ BLUEGENE
 2.2	Logiciels necessaires a l'installation
 
 a. HDF 5-1.6.4 (http://hdf.ncsa.uiuc.edu).
-a1. Variable d'environement HDF5HOME positionnée à l'emplacement d'HDF5
-    ou utilisation de l'option --with-hdf5=<hdf5 path> à l'étape de configuration.
-    Si aucune option n'est utilisée, med cherche hdf dans /usr.
+a1. Variable d'environement HDF5HOME positionnï¿½e ï¿½ l'emplacement d'HDF5
+    ou utilisation de l'option --with-hdf5=<hdf5 path> ï¿½ l'ï¿½tape de configuration.
+    Si aucune option n'est utilisï¿½e, med cherche hdf dans /usr.
 
 b. libz
-b1. Si vous compilez en dynamique hdf5 doit pouvoir être trouvé soit
-    dans le système (/usr/lib) soit par la variable LD_LIBRARY_PATH.
+b1. Si vous compilez en dynamique hdf5 doit pouvoir ï¿½tre trouvï¿½ soit
+    dans le systï¿½me (/usr/lib) soit par la variable LD_LIBRARY_PATH.
 
 c. compilateur C, F77 ou F90, C++
  
@@ -62,31 +62,31 @@ make install ou make install-strip
 
 Remarques :
 
-- la bibliothèque MED utilise le C++ depuis sa version 2.3.2.
+- la bibliothï¿½que MED utilise le C++ depuis sa version 2.3.2.
 
 - Il est possible de compiler uniquement la bibliotheque MED en
   version statique ou dynamique en utilisant respectivement les options 
   du configure --disable-shared  ou --disable-static.
 
-  Dans le cas d'une compilation statique, il est necessaire de préciser
-  le(s) nom(s) et le(s) chemin(s) d'accès à la bibliothèque C++ pour l'édition des liens 
-  des tests fortran (soit au moment du configure soit à la commande make ) :
+  Dans le cas d'une compilation statique, il est necessaire de prï¿½ciser
+  le(s) nom(s) et le(s) chemin(s) d'accï¿½s ï¿½ la bibliothï¿½que C++ pour l'ï¿½dition des liens 
+  des tests fortran (soit au moment du configure soit ï¿½ la commande make ) :
 
   	ex : make FTLDFLAGS="-L/usr/lib/gcc-lib/i486-linux/3.3.5/" FTLIBS="-lstdc++"
 
-  Pourquoi cette exception à la génération des tests fortran en mode statique ? :
+  Pourquoi cette exception ï¿½ la gï¿½nï¿½ration des tests fortran en mode statique ? :
 
-  L'utilisation du linker C++ automatiserait l'apport de la bibliothèque C++
-  dont le nom n'est pas standardisé. Malheureusement, certains conpilateurs fortran
-  ne proposent pas une bibliothèque comme libfrtbegin.a du g77 (contenant le main)
-  mais ajoutent le main à l'édition des liens par un fichier spécifique main.o.
-  La conséquence est que les autotools ne peuvent détecter cette situation et à 
-  l'édition des liens C++ aucun main n'est défini. A cause de ces spécificités,
-  nous avons choisi de laisser une édition des liens via le fortran. 
-  Lors d'une utilisation de bibliothèques dynamiques sur des plateformes qui 
-  supportent les dépendances entre bilbiothèques il n'est pas necessaire
-  de définir le LDFLAGS car une dépendance à la bibliothèque C++ est inscrite
-  dans la bibliothèque med.
+  L'utilisation du linker C++ automatiserait l'apport de la bibliothï¿½que C++
+  dont le nom n'est pas standardisï¿½. Malheureusement, certains conpilateurs fortran
+  ne proposent pas une bibliothï¿½que comme libfrtbegin.a du g77 (contenant le main)
+  mais ajoutent le main ï¿½ l'ï¿½dition des liens par un fichier spï¿½cifique main.o.
+  La consï¿½quence est que les autotools ne peuvent dï¿½tecter cette situation et ï¿½ 
+  l'ï¿½dition des liens C++ aucun main n'est dï¿½fini. A cause de ces spï¿½cificitï¿½s,
+  nous avons choisi de laisser une ï¿½dition des liens via le fortran. 
+  Lors d'une utilisation de bibliothï¿½ques dynamiques sur des plateformes qui 
+  supportent les dï¿½pendances entre bilbiothï¿½ques il n'est pas necessaire
+  de dï¿½finir le LDFLAGS car une dï¿½pendance ï¿½ la bibliothï¿½que C++ est inscrite
+  dans la bibliothï¿½que med.
 
 - Pour compiler les tests en Fortran90 vous devez utiliser l'option 
   --with-f90=<nom du compilateur F90>  ou 
@@ -94,8 +94,8 @@ Remarques :
 
   Configurez par la commande : ./configure --prefix=<repertoire cible> F77=pgf90 --with-f90=pgf90
 
-  Il est necessaire d'utiliser le compilateur F90 également pour compiler l'interface fortran
-  de la biliothèque.
+  Il est necessaire d'utiliser le compilateur F90 ï¿½galement pour compiler l'interface fortran
+  de la biliothï¿½que.
 
 - Pour compiler la bibliotheque en mode debug utilisez : 
 
@@ -112,17 +112,17 @@ Remarques :
   CXX=<mon compilo cplusplus> CXXFLAGS=<mes options cplusplus> \
   --prefix=<repertoire cible>
 
-- Pour spécifier où se trouve HDF5 sans utiliser la variable 
+- Pour spï¿½cifier oï¿½ se trouve HDF5 sans utiliser la variable 
   d'environnement HDF5HOME utilisez : --with-hdf5=<path> 
 
-- Pour désactiver l'affichage de messages d'erreur sur la sortie erreur utiliser l'option
+- Pour dï¿½sactiver l'affichage de messages d'erreur sur la sortie erreur utiliser l'option
   --enable-msgerr=false ou --disable-msgerr
 
-- MED se base sur la taille des entiers F77 pour définir la taille du med_int. Les
-  options de compilation concernant la taille des entiers sont testées à l'étape
+- MED se base sur la taille des entiers F77 pour dï¿½finir la taille du med_int. Les
+  options de compilation concernant la taille des entiers sont testï¿½es ï¿½ l'ï¿½tape
   de configuration par l'execution d'un test. 
-  Si la détection ne fonctionne pas, ou si vous utilisez un cross-compiler vous pouvez
-  spécifier le type C du med_int par l'option --with-med_int=<mon type "C", int, long ...>.
+  Si la dï¿½tection ne fonctionne pas, ou si vous utilisez un cross-compiler vous pouvez
+  spï¿½cifier le type C du med_int par l'option --with-med_int=<mon type "C", int, long ...>.
   La taille de l'entier Fortran doit correspondre au type "C".
   
 
@@ -143,16 +143,16 @@ FTLDFLAGS="-L/logiciels/workshop-6.0/SUNWspro/WS6/lib/" \
 FTLIBS="-lcx -lCrun -lCstd"
 	
   Notez l'apparition du -silent qui permet au configure de detecter correctement
-  la capacité de ce compilateur à générer une bibliothèque dynamique.
-  Sans ce flag f77 écrit sur la stderr le nom de la routine en cours de compilation
-  ce qui est détecté comme une erreur au configure.
+  la capacitï¿½ de ce compilateur ï¿½ gï¿½nï¿½rer une bibliothï¿½que dynamique.
+  Sans ce flag f77 ï¿½crit sur la stderr le nom de la routine en cours de compilation
+  ce qui est dï¿½tectï¿½ comme une erreur au configure.
 
 
 - Sous OSF/1 :
 
-	Par défaut le configure utilisé positionne la taille des entiers à 64bits,
-	pour désactiver cette fonctionnalité utiliser --disable-int64. Prendre garde à 
-	positionner les FFLAGS fortran de façon adéquate (-integer_size 64).
+	Par dï¿½faut le configure utilisï¿½ positionne la taille des entiers ï¿½ 64bits,
+	pour dï¿½sactiver cette fonctionnalitï¿½ utiliser --disable-int64. Prendre garde ï¿½ 
+	positionner les FFLAGS fortran de faï¿½on adï¿½quate (-integer_size 64).
 
 F77=f90 
 FFLAGS="-fast -r8 -integer_size 64 -arch host -tune host"
@@ -169,37 +169,28 @@ F90=f90
 
  Dans cette configuration :
 
-  - Le test de la taille du med_int échoue car des symboles définis dans des bibliothèques F77 PGI
-    ne sont pas fournis à l'édition des liens du test. 
-    Ce test possède un programe principal en C et une routine F77.
-    Le problème est que si l'on ajoute le contenu de $(FTLIBS) à l'édition des liens, le test fontionne
-    avec PGI mais plus sous G77/GCC pour cause d'une définition multiple du main ( par le test c et par la
-    bilbiothèque libfrtbegin ).
+  - Le test de la taille du med_int ï¿½choue car des symboles dï¿½finis dans des bibliothï¿½ques F77 PGI
+    ne sont pas fournis ï¿½ l'ï¿½dition des liens du test. 
+    Ce test possï¿½de un programe principal en C et une routine F77.
+    Le problï¿½me est que si l'on ajoute le contenu de $(FTLIBS) ï¿½ l'ï¿½dition des liens, le test fontionne
+    avec PGI mais plus sous G77/GCC pour cause d'une dï¿½finition multiple du main ( par le test c et par la
+    bilbiothï¿½que libfrtbegin ).
 
 - Sous Linux avec compilateur gfortran avec entiers fortran 64bits
 
 	./configure --prefix=/local/med-2.3.5_64.bin --with-f90=gfortran F77=gfortran FFLAGS="-fdefault-integer-8" FCFLAGS="-fdefault-integer-8"
 
-  Ne pas oublier de positionner FCFLAGS pour que les bonnes options soient utilisées pour le Fortran 90.
+  Ne pas oublier de positionner FCFLAGS pour que les bonnes options soient utilisï¿½es pour le Fortran 90.
 
 - sous BULL Novascale 4040 Linux 64 :
 
 ./configure --prefix=/home02/salome/ERIC/med-2.3.4_64.bin --with-f90=ifort FFLAGS="-i8" FCFLAGS="-i8"
 
-- Sous BlueGene
+- Sous BlueGene L
 
-	 ./configure CPPFLAGS=-I/bgl/BlueLight/ppcfloor/bglsys/include \
-CC=/bgl/local/bin/mpcc CFLAGS=" -g -qmaxmem=-1 -qarch=440d -qtune=440 -O3" \
-F77=/bgl/local/bin/mpxlf FFLAGS="-g -qmaxmem=-1 -qarch=440d -qtune=440 -O3" \
-CXX="/bgl/local/bin/mpCC" CXXFLAGS="-g -qmaxmem=-1 -qarch=440d -qtune=440 -O3 -DMPICH_SKIP_MPICXX -DMPICH_IGNORE_CXX_SEEK"\
-LDFLAGS=" -L/bgl/BlueLight/ppcfloor/bglsys/lib -L/bgl/BlueLight/V1R3M1_400_2006-061024/ppc/blrts-gnu/powerpc-bgl-blrts-gnu/lib/ -L/gpfs2/home/saturne/opt/zlib-1.2.1/arch/bgl/lib" \
-LIBS=" -lnss_files -lnss_dns -lresolv -lc -lnss_files -lnss_dns -lresolv -lz" \
---disable-shared --with-med_int=int --with-hdf5=/gpfs2/home/saturne/opt/hdf5-1.6.5/arch/bgl
+./configure CPPFLAGS="-I/bgl/BlueLight/ppcfloor/bglsys/include" CC=/bgl/BlueLight/ppcfloor/bglsys/bin/mpixlc CFLAGS="-g -qmaxmem=-1 -qarch=440d -qtune=440 -O3" F77=/bgl/BlueLight/ppcfloor/bglsys/bin/mpixlf77 FFLAGS="-g -qmaxmem=-1 -qarch=440d -qtune=440 -O3" CXX=/bgl/BlueLight/ppcfloor/bglsys/bin/mpixlcxx CXXFLAGS="-g -qmaxmem=-1 -qarch=440d -qtune=440 -O3 -DMPICH_SKIP_MPICXX -DMPICH_IGNORE_CXX_SEEK" LDFLAGS="-L/bgl/BlueLight/ppcfloor/bglsys/lib -L/bgl/BlueLight/ppcfloor/blrts-gnu/powerpc-bgl-blrts-gnu/lib -L/gpfs2/home/saturne/opt/zlib-1.2.1/arch/bgl/lib" LIBS="-lnss_files -lnss_dns -lresolv -lc -lnss_files -lnss_dns -lresolv -lz" --disable-shared --with-med_int=int --with-hdf5=/gpfs2/home/med/opt/hdf5-1.6.5/arch/bgl --prefix=/gpfs2/home/med/med-2.3.6
 
-
-	make FTLDFLAGS="-L/bgl/BlueLight/V1R3M1_400_2006-061024/ppc/blrts-gnu/powerpc-bgl-blrts-gnu/lib/ -L/opt/ibmcmp/vacpp/bg/8.0/blrts_lib/ -L/bgl/BlueLight/V1R3M1_400_2006-061024/ppc/blrts-gnu/powerpc-bgl-blrts-gnu/lib/" \
-FTLIBS="-lstdc++ -libmc++ -lsupc++ -lnss_files -lnss_dns -lresolv"
-
+make FTLDFLAGS="-L/bgl/BlueLight/ppcfloor/blrts-gnu/powerpc-bgl-blrts-gnu/lib -L/opt/ibmcmp/vacpp/bg/9.0/lib/ -L/bgl/BlueLight/ppcfloor/blrts-gnu/powerpc-bgl-blrts-gnu/lib" FTLIBS="-lstdc++ -libmc++ -lsupc++ -lnss_files -lnss_dns -lresolv" 
 
 3.	Utilitaires
 
@@ -207,11 +198,11 @@ Trois utilitaires sont compiles et installes dans <repertoire cible>/bin.
 Ce sont :
 - mdump (xmdump) : outil de dump d'un fichier MED au format V2.3.
 - medimport : traducteur de fichier V2.1 vers V2.3.
-- mdeconforme : vérificateur de conformité de fichier.
+- mdeconforme : vï¿½rificateur de conformitï¿½ de fichier.
 
 4.	Documentation
 
-Toute la documentation est presente dans le répertoire
+Toute la documentation est presente dans le rï¿½pertoire
 <reperoire cible>/doc. Il s'agit d'une documentation en ligne
 au format HTML.
 

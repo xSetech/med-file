@@ -16,7 +16,9 @@
 *
 *************************************************************************/
 
-#define MESGERR
+#ifndef MESGERR
+#define MESGERR 1
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -66,7 +68,7 @@ void MAJ_231_232_champs(med_idt fid)
     unit = (char*) malloc(ncomp*MED_TAILLE_PNOM+1);
     EXIT_IF(unit == NULL,NULL,NULL);
       
-    rett = MEDchampInfo(fid,i+1,nomcha,&typcha,comp,unit,ncomp);
+    rett = MED231champInfoEtRen(fid,i+1,nomcha,&typcha,comp,unit,ncomp);
     if ( rett < 0 ) {
       MESSAGE("Erreur à la demande d'information sur les champs ");
       exit(1);

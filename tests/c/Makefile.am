@@ -3,7 +3,7 @@ include $(top_srcdir)/config/automake.common
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no"
 
-#OUTPUT="yes" CHECKER="valgrind"
+#TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="valgrind"
 
 testcdir = $(bindir)/testc
 
@@ -106,6 +106,7 @@ CLEANFILES = \
 ./test16.med\
 ./test18.med\
 ./test19.med\
+./test20-0.med\
 ./test20.med\
 ./test21.med\
 ./test23.med\

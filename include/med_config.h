@@ -1,6 +1,9 @@
 /* include/med_config.h.  Generated from med_config.h.in by configure.  */
 /* include/med_config.h.in.  Generated from configure.ac by autoheader.  */
 
+/* Define this to an absolute name of <H5public.h>. */
+#define ABSOLUTE_H5PUBLIC_H "///local/hdf5-1.6.4.bin//include/H5public.h"
+
 /* Define to dummy `main' function (if any) required to link to the Fortran
    libraries. */
 /* #undef F77_DUMMY_MAIN */
@@ -10,7 +13,7 @@
 #define F77_FUNC(name,NAME) name ## _
 
 /* As F77_FUNC, but for C identifiers containing underscores. */
-#define F77_FUNC_(name,NAME) name ## __
+#define F77_FUNC_(name,NAME) name ## _
 
 /* Define if F77 and FC dummy `main' functions are identical. */
 /* #undef FC_DUMMY_MAIN_EQ_F77 */
@@ -19,13 +22,16 @@
 #define HAVE_DLFCN_H 1
 
 /* The size of a Fortran integer, as computed by sizeof. */
-/* #undef HAVE_F77INT64 */
+#define HAVE_F77INT64 /**/
 
 /* Define to 1 if you have the `ftime' function. */
 #define HAVE_FTIME 1
 
 /* Define to 1 if you have the `gettimeofday' function. */
 #define HAVE_GETTIMEOFDAY 1
+
+/* Define to 1 if you have the <H5public.h> header file. */
+#define HAVE_H5PUBLIC_H 1
 
 /* Define to 1 if you have the <inttypes.h> header file. */
 #define HAVE_INTTYPES_H 1
@@ -77,7 +83,7 @@
 #define LT_OBJDIR ".libs/"
 
 /* Displaying explicit error messages. */
-#define MESGERR /**/
+#define MESGERR 1
 
 /* Name of package */
 #define PACKAGE "med"
@@ -89,22 +95,22 @@
 #define PACKAGE_NAME "MED Fichier"
 
 /* Define to the full name and version of this package. */
-#define PACKAGE_STRING "MED Fichier 2.3.5"
+#define PACKAGE_STRING "MED Fichier 2.3.6"
 
 /* Define to the one symbol short name of this package. */
 #define PACKAGE_TARNAME "med"
 
 /* Define to the version of this package. */
-#define PACKAGE_VERSION "2.3.5"
+#define PACKAGE_VERSION "2.3.6"
 
 /* The size of a Fortran `integer', as computed by sizeof. */
-#define SIZEOF_FORTRAN_INTEGER 4
+#define SIZEOF_FORTRAN_INTEGER 8
 
 /* The size of `int', as computed by sizeof. */
-#define SIZEOF_INT 4
+/* #undef SIZEOF_INT */
 
 /* The size of `long', as computed by sizeof. */
-/* #undef SIZEOF_LONG */
+#define SIZEOF_LONG 8
 
 /* Define to 1 if you have the ANSI C header files. */
 #define STDC_HEADERS 1
@@ -113,7 +119,7 @@
 #define TIME_WITH_SYS_TIME 1
 
 /* Version number of package */
-#define VERSION "2.3.5"
+#define VERSION "2.3.6"
 
 /* Define to empty if `const' does not conform to ANSI C. */
 /* #undef const */

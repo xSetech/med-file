@@ -459,14 +459,14 @@ MEDcoordLire(med_idt fid, char *maa, med_int edim, med_float *coo,
 <LI> <B>Signature</B> :
 
 <PRE>
-      subroutine efcool(fid, maa, mdim,coo,modswt,
+      subroutine efcool(fid, maa, mdim, coo, modswt,
      1                  numco,pfltab,psize, 
      1                  typrep,nom,unit,cret)
 
       character *(*) maa
       real*8 coo(*)
       integer mdim
-      integer fid,typrep,n,cret,modswt
+      integer fid,typrep,cret,modswt
       integer pfltab(*),psize, numco
       character *(*) nom, unit
 </PRE>
@@ -2309,7 +2309,7 @@ MEDnoeudsLire(med_idt fid,char *maa,med_int mdim, med_float *coo,
 	subroutine efnoel(fid,maa,mdim,coo,modswt,rep,nomcoo,
      &                  unicoo,nom,inom,num,inum,fam,n,cret)
 
-	integer fid,mdim,rep,nnoe,cret,modcoo
+	integer fid,mdim,rep,n,cret,modswt
         integer num(*),fam(*)
 	logical inom,inum
 	real*8 coo(*)
@@ -2406,7 +2406,7 @@ MEDelementsEcr(med_idt fid,char *maa,med_int mdim,med_int *con,med_mode_switch m
 <LI> <B>Nom</B> : <B>efelee</B>
 <LI> <B>Signature</B> :
 <PRE>
-	subroutine efelee (fid,maa,mdim,con,typswt,nom,inom,
+	subroutine efelee (fid,maa,mdim,con,modswt,nom,inom,
      &                     num,inum,fam,n,typent,typgeo,
      &                     typcon,cret)
 

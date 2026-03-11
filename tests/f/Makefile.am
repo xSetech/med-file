@@ -3,7 +3,7 @@ include $(top_srcdir)/config/automake.common
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no"
 
-AM_LDFLAGS = $(FTLDFLAGS)
+AM_LDFLAGS+= $(FTLDFLAGS)
 LIBS += $(FTLIBS)
 AM_LIBTOOLFLAGS = --tag=F77
 

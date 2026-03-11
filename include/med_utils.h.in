@@ -1,24 +1,25 @@
-/*************************************************************************
-* COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
-* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
-* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
-* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
-* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
-*
-* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
-* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
-* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
-* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
-*
-* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
-* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
-* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
-*
-*************************************************************************/
-#include <stdlib.h>
+/*  This file is part of MED.
+ *
+ *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
 
 # ifndef __UTILITES_H__
 # define __UTILITES_H__
+
+#include <stdlib.h>
+#include <med_exit_if.h>
 
 /* pour indiquer le statut des arguments des fonctions. */
 
@@ -138,9 +139,13 @@
 # define IFORMAT_int "%d"
 # define IFORMAT_long "%ld"
 # define IFORMAT IFORMAT_@LONG_OR_INT@
-extern void exit_if(char * fichier,int ligne, int condition,char * message, char * arg);
 
-# ifdef MESGERR
+#if ! defined(MESGERR)
+#error "Explicit error messages must be either activated or deactivated, hence MESGERR macro must be defined."
+#error "Verify that you include med_utils.h after med_config.h, thanks."
+#endif
+
+# if MESGERR == 1
 
 
 /* --- Pour tracer sur la stderr l'execution d"une instruction.                         --- */
@@ -280,7 +285,7 @@ extern void exit_if(char * fichier,int ligne, int condition,char * message, char
 
 
 
-# else		/* # ifdef MESGERR */
+# else		/* # if MESGERR */
 
 
 
@@ -307,7 +312,7 @@ extern void exit_if(char * fichier,int ligne, int condition,char * message, char
 # define FIN(nom)
 # define EXIT_IF(expression,message,arg)
 
-# endif		/* # ifdef MESGERR */
+# endif		/* # if MESGERR */
 
 
 # endif		/* # ifndef __UTILITES_H__ */

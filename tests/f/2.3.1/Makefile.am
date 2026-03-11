@@ -1,9 +1,9 @@
 include $(top_srcdir)/config/automake.common
 
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
-		EXECDIR="$(abs_builddir)/.." CP=${CP} CPYMED="yes"
+		EXECDIR="$(abs_builddir)/.." CP=${CP} CPYMED="yes" AWK=${AWK}
 
-AM_LDFLAGS = $(FTLDFLAGS)
+AM_LDFLAGS+= $(FTLDFLAGS)
 LIBS      += $(FTLIBS)
 AM_LIBTOOLFLAGS = --tag=F77
 
@@ -22,13 +22,13 @@ EXTRA_LEC       = test11.sh
 TESTS_LEC = ../test3.sh ../test22.sh ../test24.sh ../test26.sh ../test28.sh \
 	    ../test32.sh ../test33.sh $(myTESTS_LEC)
 
-TESTS_ECR = ../test1.sh ../test2.sh ../test4.sh ../test6.sh \
+TESTS_ECR = ../test1.sh test2.sh ../test4.sh ../test6.sh \
 	../test8.sh test10.sh ../test12.sh ../test14.sh ../test16.sh \
 	../test18.sh ../test19.sh ../test20.sh ../test21.sh ../test23.sh \
-	../test25.sh ../test27.sh ../test29.sh ../test31.sh
+	../test25.sh test27.sh ../test29.sh test31.sh
 
 test10_SOURCES = test10.f
-EXTRA_ECR = test10.sh 
+EXTRA_ECR = test10.sh test2.sh test27.sh test31.sh
 PROG_ECR  = test10
 
 TESTS =  $(TESTS_ECR) $(TESTS_LEC) 
@@ -79,4 +79,4 @@ CLEANFILES = \
 ./test6.dump\
 ./test8.dump
 
-SUBDIRS = dumps.ref
+SUBDIRS = dumps.ref .

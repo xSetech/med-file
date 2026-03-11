@@ -1,20 +1,19 @@
-/*************************************************************************
- * COPYRIGHT (C) 1999 - 2007  EDF R&D, CEA/DEN
- * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
- * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
- * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
- * EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
- *  
- * THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
- * WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
- * MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
- * LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
+/*  This file is part of MED.
  *
- * YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
- * ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
- * INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
+ *  COPYRIGHT (C) 1999 - 2009  EDF R&D, CEA/DEN
+ *  MED is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Lesser General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
  *
- *************************************************************************/
+ *  MED is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU Lesser General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Lesser General Public License
+ *  along with MED.  If not, see <http://www.gnu.org/licenses/>.
+ */
 
 /* L'utilisation des med_utils n'est pas optionelle
    dans l'outil medimport, elle revet cependant deux
@@ -22,7 +21,9 @@
    - Si -DWITH_EXCEPTION EXITIF renvoie une exception MEDerreur 
    - Sinon exécute l'instruction return */
 
-#define MESGERR
+#ifndef MESGERR
+#define MESGERR 1
+#endif
 
 
 #ifdef HAVE_STDBOOL_H
@@ -56,7 +57,11 @@ int HAVE_MEDimport=1;
 #include <stdio.h>
 #include <string.h>
 
-#include <libgen.h>
+#ifdef PPRO_NT
+# include <stdlib.h>
+#else
+# include <libgen.h>
+#endif
 
 #ifdef __cplusplus
 }
@@ -85,9 +90,9 @@ static void MAJ_version(med_idt fid)
   med_int majeur, mineur, release;
 
   /* On ecrit le bon numero de version */
-  majeur = MED_NUM_MAJEUR ;
-  mineur = MED_NUM_MINEUR ;
-  release = MED_NUM_RELEASE ;
+  majeur  = MED_NUM_MAJEUR ;
+  mineur  = MED_NUM_MINEUR ;
+  release = MED_NUM_RELEASE;
   gid = _MEDdatagroupOuvrir(fid,MED_INFOS);
   if (gid < 0)
     gid = _MEDdatagroupCreer(fid,MED_INFOS);
@@ -116,6 +121,11 @@ int MEDimport(char * filein, char *  fileout) {
   char chemin_liens[MED_TAILLE_LIENS+1];
   char version[9];
   int MAJ_21_22 = 0, MAJ_231_232 = 0;
+#ifdef PPRO_NT
+  char *drive, *dir, *ext;
+#endif
+
+  EXIT_IF(filein == NULL,"Le nom du fichier d'entrée est vide : ", filein);
 
   hasfileout = strcmp(fileout,"");
   if ( hasfileout ) {
@@ -126,8 +136,11 @@ int MEDimport(char * filein, char *  fileout) {
     tmp          = (char *) malloc(sizeof(char)*(_fileoutsize+1));
     strcpy(tmp,filein);
     strcat(tmp,"2.3");
-    EXIT_IF(_fileout == NULL,NULL,NULL);
+#ifdef PPRO_NT
+    _splitpath( tmp, drive, dir, _fileout, ext );
+#else
     _fileout     = basename(tmp);
+#endif
     _fileoutsize = strlen(_fileout);
 
   }
@@ -227,6 +240,9 @@ int MEDimport(char * filein, char *  fileout) {
     fprintf(stdout,"- Lancement de la mise à jour des champs de résultats ... \n");
     MAJ_231_232_champs(fid);
     fprintf(stdout,"  Champs(s) : ... OK ...\n");
+    fprintf(stdout,"- Lancement de la mise à jour des noms de maillages ... \n");
+    MAJ_231_232_maillages(fid);
+    fprintf(stdout,"  Noms(s) de maillage(s): ... OK ...\n");
   }
 
   /* Fermeture du fichier */
