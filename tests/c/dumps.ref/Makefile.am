@@ -41,9 +41,7 @@ check-local:\
 ./test2.dump\
 ./test4.dump\
 ./test6.dump\
-./test8.dump\
-./test34.dump\
-./test34b.dump
+./test8.dump
 
 
 
@@ -78,9 +76,7 @@ CLEANFILES = \
 ./test2.dump\
 ./test4.dump\
 ./test6.dump\
-./test8.dump\
-./test34.dump\
-./test34b.dump
+./test8.dump
 
 EXTRA_DIST = \
 ./test12.med\
@@ -115,9 +111,7 @@ EXTRA_DIST = \
 ./test6.med\
 ./test8.med\
 ./test10-med.hdf\
-./test2-med.hdf\
-./test34.med\
-./test34b.med
+./test2-med.hdf
 
 EXTRA_DIST+= \
 ./test11b_.out\

@@ -128,13 +128,9 @@ public:
   if (pclass == NULL) printf("%s\n","Can't get class $1_basetype");
   Py_DECREF(pmod);
   pargs  = Py_BuildValue("(i)",*$1);
-  pinst  = PyObject_CallObject(pclass, pargs);
+  pinst  = PyEval_CallObject(pclass, pargs);
   if (pinst == NULL) printf("%s\n","Can't instanciate class $1_basetype");
-#if defined(SWIG_GE_40300)
-  $result=SWIG_Python_AppendOutput($result, pinst, $isvoid);
-#else
   $result=SWIG_Python_AppendOutput($result, pinst);
-#endif
 }
 
 %typemap(in,numinputs=0) TypeEnum * (TypeEnum temp) {

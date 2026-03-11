@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,8 +29,8 @@ extern void f77Api3IsSet(void * obj);
 From Fortran call of following C functions :
 - MEDfileOpen
 - MEDfileClose
-- MEDfileDescriptionWr
-- MEDfileDescriptionRd
+- MEDfileCommentWr
+- MEDfileCommentRd
 - MEDfileNumVersionRd
 - MEDfileStrVersionRd
 - MEDfileCompatibility
@@ -52,30 +52,27 @@ From Fortran call of following C functions :
 #define nmfifomn F77_FUNC(mfifomn,MFIFOMN)
 #define nmfifoun F77_FUNC(mfifoun,MFIFOUN)
 #define nmfifoex F77_FUNC(mfifoex,MFIFOEX)
-#define nmfifodx F77_FUNC(mfifodx,MFIFODX)
-#define nmfifodr F77_FUNC(mfifodr,MFIFODR)
-#define nmfifodw F77_FUNC(mfifodw,MFIFODW)
 #define nmfifexi F77_FUNC(mfifexi,MFIFEXI)
 
 
 
 #ifdef PPRO_NT
 med_idt
-MFIFVOP(const char *       const name,
-        const unsigned int       bidon,
-        const int *        const access,
-        const med_int*     const major,
-        const med_int*     const minor,
-        const med_int*     const release,
-        const med_int*     const len)
+MFIFVOP(const char const *name,
+	const unsigned int bidon,
+	const int const *access,
+	const med_int* const major,
+	const med_int* const minor,
+	const med_int* const release,
+	const med_int* const len)
 #else
 med_idt
-nmfifvop (const char *   const name,
-          const int *    const access,
-          const med_int* const major,
-          const med_int* const minor,
-          const med_int* const release,
-          const med_int* const len )
+nmfifvop (const char const *name,
+	  const int const *access,
+	  const med_int* const major,
+	  const med_int* const minor,
+	  const med_int* const release,
+	  const med_int* const len )
 #endif
 {
   char *_fn;
@@ -104,15 +101,15 @@ nmfifvop (const char *   const name,
 
 #ifdef PPRO_NT
 med_idt
-MFIFOPE(const char *       const name,
-        const unsigned int       bidon,
-        const int *        const access,
-        const med_int *    const len)
+MFIFOPE(const char const *name,
+	const unsigned int bidon,
+	const int const *access,
+	const med_int const *len)
 #else
 med_idt
-nmfifope (const char *    const  name,
-          const int *     const  access,
-          const med_int * const  len)
+nmfifope (const char const *name,
+	  const int const *access,
+	  const med_int const *len)
 #endif
 {
   char *_fn;
@@ -141,22 +138,22 @@ nmfifope (const char *    const  name,
 
 #ifdef PPRO_NT
 med_int
-MFIFNAM(med_idt *   fid,
-        const char * filename,
-        const unsigned int bidon,
-        /* const med_int * const filenamesize,  */
-        const med_int *   const filenamelen)
+MFIFNAM(med_idt *fid,
+	char const *filename,
+	const unsigned int bidon,
+	/* const med_int const *filenamesize,  */
+  	const med_int const *filenamelen)
 #else
 med_int
 nmfifnam(med_idt *fid,
-         const char * filename,
-        /* const med_int * const filenamesize,  */
-        const med_int * const filenamelen)
+	char const *filename,
+	/* const med_int const *filenamesize,  */
+        const med_int const *filenamelen)
 #endif
 {
   /* char *_fn=NULL; */
   med_int _ret=-1;
-  char *  _fs1=NULL;
+
   /* ISCRUTE(*filenamesize); */
   /* ISCRUTE(*filenamelen); */
   /* ISCRUTE_id(*fid); */
@@ -167,7 +164,7 @@ nmfifnam(med_idt *fid,
   if ( (*filenamelen != 0) &&
        ( (_ret) > (*filenamelen) ) ) return -1;
 
-  _fs1=(char *) malloc(_ret*sizeof(char)+1);
+  char *_fs1=(char *) malloc(_ret*sizeof(char)+1);
 
   _ret = (med_int) MEDfileName(*fid,_fs1, *filenamelen);
   /* SSCRUTE(_fs1); */
@@ -200,25 +197,25 @@ nmfifclo(med_idt *fid)
 
 #ifdef PPRO_NT
 med_int
-MFIFCOW(const med_idt * const fid,
-        const char * const description,
-        const unsigned int bidon,
-        const med_int *descriptionlen)
+MFIFCOW(const med_idt const *fid,
+	const char const *comment,
+	const unsigned int bidon,
+	const med_int *commentlen)
 #else
 med_int
-nmfifcow(const med_idt * const fid,
-         const char * const description,
-         const med_int *descriptionlen)
+nmfifcow(const med_idt const *fid,
+	 const char const *comment,
+	 const med_int *commentlen)
 #endif
 {
   med_int _ret;
   char* _fs1;
 
-  _fs1 = _MED2cstring((char *) description, (med_int) *descriptionlen);
+  _fs1 = _MED2cstring((char *) comment, (med_int) *commentlen);
   if (!_fs1)
-        return(-1);
+	return(-1);
 
-  _ret = (med_int) MEDfileDescriptionWr(*fid, _fs1);
+  _ret = (med_int) MEDfileCommentWr(*fid, _fs1);
 
   _MEDcstringFree(_fs1);
 
@@ -229,23 +226,23 @@ nmfifcow(const med_idt * const fid,
 
 #ifdef PPRO_NT
 med_int
-MFIFCOR(const med_idt * const fid,
-                  const char * description,
-                  const unsigned int bidon,
-                  const med_int *descriptionlen)
+MFIFCOR(const med_idt const *fid,
+		  char const *comment,
+		  const unsigned int bidon,
+		  const med_int *commentlen)
 #else
 med_int
-nmfifcor(const med_idt * const fid,
-         const char * description,
-         const med_int *descriptionlen)
+nmfifcor(const med_idt const *fid,
+	 char const *comment,
+	 const med_int *commentlen)
 #endif
 {
   med_int _ret;
   char _fs1[MED_COMMENT_SIZE+1]="";
 
-  _ret = (med_int) MEDfileDescriptionRd(*fid,_fs1);
+  _ret = (med_int) MEDfileCommentRd(*fid,_fs1);
 
-  _MEDc2fString(_fs1,(char*)description,*descriptionlen);
+  _MEDc2fString(_fs1,(char*)comment,*commentlen);
 
   return(_ret);
 }
@@ -254,16 +251,16 @@ nmfifcor(const med_idt * const fid,
 
 #ifdef PPRO_NT
 med_int
-MFIFNVR(const med_idt * const fid,
-              med_int* const major,
-              med_int* const minor,
-              med_int* const release)
+MFIFNVR(const med_idt const *fid,
+		  med_int* const major,
+		  med_int* const minor,
+		  med_int* const release)
 #else
 med_int
-nmfifnvr(const med_idt * const fid,
-         med_int* const major,
-         med_int* const minor,
-         med_int* const release)
+nmfifnvr(const med_idt const *fid,
+	 med_int* const major,
+	 med_int* const minor,
+	 med_int* const release)
 #endif
 {
   med_int _ret;
@@ -277,15 +274,15 @@ nmfifnvr(const med_idt * const fid,
 
 #ifdef PPRO_NT
 med_int
-MFIFSVR(const med_idt * const fid,
-                  char* const medversion,
-                  const unsigned int bidon,
-                  const med_int * const len)
+MFIFSVR(const med_idt const *fid,
+		  char* const medversion,
+		  const unsigned int bidon,
+		  const med_int const *len)
 #else
 med_int
-nmfifsvr(const med_idt * const fid,
-         char* const medversion,
-         const med_int * const len)
+nmfifsvr(const med_idt const *fid,
+	 char* const medversion,
+	 const med_int const *len)
 #endif
 {
   med_int _ret;
@@ -301,17 +298,17 @@ nmfifsvr(const med_idt * const fid,
 
 #ifdef PPRO_NT
 med_int
-MFIFCOM(const char * const name,
-                    const unsigned int bidon,
-                    const med_int * const len,
-                    med_int *hdfok,
-                    med_int *medok)
+MFIFCOM(const char const *name,
+		    const unsigned int bidon,
+		    const med_int const *len,
+		    med_int *hdfok,
+		    med_int *medok)
 #else
 med_int
-nmfifcom(const char * const name,
-         const med_int * const len,
-         med_int *hdfok,
-         med_int *medok)
+nmfifcom(const char const *name,
+	 const med_int const *len,
+	 med_int *hdfok,
+	 med_int *medok)
 #endif
 {
   med_int _ret;
@@ -320,7 +317,7 @@ nmfifcom(const char * const name,
 
   _fs1 = _MED2cstring((char *) name, (int) *len);
   if (!_fs1)
-        return(-1);
+	return(-1);
 
   _ret = (med_int) MEDfileCompatibility(_fs1,&_hdfok,&_medok);
 
@@ -336,16 +333,16 @@ nmfifcom(const char * const name,
 #ifdef PPRO_NT
 med_idt
 MFIFOMN (med_idt *fid,
-         char *fname,
-         unsigned int bidon,
-         med_int *len,
-         med_int *class)
+	 char *fname,
+	 unsigned int bidon,
+	 med_int *len,
+	 med_int *class)
 #else
 med_idt
 nmfifomn(med_idt *fid,
-         char *fname,
-         med_int  *len,
-         med_int *class)
+	 char *fname,
+	 med_int  *len,
+	 med_int *class)
 #endif
 {
   char     *_fn;
@@ -364,22 +361,22 @@ nmfifomn(med_idt *fid,
 
 #ifdef PPRO_NT
 med_int
-MFIFOUN (const med_idt * const fid,
-               med_idt const *mid,
-         const med_int * const class)
+MFIFOUN (const med_idt const *fid,
+	       med_idt const *mid,
+         const med_int const *class)
 #else
 med_int
-nmfifoun(const med_idt * const fid,
-               med_idt const *mid,
-         const med_int * const class)
+nmfifoun(const med_idt const *fid,
+	       med_idt const *mid,
+	 const med_int const *class)
 #endif
 {
   med_int _ret;
   med_class _class = (med_class) *class;
 
   _ret = (med_int) MEDfileObjectsUnmount(*fid,
-                                         *mid,
-                                         _class);
+					 *mid,
+					 _class);
 
   return(_ret);
 }
@@ -387,19 +384,19 @@ nmfifoun(const med_idt * const fid,
 
 #ifdef PPRO_NT
 med_int
-MFIFOEX (const med_idt * const fid,
-         const med_int * const class,
-         char    *oname,
-         unsigned int bidon,
-         med_int *len,
-         med_int *oexist)
+MFIFOEX (const med_idt const *fid,
+	 const med_int const *class,
+	 char    *oname,
+	 unsigned int bidon,
+	 med_int *len,
+	 med_int *oexist)
 #else
 med_int
-nmfifoex(const med_idt * const fid,
-         const med_int * const class,
-         char     *oname,
-         med_int  *len,
-         med_int  *oexist)
+nmfifoex(const med_idt const *fid,
+	 const med_int const *class,
+	 char     *oname,
+	 med_int  *len,
+	 med_int  *oexist)
 #endif
 {
   char      *_fn;
@@ -411,124 +408,11 @@ nmfifoex(const med_idt * const fid,
   if (!_fn) return(-1);
 
   _ret = (med_int) MEDfileObjectExist(*fid,
-                                      _class,
-                                      _fn,
-                                      &_oexist);
+				      _class,
+				      _fn,
+				      &_oexist);
   *oexist = (med_int) _oexist;
   _MEDcstringFree(_fn);
-
-  return(_ret);
-}
-
-#ifdef PPRO_NT
-med_int
-MFIFODX (const med_idt * const fid,
-         const med_int * const class,
-               char          *oname,
-               unsigned int   bidon,
-               med_int       *len,
-               med_int       *dexist)
-#else
-med_int
-nmfifodx(const med_idt * const fid,
-         const med_int * const class,
-               char          *oname,
-               med_int       *len,
-               med_int       *dexist)
-#endif
-{
-  char      *_fn;
-  med_int   _ret;
-  med_bool  _dexist;
-  med_class _class = (med_class) *class;
-
-  _fn = _MED2cstring((char *) oname, (int) *len);
-  if (!_fn) return(-1);
-
-  _ret = (med_int) MEDfileObjectDescriptionExist(*fid,
-                                                 _class,
-                                                 _fn,
-                                                 &_dexist);
-  *dexist = (med_int) _dexist;
-  _MEDcstringFree(_fn);
-
-  return(_ret);
-}
-
-#ifdef PPRO_NT
-med_int
-MFIFODW (const med_idt * const fid,
-         const med_int * const class,
-               char          *oname,
-               unsigned int   bidon,
-               med_int       *len,
-               char          *desc,
-               unsigned int   bidon2,
-               med_int       *desclen)
-#else
-med_int
-nmfifodw(const med_idt * const fid,
-         const med_int * const class,
-               char          *oname,
-               med_int       *len,
-               char          *desc,
-               med_int       *desclen)
-#endif
-{
-  char      *_fn1, *_fn2;
-  med_int   _ret;
-  med_class _class = (med_class) *class;
-
-  _fn1 = _MED2cstring((char *) oname, (int) *len);
-  if (!_fn1)
-    return(-1);
-  _fn2 = _MED2cstring((char *) desc,  (int) *desclen);
-  if (!_fn2)
-    return(-1);
-
-  _ret = (med_int) MEDfileObjectDescriptionWr(*fid,
-                                              _class,
-                                              _fn1,
-                                              _fn2);
-  _MEDcstringFree(_fn1);
-  _MEDcstringFree(_fn2);
-
-  return(_ret);
-}
-
-#ifdef PPRO_NT
-med_int
-MFIFODR (const med_idt * const fid,
-         const med_int * const class,
-               char          *oname,
-               unsigned int   bidon,
-               med_int       *len,
-               char          *desc,
-               unsigned int   bidon2)
-#else
-med_int
-nmfifodr(const med_idt * const fid,
-         const med_int * const class,
-               char          *oname,
-               med_int       *len,
-               char          *desc)
-#endif
-{
-  char      *_fn1;
-  char      _fs2[MED_COMMENT_SIZE+1]="";
-  med_int   _ret;
-  med_class _class = (med_class) *class;
-
-  _fn1 = _MED2cstring((char *) oname, (int) *len);
-  if (!_fn1)
-    return(-1);
-
-  _ret = (med_int) MEDfileObjectDescriptionRd(*fid,
-                                              _class,
-                                              _fn1,
-                                              _fs2);
-  _MEDc2fString(_fs2,desc,MED_COMMENT_SIZE);
-  _MEDcstringFree(_fn1);
 
   return(_ret);
 }
@@ -538,18 +422,18 @@ nmfifodr(const med_idt * const fid,
 #ifdef PPRO_NT
 med_int
 MFIFEXI (const char * const fname,
-         unsigned int       bidon,
-         med_int            *len,
-         const int const    *access,
-         med_int            *fexist,
-         med_int            *accok)
+	 unsigned int       bidon,
+	 med_int            *len,
+	 const int const    *access,
+	 med_int            *fexist,
+	 med_int            *accok)
 #else
 med_int
 nmfifexi(const char * const fname,
-         med_int *len,
-         const int * const access,
-         med_int *fexist,
-         med_int *accok)
+	 med_int *len,
+	 const int const *access,
+	 med_int *fexist,
+	 med_int *accok)
 #endif
 {
   char      *_fn;
@@ -561,9 +445,9 @@ nmfifexi(const char * const fname,
   if (!_fn) return(-1);
 
   _ret = (med_int) MEDfileExist(_fn,
-                                _access,
-                                &_fexist,
-                                &_accok);
+				_access,
+				&_fexist,
+				&_accok);
   *fexist = (med_int) _fexist;
   *accok = (med_int) _accok;
   _MEDcstringFree(_fn);

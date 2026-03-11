@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -134,17 +134,11 @@ med_err _MEDdatasetWr(const med_idt               id,
   }  else
     _datasetsize[0]*= (*filter).profilearraysize;
 
-  /* En //, il faut que le datsetsize est la même valeur pour ts les processus */
-  /* indépendemment de la quantité de données à écrire : si _value == NULL     */
-  /* il ne faut pas un dataspace == H5S_null */
-  /* if ( ! _datasetsize[0] || ! _value ) { */
-  if ( ! _datasetsize[0] ) {
+  if ( ! _datasetsize[0] || ! _value) {
     _dataspace = H5Screate( H5S_NULL );
     _value=NULL;
   }
 
-  /* Dataspace utilisé uniquement pour la création du dataset */
-  /* L'écriture utilise les dataspaces du filtre              */
   if (!_dataspace)
     if ((_dataspace = H5Screate_simple(1,_datasetsize,NULL)) < 0) {
       MED_ERR_(_ret,MED_ERR_CREATE,MED_ERR_DATASPACE,MED_ERR_SIZE_MSG);
@@ -152,7 +146,6 @@ med_err _MEDdatasetWr(const med_idt               id,
       goto ERROR;
     }
 
-  /* Supprime s'il existe le lien symbolique à l'emplacement du dataset à créer. */
   if ( H5Lget_info( id, datasetname,  &_linkinfo, H5P_DEFAULT ) >= 0 ) {
     if ( _linkinfo.type == H5L_TYPE_SOFT )
       if ( H5Ldelete(id,datasetname,H5P_DEFAULT) < 0 ) {
@@ -218,14 +211,7 @@ med_err _MEDdatasetWr(const med_idt               id,
   } /*Fin de traitement d'un dataset existant */
 
 
-  /* Deux cas différent dans le choix d'écrire in fine le dataset ou non                        */
-  /*  - *filter.nentity == 0 : Pas d'écriture, cas des connectivités MED_PARTICLE implicites    */
-  /*  - _value == NULL       : dans le cas des appels en // par des processus ayant count == 0, */
-  /*                           value peut être mis à NULL                                       */
-  /*                           (l'appel au H5Dwrite doit être fait car collectif)               */
-
-  if ( _datasetsize[0] ) {
-    
+  if (_value)
     for (_i=0; _i < (*filter).nspaces; ++_i) {
       if ( H5Dwrite(_dataset,_hdftype,(*filter).memspace[_i],
 		    (*filter).diskspace[_i],H5P_DEFAULT, _value) < 0 ) {
@@ -237,14 +223,12 @@ med_err _MEDdatasetWr(const med_idt               id,
 	goto ERROR;
       }
     }
-    
-  }
-  
+
   _ret = 0;
 
-  ERROR:
+ ERROR:
 
-    if ( _dataspace > 0 ) if ( H5Sclose(_dataspace) < 0) {
+  if ( _dataspace > 0 ) if ( H5Sclose(_dataspace) < 0) {
       MED_ERR_(_ret,MED_ERR_CLOSE,MED_ERR_DATASPACE, MED_ERR_ID_MSG );
       ISCRUTE_id(_dataspace);
     }

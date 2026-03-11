@@ -34,8 +34,7 @@ _MEDcheckVersion30.c \
 _MED23v30stringConvert.c \
 _MEDgetSupportMeshNbOfEntities.c \
 _MEDgetEntityListAttributeIName.c \
-_MEDaccess.c \
-_MEDgetObjectStringPath.c
+_MEDaccess.c
 
 EXTRA_DIST = CMakeLists.txt
 

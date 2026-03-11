@@ -1,6 +1,6 @@
 C*  This file is part of MED.
 C*
-C*  COPYRIGHT (C) 1999 - 2025  EDF R&D, CEA/DEN
+C*  COPYRIGHT (C) 1999 - 2023  EDF R&D, CEA/DEN
 C*  MED is free software: you can redistribute it and/or modify
 C*  it under the terms of the GNU Lesser General Public License as published by
 C*  the Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,7 @@ c          si le fichier existe deja il est detruit)
 c     Out : cret 0 reussite, -1 echec
 c
       subroutine efouvr(fid, nom, acces, cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: efouvr
+c     DEC$ ATTRIBUTES DLLEXPORT :: efouvr
 c
       implicit none
       save
@@ -62,7 +62,7 @@ c
 c
 c
       subroutine eflfde (fid,lon,cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: eflfde
+c     DEC$ ATTRIBUTES DLLEXPORT :: eflfde
 c
       implicit none
       save
@@ -83,7 +83,7 @@ c
 c
 c
       subroutine effien (fid,quoi,str,cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: effien
+c     DEC$ ATTRIBUTES DLLEXPORT :: effien
 c
       implicit none
       save
@@ -100,7 +100,7 @@ c
 c
 c
       subroutine effide (fid,des,cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: effide
+c     DEC$ ATTRIBUTES DLLEXPORT :: effide
 c
       implicit none
       save
@@ -114,7 +114,7 @@ c
       end
 
       subroutine effoco (nom,cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: effoco
+c     DEC$ ATTRIBUTES DLLEXPORT :: effoco
 c
       implicit none
       save
@@ -130,7 +130,7 @@ c
 c
 c
       subroutine efveco (nom,cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: efveco
+c     DEC$ ATTRIBUTES DLLEXPORT :: efveco
 c
       implicit none
       save
@@ -147,7 +147,7 @@ c
 c
 c
       subroutine efveli (fid,maj,min,rel,cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: efveli
+c     DEC$ ATTRIBUTES DLLEXPORT :: efveli
 c
       implicit none
       save
@@ -164,7 +164,7 @@ c
 c
 c
       subroutine efvedo (maj,min,rel,cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: efvedo
+c     DEC$ ATTRIBUTES DLLEXPORT :: efvedo
 c
       implicit none
       save
@@ -182,7 +182,7 @@ c
 c
 c
       subroutine efmont(fid, acces, type, mid, cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: efmont
+c     DEC$ ATTRIBUTES DLLEXPORT :: efmont
 c
       implicit none
       save
@@ -205,7 +205,7 @@ c
 c
 c
       subroutine efdemo(fid, mid, type, cret)
-cDEC$ ATTRIBUTES DLLEXPORT :: efdemo
+c     DEC$ ATTRIBUTES DLLEXPORT :: efdemo
 c
       implicit none
       save

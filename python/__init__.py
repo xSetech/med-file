@@ -29,8 +29,6 @@
       medmesh
       medparameter
       medprofile
-      medstructelement
-      medsubdomain
 
     Utility tools
     -------------
@@ -79,11 +77,7 @@ from .medlocalization import *
 from .medmesh import *
 from .medparameter import *
 from .medprofile import *
-from .medstructelement import *
-from .medsubdomain import *
 
 
 # define the version
 #__version__ = PlatformInfo.GetVersion()
-__version__ = "4.2.1"
-

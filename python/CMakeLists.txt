@@ -27,14 +27,14 @@ SET(_swig_files
   medstructelement_module.i
 )
 
-SET(_link_libs medC)
+IF(APPLE)
+  SET(PYTHON_LIBRARIES "-undefined dynamic_lookup")
+ENDIF(APPLE)
 
-# We only need to actually link to python libs on windows
-IF (APPLE)
-  LIST(APPEND _link_libs "-undefined dynamic_lookup")
-ELSEIF(WIN32)
-  LIST(APPEND _link_libs "${PYTHON_LIBRARIES}")
-ENDIF ()
+SET(_link_libs
+  medC
+  ${PYTHON_LIBRARIES}
+  )
 
 SET(_install_dir lib/python${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}/site-packages/med)
 
@@ -67,6 +67,3 @@ ENDFOREACH()
 
 INSTALL_AND_COMPILE_PYTHON_FILE("${CMAKE_CURRENT_SOURCE_DIR}/__init__.py" ${_install_dir})
 
-SET(METADATA_INSTALL_DIR "${_install_dir}/../med-${MED_STR_VERSION}-dist.info")
-#"${CMAKE_INSTALL_PREFIX}/lib/python${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}/site-packages/med-${MED_STR_VERSION}-dist.info"
-INSTALL(FILES "${CMAKE_CURRENT_SOURCE_DIR}/METADATA" DESTINATION "${METADATA_INSTALL_DIR}")

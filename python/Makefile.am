@@ -6,14 +6,11 @@ if MED_SWIG_INT64
 AM_CPPFLAGS += -DSWIGWORDSIZE64
 endif
 
-if MED_SWIG_GE_40300
-AM_CPPFLAGS += -DSWIG_GE_40300
-endif
 
 #AX_SWIG_PYTHON_OPT += -keyword
 AX_SWIG_PYTHON_OPT += -c++ 
 #-relativeimport -py3
-#AX_SWIG_PYTHON_OPT += -debug-module 4 -debug-tmsearch -debug-tmused
+#-debug-module 4 -debug-tmsearch -debug-tmused
 
 swigdir    = $(includedir)/swig
 
@@ -137,7 +134,7 @@ _medlibrary_la_CPPFLAGS        = $(AX_SWIG_PYTHON_CPPFLAGS)
 _medlibrary_la_CPPFLAGS       += $(PYTHON_CPPFLAGS)
 _medlibrary_la_CPPFLAGS       += $(AM_CPPFLAGS)
 _medlibrary_la_CXXFLAGS        = $(AM_CFLAGS)
-_medlibrary_la_SOURCES         = medlibrary_@LONG_OR_INT@_wrap.cc swig_runtime.h
+_medlibrary_la_SOURCES  = medlibrary_@LONG_OR_INT@_wrap.cc swig_runtime.h
 _medlibrary_la_SOURCES         += medlibrary_module.i
 
 swig_DATA               += medlibrary_module.i
@@ -486,12 +483,9 @@ medstructelement_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
 MAINTAINERCLEANFILES += $(local_depfiles)
 
-medinfodir = $(pkgpyexecdir)/../med-$(MED_VERSION)-dist.info
-medinfo_DATA = METADATA
-
 endif
 
-EXTRA_DIST += CMakeLists.txt METADATA
+EXTRA_DIST += CMakeLists.txt
 
 DISTCLEANFILES+=\
 ./medlink_int.py               \
@@ -538,7 +532,7 @@ DISTCLEANFILES+=\
 ./medprofile_long.py            \
 ./medlocalization_long.py       \
 ./medlibrary_long_wrap.cc       \
-./medinterp_long.py             \
+./medlongerp_long.py            \
 ./medlocalization_long_wrap.cc  \
 ./medequivalence_long_wrap.cc   \
 ./medlink_long_wrap.cc          \
@@ -546,18 +540,13 @@ DISTCLEANFILES+=\
 ./medfamily_long_wrap.cc        \
 ./medsubdomain_long.py          \
 ./medmesh_long_wrap.cc          \
-./medinterp_long_wrap.cc        \
+./medlongerp_long_wrap.cc       \
 ./medfield_long_wrap.cc         \
 ./medparameter_long.py          \
 ./medfile_long.py               \
 ./medenum_long.py               \
 ./medenum_long_wrap.cc          \
 ./medprofile_long_wrap.cc       \
-./medfilter_long.py             \
-./medstructelement_int.py       \
-./medstructelement_int_wrap.cc  \
-./medstructelement_long.py      \
-./medstructelement_long_wrap.cc \
-./swig_runtime.h
+./medfilter_long.py
 
 DISTCLEANFILES+= $(local_depfiles)
