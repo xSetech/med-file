@@ -1,4 +1,5 @@
 SET(misc_SOURCES
+  _MEDaccess.c 
   MEDsetFilter.c
   MEDcstring.c
   MED1cstring.c
@@ -8,7 +9,7 @@ SET(misc_SOURCES
   _MEDc2fString.c
   MEDexitIf.c
   MEDversionedApi3.cxx
-  MEDgetGeometryTypeFromName.cxx
+  MEDgetGeometryTypeFromIname.cxx
   MEDversionedApi3C.c
   MEDmodeAcces.cxx
   MEDmodeAccesC.c
@@ -30,7 +31,9 @@ SET(misc_SOURCES
   _MEDcheckVersion30.c
   _MED23v30stringConvert.c
   _MEDgetSupportMeshNbOfEntities.c
-  )
+  MEDlogicalOp.cxx
+  _MEDgetEntityListAttributeIName.c	
+ )
   
 ADD_LIBRARY(_misc OBJECT ${misc_SOURCES})
 

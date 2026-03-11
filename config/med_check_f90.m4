@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -33,14 +33,14 @@ AC_DEFUN([_MED_BEFORE_FC], [
  AC_REQUIRE([_MED_DEFINE_F77_ENABLE])
 #Pour des raisons historiques prend en compte la variable utilisateur F90
 test x"$with_f90" = xyes && f90prog=${F90}
-#La variable f90prog mémorise le choix de compilateur F90 fait par l'utilisateur, mais les variables MPIFC et FC restent proritaires
+#La variable f90prog mémorise le choix de compilateur F90 fait par l'utilisateur, mais les variables MPIFC et FC restent prioritaires
 #Ces deux veriables sont utilisées dans ax__prog__fc__mpi
 test ! x"$with_f90" = xyes && test ! x"$with_f90" = xno && f90prog=$with_f90
 #Faut-il lancer la détection du compilateur (par défaut non)
 med_check_f90="no"
 #Si l'activation de f90 a été explicitement demandée ou si l'une des variables FC, MPIFC est positionée la détection du compilateur doit être activée
 (test ! x"$with_f90" = xno||(test x"$with_f90" = xno &&(test ! x"$FC" = x||test ! x"$MPIFC" = x )))&&med_check_f90="yes"
-#Si l'utilisateur a explicitement demandé de ne pas contruire l'interface Fortran par l'option --enable-fortran=no, il ne faut pas lance la détection du compilateur
+#Si l'utilisateur a explicitement demandé de ne pas contruire l'interface Fortran par l'option --enable-fortran=no, il ne faut pas lancer la détection du compilateur
 test x"$enable_fortran" = xno && med_check_f90="no"
 ])
 
@@ -93,7 +93,7 @@ if test x"$mpi_wanted_test" = xno; then
     AC_LANG_POP([Fortran])
 fi
 
-#Test la capacité du compilateur F90 a gérer le pré-processing
+#Test la capacité du compilateur F90 à gérer le pré-processing
    AC_FC_PP_SRCEXT(F90, [ AC_FC_PP_DEFINE( [AM_CONDITIONAL([WITHFCPP],[true])],
                                            [AM_CONDITIONAL([WITHFCPP],[false])] )
 			], [AM_CONDITIONAL([WITHFCPP],[false])]

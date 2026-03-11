@@ -28,6 +28,7 @@ SET(medC_HEADERS_H
   med_proto.h
   medC_win_dll.h
   MEDerreur.hxx
+  med_filechar.h
 )
 
 SET(medF_HEADERS_H

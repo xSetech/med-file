@@ -62,7 +62,11 @@ TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)"
 #On n'active pas par défaut le diff des sorties en Fortran car les affichages Fortran
 #ne sont pas standardisés (dépendent des compilateurs utilisés)
 #TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
-TESTS_ENVIRONMENT += OUTPUT="yes" 
+#TESTS_ENVIRONMENT += OUTPUT="yes" 
+#Une fois les différences validées
+#L'update doit se faire pour les différentes configuration du med_int
+#avec et sans F90 pour mettre à jour les fichiers de référence.
+#TESTS_ENVIRONMENT += UPDATE="yes"
 #TESTS_ENVIRONMENT += CHECKER="libtool\ --mode=execute\ valgrind\ --error-limit=no"
 
 AM_LDFLAGS+= $(FTLDFLAGS)
@@ -145,10 +149,6 @@ TESTS_ECR = test1_Wr.sh test2_Wr.sh test4_Wr.sh test6_Wr.sh $(myTESTS_ECR) \
 BUILT_SOURCES+=$(TESTS_ECR) $(TESTS_LEC)
 
 TESTS = $(TESTS_ECR) $(TESTS_LEC)
-
-
-EXTRA_DIST= testRd.sh testWr.sh
-EXTRA_DIST+=CMakeLists.txt
 
 LDADD = $(top_builddir)/src/libmed.la
 #test1_LDADD = ....la
@@ -251,6 +251,9 @@ CLEANFILES= \
 
 CLEANFILES+= $(BUILT_SOURCES) *med.out *.out *.out.ref *.out.tmp
 
-SUBDIRS = dumps.ref . 3.2.1 3.1.0 3.0.8 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
-
 endif
+
+EXTRA_DIST= testRd.sh testWr.sh
+EXTRA_DIST+=CMakeLists.txt
+
+SUBDIRS = dumps.ref . 3.2.1 3.1.0 3.0.8 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0

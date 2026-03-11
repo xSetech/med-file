@@ -151,21 +151,26 @@ am__libci_la_SOURCES_DIST = MEDmeshEntityAttributeAdvancedWr.c \
 	MEDprofileInfo.c MEDprofileWr.c MEDprofileSizeByName.c \
 	MEDprofileRd.c MEDfilterEntityCr.c MEDfilterBlockOfEntityCr.c \
 	_MEDfieldValueAdvancedWr30.c _MEDfieldValueAdvancedWr33.c \
-	MEDfieldValueAdvancedWr.c MEDfieldValueWithProfileWr.c \
-	MEDfieldValueWr.c _MEDfieldValueAdvancedRd30.c \
-	_MEDfieldValueAdvancedRd33.c _MEDfieldValueAdvancedRd236.c \
-	MEDfieldValueAdvancedRd.c MEDfieldValueWithProfileRd.c \
-	MEDfieldValueRd.c MEDfieldCr.c MEDnField.c \
-	MEDfieldnComponent.c MEDfieldnComponentByName.c MEDfieldInfo.c \
-	MEDfieldInfoByName.c MEDfieldComputingStepInfo.c \
-	MEDfieldComputingStepMeshInfo.c MEDfieldComputingStepMeshWr.c \
-	MEDfieldnProfile.c _MEDfieldnValue.c \
-	MEDfieldnValueWithProfileByName.c MEDfieldnValueWithProfile.c \
-	MEDfieldnValue.c MEDlocalizationWr.c MEDlocalizationRd.c \
-	MEDnLocalization.c MEDlocalizationInfo.c \
-	MEDlocalizationInfoByName.c MEDlinkWr.c MEDlinkRd.c MEDnLink.c \
-	MEDlinkInfoByName.c MEDlinkInfo.c _MEDmeshCr.c MEDmeshCr.c \
-	MEDsupportMeshCr.c _MEDmeshInfoByName.c MEDmeshInfoByName.c \
+	_MEDfieldValueAdvancedWr41.c _MEDfieldnEntityType41.c \
+	MEDfieldEntityType.c _MEDfieldEntityType41.c \
+	MEDfieldnEntityType.c _MEDfieldnGeometryType41.c \
+	MEDfieldnGeometryType.c _MEDfieldGeometryType41.c \
+	MEDfieldGeometryType.c MEDfieldValueAdvancedWr.c \
+	MEDfieldValueWithProfileWr.c MEDfieldValueWr.c \
+	_MEDfieldValueAdvancedRd30.c _MEDfieldValueAdvancedRd33.c \
+	_MEDfieldValueAdvancedRd236.c MEDfieldValueAdvancedRd.c \
+	MEDfieldValueWithProfileRd.c MEDfieldValueRd.c MEDfieldCr.c \
+	MEDnField.c MEDfieldnComponent.c MEDfieldnComponentByName.c \
+	MEDfieldInfo.c MEDfieldInfoByName.c \
+	MEDfieldComputingStepInfo.c MEDfieldComputingStepMeshInfo.c \
+	MEDfieldComputingStepMeshWr.c MEDfieldnProfile.c \
+	_MEDfieldnValue.c MEDfieldnValueWithProfileByName.c \
+	MEDfieldnValueWithProfile.c MEDfieldnValue.c \
+	MEDlocalizationWr.c MEDlocalizationRd.c MEDnLocalization.c \
+	MEDlocalizationInfo.c MEDlocalizationInfoByName.c MEDlinkWr.c \
+	MEDlinkRd.c MEDnLink.c MEDlinkInfoByName.c MEDlinkInfo.c \
+	_MEDmeshCr.c MEDmeshCr.c MEDsupportMeshCr.c \
+	_MEDmeshInfoByName.c MEDmeshInfoByName.c \
 	MEDsupportMeshInfoByName.c MEDmeshInfo.c MEDsupportMeshInfo.c \
 	MEDnMesh.c MEDnSupportMesh.c MEDsupportMeshnAxis.c \
 	MEDsupportMeshnAxisByName.c MEDmeshGridTypeWr.c \
@@ -307,12 +312,16 @@ am_libci_la_OBJECTS = MEDmeshEntityAttributeAdvancedWr.lo \
 	MEDprofileWr.lo MEDprofileSizeByName.lo MEDprofileRd.lo \
 	MEDfilterEntityCr.lo MEDfilterBlockOfEntityCr.lo \
 	_MEDfieldValueAdvancedWr30.lo _MEDfieldValueAdvancedWr33.lo \
-	MEDfieldValueAdvancedWr.lo MEDfieldValueWithProfileWr.lo \
-	MEDfieldValueWr.lo _MEDfieldValueAdvancedRd30.lo \
-	_MEDfieldValueAdvancedRd33.lo _MEDfieldValueAdvancedRd236.lo \
-	MEDfieldValueAdvancedRd.lo MEDfieldValueWithProfileRd.lo \
-	MEDfieldValueRd.lo MEDfieldCr.lo MEDnField.lo \
-	MEDfieldnComponent.lo MEDfieldnComponentByName.lo \
+	_MEDfieldValueAdvancedWr41.lo _MEDfieldnEntityType41.lo \
+	MEDfieldEntityType.lo _MEDfieldEntityType41.lo \
+	MEDfieldnEntityType.lo _MEDfieldnGeometryType41.lo \
+	MEDfieldnGeometryType.lo _MEDfieldGeometryType41.lo \
+	MEDfieldGeometryType.lo MEDfieldValueAdvancedWr.lo \
+	MEDfieldValueWithProfileWr.lo MEDfieldValueWr.lo \
+	_MEDfieldValueAdvancedRd30.lo _MEDfieldValueAdvancedRd33.lo \
+	_MEDfieldValueAdvancedRd236.lo MEDfieldValueAdvancedRd.lo \
+	MEDfieldValueWithProfileRd.lo MEDfieldValueRd.lo MEDfieldCr.lo \
+	MEDnField.lo MEDfieldnComponent.lo MEDfieldnComponentByName.lo \
 	MEDfieldInfo.lo MEDfieldInfoByName.lo \
 	MEDfieldComputingStepInfo.lo MEDfieldComputingStepMeshInfo.lo \
 	MEDfieldComputingStepMeshWr.lo MEDfieldnProfile.lo \
@@ -608,17 +617,16 @@ MANIFEST_TOOL = @MANIFEST_TOOL@
 MEDIMPORT_CMAKE_SO_MAJ = @MEDIMPORT_CMAKE_SO_MAJ@
 MEDIMPORT_CMAKE_SO_MIN = @MEDIMPORT_CMAKE_SO_MIN@
 MEDIMPORT_CMAKE_SO_REL = @MEDIMPORT_CMAKE_SO_REL@
-MEDIMPORT_CMAKE_SO_VERSION = @MEDIMPORT_CMAKE_SO_VERSION@
 MEDIMPORT_LIBTOOL_MAJ = @MEDIMPORT_LIBTOOL_MAJ@
 MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
+MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
 MED_CMAKE_SO_MIN = @MED_CMAKE_SO_MIN@
 MED_CMAKE_SO_REL = @MED_CMAKE_SO_REL@
-MED_CMAKE_SO_VERSION = @MED_CMAKE_SO_VERSION@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
 MED_INT32 = @MED_INT32@
 MED_INT64 = @MED_INT64@
@@ -633,6 +641,7 @@ MED_PYTHON3_VERSION_REF = @MED_PYTHON3_VERSION_REF@
 MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
+MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -766,21 +775,26 @@ libci_la_SOURCES = MEDmeshEntityAttributeAdvancedWr.c \
 	MEDprofileInfo.c MEDprofileWr.c MEDprofileSizeByName.c \
 	MEDprofileRd.c MEDfilterEntityCr.c MEDfilterBlockOfEntityCr.c \
 	_MEDfieldValueAdvancedWr30.c _MEDfieldValueAdvancedWr33.c \
-	MEDfieldValueAdvancedWr.c MEDfieldValueWithProfileWr.c \
-	MEDfieldValueWr.c _MEDfieldValueAdvancedRd30.c \
-	_MEDfieldValueAdvancedRd33.c _MEDfieldValueAdvancedRd236.c \
-	MEDfieldValueAdvancedRd.c MEDfieldValueWithProfileRd.c \
-	MEDfieldValueRd.c MEDfieldCr.c MEDnField.c \
-	MEDfieldnComponent.c MEDfieldnComponentByName.c MEDfieldInfo.c \
-	MEDfieldInfoByName.c MEDfieldComputingStepInfo.c \
-	MEDfieldComputingStepMeshInfo.c MEDfieldComputingStepMeshWr.c \
-	MEDfieldnProfile.c _MEDfieldnValue.c \
-	MEDfieldnValueWithProfileByName.c MEDfieldnValueWithProfile.c \
-	MEDfieldnValue.c MEDlocalizationWr.c MEDlocalizationRd.c \
-	MEDnLocalization.c MEDlocalizationInfo.c \
-	MEDlocalizationInfoByName.c MEDlinkWr.c MEDlinkRd.c MEDnLink.c \
-	MEDlinkInfoByName.c MEDlinkInfo.c _MEDmeshCr.c MEDmeshCr.c \
-	MEDsupportMeshCr.c _MEDmeshInfoByName.c MEDmeshInfoByName.c \
+	_MEDfieldValueAdvancedWr41.c _MEDfieldnEntityType41.c \
+	MEDfieldEntityType.c _MEDfieldEntityType41.c \
+	MEDfieldnEntityType.c _MEDfieldnGeometryType41.c \
+	MEDfieldnGeometryType.c _MEDfieldGeometryType41.c \
+	MEDfieldGeometryType.c MEDfieldValueAdvancedWr.c \
+	MEDfieldValueWithProfileWr.c MEDfieldValueWr.c \
+	_MEDfieldValueAdvancedRd30.c _MEDfieldValueAdvancedRd33.c \
+	_MEDfieldValueAdvancedRd236.c MEDfieldValueAdvancedRd.c \
+	MEDfieldValueWithProfileRd.c MEDfieldValueRd.c MEDfieldCr.c \
+	MEDnField.c MEDfieldnComponent.c MEDfieldnComponentByName.c \
+	MEDfieldInfo.c MEDfieldInfoByName.c \
+	MEDfieldComputingStepInfo.c MEDfieldComputingStepMeshInfo.c \
+	MEDfieldComputingStepMeshWr.c MEDfieldnProfile.c \
+	_MEDfieldnValue.c MEDfieldnValueWithProfileByName.c \
+	MEDfieldnValueWithProfile.c MEDfieldnValue.c \
+	MEDlocalizationWr.c MEDlocalizationRd.c MEDnLocalization.c \
+	MEDlocalizationInfo.c MEDlocalizationInfoByName.c MEDlinkWr.c \
+	MEDlinkRd.c MEDnLink.c MEDlinkInfoByName.c MEDlinkInfo.c \
+	_MEDmeshCr.c MEDmeshCr.c MEDsupportMeshCr.c \
+	_MEDmeshInfoByName.c MEDmeshInfoByName.c \
 	MEDsupportMeshInfoByName.c MEDmeshInfo.c MEDsupportMeshInfo.c \
 	MEDnMesh.c MEDnSupportMesh.c MEDsupportMeshnAxis.c \
 	MEDsupportMeshnAxisByName.c MEDmeshGridTypeWr.c \
@@ -900,7 +914,7 @@ libci_la_SOURCES = MEDmeshEntityAttributeAdvancedWr.c \
 	MEDfield23ValueWithProfileRd.c _MEDfield23nValue.c \
 	_MEDfield23nValue30.c _MEDfield23nValue236.c \
 	_MEDmeshEntityInfo30.c _MEDmeshEntityInfo236.c $(am__append_1)
-EXTRA_DIST = CMakeLists.txt
+EXTRA_DIST = CMakeLists.txt _MEDfieldValueUpdateEntityList41.c
 all: all-am
 
 .SUFFIXES:
@@ -974,6 +988,8 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldComputingStepMeshInfo.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldComputingStepMeshWr.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldCr.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldEntityType.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldGeometryType.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldInfo.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldInfoByName.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldInterpInfo.Plo@am__quote@
@@ -986,6 +1002,8 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldValueWr.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldnComponent.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldnComponentByName.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldnEntityType.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldnGeometryType.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldnInterp.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldnProfile.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDfieldnValue.Plo@am__quote@
@@ -1177,6 +1195,8 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldComputingStepMeshInfo31.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldCr30.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldCr31.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldEntityType41.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldGeometryType41.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldInfoByName236.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldInfoByName30.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldValueAdvancedRd236.Plo@am__quote@
@@ -1184,6 +1204,9 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldValueAdvancedRd33.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldValueAdvancedWr30.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldValueAdvancedWr33.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldValueAdvancedWr41.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldnEntityType41.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldnGeometryType41.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldnProfile236.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldnProfile30.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/_MEDfieldnValue.Plo@am__quote@

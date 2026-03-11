@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -281,8 +281,39 @@ MEDC_EXPORT med_err
 MEDfieldInterpInfo(const med_idt       fid,
 		   const char *   const fieldname,
 		   const int           interpit,
-		         char *   const interpname
+		   char *   const interpname
 		   );
+
+MEDC_EXPORT med_int
+MEDfieldnEntityType(const med_idt      fid,
+		    const char * const fieldname,
+		    const med_int      numdt,
+		    const med_int      numit );
+
+MEDC_EXPORT med_err
+MEDfieldEntityType(const med_idt           fid,
+		   const char      * const fieldname,
+		   const med_int           numdt,
+		   const med_int           numit,
+		   med_entity_type * const  entitytypes,
+		   med_int         * const  usedbyncs );
+
+MEDC_EXPORT med_int
+MEDfieldnGeometryType(const med_idt      fid,
+		       const char * const fieldname,
+		       const med_int      numdt,
+		       const med_int      numit ,
+		       const med_entity_type entitytype);
+
+
+MEDC_EXPORT med_err
+MEDfieldGeometryType(const med_idt                 fid,
+		      const char            * const fieldname,
+		      const med_int                 numdt,
+		      const med_int                 numit,
+		      const med_entity_type         entitytype,
+		      med_geometry_type    * const  geometrytypes,
+		      med_int              * const  usedbyncs );
 
 
 #ifdef __cplusplus

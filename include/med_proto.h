@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -188,6 +188,14 @@ _MEDfield23nValue(const med_idt fid, const char * const fieldname,const med_int 
 #include "medinterp.h"
 
 
+
+extern MEDC_EXPORT int      _MEDtest8bits(uint8_t int_type,int offset);
+extern MEDC_EXPORT uint8_t  _MEDnSet8bits(uint8_t int_type);
+extern MEDC_EXPORT void     _MEDset8bits (uint8_t * const int_type,int offset);
+
+extern MEDC_EXPORT int      _MEDtest32bits(uint32_t int_type,int offset);
+extern MEDC_EXPORT uint32_t  _MEDnSet32bits(uint32_t int_type);
+extern MEDC_EXPORT void     _MEDset32bits (uint32_t * const int_type,int offset);
 
 #ifdef __cplusplus
 }

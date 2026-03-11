@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,6 +29,7 @@
 #include <windows.h>
 #include <Lmcons.h>
 #include <sys/timeb.h>
+#include <time.h>
 #else
 
 #if TIME_WITH_SYS_TIME
@@ -76,7 +77,7 @@ MEDmeshUniversalNameWr(const med_idt fid,
 #ifdef PPRO_NT_CALL
   struct timeb   _tp;
   char   _lpBuffer [UNLEN+1]="";
-  long   _nSize   = UNLEN+1;
+  long _nSize   = UNLEN+1;
 #else
   struct timeval _tp;
   struct passwd* mypasswd;

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -56,6 +56,8 @@ MedFuncType _MEDversionedApi3( const char * const key,
   const int   _lminminor3   = 0;
   const int   _lminminor4   = 0;
 
+  /* SSCRUTE(key); */
+  
   if ( _fversionMMR <  220 ) {
     MESSAGE("Cette bibliothèque MED n'est pas capable de lire un fichier MED de version < 2.2.0");
     MESSAGE("La version demandée est :");
@@ -140,9 +142,12 @@ MedFuncType _MEDversionedApi3( const char * const key,
       func=getVersionedApi3(key,_version);
       --_litminor;
     }
-    
+
+    /* SSCRUTE(_version); */
     if (func != NULL) { goto QUIT; }
     else {_litmajeur=3;_litminor=MED_3_LATEST_MINOR;}
+    /* XSCRUTE(func); */
+
   }
     
   if (_litmajeur == 3) {
@@ -171,7 +176,8 @@ MedFuncType _MEDversionedApi3( const char * const key,
       func=getVersionedApi3(key,_version);
       --_litminor;
     }
-    
+
+    /* SSCRUTE(_version); */
     goto QUIT;
   }
 

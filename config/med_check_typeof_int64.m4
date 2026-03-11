@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -29,21 +29,24 @@ AC_ARG_WITH([int64],
 
 med_have_int64="no"
 
-dnl Si aucune directive n'est donnée, test  quel
-dnl type d'entier il faut utiliser pour int64 (par compilation en C)
+dnl Si aucune directive n'est donnée, test quel type d'entier C
+dnl  il faut utiliser pour un entier 64 bits (test par compilation C)
 dnl Pour la cross-compilation, il ne faut pas lancer un test de compilation  
 dnl  -> l'utilisateur spécifie le type à utiliser : int64_t ou long
 if test x"$withval" = xno
 then
 
-#Le type int64_t est défini par la macro si stdint.h n'existe pas et qu'un type entier 64bits en complément à 2 existe sur la plateforme.
-#La définition est utilisée dans confdefs.h pour les macro suivantes.
+#Le type int64_t est défini par la macro suivante si stdint.h n'existe pas et
+#  qu'un type entier 64bits en complément à 2 existe sur la plateforme.
+#Cette définition est utilisée dans confdefs.h par les macro autoconf qui suivents.
   AC_TYPE_INT64_T
 #echo "------------------- ac_cv_c_int64_t" : $ac_cv_c_int64_t"  ---------------------"
-# Attention : med_config.h n'est pas directement inclu dans med.h (de façon volontaire pour séparer headers publiques et privés ).
-#Il faut allors utiliser une variable de substitution pour inclure dans le header med.h.in la définition du type int64_t s'il n'est pas disponible dans stdint.h.
-#DONE : 1) Tester en mode 32 bits avec le compilateur : -m32 (mais un long long 64bits existe)
-#TODO : 2) Tester dans un système 32 bits avec proc 32bits
+# Attention : med_config.h n'est pas directement inclu dans med.h
+#   (de façon volontaire pour séparer headers publiques et privés).
+#Il faut allors utiliser une variable de substitution pour inclure dans le header med.h.in la définition
+#   du type int64_t s'il n'est pas disponible dans stdint.h.
+#DONE : 1) Tester en mode 32 bits avec le compilateur : -m32 (mais un long long 64bits existe sur le proc 64bits)
+#TODO : 2) Tester dans un système 32 bits avec vrai proc 32bits
 
   case "x$ac_cv_c_int64_t" in
      "xyes")
@@ -59,8 +62,9 @@ then
       ;;	
   esac
 
-#Si int64_t est défini, positionne la définition PP HAVE_INT64 (pour l'option de compilation swig -DSWIGWORDSIZ6E4 )
-#En fait swig se base sur __WORDSIZE == 32/i386 ou 64/x64 malheureusemnt même un linux32 sur proc64 où int64_t existe (long long) swig ne prend pas en charge les int64 car il n'accepte pas l'option SWIGWORDSIZE64
+#Si int64_t est défini, positionne la définition PP HAVE_INT64 (pour l'option de compilation swig -DSWIGWORDSIZE64 )
+#En fait swig se base sur __WORDSIZE == 32/i386 ou 64/x64 malheureusement même un linux32 sur proc64
+#  où int64_t existe (long long) swig ne prend pas en charge les int64 car il n'accepte pas l'option SWIGWORDSIZE64
   test "x$ac_cv_c_int64_t" = "xno" && med_have_int64="no" || med_have_int64="yes" 
   AC_CHECK_SIZEOF(long)
   AC_CHECK_SIZEOF(long long)

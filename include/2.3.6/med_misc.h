@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -81,6 +81,9 @@ med_err _MEDGeometrieElement(med_geometrie_element typ_geo[],
 
 extern MEDC_EXPORT med_err MEDcheckVersion(med_idt fid);
 
+extern MEDC_EXPORT
+int _MEDaccess(const char * const file, int mode);
+  
 /* Gestion des messages d'erreur */
 #include "med_exit_if.h"
 

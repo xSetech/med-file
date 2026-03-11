@@ -47,7 +47,8 @@
     return os << "[Classe Type(): _val:"<<foo._val<<"]"<<std::endl;
   }
   Type & operator=(const Type & foo) {_val=foo._val;
-    //std::cout << "Type Operator = :"<<this<< " [_val:"<<_val<<"]" <<std::endl; return *this;
+    //std::cout << "Type Operator = :"<<this<< " [_val:"<<_val<<"]" <<std::endl; 
+    return *this;
   }
 
   };

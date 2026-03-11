@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2013  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -68,10 +68,10 @@ _MEDfieldComputingStepInfo31(int dummy,...)
   strcat(_path,fieldname);
 
   /*
-   * On recupere le nom de la séquence de calcul
+   * On recupere le nom de l'étape de calcul
    * dans l'ordre de création et non par ordre alphabétique
    * pour éviter à HDF de relancer un tri à chaque appel de
-   * cet cette MEDfieldComputingStepInfo.
+   * MEDfieldComputingStepInfo.
    */
   if ( _MEDobjectCrOrderGetName(fid, _path ,_num, _cstpname) < 0 ) {
     MED_ERR_(_ret,MED_ERR_ACCESS,MED_ERR_DATAGROUP,_path);ISCRUTE_int(_num);

@@ -1,7 +1,7 @@
 /* -*- mode:C; coding:utf-8 -*- */
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -141,14 +141,16 @@
 /* D馩nition du format ?tiliser pour afficher un med_int */
 # define IFORMAT_int "%d"
 # define IFORMAT_long "%ld"
-# define IFORMAT IFORMAT_@LONG_OR_INT@
+# define IFORMAT_llong "%lld"
+# define IFORMAT IFORMAT_@MED_UTILS_LONG_OR_INT@
          /**< Format d'affichage à utiliser dans printf pour afficher un med_int
 	    Peut valoir  "%d" ou "%ld".
 	 */
 
 # define MED_IFORMAT_int "d"
 # define MED_IFORMAT_long "ld"
-# define MED_IFORMAT MED_IFORMAT_@LONG_OR_INT@
+# define MED_IFORMAT_llong "lld"
+# define MED_IFORMAT MED_IFORMAT_@MED_UTILS_LONG_OR_INT@
          /**< Format d'affichage à utiliser dans printf pour afficher un med_int
 	    lorsque l'on veut indiquer un modification d'affichage (longueur,...)
 	    Peut valoir  "d" ou "ld".
@@ -229,21 +231,26 @@
 
 /* --- Pour afficher sur la stderr la valeur d'une variable precedee de son nom.        --- */
 
-# define ISCRUTE(entier)	ISCRUTE_@LONG_OR_INT@(entier)
+# define ISCRUTE(entier)	ISCRUTE_@MED_UTILS_LONG_OR_INT@(entier)
 
 # define ISCRUTE_int(entier)	{\
 					ICI ;\
-					fprintf(stderr,"%s = %d\n",#entier,entier) ;\
+					fprintf(stderr,"%s = %d\n",#entier,(int) entier) ; \
+					fflush(stderr) ;\
+				}
+# define ISCRUTE_int8(entier)	{\
+					ICI ;\
+					fprintf(stderr,"%s = %hd\n",#entier,entier) ;\
 					fflush(stderr) ;\
 				}
 # define ISCRUTE_long(entier)	{\
 					ICI ;\
-					fprintf(stderr,"%s = %ld\n",#entier,entier) ;\
+					fprintf(stderr,"%s = %ld\n",#entier,(long) entier) ; \
 					fflush(stderr) ;\
 				}
 # define ISCRUTE_llong(entier)	{\
 					ICI ;\
-					fprintf(stderr,"%s = %lld\n",#entier,entier) ;\
+					fprintf(stderr,"%s = %lld\n",#entier,(long long) entier) ; \
 					fflush(stderr) ;\
 				}
 # define ISCRUTE_size(entier)	{\
@@ -251,12 +258,12 @@
 					fprintf(stderr,"%s = %llu\n",#entier,entier) ;\
 					fflush(stderr) ;\
 				}
-# define ISCRUTE_id(entier) ISCRUTE_int(entier)
+# define ISCRUTE_id(entier) ISCRUTE_long(entier)
 # define RSCRUTE(reel)		{\
 					ICI ;\
 					fprintf(stderr,"%s = %f\n",#reel,reel) ;\
 					fflush(stderr) ;\
-				}
+  } 
 # define XSCRUTE(pointeur)		{\
 					ICI ;\
 					fprintf(stderr,"%s = %p\n",#pointeur,pointeur) ;\
@@ -305,6 +312,7 @@
 
 # define ISCRUTE(entier)
 # define ISCRUTE_int(entier)
+# define ISCRUTE_int8(entier)
 # define ISCRUTE_long(entier)
 # define ISCRUTE_llong(entier)
 # define ISCRUTE_size(entier)

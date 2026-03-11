@@ -100,7 +100,8 @@ host_triplet = @host@
 #test2.py test14.py test16.py test20.py test18.py test25.py test31.py
 
 # EXTRA_DIST = test1.py
-@WITH_PYTHON_TRUE@am__append_2 = BECAREFUL test11_f32_i32_int.expout \
+@WITH_PYTHON_TRUE@am__append_2 = test10.py BECAREFUL \
+@WITH_PYTHON_TRUE@	test11_f32_i32_int.expout \
 @WITH_PYTHON_TRUE@	test11_f32_i64_int.expout \
 @WITH_PYTHON_TRUE@	test11_f64_i32_int.expout \
 @WITH_PYTHON_TRUE@	test11_f64_i64_int.expout \
@@ -365,17 +366,16 @@ MANIFEST_TOOL = @MANIFEST_TOOL@
 MEDIMPORT_CMAKE_SO_MAJ = @MEDIMPORT_CMAKE_SO_MAJ@
 MEDIMPORT_CMAKE_SO_MIN = @MEDIMPORT_CMAKE_SO_MIN@
 MEDIMPORT_CMAKE_SO_REL = @MEDIMPORT_CMAKE_SO_REL@
-MEDIMPORT_CMAKE_SO_VERSION = @MEDIMPORT_CMAKE_SO_VERSION@
 MEDIMPORT_LIBTOOL_MAJ = @MEDIMPORT_LIBTOOL_MAJ@
 MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
+MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
 MED_CMAKE_SO_MIN = @MED_CMAKE_SO_MIN@
 MED_CMAKE_SO_REL = @MED_CMAKE_SO_REL@
-MED_CMAKE_SO_VERSION = @MED_CMAKE_SO_VERSION@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
 MED_INT32 = @MED_INT32@
 MED_INT64 = @MED_INT64@
@@ -390,6 +390,7 @@ MED_PYTHON3_VERSION_REF = @MED_PYTHON3_VERSION_REF@
 MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
+MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -530,8 +531,8 @@ CLEANFILES = *.log $(PYTHONINSTALLCHECKTESTSUITE) expout \
 	./test2.dump ./test4.dump ./test6.dump ./test8.dump \
 	./test21.dump ./test23.dump ./test25.dump ./test27.dump \
 	./test28.dump ./test29.dump ./test31.dump ./test10_f32_i32.med \
-	./test10_f32_i32.py ./test10_f32_i64.med ./test10_f64_i32.med \
-	./test10_f64_i64.med ${BUILT_SOURCES} tests_params*.py.tmp
+	./test10_f32_i64.med ./test10_f64_i32.med ./test10_f64_i64.med \
+	${BUILT_SOURCES} tests_params*.py.tmp
 DISTCLEANFILES = atconfig ./atconfig ./medlink_int.py \
 	./medenumtest_int.py ./medsubdomain_int_wrap.cc \
 	./medmesh_int.py ./medfile_int_wrap.cc ./medfamily_int.py \

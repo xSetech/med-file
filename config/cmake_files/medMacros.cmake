@@ -128,8 +128,12 @@ ENDMACRO(MED_CHECK_FUNCTIONS)
 ###############################################################################
 MACRO(CHECK_FORTRAN_INTEGER_SIZE)
 
-SET(SIZEOF_FORTRAN_INTEGER 4 CACHE INTERNAL "Size of the default INTEGER type" FORCE)
+#EF : La variable MED_MEDINT_TYPE est prioritaire pour définir la taille du med_int à utiliser
+#     TODO: vérifier le comportement pour de la cross-compilation 
+#SET(SIZEOF_FORTRAN_INTEGER 4 CACHE INTERNAL "Size of the default INTEGER type" FORCE)
 
+#EF TODO: Pourquoi ne pas faire le test en f77 qui fonctionnerait avec f77/f90
+#EF TODO: Existe t-il en cmake un test compilateur f77 et une gestion simultanée f77+f90 ? 
 IF(CMAKE_Fortran_COMPILER_SUPPORTS_F90)
     FOREACH(_TEST_SIZE 1 2 4 8 16 32)
        SET(_TEST_FILE ${PROJECT_BINARY_DIR}/testFortranIntegerSize${_TEST_SIZE}.f90)
@@ -144,7 +148,8 @@ IF(CMAKE_Fortran_COMPILER_SUPPORTS_F90)
        TRY_COMPILE( SIZEOF_INTEGER ${PROJECT_BINARY_DIR} ${_TEST_FILE} )
        IF(SIZEOF_INTEGER)
           MESSAGE(STATUS "Testing default INTEGER*${_TEST_SIZE} - found")
-          SET(SIZEOF_FORTRAN_INTEGER ${_TEST_SIZE})
+          #EF: SET(SIZEOF_FORTRAN_INTEGER ${_TEST_SIZE})
+          SET(SIZEOF_FORTRAN_INTEGER ${_TEST_SIZE} CACHE INTERNAL "Size of the default INTEGER type" FORCE)
           BREAK()
        ENDIF(SIZEOF_INTEGER)
     ENDFOREACH(_TEST_SIZE 1 2 4 8 16 32)
@@ -159,17 +164,37 @@ MACRO(MED_CHECK_SIZE)
 CHECK_TYPE_SIZE(int SIZEOF_INT)
 #long
 CHECK_TYPE_SIZE(long SIZEOF_LONG)
-#Fortran INTEGER 
-CHECK_FORTRAN_INTEGER_SIZE()
+#Verify MED_MEDINT_TYPE user defintion
+SET(_med_medint_type_is_set "NO")
+IF( NOT "${MED_MEDINT_TYPE}" STREQUAL "" )
+  CHECK_TYPE_SIZE(${MED_MEDINT_TYPE} SIZEOF_MEDINT_TYPE)
+  IF(${SIZEOF_MEDINT_TYPE})
+    SET(_med_medint_type_is_set "YES")
+  ELSE()
+     MESSAGE(WARNING "The MED_MEDINT_TYPE definition is defined but the attended type is UNKNOWN.")
+  ENDIF()
+ENDIF()
 
-IF(${SIZEOF_FORTRAN_INTEGER} EQUAL 8)
+IF( (NOT _med_medint_type_is_set) AND (NOT CMAKE_Fortran_COMPILER_SUPPORTS_F90) )
+    MESSAGE(WARNING "The MED_MEDINT_TYPE definition is unset and the fortran is disabled. \
+                     The med_int type is supposed to be <int>.")
+  SET(LONG_OR_INT int)
+ENDIF()
+
+IF( (NOT _med_medint_type_is_set) AND CMAKE_Fortran_COMPILER_SUPPORTS_F90 )
+    CHECK_FORTRAN_INTEGER_SIZE()
+    MESSAGE(WARNING "The MED_MEDINT_TYPE definition is unset but the fortran is enabled. \
+                     The med_int type deduced from the integer fortran size.")
+ IF(${SIZEOF_FORTRAN_INTEGER} EQUAL 8)
     SET(HAVE_F77INT64 1)
     IF(${SIZEOF_LONG} EQUAL 8)
         SET(LONG_OR_INT long)
-    ELSE(${SIZEOF_LONG} EQUAL 8)
-        MESSAGE(FATAL_ERROR "Size of C type long expected to be eight bytes")
-    ENDIF(${SIZEOF_LONG} EQUAL 8)
-ELSE(${SIZEOF_FORTRAN_INTEGER} EQUAL 8)
+    ELSEIF(${SIZEOF_LONG_LONG} EQUAL 8)
+        SET(LONG_OR_INT "long long")
+    ELSE()
+        MESSAGE(FATAL_ERROR "Neither C type long nor C type long long is eight bytes")
+    ENDIF()
+ ELSE(${SIZEOF_FORTRAN_INTEGER} EQUAL 8)
     IF(${SIZEOF_FORTRAN_INTEGER} EQUAL 4)
         IF(${SIZEOF_INT} EQUAL 4)
            SET(LONG_OR_INT int)
@@ -177,7 +202,31 @@ ELSE(${SIZEOF_FORTRAN_INTEGER} EQUAL 8)
            MESSAGE(FATAL_ERROR "Size of C type int expected to be four bytes")
         ENDIF(${SIZEOF_INT} EQUAL 4)
     ENDIF(${SIZEOF_FORTRAN_INTEGER} EQUAL 4)
-ENDIF(${SIZEOF_FORTRAN_INTEGER} EQUAL 8)
+ ENDIF(${SIZEOF_FORTRAN_INTEGER} EQUAL 8)
+ENDIF()
+
+IF(_med_medint_type_is_set AND (NOT CMAKE_Fortran_COMPILER_SUPPORTS_F90) )
+  IF(${SIZEOF_MEDINT_TYPE} EQUAL 8)
+    SET(HAVE_F77INT64 1) #Le nom est mal choisi car il est utilisé même s'il n'y a pas de fortran
+  ENDIF()
+  SET(LONG_OR_INT ${MED_MEDINT_TYPE})
+ENDIF()
+
+IF(_med_medint_type_is_set AND CMAKE_Fortran_COMPILER_SUPPORTS_F90 )
+  CHECK_FORTRAN_INTEGER_SIZE()
+  IF( NOT ${SIZEOF_MEDINT_TYPE} EQUAL ${SIZEOF_FORTRAN_INTEGER} )
+    MESSAGE(FATAL_ERROR "The MED_MEDINT_TYPE definition must be coherent with the default fortran integer. \
+                         Please, define the correct option in the fortran compiler FFLAGS flag.")
+  ENDIF()
+  IF(${SIZEOF_FORTRAN_INTEGER} EQUAL 8)
+    SET(HAVE_F77INT64 1)
+  ENDIF()
+  SET(LONG_OR_INT ${MED_MEDINT_TYPE})
+ENDIF()
+
+
+STRING(REPLACE  "long long" "llong" MED_UTILS_LONG_OR_INT "${LONG_OR_INT}")
+SET(MED_UTILS_LONG_OR_INT ${MED_UTILS_LONG_OR_INT})
 
 ##
 ## The below is a light porting of what the M4 macro config/med_check_typeof_int64.m4 does
@@ -218,7 +267,7 @@ ELSE()
         SET(MED_H5T_INT64 "H5T_NATIVE_LLONG")
         MESSAGE(STATUS "MED_H5T_INT64 will map to H5T_NATIVE_LLONG")
     ELSE()
-        MESSAGE(FATAL_ERROR "Neither 'long' or 'long long' are 8 bytes long!! Unable to pursue.")
+        MESSAGE(FATAL_ERROR "Neither 'long' nor 'long long' are 8 bytes long!! Unable to pursue.")
     ENDIF()
 ENDIF()
 
@@ -456,8 +505,8 @@ MACRO(INSTALL_AND_COMPILE_PYTHON_FILE PYFILE2COMPINST PYFILELOC)
   FOREACH(input ${PYFILE2COMPINST})
     GET_FILENAME_COMPONENT(inputname ${input} NAME)
     INSTALL(FILES ${input} DESTINATION ${CMAKE_INSTALL_PREFIX}/${PYFILELOC})
-    INSTALL(CODE "MESSAGE(STATUS \"py compiling ${CMAKE_INSTALL_PREFIX}/${PYFILELOC}/${inputname}\")")
-    INSTALL(CODE "SET(CMD \"import py_compile ; py_compile.compile('${CMAKE_INSTALL_PREFIX}/${PYFILELOC}/${inputname}')\")")
+    INSTALL(CODE "MESSAGE(STATUS \"py compiling \$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/${PYFILELOC}/${inputname}\")")
+    INSTALL(CODE "SET(CMD \"import py_compile ; py_compile.compile('\$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/${PYFILELOC}/${inputname}')\")")
     INSTALL(CODE "EXECUTE_PROCESS(COMMAND ${PYTHON_EXECUTABLE} -c \"\${CMD}\")")
     INSTALL(CODE "EXECUTE_PROCESS(COMMAND ${PYTHON_EXECUTABLE} -O -c \"\${CMD}\")")
   ENDFOREACH(input ${PYFILE2COMPINST})

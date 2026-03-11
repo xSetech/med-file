@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -338,11 +338,11 @@ void lecture_equivalence_maillage(med_idt fid,const char * const nommaa,med_int 
       ret = MEDequivalenceComputingStepInfo   (fid, nommaa, equ, _cstpit,
 					       & _numdt, &_numit,&nocstpncor);
       EXIT_IF(ret < 0,
-	      "lors de la lecture des valeurs de séquence de calcul  d'une equivalence",
+	      "lors de la lecture des valeurs d'étape de calcul d'une equivalence",
 	      NULL);
 
       if ( (_numdt != MED_NO_DT) || (_numit != MED_NO_IT) )
-	fprintf(stdout,"\n  - Séquence de calcul définie sur (numdt,numit) ("IFORMAT","IFORMAT") :\n",_numdt,_numit);
+	fprintf(stdout,"\n  - Etape de calcul définie sur (numdt,numit) ("IFORMAT","IFORMAT") :\n",_numdt,_numit);
 
       /* lecture des correspondances sur les differents types d'entites */
 
@@ -528,7 +528,7 @@ void lecture_joint_maillage(med_idt fid,const char * const nommaa,med_int njnt)
       EXIT_IF(ret < 0,"Erreur a la lecture des valeurs (numdt,numit) dans les joints",
 	    NULL);
       if ( (_numdt != MED_NO_DT) || (_numit != MED_NO_IT) ) {
-	printf("Séquence de calcul (numdt,numit) : ("IFORMAT","IFORMAT")\n",_numdt,_numit);
+	printf("Etape de calcul (numdt,numit) : ("IFORMAT","IFORMAT")\n",_numdt,_numit);
       }
       corit=1;
       while ( corit <= ncor ) {
@@ -1057,7 +1057,7 @@ med_int lecture_nombre_mailles_polygones(const med_idt fid,
   
   EXIT_IF( (( polytype != MED_POLYGON) &&
 	    ( polytype != MED_POLYGON2) ),
-	   MED_ERR_RANGE_MSG, MED_ERR_GEOMETRIC_MSG);
+	   MED_ERR_RANGE_MSG, MED_ERR_GEOMETRY_MSG);
 
 
   nmpolygones = MEDmeshnEntity(fid,nommaa,numdt,numit,
@@ -1101,7 +1101,7 @@ void lecture_mailles_polygones(const med_idt fid,
 
   EXIT_IF( (( polytype != MED_POLYGON) &&
 	    ( polytype != MED_POLYGON2) ),
-	   MED_ERR_RANGE_MSG, MED_ERR_GEOMETRIC_MSG);
+	   MED_ERR_RANGE_MSG, MED_ERR_GEOMETRY_MSG);
 
   /* lecture des mailles de type MED_POLYGONE */
 

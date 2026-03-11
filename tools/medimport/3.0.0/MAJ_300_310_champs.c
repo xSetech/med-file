@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -104,7 +104,7 @@ void MAJ_300_310_champs(med_idt fid)
       /* SSCRUTE(_pathf); */
    
       /*
-       * On recupere le nom de la séquence de calcul 
+       * On recupere le nom de l'étape de calcul 
        */
 
       /* Attention : On enlève les groupes DTIT au fur et à mesure,

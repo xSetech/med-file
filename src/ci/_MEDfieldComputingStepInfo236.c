@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -85,7 +85,7 @@ _MEDfieldComputingStepInfo236(int dummy,...)
 
 /*
  * On suppose que le modèle 2.3.6 est respecté :
- * Il y a les mêmes séquences de calcul pour tous les couples
+ * Il y a les mêmes étapes de calcul pour tous les couples
  * (typent,typegeo)
  */
   if ( _MEDobjectGetName(fid, _path ,0, _ent_geo) < 0 ) {

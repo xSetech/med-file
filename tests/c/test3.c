@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -110,7 +110,6 @@ int main (int argc, char **argv)
 
     if ((sdim=MEDmeshnAxis(fid, i+1)) <0) {
       MESSAGE("Erreur a la lecture de la dimension de l'espace du maillage :");
-      SSCRUTE(maa);
       ret = -1;
     }
     axisname  = (char*) malloc(MED_SNAME_SIZE*sdim+1);

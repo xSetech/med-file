@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -324,7 +324,7 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
       strncpy(_datagroupname3,_geotypename,MED_NAME_SIZE+1);
     else
       if ( _MEDgetInternalGeometryTypeName(fid,_datagroupname3,geotype) < 0) {
-	MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
+	MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRY,MED_ERR_VALUE_MSG);
 	ISCRUTE_int(geotype);SSCRUTE(meshname);ISCRUTE(numit);ISCRUTE(numdt);
 	SSCRUTE(_datagroupname2);goto ERROR;
       }
@@ -371,7 +371,7 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
   }
 
   /*
-   * Coh�rence de l'attribut PFL (nombre de noeuds ou d'elements)
+   * Cohérence de l'attribut PFL (nombre de noeuds ou d'elements)
    */
   if ( strlen((*_filter).profilename)  )   /* != MED_NOPFL*/
     _tmpprofilename=(*_filter).profilename;
@@ -383,7 +383,7 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
     SSCRUTE(_datagroupname3);goto ERROR;
   }
 
-/*INUTILE : le param�tre est positionn� dans  MEDfilterEntityCr */
+/*INUTILE : le paramètre est positionné dans  MEDfilterEntityCr */
 /*   if (!_filterparameterexist) (*_filter).profilearraysize =  _profilearraysize; */
 
 
@@ -411,12 +411,11 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
     goto ERROR;
   }
 
-  if ( _MEDattrEntierLire(_dataset,MED_NOM_NBR,&((*_filter).nentity)) < 0) {
+  if ( _MEDattrEntierLire(_dataset,MED_NOM_NBR,&((*_filter).nentity)) < 0 ) {
     MED_ERR_(_ret,MED_ERR_READ,MED_ERR_ATTRIBUTE,MED_ERR_MESH_MSG);
     SSCRUTE(meshname);ISCRUTE(numit);ISCRUTE(numdt);SSCRUTE(_datagroupname2);SSCRUTE(_datagroupname3);
     SSCRUTE(MED_NOM_NBR);ISCRUTE((*_filter).nentity);goto ERROR;
   }
-
 
   if (!_filterparameterexist) {
 
@@ -454,7 +453,7 @@ void _MEDmeshAdvancedRd30(int dummy, ...)
   ISCRUTE_int(_datatype);
 #endif
 
-  /*Il n'y a pas de connectivité à écrire pour les particules */
+  /*Il n'y a pas de connectivité à lire pour les particules */
   if (!( ( meddatatype == MED_CONNECTIVITY   )  &&
 	 (!strcmp(_geotypename,"MED_PARTICLE"))
 	 ) )

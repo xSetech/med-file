@@ -1,5 +1,5 @@
 /**\ingroup MEDsubdomainJointFortran
-   \fn subroutine msdjcr(integer fid, character*(*) lmname, character*(*) jname,  character*(*) des, integer dom,  character*(*) rmname, integer cret)
+   \fn subroutine msdjcr(integer*8 fid, character*(*) lmname, character*(*) jname,  character*(*) des, integer dom,  character*(*) rmname, integer cret)
    \brief \MEDsubdomainJointCrBrief
    \param fid \fid
    \param lmname \localmeshname
@@ -16,7 +16,7 @@
 
 
 /**\ingroup MEDsubdomainJointFortran
-   \fn subroutine msdcrw(integer fid,character*(*) lmname,character*(*) jname,integer numdt,integer numit,integer entlcl,integer geolcl,integer entdst,integer geodst, integer n,integer:dimension(*) corrtab, integer cret)
+   \fn subroutine msdcrw(integer*8 fid,character*(*) lmname,character*(*) jname,integer numdt,integer numit,integer entlcl,integer geolcl,integer entdst,integer geodst, integer n,integer:dimension(*) corrtab, integer cret)
    \brief \MEDsubdomainCorrespondenceWrBrief
    \param fid \fid
    \param lmname \localmeshname
@@ -38,7 +38,7 @@
 
 
 /**\ingroup MEDsubdomainJointFortran
-   \fn subroutine msdcrr(integer fid,character*(*) lmname,character*(*) jname,integer numdt,integer numit,integer entlcl,integer geolcl,integer entdst,integer geodst, integer:dimension(*) corrtab, integer cret)
+   \fn subroutine msdcrr(integer*8 fid,character*(*) lmname,character*(*) jname,integer numdt,integer numit,integer entlcl,integer geolcl,integer entdst,integer geodst, integer:dimension(*) corrtab, integer cret)
    \brief \MEDsubdomainCorrespondenceRdBrief
    \param fid \fid
    \param lmname \localmeshname
@@ -58,7 +58,7 @@
 */
 
 /**\ingroup MEDsubdomainJointFortran
-   \fn subroutine msdnjn(integer fid,character*(*) maa, integer n, integer cret)
+   \fn subroutine msdnjn(integer*8 fid,character*(*) maa, integer n, integer cret)
    \brief \MEDnSubdomainJointBrief
    \param fid \fid
    \param maa \meshname
@@ -71,7 +71,7 @@
 */
 
 /**\ingroup MEDsubdomainJointFortran
-   \fn subroutine msdjni(integer fid,character*(*) lmname,integer ind,character*(*) jname,character*(*) des,integer dom,character*(*) rmname, integer nstep, integer ncor, integer cret)
+   \fn subroutine msdjni(integer*8 fid,character*(*) lmname,integer ind,character*(*) jname,character*(*) des,integer dom,character*(*) rmname, integer nstep, integer ncor, integer cret)
    \brief \MEDsubdomainJointInfoBrief
    \param fid \fid
    \param lmname \localmeshname
@@ -90,7 +90,7 @@
 */
 
 /**\ingroup MEDsubdomainJointFortran
-   \fn subroutine msdszi(integer fid, character*(*) mname, character*(*) jname,integer numdt, integer numit,integer it, integer letype, integer lgtype,integer retype, integer rgtype,integer ncor, integer cret)
+   \fn subroutine msdszi(integer*8 fid, character*(*) mname, character*(*) jname,integer numdt, integer numit,integer it, integer letype, integer lgtype,integer retype, integer rgtype,integer ncor, integer cret)
    \brief \MEDsubdomainCorrespondenceSizeInfoBrief
    \param fid \fid
    \param mname \meshname
@@ -113,7 +113,7 @@
 
 
 /**\ingroup MEDsubdomainJointFortran
-   \fn subroutine msdcsz(integer fid,character*(*) mname,character*(*) jname,integer numdt, integer numit, integer letype, integer lgtype,integer retype,integer rgtype,integer ncor, integer cret)
+   \fn subroutine msdcsz(integer*8 fid,character*(*) mname,character*(*) jname,integer numdt, integer numit, integer letype, integer lgtype,integer retype,integer rgtype,integer ncor, integer cret)
    \brief \MEDsubdomainCorrespondenceSizeBrief
    \param fid \fid
    \param mname \meshname
@@ -133,7 +133,7 @@
 */
 
 /**\ingroup MEDsubdomainJointFortran
-   \fn subroutine msdcsi(integer fid,character*(*) mname, character*(*) jname, integer ind, integer numdt, integer numit, integer ncor, integer cret)
+   \fn subroutine msdcsi(integer*8 fid,character*(*) mname, character*(*) jname, integer ind, integer numdt, integer numit, integer ncor, integer cret)
    \brief \MEDsubdomainComputingStepInfoBrief
    \param fid \fid
    \param mname \meshname

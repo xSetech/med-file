@@ -1,5 +1,5 @@
 /**\ingroup MEDparameterFortran
-   \fn subroutine mprcre(integer fid, character*(*) name, integer type, character*(*) des, character*(*) dtunit, integer cret)
+   \fn subroutine mprcre(integer*8 fid, character*(*) name, integer type, character*(*) des, character*(*) dtunit, integer cret)
    \brief \MEDparameterCrBrief
    \param fid \fid
    \param name \paramname
@@ -13,7 +13,7 @@
 
 /**\ingroup MEDparameterFortran
   \brief \MEDparameterValueWrBrief
-   \fn subroutine mprrvw(integer fid, character*(*) name, integer numdt, integer numit, real*8 dt, real*8 val, integer cret)
+   \fn subroutine mprrvw(integer*8 fid, character*(*) name, integer numdt, integer numit, real*8 dt, real*8 val, integer cret)
   \param fid \fid
   \param name \paramname
   \param numdt \numdt
@@ -27,7 +27,7 @@
 
 /**\ingroup MEDparameterFortran
   \brief \MEDparameterValueWrBrief
-   \fn subroutine mprivw(integer fid, character*(*) name, integer numdt, integer numit, real*8 dt, integer val, integer cret)
+   \fn subroutine mprivw(integer*8 fid, character*(*) name, integer numdt, integer numit, real*8 dt, integer val, integer cret)
   \param fid \fid
   \param name \paramname
   \param numdt \numdt
@@ -42,7 +42,7 @@
 
 /**\ingroup MEDparameterFortran
   \brief \MEDparameterValueRdBrief
-   \fn subroutine mprrvr(integer fid, character*(*) name, integer numdt, integer numit, real*8 val, integer cret)
+   \fn subroutine mprrvr(integer*8 fid, character*(*) name, integer numdt, integer numit, real*8 val, integer cret)
   \param fid \fid
   \param name \paramname
   \param numdt \numdt
@@ -55,7 +55,7 @@
 
 /**\ingroup MEDparameterFortran
   \brief \MEDparameterValueRdBrief
-  \fn subroutine mprivr(integer fid, character*(*) name, integer numdt, integer numit, integer val, integer cret)
+  \fn subroutine mprivr(integer*8 fid, character*(*) name, integer numdt, integer numit, integer val, integer cret)
   \param fid \fid
   \param name \paramname
   \param numdt \numdt
@@ -67,7 +67,7 @@
  */
 
 /**\ingroup MEDparameterFortran
-   \fn subroutine mprnpr(integer fid, integer n, integer cret)
+   \fn subroutine mprnpr(integer*8 fid, integer n, integer cret)
    \brief \MEDnParameterBrief
    \param fid \fid
    \param n \nfield
@@ -78,7 +78,7 @@
 
 
 /**\ingroup MEDparameterFortran
-   \fn subroutine mprpri(integer fid, integer it, character*(*) name, integer type, character*(*) desc, character*(*) dtunit, integer nstep, integer cret)
+   \fn subroutine mprpri(integer*8 fid, integer it, character*(*) name, integer type, character*(*) desc, character*(*) dtunit, integer nstep, integer cret)
    \brief \MEDparameterInfoBrief
    \param fid \fid
    \param it \paramit
@@ -93,7 +93,7 @@
 */
 
 /**\ingroup MEDparameterFortran
-   \fn subroutine mprpin(integer fid, character*(*) name, integer type, character*(*) desc, character*(*) dtunit, integer nstep, integer cret)
+   \fn subroutine mprpin(integer*8 fid, character*(*) name, integer type, character*(*) desc, character*(*) dtunit, integer nstep, integer cret)
    \brief \MEDparameterInfoByNameBrief
    \param fid \fid
    \param name \paramname
@@ -107,7 +107,7 @@
 */
 
 /**\ingroup MEDparameterFortran
-   \fn subroutine mprcsi(integer fid, character*(*) name, integer it, integer numdt, integer numit, real*8 dt, integer cret)
+   \fn subroutine mprcsi(integer*8 fid, character*(*) name, integer it, integer numdt, integer numit, real*8 dt, integer cret)
    \brief \MEDparameterComputationStepInfoBrief
    \param fid \fid
    \param name \paramname

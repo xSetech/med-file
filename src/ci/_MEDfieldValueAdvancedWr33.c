@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -91,8 +91,7 @@ void  _MEDfieldValueAdvancedWr33(int dummy,...) {
   MED_VARGS_DEF(const, unsigned char*, const   , value            );
   MED_VARGS_DEF(, med_err *                   ,, fret             );
 
-
-
+  
 if (_MEDcheckVersion30(fid) < 0) goto ERROR;
 
   if (filter) {

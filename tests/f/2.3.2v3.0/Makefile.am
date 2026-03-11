@@ -2,6 +2,8 @@ include $(top_srcdir)/config/automake.common
 
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 
+if ENABLE_FORTRAN
+
 #AM_CFLAGS = -DDEF_LECT_ECR
 #AM_CFLAGS = -DDEF_LECT_AJOUT
 
@@ -31,7 +33,6 @@ TESTS_LEC = ./test2.sh ../test3_Rd.sh  ../test20_Wr.sh ../test22_Rd.sh ../test24
 
 TESTS = $(TESTS_LEC)
 
-EXTRA_DIST = test2.sh test11.sh
 LDADD = $(top_builddir)/src/libmed.la
 
 CLEANFILES = \
@@ -75,9 +76,10 @@ CLEANFILES = \
 ./test10-0.med\
 ./test20-0.med
 
-
-
-SUBDIRS = dumps.ref .
-
 all-local:
 	${LN_S} -f $(abs_srcdir)/../2.3.2/dumps.ref/*.med . && chmod 644 *.med
+
+endif
+
+EXTRA_DIST = test2.sh test11.sh
+SUBDIRS = dumps.ref .

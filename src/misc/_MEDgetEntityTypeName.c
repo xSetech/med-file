@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -29,9 +29,6 @@ med_err _MEDgetEntityTypeName(char * const entitytypename,const med_entity_type 
        strcpy(entitytypename,MED_NOM_NOE);
        break;
 
-       /* MED_NOEUD_...ne devrait pas intervenir � ce niveau, 
-	  mais �vite une modification s�lective
-	  dans les API de gestion des champs */
      case MED_NODE_ELEMENT :
        strcpy(entitytypename,MED_NOM_NOE);
        break;

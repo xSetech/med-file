@@ -2,11 +2,19 @@ include $(top_srcdir)/config/automake.common
 
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no" 
+#TESTS_ENVIRONMENT += UPDATE="yes"
 #TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool\ --mode=execute\ valgrind\ --error-limit=no"
 #TESTS_ENVIRONMENT += OUTPUT="yes" 
 #CHECKER="valgrind"
 
 usescasesdir= $(bindir)/usescases
+
+SUFFIXES=  _Rd.sh _Wr.sh
+
+.c_Rd.sh: testRd.sh
+	${LN_S} -f $(srcdir)/testRd.sh $@
+.c_Wr.sh: testWr.sh
+	${LN_S} -f $(srcdir)/testWr.sh $@
 
 ##check_PROGRAMS
 ##bin_PROGRAMS
@@ -153,97 +161,56 @@ nodist_EXTRA_UsesCase_MEDinterp_2_SOURCES = dummy.cxx
 nodist_EXTRA_UsesCase_MEDinterp_3_SOURCES = dummy.cxx
 
 
-TESTS_LEC = UsesCase_MEDmesh_2.sh \
-UsesCase_MEDmesh_3.sh \
-UsesCase_MEDmesh_5.sh \
-UsesCase_MEDmesh_7.sh \
-UsesCase_MEDmesh_8.sh \
-UsesCase_MEDmesh_11.sh \
-UsesCase_MEDmesh_12.sh \
-UsesCase_MEDmesh_14.sh \
-UsesCase_MEDmesh_16.sh \
-UsesCase_MEDstructElement_2.sh \
-UsesCase_MEDstructElement_3.sh \
-UsesCase_MEDfield_2.sh \
-UsesCase_MEDfield_3.sh \
-UsesCase_MEDfield_5.sh \
-UsesCase_MEDfield_6.sh \
-UsesCase_MEDfield_8.sh \
-UsesCase_MEDfield_9.sh \
-UsesCase_MEDfield_11.sh \
-UsesCase_MEDfield_12.sh \
-UsesCase_MEDfield_14.sh \
-UsesCase_MEDfield_16.sh \
-UsesCase_MEDfield_18.sh \
-UsesCase_MEDinterp_2.sh \
-UsesCase_MEDinterp_3.sh
+TESTS_LEC = UsesCase_MEDmesh_2_Rd.sh \
+UsesCase_MEDmesh_3_Rd.sh \
+UsesCase_MEDmesh_5_Rd.sh \
+UsesCase_MEDmesh_7_Rd.sh \
+UsesCase_MEDmesh_8_Rd.sh \
+UsesCase_MEDmesh_11_Rd.sh \
+UsesCase_MEDmesh_12_Rd.sh \
+UsesCase_MEDmesh_14_Rd.sh \
+UsesCase_MEDmesh_16_Rd.sh \
+UsesCase_MEDstructElement_2_Rd.sh \
+UsesCase_MEDstructElement_3_Rd.sh \
+UsesCase_MEDfield_2_Rd.sh \
+UsesCase_MEDfield_3_Rd.sh \
+UsesCase_MEDfield_5_Rd.sh \
+UsesCase_MEDfield_6_Rd.sh \
+UsesCase_MEDfield_8_Rd.sh \
+UsesCase_MEDfield_9_Rd.sh \
+UsesCase_MEDfield_11_Rd.sh \
+UsesCase_MEDfield_12_Rd.sh \
+UsesCase_MEDfield_14_Rd.sh \
+UsesCase_MEDfield_16_Rd.sh \
+UsesCase_MEDfield_18_Rd.sh \
+UsesCase_MEDinterp_2_Rd.sh \
+UsesCase_MEDinterp_3_Rd.sh
 
 
-TESTS_ECR = UsesCase_MEDfile_1.sh \
-UsesCase_MEDmesh_1.sh \
-UsesCase_MEDmesh_4.sh \
-UsesCase_MEDmesh_6.sh \
-UsesCase_MEDmesh_9.sh \
-UsesCase_MEDmesh_10.sh \
-UsesCase_MEDmesh_13.sh \
-UsesCase_MEDmesh_15.sh \
-UsesCase_MEDstructElement_1.sh \
-UsesCase_MEDfield_1.sh \
-UsesCase_MEDfield_4.sh \
-UsesCase_MEDfield_7.sh \
-UsesCase_MEDfield_10.sh \
-UsesCase_MEDfield_13.sh \
-UsesCase_MEDfield_15.sh \
-UsesCase_MEDfield_15b.sh \
-UsesCase_MEDfield_17.sh \
-UsesCase_MEDinterp_1.sh 
+TESTS_ECR = UsesCase_MEDfile_1_Wr.sh \
+UsesCase_MEDmesh_1_Wr.sh \
+UsesCase_MEDmesh_4_Wr.sh \
+UsesCase_MEDmesh_6_Wr.sh \
+UsesCase_MEDmesh_9_Wr.sh \
+UsesCase_MEDmesh_10_Wr.sh \
+UsesCase_MEDmesh_13_Wr.sh \
+UsesCase_MEDmesh_15_Wr.sh \
+UsesCase_MEDstructElement_1_Wr.sh \
+UsesCase_MEDfield_1_Wr.sh \
+UsesCase_MEDfield_4_Wr.sh \
+UsesCase_MEDfield_7_Wr.sh \
+UsesCase_MEDfield_10_Wr.sh \
+UsesCase_MEDfield_13_Wr.sh \
+UsesCase_MEDfield_15_Wr.sh \
+UsesCase_MEDfield_15b_Wr.sh \
+UsesCase_MEDfield_17_Wr.sh \
+UsesCase_MEDinterp_1_Wr.sh 
 
+BUILT_SOURCES=$(TESTS_ECR) $(TESTS_LEC)
 
 TESTS = $(TESTS_ECR) $(TESTS_LEC)
 
-EXTRA_DIST = UsesCase_MEDfile_1.sh \
-UsesCase_MEDmesh_1.sh \
-UsesCase_MEDmesh_2.sh \
-UsesCase_MEDmesh_3.sh \
-UsesCase_MEDmesh_4.sh \
-UsesCase_MEDmesh_5.sh \
-UsesCase_MEDmesh_6.sh \
-UsesCase_MEDmesh_7.sh \
-UsesCase_MEDmesh_8.sh \
-UsesCase_MEDmesh_9.sh \
-UsesCase_MEDmesh_10.sh \
-UsesCase_MEDmesh_11.sh \
-UsesCase_MEDmesh_12.sh \
-UsesCase_MEDmesh_13.sh \
-UsesCase_MEDmesh_14.sh \
-UsesCase_MEDmesh_15.sh \
-UsesCase_MEDmesh_16.sh \
-UsesCase_MEDstructElement_1.sh \
-UsesCase_MEDstructElement_2.sh \
-UsesCase_MEDstructElement_3.sh \
-UsesCase_MEDfield_1.sh \
-UsesCase_MEDfield_2.sh \
-UsesCase_MEDfield_3.sh \
-UsesCase_MEDfield_4.sh \
-UsesCase_MEDfield_5.sh \
-UsesCase_MEDfield_6.sh \
-UsesCase_MEDfield_7.sh \
-UsesCase_MEDfield_8.sh \
-UsesCase_MEDfield_9.sh \
-UsesCase_MEDfield_10.sh \
-UsesCase_MEDfield_11.sh \
-UsesCase_MEDfield_12.sh \
-UsesCase_MEDfield_13.sh \
-UsesCase_MEDfield_14.sh \
-UsesCase_MEDfield_15.sh \
-UsesCase_MEDfield_15b.sh \
-UsesCase_MEDfield_16.sh \
-UsesCase_MEDfield_17.sh \
-UsesCase_MEDfield_18.sh \
-UsesCase_MEDinterp_1.sh \
-UsesCase_MEDinterp_2.sh \
-UsesCase_MEDinterp_3.sh
-
+EXTRA_DIST = testRd.sh testWr.sh
 
 
 #check_local:
@@ -303,5 +270,7 @@ CLEANFILES = \
 ./UsesCase_MEDstructElement_1.dump \
 ./UsesCase_MEDinterp_1.dump
 
+CLEANFILES+= $(TESTS_ECR) $(TESTS_LEC)
+CLEANFILES+= $(BUILT_SOURCES) *med.out *.out *.out.ref *.out.tmp
 
 SUBDIRS = dumps.ref . 

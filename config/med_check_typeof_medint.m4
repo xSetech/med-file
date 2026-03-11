@@ -1,6 +1,6 @@
 dnl  This file is part of MED.
 dnl
-dnl  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+dnl  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
 dnl  MED is free software: you can redistribute it and/or modify
 dnl  it under the terms of the GNU Lesser General Public License as published by
 dnl  the Free Software Foundation, either version 3 of the License, or
@@ -26,12 +26,14 @@ AC_ARG_WITH([med_int],
 	    [],
 	    [withval=no])
 
+#Si aucun type n'est indiqué par l'utilisateur pour med_int et si le fortran est désactivé utiliser med_int==int
 test x"$withval" = xno && test x"$enable_fortran" = xno && withval=int
 
-dnl Si aucune directive n'est donnée, test par compilation c/f quel
-dnl type d'entier il faut utiliser pour med_int en utilisant les flags fortran
-dnl Pour la cross-compilation, il ne faut pas lancer un test de compilation  
-dnl  -> l'utilisateur spécifie le type à utiliser : int ou long
+dnl Si aucun type n'est indiqué pour med_int, mais que le fortran est activé :
+dnl  test par compilation c/f le type d'entier à utiliser pour med_int pour
+dnl  correspondre au integer fortran (en utilisant les flags fortran utilisateurs).
+dnl Si cross-compilation, il ne faut pas lancer un test de compilation :
+dnl  l'utilisateur doit spécifier le type à utiliser avec --with-med_int={int|long}
 if test x"$withval" = xno
 then
 
@@ -55,11 +57,17 @@ then
      AC_MSG_ERROR([Size of Fortran type integer is neither four nor eigth bytes])
   fi
 
+dnl Si le type med_int a été imposé par l'utilisateur
+dnl il faut imposer la taille de l'entier fortran
+dnl en adequation avec celle du type imposé.
+dnl Il n'est pas necessaire de tester la taille de
+dnl l'entier fortran en compilant, du coup il n'y a pas de pb
+dnl de cross-compilation.
 else
   if test "x$withval" = "xlong" ; then
     AC_DEFINE(HAVE_F77INT64,[],
                        [The size of a Fortran integer, as computed by sizeof.])
-    AC_MSG_WARN([Be careful that --with-med_int=long implies some FFLAGS && FCFLAGS settings for using integer*8 fortran integers.])
+    AC_MSG_WARN([Be careful that --with-med_int=long implies some FFLAGS && FCFLAGS settings for using integer*8 fortran as default integers.])
   elif test ! "x$withval" = "xint" ; then
      AC_MSG_ERROR([--with-med_int must be equal to int or long !])
   fi
@@ -68,5 +76,8 @@ else
 fi
 
 AC_SUBST(LONG_OR_INT)
+#Gérer le type long long -> llong pour med_utils.h.in
+MED_UTILS_LONG_OR_INT="$LONG_OR_INT"
+AC_SUBST(MED_UTILS_LONG_OR_INT)
 
 ])

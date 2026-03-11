@@ -24,3 +24,7 @@
 %MedException(MEDfieldInterpWr)
 %MedException(MEDfieldnInterp)
 %MedException(MEDfieldInterpInfo)
+%MedException(MEDfieldnEntityType)
+%MedException(MEDfieldEntityType)
+%MedException(MEDfieldnGeometryType)
+%MedException(MEDfieldGeometryType)

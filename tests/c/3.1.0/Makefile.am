@@ -5,8 +5,9 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 AM_CFLAGS = -DDEF_LECT_ECR
 #AM_CFLAGS = -DDEF_LECT_AJOUT
 
-#noinst_PROGRAMS = test10 test11 
-#nodist_EXTRA_test10_SOURCES = dummy.cxx
+check_PROGRAMS = test10
+test10_SOURCES= test10.c 
+nodist_EXTRA_test10_SOURCES = dummy.cxx
 #nodist_EXTRA_test11_SOURCES = dummy.cxx
 
 LDADD = $(top_builddir)/src/libmedC.la

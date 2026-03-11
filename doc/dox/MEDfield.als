@@ -1,5 +1,5 @@
 "fieldname=Nom du champ, de longueur maximum #MED_NAME_SIZE ." \
-"csit=Itérateur sur les séquences de calcul. L'itérateur commence à 1." \
+"csit=Itérateur sur une séquence de calcul (identifie une étape de calcul). L'itérateur commence à 1." \
 "numdt=Numéro de pas de temps de l'étape de calcul (#MED_NO_DT si pas de numéro de pas de temps)." \
 "numit=Numéro d'itération de l'étape de calcul (#MED_NO_IT si pas de numéro d'itération)." \
 "meshnumdt=Numéro de pas de temps de l'étape de calcul du maillage associé (#MED_NO_DT si pas de pas de temps)." \
@@ -10,9 +10,10 @@
 "componentname=Nom des composantes du champ. Les noms des composantes sont définis dans une chaîne de \a ncomponent * #MED_SNAME_SIZE caractères." \
 "ind=Itérateur. L'itérateur commence à 1." \
 "componentunit=Unité des composantes du champ. Les noms des unités des composantes sont définis dans une chaîne de \a ncomponent * #MED_SNAME_SIZE caractères." \
-"dtunit=Unité des dates des séquences de calcul du champ. Elle est définie dans une chaîne de taille #MED_SNAME_SIZE ." \
+"dtunit=Unité des dates des étapes de calcul du champ. Elle est définie dans une chaîne de taille #MED_SNAME_SIZE ." \
 "localmesh=Indicateur de localisation du maillage : #MED_TRUE si le maillage est dans le même fichier que le champ, #MED_FALSE si le maillage est dans un autre fichier." \
-"ncstp=Nombre de séquences de calcul dans le champ." \
+"ncstp=Nombre d'étapes de calcul dans le champ." \
+"usedbyncs=Nombre d'étapes de calcul qui ont les mêmes types d'entités (à comparer au nombre total d'étapes)." \
 "value=Tableau des valeurs." \
 "nvalue=Nombre de valeurs." \
 "nfield=Nombre de champs." \
@@ -23,20 +24,21 @@
 "localizationname=Nom de fonction de localisation, de longueur maximum #MED_NAME_SIZE , (#MED_NO_LOCALIZATION si pas de fonction de localisation)". \
 \
 \
-"MEDfieldComputingStepInfoBrief=Cette fonction permet de lire les informations caractérisant une séquence de calcul : numéro de pas de temps, numéro d'ordre." \
-"MEDfieldComputingStepInfoDetails=\MEDfieldComputingStepInfoBrief Une fois le nombre d'étapes de calcul connu par appel à \ref MEDfieldInfo ou \ref MEDfieldInfoByName, il est possible de lire les informations caractérisant chaque étape en itérant sur séquences de calcul successives. Une séquence de calcul est identifiée par un couple : \
+"MEDfieldComputingStepInfoBrief=Cette fonction permet de lire les informations caractérisant une étape de calcul : numéro de pas de temps, numéro d'ordre." \
+"MEDfieldComputingStepInfoDetails=\MEDfieldComputingStepInfoBrief \
+\n Une fois le nombre d'étapes de calcul connu par appel à \ref MEDfieldInfo ou \ref MEDfieldInfoByName, il est possible de lire les informations caractérisant chaque étape en itérant sur les étapes de calcul successives. \n \
+Une étape de calcul est identifiée par un couple : \
 \li numéro de pas de temps \a numdt (#MED_NO_DT si pas de pas de temps)\
 \li numéro d'itération \a numit (#MED_NO_IT si pas de numéro d'itération).\
-\n\
-" \
+\n \
+\n" \
 "MEDfieldComputingStepInfoRem1=L'ordre d'apparition des étapes de calcul au cours des itérations est celui de leur création." \
 \
 "MEDfieldComputingStepMeshInfoBrief=\MEDfieldComputingStepInfoBrief Elle indique également l'étape de calcul utilisée par le maillage associé." \
 "MEDfieldComputingStepMeshInfoDetails=\MEDfieldComputingStepMeshInfoBrief \
 \li numéro de pas de temps (#MED_NO_DT si pas de pas de temps)\
 \li numéro d'itération (#MED_NO_IT si pas de numéro d'itération).\
-\n\
-" \
+\n\n" \
 \
 "MEDfieldComputingStepMeshWrBrief=Cette fonction permet de définir l'étape de calcul  ( \a meshnumdit , \a meshnumit ) à utiliser pour le maillage \
 associé au champ résultat à l'étape de calcul ( \a numdit , \a numit )." \
@@ -123,7 +125,7 @@ associé au champ résultat à l'étape de calcul ( \a numdit , \a numit )." \
 \li Type des valeurs des composantes du champ (\ref med_field_type ), \
 \li Nom et unité des composantes, \ 
 \li Unité des pas de temps, \
-\li Nombre de séquences de calcul.\
+\li Nombre d'étapes de calcul.\
 \n\
 " \
 \
@@ -134,31 +136,36 @@ associé au champ résultat à l'étape de calcul ( \a numdit , \a numit )." \
 \li Type des valeurs des composantes du champ (\ref med_field_type ), \
 \li Nom et unité des composantes, \ 
 \li Unité des pas de temps, \
-\li Nombre de séquences de calcul.\
+\li Nombre d'étapes de calcul.\
 \n\
 " \
 \
-"MEDfieldValueAdvancedRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et selon un filtre donnés." \
-"MEDfieldValueAdvancedRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et selon un filtre donnés. Cette fonction est une fonction dite avancée car le paramètre correspondant au filtre permet de sélectionner finement les données lues en mode séquentiel ou parallèle : avec ou sans profil, mode d'entrelacement, par blocs, etc. " \
+"MEDfieldValueAdvancedRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul et selon un filtre donnés." \
+"MEDfieldValueAdvancedRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul et selon un filtre donnés. Cette fonction est une fonction dite avancée car le paramètre correspondant au filtre permet de sélectionner finement les données lues en mode séquentiel ou parallèle : avec ou sans profil, mode d'entrelacement, par blocs, etc. " \
 "MEDfieldValueAdvancedRdRem=\MEDfieldCrRem " \
 \
-"MEDfieldValueAdvancedWrBrief=Cette fonction permet d'écire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et selon un filtre donnés." \
-"MEDfieldValueAdvancedWrDetails=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et selon un filtre donnés. Cette fonction est une fonction dite avancée car le paramètre correspondant au filtre permet de sélectionner finement les données lues en mode séquentiel ou parallèle : avec ou sans profil, mode d'entrelacement, par blocs, etc. " \
+"MEDfieldValueAdvancedWrBrief=Cette fonction permet d'écire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul et selon un filtre donnés." \
+"MEDfieldValueAdvancedWrDetails=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul et selon un filtre donnés. Cette fonction est une fonction dite avancée car le paramètre correspondant au filtre permet de sélectionner finement les données lues en mode séquentiel ou parallèle : avec ou sans profil, mode d'entrelacement, par blocs, etc. " \
 "MEDfieldValueAdvancedWrRem=\MEDfieldCrRem " \
 \
-"MEDfieldValueRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul donnée (pas de gestion de profil)." \
-"MEDfieldValueRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul donnée (pas de gestion de profil)." \
+"MEDfieldValueRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul donnée (pas de gestion de profil)." \
+"MEDfieldValueRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul donnée (pas de gestion de profil)." \
 "MEDfieldValueRdRem=\MEDfieldCrRem " \
 \
-"MEDfieldValueWrBrief=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul donnée (pas de gestion de profil)." \
-"MEDfieldValueWrDetails=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul donnée (pas de gestion de profil)." \
+"MEDfieldValueWrBrief=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul donnée (pas de gestion de profil)." \
+"MEDfieldValueWrDetails=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul donnée (pas de gestion de profil)." \
 "MEDfieldValueWrRem=\MEDfieldCrRem " \
 \
-"MEDfieldValueWithProfileRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et un profil donnés." \
-"MEDfieldValueWithProfileRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et un profil donnés. Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global." \
+"MEDfieldValueWithProfileRdBrief=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul et un profil donnés." \
+"MEDfieldValueWithProfileRdDetails=Cette fonction permet de lire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul et un profil donnés. Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global." \
 \
-"MEDfieldValueWithProfileWrBrief=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et un profil donnés." \
-"MEDfieldValueWithProfileWrDetails=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une séquence de calcul et un profil donnés. Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global." \
+"MEDfieldValueWithProfileWrBrief=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul et un profil donnés." \
+"MEDfieldValueWithProfileWrDetails=Cette fonction permet d'écrire les valeurs d'un champ définies sur des entités d'un maillage pour une étape de calcul et un profil donnés. Le profil est identifié par un nom et le mode de stockage des données en mémoire peut être paramétré : compact ou global." \
+\
+\
+"MEDfieldProfileRem1= \
+\li Des profils supplémentaires à une étape de calcul peuvent être utilisés pour définir des localisations de points d'intégration différentes pour un même couple ( med_entty_type, med_geometric_type  ). \
+\li Ces profils supplémentaires doivent être disjoints. De plus, il n'est pas autorisé de stocker deux profils disjoints avec une même localisation ; un seul profil doit être utilisé dans ce cas (un algèbre de profils permettrait de répondre à ce usecase)." \
 \
 "MEDfieldnComponentBrief=Cette fonction lit le nombre de composantes d'un champ." \
 "MEDfieldnComponentDetails=Cette fonction lit le nombre de composantes d'un champ. L'indice correspond à l'indice du champ dans le fichier." \
@@ -166,17 +173,70 @@ associé au champ résultat à l'étape de calcul ( \a numdit , \a numit )." \
 "MEDfieldnComponentByNameBrief=Cette fonction lit le nombre de composantes d'un champ (accès direct à partir du nom du champ)." \
 "MEDfieldnComponentByNameDetails=Cette fonction lit le nombre de composantes d'un champ. L'accès direct au champ se fait à partir de son nom." \
 \
-"MEDfieldnProfileBrief=Cette fonction permet de lire le nombre de profils référencés dans un champ pour une séquence de calcul, et un type d'entité donnés." \
-"MEDfieldnProfileDetails=Cette fonction permet de lire le nombre de profils référencés dans un champ pour une séquence de calcul, et un type d'entité donnés. Si un seul nom de profil et un seul nom de localisation d'intégration sont présents, on accède directement à ces noms par l'intermédiaire des deux noms par défaut qui sont renvoyés." \
 \
-"MEDfieldnValueBrief=Cette fonction permet de lire le nombre de valeurs dans un champ pour une séquence de calcul, et un type d'entité donnés (pas de gestion des profils)." \
-"MEDfieldnValueDetails=Cette fonction permet de lire le nombre de valeurs dans un champ pour une séquence de calcul, et un type d'entité donnés (pas de gestion des profils). Ce nombre de valeurs permet de calculer la zône mémoire à allouer en vue de lire ces données (à savoir le nombre de valeurs * nombre de composantes du champ)." \
 \
-"MEDfieldnValueWithProfileBrief=Cette fonction permet de lire le nombre de valeurs à lire dans un champ pour une séquence de calcul, et un type d'entité donnés pour un profil donné." \
-"MEDfieldnValueWithProfileDetails=Cette fonction permet de lire le nombre de valeurs à lire dans un champ pour une séquence de calcul, et un type d'entité donnés selon un profil donné. Ce nombre de valeurs permet de calculer la zône mémoire à allouer en vue de lire ces données (à savoir le nombre de valeurs * nombre de composantes du champ * nombre de point d'integration)." \
+"MEDfieldnEntityTypeBrief=Cette fonction indique le nombre de types d'entité présents dans un champ (\ref med_entity_type)." \
+"_MEDfieldnEntityTypeDetails{1}= \
+  \1 renvoyé peut être pour : \
+  \li toutes les étapes de calcul ( \a numdt == #MED_ALL_DT , \a numit == #MED_ALL_IT ) \
+  \li une étape de calcul ( \a numdt , \a numit ) en particulier \
+\n \
+\n" \
+"MEDfieldnEntityTypeDetails= \MEDfieldnEntityTypeBrief \_MEDfieldnEntityTypeDetails{Le nombre de types d'entité (\ref med_entity_type)} " \
+"MEDfieldnEntityTypeRem{2}= \
 \
-"MEDfieldnValueWithProfileByNameBrief=Cette fonction permet de lire le nombre de valeurs à lire dans un champ pour une séquence de calcul, et un type d'entité donnés pour un profil donné (accès direct au champ via son nom)." \
-"MEDfieldnValueWithProfileByNameDetails=Cette fonction permet de lire le nombre de valeurs à lire dans un champ pour une séquence de calcul, et un type d'entité donnés selon un profil donné (accès direct au champ via son nom). Ce nombre de valeurs permet de calculer la zône mémoire à allouer en vue de lire ces données (à savoir le nombre de valeurs * nombre de composantes du champ * nombre de point d'integration)." \
+<ul> \
+     <li><b>Pour les fichiers >= 4.1.0</b>, cette fonction indique instantanément \1. Il n'est pas nécessaire d'itérer sur les différents \2 (\ref MEDfieldnValue). \
+     <li><b>Pour les fichiers <  4.1.0</b>, cette fonction n'est pas utilisable (sauf à importer le fichier à la version courante de la bibliothèque grâce à \a medimport). \
+</ul> \
+\n \
+\n \
+Cette fonction permet un gain de performance important en comparaison au cas d'utilisation classique qui consiste à découvrir les types d'entités utilisés d'un champ en itérant successivement sur toutes les étapes de calcul pour tous les types d'entité. \  
+" \
+"MEDfieldnEntityTypeRem1= \MEDfieldnEntityTypeRem{le nombre de types d'entité (\ref med_entity_type),types d'entité} " \
+\
+\
+"MEDfieldEntityTypeBrief=Cette fonction retourne la liste des types d'entité présents dans un champ (\ref med_entity_type). " \
+"MEDfieldEntityTypeDetails= \MEDfieldEntityTypeBrief \
+\n \
+\n \
+\_MEDfieldnEntityTypeDetails{La liste des types d'entités (\ref med_entity_type)} \
+\n \
+\n \
+En comparant le paramètre \a usedbyncs au nombre total d'étapes de calcul définies pour le champ, il est possible de statuer sur une utilisation homogène ou non des types d'entité pour toutes les étapes de calcul." \
+"MEDfieldEntityTypeRem1=\MEDfieldnEntityTypeRem{la liste des types d'entité utilisés (\ref med_entity_type),types d'entité} " \
+\
+\
+\
+"MEDfieldnGeometryTypeBrief=Cette fonction indique le nombre de types géométriques (\ref med_geometry_type) présents dans le champ \a fieldname pour le type d'entité \a entitype (\ref med_entity_type). " \
+"MEDfieldnGeometryTypeDetails=\MEDfieldnGeometryTypeBrief \_MEDfieldnEntityTypeDetails{Le nombre de types géométriques} " \
+"MEDfieldnGeometryTypeRem1=  \MEDfieldnEntityTypeRem{le nombre de types géométriques pour un type d'entité,types géométriques} " \
+\
+\
+\
+"MEDfieldGeometryTypeBrief=Cette fonction retourne la liste des types géométrique présents dans un champ (\ref med_geometry_type) pour le type d'entité \a entitytype. " \
+"MEDfieldGeometryTypeDetails= \MEDfieldGeometryTypeBrief \
+\n \
+\n \
+\_MEDfieldnEntityTypeDetails{La liste des types géométrique (\ref med_geometry_type)} \
+\n \
+\n \
+En comparant le paramètre \a usedbyncs au nombre total d'étapes de calcul définies pour le champ, il est possible de statuer sur une utilisation homogène ou non de la liste des types géométrique d'un type d'entité pour toutes les étapes de calcul." \
+"MEDfieldGeometryTypeRem1=\MEDfieldnEntityTypeRem{la liste des types géométrique utilisés (\ref med_geometry_type),types géométrique} " \
+\
+\
+\
+"MEDfieldnProfileBrief=Cette fonction permet de lire le nombre de profils référencés dans un champ pour une étape de calcul, et un type d'entité donnés." \
+"MEDfieldnProfileDetails=Cette fonction permet de lire le nombre de profils référencés dans un champ pour une étape de calcul, et un type d'entité donnés. Si un seul nom de profil et un seul nom de localisation d'intégration sont présents, on accède directement à ces noms par l'intermédiaire des deux noms par défaut qui sont renvoyés." \
+\
+"MEDfieldnValueBrief=Cette fonction permet de lire le nombre de valeurs dans un champ pour une étape de calcul, et un type d'entité donnés (pas de gestion des profils)." \
+"MEDfieldnValueDetails=Cette fonction permet de lire le nombre de valeurs dans un champ pour une étape de calcul, et un type d'entité donnés (pas de gestion des profils). Ce nombre de valeurs permet de calculer la zône mémoire à allouer en vue de lire ces données (à savoir le nombre de valeurs * nombre de composantes du champ)." \
+\
+"MEDfieldnValueWithProfileBrief=Cette fonction permet de lire le nombre de valeurs à lire dans un champ pour une étape de calcul, et un type d'entité donnés pour un profil donné." \
+"MEDfieldnValueWithProfileDetails=Cette fonction permet de lire le nombre de valeurs à lire dans un champ pour une étape de calcul, et un type d'entité donnés selon un profil donné. Ce nombre de valeurs permet de calculer la zône mémoire à allouer en vue de lire ces données (à savoir le nombre de valeurs * nombre de composantes du champ * nombre de point d'integration)." \
+\
+"MEDfieldnValueWithProfileByNameBrief=Cette fonction permet de lire le nombre de valeurs à lire dans un champ pour une étape de calcul, et un type d'entité donnés pour un profil donné (accès direct au champ via son nom)." \
+"MEDfieldnValueWithProfileByNameDetails=Cette fonction permet de lire le nombre de valeurs à lire dans un champ pour une étape de calcul, et un type d'entité donnés selon un profil donné (accès direct au champ via son nom). Ce nombre de valeurs permet de calculer la zône mémoire à allouer en vue de lire ces données (à savoir le nombre de valeurs * nombre de composantes du champ * nombre de point d'integration)." \
 \
 "MEDnFieldBrief=Cette fonction permet de lire le nombre de champs dans un fichier." \
 "MEDnFieldDetails=Cette fonction permet de lire le nombre de champs dans un fichier." \

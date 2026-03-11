@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -211,7 +211,7 @@ MED231champLireEtUnlink(med_idt fid,char *maa, char *cha, unsigned char *val,med
 
     if (_MEDdatagroupFermer(datagroup3) < 0) {
       MESSAGE("Impossible de fermer le datagroup : ");
-      ISCRUTE_int(datagroup3); ret = -1;
+      ISCRUTE_id(datagroup3); ret = -1;
     }
   }
   
@@ -223,7 +223,7 @@ MED231champLireEtUnlink(med_idt fid,char *maa, char *cha, unsigned char *val,med
 
     if (_MEDdatagroupFermer(datagroup2) < 0) {
       MESSAGE("Impossible de fermer le datagroup : ");
-      ISCRUTE_int(datagroup2); ret = -1;
+      ISCRUTE_id(datagroup2); ret = -1;
     }
   }
 
@@ -235,7 +235,7 @@ MED231champLireEtUnlink(med_idt fid,char *maa, char *cha, unsigned char *val,med
 
     if (_MEDdatagroupFermer(datagroup1) < 0) {
       MESSAGE("Impossible de fermer le datagroup : ");
-      ISCRUTE_int(datagroup1); ret = -1;
+      ISCRUTE_id(datagroup1); ret = -1;
     }
   }
   

@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -159,8 +159,14 @@ MED_VERSIONED_API3::MED_VERSIONED_API3() : map<keyType,
    table[ "_MEDfieldValueAdvancedWr300"         ]   = _MEDfieldValueAdvancedWr30 ;
    table[ "_MEDfieldValueAdvancedRd300"         ]   = _MEDfieldValueAdvancedRd30 ;
    table[ "_MEDfieldValueAdvancedWr330"         ]   = _MEDfieldValueAdvancedWr33 ;
+   // table[ "_MEDfieldValueAdvancedWr400"         ]   = _MEDfieldValueAdvancedWr33 ;
+   table[ "_MEDfieldValueAdvancedWr410"         ]   = _MEDfieldValueAdvancedWr41 ;
+   table[ "_MEDfieldnEntityType410"             ]   = _MEDfieldnEntityType41 ;
+   table[ "_MEDfieldEntityType410"              ]   = _MEDfieldEntityType41 ;
+   table[ "_MEDfieldnGeometryType410"          ]   = _MEDfieldnGeometryType41 ;
+   table[ "_MEDfieldGeometryType410"           ]   = _MEDfieldGeometryType41 ;
    //La lecture se fait selon la nouvelle API.
-   // table[ "_MEDfieldValueAdvancedRd330"         ]   = _MEDfieldValueAdvancedRd33 ;
+   // table[ "_MEDfieldValueAdvancedRd330"       ]   = _MEDfieldValueAdvancedRd33 ;
    table[ "_MEDfieldValueAdvancedRd236"         ]   = _MEDfieldValueAdvancedRd236 ;
    table[ "_MEDfield23ComputingStepMeshInfo310" ]   = _MEDfield23ComputingStepMeshInfo31 ;
    table[ "_MEDfield23ComputingStepMeshInfo300" ]   = _MEDfield23ComputingStepMeshInfo30 ;

@@ -6,15 +6,15 @@ include_HEADERS =  med.hf med.hf77 med.hf90 med_proto.h \
 	         medfilter.h medsubdomain.h medinterp.h medstructelement.h \
 		 medC_win_dll.h MEDerreur.hxx med_exit_if.h med_err.h
 
-## For having included files in  INSTallation (public headers)
+## For having included files in INSTallation (generated public headers)
 nodist_include_HEADERS = med.h med_utils.h med_parameter.hf
 
 ## For having included files in DISTribution only (private headers)
 noinst_HEADERS = med_outils.h  med_misc.h  \
 	med_hdfi.h med_versioned_proto.h med_versioned_proto_en.h \
 	med_versioned_hdfi.h med_versioned_misc.h med_versioned_cfi.h med_versioned.h \
-	MEDversionedApi3.hxx MEDgetGeometryTypeFromName.hxx MEDmodeAcces.hxx \
-	MEDfileVersion.hxx MEDfieldChecked.hxx med_vargs.h
+	MEDversionedApi3.hxx MEDgetGeometryTypeFromIname.hxx MEDmodeAcces.hxx \
+	MEDfileVersion.hxx MEDfieldChecked.hxx MEDlogicalOp.hxx med_vargs.h med_filechar.h
 
 # Ce fichier ne doit pas être dans la distribution, il doit être généré
 #nobase_include_HEADERS = med/med_config.h

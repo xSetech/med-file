@@ -39,3 +39,6 @@ sed -e 's/H5T_STD_I32[LB]E//g'  -e 's/H5T_STD_I64[LB]E//g'  \
 	 ${BUILDDIR}/dumps.ref/${file}${medint}.dump > ${BUILDDIR}/${file}${medint}.dump.ref && \
 	diff ${BUILDDIR}/${file}${medint}.dump.ref ${BUILDDIR}/${file}.dump.tmp && \
 rm -f ${BUILDDIR}/${file}.dump.tmp && rm -f ${BUILDDIR}/${file}${medint}.dump.ref ) 
+exit_code=$?
+test "x${UPDATE}" = "xyes"  && test $exit_code -ne 0 && cp ${BUILDDIR}/${file}.med ${SRCDIR}/dumps.ref/${file}${medint}.med && svn st -v ${SRCDIR}/dumps.ref/${file}${medint}.med
+exit $exit_code

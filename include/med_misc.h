@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -140,7 +140,7 @@ extern MEDC_EXPORT med_err
 MEDversionLire(med_idt fid, med_int *majeur, med_int *mineur, med_int *release);
 
 extern MEDC_EXPORT
-med_geometry_type MEDgetGeometryTypeFromName(const char * const keycharpart);
+med_geometry_type MEDgetGeometryTypeFromIname(const char * const keycharpart);
 
 extern MEDC_EXPORT
 med_err _MEDgetSupportMeshNbOfEntities(med_idt                   fid,
@@ -149,6 +149,15 @@ med_err _MEDgetSupportMeshNbOfEntities(med_idt                   fid,
 				       med_geometry_type * const smeshgeotype,
 				       char * const              smeshgeotypename,
 				       med_int * const           smeshnentity);
+
+extern MEDC_EXPORT
+const char * const  _MEDgetEntityListAttributeIName(const med_entity_type entitytype);
+
+extern MEDC_EXPORT
+const char * const  _MEDgetEntityListAttributeINameAll(const med_entity_type entitytype);
+
+extern MEDC_EXPORT
+int _MEDaccess(const char * const file, int mode);
 
 /* Gestion des messages d'erreur */
 /* extern MEDC_EXPORT */

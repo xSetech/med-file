@@ -50,6 +50,15 @@ MEDfilterEntityCr.c \
 MEDfilterBlockOfEntityCr.c \
 _MEDfieldValueAdvancedWr30.c \
 _MEDfieldValueAdvancedWr33.c \
+_MEDfieldValueAdvancedWr41.c \
+_MEDfieldnEntityType41.c \
+MEDfieldEntityType.c \
+_MEDfieldEntityType41.c \
+MEDfieldnEntityType.c \
+_MEDfieldnGeometryType41.c \
+MEDfieldnGeometryType.c \
+_MEDfieldGeometryType41.c \
+MEDfieldGeometryType.c \
 MEDfieldValueAdvancedWr.c \
 MEDfieldValueWithProfileWr.c \
 MEDfieldValueWr.c \
@@ -309,5 +318,5 @@ libci_la_SOURCES   += \
 MEDparFileOpen.c
 endif
 
-EXTRA_DIST = CMakeLists.txt
+EXTRA_DIST = CMakeLists.txt _MEDfieldValueUpdateEntityList41.c
 

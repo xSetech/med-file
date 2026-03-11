@@ -88,6 +88,7 @@ POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
 
+#TESTS_ENVIRONMENT += UPDATE="yes"
 #TESTS_ENVIRONMENT += OUTPUT="yes" 
 #TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool\ --mode=execute\ valgrind"
 @ENABLE_FORTRAN_TRUE@am__append_1 = $(FTLDFLAGS)
@@ -696,17 +697,16 @@ MANIFEST_TOOL = @MANIFEST_TOOL@
 MEDIMPORT_CMAKE_SO_MAJ = @MEDIMPORT_CMAKE_SO_MAJ@
 MEDIMPORT_CMAKE_SO_MIN = @MEDIMPORT_CMAKE_SO_MIN@
 MEDIMPORT_CMAKE_SO_REL = @MEDIMPORT_CMAKE_SO_REL@
-MEDIMPORT_CMAKE_SO_VERSION = @MEDIMPORT_CMAKE_SO_VERSION@
 MEDIMPORT_LIBTOOL_MAJ = @MEDIMPORT_LIBTOOL_MAJ@
 MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
+MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
 MED_CMAKE_SO_MIN = @MED_CMAKE_SO_MIN@
 MED_CMAKE_SO_REL = @MED_CMAKE_SO_REL@
-MED_CMAKE_SO_VERSION = @MED_CMAKE_SO_VERSION@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
 MED_INT32 = @MED_INT32@
 MED_INT64 = @MED_INT64@
@@ -721,6 +721,7 @@ MED_PYTHON3_VERSION_REF = @MED_PYTHON3_VERSION_REF@
 MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
+MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -839,33 +840,25 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 
 @ENABLE_FORTRAN_TRUE@AM_LIBTOOLFLAGS = --tag=F77
 @ENABLE_FORTRAN_TRUE@testfdir = $(bindir)/testf
-@ENABLE_FORTRAN_TRUE@TESTS_LEC = Unittest_MEDlibrary_1.sh  Unittest_MEDsupportMesh_2.sh Unittest_MEDsupportMesh_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_2.sh Unittest_MEDstructElement_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_5.sh Unittest_MEDstructElement_6.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_8.sh Unittest_MEDstructElement_10.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_11.sh Unittest_MEDlink_2.sh Unittest_MEDlink_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDlocalization_2.sh Unittest_MEDlocalization_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDinterp_2.sh Unittest_MEDinterp_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDparameter_2.sh Unittest_MEDparameter_3.sh
+@ENABLE_FORTRAN_TRUE@SUFFIXES = _Rd.sh _Rd.she _Wr.sh _Wr.shn
+@ENABLE_FORTRAN_TRUE@TESTS_LEC = Unittest_MEDlibrary_1_Rd.sh  Unittest_MEDsupportMesh_2_Rd.sh Unittest_MEDsupportMesh_3_Rd.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_2_Rd.sh Unittest_MEDstructElement_3_Rd.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_5_Rd.sh Unittest_MEDstructElement_6_Rd.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_8_Rd.sh Unittest_MEDstructElement_10_Rd.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_11_Rd.sh Unittest_MEDlink_2_Rd.sh Unittest_MEDlink_3_Rd.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDlocalization_2_Rd.sh Unittest_MEDlocalization_3_Rd.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDinterp_2_Rd.sh Unittest_MEDinterp_3_Rd.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDparameter_2_Rd.sh Unittest_MEDparameter_3_Rd.sh
 
-@ENABLE_FORTRAN_TRUE@TESTS_ECR = Unittest_MEDfile_1.sh Unittest_MEDsupportMesh_1.sh Unittest_MEDstructElement_1.sh  \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_4.sh Unittest_MEDstructElement_7.sh  Unittest_MEDstructElement_9.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDprofile_1.sh Unittest_MEDlink_1.sh Unittest_MEDlocalization_1.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDinterp_1.sh Unittest_MEDparameter_1.sh Unittest_MEDfilter_1.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_2.sh
+@ENABLE_FORTRAN_TRUE@TESTS_ECR = Unittest_MEDfile_1_Wr.sh Unittest_MEDsupportMesh_1_Wr.sh Unittest_MEDstructElement_1_Wr.sh  \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_4_Wr.sh Unittest_MEDstructElement_7_Wr.sh  Unittest_MEDstructElement_9_Wr.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDprofile_1_Wr.sh Unittest_MEDlink_1_Wr.sh Unittest_MEDlocalization_1_Wr.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDinterp_1_Wr.sh Unittest_MEDparameter_1_Wr.sh Unittest_MEDfilter_1_Wr.sh \
+@ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_2_Wr.sh
 
+@ENABLE_FORTRAN_TRUE@BUILT_SOURCES = $(TESTS_ECR) $(TESTS_LEC)
 @ENABLE_FORTRAN_TRUE@TESTS = $(TESTS_ECR) $(TESTS_LEC)
-@ENABLE_FORTRAN_TRUE@EXTRA_DIST = Unittest_MEDlibrary_1.sh Unittest_MEDfile_1.sh Unittest_MEDsupportMesh_1.sh Unittest_MEDsupportMesh_2.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDsupportMesh_3.sh Unittest_MEDstructElement_1.sh  Unittest_MEDstructElement_2.sh Unittest_MEDstructElement_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_4.sh Unittest_MEDstructElement_5.sh Unittest_MEDstructElement_6.sh Unittest_MEDstructElement_7.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_8.sh Unittest_MEDstructElement_9.sh Unittest_MEDstructElement_10.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_11.sh Unittest_MEDprofile_1.sh Unittest_MEDprofile_2.sh Unittest_MEDlink_1.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDlink_2.sh Unittest_MEDlink_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDlocalization_1.sh Unittest_MEDlocalization_2.sh Unittest_MEDlocalization_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDinterp_1.sh Unittest_MEDinterp_2.sh Unittest_MEDinterp_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDparameter_1.sh Unittest_MEDparameter_2.sh Unittest_MEDparameter_3.sh \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_1.sh Unittest_MEDfilter_2.sh
-
+@ENABLE_FORTRAN_TRUE@EXTRA_DIST = testRd.sh testWr.sh
 @ENABLE_FORTRAN_TRUE@LDADD = $(top_builddir)/src/libmed.la
 @ENABLE_FORTRAN_TRUE@Unittest_MEDlibrary_1_SOURCES = Unittest_MEDlibrary_1.f 
 @ENABLE_FORTRAN_TRUE@Unittest_MEDfile_1_SOURCES = Unittest_MEDfile_1.f 
@@ -899,39 +892,41 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 @ENABLE_FORTRAN_TRUE@Unittest_MEDparameter_3_SOURCES = Unittest_MEDparameter_3.f
 @ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_1_SOURCES = Unittest_MEDfilter_1.f
 @ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_2_SOURCES = Unittest_MEDfilter_2.f
-@ENABLE_FORTRAN_TRUE@CLEANFILES = \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDfile_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDfile_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDsupportMesh_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDsupportMesh_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_4.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_4.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_7.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_7.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_9.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDstructElement_9.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDprofile_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDprofile_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDlink_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDlink_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDlocalization_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDlocalization_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDinterp_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDinterp_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDparameter_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDparameter_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_1.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_1.dump \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_2.med \
-@ENABLE_FORTRAN_TRUE@Unittest_MEDfilter_2.dump 
-
+@ENABLE_FORTRAN_TRUE@CLEANFILES = Unittest_MEDfile_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDfile_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDsupportMesh_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDsupportMesh_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDstructElement_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDstructElement_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDstructElement_4.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDstructElement_4.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDstructElement_7.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDstructElement_7.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDstructElement_9.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDstructElement_9.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDprofile_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDprofile_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDlink_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDlink_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDlocalization_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDlocalization_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDinterp_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDinterp_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDparameter_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDparameter_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDfilter_1.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDfilter_1.dump \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDfilter_2.med \
+@ENABLE_FORTRAN_TRUE@	Unittest_MEDfilter_2.dump \
+@ENABLE_FORTRAN_TRUE@	$(BUILT_SOURCES) *.dump *.dump.ref \
+@ENABLE_FORTRAN_TRUE@	*.dump.tmp *med.out *.out *.out.ref \
+@ENABLE_FORTRAN_TRUE@	*.out.tmp
 @ENABLE_FORTRAN_TRUE@SUBDIRS = dumps.ref .
-all: all-recursive
+all: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) all-recursive
 
 .SUFFIXES:
-.SUFFIXES: .f .lo .o .obj
+.SUFFIXES: _Rd.sh _Rd.she _Wr.sh _Wr.shn .f .lo .o .obj
 $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(top_srcdir)/config/automake.common $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
@@ -1371,11 +1366,13 @@ distdir: $(DISTFILES)
 check-am: all-am
 	$(MAKE) $(AM_MAKEFLAGS) $(check_PROGRAMS)
 	$(MAKE) $(AM_MAKEFLAGS) check-TESTS
-check: check-recursive
+check: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) check-recursive
 all-am: Makefile
 installdirs: installdirs-recursive
 installdirs-am:
-install: install-recursive
+install: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) install-recursive
 install-exec: install-exec-recursive
 install-data: install-data-recursive
 uninstall: uninstall-recursive
@@ -1406,6 +1403,7 @@ distclean-generic:
 maintainer-clean-generic:
 	@echo "This command is intended for maintainers to use"
 	@echo "it deletes files that may require special tools to rebuild."
+	-test -z "$(BUILT_SOURCES)" || rm -f $(BUILT_SOURCES)
 	-test -z "$(MAINTAINERCLEANFILES)" || rm -f $(MAINTAINERCLEANFILES)
 clean: clean-recursive
 
@@ -1476,7 +1474,8 @@ ps-am:
 
 uninstall-am:
 
-.MAKE: $(am__recursive_targets) check-am install-am install-strip
+.MAKE: $(am__recursive_targets) all check check-am install install-am \
+	install-strip
 
 .PHONY: $(am__recursive_targets) CTAGS GTAGS TAGS all all-am check \
 	check-TESTS check-am clean clean-checkPROGRAMS clean-generic \
@@ -1497,6 +1496,17 @@ uninstall-am:
 
 #AM_ETAGSFLAGS=
 #SWIG_PYTHON_OPT=
+# Inference rules can have only one target before the colon (POSIX)
+@ENABLE_FORTRAN_TRUE@.f_Rd.sh: testRd.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testRd.sh $@
+# les scripts .she sont les mêmes que les scripts .sh en lecture  mais provoquent la supression du fichier current.med
+@ENABLE_FORTRAN_TRUE@.f_Rd.she: testRd.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testRd.sh $@
+@ENABLE_FORTRAN_TRUE@.f_Wr.sh: testWr.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testWr.sh $@
+# les scripts .shn sont les mêmes que les scripts .sh en écriture mais provoquent la comparaison du fichier avec un fichier de référence
+@ENABLE_FORTRAN_TRUE@.f_Wr.shn: testWr.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testWr.sh $@
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

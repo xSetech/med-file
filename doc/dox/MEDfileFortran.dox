@@ -1,5 +1,5 @@
 /**\ingroup MEDfileFortran
-   \fn subroutine mfiope (integer   fid,  character *(*)   name,  integer   access,   integer   cret)
+   \fn subroutine mfiope (integer*8 fid,  character *(*)   name,  integer   access,   integer   cret)
    \brief \MEDfileOpenBrief
    \param fid \fid
    \param name \filename
@@ -12,7 +12,7 @@
 */
 
 /**\ingroup MEDfileFortran
-   \fn subroutine mfivop (integer   fid,  character *(*)   name,  integer   access, integer major, integer minor, integer rel, integer   cret)
+   \fn subroutine mfivop (integer*8 fid,  character *(*)   name,  integer   access, integer major, integer minor, integer rel, integer   cret)
    \brief \MEDfileVersionOpenBrief
    \param fid \fid
    \param name \filename
@@ -28,7 +28,7 @@
 */
 
 /**\ingroup MEDfileFortran
-   \fn subroutine mfinam (integer   fid,  character *(*)   name,  integer   cret)
+   \fn subroutine mfinam (integer*8 fid,  character *(*)   name,  integer   cret)
    \brief \MEDfileNameBrief
    \param fid \fid
    \param name \filename
@@ -38,7 +38,7 @@
 */
 
 /**\ingroup MEDfileFortran
-   \fn subroutine mpfope (integer   fid,  character *(*)   name,  integer   access, integer com, integer info,   integer   cret)
+   \fn subroutine mpfope (integer*8 fid,  character *(*)   name,  integer   access, integer com, integer info,   integer   cret)
    \brief \MEDparfileOpenBrief
    \param fid \fid
    \param name \filename
@@ -54,7 +54,7 @@
 */
 
 /**\ingroup MEDfileFortran
-   \fn subroutine mficlo(integer fid,   integer   cret)
+   \fn subroutine mficlo(integer*8 fid,   integer   cret)
    \brief \MEDfileCloseBrief
    \param fid \fid
    \param cret \error
@@ -64,7 +64,7 @@
 
 
 /**\ingroup MEDfileFortran
-   \fn subroutine mficow(integer fid, character*(*) cmt, integer cret)
+   \fn subroutine mficow(integer*8 fid, character*(*) cmt, integer cret)
    \brief \MEDfileCommentWrBrief
    \param fid \fid
    \param cmt \comment
@@ -74,7 +74,7 @@
 */
 
 /**\ingroup MEDfileFortran
-   \fn subroutine mficor(integer fid, character*(*) cmt, integer cret)
+   \fn subroutine mficor(integer*8 fid, character*(*) cmt, integer cret)
    \brief \MEDfileCommentRdBrief
    \param fid \fid
    \param cmt \comment
@@ -85,7 +85,7 @@
 
 
 /**\ingroup MEDfileFortran
-   \fn subroutine  mfinvr(integer fid, integer major, integer minor, integer rel,integer cret)
+   \fn subroutine  mfinvr(integer*8 fid, integer major, integer minor, integer rel,integer cret)
    \brief \MEDfileNumVersionRdBrief
    \param fid \fid
    \param major \major	
@@ -97,7 +97,7 @@
 */
 
 /**\ingroup MEDfileFortran
-   \fn subroutine  mfisvr(integer fid, character*(*) version,integer cret)
+   \fn subroutine  mfisvr(integer*8 fid, character*(*) version,integer cret)
    \brief \MEDfileStrVersionRdBrief
    \param fid \fid
    \param version \medversion
@@ -120,7 +120,7 @@
 
 
 /**\ingroup MEDfileFortran
-   \fn subroutine  mfiomn(integer fid, character*(*) fname, integer class, integer  mid, integer cret)
+   \fn subroutine  mfiomn(integer*8 fid, character*(*) fname, integer class, integer  mid, integer cret)
    \brief \MEDfileObjectsMountBrief
    \param fid \fid
    \param fname \mountfilename
@@ -133,7 +133,7 @@
 
 
 /**\ingroup MEDfileFortran
-   \fn subroutine  mfioun(integer fid, integer  mid, integer class, integer cret)
+   \fn subroutine  mfioun(integer*8 fid, integer  mid, integer class, integer cret)
    \brief \MEDfileObjectsUnmountBrief
    \param fid \fid
    \param mid \mountId
@@ -144,7 +144,7 @@
 */
 
 /**\ingroup MEDfileFortran
-   \fn subroutine  mfioex(integer fid, integer class, character*(*) oname, integer oexist, integer cret)
+   \fn subroutine  mfioex(integer*8 fid, integer class, character*(*) oname, integer oexist, integer cret)
    \brief \MEDfileObjectExistBrief
    \param fid \fid
    \param class \medclass

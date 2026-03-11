@@ -1,7 +1,7 @@
 #!/bin/sh
 
 #ATTENTION EXECDIR MODIFIE ICI
-EXECDIR=${BUILDDIR}/../3.2.1
+EXECDIR=${BUILDDIR}
 file=test10
 test "x${CPYMED}" = "xyes" && ${CP} ${SRCDIR}/test.med.ref ${BUILDDIR}/${file}.med && chmod 644 ${BUILDDIR}/${file}.med
 output=/dev/null && test "x${OUTPUT}" = "xyes" && output=${file}.out

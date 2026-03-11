@@ -103,6 +103,7 @@ SUFFIXES+= _f64_i32.py _f32_i32.py _f64_i64.py _f32_i64.py
 
 BUILT_SOURCES= ${TESTS_PARAMS} \
 test10_f64_i32.py test10_f32_i64.py test10_f64_i64.py test10_f32_i64.py
+EXTRA_DIST += test10.py
 
 #test11_f64.py test11_f32.py
 # test10_f32_i32.py test10_f32_i64.py test10_i32.py test10_i64.py
@@ -236,7 +237,6 @@ CLEANFILES+= UsesCase_MEDinterp_1.med \
 ./test29.dump\
 ./test31.dump\
 ./test10_f32_i32.med \
-./test10_f32_i32.py \
 ./test10_f32_i64.med \
 ./test10_f64_i32.med \
 ./test10_f64_i64.med

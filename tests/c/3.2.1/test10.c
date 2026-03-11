@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2016  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -31,13 +31,16 @@
 #include "med_utils.h"
 #include <string.h>
 
-#ifdef DEF_LECT_ECR
-#define MODE_ACCES MED_ACC_RDWR
-#elif DEF_LECT_AJOUT
-#define MODE_ACCES MED_ACC_RDEXT
-#else
+/* Pour tester MEdfileVersionOpen */
 #define MODE_ACCES MED_ACC_CREAT
-#endif
+
+/* #ifdef DEF_LECT_ECR */
+/* #define MODE_ACCES MED_ACC_RDWR */
+/* #elif DEF_LECT_AJOUT */
+/* #define MODE_ACCES MED_ACC_RDEXT */
+/* #else */
+/* #define MODE_ACCES MED_ACC_CREAT */
+/* #endif */
 
 #ifndef USER_INTERLACE
 #define USER_INTERLACE MED_FULL_INTERLACE

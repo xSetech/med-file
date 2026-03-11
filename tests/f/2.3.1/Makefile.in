@@ -87,7 +87,9 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
-check_PROGRAMS = $(am__EXEEXT_1) $(am__EXEEXT_2)
+@ENABLE_FORTRAN_TRUE@am__append_1 = $(FTLDFLAGS)
+@ENABLE_FORTRAN_TRUE@am__append_2 = $(FTLIBS)
+@ENABLE_FORTRAN_TRUE@check_PROGRAMS = $(am__EXEEXT_1) $(am__EXEEXT_2)
 subdir = tests/f/2.3.1
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
@@ -127,21 +129,25 @@ mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = $(top_builddir)/include/med_config.h
 CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
-am__EXEEXT_1 = test10$(EXEEXT)
-@WITHF90_TRUE@am__EXEEXT_2 = test11$(EXEEXT)
-am_test10_OBJECTS = test10.$(OBJEXT)
+@ENABLE_FORTRAN_TRUE@am__EXEEXT_1 = test10$(EXEEXT)
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@am__EXEEXT_2 = test11$(EXEEXT)
+am__test10_SOURCES_DIST = test10.f
+@ENABLE_FORTRAN_TRUE@am_test10_OBJECTS = test10.$(OBJEXT)
 test10_OBJECTS = $(am_test10_OBJECTS)
 test10_LDADD = $(LDADD)
-test10_DEPENDENCIES = $(top_builddir)/src/libmed.la
+@ENABLE_FORTRAN_TRUE@test10_DEPENDENCIES =  \
+@ENABLE_FORTRAN_TRUE@	$(top_builddir)/src/libmed.la
 AM_V_lt = $(am__v_lt_@AM_V@)
 am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
 am__v_lt_0 = --silent
 am__v_lt_1 = 
 am__test11_SOURCES_DIST = test11.f90
-@WITHF90_TRUE@am_test11_OBJECTS = test11.$(OBJEXT)
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@am_test11_OBJECTS =  \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@	test11.$(OBJEXT)
 test11_OBJECTS = $(am_test11_OBJECTS)
 test11_LDADD = $(LDADD)
-test11_DEPENDENCIES = $(top_builddir)/src/libmed.la
+@ENABLE_FORTRAN_TRUE@test11_DEPENDENCIES =  \
+@ENABLE_FORTRAN_TRUE@	$(top_builddir)/src/libmed.la
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -203,7 +209,7 @@ am__v_CCLD_ = $(am__v_CCLD_@AM_DEFAULT_V@)
 am__v_CCLD_0 = @echo "  CCLD    " $@;
 am__v_CCLD_1 = 
 SOURCES = $(test10_SOURCES) $(test11_SOURCES)
-DIST_SOURCES = $(test10_SOURCES) $(am__test11_SOURCES_DIST)
+DIST_SOURCES = $(am__test10_SOURCES_DIST) $(am__test11_SOURCES_DIST)
 RECURSIVE_TARGETS = all-recursive check-recursive cscopelist-recursive \
 	ctags-recursive dvi-recursive html-recursive info-recursive \
 	install-data-recursive install-dvi-recursive \
@@ -371,7 +377,7 @@ INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
 LD = @LD@
 LDFLAGS = @LDFLAGS@
 LIBOBJS = @LIBOBJS@
-LIBS = @LIBS@ $(FTLIBS)
+LIBS = @LIBS@ $(am__append_2)
 LIBTOOL = @LIBTOOL@
 LIPO = @LIPO@
 LN_S = @LN_S@
@@ -383,17 +389,16 @@ MANIFEST_TOOL = @MANIFEST_TOOL@
 MEDIMPORT_CMAKE_SO_MAJ = @MEDIMPORT_CMAKE_SO_MAJ@
 MEDIMPORT_CMAKE_SO_MIN = @MEDIMPORT_CMAKE_SO_MIN@
 MEDIMPORT_CMAKE_SO_REL = @MEDIMPORT_CMAKE_SO_REL@
-MEDIMPORT_CMAKE_SO_VERSION = @MEDIMPORT_CMAKE_SO_VERSION@
 MEDIMPORT_LIBTOOL_MAJ = @MEDIMPORT_LIBTOOL_MAJ@
 MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
+MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
 MED_CMAKE_SO_MIN = @MED_CMAKE_SO_MIN@
 MED_CMAKE_SO_REL = @MED_CMAKE_SO_REL@
-MED_CMAKE_SO_VERSION = @MED_CMAKE_SO_VERSION@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
 MED_INT32 = @MED_INT32@
 MED_INT64 = @MED_INT64@
@@ -408,6 +413,7 @@ MED_PYTHON3_VERSION_REF = @MED_PYTHON3_VERSION_REF@
 MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
+MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -519,74 +525,74 @@ AM_CPPFLAGS = -I$(top_srcdir)/include/2.3.6 \
 	-I$(top_builddir)/include/2.3.6 @HDF5_CPPFLAGS@ @MED_API_23@
 AM_FFLAGS = -I$(top_srcdir)/include/2.3.6 -I$(top_builddir)/include/2.3.6
 AM_FCFLAGS = -I$(top_srcdir)/include/2.3.6 -I$(top_builddir)/include/2.3.6
-AM_LDFLAGS = @HDF5_LDFLAGS@ $(FTLDFLAGS)
+AM_LDFLAGS = @HDF5_LDFLAGS@ $(am__append_1)
 DEFAULT_INCLUDES = -I. -I$(srcdir)
-TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
-		EXECDIR="$(abs_builddir)/../2.3.6/" CP=${CP} CPYMED="yes" AWK=${AWK}
+@ENABLE_FORTRAN_TRUE@TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
+@ENABLE_FORTRAN_TRUE@		EXECDIR="$(abs_builddir)/../2.3.6/" CP=${CP} CPYMED="yes" AWK=${AWK}
 
-AM_LIBTOOLFLAGS = --tag=F77
-@WITHF90_TRUE@myTESTS_LEC = ../2.3.6/test5.sh ../2.3.6/test7.sh ../2.3.6/test9.sh \
-@WITHF90_TRUE@	test11.sh ../2.3.6/test13.sh ../2.3.6/test15.sh ../2.3.6/test17.sh \
-@WITHF90_TRUE@	../2.3.6/test30.sh 
+@ENABLE_FORTRAN_TRUE@AM_LIBTOOLFLAGS = --tag=F77
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@myTESTS_LEC = ../2.3.6/test5.sh ../2.3.6/test7.sh ../2.3.6/test9.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@	test11.sh ../2.3.6/test13.sh ../2.3.6/test15.sh ../2.3.6/test17.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@	../2.3.6/test30.sh 
 
-@WITHF90_TRUE@test11_SOURCES = test11.f90
-@WITHF90_TRUE@PROG_LEC = test11
-EXTRA_LEC = test11.sh 
-TESTS_LEC = ../2.3.6/test3.sh ../2.3.6/test22.sh ../2.3.6/test24.sh ../2.3.6/test26.sh ../2.3.6/test28.sh \
-	    ../2.3.6/test32.sh ../2.3.6/test33.sh $(myTESTS_LEC)
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@test11_SOURCES = test11.f90
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@PROG_LEC = test11
+@ENABLE_FORTRAN_TRUE@EXTRA_LEC = test11.sh 
+@ENABLE_FORTRAN_TRUE@TESTS_LEC = ../2.3.6/test3.sh ../2.3.6/test22.sh ../2.3.6/test24.sh ../2.3.6/test26.sh ../2.3.6/test28.sh \
+@ENABLE_FORTRAN_TRUE@	    ../2.3.6/test32.sh ../2.3.6/test33.sh $(myTESTS_LEC)
 
-TESTS_ECR = ../2.3.6/test1.sh test2.sh ../2.3.6/test4.sh ../2.3.6/test6.sh \
-	../2.3.6/test8.sh test10.sh ../2.3.6/test12.sh ../2.3.6/test14.sh ../2.3.6/test16.sh \
-	../2.3.6/test18.sh ../2.3.6/test19.sh ../2.3.6/test20.sh ../2.3.6/test21.sh ../2.3.6/test23.sh \
-	../2.3.6/test25.sh test27.sh ../2.3.6/test29.sh test31.sh
+@ENABLE_FORTRAN_TRUE@TESTS_ECR = ../2.3.6/test1.sh test2.sh ../2.3.6/test4.sh ../2.3.6/test6.sh \
+@ENABLE_FORTRAN_TRUE@	../2.3.6/test8.sh test10.sh ../2.3.6/test12.sh ../2.3.6/test14.sh ../2.3.6/test16.sh \
+@ENABLE_FORTRAN_TRUE@	../2.3.6/test18.sh ../2.3.6/test19.sh ../2.3.6/test20.sh ../2.3.6/test21.sh ../2.3.6/test23.sh \
+@ENABLE_FORTRAN_TRUE@	../2.3.6/test25.sh test27.sh ../2.3.6/test29.sh test31.sh
 
-test10_SOURCES = test10.f
-EXTRA_ECR = test10.sh test2.sh test27.sh test31.sh
-PROG_ECR = test10
-TESTS = $(TESTS_ECR) $(TESTS_LEC) 
+@ENABLE_FORTRAN_TRUE@test10_SOURCES = test10.f
+@ENABLE_FORTRAN_TRUE@EXTRA_ECR = test10.sh test2.sh test27.sh test31.sh
+@ENABLE_FORTRAN_TRUE@PROG_ECR = test10
+@ENABLE_FORTRAN_TRUE@TESTS = $(TESTS_ECR) $(TESTS_LEC) 
+@ENABLE_FORTRAN_TRUE@LDADD = $(top_builddir)/src/libmed.la
+@ENABLE_FORTRAN_TRUE@CLEANFILES = \
+@ENABLE_FORTRAN_TRUE@./test1.med\
+@ENABLE_FORTRAN_TRUE@./test2.med\
+@ENABLE_FORTRAN_TRUE@./test4.med\
+@ENABLE_FORTRAN_TRUE@./test6.med\
+@ENABLE_FORTRAN_TRUE@./test8.med\
+@ENABLE_FORTRAN_TRUE@./test10.med\
+@ENABLE_FORTRAN_TRUE@./test12.med\
+@ENABLE_FORTRAN_TRUE@./test14.med\
+@ENABLE_FORTRAN_TRUE@./test16.med\
+@ENABLE_FORTRAN_TRUE@./test18.med\
+@ENABLE_FORTRAN_TRUE@./test19.med\
+@ENABLE_FORTRAN_TRUE@./test20.med\
+@ENABLE_FORTRAN_TRUE@./test21.med\
+@ENABLE_FORTRAN_TRUE@./test23.med\
+@ENABLE_FORTRAN_TRUE@./test25.med\
+@ENABLE_FORTRAN_TRUE@./test27.med\
+@ENABLE_FORTRAN_TRUE@./test29.med\
+@ENABLE_FORTRAN_TRUE@./test31.med\
+@ENABLE_FORTRAN_TRUE@./test10.dump\
+@ENABLE_FORTRAN_TRUE@./test12.dump\
+@ENABLE_FORTRAN_TRUE@./test14.dump\
+@ENABLE_FORTRAN_TRUE@./test16.dump\
+@ENABLE_FORTRAN_TRUE@./test18.dump\
+@ENABLE_FORTRAN_TRUE@./test19.dump\
+@ENABLE_FORTRAN_TRUE@./test1.dump\
+@ENABLE_FORTRAN_TRUE@./test20.dump\
+@ENABLE_FORTRAN_TRUE@./test21.dump\
+@ENABLE_FORTRAN_TRUE@./test23.dump\
+@ENABLE_FORTRAN_TRUE@./test25.dump\
+@ENABLE_FORTRAN_TRUE@./test27.dump\
+@ENABLE_FORTRAN_TRUE@./test29.dump\
+@ENABLE_FORTRAN_TRUE@./test30.dump\
+@ENABLE_FORTRAN_TRUE@./test31.dump\
+@ENABLE_FORTRAN_TRUE@./test32.dump\
+@ENABLE_FORTRAN_TRUE@./test33.dump\
+@ENABLE_FORTRAN_TRUE@./test2.dump\
+@ENABLE_FORTRAN_TRUE@./test4.dump\
+@ENABLE_FORTRAN_TRUE@./test6.dump\
+@ENABLE_FORTRAN_TRUE@./test8.dump
+
 EXTRA_DIST = test.med.ref $(EXTRA_LEC) $(EXTRA_ECR)
-LDADD = $(top_builddir)/src/libmed.la
-CLEANFILES = \
-./test1.med\
-./test2.med\
-./test4.med\
-./test6.med\
-./test8.med\
-./test10.med\
-./test12.med\
-./test14.med\
-./test16.med\
-./test18.med\
-./test19.med\
-./test20.med\
-./test21.med\
-./test23.med\
-./test25.med\
-./test27.med\
-./test29.med\
-./test31.med\
-./test10.dump\
-./test12.dump\
-./test14.dump\
-./test16.dump\
-./test18.dump\
-./test19.dump\
-./test1.dump\
-./test20.dump\
-./test21.dump\
-./test23.dump\
-./test25.dump\
-./test27.dump\
-./test29.dump\
-./test30.dump\
-./test31.dump\
-./test32.dump\
-./test33.dump\
-./test2.dump\
-./test4.dump\
-./test6.dump\
-./test8.dump
-
 SUBDIRS = dumps.ref .
 all: all-recursive
 

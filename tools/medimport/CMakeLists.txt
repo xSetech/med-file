@@ -19,6 +19,7 @@ ADD_SUBDIRECTORY("2.3.6")
 ADD_SUBDIRECTORY("3.0.0")
 ADD_SUBDIRECTORY("3.1.0")
 ADD_SUBDIRECTORY("3.2.0")
+ADD_SUBDIRECTORY("4.0.0")
 
 SET(medimporttop_SOURCES
   libmedimport.c
@@ -32,6 +33,7 @@ SET(medimport_SOURCES
   $<TARGET_OBJECTS:_medimport300>
   $<TARGET_OBJECTS:_medimport310>
   $<TARGET_OBJECTS:_medimport320>
+  $<TARGET_OBJECTS:_medimport400>
   ${medimporttop_SOURCES}
 )
 
@@ -42,6 +44,7 @@ SET(medimport_static_SOURCES
   $<TARGET_OBJECTS:_medimport300_static>
   $<TARGET_OBJECTS:_medimport310_static>
   $<TARGET_OBJECTS:_medimport320_static>
+  $<TARGET_OBJECTS:_medimport400_static>
   ${medimporttop_SOURCES}
 )
 
@@ -52,11 +55,11 @@ IF(MEDFILE_BUILD_SHARED_LIBS)
     MED_SET_DEFINITIONS(medimportengine medimport_EXPORTS MEDIMPORTCXX_DLL_EXPORTS)
   ENDIF()
   SET_TARGET_PROPERTIES(medimportengine PROPERTIES
-    VERSION   0.3.0
-    SOVERSION 0.3.0)
+    SOVERSION   0
+    VERSION 0.4.0)
   TARGET_LINK_LIBRARIES(medimportengine medC)
   SET_TARGET_PROPERTIES(medimportengine PROPERTIES OUTPUT_NAME medimport)
-  INSTALL(TARGETS medimportengine DESTINATION lib)
+  INSTALL(TARGETS medimportengine DESTINATION lib${LIB_SUFFIX})
   SET(_lib_to_link "medimportengine")
 ENDIF()
 
@@ -66,7 +69,7 @@ IF(MEDFILE_BUILD_STATIC_LIBS)
   TARGET_LINK_LIBRARIES(medimportengine_static medC_static)
   MED_SET_DEFINITIONS(medimportengine_static MED3_USESTATIC)
   SET_TARGET_PROPERTIES(medimportengine_static PROPERTIES OUTPUT_NAME medimport)
-  INSTALL(TARGETS medimportengine_static DESTINATION lib)
+  INSTALL(TARGETS medimportengine_static DESTINATION lib${LIB_SUFFIX})
   # Give precendence to the shared object for the linking of 
   # the executable medimport:
   IF(NOT _lib_to_link)

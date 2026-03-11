@@ -1,5 +1,5 @@
 /**\ingroup MEDprofileFortran
-   \fn subroutine mpfprw(integer fid, character*(*) pname, integer psize, integer:dimension(*) profil, integer cret)
+   \fn subroutine mpfprw(integer*8 fid, character*(*) pname, integer psize, integer:dimension(*) profil, integer cret)
    \brief \MEDprofileWrBrief
    \param fid \fid
    \param pname \profilename
@@ -13,7 +13,7 @@
 */
 
 /**\ingroup MEDprofileFortran
-   \fn subroutine mpfnpf(integer fid, integer n, integer cret)
+   \fn subroutine mpfnpf(integer*8 fid, integer n, integer cret)
    \brief \MEDnProfileBrief
    \param fid \fid
    \param n \nProfile
@@ -25,7 +25,7 @@
 */
 
 /**\ingroup MEDprofileFortran
-   \fn subroutine mpfpfi(integer fid, integer it, character*(*) pname, integer psize, integer cret)
+   \fn subroutine mpfpfi(integer*8 fid, integer it, character*(*) pname, integer psize, integer cret)
    \brief \MEDprofileInfoBrief
    \param fid \fid
    \param it \profileit
@@ -40,7 +40,7 @@
 
 
 /**\ingroup MEDprofileFortran
-   \fn subroutine mpfpsn(integer fid, character*(*) pname, integer psize, integer cret)
+   \fn subroutine mpfpsn(integer*8 fid, character*(*) pname, integer psize, integer cret)
    \brief \MEDprofileSizeByNameBrief
    \param fid \fid
    \param pname \profilename
@@ -53,7 +53,7 @@
 */
 
 /**\ingroup MEDprofileFortran
-   \fn subroutine  mpfprr(integer fid, character*(*) pname, integer:dimension(*) profil, integer cret)
+   \fn subroutine  mpfprr(integer*8 fid, character*(*) pname, integer:dimension(*) profil, integer cret)
    \brief \MEDprofileRdBrief
    \param fid \fid
    \param pname \profilename

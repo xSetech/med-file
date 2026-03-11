@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -64,7 +64,7 @@ if (_MEDcheckVersion30(fid) < 0) goto ERROR;
   }
 
   /*
-   * Récupère l'ordre de tri des séquences de calcul
+   * Récupère l'ordre de tri des étapes de calcul
    * Si le DataGroup MED_MESH_GRP/<meshname> n'existe pas => erreur
    * il doit être crée par MEDmeshCr
    */

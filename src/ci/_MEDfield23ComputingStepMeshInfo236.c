@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -96,10 +96,10 @@ _MEDfield23ComputingStepMeshInfo236(int dummy,...)
 
 /*
  * On suppose que le modèle 2.3.6 est respecté :
- * Il y a les mêmes séquences de calcul pour tous les couples
+ * Il y a les mêmes étapes de calcul pour tous les couples
  * (typent,typegeo). Autrement dit selon l'utilisation de l'API 2.3.6 :
- * A chaque séquence de calcul, on utilise le même ensemble de (typent,typegeo).
- * En conséquence si l'on fixe le (typeent,typegeo) les séquences
+ * A chaque étape de calcul, on utilise le même ensemble de (typent,typegeo).
+ * En conséquence si l'on fixe le (typeent,typegeo) les étapes
  * de calcul que l'on va trouver seront représentatives de celles
  * présentent dans tous les (typent,typegeo) utilisés.
  */
@@ -151,10 +151,10 @@ _MEDfield23ComputingStepMeshInfo236(int dummy,...)
 
 
   /* Nombre de maillages
-   * La gestion d'une incohérence sur le nombre de séquences de calcul par couple (entitytype,geotype)
+   * La gestion d'une incohérence sur le nombre d'étapes de calcul par couple (entitytype,geotype)
    * se fait à partir des appels :
    *  MEDfieldnProfile,MEDfieldnValue*
-   * La vérification complémentaire que l'ensemble des maillages utilisés sont les mêmes pour toutes les séquences
+   * La vérification complémentaire que l'ensemble des maillages utilisés sont les mêmes pour toutes les étapes
    * de calcul identiques est effectué dans MEDfield23nValue
    */
   if ( (_err=_MEDnObjects(_datagroup1,".",&_nmesh)) <0)

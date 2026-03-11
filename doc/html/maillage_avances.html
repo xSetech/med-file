@@ -50,14 +50,14 @@
 
 Le tableau \a index des polygones est donc le suivant :
 <table>
-<caption id="index">index</caption>
+<caption id="index_pg">index</caption>
 <tr><th>P1<th>P2
 <tr><td> 1<td> 7<td> 13
 </tr>
 </table>
 Le tableau \a connectivity contient l'ensemble des noeuds utilisés par les arêtes des polygones
 <table>
-<caption id="connectivity">connectivity</caption>
+<caption id="connectivity_pg">connectivity</caption>
 <tr>
 <th colspan='6'>P1</th>
 <th colspan='6'>P2</th>
@@ -146,7 +146,7 @@ A noter que les faces communes sont décrites 2 fois (mêmes listes de noeuds ma
 \image html UsesCase_MEDmesh_15_doc.png
 Le tableau \a faceindex des polyèdres est donc le suivant :
 <table>
-<caption id="faceindex">faceindex</caption>
+<caption id="faceindex_ph">faceindex</caption>
 <tr><th>P1<th>P2
 <tr><td> 1<td> 7<td> 14
 </tr>
@@ -164,7 +164,7 @@ Le tableau \a nodeindex permet de trouver les noeuds de chaque face dans le tabl
 Le tableau \a connectivity contient l'ensemble des noeuds utilisés par les faces des polyèdres
 
 <table>
-<caption id="connectivity">connectivity</caption>
+<caption id="connectivity_ph">connectivity</caption>
 <tr>
 <th colspan='5'>P1.1 
 <th colspan='6'>P1.2 
@@ -814,10 +814,10 @@ MEDsubdomainJointInfo / \ref msdjni), lire le nombre de couple en
 correspondance d'un type donné dans un joint (\ref
 MEDsubdomainComputingStepInfo / \ref msdcsi) ; lire le nombre
 d'entités en correspondance dans un joint pour un couple
-d'entités et une séquence de calcul donnés (\ref
+d'entités et une étape de calcul donnés (\ref
 MEDsubdomainCorrespondenceSize / \ref msdcsz); lire les informations
 sur les couples d'entités en correspondance dans un joint pour
-une séquence de calcul donnée (\ref
+une étape de calcul donnée (\ref
 MEDsubdomainCorrespondenceSizeInfo / \ref msdszi) ; lire un tableau
 de correspondances entre bin&ocirc;mes d'entités du maillage
 dans un joint (\ref MEDsubdomainCorrespondenceRd / \ref msdcrr) ;

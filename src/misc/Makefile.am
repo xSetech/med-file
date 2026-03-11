@@ -12,8 +12,8 @@ MED2cstring.c               \
 MEDcstringFree.c           \
 MEDfstring.c _MEDc2fString.c  MEDexitIf.c
 
-libmisc_la_SOURCES +=   MEDversionedApi3.cxx MEDgetGeometryTypeFromName.cxx \
-			MEDversionedApi3C.c \
+libmisc_la_SOURCES +=   MEDversionedApi3.cxx MEDgetGeometryTypeFromIname.cxx \
+			MEDversionedApi3C.c MEDlogicalOp.cxx\
 			MEDmodeAcces.cxx MEDmodeAccesC.c \
 			MEDfileVersion.cxx MEDfieldChecked.cxx MEDerreur.cxx
 
@@ -32,7 +32,9 @@ _MEDgetInternalGeometryTypeName33.c \
 _MEDgetExternalGeometryTypeName.c \
 _MEDcheckVersion30.c \
 _MED23v30stringConvert.c \
-_MEDgetSupportMeshNbOfEntities.c
+_MEDgetSupportMeshNbOfEntities.c \
+_MEDgetEntityListAttributeIName.c \
+_MEDaccess.c
 
 EXTRA_DIST = CMakeLists.txt
 

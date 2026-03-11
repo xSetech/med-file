@@ -6,17 +6,22 @@ TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no" MEDINT="_@LONG_OR_INT@"
 
 TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
+#Une fois les différences validées
+#L'update doit se faire pour les différentes configuration du med_int
+#pour mettre à jour les fichiers de référence.
+#TESTS_ENVIRONMENT += UPDATE="yes"
 #TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="../../libtool\ --mode=execute\ valgrind"
 
 testcdir = $(bindir)/testc
 
 ##check_PROGRAMS
 ##bin_PROGRAMS
-
-AM_CXXFLAGS=
-AM_CFLAGS = -DDEF_LECT_ECR
+# AM_CXXFLAGS=
+# AM_CFLAGS=
+AM_CPPFLAGS += -DDEF_LECT_ECR
+### AM_CFLAGS n'est pas utilisé ds les BUILT_SOURCES : AM_CFLAGS = -DDEF_LECT_ECR
 #Par défaut FULL_INTERLACE
-#AM_CFLAGS = -DDEF_LECT_ECR -DUSER_INTERLACE=MED_NO_INTERLACE
+#AM_CPPFLAGS = -DDEF_LECT_ECR -DUSER_INTERLACE=MED_NO_INTERLACE
 #-DDEF_LECT_AJOUT 
 
 SUFFIXES= _f32.c _f32_i32.c _f32_i64.c _i32.c _i64.c _Rd.sh _Wr.sh
@@ -140,7 +145,7 @@ TESTS = $(TESTS_ECR) $(TESTS_LEC)
 
 EXTRA_DIST = testRd.sh testWr.sh
 # \
-# est1.sh test2.sh test3.sh test4.sh test5.sh test6.sh  \
+# test1.sh test2.sh test3.sh test4.sh test5.sh test6.sh  \
 # test7.sh  test8.sh  test9.sh  test10.sh test10_f32.sh test11.sh test11b.sh test12.sh \
 # test13.sh  test14.sh test15.sh test16.sh test17.sh test18.sh \
 # test20.sh test23.sh test24.sh \
@@ -223,9 +228,9 @@ CLEANFILES+= $(TESTS_ECR) $(TESTS_LEC)
 CLEANFILES+= $(BUILT_SOURCES) *med.out *.out *.out.ref *.out.tmp
 
 if ENABLE_API23
-SUBDIRS          = dumps.ref . 3.2.1 3.1.0 3.0.8 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
+SUBDIRS          = dumps.ref . 4.0.1 3.2.1 3.1.0 3.0.8 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
 else
-SUBDIRS          = dumps.ref . 3.2.1 3.1.0 3.0.8
+SUBDIRS          = dumps.ref . 4.0.1 3.2.1 3.1.0 3.0.8
 endif
 
 EXTRA_DIST+=CMakeLists.txt

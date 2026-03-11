@@ -1,5 +1,5 @@
 /**\ingroup MEDlinkFortran
-   \fn subroutine mlnliw(integer fid, character*(*) mname, character*(*) lname, integer cret)
+   \fn subroutine mlnliw(integer*8 fid, character*(*) mname, character*(*) lname, integer cret)
    \brief \MEDlinkWrBrief
    \param fid \fid
    \param mname \meshname
@@ -11,7 +11,7 @@
 
 
 /**\ingroup MEDlinkFortran
-   \fn subroutine mlnnln(integer fid, integer n, integer cret)
+   \fn subroutine mlnnln(integer*8 fid, integer n, integer cret)
    \brief \MEDnLinkBrief
    \param fid \fid
    \param n  \nlink
@@ -22,7 +22,7 @@
 
 
 /**\ingroup MEDlinkFortran
-   \fn subroutine  mlnlni(integer fid, integer it, character*(*) mname, integer lsize, integer cret)
+   \fn subroutine  mlnlni(integer*8 fid, integer it, character*(*) mname, integer lsize, integer cret)
    \brief \MEDlinkInfoBrief 
    \param fid \fid
    \param it \linkit
@@ -34,7 +34,7 @@
 */
 
 /**\ingroup MEDlinkFortran
-   \fn subroutine  mlnlai(integer fid, character*(*) mname, integer lsize, integer cret)
+   \fn subroutine  mlnlai(integer*8 fid, character*(*) mname, integer lsize, integer cret)
    \brief \MEDlinkInfoByNameBrief 
    \param fid \fid
    \param mname \meshname
@@ -47,7 +47,7 @@
 
 
 /**\ingroup MEDlinkFortran
-   \fn subroutine mlnlir(integer fid, character*(*) mname, character*(*) lname, integer cret)
+   \fn subroutine mlnlir(integer*8 fid, character*(*) mname, character*(*) lname, integer cret)
    \brief \MEDlinkRdBrief
    \param fid \fid
    \param mname \meshname

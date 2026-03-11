@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -69,7 +69,7 @@ _MEDfieldComputingStepMeshInfo31(int dummy,...)
   strcat(_path,fieldname);
 
   /*
-   * On recupere le nom de la séquence de calcul
+   * On recupere le nom de l'étape de calcul
    * dans l'ordre de création et non par ordre alphabétique
    * pour éviter à HDF de relancer un tri à chaque appel de
    * cet cette MEDfieldComputingStepInfo.

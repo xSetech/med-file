@@ -289,12 +289,21 @@ _MEDfield23nValue.c
 _MEDfield23nValue30.c 
 _MEDfield23nValue236.c 
 _MEDmeshEntityInfo30.c 
-  _MEDmeshEntityInfo236.c
-  _MEDfamilyInfo32.c
-  _MEDnFamilyGroup32.c
-  _MEDfamilyCr30.c
-  _MEDfamilyCr32.c
-  _MEDfamilyInfo30.c)
+_MEDmeshEntityInfo236.c
+_MEDfamilyInfo32.c
+_MEDnFamilyGroup32.c
+_MEDfamilyCr30.c
+_MEDfamilyCr32.c
+_MEDfamilyInfo30.c
+_MEDfieldValueAdvancedWr41.c 
+MEDfieldEntityType.c 
+_MEDfieldEntityType41.c 
+MEDfieldnEntityType.c 
+_MEDfieldnEntityType41.c 
+_MEDfieldnGeometryType41.c 
+MEDfieldnGeometryType.c 
+_MEDfieldGeometryType41.c 
+MEDfieldGeometryType.c  )
 
 IF(MEDFILE_USE_MPI)
   LIST(APPEND ci_SOURCES MEDparFileOpen.c)

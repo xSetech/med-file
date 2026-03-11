@@ -7,6 +7,7 @@ if ENABLE_FORTRAN
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no"
 
+#TESTS_ENVIRONMENT += UPDATE="yes"
 #TESTS_ENVIRONMENT += OUTPUT="yes" 
 #TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool\ --mode=execute\ valgrind"
 
@@ -16,33 +17,40 @@ AM_LIBTOOLFLAGS = --tag=F77
 
 testfdir = $(bindir)/testf
 
-TESTS_LEC = Unittest_MEDlibrary_1.sh  Unittest_MEDsupportMesh_2.sh Unittest_MEDsupportMesh_3.sh \
-Unittest_MEDstructElement_2.sh Unittest_MEDstructElement_3.sh \
-Unittest_MEDstructElement_5.sh Unittest_MEDstructElement_6.sh \
-Unittest_MEDstructElement_8.sh Unittest_MEDstructElement_10.sh \
-Unittest_MEDstructElement_11.sh Unittest_MEDlink_2.sh Unittest_MEDlink_3.sh \
-Unittest_MEDlocalization_2.sh Unittest_MEDlocalization_3.sh \
-Unittest_MEDinterp_2.sh Unittest_MEDinterp_3.sh \
-Unittest_MEDparameter_2.sh Unittest_MEDparameter_3.sh
+SUFFIXES=  _Rd.sh _Rd.she _Wr.sh _Wr.shn
+# Inference rules can have only one target before the colon (POSIX)
+.f_Rd.sh: testRd.sh
+	${LN_S} -f $(srcdir)/testRd.sh $@
+# les scripts .she sont les mêmes que les scripts .sh en lecture  mais provoquent la supression du fichier current.med
+.f_Rd.she: testRd.sh
+	${LN_S} -f $(srcdir)/testRd.sh $@
+.f_Wr.sh: testWr.sh
+	${LN_S} -f $(srcdir)/testWr.sh $@
+# les scripts .shn sont les mêmes que les scripts .sh en écriture mais provoquent la comparaison du fichier avec un fichier de référence
+.f_Wr.shn: testWr.sh
+	${LN_S} -f $(srcdir)/testWr.sh $@
 
-TESTS_ECR = Unittest_MEDfile_1.sh Unittest_MEDsupportMesh_1.sh Unittest_MEDstructElement_1.sh  \
-Unittest_MEDstructElement_4.sh Unittest_MEDstructElement_7.sh  Unittest_MEDstructElement_9.sh \
-Unittest_MEDprofile_1.sh Unittest_MEDlink_1.sh Unittest_MEDlocalization_1.sh \
-Unittest_MEDinterp_1.sh Unittest_MEDparameter_1.sh Unittest_MEDfilter_1.sh \
-Unittest_MEDfilter_2.sh
+
+TESTS_LEC = Unittest_MEDlibrary_1_Rd.sh  Unittest_MEDsupportMesh_2_Rd.sh Unittest_MEDsupportMesh_3_Rd.sh \
+Unittest_MEDstructElement_2_Rd.sh Unittest_MEDstructElement_3_Rd.sh \
+Unittest_MEDstructElement_5_Rd.sh Unittest_MEDstructElement_6_Rd.sh \
+Unittest_MEDstructElement_8_Rd.sh Unittest_MEDstructElement_10_Rd.sh \
+Unittest_MEDstructElement_11_Rd.sh Unittest_MEDlink_2_Rd.sh Unittest_MEDlink_3_Rd.sh \
+Unittest_MEDlocalization_2_Rd.sh Unittest_MEDlocalization_3_Rd.sh \
+Unittest_MEDinterp_2_Rd.sh Unittest_MEDinterp_3_Rd.sh \
+Unittest_MEDparameter_2_Rd.sh Unittest_MEDparameter_3_Rd.sh
+
+TESTS_ECR = Unittest_MEDfile_1_Wr.sh Unittest_MEDsupportMesh_1_Wr.sh Unittest_MEDstructElement_1_Wr.sh  \
+Unittest_MEDstructElement_4_Wr.sh Unittest_MEDstructElement_7_Wr.sh  Unittest_MEDstructElement_9_Wr.sh \
+Unittest_MEDprofile_1_Wr.sh Unittest_MEDlink_1_Wr.sh Unittest_MEDlocalization_1_Wr.sh \
+Unittest_MEDinterp_1_Wr.sh Unittest_MEDparameter_1_Wr.sh Unittest_MEDfilter_1_Wr.sh \
+Unittest_MEDfilter_2_Wr.sh
+
+BUILT_SOURCES=$(TESTS_ECR) $(TESTS_LEC)
 
 TESTS =  $(TESTS_ECR) $(TESTS_LEC)
 
-EXTRA_DIST = Unittest_MEDlibrary_1.sh Unittest_MEDfile_1.sh Unittest_MEDsupportMesh_1.sh Unittest_MEDsupportMesh_2.sh \
-Unittest_MEDsupportMesh_3.sh Unittest_MEDstructElement_1.sh  Unittest_MEDstructElement_2.sh Unittest_MEDstructElement_3.sh \
-Unittest_MEDstructElement_4.sh Unittest_MEDstructElement_5.sh Unittest_MEDstructElement_6.sh Unittest_MEDstructElement_7.sh \
-Unittest_MEDstructElement_8.sh Unittest_MEDstructElement_9.sh Unittest_MEDstructElement_10.sh \
-Unittest_MEDstructElement_11.sh Unittest_MEDprofile_1.sh Unittest_MEDprofile_2.sh Unittest_MEDlink_1.sh \
-Unittest_MEDlink_2.sh Unittest_MEDlink_3.sh \
-Unittest_MEDlocalization_1.sh Unittest_MEDlocalization_2.sh Unittest_MEDlocalization_3.sh \
-Unittest_MEDinterp_1.sh Unittest_MEDinterp_2.sh Unittest_MEDinterp_3.sh \
-Unittest_MEDparameter_1.sh Unittest_MEDparameter_2.sh Unittest_MEDparameter_3.sh \
-Unittest_MEDfilter_1.sh Unittest_MEDfilter_2.sh
+EXTRA_DIST = testRd.sh testWr.sh
 
 LDADD = $(top_builddir)/src/libmed.la
 
@@ -122,6 +130,8 @@ Unittest_MEDfilter_1.med \
 Unittest_MEDfilter_1.dump \
 Unittest_MEDfilter_2.med \
 Unittest_MEDfilter_2.dump 
+
+CLEANFILES+= $(BUILT_SOURCES) *.dump *.dump.ref *.dump.tmp *med.out *.out *.out.ref *.out.tmp
 
 
 SUBDIRS = dumps.ref .

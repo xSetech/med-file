@@ -88,6 +88,14 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
+#On n'active pas par défaut le diff des sorties en Fortran car les affichages Fortran
+#ne sont pas standardisés (dépendent des compilateurs utilisés)
+#TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
+#TESTS_ENVIRONMENT += OUTPUT="yes" 
+#Une fois les différences validées
+#L'update doit se faire pour les différentes configuration du med_int
+#avec et sans F90 pour mettre à jour les fichiers de référence.
+#TESTS_ENVIRONMENT += UPDATE="yes"
 #TESTS_ENVIRONMENT += CHECKER="libtool\ --mode=execute\ valgrind\ --error-limit=no"
 @ENABLE_FORTRAN_TRUE@am__append_1 = $(FTLDFLAGS)
 @ENABLE_FORTRAN_TRUE@am__append_2 = $(FTLIBS)
@@ -635,8 +643,7 @@ am__tty_colors = { \
     std='[m'; \
   fi; \
 }
-DIST_SUBDIRS = dumps.ref . 3.2.1 3.1.0 3.0.8 2.3.6 2.3.1 2.3.2 2.3v3.0 \
-	2.3.1v3.0 2.3.2v3.0
+DIST_SUBDIRS = $(SUBDIRS)
 am__DIST_COMMON = $(srcdir)/Makefile.in \
 	$(top_srcdir)/config/automake.common
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
@@ -753,17 +760,16 @@ MANIFEST_TOOL = @MANIFEST_TOOL@
 MEDIMPORT_CMAKE_SO_MAJ = @MEDIMPORT_CMAKE_SO_MAJ@
 MEDIMPORT_CMAKE_SO_MIN = @MEDIMPORT_CMAKE_SO_MIN@
 MEDIMPORT_CMAKE_SO_REL = @MEDIMPORT_CMAKE_SO_REL@
-MEDIMPORT_CMAKE_SO_VERSION = @MEDIMPORT_CMAKE_SO_VERSION@
 MEDIMPORT_LIBTOOL_MAJ = @MEDIMPORT_LIBTOOL_MAJ@
 MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
+MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
 MED_CMAKE_SO_MIN = @MED_CMAKE_SO_MIN@
 MED_CMAKE_SO_REL = @MED_CMAKE_SO_REL@
-MED_CMAKE_SO_VERSION = @MED_CMAKE_SO_VERSION@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
 MED_INT32 = @MED_INT32@
 MED_INT64 = @MED_INT64@
@@ -778,6 +784,7 @@ MED_PYTHON3_VERSION_REF = @MED_PYTHON3_VERSION_REF@
 MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
+MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -900,15 +907,9 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 @ENABLE_FORTRAN_TRUE@	_i32.F90 _i64.F90 _f32.f90 _f32_i32.f90 \
 @ENABLE_FORTRAN_TRUE@	_f32_i64.f90 _i32.f90 _i64.f90 _Rd.sh \
 @ENABLE_FORTRAN_TRUE@	_Wr.sh
-#On n'active pas par défaut le diff des sorties en Fortran car les affichages Fortran
-#ne sont pas standardisés (dépendent des compilateurs utilisés)
-#TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
-@ENABLE_FORTRAN_TRUE@TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ \
-@ENABLE_FORTRAN_TRUE@	SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)" \
-@ENABLE_FORTRAN_TRUE@	BUILDDIR="$(abs_builddir)" \
-@ENABLE_FORTRAN_TRUE@	EXECDIR="$(abs_builddir)" CP=${CP} \
-@ENABLE_FORTRAN_TRUE@	CPYMED="no" MEDINT="_@LONG_OR_INT@" \
-@ENABLE_FORTRAN_TRUE@	OUTPUT="yes"
+@ENABLE_FORTRAN_TRUE@TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
+@ENABLE_FORTRAN_TRUE@		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no" MEDINT="_@LONG_OR_INT@"
+
 @ENABLE_FORTRAN_TRUE@AM_LIBTOOLFLAGS = --tag=F77
 @ENABLE_FORTRAN_TRUE@testfdir = $(bindir)/testf
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@mycheckPROGRAMS = test5 test7 test9 test11 test11b test13 test15 test17 test30 
@@ -958,7 +959,6 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 @ENABLE_FORTRAN_TRUE@	test18_Wr.sh test20_Wr.sh test21_Wr.sh test23_Wr.sh test25_Wr.sh test27_Wr.sh test29_Wr.sh test31_Wr.sh 
 
 @ENABLE_FORTRAN_TRUE@TESTS = $(TESTS_ECR) $(TESTS_LEC)
-@ENABLE_FORTRAN_TRUE@EXTRA_DIST = testRd.sh testWr.sh CMakeLists.txt
 @ENABLE_FORTRAN_TRUE@LDADD = $(top_builddir)/src/libmed.la
 #test19  
 @ENABLE_FORTRAN_TRUE@test1_SOURCES = test1.f
@@ -1009,7 +1009,8 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 @ENABLE_FORTRAN_TRUE@	./test29.dump ./test31.dump \
 @ENABLE_FORTRAN_TRUE@	$(BUILT_SOURCES) *med.out *.out *.out.ref \
 @ENABLE_FORTRAN_TRUE@	*.out.tmp
-@ENABLE_FORTRAN_TRUE@SUBDIRS = dumps.ref . 3.2.1 3.1.0 3.0.8 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
+EXTRA_DIST = testRd.sh testWr.sh CMakeLists.txt
+SUBDIRS = dumps.ref . 3.2.1 3.1.0 3.0.8 2.3.6 2.3.1 2.3.2 2.3v3.0 2.3.1v3.0 2.3.2v3.0
 all: $(BUILT_SOURCES)
 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
 

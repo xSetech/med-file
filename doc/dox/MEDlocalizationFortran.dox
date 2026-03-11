@@ -1,5 +1,5 @@
 /**\ingroup MEDlocalizationFortran
-   \fn subroutine mlclow(integer fid, character*(*) lname, integer gtype, integer sdim, real*8:dimension(*) ecoo, integer swm, integer nip, real*8:dimension(*) ipcoo, real*8:dimension(*) wght, character*(*) giname, character*(*) isname, integer cret)
+   \fn subroutine mlclow(integer*8 fid, character*(*) lname, integer gtype, integer sdim, real*8:dimension(*) ecoo, integer swm, integer nip, real*8:dimension(*) ipcoo, real*8:dimension(*) wght, character*(*) giname, character*(*) isname, integer cret)
    \brief \MEDlocalizationWrBrief
    \param fid \fid
    \param lname \localizationname
@@ -24,7 +24,7 @@
 
 
 /**\ingroup MEDlocalizationFortran
-   \fn subroutine mlcnlc(integer fid, integer n, integer cret)
+   \fn subroutine mlcnlc(integer*8 fid, integer n, integer cret)
    \brief \MEDnLocalizationBrief
    \param fid \fid
    \param n \nlocalization
@@ -37,7 +37,7 @@
 
 
 /**\ingroup MEDlocalizationFortran
-   \fn subroutine mlclci(integer fid, integer it, character*(*) lname, integer gtype, integer sdim,  integer nip, character*(*) giname, character*(*) isname, integer nsmc, integer sgtype, integer cret)
+   \fn subroutine mlclci(integer*8 fid, integer it, character*(*) lname, integer gtype, integer sdim,  integer nip, character*(*) giname, character*(*) isname, integer nsmc, integer sgtype, integer cret)
    \brief \MEDlocalizationInfoBrief
    \param fid \fid
    \param it Iterateur
@@ -59,7 +59,7 @@
 */
 
 /**\ingroup MEDlocalizationFortran
-   \fn subroutine mlclni(integer fid, character*(*) lname, integer gtype, integer sdim,  integer nip, character*(*) giname, character*(*) isname, integer nsmc, integer sgtype, integer cret)
+   \fn subroutine mlclni(integer*8 fid, character*(*) lname, integer gtype, integer sdim,  integer nip, character*(*) giname, character*(*) isname, integer nsmc, integer sgtype, integer cret)
    \brief \MEDlocalizationInfoByNameBrief
    \param fid \fid
    \param lname \localizationname
@@ -81,7 +81,7 @@
 
 
 /**\ingroup MEDlocalizationFortran
-   \fn subroutine mlclor(integer fid, character*(*) lname, integer swm, real*8:dimension(*) ecoo, real*8:dimension(*) ipcoo, real*8:dimension(*) wght, integer cret)
+   \fn subroutine mlclor(integer*8 fid, character*(*) lname, integer swm, real*8:dimension(*) ecoo, real*8:dimension(*) ipcoo, real*8:dimension(*) wght, integer cret)
    \brief \MEDlocalizationRdBrief
    \param fid \fid
    \param lname \localizationname

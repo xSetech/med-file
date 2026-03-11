@@ -47,6 +47,9 @@ ENDIF()
 # For now we don't expose Fortran bindings:
 SET(MEDFILE_LIBRARIES ${MEDFILE_C_LIBRARIES})
 
+# Package root dir:
+SET_AND_CHECK(MEDFILE_ROOT_DIR_EXP "@PACKAGE_CMAKE_INSTALL_PREFIX@")
+
 # If HDF5 was found in CONFIG mode, we need to include its targets so that
 # dependent projects can compile
 SET(_hdf5_path "@HDF5_DIR@")
@@ -54,9 +57,6 @@ IF(_hdf5_path)
   FIND_PACKAGE(HDF5 REQUIRED COMPONENTS C 
          NO_MODULE PATHS "@HDF5_DIR@" NO_DEFAULT_PATH) 
 ENDIF()
-
-# Package root dir:
-SET_AND_CHECK(MEDFILE_ROOT_DIR_EXP "@PACKAGE_CMAKE_INSTALL_PREFIX@")
 
 #### Now the specificities
 # Dependencies *directly* used by the package and exported

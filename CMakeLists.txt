@@ -16,15 +16,19 @@ ENDIF()
 
 ## Version number 
 SET(MED_NUM_MAJEUR  4)
-SET(MED_NUM_MINEUR  0)
+SET(MED_NUM_MINEUR  1)
 SET(MED_NUM_RELEASE 0)
 
 ## Previous version
 SET(MED_3_LATEST_MINOR 3)
+SET(MED_40_LATEST_RELEASE 1)
 
 SET(MED_STR_VERSION "${MED_NUM_MAJEUR}.${MED_NUM_MINEUR}.${MED_NUM_RELEASE}")
 
-SET(LONG_OR_INT int)
+SET(MED_MEDINT_TYPE CACHE STRING "Use <int> or <long> C type for med_int (optional, be careful of the fortran default integer size)")
+#EF : LONG_OR_INT n'était pas pris en compte car MED_CHECK_SIZE teste la taille de l'entier fortran
+#     Lorsqu'il n'y a pas d'entier fortran la valeur par défaut était integer*4
+# SET(LONG_OR_INT int)
 
 ## User options:
 OPTION (MEDFILE_BUILD_TESTS "Build MED-file tests" ON)
@@ -35,10 +39,11 @@ OPTION (MEDFILE_BUILD_SHARED_LIBS "Build MED-file shared libraries" ON)
 OPTION (MEDFILE_BUILD_STATIC_LIBS "Build MED-file static libraries" OFF)
 OPTION (MEDFILE_INSTALL_DOC "Install pre-built documentation" ON)
 OPTION (MEDFILE_BUILD_PYTHON "Build Python bindings (needs SWIG)" OFF)
+OPTION (MEDFILE_USE_UNICODE "Use unicode filenames" OFF)
 
 #-- Add an Option to toggle the generation of the API documentation
-#-- Embedded documentation contains patched doxygen generated fortran documention
-#-- If you rebuild it with your own doxygen Fortran documentation will differ
+#-- Embedded documentation contains generated fortran documentation produced with a patched Doxygen version
+#-- If you rebuild it with your own doxygen, Fortran documentation will differ
 option(MEDFILE_BUILD_DOC "Use Doxygen to create the HTML based API documentation" OFF)
 if(MEDFILE_BUILD_DOC)
   FIND_PACKAGE(Doxygen)
@@ -49,6 +54,10 @@ if(MEDFILE_BUILD_DOC)
 
   ADD_SUBDIRECTORY(doc)
 endif()
+
+IF(MEDFILE_USE_UNICODE)
+  ADD_DEFINITIONS(-DUNICODE)
+ENDIF()
 
 # Option checking.
 IF(MEDFILE_BUILD_SHARED_LIBS AND MEDFILE_BUILD_STATIC_LIBS)
@@ -74,7 +83,7 @@ IF(WIN32)
   ADD_DEFINITIONS(-D_SCL_SECURE_NO_WARNINGS)  # To disable windows warnings std::copy, std::transform, ...
   ADD_DEFINITIONS(-DWNT -DWIN32)
   ADD_DEFINITIONS(-D_WIN32_WINNT=0x0500) # Windows 2000 or later API is required
-  ADD_DEFINITIONS(-DPPRO_NT_CALL) # For windows system functions call
+  ADD_DEFINITIONS(-DPPRO_NT_CALL)        # For windows system functions call
 
   IF(NOT MINGW)
     # Needed to avoid a seg fault at runtime!

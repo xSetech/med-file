@@ -89,7 +89,7 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
-bin_PROGRAMS = mdump2$(EXEEXT) mdump3$(EXEEXT)
+bin_PROGRAMS = mdump2$(EXEEXT) mdump3$(EXEEXT) mdump4$(EXEEXT)
 subdir = tools/mdump
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
@@ -127,7 +127,7 @@ am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 DIST_COMMON = $(srcdir)/Makefile.am $(am__DIST_COMMON)
 mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = $(top_builddir)/include/med_config.h
-CONFIG_CLEAN_FILES = xmdump2 xmdump3
+CONFIG_CLEAN_FILES = xmdump2 xmdump3 xmdump4
 CONFIG_CLEAN_VPATH_FILES =
 am__installdirs = "$(DESTDIR)$(bindir)" "$(DESTDIR)$(bindir)"
 PROGRAMS = $(bin_PROGRAMS)
@@ -143,6 +143,10 @@ am_mdump3_OBJECTS = mdump3.$(OBJEXT) MED23meshIterators.$(OBJEXT) \
 	MED23fieldIterators.$(OBJEXT)
 mdump3_OBJECTS = $(am_mdump3_OBJECTS)
 mdump3_DEPENDENCIES = $(top_builddir)/src/libmed.la
+am_mdump4_OBJECTS = mdump4.$(OBJEXT) MED23meshIterators.$(OBJEXT) \
+	MED23fieldIterators.$(OBJEXT)
+mdump4_OBJECTS = $(am_mdump4_OBJECTS)
+mdump4_DEPENDENCIES = $(top_builddir)/src/libmed.la
 am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
 am__vpath_adj = case $$p in \
     $(srcdir)/*) f=`echo "$$p" | sed "s|^$$srcdirstrip/||"`;; \
@@ -223,8 +227,9 @@ am__v_CXXLD_ = $(am__v_CXXLD_@AM_DEFAULT_V@)
 am__v_CXXLD_0 = @echo "  CXXLD   " $@;
 am__v_CXXLD_1 = 
 SOURCES = $(mdump2_SOURCES) $(nodist_EXTRA_mdump2_SOURCES) \
-	$(mdump3_SOURCES) $(nodist_EXTRA_mdump3_SOURCES)
-DIST_SOURCES = $(mdump2_SOURCES) $(mdump3_SOURCES)
+	$(mdump3_SOURCES) $(nodist_EXTRA_mdump3_SOURCES) \
+	$(mdump4_SOURCES) $(nodist_EXTRA_mdump4_SOURCES)
+DIST_SOURCES = $(mdump2_SOURCES) $(mdump3_SOURCES) $(mdump4_SOURCES)
 am__can_run_installinfo = \
   case $$AM_UPDATE_INFO_DIR in \
     n|no|NO) false;; \
@@ -250,7 +255,8 @@ am__define_uniq_tagged_files = \
 ETAGS = etags
 CTAGS = ctags
 am__DIST_COMMON = $(srcdir)/Makefile.in $(srcdir)/xmdump2.in \
-	$(srcdir)/xmdump3.in $(top_srcdir)/config/automake.common \
+	$(srcdir)/xmdump3.in $(srcdir)/xmdump4.in \
+	$(top_srcdir)/config/automake.common \
 	$(top_srcdir)/config/depcomp README
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 ACLOCAL = @ACLOCAL@
@@ -341,17 +347,16 @@ MANIFEST_TOOL = @MANIFEST_TOOL@
 MEDIMPORT_CMAKE_SO_MAJ = @MEDIMPORT_CMAKE_SO_MAJ@
 MEDIMPORT_CMAKE_SO_MIN = @MEDIMPORT_CMAKE_SO_MIN@
 MEDIMPORT_CMAKE_SO_REL = @MEDIMPORT_CMAKE_SO_REL@
-MEDIMPORT_CMAKE_SO_VERSION = @MEDIMPORT_CMAKE_SO_VERSION@
 MEDIMPORT_LIBTOOL_MAJ = @MEDIMPORT_LIBTOOL_MAJ@
 MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
+MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
 MED_CMAKE_SO_MIN = @MED_CMAKE_SO_MIN@
 MED_CMAKE_SO_REL = @MED_CMAKE_SO_REL@
-MED_CMAKE_SO_VERSION = @MED_CMAKE_SO_VERSION@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
 MED_INT32 = @MED_INT32@
 MED_INT64 = @MED_INT64@
@@ -366,6 +371,7 @@ MED_PYTHON3_VERSION_REF = @MED_PYTHON3_VERSION_REF@
 MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
+MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -482,11 +488,14 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 mdump2_SOURCES = mdump2.c MED23meshIterators.c MED23fieldIterators.c
 nodist_EXTRA_mdump2_SOURCES = dummy.cxx
 mdump2_LDADD = $(top_builddir)/src/libmed.la
-EXTRA_DIST = xmdump2.in CMakeLists.txt xmdump3.in
-bin_SCRIPTS = xmdump2 xmdump3
+EXTRA_DIST = xmdump2.in CMakeLists.txt xmdump3.in xmdump4.in
+bin_SCRIPTS = xmdump2 xmdump3 xmdump4
 mdump3_SOURCES = mdump3.c MED23meshIterators.c MED23fieldIterators.c
 nodist_EXTRA_mdump3_SOURCES = dummy.cxx
 mdump3_LDADD = $(top_builddir)/src/libmed.la
+mdump4_SOURCES = mdump4.c MED23meshIterators.c MED23fieldIterators.c
+nodist_EXTRA_mdump4_SOURCES = dummy.cxx
+mdump4_LDADD = $(top_builddir)/src/libmed.la
 all: all-am
 
 .SUFFIXES:
@@ -524,6 +533,8 @@ $(am__aclocal_m4_deps):
 xmdump2: $(top_builddir)/config.status $(srcdir)/xmdump2.in
 	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
 xmdump3: $(top_builddir)/config.status $(srcdir)/xmdump3.in
+	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
+xmdump4: $(top_builddir)/config.status $(srcdir)/xmdump4.in
 	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
 install-binPROGRAMS: $(bin_PROGRAMS)
 	@$(NORMAL_INSTALL)
@@ -582,6 +593,10 @@ mdump2$(EXEEXT): $(mdump2_OBJECTS) $(mdump2_DEPENDENCIES) $(EXTRA_mdump2_DEPENDE
 mdump3$(EXEEXT): $(mdump3_OBJECTS) $(mdump3_DEPENDENCIES) $(EXTRA_mdump3_DEPENDENCIES) 
 	@rm -f mdump3$(EXEEXT)
 	$(AM_V_CXXLD)$(CXXLINK) $(mdump3_OBJECTS) $(mdump3_LDADD) $(LIBS)
+
+mdump4$(EXEEXT): $(mdump4_OBJECTS) $(mdump4_DEPENDENCIES) $(EXTRA_mdump4_DEPENDENCIES) 
+	@rm -f mdump4$(EXEEXT)
+	$(AM_V_CXXLD)$(CXXLINK) $(mdump4_OBJECTS) $(mdump4_LDADD) $(LIBS)
 install-binSCRIPTS: $(bin_SCRIPTS)
 	@$(NORMAL_INSTALL)
 	@list='$(bin_SCRIPTS)'; test -n "$(bindir)" || list=; \
@@ -629,6 +644,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/dummy.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mdump2.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mdump3.Po@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mdump4.Po@am__quote@
 
 .c.o:
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(COMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ $<
@@ -891,6 +907,7 @@ uninstall-am: uninstall-binPROGRAMS uninstall-binSCRIPTS
 #AM_ETAGSFLAGS=
 #SWIG_PYTHON_OPT=
 
+#Mettre le lien sur mdump4 lorsque mdump4 acceptera de relire les versions < 4.1 
 install-exec-hook:
 	(cd $(DESTDIR)$(bindir) && $(LN_S) -f mdump3 mdump && $(LN_S) -f xmdump3 xmdump)
 

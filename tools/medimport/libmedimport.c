@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -82,6 +82,7 @@ int HAVE_MEDimport=1;
 #include "MAJ_300_310.h"
 #include "MAJ_310_320.h"
 #include "MAJ_320_330.h"
+#include "MAJ_400_410.h"
 
 
 #ifdef __cplusplus
@@ -105,7 +106,7 @@ int MEDimport(char * filein, char *  fileout) {
   char chemin_profils[MED_PROFILE_GRP_SIZE+1];
   char chemin_liens[MED_TAILLE_LIENS+1];
   char version[9];
-  int MAJ_21_22 = 0, MAJ_231_232 = 0, MAJ_236_300 = 0, MAJ_300_310 = 0, MAJ_310_320 = 0, MAJ_320_330 = 0 ;
+  int MAJ_21_22 = 0, MAJ_231_232 = 0, MAJ_236_300 = 0, MAJ_300_310 = 0, MAJ_310_320 = 0, MAJ_320_330 = 0, MAJ_400_410 = 0 ;
 #ifdef PPRO_NT
   char *drive, *dir, *ext;
 #endif
@@ -201,9 +202,11 @@ int MEDimport(char * filein, char *  fileout) {
     MAJ_310_320 = 1;
   if (strcmp(version, "3_3_0") < 0)
     MAJ_320_330 = 1;
+  if (strcmp(version, "4_0_0") < 0)
+    MAJ_400_410 = 1;
 
   /* Ne pas oublier que la version cible du fichier à convertir est celui de la bibliothèque. */
-  if (MAJ_320_330 == 0) {
+  if (MAJ_400_410 == 0) {
     fprintf(stdout,"Le fichier %s est déjà au bon format !!! \n",_fileout);
     ret = MEDfileClose(fid);
     EXIT_IF(ret < 0,"Fermeture du fichier",filein);
@@ -331,17 +334,32 @@ int MEDimport(char * filein, char *  fileout) {
     /* Si le cache était dèjà instancié, met à jour le cache */
     MAJ_version_num(fid,3,2,1);
 
-    /* Mise a jour des familles/groupes */
+    /* Mise a jour des champs */
     fprintf(stdout,"- Lancement de la mise à jour des champs entiers (321_330) ... \n");
     MAJ_320_330_champs(fid);
     fprintf(stdout,"  Champs entiers : ... OK ...\n");
+  }
+
+  if (MAJ_400_410) {
+    /* Le système de cache de version a été developpé à partir de la 3.0*/
+    /* Initialise le cache sur une 4.0.0 (cas d'absence d'INFO)*/
+    /* s'il n'a pas été déjà été instanciée ds les MAJ_ précédentes */
+    MAJ_write_version_num(fid,4,0,0);
+    _MEDfileVersion(fid);
+    /* Si le cache était dèjà instancié, met à jour le cache */
+    MAJ_version_num(fid,4,0,0);
+
+    /* Mise a jour des champs */
+    fprintf(stdout,"- Lancement de la mise à jour des meta-données sur les champs (400_410) ... \n");
+    MAJ_400_410_champs(fid);
+    fprintf(stdout,"  Champs meta-data : ... OK ...\n");
   }
 
   /* A l'écriture d'une nouvelle version de MAJ ex 310_320,
    il est necessaire de revisiter les appels à MAJ_version(fid) pour
    les remplacer par les appels MAJ_version(fid,3,1,Lastest31z) */
 
-  MAJ_version(fid);  
+  MAJ_version(fid);
   MAJ_write_version_num(fid,MED_NUM_MAJEUR,MED_NUM_MINEUR,MED_NUM_RELEASE);
 
   /* Fermeture du fichier */

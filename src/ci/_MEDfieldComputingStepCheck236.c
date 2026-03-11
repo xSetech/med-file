@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -37,10 +37,10 @@
  *
  * PARAMETRES DE SORTIE :
  *
- * - npcst : indique le nombre de séquences de calcul utilisés par le champ <fieldname>
+ * - npcst : indique le nombre d'étapes de calcul utilisés par le champ <fieldname>
  *
  * ERREUR :
- * Une erreur est généré systématiquement si le nombre de séquence de calcul n'est pas le même
+ * Une erreur est généré systématiquement si le nombre d'étapes de calcul n'est pas le même
  * pour tous les (entitytype,geotype)
  * TODO : Il faut tester multiplemesh et samedefaultmeshname pour savoir si la demande correspondant
  * respectivement à checkmultiplemesh et checkmeshname est satisfaite
@@ -81,9 +81,9 @@ med_err _MEDfieldComputingStepCheck236(med_idt fid, const char * const fieldname
 
   /*
    * Pour tous les couples (entitytype,geotype)
-   * on vérifie qu'il y a le même nombre de séquences de calcul (sinon le fichier n'est pas conforme au modèle 2.3.6)
+   * on vérifie qu'il y a le même nombre d'étapes de calcul (sinon le fichier n'est pas conforme au modèle 2.3.6)
    * Ceci est une vérification partielle que le modèle 2.3.6 a été respecté :
-   *  - Il faudrait normalement vérifier qu'il s'agit aussi des mêmes séquences de calcul
+   *  - Il faudrait normalement vérifier qu'il s'agit aussi des mêmes étapes de calcul
    * Etant donnée la faible utilisation du usecase multimaillages et le coût de traitement associé à cette
    * vérification complémentaire, celle-ci n'est pas faite.
    * Par contre, il est necessaire de savoir si plusieurs noms de maillages
@@ -113,7 +113,7 @@ med_err _MEDfieldComputingStepCheck236(med_idt fid, const char * const fieldname
 /*     ISCRUTE(_nseq); */
 
     /*
-     * On vérifie qu'il y a le même nombre de séquences de calcul
+     * On vérifie qu'il y a le même nombre d'étapes de calcul
      * que pour le couple (entitytype,geotype) précédent
      * on le vérifie pas que ce sont bien les mêmes
      */
@@ -124,7 +124,7 @@ med_err _MEDfieldComputingStepCheck236(med_idt fid, const char * const fieldname
     }
 
     /*
-     * On compte le nombre de séquences de calcul pour le couple (entitytype,geotype) n°_i
+     * On compte le nombre d'étapes de calcul pour le couple (entitytype,geotype) n°_i
      */
     if ((_err=_MEDnObjects(fid,_path,&_nseq)) <0)
       if ( _err == (MED_ERR_COUNT + MED_ERR_DATAGROUP) ) {

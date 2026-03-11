@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -94,7 +94,7 @@ void _MEDsubdomainCorrespondenceSize30(int dummy, ...) {
   }
   if ( localentitype != MED_NODE ) {
     if ( _MEDgetInternalGeometryTypeName(0,_localgeotypename,localgeotype) < 0) {
-      MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
+      MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRY,MED_ERR_VALUE_MSG);
       ISCRUTE_int(localgeotype);SSCRUTE(jointname);goto ERROR;
     }
       strcat(_path,".");
@@ -109,7 +109,7 @@ void _MEDsubdomainCorrespondenceSize30(int dummy, ...) {
   }
   if ( remoteentitype != MED_NODE ) {
     if ( _MEDgetInternalGeometryTypeName(fid,_remotegeotypename,remotegeotype) < 0) {
-      MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRIC,MED_ERR_VALUE_MSG);
+      MED_ERR_(_ret,MED_ERR_INVALID,MED_ERR_GEOMETRY,MED_ERR_VALUE_MSG);
       ISCRUTE_int(remotegeotype);SSCRUTE(jointname);goto ERROR;
     }
       strcat(_path,".");

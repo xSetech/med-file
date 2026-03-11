@@ -2,6 +2,8 @@ include $(top_srcdir)/config/automake.common.2.3.6
 
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 
+if ENABLE_FORTRAN
+
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR=$(srcdir) SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no"
 
@@ -68,9 +70,6 @@ TESTS_ECR = test1.sh test2.sh \
 	test25.sh test27.sh test29.sh test31.sh
 
 TESTS = $(TESTS_ECR) $(TESTS_LEC)
-
-
-EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh test29.sh test5.sh test7.sh test9.sh test11.sh test13.sh test15.sh test17.sh test30.sh test31.sh test32.sh test33.sh
 
 LDADD = $(top_builddir)/src/libmed.la
 #test1_LDADD = ....la
@@ -148,5 +147,8 @@ CLEANFILES= \
 ./test6.dump\
 ./test8.dump
 
-SUBDIRS = dumps.ref . 
+endif
 
+EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh test29.sh test5.sh test7.sh test9.sh test11.sh test13.sh test15.sh test17.sh test30.sh test31.sh test32.sh test33.sh
+
+SUBDIRS = dumps.ref . 

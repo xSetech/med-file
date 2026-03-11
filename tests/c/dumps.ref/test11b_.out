@@ -15,7 +15,7 @@ Nom des composantes : |comp1           comp2           comp3           |
 Unites des composantes : |unit1           unit2           unit3           | 
 Unites des dates  : |s| 
 Le maillage associé est |maa2|
-Nombre de séquences de calcul |1|
+Nombre d'étapes de calcul |1|
 	Le maillage |maa2| est porte par un fichier distant |./testfoo.med|
 
   +Pas de Temps n.-1 (0.000000) [unknown], n. d'ordre -1, avec 1 valeur(s) par entité.
@@ -53,7 +53,7 @@ Nom des composantes : |comp1           comp2           |
 Unites des composantes : |unit1           unit2           | 
 Unites des dates  : |s| 
 Le maillage associé est |maa1|
-Nombre de séquences de calcul |1|
+Nombre d'étapes de calcul |1|
 
   +Pas de Temps n.-1 (0.000000) [unknown], n. d'ordre -1, avec 1 valeur(s) par entité.
 	- Il y a 20 entités qui portent des valeurs en mode 2. Chaque entite MED_CELL de type geometrique MED_QUAD4 associes au profile || a 1 valeurs associées 
@@ -83,7 +83,7 @@ Nom des composantes : |comp1           comp2           |
 Unites des composantes : |unit1           unit2           | 
 Unites des dates  : |s| 
 Le maillage associé est |maa1|
-Nombre de séquences de calcul |6|
+Nombre d'étapes de calcul |6|
 
   +Pas de Temps n.-1 (0.000000) [unknown], n. d'ordre -1, avec 6 valeur(s) par entité.
 	- Il y a 1 entités qui portent des valeurs en mode 2. Chaque entite MED_CELL de type geometrique MED_TRIA6 associes au profile || a 6 valeurs associées 

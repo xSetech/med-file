@@ -1,5 +1,5 @@
 /**\ingroup MEDsupportFortran
-   \fn subroutine msmcre(integer fid, character*(*) maa, integer sdim, integer mdim, character*(*) des, integer atype, character*(*) aname, character*(*) aunit, integer cret)
+   \fn subroutine msmcre(integer*8 fid, character*(*) maa, integer sdim, integer mdim, character*(*) des, integer atype, character*(*) aname, character*(*) aunit, integer cret)
    \brief \MEDsupportMeshCrBrief
    \param fid \fid
    \param maa \supportmeshname
@@ -15,7 +15,7 @@
 */
 
 /**\ingroup MEDsupportFortran
-   \fn subroutine msmnsm( integer fid , integer n , integer cret)
+   \fn subroutine msmnsm( integer*8 fid , integer n , integer cret)
    \brief \MEDnSupportMeshBrief
    \param fid      \fid
    \param n \nmesh
@@ -25,7 +25,7 @@
 */
 
 /**\ingroup MEDsupportFortran
-   \fn subroutine msmsni(integer fid, character*(*) name, integer sdim, integer mdim, character*(*) desc, integer atype, character*(*) aname, character*(*) aunit, integer cret)
+   \fn subroutine msmsni(integer*8 fid, character*(*) name, integer sdim, integer mdim, character*(*) desc, integer atype, character*(*) aname, character*(*) aunit, integer cret)
   \brief \MEDsupportMeshInfoByNameBrief
   \param fid \fid
   \param name \supportmeshname
@@ -41,7 +41,7 @@
 */
 
 /**\ingroup MEDsupportFortran
-   \fn subroutine msmsmi(integer fid, integer it, character*(*) name, integer sdim, integer mdim, character*(*) desc, integer atype, character*(*) aname, character*(*) aunit, integer cret)
+   \fn subroutine msmsmi(integer*8 fid, integer it, character*(*) name, integer sdim, integer mdim, character*(*) desc, integer atype, character*(*) aname, character*(*) aunit, integer cret)
   \brief \MEDsupportMeshInfoBrief
   \param fid \fid
   \param it \meshit
@@ -59,7 +59,7 @@
 
 
 /**\ingroup MEDsupportFortran
-   \fn subroutine  msmnax(integer fid, integer it, integer naxis, integer cret)
+   \fn subroutine  msmnax(integer*8 fid, integer it, integer naxis, integer cret)
    \brief \MEDsupportMeshnAxisBrief
    \param fid \fid
    \param it \meshit
@@ -70,7 +70,7 @@
 */
 
 /**\ingroup MEDsupportFortran
-   \fn subroutine   msmnan(integer fid, character*(*) name, integer naxis, integer cret)
+   \fn subroutine   msmnan(integer*8 fid, character*(*) name, integer naxis, integer cret)
    \brief \MEDsupportMeshnAxisByNameBrief
    \param fid \fid
    \param name \meshname

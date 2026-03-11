@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -43,7 +43,7 @@ void MAJ_236_300_maillages(med_idt fid)
   char _pathgridf[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1+2*MED_MAX_PARA+1+2*MED_TAILLE_NOM_ENTITE+1+1]=MED_MESH_GRP;
   char _pathgridi[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1+2*MED_TAILLE_NOM_ENTITE+1+3+1]=MED_MESH_GRP;
   char _pathfam[MED_FAMILY_GRP_SIZE+MED_NAME_SIZE+1+MED_NAME_SIZE+1]=MED_FAMILY_GRP;
-  med_size _n=0;
+  med_size           _n=0;
   med_idt            _datagroup=0;
   int                _meshit=0;
   char               _imeshname[MED_NAME_SIZE+1];
@@ -70,7 +70,7 @@ void MAJ_236_300_maillages(med_idt fid)
   med_bool	     _mustwrite_gridstruct= MED_FALSE;
   hid_t              _ocp_plist_id;
   hid_t              _lcp_plist_id;
-  htri_t  _groupexist;
+  htri_t             _groupexist;
 
   /*
    *  nombre de maillages
@@ -208,8 +208,8 @@ void MAJ_236_300_maillages(med_idt fid)
     /* Le modify ne fonctionne pas dans _MEDattributeNumWrByName à cause hdf5 ? */
     H5Adelete_by_name( fid, _pathf,MED_NOM_CGT, H5P_DEFAULT  );
     MED_ERR_EXIT_IF( _MEDattributeNumWrByName(fid,_pathf,MED_NOM_CGT,MED_INTERNAL_INT,
-					      (const unsigned char * const) &_1 ) < 0,
-		     MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_NOM_CGT);
+    					      (const unsigned char * const) &_1 ) < 0,
+    		     MED_ERR_WRITE,MED_ERR_ATTRIBUTE,MED_NOM_CGT);
 
     _pathf[_ftmplen]='/';
     ++_ftmplen;
@@ -218,12 +218,12 @@ void MAJ_236_300_maillages(med_idt fid)
     strcat(_pathi,"/");
     _itmplen=strlen(_pathi);
 
-    /*     SSCRUTE(_pathi); */
-    /*     SSCRUTE(_pathf); */
+        /* SSCRUTE(_pathi); */
+        /* SSCRUTE(_pathf); */
 
     /* Normalisation des familles */
     strcpy(&_pathi[_itmplen-1],MED_FAMILY_GRP);
-/*     SSCRUTE(_pathi); */
+    /* SSCRUTE(_pathi); */
     MED_ERR_EXIT_IF( _MEDdatagroupExist(fid,_pathi,&_datagroupexist,&_isasoftlink) < 0 ,
 		     MED_ERR_CALL,MED_ERR_API,"_MEDdatagroupExist");
 
@@ -244,6 +244,8 @@ void MAJ_236_300_maillages(med_idt fid)
       _lcp_plist_id = H5Pcreate( H5P_LINK_CREATE );
 
       ret =  H5Ocopy(fid,_pathi,fid,_pathfam,_ocp_plist_id,_lcp_plist_id);
+      /* H5Eprint1(stderr); */
+      /* ISCRUTE_int(ret); */
       EXIT_IF(ret < 0,"Copie des familles dans ","/");
 
       MED_ERR_EXIT_IF ( _MEDvisit(fid,_pathi,_pathfam,(medvisitorfunc) _MEDconvertStringDatasets ) < 0,

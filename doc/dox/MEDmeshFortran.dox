@@ -1,5 +1,5 @@
 /**\ingroup MEDmeshFortran
-   \fn subroutine  mmhcre(integer fid, character *(*) name, integer sdim, integer mdim, integer mtype, character *(*) desc, character *(*) dtunit, integer stype, integer atype, character *(*) aname, character *(*) aunit, integer cret)
+   \fn subroutine  mmhcre(integer*8 fid, character *(*) name, integer sdim, integer mdim, integer mtype, character *(*) desc, character *(*) dtunit, integer stype, integer atype, character *(*) aname, character *(*) aunit, integer cret)
    \brief \MEDmeshCrBrief
    \param fid \fid
    \param name \meshname
@@ -7,7 +7,6 @@
    \param mdim  \meshdim
    \param mtype \meshtype
    \param desc \description
-   \param dtunit \description
    \param dtunit \dtunit
    \param stype \sortingtype
    \param atype \axistype
@@ -20,7 +19,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine  mmhnmh(integer fid, integer n, integer cret)
+   \fn subroutine  mmhnmh(integer*8 fid, integer n, integer cret)
    \brief \MEDnMeshBrief
    \param fid \fid
    \param n \nmesh
@@ -31,7 +30,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine  mmhnax(integer fid, integer it, integer naxis, integer cret)
+   \fn subroutine  mmhnax(integer*8 fid, integer it, integer naxis, integer cret)
    \brief \MEDmeshnAxisBrief
    \param fid \fid
    \param it \meshit
@@ -43,7 +42,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine   mmhnan(integer fid, character*(*) name, integer naxis, integer cret)
+   \fn subroutine   mmhnan(integer*8 fid, character*(*) name, integer naxis, integer cret)
    \brief \MEDmeshnAxisByNameBrief
    \param fid \fid
    \param name \meshname
@@ -55,7 +54,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine mmhmii(integer fid, integer it, character*(*) name, integer sdim, integer mdim, integer mtype, character *(*) desc, character *(*) dtunit, integer stype, integer nstep, integer atype, character *(*) aname, character *(*) aunit, integer cret)
+   \fn subroutine mmhmii(integer*8 fid, integer it, character*(*) name, integer sdim, integer mdim, integer mtype, character *(*) desc, character *(*) dtunit, integer stype, integer nstep, integer atype, character *(*) aname, character *(*) aunit, integer cret)
    \brief \MEDmeshInfoBrief
    \param fid \fid
    \param it  \meshit
@@ -77,7 +76,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine mmhmin(integer fid, character*(*) name, integer sdim, integer mdim, integer mtype, character *(*) desc, character *(*) dtunit, integer stype, integer nstep, integer atype, character *(*) aname, character *(*) aunit, integer cret)
+   \fn subroutine mmhmin(integer*8 fid, character*(*) name, integer sdim, integer mdim, integer mtype, character *(*) desc, character *(*) dtunit, integer stype, integer nstep, integer atype, character *(*) aname, character *(*) aunit, integer cret)
    \brief \MEDmeshInfoByNameBrief
    \param fid \fid
    \param name \meshname
@@ -98,7 +97,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine  mmhunw(integer fid, character*(*) name,  integer cret)
+   \fn subroutine  mmhunw(integer*8 fid, character*(*) name,  integer cret)
    \brief \MEDmeshUniversalNameWrBrief
    \param fid \fid
    \param name \meshname
@@ -109,7 +108,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine  mmhunr(integer fid, character*(*) name,  character *(*) uname, integer cret)
+   \fn subroutine  mmhunr(integer*8 fid, character*(*) name,  character *(*) uname, integer cret)
    \brief \MEDmeshUniversalNameRdBrief
    \param fid \fid
    \param name \meshname
@@ -120,7 +119,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine mmhatw(integer fid, character*(*) name, integer nin, integer nvn, integer nnc, integer cret)
+   \fn subroutine mmhatw(integer*8 fid, character*(*) name, integer nin, integer nvn, integer nnc, integer cret)
    \brief \MEDmeshAttributeWrBrief
    \param fid \fid
    \param name \meshname
@@ -134,7 +133,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine mmhatr(integer fid, character*(*) name, integer nin, integer nvn, integer nnc, integer cret)
+   \fn subroutine mmhatr(integer*8 fid, character*(*) name, integer nin, integer nvn, integer nnc, integer cret)
    \brief \MEDmeshAttributeRdBrief
    \param fid \fid
    \param name \meshname
@@ -148,7 +147,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine  mmhgtw(integer fid, character*(*) name, integer gtype,integer cret)
+   \fn subroutine  mmhgtw(integer*8 fid, character*(*) name, integer gtype,integer cret)
    \brief \MEDmeshGridTypeWrBrief
    \param fid \fid
    \param name \meshname
@@ -161,7 +160,7 @@
 
 
 /**\ingroup MEDmeshFortran
-   \fn subroutine  mmhgtr(integer fid, character*(*) name, integer gtype,integer cret)
+   \fn subroutine  mmhgtr(integer*8 fid, character*(*) name, integer gtype,integer cret)
    \brief \MEDmeshGridTypeRdBrief
    \param fid \fid
    \param name \meshname
@@ -173,7 +172,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhgsw(integer fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer:dimension(*) st, integer cret)
+   \fn subroutine mmhgsw(integer*8 fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer:dimension(*) st, integer cret)
    \brief \MEDmeshGridStructWrBrief
    \param fid \fid
    \param name \meshname
@@ -187,7 +186,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhgcw(integer fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer axis, integer size, real*8:dimension(*) index, integer cret)
+   \fn subroutine mmhgcw(integer*8 fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer axis, integer size, real*8:dimension(*) index, integer cret)
    \brief \MEDmeshGridIndexCoordinateWrBrief
    \param fid \fid
    \param name \meshname
@@ -206,7 +205,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhgsr(integer fid , character*(*) name, integer numdt, integer numit, integer:dimension(*) st, integer cret)
+   \fn subroutine mmhgsr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer:dimension(*) st, integer cret)
    \brief \MEDmeshGridStructRdBrief
    \param fid \fid
    \param name \meshname
@@ -219,7 +218,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhgcr(integer fid , character*(*) name, integer numdt, integer numit, integer axis, real*8:dimension(*) index, integer cret)
+   \fn subroutine mmhgcr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer axis, real*8:dimension(*) index, integer cret)
    \brief \MEDmeshGridIndexCoordinateRdBrief
    \param fid \fid
    \param name \meshname
@@ -233,7 +232,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhcow(integer fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer swm, integer n, real*8:dimension(*) coo, integer cret)
+   \fn subroutine  mmhcow(integer*8 fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer swm, integer n, real*8:dimension(*) coo, integer cret)
    \brief \MEDmeshNodeCoordinateWrBrief
    \param fid \fid
    \param name \meshname
@@ -254,7 +253,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhcpw(integer fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer stm, character *(*) pname, integer swm, integer dim, integer n, real*8:dimension(*) coo, integer cret)
+   \fn subroutine  mmhcpw(integer*8 fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer stm, character *(*) pname, integer swm, integer dim, integer n, real*8:dimension(*) coo, integer cret)
    \brief \MEDmeshNodeCoordinateWithProfileWrBrief
    \param fid \fid
    \param name \meshname
@@ -277,7 +276,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhcaw(integer fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer*8:dimension(*) flt, real*8:dimension(*) coo, integer cret)
+   \fn subroutine  mmhcaw(integer*8 fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer*8:dimension(*) flt, real*8:dimension(*) coo, integer cret)
    \brief \MEDmeshNodeCoordinateAdvancedWrBrief
    \param fid \fid
    \param name \meshname
@@ -297,7 +296,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhcor(integer fid , character*(*) name, integer numdt, integer numit, integer swm, real*8:dimension(*) coo, integer cret)
+   \fn subroutine  mmhcor(integer*8 fid , character*(*) name, integer numdt, integer numit, integer swm, real*8:dimension(*) coo, integer cret)
    \brief \MEDmeshNodeCoordinateRdBrief
    \param fid \fid
    \param name \meshname
@@ -311,7 +310,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhcpr(integer fid , character*(*) name, integer numdt, integer numit, integer stm, character *(*) pname, integer swm, integer dim, real*8:dimension(*) coo, integer cret)
+   \fn subroutine  mmhcpr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer stm, character *(*) pname, integer swm, integer dim, real*8:dimension(*) coo, integer cret)
    \brief \MEDmeshNodeCoordinateWithProfileRdBrief
    \param fid \fid
    \param name \meshname
@@ -328,7 +327,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhcar(integer fid , character*(*) name, integer numdt, integer numit, integer*8:dimension(*) flt, real*8:dimension(*) coo, integer cret)
+   \fn subroutine  mmhcar(integer*8 fid , character*(*) name, integer numdt, integer numit, integer*8:dimension(*) flt, real*8:dimension(*) coo, integer cret)
    \brief \MEDmeshNodeCoordinateAdvancedRdBrief
    \param fid \fid
    \param name \meshname
@@ -344,7 +343,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhenw(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer n, integer:dimension(*) num, integer cret)
+   \fn subroutine mmhenw(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer n, integer:dimension(*) num, integer cret)
    \brief \MEDmeshEntityNumberWrBrief
    \param fid \fid
    \param name \meshname
@@ -361,7 +360,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhenr(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer:dimension(*) num, integer cret)
+   \fn subroutine mmhenr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer:dimension(*) num, integer cret)
    \brief \MEDmeshEntityNumberRdBrief
    \param fid \fid
    \param name \meshname
@@ -377,7 +376,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhfnw(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer n, integer:dimension(*) num, integer cret)
+   \fn subroutine mmhfnw(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer n, integer:dimension(*) num, integer cret)
    \brief \MEDmeshEntityFamilyNumberWrBrief
    \param fid \fid
    \param name \meshname
@@ -394,7 +393,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhfnr(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer:dimension(*) num, integer cret)
+   \fn subroutine mmhfnr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer:dimension(*) num, integer cret)
    \brief \MEDmeshEntityFamilyNumberRdBrief
    \param fid \fid
    \param name \meshname
@@ -410,7 +409,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmheaw(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer n, character*(*) ename, integer cret)
+   \fn subroutine mmheaw(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer n, character*(*) ename, integer cret)
    \brief \MEDmeshEntityNameWrBrief
    \param fid \fid
    \param name \meshname
@@ -426,7 +425,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhear(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, character*(*) ename, integer cret)
+   \fn subroutine mmhear(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, character*(*) ename, integer cret)
    \brief \MEDmeshEntityNameRdBrief
    \param fid \fid
    \param name \meshname
@@ -442,7 +441,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhnme(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer datype, integer cmode, integer chgt, integer tsf, integer n, integer cret)
+   \fn subroutine mmhnme(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer datype, integer cmode, integer chgt, integer tsf, integer n, integer cret)
    \brief \MEDmeshnEntityBrief
    \param fid \fid
    \param name \meshname
@@ -464,7 +463,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhnep(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer datype, integer cmode, integer stm, character *(*) pname, integer psize, integer chgt, integer tsf, integer n, integer cret)
+   \fn subroutine  mmhnep(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer datype, integer cmode, integer stm, character *(*) pname, integer psize, integer chgt, integer tsf, integer n, integer cret)
    \brief \MEDmeshnEntityWithProfileBrief
    \param fid \fid
    \param name \meshname
@@ -489,7 +488,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhcyw(integer fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer geotype, integer cmode, integer swm,integer n, integer:dimension(*) con, integer cret)
+   \fn subroutine mmhcyw(integer*8 fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer geotype, integer cmode, integer swm,integer n, integer:dimension(*) con, integer cret)
    \brief \MEDmeshElementConnectivityWrBrief
    \param fid \fid
    \param name \meshname
@@ -509,7 +508,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhcyr(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer cmode, integer swm, integer:dimension(*) con, integer cret)
+   \fn subroutine mmhcyr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer cmode, integer swm, integer:dimension(*) con, integer cret)
    \brief \MEDmeshElementConnectivityRdBrief
    \param fid \fid
    \param name \meshname
@@ -527,7 +526,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhypw(integer fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer geotype, integer cmode, integer stm, character *(*) pname, integer swm, integer dim, integer n, integer:dimension(*) con, integer cret)
+   \fn subroutine  mmhypw(integer*8 fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer geotype, integer cmode, integer stm, character *(*) pname, integer swm, integer dim, integer n, integer:dimension(*) con, integer cret)
    \brief \MEDmeshElementConnectivityWithProfileWrBrief
    \param fid \fid
    \param name \meshname
@@ -550,7 +549,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhyaw(integer fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer geotype, integer cmode, integer*8:dimension(*) flt, integer:dimension(*) con, integer cret)
+   \fn subroutine  mmhyaw(integer*8 fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer geotype, integer cmode, integer*8:dimension(*) flt, integer:dimension(*) con, integer cret)
    \brief \MEDmeshElementConnectivityAdvancedWrBrief
    \param fid \fid
    \param name \meshname
@@ -569,7 +568,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhypr(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer cmode, integer stm, character *(*) pname, integer swm, integer dim, integer n, integer:dimension(*) con, integer cret)
+   \fn subroutine  mmhypr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer cmode, integer stm, character *(*) pname, integer swm, integer dim, integer n, integer:dimension(*) con, integer cret)
    \brief \MEDmeshElementConnectivityWithProfileRdBrief
    \param fid \fid
    \param name \meshname
@@ -590,7 +589,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhyar(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer cmode, integer*8:dimension(*) flt, integer:dimension(*) con, integer cret)
+   \fn subroutine  mmhyar(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer cmode, integer*8:dimension(*) flt, integer:dimension(*) con, integer cret)
    \brief \MEDmeshElementConnectivityAdvancedRdBrief
    \param fid \fid
    \param name \meshname
@@ -608,7 +607,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine   mmhnow(integer fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer swm, integer n, real*8:dimension(*) coo, integer iname, character*(*) nname, integer inum, integer:dimension(*) num, integer ifam, integer:dimension(*) fam, integer cret)
+   \fn subroutine   mmhnow(integer*8 fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer swm, integer n, real*8:dimension(*) coo, integer iname, character*(*) nname, integer inum, integer:dimension(*) num, integer ifam, integer:dimension(*) fam, integer cret)
    \brief \MEDmeshNodeWrBrief
    \param fid \fid
    \param name \meshname
@@ -631,7 +630,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine   mmhnor(integer fid , character*(*) name, integer numdt, integer numit, integer swm, real*8:dimension(*) coo, integer iname, character*(*) nname, integer inum, integer:dimension(*) num, integer ifam, integer:dimension(*) fam, integer cret)
+   \fn subroutine   mmhnor(integer*8 fid , character*(*) name, integer numdt, integer numit, integer swm, real*8:dimension(*) coo, integer iname, character*(*) nname, integer inum, integer:dimension(*) num, integer ifam, integer:dimension(*) fam, integer cret)
    \brief \MEDmeshNodeRdBrief
    \param fid \fid
    \param name \meshname
@@ -652,7 +651,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhelw(integer fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer entype, integer geotype, integer cmode, integer swm, integer n, integer:dimension(*) con, integer iname, character*(*) nname, integer inum, integer:dimension(*) num, integer ifam, integer:dimension(*) fam, integer cret)
+   \fn subroutine mmhelw(integer*8 fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer entype, integer geotype, integer cmode, integer swm, integer n, integer:dimension(*) con, integer iname, character*(*) nname, integer inum, integer:dimension(*) num, integer ifam, integer:dimension(*) fam, integer cret)
    \brief \MEDmeshElementWrBrief
    \param fid \fid
    \param name \meshname
@@ -677,7 +676,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhelr(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer cmode, integer swm, integer:dimension(*) con, integer iname, character*(*) nname, integer inum, integer:dimension(*) num, integer ifam, integer:dimension(*) fam, integer cret)
+   \fn subroutine mmhelr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer cmode, integer swm, integer:dimension(*) con, integer iname, character*(*) nname, integer inum, integer:dimension(*) num, integer ifam, integer:dimension(*) fam, integer cret)
    \brief \MEDmeshElementRdBrief
    \param fid \fid
    \param name \meshname
@@ -700,7 +699,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine  mmhpgw(integer fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer cmode, integer isize, integer:dimension(*) index, integer:dimension(*) con, integer cret)
+    \fn subroutine  mmhpgw(integer*8 fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer cmode, integer isize, integer:dimension(*) index, integer:dimension(*) con, integer cret)
     \brief \MEDmeshPolygonWrBrief
     \param fid \fid
     \param name \meshname
@@ -719,7 +718,7 @@
 
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine  mmhpgr(integer fid , character*(*) name, integer numdt, integer numit,  integer entype, integer cmode, integer:dimension(*) index, integer:dimension(*) con, integer cret)
+    \fn subroutine  mmhpgr(integer*8 fid , character*(*) name, integer numdt, integer numit,  integer entype, integer cmode, integer:dimension(*) index, integer:dimension(*) con, integer cret)
     \brief \MEDmeshPolygonRdBrief
     \param fid \fid
     \param name \meshname
@@ -736,7 +735,7 @@
 
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine  mmhphw(integer fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer cmode, integer fisize, integer:dimension(*) findex, integer nisize, integer:dimension(*) nindex, integer:dimension(*) con, integer cret)
+    \fn subroutine  mmhphw(integer*8 fid , character*(*) name, integer numdt, integer numit,  real*8 dt, integer entype, integer cmode, integer fisize, integer:dimension(*) findex, integer nisize, integer:dimension(*) nindex, integer:dimension(*) con, integer cret)
     \brief \MEDmeshPolyhedronWrBrief
     \param fid \fid
     \param name \meshname
@@ -757,7 +756,7 @@
 
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine  mmhphr(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer cmode, integer:dimension(*) findex, integer:dimension(*) nindex, integer:dimension(*) con, integer cret)
+    \fn subroutine  mmhphr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer cmode, integer:dimension(*) findex, integer:dimension(*) nindex, integer:dimension(*) con, integer cret)
     \brief \MEDmeshPolyhedronRdBrief
     \param fid \fid
     \param name \meshname
@@ -775,7 +774,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhgnw(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer n, integer:dimension(*) num, integer cret)
+   \fn subroutine mmhgnw(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype,integer n, integer:dimension(*) num, integer cret)
    \brief \MEDmeshGlobalNumberWrBrief
    \param fid \fid
    \param name \meshname
@@ -792,7 +791,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmhgnr(integer fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer:dimension(*) num, integer cret)
+   \fn subroutine mmhgnr(integer*8 fid , character*(*) name, integer numdt, integer numit, integer entype, integer geotype, integer:dimension(*) num, integer cret)
    \brief \MEDmeshGlobalNumberRdBrief
    \param fid \fid
    \param name \meshname
@@ -808,7 +807,7 @@
 
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine  mmhcsc(integer fid , character*(*) name, integer numdt1, integer numit1,  integer numdt2, integer numit2, real*8 dt2,  integer cret)
+    \fn subroutine  mmhcsc(integer*8 fid , character*(*) name, integer numdt1, integer numit1,  integer numdt2, integer numit2, real*8 dt2,  integer cret)
     \brief \MEDmeshComputationStepCrBrief
     \param fid \fid
     \param name \meshname
@@ -824,7 +823,7 @@
 
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine mmhcsi(integer fid , character*(*) name, integer csit, integer numdt, integer numit,  real*8 dt,  integer cret)
+    \fn subroutine mmhcsi(integer*8 fid , character*(*) name, integer csit, integer numdt, integer numit,  real*8 dt,  integer cret)
     \brief \MEDmeshComputationStepInfoBrief
     \param fid \fid
     \param name \meshname
@@ -839,7 +838,7 @@
 
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine mmhcsr(integer fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer cret)
+    \fn subroutine mmhcsr(integer*8 fid , character*(*) name, integer numdt, integer numit, real*8 dt, integer cret)
     \brief \MEDmeshComputationStepDtRdBrief
     \param fid \fid
     \param name \meshname
@@ -853,7 +852,7 @@
 
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine mmhstr(integer fid , character*(*) name, integer stype, integer cret)
+    \fn subroutine mmhstr(integer*8 fid , character*(*) name, integer stype, integer cret)
     \brief \MEDmeshSortingTypeRdBrief
     \param fid \fid
     \param name \meshname
@@ -865,7 +864,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine mmheni(integer fid, character*(*) name, integer numdt, integer numit, integer entype, integer it, character*(*) geoname, integer geotype, integer cret)
+   \fn subroutine mmheni(integer*8 fid, character*(*) name, integer numdt, integer numit, integer entype, integer it, character*(*) geoname, integer geotype, integer cret)
   \brief \MEDmeshEntityInfoBrief
   \param fid \fid
   \param name \meshname
@@ -882,7 +881,7 @@
 
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine mmhtfw(integer fid, character*(*) name, integer numdt, integer numit, real*8 dt, real*8:dimension(*) tsf, integer cret)
+    \fn subroutine mmhtfw(integer*8 fid, character*(*) name, integer numdt, integer numit, real*8 dt, real*8:dimension(*) tsf, integer cret)
    \brief \MEDmeshNodeCoordinateTrsfWrBrief
    \param fid \fid
    \param name \meshname
@@ -900,7 +899,7 @@
 */
 
 /** \ingroup MEDmeshFortran
-    \fn subroutine mmhtfr(integer fid, character*(*) name, integer numdt, integer numit, real*8:dimension(*) tsf, integer cret)
+    \fn subroutine mmhtfr(integer*8 fid, character*(*) name, integer numdt, integer numit, real*8:dimension(*) tsf, integer cret)
    \brief \MEDmeshNodeCoordinateTrsfRdBrief
    \param fid \fid
    \param name \meshname
@@ -920,7 +919,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhaaw(integer fid , character*(*) mname, integer dtype, integer numdt, integer numit,  integer entype, integer geotype, integer*8:dimension(*) flt, integer:dimension(*) val, integer cret)
+   \fn subroutine  mmhaaw(integer*8 fid , character*(*) mname, integer dtype, integer numdt, integer numit,  integer entype, integer geotype, integer*8:dimension(*) flt, integer:dimension(*) val, integer cret)
   \brief \MEDmeshEntityAttributeAdvancedBrief{d'écrire}
   \param fid \fid
   \param mname \meshname
@@ -939,7 +938,7 @@
 
 
 /** \ingroup MEDmeshFortran
-   \fn subroutine  mmhaar(integer fid , character*(*) mname, integer dtype, integer numdt, integer numit,  integer entype, integer geotype, integer*8:dimension(*) flt, integer:dimension(*) val, integer cret)
+   \fn subroutine  mmhaar(integer*8 fid , character*(*) mname, integer dtype, integer numdt, integer numit,  integer entype, integer geotype, integer*8:dimension(*) flt, integer:dimension(*) val, integer cret)
   \brief \MEDmeshEntityAttributeAdvancedBrief{de lire}
   \param fid \fid
   \param mname \meshname

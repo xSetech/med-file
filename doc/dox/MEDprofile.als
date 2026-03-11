@@ -12,8 +12,8 @@
 "MEDprofileDef=Un profil est un tableau de numéros d'entités (\relativenumbering ) associés aux valeurs à traiter. Un profil permet de sélectionner les entités d'un maillage lors de la lecture ou l'écriture d'un champ ou d'un maillage. La définition d'un profil se fait selon les conventions suivantes : \ 
 \li Les numéros d'entité utilisés pour définir un profil sont ceux de la numérotation implicite (ordre d'apparition des entités par ordre croissant). \
 \li Il s'agit d'une liste compacte : on ne met que les numéros représentatifs. Exemple : sur un maillage de 30 noeuds, si on a un champ portant sur les noeuds de numéros de référence 4, 5 et 12, le profil correspondant sera la liste (4,5,12)." \
-"MEDnProfileBrief=Cette routine permet de lire le nombre de profil dans un fichier MED." \
-"MEDnProfileDetails=Cette routine permet de lire le nombre de profil dans un fichier MED." \
+"MEDnProfileBrief=Cette routine permet de lire le nombre de profils dans un fichier MED." \
+"MEDnProfileDetails=Cette routine permet de lire le nombre de profils dans un fichier MED." \
 "MEDprofileWrBrief=Cette routine permet d'écrire un profil dans un fichier MED." \
 "MEDprofileWrDetails=Cette routine permet d'écrire un profil dans un fichier MED. Un profil est identifié par un nom." \
 "MEDprofileRdBrief=Cette routine permet de lire un profil dans un fichier MED." \

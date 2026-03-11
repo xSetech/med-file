@@ -1,10 +1,11 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
-<meta name="generator" content="Doxygen 1.8.9.1"/>
-<title>MED fichier: c/test14.c</title>
+<meta name="generator" content="Doxygen 1.8.16"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MED fichier: Référence du fichier UsesCase_MEDmesh_10.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -16,7 +17,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
-  <td style="padding-left: 0.5em;">
+  <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">MED fichier
    </div>
   </td>
@@ -25,131 +26,82 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Généré par Doxygen 1.8.9.1 -->
-  <div id="navrow1" class="tabs">
-    <ul class="tablist">
-      <li><a href="index.html"><span>Documentation&#160;MED</span></a></li>
-      <li><a href="pages.html"><span>Guides&#160;d'utilisation</span></a></li>
-      <li><a href="modules.html"><span>Guides&#160;de&#160;référence</span></a></li>
-    </ul>
-  </div>
+<!-- Généré par Doxygen 1.8.16 -->
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',false,false,'search.php','Recherche');
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_a772e3069001940b0633c6a305062f73.html">tests</a></li><li class="navelem"><a class="el" href="dir_d1c1f5b007dc70bd01b57576279a9423.html">usecases</a></li><li class="navelem"><a class="el" href="dir_aa7db5673fe5daff837d002ce4156010.html">c</a></li>  </ul>
+</div>
 </div><!-- top -->
 <div class="header">
+  <div class="summary">
+<a href="#define-members">Macros</a> &#124;
+<a href="#func-members">Fonctions</a>  </div>
   <div class="headertitle">
-<div class="title">c/test14.c</div>  </div>
+<div class="title">Référence du fichier UsesCase_MEDmesh_10.c</div>  </div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
-<div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  COPYRIGHT (C) 1999 - 2019  EDF R&amp;D, CEA/DEN</span></div>
-<div class="line"><span class="comment"> *  MED is free software: you can redistribute it and/or modify</span></div>
-<div class="line"><span class="comment"> *  it under the terms of the GNU Lesser General Public License as published by</span></div>
-<div class="line"><span class="comment"> *  the Free Software Foundation, either version 3 of the License, or</span></div>
-<div class="line"><span class="comment"> *  (at your option) any later version.</span></div>
-<div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  MED is distributed in the hope that it will be useful,</span></div>
-<div class="line"><span class="comment"> *  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
-<div class="line"><span class="comment"> *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span></div>
-<div class="line"><span class="comment"> *  GNU Lesser General Public License for more details.</span></div>
-<div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span></div>
-<div class="line"><span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
-<div class="line"><span class="comment"> */</span></div>
-<div class="line"></div>
-<div class="line"><span class="comment">/******************************************************************************</span></div>
-<div class="line"><span class="comment"> * - Nom du fichier : test14.c</span></div>
-<div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> * - Description : ecriture des noeuds d&#39;un maillage MED</span></div>
-<div class="line"><span class="comment"> *                 a l&#39;aide des routines de niveau 2</span></div>
-<div class="line"><span class="comment"> *                 equivalent a test4.c</span></div>
-<div class="line"><span class="comment"> *</span></div>
-<div class="line"><span class="comment"> *****************************************************************************/</span></div>
-<div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00577.html">med.h</a>&gt;</span></div>
-<div class="line"><span class="preprocessor">#define MESGERR 1</span></div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a00591.html">med_utils.h</a>&gt;</span></div>
-<div class="line"></div>
-<div class="line"><span class="preprocessor">#ifdef DEF_LECT_ECR</span></div>
-<div class="line"><span class="preprocessor">#define MODE_ACCES MED_ACC_RDWR</span></div>
-<div class="line"><span class="preprocessor">#elif DEF_LECT_AJOUT</span></div>
-<div class="line"><span class="preprocessor">#define MODE_ACCES MED_ACC_RDEXT</span></div>
-<div class="line"><span class="preprocessor">#else</span></div>
-<div class="line"><span class="preprocessor">#define MODE_ACCES MED_ACC_CREAT</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line"></div>
-<div class="line"><span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a00853_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)</div>
-<div class="line"></div>
-<div class="line"></div>
-<div class="line">{</div>
-<div class="line">  <a class="code" href="a00577_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a> fid;</div>
-<div class="line">  <span class="comment">/* la dimension du maillage */</span></div>
-<div class="line">  <a class="code" href="a00577_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> mdim = 2;</div>
-<div class="line">  <span class="comment">/* nom du maillage de longueur maxi MED_NAME_SIZE */</span></div>
-<div class="line">  <span class="keywordtype">char</span> maa[<a name="a1"></a><a class="code" href="a00577_a0ae989cbbfeecbb5296b3ceba8dab886.html#a0ae989cbbfeecbb5296b3ceba8dab886">MED_NAME_SIZE</a>+1] = <span class="stringliteral">&quot;maa1&quot;</span>;</div>
-<div class="line">  <span class="comment">/* le nombre de noeuds */</span></div>
-<div class="line">  <a class="code" href="a00577_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nnoe = 4;</div>
-<div class="line">  <span class="comment">/* table des coordonnees  </span></div>
-<div class="line"><span class="comment">     profil : (dimension * nombre de noeuds) */</span></div>
-<div class="line">  <a class="code" href="a00577_ab1eab99ca56ac95ce5b1c0e4ae0f095a.html#ab1eab99ca56ac95ce5b1c0e4ae0f095a">med_float</a> coo[8] = {0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0};</div>
-<div class="line">  <span class="comment">/* tables des noms et des unites des coordonnees </span></div>
-<div class="line"><span class="comment">     profil : (dimension*MED_SNAME_SIZE+1) */</span></div>
-<div class="line">  <span class="comment">/*                                  12345678901234561234567890123456 */</span></div>
-<div class="line">  <span class="keywordtype">char</span> nomcoo[2*<a name="a2"></a><a class="code" href="a00577_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;x               y               &quot;</span>;</div>
-<div class="line">  <span class="keywordtype">char</span> unicoo[2*<a class="code" href="a00577_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;cm              cm              &quot;</span>;</div>
-<div class="line">  <span class="comment">/* tables des noms, numeros, numeros de familles des noeuds</span></div>
-<div class="line"><span class="comment">     autant d&#39;elements que de noeuds - les noms ont pout longueur</span></div>
-<div class="line"><span class="comment">     MED_SNAME_SIZE */</span></div>
-<div class="line">  <span class="comment">/*                                  1234567890123456123456789012345612345678901234561234567890123456 */</span></div>
-<div class="line">  <span class="keywordtype">char</span> nomnoe[4*<a class="code" href="a00577_a213ecd1a546eb96092b980a870bc386b.html#a213ecd1a546eb96092b980a870bc386b">MED_SNAME_SIZE</a>+1] = <span class="stringliteral">&quot;nom1            nom2            nom3            nom4             &quot;</span>;</div>
-<div class="line">  <a class="code" href="a00577_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> numnoe[4] = {1,2,3,4};</div>
-<div class="line">  <a class="code" href="a00577_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nufano[4] = {0,1,2,2};</div>
-<div class="line"></div>
-<div class="line">  <span class="comment">/* Creation du fichier test14.med */</span></div>
-<div class="line">  <span class="keywordflow">if</span> ((fid = <a name="a3"></a><a class="code" href="a01049_ga9376a1654b7bf099c3f8941074c5fdfb.html#ga9376a1654b7bf099c3f8941074c5fdfb">MEDfileOpen</a>(<span class="stringliteral">&quot;test14.med&quot;</span>,<a name="a4"></a><a class="code" href="a00853_a29a43500a889d39744e184ece0d749be.html#a29a43500a889d39744e184ece0d749be">MODE_ACCES</a>)) &lt; 0) {</div>
-<div class="line">    <a name="a5"></a><a class="code" href="a00591_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du fichier test14.med&quot;</span>);</div>
-<div class="line">    <span class="keywordflow">return</span> -1;</div>
-<div class="line">  }</div>
-<div class="line"></div>
-<div class="line"></div>
-<div class="line">  <span class="comment">/* Creation du maillage */</span></div>
-<div class="line">  <span class="keywordflow">if</span> (<a name="a6"></a><a class="code" href="a01055_ga6007c3f1a62732e7a46c5eca232be78a.html#ga6007c3f1a62732e7a46c5eca232be78a">MEDmeshCr</a>( fid, maa, mdim, mdim, <a name="a7"></a><a class="code" href="a00577_a821a4dd94c5c6b095318432bdec8d8a1.html#a821a4dd94c5c6b095318432bdec8d8a1a3719e53a4838d222f0a58148292fda41">MED_UNSTRUCTURED_MESH</a>,</div>
-<div class="line">                 <span class="stringliteral">&quot;un maillage pour test14&quot;</span>,<span class="stringliteral">&quot;s&quot;</span>, <a name="a8"></a><a class="code" href="a00577_a5b97067a30629cd60470d074691d6798.html#a5b97067a30629cd60470d074691d6798ae896b6adfbde9870b4e875e5167eddd0">MED_SORT_DTIT</a>,</div>
-<div class="line">                 <a name="a9"></a><a class="code" href="a00577_a57867e4bed1d104c865cfc9d23c9204d.html#a57867e4bed1d104c865cfc9d23c9204da682ef7f1042079519664eae87f90297e">MED_CARTESIAN</a>, nomcoo, unicoo) &lt; 0) {</div>
-<div class="line">    <a class="code" href="a00591_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la creation du maillage : &quot;</span>); <a name="a10"></a><a class="code" href="a00591_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(maa);</div>
-<div class="line">    <span class="keywordflow">return</span> -1;</div>
-<div class="line">  }</div>
-<div class="line"></div>
-<div class="line">  <span class="comment">/* Ecriture des noeuds d&#39;un maillage MED :</span></div>
-<div class="line"><span class="comment">     - Des cooordonnees en mode MED_FULL_INTERLACE : (X1,Y1,X2,Y2,X3,Y3,...)</span></div>
-<div class="line"><span class="comment">     dans un repere cartesien</span></div>
-<div class="line"><span class="comment">     - Des noms (optionnel dans un fichier MED)</span></div>
-<div class="line"><span class="comment">     - Des numeros (optionnel dans un fichier MED)</span></div>
-<div class="line"><span class="comment">     - Des numeros de familles des noeuds */</span></div>
-<div class="line">  <span class="keywordflow">if</span> (<a name="a11"></a><a class="code" href="a01055_gac84f5f1d9bbd7c523b1997d044514089.html#gac84f5f1d9bbd7c523b1997d044514089">MEDmeshNodeWr</a>(fid,maa,<a name="a12"></a><a class="code" href="a00577_a8f72b6ceb3b6f5a67f9efd46cb90707a.html#a8f72b6ceb3b6f5a67f9efd46cb90707a">MED_NO_DT</a>,<a name="a13"></a><a class="code" href="a00577_a95919207fd7a18ba26e6e03f04811e3f.html#a95919207fd7a18ba26e6e03f04811e3f">MED_NO_IT</a>,<a name="a14"></a><a class="code" href="a00577_a609885580ce660eb5b7c80074d64f93f.html#a609885580ce660eb5b7c80074d64f93f">MED_UNDEF_DT</a>,<a name="a15"></a><a class="code" href="a00577_a0d451e4036adbb12b14cb16d7db0c37d.html#a0d451e4036adbb12b14cb16d7db0c37da9a1509b3f93e5915a24f555890c73ee1">MED_FULL_INTERLACE</a>,</div>
-<div class="line">                    nnoe,coo,<a name="a16"></a><a class="code" href="a00577_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deeaa9f40f3cd6611d437c39900c63ce80c4">MED_TRUE</a>,nomnoe,<a class="code" href="a00577_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deeaa9f40f3cd6611d437c39900c63ce80c4">MED_TRUE</a>,numnoe,<a class="code" href="a00577_a23f7fa6d76886ed3c91dc33b59190dee.html#a23f7fa6d76886ed3c91dc33b59190deeaa9f40f3cd6611d437c39900c63ce80c4">MED_TRUE</a>,</div>
-<div class="line">                    nufano) &lt; 0) {</div>
-<div class="line">    <a class="code" href="a00591_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a l&#39;ecriture des noeuds du maillage&quot;</span>);</div>
-<div class="line">    <span class="keywordflow">return</span> -1;</div>
-<div class="line">  }</div>
-<div class="line"></div>
-<div class="line">  <span class="comment">/* Fermeture du fichier */</span></div>
-<div class="line">  <span class="keywordflow">if</span> (<a name="a17"></a><a class="code" href="a01049_ga12a0e901c376be997a41a073ce426283.html#ga12a0e901c376be997a41a073ce426283">MEDfileClose</a>(fid) &lt; 0) {</div>
-<div class="line">    <a class="code" href="a00591_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Erreur a la fermeture du fichier&quot;</span>);</div>
-<div class="line">    <span class="keywordflow">return</span> -1;</div>
-<div class="line">  }</div>
-<div class="line"></div>
-<div class="line">  <span class="keywordflow">return</span> 0;</div>
-<div class="line">}</div>
-<div class="line"></div>
-<div class="line"></div>
-<div class="line"></div>
-<div class="line"></div>
-</div><!-- fragment --> </div><!-- contents -->
+<div class="textblock"><code>#include &lt;<a class="el" href="a02309_source.html">med.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02315_source.html">med_utils.h</a>&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de UsesCase_MEDmesh_10.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="a00363.jpg" border="0" usemap="#UsesCase__MEDmesh__10_8c" alt=""/></div>
+<map name="UsesCase__MEDmesh__10_8c" id="UsesCase__MEDmesh__10_8c">
+<area shape="rect" title=" " alt="" coords="1309,5,1495,32"/>
+<area shape="rect" href="a02309.html" title=" " alt="" coords="826,80,885,107"/>
+<area shape="rect" href="a02315.html" title=" " alt="" coords="1357,80,1447,107"/>
+<area shape="rect" title=" " alt="" coords="1471,80,1536,107"/>
+<area shape="rect" title=" " alt="" coords="725,155,783,181"/>
+<area shape="rect" href="a01343.html" title=" " alt="" coords="808,155,903,181"/>
+<area shape="rect" href="a01367.html" title=" " alt="" coords="798,304,913,331"/>
+<area shape="rect" href="a01400.html" title=" " alt="" coords="23,229,117,256"/>
+<area shape="rect" href="a01385.html" title=" " alt="" coords="141,229,215,256"/>
+<area shape="rect" href="a01412.html" title=" " alt="" coords="239,229,330,256"/>
+<area shape="rect" href="a01379.html" title=" " alt="" coords="354,229,437,256"/>
+<area shape="rect" href="a01376.html" title=" " alt="" coords="461,229,554,256"/>
+<area shape="rect" href="a01370.html" title=" " alt="" coords="579,229,705,256"/>
+<area shape="rect" href="a01427.html" title=" " alt="" coords="729,229,851,256"/>
+<area shape="rect" href="a01421.html" title=" " alt="" coords="875,229,969,256"/>
+<area shape="rect" href="a01391.html" title=" " alt="" coords="993,229,1075,256"/>
+<area shape="rect" href="a01406.html" title=" " alt="" coords="1099,229,1222,256"/>
+<area shape="rect" href="a01403.html" title=" " alt="" coords="1247,229,1325,256"/>
+<area shape="rect" href="a01424.html" title=" " alt="" coords="1349,229,1487,256"/>
+<area shape="rect" href="a01418.html" title=" " alt="" coords="1511,229,1627,256"/>
+<area shape="rect" href="a01397.html" title=" " alt="" coords="1651,229,1742,256"/>
+<area shape="rect" title=" " alt="" coords="1317,155,1381,181"/>
+<area shape="rect" href="a01325.html" title=" " alt="" coords="1405,155,1505,181"/>
+<area shape="rect" href="a01322.html" title=" " alt="" coords="1529,155,1609,181"/>
+</map>
+</div>
+</div>
+<p><a href="a00362_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a8e315da8f14d473c025c8a1f6af2f979"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00362_a8e315da8f14d473c025c8a1f6af2f979.html#a8e315da8f14d473c025c8a1f6af2f979">MESGERR</a>&#160;&#160;&#160;1</td></tr>
+<tr class="separator:a8e315da8f14d473c025c8a1f6af2f979"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a00362_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+<tr class="separator:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Lundi 10 Décembre 2018 18:40:43 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Jeudi 12 Mars 2020 16:44:24 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
-</a> 1.8.9.1
+</a> 1.8.16
 </small></address>
 </body>
 </html>

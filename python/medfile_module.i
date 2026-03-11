@@ -31,7 +31,7 @@
   } 
   $1 = static_cast< med_idt >(val);
   $3 = MEDfileName($1,NULL,0);
-  $2 = (char *) malloc(sizeof(char)*$3);
+  $2 = (char *) malloc(sizeof(char)*$3+1);
 }
 %typemap(freearg,noblock=1)  (med_idt fid, char * const filename, med_int filenamesize) {
   free($2);

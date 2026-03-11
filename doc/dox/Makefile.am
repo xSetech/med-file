@@ -18,7 +18,7 @@ Doxyfile.cfg: $(srcdir)/customDoxygenLayout.xml $(builddir)/aliases.als $(srcdir
 
 # Construit la liste des exemples à documenter (cf EXAMPLE_PATH du doxyconfig)
 examples_dox.tmp:
-	find $(srcdir)/../../tests -name '*.c' -o -name '*.f' > $(builddir)/examples.tmp; \
+	find $(srcdir)/../../tests/c $(srcdir)/../../tests/f $(srcdir)/../../tests/usecases/c $(srcdir)/../../tests/usecases/f $(srcdir)/../../tests/parallel -maxdepth 1 -name '*.c' -o -name '*.f' > $(builddir)/examples.tmp; \
 	echo "/*!" > $(builddir)/examples_dox.tmp && sed 's,^.*/tests/,\\example ,g' $(builddir)/examples.tmp >> $(builddir)/examples_dox.tmp && echo "*/" >> $(builddir)/examples_dox.tmp; \
 	rm -f $(builddir)/examples.tmp
 

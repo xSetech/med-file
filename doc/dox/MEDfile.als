@@ -18,7 +18,7 @@
 "mountId=Identificateur du fichier monté." \
 "chfid=Identificateur du fichier à monter (fichier enfant)." \
 "chpath=Chemin à partir duquel se trouve la structure au format MED à monter dans le fichier hôte (parent)." \
-"error=retour négatif en cas d'erreur, Zéro sinon." \
+"error=retour négatif en cas d'erreur (#MED_ERR_HOWTO), Zéro sinon." \
 "memfile=fichier mémoire." \
 "filesync=synchronise ou non le fichier mémoire avec un fichier disque." \
 "objectname=nom de l'objet a traiter de type medclass." \
@@ -34,9 +34,9 @@
 "MEDfileVersionOpenBrief=Ouverture d'un fichier MED en indiquant la version du modèle à utiliser en cas de création d'un nouveau fichier." \
 "MEDfileVersionOpenDetails=\MEDfileOpenBrief" \
 "MEDfileVersionOpenNote= \
- \li Le numéro \a major ne peut être que le numéro majeur utilisé par la bibliothèque. \
- \li Le numéro \a minor ne peut être que dans la plage des versions mineurs des bibliothèques distribuées avec le numéro majeur égal à celui de la bibliothèque utilisé. \
- \li Le numéro \a release n'est pas pris en compte. Le numéro release utilisé sera le numéro le plus élévé associé à la version mineure demandée. \
+ \li La bibliothèque med-4.y1.z1/hdf5-1.10.(>2) accepte la création de fichier med 3.y.0/hdf5-1.8.6 sans la présence de la bibliothèque hdf5-1.8 (magie) \
+ \li Le numéro \a minor ne peut être que dans la plage des versions mineures des bibliothèques distribuées avec le numéro majeur demandé. \
+ \li Le numéro \a release n'est pas pris en compte. Le numéro release utilisé sera 0 (sans conséquence sur le modèle interne utilisé puisqu'il ne dépend pas du numéro de release). \
  \MEDfileOpenNote" \
 "MEDfileNameBrief=Renvoi le nom de fichier MED à partir d'un med_idt." \
 "MEDfileNameDetails=Renvoi le nom de fichier/la taille du nom de fichier MED à partir d'un med_idt. \
@@ -81,16 +81,17 @@ Si le fichier n'existe pas, cette fonction prend en compte les droits du répert
 "MEDmemFileOpenDetails=Cette routine permet de créer, lire ou modifier un fichier mémoire au format MED. Le contenu du fichier mémoire peut-être crée par les appels habituels de l'API MED ou initialisé à partir d'un fichier MED existant.\
 Une fois le fichier mémoire fermé par \ref MEDfileClose, le fichier mémoire reste disponible pour être transmis et de nouveau ouvert/modifié par un nouvel appel à MEDmemFileOpen." \
 \
-"MEDmemFileOpenNote1=\par Gestion de la mémoire:\n\
+"MEDmemFileOpenNote1= \par Gestion de la mémoire ^^\
+\
 \li La structure \a memfile doit impérativement être initialisée à #MED_MEMFILE_INIT. \
 \li Une fois \a memfile initialisé à #MED_MEMFILE_INIT, la gestion de l'allocation mémoire peut être laissée à la charge de MED. La désallocation de \a memfile.app_image_ptr reste à la charge de l'utilisateur. \
 \li Si (\a memfile.app_image_ptr == 0 ) :\
 	La place mémoire utilisée par les différents appels medfichier sera allouée par medfichier et accessible par le pointeur \a medfile.image_ptr. L'emprise mémoire utilisée par l'ensemble des appels à medfichier est indiquée dans \a memfile.app_image_size au fil des appels. La désallocation est à la charge de l'utilisateur.\n\
 \li Si (\a memfile.app_image_ptr <> 0) et (\a memfile.app_image_size <> 0) :\
 	L'utilisateur a pré-alloué un emplacement d'acceuil au fichier mémoire, cet emplacement sera utilisé par MED dans les différentes fonctions de l'API. Si la taille réservée est insuffisante, MED réallouera la taille nécessaire et mettra à jour le champ \a memfile.app_image_size. Ce mécanisme  suppose que l'utilisateur n'utilise pas d'alias du pointeur \a memfile.app_image_ptr de façon concurrente à MED.\n Il est de la responsabilité de l'utilisateur de prendre connaissance des eventuels changements de taille et de valeur du pointeur.\n\
-	Après l'appel à \ref MEDfileClose, MED  n'utilise plus l'image mémoire. Il est possible de vérifier qu'il n'existe plus d'accès à l'image mémoire en s'assurant que \a memfile.fapl_ref_count et \a memfile.vfd_ref_count sont tous les deux nuls." \
+	Après l'appel à \ref MEDfileClose, MED  n'utilise plus l'image mémoire. Il est possible de vérifier qu'il n'existe plus d'accès à l'image mémoire en s'assurant que \a memfile.fapl_ref_count et \a memfile.vfd_ref_count sont tous les deux nuls. " \
 \
-"MEDmemFileOpenNote2=\par Gestion des droits et fichier disque:\n\
+"MEDmemFileOpenNote2=\par Gestion des droits et fichier disque ^^\
 \
 \n	Si le paramètre \a syncfile est à #MED_FALSE, \ref MEDmemFileOpen ne s'occupera pas de la présence d'un fichier disque de même nom que l'image mémoire.\
 \n	Si le paramètre syncfile est à #MED_TRUE, \ref MEDmemFileOpen gardera la cohérence entre le fichier disque crée ou déjà présent et l'image mémoire en fonction du mode d'accès demandé.\

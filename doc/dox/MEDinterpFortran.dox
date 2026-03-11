@@ -1,5 +1,5 @@
 /**\ingroup MEDinterpFortran
-   \fn subroutine mipcre(integer fid, character*(*) name, integer gtype, integer cnode, integer nvar, integer maxd, integer nmaxc, integer cret)
+   \fn subroutine mipcre(integer*8 fid, character*(*) name, integer gtype, integer cnode, integer nvar, integer maxd, integer nmaxc, integer cret)
   \brief \MEDinterpCrBrief
   \param fid           \fid
   \param name    \interpname
@@ -14,7 +14,7 @@
 */
 
 /**\ingroup MEDinterpFortran
-   \fn subroutine mipbfw(integer fid, character*(*) name, integer it, integer nc, integer:dimension(*) pw, real*8:dimension(*) co, integer cret)
+   \fn subroutine mipbfw(integer*8 fid, character*(*) name, integer it, integer nc, integer:dimension(*) pw, real*8:dimension(*) co, integer cret)
   \brief \MEDinterpBaseFunctionWrBrief
   \param fid             \fid
   \param name      \interpname
@@ -28,7 +28,7 @@
 */
 
 /**\ingroup MEDinterpFortran
-   \fn subroutine mipbfr(integer fid, character*(*) name, integer it, integer nc, integer:dimension(*) pw, real*8:dimension(*) co, integer cret)
+   \fn subroutine mipbfr(integer*8 fid, character*(*) name, integer it, integer nc, integer:dimension(*) pw, real*8:dimension(*) co, integer cret)
   \brief \MEDinterpBaseFunctionRdBrief
   \param fid             \fid
   \param name      \interpname
@@ -43,7 +43,7 @@
 
 
 /**\ingroup MEDinterpFortran
-   \fn subroutine mipnip(integer fid, integer n, integer cret)
+   \fn subroutine mipnip(integer*8 fid, integer n, integer cret)
    \brief \MEDnInterpBrief
    \param fid  \fid
    \param n \ninterp
@@ -54,7 +54,7 @@
 
 
 /**\ingroup MEDinterpFortran
-   \fn subroutine mipiin(integer fid, character*(*) name, integer gtype, integer cnode, integer nbf, integer nvar, integer maxd, integer nmaxc, integer cret)
+   \fn subroutine mipiin(integer*8 fid, character*(*) name, integer gtype, integer cnode, integer nbf, integer nvar, integer maxd, integer nmaxc, integer cret)
   \brief \MEDinterpInfoByNameBrief
   \param fid           \fid
   \param name    \interpname
@@ -71,7 +71,7 @@
 
 
 /**\ingroup MEDinterpFortran
-   \fn subroutine mipipi(integer fid, integer it, character*(*) name, integer gtype, integer cnode, integer nbf, integer nvar, integer maxd, integer nmaxc, integer cret)
+   \fn subroutine mipipi(integer*8 fid, integer it, character*(*) name, integer gtype, integer cnode, integer nbf, integer nvar, integer maxd, integer nmaxc, integer cret)
   \brief \MEDinterpInfoBrief
   \param fid           \fid
   \param it      \interpit
@@ -88,7 +88,7 @@
 */
 
 /**\ingroup MEDinterpFortran
-   \fn subroutine mipcsz(integer fid,character*(*) name, integer it, integer n, integer cret)
+   \fn subroutine mipcsz(integer*8 fid,character*(*) name, integer it, integer n, integer cret)
    \brief \MEDinterpBaseFunctionCoefSizeBrief
    \param fid             \fid
    \param name      \name

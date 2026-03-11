@@ -1,5 +1,5 @@
 /**\ingroup MEDfilterFortran
-   \fn subroutine mfrcre(integer fid, integer nent, integer nvent, integer ncent, integer cs, integer swm, integer stm, character*(*) pname, integer fltas, integer:dimension(*) flta, integer*8 flt, integer cret)
+   \fn subroutine mfrcre(integer*8 fid, integer nent, integer nvent, integer ncent, integer cs, integer swm, integer stm, character*(*) pname, integer fltas, integer:dimension(*) flta, integer*8 flt, integer cret)
    \brief \MEDfilterBrief
    \param fid \fid
    \param nent \nentity \nentityMEDfilterCm
@@ -49,7 +49,7 @@
 
 
 /**\ingroup MEDfilterFortran
-   \fn subroutine mfrblc(integer fid, integer nent, integer nvent, integer ncent, integer cs, integer swm, integer stm, character*(*) pname, integer start, integer stride, integer count, integer bsize, integer lbsize, integer*8 flt, integer cret)
+   \fn subroutine mfrblc(integer*8 fid, integer nent, integer nvent, integer ncent, integer cs, integer swm, integer stm, character*(*) pname, integer start, integer stride, integer count, integer bsize, integer lbsize, integer*8 flt, integer cret)
    \brief \MEDfilterBlockOfEntityBrief
    \param fid \fid
    \param nent \nentity \nentityMEDfilterCm

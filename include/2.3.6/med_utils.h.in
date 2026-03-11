@@ -1,7 +1,7 @@
 /* -*- mode:C; coding:utf-8 -*- */
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -139,7 +139,8 @@
 /* Définition du format à utiliser pour afficher un med_int */
 # define IFORMAT_int "%d"
 # define IFORMAT_long "%ld"
-# define IFORMAT IFORMAT_@LONG_OR_INT@
+# define IFORMAT_llong "%lld"
+# define IFORMAT IFORMAT_@MED_UTILS_LONG_OR_INT@
 
 #if ! defined(MESGERR)
 #error "Explicit error messages must be either activated or deactivated, hence MESGERR macro must be defined."
@@ -212,7 +213,7 @@
 
 /* --- Pour afficher sur la stderr la valeur d'une variable precedee de son nom.        --- */
 
-# define ISCRUTE(entier)	ISCRUTE_@LONG_OR_INT@(entier)
+# define ISCRUTE(entier)	ISCRUTE_@MED_UTILS_LONG_OR_INT@(entier)
 
 # define ISCRUTE_int(entier)	{\
 					ICI ;\
@@ -234,7 +235,7 @@
 					fprintf(stderr,"%s = %llu\n",#entier,entier) ;\
 					fflush(stderr) ;\
 				}
-# define ISCRUTE_id(entier) ISCRUTE_int(entier)
+# define ISCRUTE_id(entier) ISCRUTE_long(entier)
 # define RSCRUTE(reel)		{\
 					ICI ;\
 					fprintf(stderr,"%s = %f\n",#reel,reel) ;\

@@ -1,5 +1,5 @@
 /**\ingroup MEDfamilyFortran
-   \fn subroutine mfacre(integer fid, character*(*) name, character*(*) fname, integer fnum, integer ngro, character*(*) gname, integer cret)
+   \fn subroutine mfacre(integer*8 fid, character*(*) name, character*(*) fname, integer fnum, integer ngro, character*(*) gname, integer cret)
    \brief \MEDfamilyCrBrief
    \param fid \fid
    \param name \meshname
@@ -14,7 +14,7 @@
 
 
 /**\ingroup MEDfamilyFortran
-   \fn subroutine mfanfa(integer fid, character*(*) name, integer n, integer cret)
+   \fn subroutine mfanfa(integer*8 fid, character*(*) name, integer n, integer cret)
    \brief \MEDnFamilyBrief
    \param fid \fid
    \param name \meshname
@@ -26,7 +26,7 @@
 
 
 /**\ingroup MEDfamilyFortran
-   \fn subroutine mfanfg(integer fid, character*(*) maa, integer it, integer n, integer cret)
+   \fn subroutine mfanfg(integer*8 fid, character*(*) maa, integer it, integer n, integer cret)
    \brief \MEDnFamilyGroupBrief
    \param fid \fid
    \param maa \meshname
@@ -38,7 +38,7 @@
 */
 
 /**\ingroup MEDfamilyFortran
-   \fn subroutine mfafai(integer fid, character*(*) maa, integer ind, character*(*) fam, integer num, character*(*) gro, integer cret)
+   \fn subroutine mfafai(integer*8 fid, character*(*) maa, integer ind, character*(*) fam, integer num, character*(*) gro, integer cret)
    \brief \MEDfamilyInfoBrief 
    \param fid \fid
    \param maa \meshname
@@ -53,7 +53,7 @@
 
 
 /**\ingroup MEDfamilyFortran
-   \fn subroutine mfaona(integer fid, character*(*) maa, integer it, integer n, integer cret)
+   \fn subroutine mfaona(integer*8 fid, character*(*) maa, integer it, integer n, integer cret)
    \brief \MEDnFamily23AttributeBrief
    \param fid \fid
    \param maa \meshname
@@ -66,7 +66,7 @@
 
 
 /**\ingroup MEDfamilyFortran
-   \fn subroutine mfaofi(integer fid, character*(*) maa, integer it, character*(*) fam, integer:dimension(*) attnum, integer:dimension(*) attval, character*(*) attdes, integer num, character*(*) gro, integer cret)
+   \fn subroutine mfaofi(integer*8 fid, character*(*) maa, integer it, character*(*) fam, integer:dimension(*) attnum, integer:dimension(*) attval, character*(*) attdes, integer num, character*(*) gro, integer cret)
    \brief \MEDfamily23InfoBrief
    \param fid \fid
    \param maa \meshname

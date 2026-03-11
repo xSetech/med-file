@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2013  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -286,7 +286,7 @@ int main (int argc, char **argv)
     ret = -1;
   };
 
-  /* Le test initial utilisait un deuxième maillage epour un même champ et une même séquence de calcul,
+  /* Le test initial utilisait un deuxième maillage epour un même champ et une même étape de calcul,
      ceci n'existe plus en 3.0*/
   /* enregistre uniquement les composantes n° 2 de valr1_2, au pas de temps n° 1(5.5), n'utilise pas de n° d'ordre*/
   /* ce champ repose sur le maillage maa1 qui est local */

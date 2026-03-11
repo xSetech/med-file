@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -19,8 +19,11 @@
 #define MED_ERR
 
 
+/** Un code d'erreur med est construit par l'addition d'un code de catégorie et d'un code d'objet*/
+#define MED_ERR_HOWTO -1
 #define MED_ERR_UNDEFINED -1
 
+/* Code d'erreur de catégorie */
 #define MED_ERR_CREATE -100
 #define MED_ERR_READ -200
 #define MED_ERR_WRITE -300
@@ -46,8 +49,6 @@
 #define MED_ERR_VISIT -2400
 #define MED_ERR_COPY -2500
 #define MED_ERR_USE -2600
-
-
 
 #define MED_ERR_UNDEFINED_MSG "Erreur indéfinie "
 #define MED_ERR_CREATE_MSG "Erreur à la création "
@@ -77,7 +78,7 @@
 #define MED_ERR_USE_MSG "Erreur d'utilisation  "
 
 
-
+/* Code d'erreur d'objet */
 #define MED_ERR_FILE -1
 #define MED_ERR_MESH -2
 #define MED_ERR_SUPPORT_MESH -3
@@ -101,7 +102,9 @@
 #define MED_ERR_INTERLACINGMODE -21
 #define MED_ERR_PARAMETER -22
 #define MED_ERR_ACCESSMODE -23
+/* Deprecated : */
 #define MED_ERR_GEOMETRIC -24
+#define MED_ERR_GEOMETRY -24
 #define MED_ERR_DATASPACE -25
 #define MED_ERR_FILESPACE -26
 #define MED_ERR_LIBRARY -27
@@ -150,7 +153,9 @@
 #define MED_ERR_INTERLACINGMODE_MSG "d'entrelacement "
 #define MED_ERR_PARAMETER_MSG "du paramètre "
 #define MED_ERR_ACCESSMODE_MSG "du mode d'accès "
+ /* Deprecated : */
 #define MED_ERR_GEOMETRIC_MSG "du type géométrique "
+#define MED_ERR_GEOMETRY_MSG "du type géométrique "
 #define MED_ERR_DATASPACE_MSG "du dataspace "
 #define MED_ERR_FILESPACE_MSG  "du filespace "
 #define MED_ERR_API_MSG  "de l'API "

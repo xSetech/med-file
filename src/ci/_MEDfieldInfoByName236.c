@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -119,7 +119,7 @@ _MEDfieldInfoByName236(int dummy, ...) {
   }
 
   /* Nombre d'étapes de calcul
-   * La gestion d'une incohérence sur le nombre de séquences de calcul par couple (entitytype,geotype)
+   * La gestion d'une incohérence sur le nombre d'étapes de calcul par couple (entitytype,geotype)
    * se fait à partir des appels :
    *  MEDfieldnProfile,MEDfieldnValue,MEDfieldnValueWithProfile
    */

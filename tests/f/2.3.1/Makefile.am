@@ -2,6 +2,8 @@ include $(top_srcdir)/config/automake.common.2.3.6
 
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 
+if ENABLE_FORTRAN
+
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)/../2.3.6/" CP=${CP} CPYMED="yes" AWK=${AWK}
 
@@ -34,8 +36,6 @@ EXTRA_ECR = test10.sh test2.sh test27.sh test31.sh
 PROG_ECR  = test10
 
 TESTS =  $(TESTS_ECR) $(TESTS_LEC) 
-
-EXTRA_DIST = test.med.ref $(EXTRA_LEC) $(EXTRA_ECR)
 
 check_PROGRAMS = $(PROG_ECR) $(PROG_LEC)
 LDADD = $(top_builddir)/src/libmed.la
@@ -81,4 +81,7 @@ CLEANFILES = \
 ./test6.dump\
 ./test8.dump
 
+endif
+
+EXTRA_DIST = test.med.ref $(EXTRA_LEC) $(EXTRA_ECR)
 SUBDIRS = dumps.ref .

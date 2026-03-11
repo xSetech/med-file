@@ -384,17 +384,16 @@ MANIFEST_TOOL = @MANIFEST_TOOL@
 MEDIMPORT_CMAKE_SO_MAJ = @MEDIMPORT_CMAKE_SO_MAJ@
 MEDIMPORT_CMAKE_SO_MIN = @MEDIMPORT_CMAKE_SO_MIN@
 MEDIMPORT_CMAKE_SO_REL = @MEDIMPORT_CMAKE_SO_REL@
-MEDIMPORT_CMAKE_SO_VERSION = @MEDIMPORT_CMAKE_SO_VERSION@
 MEDIMPORT_LIBTOOL_MAJ = @MEDIMPORT_LIBTOOL_MAJ@
 MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
+MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
 MED_CMAKE_SO_MIN = @MED_CMAKE_SO_MIN@
 MED_CMAKE_SO_REL = @MED_CMAKE_SO_REL@
-MED_CMAKE_SO_VERSION = @MED_CMAKE_SO_VERSION@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
 MED_INT32 = @MED_INT32@
 MED_INT64 = @MED_INT64@
@@ -409,6 +408,7 @@ MED_PYTHON3_VERSION_REF = @MED_PYTHON3_VERSION_REF@
 MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
+MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -525,23 +525,28 @@ TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_
 		EXECDIR="$(abs_builddir)" CP=${CP} CPYMED="no" 
 
 
+#TESTS_ENVIRONMENT += UPDATE="yes"
+#TESTS_ENVIRONMENT += OUTPUT="yes" DIFFOUTPUT="yes"
 #TESTS_ENVIRONMENT += OUTPUT="yes" CHECKER="libtool --mode=execute valgrind"
 unittestsdir = $(bindir)/unittests
 AM_CFLAGS = -DDEF_LECT_ECR
 LDADD = $(top_builddir)/src/libmedC.la
 nodist_EXTRA_Test_MEDmeshNodeCoordinateTrsfWr_SOURCES = dummy.cxx
 nodist_EXTRA_Test_MEDmeshNodeCoordinateTrsfRd_SOURCES = dummy.cxx
+
+# Les tests unitaires travaillent avec un fichier commun current.med (qui est dupliqué ds <nom_du_test>.med ds les scripts .shn)
+# Il faut donc parfois un sous répertoire pour tester des fonctions qui travaillent sur un fichier current.med différent
+# (sauf si on s'affranchit de l'utilisation du fichier current.med ou après l'avoir supprimé par un script .she)
+# Les scripts doivent s'executer de façon séquentielle
+SUFFIXES = _Rd.sh _Rd.she _Wr.sh _Wr.shn
 TESTS_LEC = \
-Test_MEDmeshNodeCoordinateTrsfRd.sh
+Test_MEDmeshNodeCoordinateTrsfRd_Rd.sh
 
 TESTS_ECR = \
-Test_MEDmeshNodeCoordinateTrsfWr.sh
+Test_MEDmeshNodeCoordinateTrsfWr_Wr.sh
 
+BUILT_SOURCES = $(TESTS_ECR) $(TESTS_LEC)
 TESTS = $(TESTS_ECR) $(TESTS_LEC)
-EXTRA_DIST = \
-Test_MEDmeshNodeCoordinateTrsfWr.sh \
-Test_MEDmeshNodeCoordinateTrsfRd.sh
-
 
 #check_local:
 #	$(MAKE) check_test_ecr
@@ -559,18 +564,18 @@ Test_MEDmeshNodeCoordinateTrsfRd.sh
 #	do \
 #	  dump.sh $$testfile @H5DUMP@ SRCDIR=$(srcdir) $(SRC_REP)\
 #	done
-CLEANFILES = \
-./Test_MEDmeshNodeCoordinateTrsfWr.med \
-./Test_MEDmeshNodeCoordinateTrsfWr.dump \
-./Test_MEDmeshNodeCoordinateTrsfRd.med \
-./Test_MEDmeshNodeCoordinateTrsfRd.dump \
-./current.med
-
+CLEANFILES = ./Test_MEDmeshNodeCoordinateTrsfWr.med \
+	./Test_MEDmeshNodeCoordinateTrsfWr.dump \
+	./Test_MEDmeshNodeCoordinateTrsfRd.med \
+	./Test_MEDmeshNodeCoordinateTrsfRd.dump ./current.med \
+	$(BUILT_SOURCES) *.dump *.dump.ref *.dump.tmp *med.out *.out \
+	*.out.ref *.out.tmp
 SUBDIRS = dumps.ref . 
-all: all-recursive
+all: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) all-recursive
 
 .SUFFIXES:
-.SUFFIXES: .c .cxx .lo .o .obj
+.SUFFIXES: _Rd.sh _Rd.she _Wr.sh _Wr.shn .c .cxx .lo .o .obj
 $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(top_srcdir)/config/automake.common $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
@@ -927,11 +932,13 @@ distdir: $(DISTFILES)
 check-am: all-am
 	$(MAKE) $(AM_MAKEFLAGS) $(check_PROGRAMS)
 	$(MAKE) $(AM_MAKEFLAGS) check-TESTS
-check: check-recursive
+check: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) check-recursive
 all-am: Makefile
 installdirs: installdirs-recursive
 installdirs-am:
-install: install-recursive
+install: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) install-recursive
 install-exec: install-exec-recursive
 install-data: install-data-recursive
 uninstall: uninstall-recursive
@@ -962,6 +969,7 @@ distclean-generic:
 maintainer-clean-generic:
 	@echo "This command is intended for maintainers to use"
 	@echo "it deletes files that may require special tools to rebuild."
+	-test -z "$(BUILT_SOURCES)" || rm -f $(BUILT_SOURCES)
 	-test -z "$(MAINTAINERCLEANFILES)" || rm -f $(MAINTAINERCLEANFILES)
 clean: clean-recursive
 
@@ -1034,7 +1042,8 @@ ps-am:
 
 uninstall-am:
 
-.MAKE: $(am__recursive_targets) check-am install-am install-strip
+.MAKE: $(am__recursive_targets) all check check-am install install-am \
+	install-strip
 
 .PHONY: $(am__recursive_targets) CTAGS GTAGS TAGS all all-am check \
 	check-TESTS check-am clean clean-checkPROGRAMS clean-generic \
@@ -1055,6 +1064,17 @@ uninstall-am:
 
 #AM_ETAGSFLAGS=
 #SWIG_PYTHON_OPT=
+# Inference rules can have only one target before the colon (POSIX)
+.c_Rd.sh: testRd.sh
+	${LN_S} -f $(srcdir)/../testRd.sh $@
+# les scripts .she sont les mêmes que les scripts .sh en lecture mais provoquent la supression du fichier current.med
+.c_Rd.she: testRd.sh
+	${LN_S} -f $(srcdir)/../testRd.sh $@
+.c_Wr.sh: testWr.sh
+	${LN_S} -f $(srcdir)/../testWr.sh $@
+# les scripts .shn sont les mêmes que les scripts .sh en écriture mais provoquent la comparaison du fichier avec un fichier de référence
+.c_Wr.shn: testWr.sh
+	${LN_S} -f $(srcdir)/../testWr.sh $@
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

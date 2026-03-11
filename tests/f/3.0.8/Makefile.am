@@ -2,6 +2,8 @@ include $(top_srcdir)/config/automake.common
 
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 
+if ENABLE_FORTRAN
+
 TESTS_ENVIRONMENT = eval H5DUMP=@H5DUMP@ SRCDIR="$(abs_srcdir)" BUILDDIR="$(abs_builddir)" \
 		EXECDIR="$(abs_builddir)/../" CP=${CP} CPYMED="yes" AWK=${AWK}
 
@@ -36,7 +38,6 @@ TESTS_ECR = ../test1_Wr.sh ../test2_Wr.sh ../test4_Wr.sh ../test6_Wr.sh \
 
 TESTS =  $(TESTS_ECR) $(TESTS_LEC) 
 
-EXTRA_DIST = test.med.ref test10.sh 
 #$(EXTRA_LEC) $(EXTRA_ECR)
 
 check_PROGRAMS = $(PROG_ECR) $(PROG_LEC)
@@ -82,4 +83,7 @@ CLEANFILES = \
 ./test29.dump\
 ./test31.dump
 
+endif
+
+EXTRA_DIST = test.med.ref test10.sh 
 SUBDIRS = dumps.ref .

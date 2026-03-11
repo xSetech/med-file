@@ -1,6 +1,6 @@
 /*  This file is part of MED.
  *
- *  COPYRIGHT (C) 1999 - 2019  EDF R&D, CEA/DEN
+ *  COPYRIGHT (C) 1999 - 2020  EDF R&D, CEA/DEN
  *  MED is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU Lesser General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
@@ -33,9 +33,10 @@ MedFuncType _MEDversionedApi( char * key, med_int majeur,
   int     n=0;
   int     itrelease, minrelease=0;
   int     versionMMR,versionMM;
+  med_int _0=0;
   MedFuncType func=(MedFuncType) NULL;
   int imajeur=(int)majeur, imineur=(int)mineur, irelease=(int)release;
-
+  
   versionMM  = 100*imajeur+10*imineur;
   versionMMR = versionMM+irelease;
 
@@ -93,9 +94,9 @@ MedFuncType _MEDversionedApi( char * key, med_int majeur,
      et  x.y.0 et x.y.a étant compatible, x.y.a n'apparait pas dans la table
      de versionement */
 #ifdef PPRO_NT_CALL
-  n = _snprintf(version,4, IFORMAT IFORMAT IFORMAT,majeur,mineur,0);
+  n = _snprintf(version,4, IFORMAT IFORMAT IFORMAT,majeur,mineur,_0);
 #else
-  n = snprintf(version,4, IFORMAT IFORMAT IFORMAT,majeur,mineur,0);
+  n = snprintf(version,4, IFORMAT IFORMAT IFORMAT,majeur,mineur,_0);
 #endif
   if ( (n < 0) || (n > 3) ) {
     MESSAGE("Impossible d'obtenir un numéro de version valide : ");

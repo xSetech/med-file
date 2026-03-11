@@ -88,6 +88,7 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
+#TESTS_ENVIRONMENT += UPDATE="yes"
 @ENABLE_FORTRAN_TRUE@am__append_1 = $(FTLDFLAGS)
 @ENABLE_FORTRAN_TRUE@am__append_2 = $(FTLIBS)
 @ENABLE_FORTRAN_TRUE@@INSTALLTEST_TRUE@testf_PROGRAMS = UsesCase_MEDmesh_1$(EXEEXT) \
@@ -563,17 +564,16 @@ MANIFEST_TOOL = @MANIFEST_TOOL@
 MEDIMPORT_CMAKE_SO_MAJ = @MEDIMPORT_CMAKE_SO_MAJ@
 MEDIMPORT_CMAKE_SO_MIN = @MEDIMPORT_CMAKE_SO_MIN@
 MEDIMPORT_CMAKE_SO_REL = @MEDIMPORT_CMAKE_SO_REL@
-MEDIMPORT_CMAKE_SO_VERSION = @MEDIMPORT_CMAKE_SO_VERSION@
 MEDIMPORT_LIBTOOL_MAJ = @MEDIMPORT_LIBTOOL_MAJ@
 MEDIMPORT_LIBTOOL_MIN = @MEDIMPORT_LIBTOOL_MIN@
 MEDIMPORT_LIBTOOL_REL = @MEDIMPORT_LIBTOOL_REL@
 MED_3_LATEST_MINOR = @MED_3_LATEST_MINOR@
+MED_40_LATEST_RELEASE = @MED_40_LATEST_RELEASE@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
 MED_CMAKE_SO_MIN = @MED_CMAKE_SO_MIN@
 MED_CMAKE_SO_REL = @MED_CMAKE_SO_REL@
-MED_CMAKE_SO_VERSION = @MED_CMAKE_SO_VERSION@
 MED_DEFINE_MED_HAVE_MPI = @MED_DEFINE_MED_HAVE_MPI@
 MED_INT32 = @MED_INT32@
 MED_INT64 = @MED_INT64@
@@ -588,6 +588,7 @@ MED_PYTHON3_VERSION_REF = @MED_PYTHON3_VERSION_REF@
 MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
+MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -706,6 +707,7 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 
 @ENABLE_FORTRAN_TRUE@AM_LIBTOOLFLAGS = --tag=F77
 @ENABLE_FORTRAN_TRUE@testfdir = $(bindir)/testf
+@ENABLE_FORTRAN_TRUE@SUFFIXES = _Rd.sh _Wr.sh
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@mycheckPROGRAMS = \
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_2 \
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_3 \
@@ -722,20 +724,20 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 
 #UsesCase_MEDmesh_16 
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@myTESTS_LEC = \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_2.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_3.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_5.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_7.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_8.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_11.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_12.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_14.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDfield_2.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDfield_3.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDfield_5.sh \
-@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDfield_6.sh
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_2_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_3_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_5_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_7_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_8_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_11_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_12_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_14_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDfield_2_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDfield_3_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDfield_5_Rd.sh \
+@ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDfield_6_Rd.sh
 
-#UsesCase_MEDmesh_16.sh 
+#UsesCase_MEDmesh_16_Rd.sh 
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_2_SOURCES = UsesCase_MEDmesh_2.f90
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_3_SOURCES = UsesCase_MEDmesh_3.f90
 @ENABLE_FORTRAN_TRUE@@WITHF90_TRUE@UsesCase_MEDmesh_5_SOURCES = UsesCase_MEDmesh_5.f90
@@ -751,28 +753,19 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 #UsesCase_MEDmesh_16_SOURCES = UsesCase_MEDmesh_16.f90
 @ENABLE_FORTRAN_TRUE@TESTS_LEC = $(myTESTS_LEC)
 @ENABLE_FORTRAN_TRUE@TESTS_ECR = \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_1.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_4.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_6.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_9.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_10.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_13.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_1.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_4.sh
+@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_1_Wr.sh \
+@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_4_Wr.sh \
+@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_6_Wr.sh \
+@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_9_Wr.sh \
+@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_10_Wr.sh \
+@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_13_Wr.sh \
+@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_1_Wr.sh \
+@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_4_Wr.sh
 
-#UsesCase_MEDmesh_15.sh 
+#UsesCase_MEDmesh_15_Wr.sh 
+@ENABLE_FORTRAN_TRUE@BUILT_SOURCES = $(TESTS_ECR) $(TESTS_LEC)
 @ENABLE_FORTRAN_TRUE@TESTS = $(TESTS_ECR) $(TESTS_LEC)
-@ENABLE_FORTRAN_TRUE@EXTRA_DIST = \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_1.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_4.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_6.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_9.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_10.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_13.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_1.sh \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_4.sh $(myTESTS_LEC)
-
-#UsesCase_MEDmesh_15.sh 
+@ENABLE_FORTRAN_TRUE@EXTRA_DIST = testRd.sh testWr.sh
 @ENABLE_FORTRAN_TRUE@LDADD = $(top_builddir)/src/libmed.la
 #UsesCase_MEDmesh_15 
 @ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_1_SOURCES = UsesCase_MEDmesh_1.f 
@@ -784,32 +777,33 @@ DEFAULT_INCLUDES = -I. -I$(srcdir)
 #UsesCase_MEDmesh_15_SOURCES = UsesCase_MEDmesh_15.f
 @ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_1_SOURCES = UsesCase_MEDfield_1.f
 @ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_4_SOURCES = UsesCase_MEDfield_4.f
-@ENABLE_FORTRAN_TRUE@CLEANFILES = \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_1.med \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_4.med \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_6.med \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_9.med \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_10.med \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_13.med \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_15.med \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_1.med \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_4.med \
-@ENABLE_FORTRAN_TRUE@\
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_1.dump \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_4.dump \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_6.dump \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_9.dump \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_10.dump \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_13.dump \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDmesh_15.dump \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_1.dump \
-@ENABLE_FORTRAN_TRUE@UsesCase_MEDfield_4.dump
-
+@ENABLE_FORTRAN_TRUE@CLEANFILES = UsesCase_MEDmesh_1.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_4.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_6.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_9.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_10.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_13.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_15.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDfield_1.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDfield_4.med \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_1.dump \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_4.dump \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_6.dump \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_9.dump \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_10.dump \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_13.dump \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDmesh_15.dump \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDfield_1.dump \
+@ENABLE_FORTRAN_TRUE@	UsesCase_MEDfield_4.dump $(TESTS_ECR) \
+@ENABLE_FORTRAN_TRUE@	$(TESTS_LEC) $(BUILT_SOURCES) *med.out \
+@ENABLE_FORTRAN_TRUE@	*.out *.out.ref *.out.tmp *.dump.ref \
+@ENABLE_FORTRAN_TRUE@	*.dump.tmp
 @ENABLE_FORTRAN_TRUE@SUBDIRS = dumps.ref .
-all: all-recursive
+all: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) all-recursive
 
 .SUFFIXES:
-.SUFFIXES: .f .f90 .lo .o .obj
+.SUFFIXES: _Rd.sh _Wr.sh .F90 .f .f90 .lo .o .obj
 $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(top_srcdir)/config/automake.common $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
@@ -1259,14 +1253,16 @@ distdir: $(DISTFILES)
 check-am: all-am
 	$(MAKE) $(AM_MAKEFLAGS) $(check_PROGRAMS)
 	$(MAKE) $(AM_MAKEFLAGS) check-TESTS
-check: check-recursive
+check: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) check-recursive
 all-am: Makefile $(PROGRAMS)
 installdirs: installdirs-recursive
 installdirs-am:
 	for dir in "$(DESTDIR)$(testfdir)"; do \
 	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
 	done
-install: install-recursive
+install: $(BUILT_SOURCES)
+	$(MAKE) $(AM_MAKEFLAGS) install-recursive
 install-exec: install-exec-recursive
 install-data: install-data-recursive
 uninstall: uninstall-recursive
@@ -1297,6 +1293,7 @@ distclean-generic:
 maintainer-clean-generic:
 	@echo "This command is intended for maintainers to use"
 	@echo "it deletes files that may require special tools to rebuild."
+	-test -z "$(BUILT_SOURCES)" || rm -f $(BUILT_SOURCES)
 	-test -z "$(MAINTAINERCLEANFILES)" || rm -f $(MAINTAINERCLEANFILES)
 clean: clean-recursive
 
@@ -1367,7 +1364,8 @@ ps-am:
 
 uninstall-am: uninstall-testfPROGRAMS
 
-.MAKE: $(am__recursive_targets) check-am install-am install-strip
+.MAKE: $(am__recursive_targets) all check check-am install install-am \
+	install-strip
 
 .PHONY: $(am__recursive_targets) CTAGS GTAGS TAGS all all-am check \
 	check-TESTS check-am clean clean-checkPROGRAMS clean-generic \
@@ -1389,6 +1387,22 @@ uninstall-am: uninstall-testfPROGRAMS
 
 #AM_ETAGSFLAGS=
 #SWIG_PYTHON_OPT=
+
+#Pour la génération des tests en _Rd.sh et _Wr.sh à partir des deux scripts testWr.sh et testRd.sh
+@ENABLE_FORTRAN_TRUE@.f_Rd.sh: testRd.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testRd.sh $@
+@ENABLE_FORTRAN_TRUE@.f_Wr.sh: testWr.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testWr.sh $@
+@ENABLE_FORTRAN_TRUE@.f90_Rd.sh: testRd.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testRd.sh $@
+@ENABLE_FORTRAN_TRUE@.f90_Wr.sh: testWr.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testWr.sh $@
+@ENABLE_FORTRAN_TRUE@.F90_Rd.sh: testRd.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testRd.sh $@
+@ENABLE_FORTRAN_TRUE@.F90_Wr.sh: testWr.sh
+@ENABLE_FORTRAN_TRUE@	${LN_S} -f $(srcdir)/testWr.sh $@
+
+#endif ENABLE_FORTRAN
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
