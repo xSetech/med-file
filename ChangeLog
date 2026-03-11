@@ -1,3 +1,13 @@
+Modifications dans la version 4.2.0 :
+
+- Nouvelles fonctions pour gérer les descriptions des objets medfichier :
+  MEDfileObjectDescriptionExist, MEDfileObjectDescriptionRd, MEDfileObjectDescriptionWr
+- Création d'une nouvelle notion de path medfichier et création de nvlles fctions de description d'objet :
+  MEDfileObjectDescriptionExistByPath, MEDfileObjectDescriptionRdByPath, MEDfileObjectDescriptionWrByPath
+- Les fonctions MEDfileComment{Wr,Rd} sont déclarées obsoletes
+- Compatibilité supplémentaire avec swig >= 4.3.0
+- Corrections diverses pour portage sur plateformes récentes
+
 Modifications dans la version 4.1.2 :
 
 - Correction d'un bug pouvant mener à un blocage des processus lors d'écritures en mode //
