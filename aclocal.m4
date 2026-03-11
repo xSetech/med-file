@@ -6764,6 +6764,8 @@ AC_SUBST([am__tar])
 AC_SUBST([am__untar])
 ]) # _AM_PROG_TAR
 
-m4_include([config/ac_check_f90.m4])
-m4_include([config/ac_check_hdf5.m4])
-m4_include([config/ac_check_hosttag.m4])
+m4_include([config/ac_check_sizeof_fortran.m4])
+m4_include([config/med_check_f90.m4])
+m4_include([config/med_check_hdf5.m4])
+m4_include([config/med_check_mesgerr.m4])
+m4_include([config/med_check_sizeof_medint.m4])

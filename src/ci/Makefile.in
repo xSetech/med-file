@@ -42,14 +42,16 @@ DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
 	$(top_srcdir)/config/automake.common
 subdir = src/ci
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_f90.m4 \
-	$(top_srcdir)/config/ac_check_hdf5.m4 \
-	$(top_srcdir)/config/ac_check_hosttag.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
+	$(top_srcdir)/config/med_check_f90.m4 \
+	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_mesgerr.m4 \
+	$(top_srcdir)/config/med_check_sizeof_medint.m4 \
 	$(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
-CONFIG_HEADER = $(top_builddir)/include/med/med_config.h
+CONFIG_HEADER = $(top_builddir)/include/med_config.h
 CONFIG_CLEAN_FILES =
 LTLIBRARIES = $(noinst_LTLIBRARIES)
 libci_la_LIBADD =
@@ -62,14 +64,17 @@ am_libci_la_OBJECTS = MEDchampCr.lo MEDchampEcr.lo MEDchampInfo.lo \
 	MEDfamEcr.lo MEDfamInfo.lo MEDfamLire.lo MEDfermer.lo \
 	MEDfichDesEcr.lo MEDfichEntete.lo MEDformatConforme.lo \
 	MEDgaussEcr.lo MEDgaussInfo.lo MEDgaussLire.lo MEDgro2famCr.lo \
-	MEDindicesCoordEcr.lo MEDindicesCoordLire.lo MEDlFichDes.lo \
-	MEDlienEcr.lo MEDlienInfo.lo MEDlienLire.lo MEDmaaCr.lo \
-	MEDmaaInfo.lo MEDmonter.lo MEDnAttribut.lo \
-	MEDnatureGrilleEcr.lo MEDnatureGrilleLire.lo MEDnbnoisEcr.lo \
-	MEDnbnoisLire.lo MEDnbnomaEcr.lo MEDnbnomaLire.lo \
-	MEDnbnosoEcr.lo MEDnbnosoLire.lo MEDnChamp.lo MEDnChampRef.lo \
-	MEDnCorres.lo MEDnEntites.lo MEDnEntMaa.lo MEDnEquiv.lo \
-	MEDnFam.lo MEDnGauss.lo MEDnGroupe.lo MEDnLien.lo MEDnMaa.lo \
+	MEDindicesCoordEcr.lo MEDindicesCoordLire.lo MEDjointEcr.lo \
+	MEDjointLire.lo MEDjointCr.lo MEDjointInfo.lo \
+	MEDjointnCorres.lo MEDjointTypeCorres.lo MEDlFichDes.lo \
+	MEDglobalNumEcr.lo MEDglobalNumLire.lo MEDlienEcr.lo \
+	MEDlienInfo.lo MEDlienLire.lo MEDmaaCr.lo MEDmaaInfo.lo \
+	MEDmonter.lo MEDnAttribut.lo MEDnatureGrilleEcr.lo \
+	MEDnatureGrilleLire.lo MEDnbnoisEcr.lo MEDnbnoisLire.lo \
+	MEDnbnomaEcr.lo MEDnbnomaLire.lo MEDnbnosoEcr.lo \
+	MEDnbnosoLire.lo MEDnChamp.lo MEDnChampRef.lo MEDnCorres.lo \
+	MEDnEntites.lo MEDnEntMaa.lo MEDnEquiv.lo MEDnFam.lo \
+	MEDnGauss.lo MEDnGroupe.lo MEDnJoint.lo MEDnLien.lo MEDnMaa.lo \
 	MEDnoeudsEcr.lo MEDnoeudsLire.lo MEDnomEcr.lo MEDnomLire.lo \
 	MEDnPasdetemps.lo MEDnProfil.lo MEDnScalaire.lo \
 	MEDnScalairePasdeTemps.lo MEDnumEcr.lo MEDnumLire.lo \
@@ -85,7 +90,7 @@ am_libci_la_OBJECTS = MEDchampCr.lo MEDchampEcr.lo MEDchampInfo.lo \
 	MEDstructureCoordLire.lo MEDunvCr.lo MEDunvLire.lo \
 	MEDversionConforme.lo MEDversionDonner.lo MEDversionLire.lo
 libci_la_OBJECTS = $(am_libci_la_OBJECTS)
-DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)/include/med
+DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)/include
 depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__depfiles_maybe = depfiles
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
@@ -144,6 +149,7 @@ LIBOBJS = @LIBOBJS@
 LIBS = @LIBS@
 LIBTOOL = @LIBTOOL@
 LN_S = @LN_S@
+LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
 OBJEXT = @OBJEXT@
@@ -246,7 +252,15 @@ MEDgaussLire.c\
 MEDgro2famCr.c\
 MEDindicesCoordEcr.c\
 MEDindicesCoordLire.c\
+MEDjointEcr.c\
+MEDjointLire.c\
+MEDjointCr.c\
+MEDjointInfo.c\
+MEDjointnCorres.c\
+MEDjointTypeCorres.c\
 MEDlFichDes.c\
+MEDglobalNumEcr.c\
+MEDglobalNumLire.c\
 MEDlienEcr.c\
 MEDlienInfo.c\
 MEDlienLire.c\
@@ -271,6 +285,7 @@ MEDnEquiv.c\
 MEDnFam.c\
 MEDnGauss.c\
 MEDnGroupe.c\
+MEDnJoint.c\
 MEDnLien.c\
 MEDnMaa.c\
 MEDnoeudsEcr.c\
@@ -393,9 +408,17 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDgaussEcr.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDgaussInfo.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDgaussLire.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDglobalNumEcr.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDglobalNumLire.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDgro2famCr.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDindicesCoordEcr.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDindicesCoordLire.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDjointCr.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDjointEcr.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDjointInfo.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDjointLire.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDjointTypeCorres.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDjointnCorres.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDlFichDes.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDlienEcr.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDlienInfo.Plo@am__quote@
@@ -413,6 +436,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDnFam.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDnGauss.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDnGroupe.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDnJoint.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDnLien.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDnMaa.Plo@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MEDnPasdetemps.Plo@am__quote@

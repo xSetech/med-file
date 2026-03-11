@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -31,6 +32,9 @@
  *     - cha      (IN)  : le nom du champ 
  *     - val      (OUT) : valeurs du champ à lire
  *     - interlace(IN)  : entrelacement voulu en mémoire {MED_FULL_INTERLACE,MED_NO_INTERLACE} 
+ *     - locname  (OUT) : nom de la localisation des points de Gauss
+ *                        (MED_NOGAUSS en absence de localisation, MED_GAUSS_ELNO si les noeuds
+ *                        et les points de Gauss se confondent)
  *     - numco    (IN)  : n° de la composante à lire (MED_ALL si toutes)
  *     - profil   (OUT) : nom du profil utilisé (MED_NOPFL si inutilisé)
  *     - pflmod   (IN)  : Indique comment lire les informations en mémoire { MED_COMPACT, MED_GLOBALE }. 
@@ -58,7 +62,7 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
   char chemin[MED_TAILLE_CHA+MED_TAILLE_NOM+1]="";
   med_size   psize=0;
   med_int   *pfltabtmp=0;
-  med_ssize *pfltab=0;
+  med_size *pfltab=0;
   
   /*
    * On inhibe le gestionnaire d'erreur HDF 5
@@ -98,13 +102,13 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
    * Si le Data Group de niveau 2 <numdt>.<numoo> n'existe pas => erreur
    */
   sprintf(nomdatagroup2,"%*li%*li",MED_MAX_PARA,(long ) numdt,MED_MAX_PARA,(long ) numo);
-  
-  datagroup2 = 0;   
-  if ( (datagroup2 = _MEDdatagroupOuvrir(datagroup1,nomdatagroup2)) < 0)    
-    goto ERROR;   
 
-  /* 
-   * Ouvre le datagroup de niveau 3 <maa> 
+  datagroup2 = 0;
+  if ( (datagroup2 = _MEDdatagroupOuvrir(datagroup1,nomdatagroup2)) < 0)
+    goto ERROR;
+
+  /*
+   * Ouvre le datagroup de niveau 3 <maa>
    */
 
   if ( ! strcmp(maa,MED_NOREF) ) 
@@ -133,11 +137,11 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
 	psize = i;
 
       pfltabtmp = (med_int *)   malloc (sizeof(med_int)*psize);
-      pfltab = (med_ssize *) malloc (sizeof(med_ssize)*psize);
+      pfltab = (med_size *) malloc (sizeof(med_size)*psize);
       if (MEDprofilLire(fid,pfltabtmp,profil) < 0)
 	goto ERROR;
       for (i=0;i<psize;i++)
-	pfltab[i] = (med_ssize) pfltabtmp[i];
+	pfltab[i] = (med_size) pfltabtmp[i];
        
     }
   else {
@@ -158,6 +162,10 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
     SSCRUTE(locname); goto ERROR;
   }
 
+  /* FT 108 : on rétablit la bonne valeur externe de locname : MED_NOGAUSS */
+  if ( ! strcmp(locname,MED_NOGAUSSi))
+    strcpy(locname,MED_NOGAUSS);
+
   /*
    * Lecture du champ
    */
@@ -175,7 +183,7 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
       break;
 
     case MED_INT32 :
-#if defined(F77INT64) 
+#if defined(HAVE_F77INT64) 
      if ( _MEDdatasetNumLire(datagroup3,MED_NOM_CO,MED_INT64,
 				     interlace,ncomp,numco,
 				     psize,pflmod,pfltab,ngauss,val)< 0)
@@ -189,7 +197,7 @@ MEDchampLire(med_idt fid,char *maa, char *cha, unsigned char *val,med_mode_switc
      break;
 
     case MED_INT64 :
-#if defined(F77INT64) 
+#if defined(HAVE_F77INT64) 
      if ( _MEDdatasetNumLire(datagroup3,MED_NOM_CO,MED_INT64,
 				     interlace,ncomp,numco,
 				     psize,pflmod,pfltab,ngauss,val)< 0)

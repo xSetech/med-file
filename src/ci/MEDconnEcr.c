@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -94,7 +95,7 @@ MEDconnEcr(med_idt fid,char *maa, med_int mdim, med_int *connectivite,med_mode_s
        return -1;
      }
    dimd[0] = nbre*taille;
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
    ret = _MEDdatasetNumEcrire(geoid,nom_dataset,MED_INT64,mode_switch,(med_size)taille,MED_ALL,
                               MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 				    (unsigned char*) connectivite);

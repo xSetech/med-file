@@ -35,7 +35,15 @@ MEDgaussLire.c\
 MEDgro2famCr.c\
 MEDindicesCoordEcr.c\
 MEDindicesCoordLire.c\
+MEDjointEcr.c\
+MEDjointLire.c\
+MEDjointCr.c\
+MEDjointInfo.c\
+MEDjointnCorres.c\
+MEDjointTypeCorres.c\
 MEDlFichDes.c\
+MEDglobalNumEcr.c\
+MEDglobalNumLire.c\
 MEDlienEcr.c\
 MEDlienInfo.c\
 MEDlienLire.c\
@@ -60,6 +68,7 @@ MEDnEquiv.c\
 MEDnFam.c\
 MEDnGauss.c\
 MEDnGroupe.c\
+MEDnJoint.c\
 MEDnLien.c\
 MEDnMaa.c\
 MEDnoeudsEcr.c\

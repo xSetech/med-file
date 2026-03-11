@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -15,7 +15,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
-Documentation de la bibliothèque MED-fichier V2.2 : Installer
+Documentation de la bibliothèque MED-fichier V2.3 : Installer
 </CENTER> 
 </FONT>
 </H2>
@@ -65,14 +65,14 @@ Les livrables logiciels sont :
 
 <P>
 Avant d'installer la bibliothèque MED-fichier, il faut disposer d'un accès
-à une version compilée de la bibliothèque HDF V5. Pour MED-fichier V2.2, il
+à une version compilée de la bibliothèque HDF V5. Pour MED-fichier V2.3, il
 s'agit de HDF V5-1.6.4 (version recommandée).
 </P>
 
 <H2> <A NAME="3">Plates-formes</A></H2>
 
 <P>
-MED-fichier V2.2.3 a été développée et validée sous :
+MED-fichier V2.3 a été développée et validée sous :
 <PRE>
 Plate-forme     
 INTEL-LINUX 32 bits
@@ -89,8 +89,8 @@ COMPAQ-OSF 1
 <P>
 Pour désarchiver le fichier contenant les sources taper :
 <PRE>
-gunzip med_fichier2.2.3.src.tar.gz
-tar xvf med_fichier2.2.3.src.tar
+gunzip med-2.3.1.tar.gz
+tar xvf med-2.3.1.tar
 </PRE>
 </P>
 </p>
@@ -100,7 +100,7 @@ Vous trouverez dans le répertoire obtenu, l'ensemble
 des livrables. La procédure d'installation permet de
 compiler et installer :
 <UL>
-<LI> La bibliothèque MED-fichier,
+<LI> La bibliothèque MED,
 <LI> Sa batterie de tests (les tests peuvent également être lancés et validés),
 <LI> Ses utilitaires.
 </UL>
@@ -119,7 +119,7 @@ export HDF5HOME=/local/tools/hdf5-1.6.4
 Il faut ensuite se placer dans le répertoire où se trouvent les livrables
 et lancer l'installation en tapant les commandes :
 <PRE>
-./configure --prefix=/local/tools/med_fichier2.2.3
+./configure --prefix=/local/tools/med2.3.1
 make
 make check
 make install
@@ -138,7 +138,7 @@ local
 | 
 ---tools
     |
-    ---med_fichier2.2.3
+    ---med2.3.1
         |
         --- bin
         |
@@ -152,7 +152,7 @@ Description :
 (<i>xmdump, medimport, medconforme</i>) ainsi que les tests unitaires C et FORTRAN.
 <Li> Le répertoire <i>include</i> contient les fichiers d'en-tête (notamment
 <i>med.h</i> et <i>med.hf</i>).
-<li> Le répertoire <i>lib</i> contient la librairie MED-fichier V2.2. compilée. 
+<li> Le répertoire <i>lib</i> contient la librairie MED-fichier V2.3.1 compilée. 
 </uL>
 </P>
 
@@ -162,7 +162,8 @@ les tests.
 </P>
 
 <P>
-Pour plus de détails, vous pouvez consultez le fichier README.
+Pour plus de détails et en particulier pour paramétrer les options de compilation,
+vous pouvez consultez le fichier README.
 </P>
 
 <H2><A NAME="5">Mise à jour de l'environnement de compilation</A></H2>
@@ -175,8 +176,8 @@ Il reste à mettre à jour les variables d'environnement :
 </UL>
 Exemples :
 <PRE>
-export LD_LIBRARY_PATH=/local/tools/hdf5-1.6.4/lib:/local/tools/med_fichier2.2.3/lib:${LD_LIBRARY_PATH}
-export PATH=/local/tools/med_fichier2.2.3/bin:${PATH}
+export LD_LIBRARY_PATH=/local/tools/hdf5-1.6.4/lib:/local/tools/med2.3.1/lib:${LD_LIBRARY_PATH}
+export PATH=/local/tools/2.3.1/bin:${PATH}
 </PRE>
 </P>
 
@@ -188,7 +189,7 @@ HDFHOME		=	/local/tools/hdf5-1.6.4
 HDFINCLUDE 	=	${HDFHOME}/include
 HDFLIB		= 	${HDFHOME}/lib
 
-MEDHOME		= 	/local/tools/med_fichier2.2.3
+MEDHOME		= 	/local/tools/med2.3.1
 MEDINCLUDE	=	${MEDHOME}/include
 MEDLIB		= 	${MEDHOME}/lib
 

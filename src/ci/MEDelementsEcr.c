@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 
 med_err
 MEDelementsEcr(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_switch mode_switch,

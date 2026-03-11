@@ -1,0 +1,942 @@
+ <HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.3.</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+ Documentation de la bibliothèque MED-fichier V2.3 : Guide de référence - Module "MED_Joint".
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la page</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Liste des routines</A>
+<LI> <B>Accès direct par le nom</B>
+<UL>
+<LI> <B>Interface C</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="joint_reference.html#MEDjointCr">MEDjointCr</A>
+<LI> <A HREF="joint_reference.html#MEDnJoint">MEDnJoint</A>
+<LI> <A HREF="joint_reference.html#MEDjointInfo">MEDjointInfo</A>
+
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="joint_reference.html#MEDjointEcr">MEDjointEcr</A>
+<LI> <A HREF="joint_reference.html#MEDjointLire">MEDjointLire</A>
+<LI> <A HREF="joint_reference.html#MEDjointnCorres">MEDjointnCorres</A>
+<LI> <A HREF="joint_reference.html#MEDjointTypeCorres">MEDjointTypeCorres</A>
+
+</>
+</TD>
+<TD>
+<UL>
+
+<LI> <A HREF="joint_reference.html#MEDglobalNumEcr">MEDglobalNumEcr</A>
+<LI> <A HREF="joint_reference.html#MEDglobalNumLire">MEDglobalNumLire</A>
+
+</UL>
+</TD>
+</TR>
+<td colspan="4"><LI> <B>Interface FORTRAN</B></td>
+
+<TR>
+<TD>
+
+<UL>
+<LI> <A HREF="joint_reference.html#efjntc">efjntc</A>
+<LI> <A HREF="joint_reference.html#efnjnt">efnjnt</A>
+<LI> <A HREF="joint_reference.html#efjnti">efjnti</A>
+
+</UL>
+</TD>
+<TD>
+<UL>
+<LI> <A HREF="joint_reference.html#efjntl">efjntl</A>
+<LI> <A HREF="joint_reference.html#efjntl">efjntl</A>
+<LI> <A HREF="joint_reference.html#efjnco">efjnco</A>
+<LI> <A HREF="joint_reference.html#efjtco">efjtco</A>
+
+
+</UL>
+</TD>
+
+
+<TD>
+<UL>
+<LI> <A HREF="joint_reference.html#efgnme">efgnme</A>
+<LI> <A HREF="joint_reference.html#efgnml ">efgnml</A>
+
+</UL>
+
+
+
+</TD>
+</TR>
+</TABLE>
+</UL>
+
+<LI> <B>Accès thématique</B>
+<TABLE>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#creation_joint">Création d'un joint</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDjointCr">MEDjointCr</A>
+<LI> Interface FORTRAN : <A HREF="#efjntc">efjntc</A>
+</UL>
+
+<LI> <A HREF="#nb_joints">Lecture du nombre de joints associés à un maillage</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDnJoint">MEDnJoint</A>
+<LI> Interface FORTRAN : <A HREF="#efnjnt">efnjnt</A>
+</UL>
+
+<LI> <A HREF="#info_joint">Information à propos d'un joint</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDjointInfo">MEDjointInfo</A>
+<LI> Interface FORTRAN : <A HREF="#efjnti">efjnti</A>
+</UL>
+
+<LI> <A HREF="#ecriture_corres">Ecriture d'un tableau de correspondance</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDjointEcr">MEDjointEcr</A>
+<LI> Interface FORTRAN : <A HREF="#ejnte">efjnte</A>
+</UL>
+
+<LI> <A HREF="#lecture_corres">Lecture d'un tableau de correspondance</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDjointLire">MEDjointLire</A>
+<LI> Interface FORTRAN : <A HREF="#ejntl">efjntl</A>
+</UL>
+
+</TD>
+
+<TD>
+<UL>
+
+<LI> <A HREF="#nb_corres">Lecture du nombre de correspondances dans un joint</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDjointnCorr">MEDjointnCorres</A>
+<LI> Interface FORTRAN : <A HREF="#efjnco">efjnco</A>
+</UL>
+
+<LI> <A HREF="#type_corres">Information sur un couple d'entités dans une correspondance</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDjointTypeCorres">MEDjointTypeCorres</A>
+<LI> Interface FORTRAN : <A HREF="#ejtco">efjtco</A>
+</UL>
+
+
+<LI> <A HREF="#ecriture_global">Ecriture de la numérotation globale associées à un type d'entité</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDglobalEcr">MEDglobalEcr</A>
+<LI> Interface FORTRAN : <A HREF="#efgnme">efgnme
+</A>
+</UL>
+
+<LI> <A HREF="#lecture_global">Lecture de la numérotation globale associées à un type d'entité</A>
+<UL>
+<LI> Interface C : <A HREF="#MEDglobalLire">MEDglobalLire</A>
+<LI> Interface FORTRAN : <A HREF="#efgnml">efgnml
+
+</A>
+</UL>
+
+
+
+</TD>
+</TR>
+</TABLE>
+</UL>
+</TD>
+</TR>
+</TABLE>
+
+<P>
+<A HREF="reference_guide.html">Retour à la page du guide de référence</A>.
+</P>
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Liste des routines</A></H1>
+
+<P>
+Les routines disponibles permettent de :
+<UL>
+<LI> Créer un joint dans un maillage.
+<LI> Lire le nombre de joints dans un maillage.
+<LI> Lire les informations concernant un joint.
+<LI> Lire le nombre de correspondance d'un type donné existant dans un joint.
+<LI> Lire un tableau de correspondances dans un joint.
+<LI> Ecrire un tableau de correspondances dans un joint.
+<li> Obtenir les informations sur les types d'entités en regard mis en correspondance dans un joint.
+<LI> Ecrire ou lire la numerotation globale associée aux entités pour pouvoir les repérer dans le maillage global.
+</UL>
+</P>
+
+
+<!----------------------------------------------------------------------------------------------->
+
+
+<H1> <A NAME="creation_joint">Création d'un joint</A></H1>
+
+<H3> <A NAME="MEDjointCr">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDjointCr</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err 
+MEDjointCr(med_idt fid,char *maa_lcl, char *jn, char *desc, med_int dom, char *maa_dist)
+
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED. 
+<LI> <B>maa_lcl</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint.
+<LI> <B>desc</B> (IN) : description du joint.
+<LI> <B>dom</B> (IN) : numero du sous-domaine distant.
+<LI> <B>maa_dist</B> (IN) : nom du sous-domaine distant.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efjntc">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efjntc</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efjntc ( fid , maalcl, jn , desc , dom,  maadst ,cret)
+      character *(*) maalcl, maadst, desc, jn
+      integer fid, dom, cret
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED. 
+<LI> <B>maalcl</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom de l'équivalence.
+<LI> <B>desc</B> (IN) : description du joint.
+<LI> <B>dom</B> (IN) : numero du sous-domaine distant.
+<LI> <B>desc</B> (IN) : description du joint.
+<LI> <B>dom</B> (IN) : numero du sous-domaine distant.
+<LI> <B>maa_dist</B> (IN) : nom du sous-domaine distant.
+<LI> <B>cret</B> (OUT) : : 0 si réussite, -1 sinon.
+</UL>
+</UL>
+
+<H3> <A NAME="2.3">Description</A></H3>
+
+<P>
+Création d'un joint dans un maillage.
+</P>
+
+<H3> <A NAME="2.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom des maillages local ou distant sont des chaînes de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du joint est une chaîne de  MED_TAILLE_NOM (32) caractères.
+<LI> La description est une chaîne de MED_TAILLE_DESC (200) caractères.
+</UL>
+</P>
+
+
+<!----------------------------------------------------------------------------------------------->
+
+
+<H1> <A NAME="nb_joints">Lecture du nombre de joints dans un maillage</A></H1>
+
+<H3> <A NAME="MEDnJoint">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDnJoint</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int 
+MEDnJoint(med_idt fid, char *maa)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED. 
+<LI> <B>maa</B> (IN) : nom du maillage.
+</UL>
+
+<LI> <B>Code retourné</B> : nombre de joints si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efnjnt">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efnjnt</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efnjnt(fid,maa,n,cret)
+      character *(*) maa
+      integer fid, cret, n
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED. 
+<LI> <B>maa</B> (IN) : nom du maillage.
+<LI> <B>n</B> (OUT) : nombre de joints.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="4.3">Description</A></H3>
+
+<P>
+Lecture du nombre de joints dans un maillage.
+</P>
+
+<H3> <A NAME="4.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage est une chaîne de MED_TAILLE_NOM (32) caractères.
+</UL>
+</P>
+
+
+<!----------------------------------------------------------------------------------------------->
+
+
+<H1> <A NAME="info_joint">Lecture des informations relatives à un joint</A></H1>
+
+<H3> <A NAME="MEDjointInfo">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDjointInfo</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_err
+MEDjointInfo(int fid, char *maa_lcl, int ind, char *jn, char *desc,
+             med_int *dom, char *maa_dist)
+
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa_lcl</B> (IN) : nom du maillage local.
+<LI> <B>ind</B> (IN) : indice du joint dans le maillage.
+<LI> <B>jn</B> (OUT)) : nom du joint.
+<LI> <B>desc</B> (OUT) : description du joint.
+<LI> <B>dom</B> (OUT) : numero du sous-domaine distant.
+<LI> <B>maa_dist</B> (OUT) : nom du maillage distant.
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efjnti">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efjnti</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efjnti(fid, maalcl, ind, jn, desc, dom, maadst,cret)
+      character *(*) maalcl,maadst,jn,desc
+      integer fid, cret,ind,dom
+
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maalcl</B> (IN) : nom du maillage local.
+<LI> <B>ind</B> (IN) : indice du joint dans le maillage.
+<LI> <B>jn</B> (OUT)) : nom du joint.
+<LI> <B>desc</B> (OUT) : description du joint.
+<LI> <B>dom</B> (OUT)) : numero du domaine distant.
+<LI> <B>maadst</B> (OUT) : nom du maillage distant.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="5.3">Description</A></H3>
+
+<P>
+Lecture des informations sur un joint. Les données lues sont :
+<UL>
+<LI> Le nom.
+<LI> La description.
+<LI> Les noms des maillages local et distant auquel il se rapporte.
+<LI> Le numéro du domaine distant.
+<LI> Le nombre de correspondances dans le joint.
+</UL> 
+</P>
+
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom des maillages local et distant sont des chaînes de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> La chaîne de description est une chaîne de MED_TAILLE_DESC (200) caractères.
+<LI> Si un maillage contient "n" joints, les indices vont de 1 à "n".
+</UL>
+</P>
+ 
+<!----------------------------------------------------------------------------------------------->
+
+
+<H1> <A NAME="ecriture_corres">Ecriture d'une correspondance dans un joint pour un type de
+       couple d'entité en regard </A></H1>
+
+<H3> <A NAME="MEDjointEcr">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDjointEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+
+med_err 
+MEDjointEcr(med_idt fid, char *maa, char *jn, med_int *corrtab, med_int n,
+	    med_entite_maillage typ_ent_local,   med_geometrie_element typ_geo_local,
+	    med_entite_maillage typ_ent_distant, med_geometrie_element typ_geo_distant)
+
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint.
+<LI> <B>cortab</B> (IN) : tableau des correspondances. 
+<LI> <B>n</B> (IN) : nombre de correspondances dans le tableau. 
+<LI> <B>typ_ent_local</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>typ_geo_local</B> (IN) : type géométrique des entités du sous-domaine local. 
+<LI> <B>typ_ent_distant</B> (IN) : type des entités du sous-domaine en vis à vis mises en correspondance. 
+<LI> <B>typ_geo_distant</B> (IN) : type géométrique des entités du sous-domaine en vis à vis
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efjcoe">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efjnte</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efjnte ( fid , maalcl , jn , corrtab, n, 
+                          entlcl, geolcl, entdst, geodst,
+                          cret)
+      character *(*) maalcl, jn, corr
+      integer n, fid, dom, cret, corrtab(*)
+      integer entlcl, entdst, geolcl, geodst
+      integer edfjcol
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maalcl</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint.
+<LI> <B>cortab</B> (IN) : tableau des correspondances. 
+<LI> <B>n</B> (IN) : nombre de correspondances dans le tableau. 
+<LI> <B>entlcl</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>geolcl</B> (IN) : type géométrique des entités du sous-domaine local. 
+<LI> <B>entdst</B> (IN) : type des entités du sous-domaine en vis à vis mises en correspondance. 
+<LI> <B>geodst</B> (IN) : type géométrique des entités du sous-domaine en vis à vis
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon. 
+</UL>
+</ul>
+<H3> <A NAME="5.3">Description</A></H3>
+
+<P>
+Ecriture du contenu d'une correspondance dans un joint pour les couples de type passés en paramètres. 
+</P>
+
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillages local est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Les noms du joint et de la correspondance sont des chaînes de MED_TAILLE_NOM (32) caractères. 
+<LI> Si un joint contient "n" correspondances, les indices vont de 1 à "n".
+<LI>	Le tableau des correspondances "corrtab" est un tableau à 1 dimension de taille égale à "2 * n". 
+  Les correspondances y sont rangées 2 à 2. 
+<LI>	Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE. 
+<LI> Le type géométrique peut être :
+<ul>
+<li>	Pour les noeuds : 0. 
+<li> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
+<li> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
+<li>	Pour les arêtes : MED_SEG2 et MED_SEG3. 
+</ul> 
+
+</UL>
+</P>
+
+
+ 
+<!----------------------------------------------------------------------------------------------->
+
+
+ <H1> <A NAME="lecture_corres">Lecture d'une correspondance dans un joint pour un type de
+       couple d'entité en regard </A></H1>
+
+<H3> <A NAME="MEDjointLire">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDjointLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+
+med_err 
+MEDjointLire(med_idt fid, char *maa, char *jn, char *corr,med_int *corrtab,med_int n,
+	         med_entite_maillage typ_ent_local,   med_geometrie_element typ_geo_local,
+	         med_entite_maillage typ_ent_distant, med_geometrie_element typ_geo_distant)
+	     
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint.
+<LI> <B>corr</B> (IN) : nom de la correspondance.
+<LI> <B>cortab</B> (OUT) : tableau des correspondances. 
+<LI> <B>n</B> (IN) : nombre de correspondances dans le tableau. 
+<LI> <B>typ_ent_local</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>typ_geo_local</B> (IN) : type géométrique des entités du sous-domaine local. 
+<LI> <B>typ_ent_distant</B> (IN) : type des entités du sous-domaine en vis à vis mises en correspondance. 
+<LI> <B>typ_geo_distant</B> (IN) : type géométrique des entités du sous-domaine en vis à vis
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efjcol">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efjntl</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efjntl ( fid , maalcl , jn , corr, corrtab, n ,
+                          entlcl, geolcl, entdst, geodst,
+                          cret)
+      character *(*) maalcl, jn, corr
+      integer n, fid, dom, cret, corrtab(*)
+      integer entlcl, entdst, geolcl, geodst
+      integer edfjcol
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maalcl</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint.
+<LI> <B>corr</B> (IN) : nom de la correspondance.
+<LI> <B>cortab</B> (OUT) : tableau des correspondances. 
+<LI> <B>n</B> (IN) : nombre de correspondances dans le tableau. 
+<LI> <B>entlcl</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>geolcl</B> (IN) : type géométrique des entités du sous-domaine local. 
+<LI> <B>entdst</B> (IN) : type des entités du sous-domaine en vis à vis mises en correspondance. 
+<LI> <B>geodst</B> (IN) : type géométrique des entités du sous-domaine en vis à vis
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon. 
+</UL>
+</ul>
+<H3> <A NAME="5.3">Description</A></H3>
+
+<P>
+Lecture du contenu d'une correspondance dans un joint pour les couples de type passés en paramètres. 
+</P>
+
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillages local est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Les noms du joint et de la correspondance sont des chaînes de MED_TAILLE_NOM (32) caractères. 
+<LI> Si un joint contient "n" correspondances, les indices vont de 1 à "n".
+<LI>	Le tableau des correspondances "corrtab" est un tableau à 1 dimension de taille égale à "2 * n". 
+  Les correspondances y sont rangées 2 à 2. 
+<LI>	Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE. 
+<LI> Le type géométrique peut être :
+<ul>
+<li>	Pour les noeuds : 0. 
+<li> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
+<li> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
+<li>	Pour les arêtes : MED_SEG2 et MED_SEG3. 
+</ul> 
+
+</UL>
+</P>
+
+
+
+
+
+
+<!----------------------------------------------------------------------------------------------->
+
+
+
+
+<H1> <A NAME="nb_corres">Lecture du nombre de correspondances dans un joint </A></H1>
+
+<H3> <A NAME="MEDjointnCorres">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDjointnCorres</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int
+MEDjointnCorres (med_idt fid, char *maa, char *jn, 
+		 med_entite_maillage typ_ent_local,   med_geometrie_element typ_geo_local,
+		 med_entite_maillage typ_ent_distant, med_geometrie_element typ_geo_distant)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint.
+<LI> <B>typ_ent_local</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>typ_geo_local</B> (IN) : type géométrique des entités du sous-domaine local. 
+<LI> <B>typ_ent_distant</B> (IN) : type des entités du sous-domaine en vis à vis mises en correspondance. 
+<LI> <B>typ_geo_distant</B> (IN) : type géométrique des entités du sous-domaine en vis à vis
+</UL>
+
+<LI> <B>Code retourné</B> : nombre de correspondances si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efjnco">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efjnco</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efjnco(fid,maalcl,jn,entlcl,geolcl,entdst,geodst,nc,cret)
+      character *(*) maalcl,maadst, jn
+      integer fid, entlcl,geolcl,entdst,geodst,cret, n
+ </PRE>
+<LI> <B>Paramètres</B> : </LI>
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maalcl</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint.
+<LI> <B>entlcl</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>geolcl</B> (IN) : type géométrique des entités du sous-domaine local. 
+<LI> <B>entdst</B> (IN) : type des entités du sous-domaine en vis à vis mises en correspondance. 
+<LI> <B>geodst</B> (IN) : type géométrique des entités du sous-domaine en vis à vis
+<LI> <B>nc</B> (OUT) : nombre de correspondances dans le joint.
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="6.3">Description</A></H3>
+
+<P>
+Lecture du nombre de correspondance dans un joint pour deux types donnés en regard. 
+</P>
+
+<H3> <A NAME="6.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Les noms des maillages local et distant sont des chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+</UL>
+</P>
+
+ 
+<!----------------------------------------------------------------------------------------------->
+
+
+
+
+<H1> <A NAME="type_corres">Lecture des types en regard pour une correspondances dans un joint </A></H1>
+
+<H3> <A NAME="MEDjointTypeCorres">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDjointTypeCorres</B>
+<LI> <B>Signature</B> :
+<PRE>
+med_int
+MEDjointTypeCorres (med_idt fid, char *maa, char *jn, med_int int,
+  		    med_entite_maillage *typ_ent_local,   med_geometrie_element *typ_geo_local,
+		    med_entite_maillage *typ_ent_distant, med_geometrie_element *typ_geo_distant)
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint
+<LI> <B>ind</B> (IN) : numéro de la correspondance dans le joint.
+<LI> <B>typ_ent_local</B> (OUT) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>typ_geo_local</B> (OUT) : type géométrique des entités du sous-domaine local. 
+<LI> <B>typ_ent_distant</B> (OUT) : type des entités du sous-domaine en vis à vis mises en correspondance. 
+<LI> <B>typ_geo_distant</B> (OUT) : type géométrique des entités du sous-domaine en vis à vis
+</UL>
+
+<LI> <B>Code retourné</B> : nombre de correspondances si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efjtco">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efjtco</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efjtco(fid,maalcl,jn,entlcl, geolcl, entdst, geodst, cret)
+      character *(*) maalcl,maadst, jn
+      integer fid, entlcl,geolcl,entdst,geodst,cret, n
+ </PRE>
+<LI> <B>Paramètres</B> : </LI>
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maalcl</B> (IN) : nom du maillage local.
+<LI> <B>jn</B> (IN) : nom du joint.
+<LI> <B>ind</B> (IN) : numéro de la correspondance dans le joint.
+<LI> <B>entlcl</B> (OUT) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>geolcl</B> (OUT) : type géométrique des entités du sous-domaine local. 
+<LI> <B>entdst</B> (OUT) : type des entités du sous-domaine en vis à vis mises en correspondance. 
+<LI> <B>geodst</B> (OUT) : type géométrique des entités du sous-domaine en vis à vis
+<LI> <B>cret</B> (OUT) : code retour, 0 si réussite, -1 sinon.
+</UL>
+
+</UL>
+
+<H3> <A NAME="6.3">Description</A></H3>
+
+<P>
+Lecture du type des données en regard dans une correspondance.
+</P>
+
+<H3> <A NAME="6.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Les noms des maillages local et distant sont des chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le nom du joint est une chaîne de MED_TAILLE_NOM (32) caractères. 
+<LI> Le type de l'entite "typent" est soit MED_NOEUD, MED_MAILLE, MED_FACE ou MED_ARETE.
+</UL>
+</P>
+
+ 
+ 
+<!----------------------------------------------------------------------------------------------->
+
+
+<H1> <A NAME="ecriture_global">Ecriture d'une numérotation globale.</A></H1>
+
+<H3> <A NAME="MEDglobalNumEcr">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDglobalNumEcr</B>
+<LI> <B>Signature</B> :
+<PRE>
+
+med_err 
+MEDglobalNumEcr(med_idt fid,char *maa, med_int *num, med_int n,
+	        med_entite_maillage type_ent, med_geometrie_element type_geo)
+
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage local.
+<LI> <B>num</B> (IN) : tableau des numéros.
+<LI> <B>n</B> (IN) : nombre d'entités numérotées.
+<LI> <B>typ_ent</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>typ_geo</B> (IN) : type géométrique des entités du sous-domaine local. 
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efgnme">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efgnme</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efgnme ( fid , maa , numtab, n,
+                          ent, geo, cret)
+      character *(*) maa
+      integer n, fid,  cret, numtab(*)
+      integer ent, geo
+
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage local.
+<LI> <B>numtab</B> (IN) : tableau des numéros.
+<LI> <B>n</B> (IN) : nombre d'entités numérotées.
+<LI> <B>ent</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>geo</B> (IN) : type géométrique des entités du sous-domaine local. 
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon. 
+</UL>
+</ul>
+<H3> <A NAME="5.3">Description</A></H3>
+
+<P>
+Ecriture d'une numérotation globale sur un maillage pour un type d'entité et un type géométrique donné.
+</P>
+
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage local est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau des numéros "num" est un tableau à 1 dimension de taille égale à "n".
+<LI> Les numéros globaux sont obligatoirement supérieur à 1
+<LI>	Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE. 
+<LI> Le type géométrique peut être :
+<ul>
+<li>	Pour les noeuds : 0. 
+<li> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
+<li> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
+<li>	Pour les arêtes : MED_SEG2 et MED_SEG3.
+</ul>  
+</ul> 
+
+</UL>
+</P>
+
+
+
+
+<!----------------------------------------------------------------------------------------------->
+
+
+<H1> <A NAME="lecture_global">Lecture d'une numérotation globale.</A></H1>
+
+<H3> <A NAME="MEDglobalNumLire">Interface C</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>MEDglobalNumLire</B>
+<LI> <B>Signature</B> :
+<PRE>
+
+med_err 
+MEDglobalNumLire(med_idt fid,char *maa, med_int *num, med_int n,
+	         med_entite_maillage type_ent, med_geometrie_element type_geo)
+
+</PRE>
+<LI> <B>Paramètres</B> :
+
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage local.
+<LI> <B>num</B> (OUT) : tableau des numéros.
+<LI> <B>n</B> (IN) : nombre d'entités numérotées.
+<LI> <B>typ_ent</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>typ_geo</B> (IN) : type géométrique des entités du sous-domaine local. 
+</UL>
+
+<LI> <B>Code retourné</B> : 0 si réussite, -1 sinon.
+</UL>
+
+<H3> <A NAME="efgnml">Interface FORTRAN</A></H3>
+
+<UL>
+<LI> <B>Nom</B> : <B>efgnml</B>
+<LI> <B>Signature</B> :
+<PRE>
+      subroutine efgnml ( fid , maa , numtab, n,
+                          ent, geo, cret)
+      character *(*) maa
+      integer n, fid,  cret, numtab(*)
+      integer ent, geo
+
+</PRE>
+<LI> <B>Paramètres</B> :
+<UL>
+<LI> <B>fid</B> (IN) : descripteur du fichier MED.
+<LI> <B>maa</B> (IN) : nom du maillage local.
+<LI> <B>numtab</B> (OUT) : tableau des numéros.
+<LI> <B>n</B> (IN) : nombre d'entités numérotées.
+<LI> <B>ent</B> (IN) : type des entités du sous-domaine local mises en correspondance . 
+<LI> <B>geo</B> (IN) : type géométrique des entités du sous-domaine local. 
+<LI> <B>cret</B> (OUT) : code de retour, 0 si réussite, -1 sinon. 
+</UL>
+</ul>
+<H3> <A NAME="5.3">Description</A></H3>
+
+<P>
+Lecture d'une numérotation globale sur un maillage pour un type d'entité et un type géométrique donné.
+</P>
+
+
+<H3> <A NAME="5.4">Remarques</A></H3>
+
+<P>
+<UL>
+<LI> Le nom du maillage local est une chaîne de MED_TAILLE_NOM (32) caractères.
+<LI> Le tableau des numéros "num" est un tableau à 1 dimension de taille égale à "n".
+<LI> Les numéros globaux sont obligatoirement supérieur à 1
+<LI>	Le type de l'entite "typent" est soit MED_NOEUD,MED_MAILLE, MED_FACE ou MED_ARETE. 
+<LI> Le type géométrique peut être :
+<ul>
+<li>	Pour les noeuds : 0. 
+<li> Pour les mailles : MED_POINT1, MED_SEG2, MED_SEG3, MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
+<li> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE. 
+<li>	Pour les arêtes : MED_SEG2 et MED_SEG3.
+</ul> 
+</ul> 
+
+</UL>
+</P>
+
+
+
+
+
+
+
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

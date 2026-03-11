@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -25,14 +25,13 @@
 #define MED_NOM_RELEASE "REL"
 
 #define MED_NUM_MAJEUR 2
-#define MED_NUM_MINEUR 2
-#define MED_NUM_RELEASE 3
+#define MED_NUM_MINEUR 3
+#define MED_NUM_RELEASE 1
 
 #define MED_NOM_INFOS "INFOS_GENERALES"
 
 #define MED_NOM_DESCRIPTEUR "descripteur de fichier"
-#define MED_VERSION_ACTUELLE "2.2.3"
-#define HDF_VERSION_ACTUELLE "5-1.4.4"
+#define HDF_VERSION_ACTUELLE "5-1.6.4"
 
 /* Noms des data sets ou attributs correspondant a des entites MED */
 #define MED_TAILLE_NOM_ENTITE 3
@@ -106,6 +105,10 @@
 #define MED_NOM_NOR "NOR"
 #define MED_NOM_LIE "LIE"
 
+#define MED_NOM_DOM "DOM"
+#define MED_NOM_GLB "GLB"
+
+
 /* Nom du DATA GROUP CONTENANT TOUS LES MAILLAGES DU FICHIER HDF */
 #define MED_MAA "/ENS_MAA/"
 #define MED_TAILLE_MAA 9
@@ -150,6 +153,10 @@
 /* Nom du data group contenant les liens */
 #define MED_LIENS "/LIENS/"
 #define MED_TAILLE_LIENS 7 
+
+/* Nom du data group contenant les joints */
+#define MED_JNT "/JNT/"
+#define MED_TAILLE_JNT 5
 
 /*Pour eviter le bug solaris*/
 #include <malloc.h>

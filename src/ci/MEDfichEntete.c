@@ -16,6 +16,7 @@
 *
 *************************************************************************/
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -35,7 +36,7 @@ MEDfichEntete(med_idt fid, med_fich_info quoi, char str[])
       break;
 
     case MED_VERSION :
-      strcpy(str,MED_VERSION_ACTUELLE); 
+      strcpy(str,PACKAGE_VERSION); 
       break;
 
     case MED_FICH_DES :

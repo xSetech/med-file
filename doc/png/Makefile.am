@@ -41,7 +41,10 @@ doc_DATA = \
 ./exemple_connectivite_polygones.png\
 ./exemple_gro2fam.png\
 ./exemple_connectivite_descendante_polyedres.png\
-./exemple_connectivite_nodale_polyedres.png
+./exemple_connectivite_nodale_polyedres.png\
+./joint.png\
+./description-joint.png\
+./sous-domaines.png
 
 EXTRA_DIST = \
 ./med.png\
@@ -83,4 +86,8 @@ EXTRA_DIST = \
 ./exemple_connectivite_polygones.png\
 ./exemple_gro2fam.png\
 ./exemple_connectivite_descendante_polyedres.png\
-./exemple_connectivite_nodale_polyedres.png
+./exemple_connectivite_nodale_polyedres.png\
+./joint.png\
+./description-joint.png\
+./sous-domaines.png
+

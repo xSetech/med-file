@@ -83,7 +83,8 @@ C       ** Ecriture des connectivites des mailles polyedres en mode nodal **
 	   print *,'Erreur ecriture connectivite des polyedres'
 	   call efexit(-1)
 	endif      
-	print *,'Ecriture des connectivites des mailles de type MED_POLYEDRE'
+	print *,'Ecriture des connectivites des mailles
+     & de type MED_POLYEDRE'
 	print *,'Description nodale'
 
 C       ** Ecriture des connectivites des mailles polyedres en mode descendant **
@@ -93,7 +94,8 @@ C       ** Ecriture des connectivites des mailles polyedres en mode descendant *
 	   print *,'Erreur ecriture connectivite des polyedres'
 	   call efexit(-1)
 	endif      
-	print *,'Ecriture des connectivites des mailles de type MED_POLYEDRE'
+	print *,'Ecriture des connectivites des mailles 
+     & de type MED_POLYEDRE'
 	print *,'Description descendante'
 
 C       ** Ecriture des noms des mailles polyedres          **

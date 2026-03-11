@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,27 +17,19 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef MAJUSCULES
-#define nedffamc NOMF(EDFFAMC)
-#define nedffame NOMF(EDFFAME)
-#define nedffaml NOMF(EDFFAML)
-#define nedffami NOMF(EDFFAMI)
-#define nedfnfam NOMF(EDFNFAM)
-#define nedfngro NOMF(EDFNGRO)
-#define nedfnatt NOMF(EDFNATT)
-#else
-#define nedffamc NOMF(edffamc)
-#define nedffame NOMF(edffame)
-#define nedffaml NOMF(edffaml)
-#define nedffami NOMF(edffami)
-#define nedfnfam NOMF(edfnfam)
-#define nedfngro NOMF(edfngro)
-#define nedfnatt NOMF(edfnatt)
-#endif
+#define nedffamc F77_FUNC(edffamc,EDFFAMC)
+#define nedffame F77_FUNC(edffame,EDFFAME)
+#define nedffaml F77_FUNC(edffaml,EDFFAML)
+#define nedffami F77_FUNC(edffami,EDFFAMI)
+#define nedfnfam F77_FUNC(edfnfam,EDFNFAM)
+#define nedfngro F77_FUNC(edfngro,EDFNGRO)
+#define nedfnatt F77_FUNC(edfnatt,EDFNATT)
+
 
 #ifdef PPRO_NT
 med_int
@@ -156,7 +148,8 @@ nedffami(med_int *fid, char *maa,med_int *lon1,med_int *ind,
   med_int ret;
   char * fn1,* fs1, * fs2;
   char fs3[MED_TAILLE_NOM+1];
-  int natt,ngro;
+  int natt,ngro,j;
+  char str[MED_TAILLE_LNOM+1];
 
   fn1 = _MED2cstring(maa, (int) * lon1);
   if (!fn1)
@@ -179,7 +172,16 @@ nedffami(med_int *fid, char *maa,med_int *lon1,med_int *ind,
   _MEDfstring(fam,MED_TAILLE_NOM);
   strncpy(attr_desc,fs1,MED_TAILLE_DESC*natt);
   _MEDfstring(attr_desc,MED_TAILLE_DESC*natt);
-  strncpy(groupe,fs2,MED_TAILLE_LNOM*ngro);
+
+  for (j=0;j<ngro;j++) {
+      strncpy(str,fs2+j*MED_TAILLE_LNOM,MED_TAILLE_LNOM);
+      _MEDfstring(str,MED_TAILLE_LNOM);
+      str[MED_TAILLE_LNOM] = '\0';
+      if (j == 0) 
+	      strcpy(groupe,str);
+      else
+	      strcat(groupe,str);
+  } 
   _MEDfstring(groupe,MED_TAILLE_LNOM*ngro);
   free(fs1);
   free(fs2);

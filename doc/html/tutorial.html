@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -15,7 +15,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
-Documentation de la bibliothèque MED-fichier V2.2 : Tutorial
+Documentation de la bibliothèque MED-fichier V2.3 : Tutorial
 </CENTER> 
 </FONT>
 </H2>
@@ -35,8 +35,8 @@ Documentation de la bibliothèque MED-fichier V2.2 : Tutorial
 <UL>
 <LI> <A HREF="#1.">Introduction</A> 
 <LI> <A HREF="#2.">Intégrer MED-fichier dans un code de calcul C ou FORTRAN</A> 
-<LI> <A HREF="#3.">Mettre à jour une interface MED-fichier V2.1</A> 
-<LI> <A HREF="#4.">Développer une interface MED-fichier V2.2</A>
+<LI> <A HREF="#3.">Mettre à jour une interface MED-fichier V2.2</A> 
+<LI> <A HREF="#4.">Développer une interface MED-fichier V2.3</A>
 </UL> 
 </TD>
 </TR>
@@ -54,24 +54,24 @@ MED-fichier dans un code de calcul C ou FORTRAN.
 <P>
 Il s'agit d'un premier jet qui sera complété prochainement par des exemples
 concrets de définition de maillages et de champs de résultats au 
-format MED V2.2.
+format MED V2.3.
 </P>
 
 <H1> <A NAME="2.">Intégrer MED-fichier dans un code de calcul C ou FORTRAN</A></H1>
 
 <P>
-Pour intégrer la bibliothèque MED-fichier V2.2 dans un code de calcul 
+Pour intégrer la bibliothèque MED-fichier V2.3 dans un code de calcul 
 C ou FORTRAN, il faut :
 <ul>
-<li> Vérifier si le modèle de données MED V2.2 est compatible avec   
+<li> Vérifier si le modèle de données MED V2.3 est compatible avec   
      les données que vous voulez échanger. 
-     Pour cela, vous devez consulter la description complète du <a href="modele_de_donnees.html">modèle de données associé à la V2.2</A>.
-<LI> Développer dans le code une interface avec la bibliothèque MED-fichier V2.2 qui permette de lire et d'écrire
-des fichiers au format MED V2.2.
+     Pour cela, vous devez consulter la description complète du <a href="modele_de_donnees.html">modèle de données associé à la V2.3</A>.
+<LI> Développer dans le code une interface avec la bibliothèque MED-fichier V2.3 qui permette de lire et d'écrire
+des fichiers au format MED V2.3.
 <LI> Valider votre interface en réalisant :
 <ol>
-<LI> Un chaînage interne : vous devez pouvoir lire les fichiers MED V2.2 que vous avez créés.
-<LI> Un ou plusieurs chaînages avec un ou plusieurs autres codes disposant déjà d'une interface MED V2.2 validée. Il s'agit
+<LI> Un chaînage interne : vous devez pouvoir lire les fichiers MED V2.3 que vous avez créés.
+<LI> Un ou plusieurs chaînages avec un ou plusieurs autres codes disposant déjà d'une interface MED V2.3 validée. Il s'agit
      de pouvoir lire les fichiers MED fournis par ce(s) code(s) et de s'assurer que ce(s) code(s) puisse(nt)
      lire vos fichiers.
 </ol>
@@ -99,36 +99,36 @@ dans votre code de calcul.
 </OL>
 </P>
 
-<H1> <A NAME="3.">Mettre à jour une interface MED-fichier V2.1</A></H1>
+<H1> <A NAME="3.">Mettre à jour une interface MED-fichier V2.2</A></H1>
 
 <P>
-Pour mettre à jour une interface MED-fichier V2.1 et intégrer les évolutions
-fournies par la V2.2, vous pouvez directement passer à la rubrique 
-"<A HREF="passageV2.1_V2.2.html">De la V2.1 &agrave; la V2.2</A>". 
+Pour mettre à jour une interface MED-fichier V2.2 et intégrer les évolutions
+fournies par la V2.3, vous pouvez directement passer à la rubrique 
+"<A HREF="passageV2.2_V2.3.html">De la V2.2 &agrave; la V2.3</A>". 
 </P>
  
-<H1> <A NAME="4.">Développer une interface MED-fichier V2.2</A></H1>
+<H1> <A NAME="4.">Développer une interface MED-fichier V2.3</A></H1>
 
 <P>
-Pour développer une interface MED-fichier V2.2 en partant de zéro, vous devez vous appuyer sur :
+Pour développer une interface MED-fichier V2.3 en partant de zéro, vous devez vous appuyer sur :
 <ol>
 <li> Le <a href="user_guide.html">guide d'utilisation</A> qui fournit des modèles de 
-     programmation des routines de l'API de la bibliothèque MED-fichier V2.2.
+     programmation des routines de l'API de la bibliothèque MED-fichier V2.3.
 <li> Le <a href="reference_guide.html">guide de référence</A> qui fournit la description de chacune
-     des routines de l'API de la bibliothèque MED-fichier V2.2.
+     des routines de l'API de la bibliothèque MED-fichier V2.3.
 </ol>
 </P>
 
 <P>
-Une interface MED-fichier V2.2 complète doit permettre de lire et d'écrire 
+Une interface MED-fichier V2.3 complète doit permettre de lire et d'écrire 
 tout type de fichier MED. Pour accéder en lecture ou en écriture à un fichier MED, il faut ouvrir 
 le fichier selon un des modes d'accès fournis par la bibliothèque. Les différentes
-fonctionnalités disponibles autour de la gestion des fichiers MED V2.2
+fonctionnalités disponibles autour de la gestion des fichiers MED V2.3
 sont décrites dans le <a href="fichier_utilisateur.html">module "MED_Fichier" du guide d'utilisation</A>.
 </P>
 
 <P>
-Un fichier MED V2.2 standard contient :
+Un fichier MED V2.3 standard contient :
 <ul>
 <li> Un ou plusieurs maillages :
 <UL>

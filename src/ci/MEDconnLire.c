@@ -18,6 +18,7 @@
  
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -36,7 +37,7 @@ MEDconnLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_sw
   char nom_ent[MED_TAILLE_NOM_ENTITE+1];
   char nom_geo[MED_TAILLE_NOM_ENTITE+1];
   char nom_dataset[MED_TAILLE_NOM_ENTITE+1];
-  med_ssize * pfltab;
+  med_size * pfltab;
   med_size    psize;
   int dim,nnoe,ndes;
   int taille;  
@@ -95,9 +96,9 @@ MEDconnLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_sw
        taille = ndes;
        if ( psizetmp != MED_NOPF ) {  
 	 psize = psizetmp;
-	 pfltab = (med_ssize *) malloc (sizeof(med_ssize)*psize);
+	 pfltab = (med_size *) malloc (sizeof(med_size)*psize);
 	 for (i=0;i<psizetmp;i++)
-	   pfltab[i] = (med_ssize) (pfltabtmp[i]);
+	   pfltab[i] = (med_size) (pfltabtmp[i]);
        };
        
        break;
@@ -107,7 +108,7 @@ MEDconnLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_sw
      }
 
 
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
    if ((ret = _MEDdatasetNumLire(geoid,nom_dataset,MED_INT64,
 				 mode_switch,(med_size)taille,MED_ALL,
 				 psize,MED_COMPACT,pfltab,MED_NOPG,

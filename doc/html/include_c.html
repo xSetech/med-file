@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -15,7 +15,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
-Documentation de la bibliothèque MED-fichier V2.2 : Types élémentaires et paramètres de base de l'interface C
+Documentation de la bibliothèque MED-fichier V2.3 : Types élémentaires et paramètres de base de l'interface C
 </CENTER> 
 </FONT>
 </H2>
@@ -364,6 +364,8 @@ Il s'agit du type des valeurs des composantes d'un champ.
 #define MED_NOPG    1                   /* Variable Interne                            */
 #define MED_NOGAUSS  ""                 /* -> pas de point de Gauss                    */
 #define MED_NOGAUSSi  MED_NOM_BLANC     /* Variable Interne                            */
+#define MED_GAUSS_ELNO "MED_GAUSS_ELNO" /* mot cle qui indique que les points de Gauss
+                                           se confondent avec les noeuds de l'element  */
 #define MED_NOPFL   ""                  /* -> pas de profils utilisateur               */
 #define MED_NOPFLi  MED_NOM_BLANC       /* Variable Interne                            */
 #define MED_NOLIEN  ""

@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -15,7 +15,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
- Documentation de la biliothèque MED-fichier V2.2 : Guide de référence - Module "MED_Fichier".
+ Documentation de la biliothèque MED-fichier V2.3 : Guide de référence - Module "MED_Fichier".
 </CENTER> 
 </FONT>
 </H2>
@@ -209,8 +209,8 @@ Les routines disponibles permettent de :
 <LI> Tester si le fichier que l'on veut lire a été créé avec la même version de bibliothèque MED
      que celle qu'on utilise pour le lire.
 <LI> Tester si le fichier que l'on veut lire est au format HDF V5. 
-<LI> Monter le contenu d'un fichier MED dans le fichier courant (NOUVELLE FONCTIONNALITE).
-<LI> Démonter un fichier précédemment monté (NOUVELLE FONCTIONNALITE).
+<LI> Monter le contenu d'un fichier MED dans le fichier courant.
+<LI> Démonter un fichier précédemment monté.
 </UL>
 </UL>
 
@@ -279,13 +279,10 @@ Cette routine permet de créer ou d'ouvrir un fichier au format MED selon le mode
 <LI>Le résultat i.e. l'identificateur entier (ID) retourné sera utilisé
 par les routines de l'API pour accéder au contenu du fichier.
 
-<LI> <i>Apport de la V2.2 : </i><BR>
-Dans MED-fichier V2.2., la gestion des droits d'accès à un fichier MED
+<LI>
+Dans MED-fichier V2.3., la gestion des droits d'accès à un fichier MED
 a été redéfinie. Désormais le droit d'accès au contenu d'un fichier 
 est spécifié à l'ouverture du fichier et uniquement à ce moment là. 
-L'ensemble des routines qui disposaient dans les versions précédentes
-de la bibliothèque d'un paramètre équivalent au paramètre <i>mode</i> 
-voient ce paramètre disparaître dans la V2.2.
 Si on décide d'ouvrir plusieurs fichiers en même temps, le mode d'accès
 doit être le même pour tous les fichiers.
 </UL>
@@ -385,10 +382,7 @@ est écrite dans le fichier.
 
 <P>
 <UL>
-<LI> La taille de la description doit être au maximum de <B>MED_TAILLE_DESC</B> (200) caractères.
-<LI> <i>Apport de la V2.2</i> : <BR>
-     Le paramètre <i>mode</i> a disparu. Le mode d'écriture est désormais uniquement spécifié lors de 
-     l'ouverture du fichier. 
+<LI> La taille de la description doit être au maximum de <B>MED_TAILLE_DESC</B> (200) caractères. 
 </UL>
 </P>
 
@@ -598,9 +592,9 @@ de la bibliothèque MED que celle utilisée pour lire ce fichier.
 <UL>
 <LI> Cette routine est utile pour constituer un second test avant d'ouvrir un fichier MED existant :
 elle permet de vérifier si le fichier que l'on veut ouvrir a été créé avec la version de MED utilisée.
-<LI> Avertissement : il y a non compatibilité entre un fichier MED V2.1 et un fichier V2.2, il
+<LI> Avertissement : il y a non compatibilité entre un fichier MED V2.1 et un fichier V2.3, il
 est nécessaire de convertir un fichier MED V2.1 avec l'utilitaire "medimport" afin de 
-pouvoir lire le fichier MED V2.2 ainsi créé avec la bibliothèque MED-fichier V2.2.  
+pouvoir lire le fichier MED V2.3 ainsi créé avec la bibliothèque MED-fichier V2.3.  
 </UL>
 </P>
 
@@ -648,8 +642,8 @@ subroutine efvedo(maj,min,rel,cret)
 Cette routine renvoie les entiers composant le numéro de version de la bibliothèque :
 <ul>
 <li> numéro majeur : 2.
-<li> numéro mineur : 2.
-<li> numéro de release : 1.
+<li> numéro mineur : 3.
+<li> numéro de release : 0.
 </ul>
 
 <H3> <A NAME="9.4">Remarques</A></H3>

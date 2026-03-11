@@ -1,6 +1,6 @@
 
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head>
-  <title>MED-fichier V2.2</title>
+  <title>MED-fichier V2.3</title>
 
   
 
@@ -16,7 +16,7 @@
       <td>
       <h2> <font color="#ff0000">
       <center> 
-Documentation de la bilioth&egrave;que MED-fichier V2.2 : Guide de r&eacute;f&eacute;rence - Module "MED_Champ".
+Documentation de la bilioth&egrave;que MED-fichier V2.3 : Guide de r&eacute;f&eacute;rence - Module "MED_Champ".
       </center>
       </font></h2>
       </td>
@@ -304,8 +304,7 @@ la page</font></th>
 Les routines disponibles permettent de :
 <UL>
 <LI> Créer un champ.
-<LI> Créer un lien vers un fichier distant (les résultats peuvent porter sur les entités d'un maillage stocké dans un fichier distant) 
-     (NOUVELLE FONCTIONNALITE).
+<LI> Créer un lien vers un fichier distant (les résultats peuvent porter sur les entités d'un maillage stocké dans un fichier distant).
 <LI> Ecrire des valeurs de résultat dans un champ portant sur les entités d'un maillage qui peut être local (dans le même fichier) ou distant (le maillage
      est contenu dans un autre fichier). 
      Les valeurs peuvent porter sur :
@@ -318,18 +317,18 @@ Les routines disponibles permettent de :
      <ul>
      <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
      <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
-     <li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+     <li> Une référence à un élément de référence de la localisation des points de Gauss.
      </uL>
-<LI> Lire le nombre de lien vers des fichiers distants dans un fichier (NOUVELLE FONCTIONNALITE).
-<LI> Lire les informations sur un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
-<LI> Lire la taille d'un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
-<LI> Lire un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de lien vers des fichiers distants dans un fichier.
+<LI> Lire les informations sur un lien vers un fichier distant.
+<LI> Lire la taille d'un lien vers un fichier distant.
+<LI> Lire un lien vers un fichier distant.
 <LI> Lire le nombre de champ dans un fichier ou de composantes dans un champ.
 <LI> Lire les informations sur un champ.
 <LI> Lire le nombre de pas de temps (séquence de calcul) dans un champ.
 <LI> Lire les informations sur un pas de temps (séquence de calcul).
-<LI> Lire le nombre de maillages référencés dans un pas de temps (séquence de calcul) (NOUVELLE FONCTIONNALITE).
-<LI> Lire les informations sur les valeurs référencées par un maillage dans une séquence de calcul (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de maillages référencés dans un pas de temps (séquence de calcul).
+<LI> Lire les informations sur les valeurs référencées par un maillage dans une séquence de calcul.
 <LI> Lire le nombre de valeur à lire dans un champ pour un type géométrique d'entité donné, une  
      séquence de calcul donnée et un maillage donné.
 <LI> Lire des valeurs dans un champ sur les entités d'un maillage qui peut être local (dans le même fichier) ou distant (le maillage
@@ -344,7 +343,7 @@ Les routines disponibles permettent de :
      <ul>
      <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
      <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
-     <li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+     <li> Une référence à un élément de référence de la localisation des points de Gauss.
      </uL>
 </UL>
 </P>
@@ -924,6 +923,9 @@ deux types de s&eacute;lection d&eacute;finies
 pr&eacute;c&eacute;dement.<br>
 
 <LI>Si aucune localisation n'est utilis&eacute;, <i>MED_NOGAUSS</i> doit &ecirc;tre pass&eacute; en argument.<br>
+
+<li> Si les points de Gauss se confondent avec les noeuds de l'élément, le mot clé <i>MED_GAUSS_ELNO</i> doit être utilisé.
+Ce mot clé indique qu'il est inutile de créer une localisation factice avec des poids qui ne signifient rien et des coordonnées des points de Gauss identiques à celles des noeuds.
 
 </UL>
 </P>
@@ -2626,6 +2628,9 @@ pr&eacute;c&eacute;dement.<br>
 <LI> Si le champ ne porte pas sur les points de Gauss,
  la valeur <i>MED_NOGAUSS</i> est retournée dans 
  le paramètre &lt;locname&gt;.
+
+<li> Si les points de Gauss se confondent avec les noeuds de l'élément, le mot clé <i>MED_GAUSS_ELNO</i> est retourné
+dans le paramètre &lt;locname&gt;. Ce mot clé indique qu'il est inutile de lire une localisation factice avec des poids qui ne signifient rien et des coordonnées des points de Gauss identiques à celles des noeuds.
 
 </UL>
 

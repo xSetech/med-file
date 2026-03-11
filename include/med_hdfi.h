@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -66,14 +66,14 @@ med_err _MEDdatasetFermer(med_idt id);
 extern
 med_err _MEDdatasetNumEcrire (med_idt pere,char *nom, med_type_champ type,
 			      med_mode_switch interlace, med_size nbdim, med_size fixdim, 
-			      med_size psize, med_mode_profil pflmod, med_ssize * profil, med_int ngauss,
+			      med_size psize, med_mode_profil pflmod, med_size * profil, med_int ngauss,
 			      med_size *size,  unsigned char *val);
 
 
 extern
 med_err _MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 			   med_mode_switch interlace, med_size nbdim, med_size fixdim, 
-			   med_size psize, med_mode_profil pflmod,med_ssize * pfltab, med_int ngauss,
+			   med_size psize, med_mode_profil pflmod,med_size * pfltab, med_int ngauss,
 			   unsigned char *val);
 
 extern

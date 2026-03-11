@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 
 med_err
 MEDnoeudsEcr(med_idt fid,char *maa,med_int mdim,med_float *coord,

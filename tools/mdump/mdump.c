@@ -1,5 +1,5 @@
 /****************************************************************************
-* COPYRIGHT (C) 1999 - 2005  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -19,20 +19,19 @@
 /******************************************************************************
  * - Nom du fichier : mdump.c
  *
- * - Description : utilitaire de dump pour fichier MED V2.2
+ * - Description : utilitaire de dump pour fichier MED
  *                 Ce fichier contient les fonctions suivantes
  *                 qui constituent des modeles de programmation
- *                 pour une lecture generique d'un fichier MED V2.2 :
+ *                 pour une lecture generique d'un fichier MED :
  *                 - lecture_maillage_non_structure () :
  *                        1. Noeuds.
  *                        2. Mailles :
- *                           - APPORT V2.2 : polyedres et polygones.
  *                        3. Faces (connectivite descendante) :
- *                           - APPORT V2.2 : polygones.
  *                        4. Aretes (connectivite descendante).
  *                        5. Familles.
  *                        6. Equivalences.
- *                 - lecture_maillage_structure ()     : (APPORT V2.2)
+ *                        7. Joints.
+ *                 - lecture_maillage_structure ()     : 
  *                        1. Grille cartesienne | polaire | destructuree
  *                        2. Familles de noeuds. 
  *                 - lecture_resultats () :
@@ -43,16 +42,13 @@
  *                                - Faces
  *                                - Aretes
  *                           - Gestion des pas de temps et numeros d'ordre :
- *                                - APPORT V2.2 : stockage des valeurs 
- *                                  associees a plusieurs maillages sous 
+ *                                  valeurs associees a un ou plusieurs maillages sous 
  *                                  un meme pas de temps.
  *                           - Gestion des profils.
  *                           - Gestion des liens vers des maillages distants
- *                                - APPORT V2.2.
  *                           - Gestion des points de Gauss :
- *                                - APPORT V2.2.: localisation des 
- *                                  points de Gauss.
- *                 - lecture_parametres_scalaires () : (APPORT V2.2)
+ *                                - localisation des points de Gauss.
+ *                 - lecture_parametres_scalaires () : 
  *                           - Valeurs scalaires entieres ou flottantes.
  *                           - Gestion des pas de temps et numeros d'ordre.
  *                 - main() : infos generales + lecture de tous les champs et 
@@ -61,6 +57,7 @@
  *****************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_utils.h>
 #include <stdio.h>
 #include <string.h>
@@ -166,11 +163,75 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
   med_int numfam;
   char str1[MED_TAILLE_DESC+1];
   char str2[MED_TAILLE_LNOM+1];
+
   /* equivalences */
   med_int nequ,ncor;
   med_int *cor;
   char equ[MED_TAILLE_NOM+1];
   char des[MED_TAILLE_DESC+1];
+
+  /* joints */
+  med_int njnt,ndom,nc,nent;
+  med_int typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant;
+  med_int geo_ent_local,geo_ent_distant;
+
+  char jn[MED_TAILLE_NOM+1];
+  char maa_dist[MED_TAILLE_NOM+1];
+  char corr[MED_TAILLE_NOM+1];
+  med_int *cortab;
+
+  const med_int nb_geo_ent=1+MED_NBR_GEOMETRIE_MAILLE+MED_NBR_GEOMETRIE_ARETE+MED_NBR_GEOMETRIE_FACE;
+  med_geometrie_element typ_geo_ent[1+MED_NBR_GEOMETRIE_MAILLE+MED_NBR_GEOMETRIE_ARETE+MED_NBR_GEOMETRIE_FACE][2]=
+    {
+      {MED_NOEUD,0},
+      {MED_MAILLE,MED_POINT1   },
+      {MED_MAILLE,MED_SEG2     },
+      {MED_MAILLE,MED_SEG3     },
+      {MED_MAILLE,MED_TRIA3    },
+      {MED_MAILLE,MED_TRIA6    },
+      {MED_MAILLE,MED_QUAD4    },
+      {MED_MAILLE,MED_QUAD8    },
+      {MED_MAILLE,MED_TETRA4   },
+      {MED_MAILLE,MED_TETRA10  },
+      {MED_MAILLE,MED_HEXA8    },
+      {MED_MAILLE,MED_HEXA20   },
+      {MED_MAILLE,MED_PENTA6   },
+      {MED_MAILLE,MED_PENTA15  },
+      {MED_MAILLE,MED_PYRA5    },
+      {MED_MAILLE,MED_PYRA13   },
+      {MED_ARETE ,MED_SEG2     },
+      {MED_ARETE ,MED_SEG3     },
+      {MED_FACE  ,MED_TRIA3    },
+      {MED_FACE  ,MED_TRIA6    },
+      {MED_FACE  ,MED_QUAD4    },
+      {MED_FACE  ,MED_QUAD8    }
+    };
+  char nom_geo_ent[1+MED_NBR_GEOMETRIE_MAILLE+MED_NBR_GEOMETRIE_ARETE+MED_NBR_GEOMETRIE_FACE][MED_TAILLE_NOM+1] =
+    {
+      "MED_NOEUD           ",
+      "MED_MAILLE:MED_POINT1   ",
+      "MED_MAILLE:MED_SEG2     ",
+      "MED_MAILLE:MED_SEG3     ",
+      "MED_MAILLE:MED_TRIA3    ",
+      "MED_MAILLE:MED_TRIA6    ",
+      "MED_MAILLE:MED_QUAD4    ",
+      "MED_MAILLE:MED_QUAD8    ",
+      "MED_MAILLE:MED_TETRA4   ",
+      "MED_MAILLE:MED_TETRA10  ",
+      "MED_MAILLE:MED_HEXA8    ",
+      "MED_MAILLE:MED_HEXA20   ",
+      "MED_MAILLE:MED_PENTA6   ",
+      "MED_MAILLE:MED_PENTA15  ",
+      "MED_MAILLE:MED_PYRA5    ",
+      "MED_MAILLE:MED_PYRA13   ",
+      "MED_ARETE :MED_SEG2     ",
+      "MED_ARETE :MED_SEG3     ",
+      "MED_FACE  :MED_TRIA3    ",
+      "MED_FACE  :MED_TRIA6    ",
+      "MED_FACE  :MED_QUAD4    ",
+      "med_FACE  :MED_QUAD8    "
+    };
+
   /* mailles/faces MED_POLYGONE et MED_POLYEDRE */
   med_int nmpolygones,nfpolygones,npolyedres;
   med_int *indexp, *indexf;
@@ -240,6 +301,11 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
   EXIT_IF(nequ < 0,"lors de la lecture du nombre d'equivalences",NULL);
   fprintf(stdout,"- Nombre d'equivalences : %d \n",nequ);
 
+  /* combien de joints dans le fichier */
+  njnt = MEDnJoint(fid,nommaa);
+  EXIT_IF(njnt < 0,"lors de la lecture du nombre de joints",NULL);
+  fprintf(stdout,"- Nombre de joints : %d \n",njnt);
+
   /* en fonction du mode de lecture, on continue ou non */
   if (lecture_en_tete_seulement)
     return;
@@ -292,14 +358,9 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
     fprintf(stdout," %s ",str);
   }     
   fprintf(stdout,"\n- Coordonnees des noeuds : \n");
-  for (i=0;i<nnoe*mdim;i++) {
-    if (mode_coo == MED_FULL_INTERLACE && !(i % mdim))
-      fprintf(stdout,"\n [ %5d ] : ", (i+1)/mdim );
-    if (mode_coo == MED_NO_INTERLACE && ! (i % nnoe)) 
-      fprintf(stdout,"\n\n ");
-    fprintf(stdout," %-+9.6f ",*(coo+i));
-  }
-
+  for (i=0;i<nnoe*mdim;i++)
+    fprintf(stdout," %f ",*(coo+i));
+      fprintf(stdout,"\n [ %5d ] : ", (i+1)/mdim + 1);
   if (inonoe) {
     fprintf(stdout,"\n- Noms des noeuds : \n");
     for (i=0;i<nnoe;i++) {
@@ -311,11 +372,11 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
   if (inunoe) {
     fprintf(stdout,"\n- Numeros des noeuds : \n");
     for (i=0;i<nnoe;i++)
-      fprintf(stdout," %9d ",*(numnoe+i));
+      fprintf(stdout," %d ",*(numnoe+i));
   }
   fprintf(stdout,"\n- Numeros des familles des noeuds : \n");
   for (i=0;i<nnoe;i++)
-    fprintf(stdout," %9d ",*(nufano+i));
+    fprintf(stdout," %d ",*(nufano+i));
   fprintf(stdout,"\n");
 
 
@@ -373,14 +434,9 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
       /* affichage des resultats */
       fprintf(stdout,"\n\n- Mailles de type %s : ", nommai[i]);
       fprintf(stdout,"\n  - Connectivité : \n");
-      for (j=0;j<nmailles[i]*taille;j++) {
-	if (mode_coo == MED_FULL_INTERLACE && !(j % taille)) 
-	  fprintf(stdout,"\n [ %5d ] : ", (j+1)/taille );
-	if (mode_coo == MED_NO_INTERLACE && !(j % nmailles[i]))
-	  fprintf(stdout,"\n");
-	fprintf(stdout," %9d ",*(connectivite+j));
-      }
-
+      for (j=0;j<nmailles[i]*taille;j++)
+	fprintf(stdout," %d ",*(connectivite+j));
+	  fprintf(stdout,"\n [ %5d ] : ", (j+1)/taille + 1);
       if (inoele) {
 	fprintf(stdout,"\n  - Noms : \n");
 	for (j=0;j<nmailles[i];j++) {
@@ -392,11 +448,11 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
       if (inuele) {
 	fprintf(stdout,"\n  - Numeros :\n");
 	for (j=0;j<nmailles[i];j++)
-	  fprintf(stdout," %9d ",*(numele+j));
+	  fprintf(stdout," %d ",*(numele+j));
       }
       fprintf(stdout,"\n  - Numéros de familles : \n");
       for (j=0;j<nmailles[i];j++)
-	fprintf(stdout," %9d ",*(nufael+j));
+	fprintf(stdout," %d ",*(nufael+j));
 
       /* liberation memoire */
       free(connectivite); 
@@ -598,15 +654,9 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
 	/* affichage des resultats */
 	fprintf(stdout,"\n- Faces de type %s : ", nomfac[i]);
 	fprintf(stdout,"\n  - Connectivité : \n");
-
-	for (j=0;j<nfaces[i]*taille;j++) {
-	  if (mode_coo == MED_FULL_INTERLACE && !(j % taille)) 
-	    fprintf(stdout,"\n [ %5d ] : ", (j+1)/taille );
-	  if (mode_coo == MED_NO_INTERLACE && !(j % nfaces[i]))
-	    fprintf(stdout,"\n");
-	  fprintf(stdout," %9d ",*(connectivite+j));
-	}
-
+	for (j=0;j<nfaces[i]*taille;j++)
+	  fprintf(stdout," %d ",*(connectivite+j));
+	    fprintf(stdout,"\n [ %5d ] : ", (j+1)/taille + 1);
 	if (inoele) {
 	  fprintf(stdout,"\n  - Noms : \n");
 	  for (j=0;j<nfaces[i];j++) {
@@ -738,15 +788,9 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
 	/* affichage des resultats */
 	fprintf(stdout,"\n- Aretes de type %d : ", nomare[i]);
 	fprintf(stdout,"\n  - Connectivité : \n");
-
-	for (j=0;j<naretes[i]*taille;j++) {
-	  if (mode_coo == MED_FULL_INTERLACE && !(j % taille)) 
-	    fprintf(stdout,"\n [ %5d ] : ", (j+1)/taille );
-	  if (mode_coo == MED_NO_INTERLACE && !(j % naretes[i]))
-	    fprintf(stdout,"\n");
-	  fprintf(stdout," %9d ",*(connectivite+j));
-	}
-
+	for (j=0;j<naretes[i]*taille;j++)
+	  fprintf(stdout," %d ",*(connectivite+j));
+	    fprintf(stdout,"\n [ %5d ] : ", (j+1)/taille + 1);
 	if (inoele) {
 	  fprintf(stdout,"\n  - Noms : \n");
 	  for (j=0;j<naretes[i];j++) {
@@ -776,7 +820,7 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
    *                       LECTURE DES FAMILLES                                *
    ****************************************************************************/
   printf("\n(*************************)\n");
-  printf("(* FAMILLES DU MAILLAGE : *)\n");
+  printf("(* FAMILLES DU MAILLAGE  *)\n");
   printf("(*************************)\n");
   
   for (i=0;i<nfam;i++) {
@@ -871,10 +915,9 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
     ncor = MEDnCorres(fid,nommaa,equ,MED_NOEUD,0);
     EXIT_IF(ncor < 0,"lors de la lecture du nombre de correspondances d'une equivalence",
 	    NULL);
+    fprintf(stdout,"\n  - Il y a %d correspondances sur les noeuds \n",ncor);
 
     if (ncor > 0) {
-
-      fprintf(stdout,"\n  - Il y a %d correspondances sur les noeuds \n",ncor);
 
       /* allocation memoire */
       cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
@@ -895,11 +938,10 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
       ncor = MEDnCorres(fid,nommaa,equ,MED_MAILLE,typmai[j]);
       EXIT_IF(ncor < 0,"lors de la lecture du nombre de correspondances dans une equivalence",
 	      NULL);
+      fprintf(stdout,"\n  - Il y a %d correspondances sur les mailles %s \n",ncor,
+	      nommai[j]);
 
       if (ncor > 0) {
-
-	fprintf(stdout,"\n  - Il y a %d correspondances sur les mailles %s \n",ncor,
-		nommai[j]);
 
 	/* allocation memoire */
 	cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
@@ -924,10 +966,10 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
       ncor = MEDnCorres(fid,nommaa,equ,MED_FACE,typfac[j]);
       EXIT_IF(ncor < 0,"lors de la lecture du nombre de correspondances dans une equivalence",
 	      NULL);
-      if (ncor > 0) {
+      fprintf(stdout,"\n  - Il y a %d correspondances sur les faces %s\n",ncor,
+	      nomfac[j]);
 
-	fprintf(stdout,"\n  - Il y a %d correspondances sur les faces %s\n",ncor,
-		nomfac[j]);
+      if (ncor > 0) {
 
 	/* allocation memoire */
 	cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
@@ -952,11 +994,10 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
       ncor = MEDnCorres(fid,nommaa,equ,MED_ARETE,typare[j]);
       EXIT_IF(ncor < 0,"lors de la lecture du nombre de correspondances",
 	      NULL);
+      fprintf(stdout,"\n  - Il y a %d correspondances sur les aretes %s \n",
+	      ncor,nomare[j]);
 
       if (ncor > 0) {
-
-	fprintf(stdout,"\n  - Il y a %d correspondances sur les aretes %s \n",
-		ncor,nomare[j]);
 
 	/* allocation memoire */
 	cor = (med_int*) malloc(sizeof(med_int)*ncor*2);
@@ -975,6 +1016,67 @@ void lecture_maillage_non_structure(med_idt fid,char *nommaa,med_int mdim,
       }
     }
   }			    
+
+
+  /****************************************************************************
+   *                       LECTURE DES JOINTS                                 *
+   ****************************************************************************/
+  fprintf(stdout,"\n(******************************)\n");
+  fprintf(stdout,"(* JOINTS DU MAILLAGE       : *)\n");
+  fprintf(stdout,"(******************************)\n");
+
+  if (njnt == 0)
+    fprintf(stdout,"- Aucun joint \n");
+
+  /* lecture de touts les joints associes a nommaa */
+  for (i = 0;i<njnt;i++) {
+    fprintf(stdout,"- Joint numero : %d ",i+1);
+    
+    /* lecture des infos sur le joint */
+    ret=MEDjointInfo(fid,nommaa,i+1,jn,des,&ndom,maa_dist);
+    EXIT_IF(ret < 0,"lors de la lecture des informations sur un joint",
+	    NULL);
+    fprintf(stdout,"\n  - Nom du joint: %s \n",jn);
+    fprintf(stdout,"\n  - Description du joint      : %s ",des);
+    fprintf(stdout,"\n  - Domaine en regard         : %d ",ndom);
+    fprintf(stdout,"\n  - Maillage distant          : %s ",maa_dist);
+
+    
+    /* lecture des correspondances sur les differents types d'entites */
+    /* recherche du type des entites en regard... passage par toutes les combinaisons */
+    for (geo_ent_local=0;nc>0 && geo_ent_local<nb_geo_ent;geo_ent_local++) {
+	for (geo_ent_distant=0;nc>0 && geo_ent_distant<nb_geo_ent;geo_ent_distant++) {
+	  typ_ent_local = typ_geo_ent[geo_ent_local][0];
+	  typ_geo_local = typ_geo_ent[geo_ent_local][1];
+	  typ_ent_distant = typ_geo_ent[geo_ent_distant][0];
+	  typ_geo_distant = typ_geo_ent[geo_ent_distant][1];
+
+	  if (nent=MEDjointnCorres(fid,nommaa,jn,typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant)) {
+	    if (nent > 0) {
+	      fprintf(stdout,"\n\t\t- nb de couples d'entites en regard (local,distant)=(%s,%s) : %d \n",
+		      nom_geo_ent[geo_ent_local],nom_geo_ent[geo_ent_distant],nent);
+	      fprintf(stdout,"  %d \n",nent);
+	      cortab = (med_int*) malloc(sizeof(med_int)*nent*2);
+	      if (MEDjointLire(fid,nommaa,jn,cortab,nc*2,
+				   typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant) < 0) {
+	        fprintf(stdout,"\n\t\t- Erreur a la lecture des correspondances sur (%d,%d,%d,%d)",
+			typ_ent_local,typ_geo_local,typ_ent_distant,typ_geo_distant,0);
+	      }
+	      else {
+		for (k=0;k<nent;k++)
+		  fprintf(stdout,"\n\t\t- Correspondance %d : %d et %d ",k+1,*(cortab+2*k),
+			 *(cortab+2*k+1));
+	      }
+	      free(cortab);
+	    }
+	    nc--;
+
+	  }
+	}
+      }
+    
+
+  }
 
   return;
 }
@@ -1423,9 +1525,6 @@ med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int n
 	  
 	}
 
-	if ( ngauss > 1 )
-	  printf("\t- Nom du modèle de localisation des points de Gauss 3: |%s|\n",locname);
-
       switch (stockage) {
       
       case MED_FULL_INTERLACE : 
@@ -1434,9 +1533,9 @@ med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int n
 	  printf("|");
 	  for (n=0;n<ngauss*ncomp;n++)     
 	    if (typcha == MED_FLOAT64) 
-	      printf(" %-+9.6f ",*(valr+(m*ngauss*ncomp)+n));
+	      printf(" %f ",*(valr+(m*ngauss*ncomp)+n));
 	    else
-	      printf(" %9d ",*(vale+(m*ngauss*ncomp)+n));
+	      printf(" %d ",*(vale+(m*ngauss*ncomp)+n));
 
 	}
 	break;
@@ -1447,9 +1546,9 @@ med_err getFieldsOn(med_idt fid, char * nomcha, med_type_champ typcha, med_int n
 	  printf("|");
 	  for (n=0;n<nval;n++) 
 	    if (typcha == MED_FLOAT64) 
-	      printf(" %-+9.6f ",*(valr+(m*nval)+n));
+	      printf(" %f ",*(valr+(m*nval)+n));
 	    else
-	      printf(" %9d ",*(vale+(m*nval)+n));
+	      printf(" %d ",*(vale+(m*nval)+n));
 	}
 	break;
       }
@@ -1897,7 +1996,7 @@ int main (int argc, char **argv)
       fprintf(stdout,"  Reponse : ");
       scanf("%d",&numero);
     } while (numero > nmaa || numero <= 0);
-  }
+  }  
   else {
     numero = atoi(argv[2]);
     EXIT_IF(numero > nmaa || numero <= 0,"ce numero de maillage n'existe pas",NULL);

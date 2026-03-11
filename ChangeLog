@@ -1,3 +1,38 @@
+Modification dans la version 2.3.1 :
+
+- FT56 : Par convention, le stockage du n° de famille d'un type déentité donnée
+	 n'est pas necessaire pour la famille 0.
+
+- FT99 : Problème dans l'interface C/F77 lors de la lecture du paramètre de localisation des points de Gauss
+	 (MEDchampLire/efchal).
+
+- FT108 : Problème en C lors de la lecture de la localisation des points de Gauss (MEDchampLire/efchal). Lorsqu'il
+	 n'y a pas de localisation une chaine blanche était renvoyée au lieu d'une chaine vide.
+
+- FT109 : Fichier de modelededonnee.html tronqué  (manque HEXA27...)
+
+- FT111 : Il n'est plus necessaire de définir le type de plateforme à la compilation.
+	  Le paramétrage de la taille du med_int est défini automatiquement en fonction des compilateurs utilisés.
+
+- FT112 : Définition d'un nom de localisation réservée pour des points de Gauss aux noeuds par élément.
+
+Modification dans la version 2.3.0 :
+
+- FT96 : Amélioration de l'affichage des numéros des entités dans mdump
+
+- FT98 : Correction du bug dans medimport sur la génération de la localisation
+	 des points de Gauss (1 type géométrique -> plusieurs modèles)
+
+- FT99 : Correction du bug sur la lecture de la localisation des points 
+	 de Gauss dans la routine fortran efchar
+
+- FT100 : Pb lors de la lecture avec l'API FORTRAN d'une
+          famille écrite avec l'API C, si la famille comporte
+          plusieurs groupes.
+	
+- EVOL1 : Support des joints et gestion de la numérotation globale.
+	
+
 Modification dans la version 2.2.3 :
 
 - FT95 : Lecture de la localisation des points de Gauss avec 

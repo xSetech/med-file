@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 med_err MEDlienInfo(_IN med_idt fid, _IN int indice, _OUT char * maa, _OUT med_int * n)

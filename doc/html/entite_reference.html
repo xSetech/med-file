@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -15,7 +15,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
- Documentation de la bibliothèque MED-fichier V2.2 : Guide de référence - Module "MED_Entité".
+ Documentation de la bibliothèque MED-fichier V2.3 : Guide de référence - Module "MED_Entité".
 </CENTER> 
 </FONT>
 </H2>
@@ -1969,6 +1969,8 @@ Ecriture des numéros des familles des entités (noeuds/mailles/faces/arêtes) d'un
      <UL>
      <LI> Disparition du paramètre "mode" qui spécifiait le mode d'écriture des numéros de famille. 
           Les mode d'accès aux données d'un fichier MED se décide désormais à l'ouverture de ce fichier.
+     <LI> Lorsque tous les numéros de familles d'une type d'entité donné (exemple : les noeuds) 
+          sont tous à égaux à 0, il n'est pas obligatoire de les sauvegarder dans le fichier MED.
      </UL>
 </UL>
 
@@ -2041,6 +2043,8 @@ Lecture des numéros des familles des entités (noeuds/mailles/faces/arêtes) d'un 
 <LI> Pour les faces : MED_TRIA3, MED_TRIA6, MED_QUAD4, MED_QUAD8, MED_POLYGONE.
 <LI> Pour les arêtes : MED_SEG2 et MED_SEG3.
 </UL>
+<LI> Lorsque tous les numéros de familles d'une type d'entité donné (exemple : les noeuds) 
+     sont tous à égaux à 0, il n'est pas obligatoire de les sauvegarder dans le fichier.
 </UL>
 
 <H1> <A NAME="10.">Lecture du nombre d'entités dans un maillage </A></H1>

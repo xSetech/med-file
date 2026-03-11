@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -220,6 +220,55 @@ extern med_int
 MEDnCorres(med_idt fid,char *maa,char *eq,med_entite_maillage typ_ent,
 	   med_geometrie_element typ_geo); 
 
+
+
+
+/* Routines concernant les joints */
+
+extern med_err 
+MEDjointEcr(med_idt fid, char *maa, char *jn, med_int *corrtab, med_int n,
+	    med_entite_maillage typ_ent_local,   med_geometrie_element typ_geo_local,
+	    med_entite_maillage typ_ent_distant, med_geometrie_element typ_geo_distant);
+		
+
+
+extern med_err 
+MEDjointLire(med_idt fid, char *maa, char *jn, med_int *corrtab, med_int n,
+             med_entite_maillage typ_ent_local,   med_geometrie_element typ_geo_local,
+             med_entite_maillage typ_ent_distant, med_geometrie_element typ_geo_distant);
+
+extern med_err 
+MEDjointCr(med_idt fid,char *maa_lcl, char *jn, char *desc,
+	   med_int dom,char *maa_dist);
+
+extern med_err
+MEDjointInfo(int fid,  char *maa_lcl,  int ind, char *jn, char *des,
+             med_int *dom, char *maa_dist);
+
+extern med_int
+MEDjointnCorres(med_idt fid, char *maa_lcl, char *jn,
+		 med_entite_maillage typ_ent_local,   med_geometrie_element typ_geo_local,
+		 med_entite_maillage typ_ent_distant, med_geometrie_element typ_geo_distant);
+
+extern med_err
+MEDjointTypeCorres(med_idt fid, char *maa_lcl, char *jn, int ind,
+		   med_entite_maillage *typ_ent_local,   med_geometrie_element *typ_geo_local,
+		   med_entite_maillage *typ_ent_distant, med_geometrie_element *typ_geo_distant);
+
+extern med_int
+MEDnJoint(med_idt fid, char *maa);
+
+
+extern med_err
+MEDglobalNumEcr(med_idt fid,char *maa, med_int *num, med_int n,
+                med_entite_maillage type_ent, med_geometrie_element type_geo);
+
+
+extern med_err
+MEDglobalNumLire(med_idt fid,char *maa, med_int *num, med_int n,
+		 med_entite_maillage type_ent,med_geometrie_element type_geo);
+
+
 /* Routines de niveau intermediaire */
 extern med_int
 MEDnEntites(med_idt fid,char *maa,med_entite_maillage typ_ent, 
@@ -282,6 +331,10 @@ MEDprofilInfo(med_idt fid, int indice, char *profilname, med_int *n);
 
 extern med_err 
 MEDgaussLire(med_idt fid, med_float *refcoo, med_float *gscoo, med_float * wg, med_mode_switch mode_coo, char *profilname);
+
+extern med_err 
+MEDgaussInfo(med_idt fid, int indice, char * locname, med_geometrie_element * type_geo,
+	     med_int * ngauss );
 
 /* Routines concernant les pas de temps/ numéros d'ordre */
 

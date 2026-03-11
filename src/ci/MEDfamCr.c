@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -150,7 +151,7 @@ MEDfamCr(med_idt fid,char* maa,char *famille,med_int numero,
        * Le Data Set "IDE"
        */
       dimd[0] = n_attr;
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
       if ((ret = _MEDdatasetNumEcrire(datagroup,MED_NOM_IDE,MED_INT64,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 				   (unsigned char *)attr_ident)) < 0)
 	return -1;    
@@ -164,7 +165,7 @@ MEDfamCr(med_idt fid,char* maa,char *famille,med_int numero,
        * Le Data Set "VAL"
        */
       dimd[0] = n_attr;
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
       if ((ret = _MEDdatasetNumEcrire(datagroup,MED_NOM_VAL,MED_INT64,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 				   (unsigned char*)attr_val)) < 0)
 	return -1;

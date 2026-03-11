@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 
 med_int
 MEDnEntites(med_idt fid,char *maa,med_entite_maillage typ_ent, 

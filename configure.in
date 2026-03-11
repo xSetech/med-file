@@ -1,40 +1,39 @@
 # Process this file with autoconf to produce a configure script.
 
-## Guess we have a correct src directory by verifying we get the following file
-AC_INIT(src/ci/MEDmaaCr.c)
+## Initialize Autoconf & defined package name...
+AC_INIT([MED Fichier],2.3.1,[eric.fayolle@edf.fr],med)
 
 ## Require Automake 1.7.9 or better.
 ## AM_INIT_AUTOMAKE(1.7.9) 
 
-## AC_CONFIG_SRCDIR (src/ci/MEDmaaCr.c)
+## Guess we have a correct src directory by verifying we get the following file
+AC_CONFIG_SRCDIR(src/ci/MEDmaaCr.c)
 
 ## Use the config directory for libtool stuff ...
 AC_CONFIG_AUX_DIR(config)
-
 AC_SUBST(ac_aux_dir)
 
-## Define the name of the package & the version number
-AM_INIT_AUTOMAKE(med,2.2.3)
+## Initialize Automake
+AM_INIT_AUTOMAKE
 
-## NOT YET USED BY MED
-AC_CONFIG_HEADER(include/med/med_config.h)
+##
+AC_CONFIG_HEADER(include/med_config.h)
 
-## Guess the host tag for med
-AC_CHECK_HOSTTAG
+## Choose med_int type between {int,long}
+MED_CHECK_SIZEOF_MEDINT
 
+## Check if user want to disable explicit error messages
+MED_CHECK_MESGERR
 
 # Checks for programs.
+AC_PROG_CPP
 AC_PROG_CC
 AC_PROG_F77
 AC_F77_LIBRARY_LDFLAGS
+AC_F77_WRAPPERS
 AM_PROG_LIBTOOL
 
-##AC_PROG_CPP
-##AC_PROG_INSTALL
-##AC_PROG_LN_S
-##AC_PROG_MAKE_SET
-
-AC_CHECK_F90
+MED_CHECK_F90
 AM_CONDITIONAL([WITHF90],[ test -n "$FC" ])
 AC_SUBST(FC)
 
@@ -69,7 +68,7 @@ AC_HEADER_TIME
 AC_CHECK_HEADERS([malloc.h sys/time.h sys/timeb.h unistd.h])
 
 # Checks for typedefs, structures, and compiler characteristics.
-##AC_C_CONST
+AC_C_CONST
 AC_TYPE_SIZE_T
 
 # Checks for library functions.
@@ -77,11 +76,12 @@ AC_TYPE_SIZE_T
 AC_CHECK_FUNCS([ftime gettimeofday])
 
 ## Check For HDF5
-AC_CHECK_HDF5
+MED_CHECK_HDF5
 
 
 AC_OUTPUT([Makefile
 	   include/Makefile
+	   include/med.h
            src/Makefile
 	   src/ci/Makefile
            src/fi/Makefile

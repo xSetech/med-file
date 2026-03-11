@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -15,7 +15,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
-Documentation de la bilioth&egrave;que MED-fichier V2.2 : Guide d'utilisation - Module "MED_Entit&eacute;".
+Documentation de la bilioth&egrave;que MED-fichier V2.3 : Guide d'utilisation - Module "MED_Entit&eacute;".
 </CENTER> 
 </FONT>
 </H2>
@@ -1075,7 +1075,7 @@ On doit pouvoir &eacute;crire/lire pour ce qui concerne les noeuds :
 <LI> Les coordonn&eacute;es des noeuds du maillage.
 <LI> Les noms des noeuds (optionnel).
 <LI> Les num&eacute;ros des noeuds (optionnel).
-<LI> Les num&eacute;ros de famille de noeuds.
+<LI> Les num&eacute;ros de famille de noeuds. Si les numéros ne sont pas sauvegardés dans un maillage, cela signifie que tous les noeud du maillage sont rattachés par défaut à la famille 0. 
 </UL>
 </P>
 
@@ -1085,7 +1085,7 @@ d'&eacute;l&eacute;ment, il faut pouvoir &eacute;crire/lire pour chaque type g&e
 <UL>
 <LI> Les noms associ&eacute;s aux &eacute;l&eacute;ments (optionnel).
 <LI> Les num&eacute;ros associ&eacute;s aux &eacute;l&eacute;ments (optionnel).
-<LI> Les num&eacute;ros des familles associ&eacute;es aux &eacute;l&eacute;ments (obligatoire).
+<LI> Les num&eacute;ros des familles associ&eacute;es aux &eacute;l&eacute;ments (obligatoire). Si les numéros ne sont pas sauvegardés dans un maillage pour un type géométrique donné (exemple : mailles de type MED_QUAD4), cela signifie que tous les éléments concernées sont rattachés par défaut à la famille 0. 
 </UL>
 </P>
 
@@ -1102,7 +1102,8 @@ On doit pouvoir &eacute;crire/lire pour ce qui concerne les noeuds :
 <LI> Les indices de coordonn&eacute;es selon chacun des axes.
 <LI> Les noms des noeuds (optionnel).
 <LI> Les num&eacute;ros des noeuds (optionnel).
-<LI> Les num&eacute;ros de famille de noeuds.
+<LI> Les num&eacute;ros de famille de noeuds. Si les numéros ne sont pas sauvegardés dans un maillage donné, 
+     cela signifie que tous les noeud du maillage sont rattachés par défaut à la famille 0. 
 </UL>
 </P>
 
@@ -1113,6 +1114,7 @@ d'&eacute;l&eacute;ment, il faut pouvoir &eacute;crire/lire pour chaque type g&e
 <LI> Les noms associ&eacute;s aux &eacute;l&eacute;ments (optionnel).
 <LI> Les num&eacute;ros associ&eacute;s aux &eacute;l&eacute;ments (optionnel).
 <LI> Les num&eacute;ros des familles associ&eacute;es aux &eacute;l&eacute;ments (obligatoire).
+Si les numéros ne sont pas sauvegardés dans un maillage pour un type géométrique donné (exemple : mailles de type MED_QUAD4), cela signifie que tous les éléments concernées sont rattachés par défaut à la famille 0. 
 </UL>
 </P>
 
@@ -1134,7 +1136,7 @@ Pour ce qui concerne les noeuds, on doit pouvoir &eacute;crire/lire :
 <LI> Les coordonn&eacute;es des noeuds du maillage.
 <LI> Les noms des noeuds (optionnel).
 <LI> Les num&eacute;ros des noeuds (optionnel).
-<LI> Les num&eacute;ros de famille de noeuds.
+<LI> Les num&eacute;ros de famille de noeuds. Si les numéros ne sont pas sauvegardés dans un maillage donné, cela signifie que tous les noeuds du maillage sont rattachés par défaut à la famille 0. 
 </UL>
 </P>
 
@@ -1144,7 +1146,7 @@ Pour chaque type d'&eacute;l&eacute;ment, il faut pouvoir &eacute;crire/lire pou
 <LI> La connectivit&eacute; (obligatoire).
 <LI> Les noms associ&eacute;s aux &eacute;l&eacute;ments (optionnel).
 <LI> Les num&eacute;ros associ&eacute;s aux &eacute;l&eacute;ments (optionnel).
-<LI> Les num&eacute;ros des familles associ&eacute;es aux &eacute;l&eacute;ments (obligatoire).
+<LI> Les num&eacute;ros des familles associ&eacute;es aux &eacute;l&eacute;ments (obligatoire). Si les numéros ne sont pas sauvegardés dans un maillage pour un type géométrique donné (exemple : mailles de type MED_TRIA3), cela signifie que tous les éléments concernées sont rattachés par défaut à la famille 0. 
 </UL>
 </P>
 

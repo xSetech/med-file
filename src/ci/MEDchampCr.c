@@ -17,13 +17,14 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
 #include <stdlib.h>
 
-med_err MEDchampCr(med_idt fid, char *champ, med_type_champ type, char *comp,
-		   char *unit,med_int ncomp)
+med_err MEDchampCr( med_idt fid,  char *  champ,  med_type_champ type,  char *  comp,
+		    char *  unit, med_int ncomp)
 {
   med_err ret = 0;
   med_idt root,gid;

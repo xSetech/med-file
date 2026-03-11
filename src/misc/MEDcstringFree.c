@@ -18,6 +18,7 @@
 
 #include <stdlib.h>
 #include <med.h>
+#include <med_config.h>
 
 /*
  * - Nom de la fonction _MEDcstringFree

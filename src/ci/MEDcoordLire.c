@@ -17,7 +17,8 @@
 *************************************************************************/
 
 #include <med_outils.h>
-#include<med.h>
+#include <med.h>
+#include <med_config.h>
 
 #include <string.h>
 #include <stdlib.h>
@@ -35,7 +36,7 @@ MEDcoordLire(med_idt fid, char *maa, med_int mdim, med_float *coo,
   int       i,j;
   med_float *new_coo;
   med_int   type_rep_int;
-  med_ssize * pfltab;
+  med_size * pfltab;
 
   /*
    * On inhibe le gestionnaire d'erreur
@@ -58,12 +59,12 @@ MEDcoordLire(med_idt fid, char *maa, med_int mdim, med_float *coo,
       return -1;
 
   /*
-   * Convertion de med_int en med_ssize
+   * Convertion de med_int en med_size
    */
   if ( psize != MED_NOPF ) {  
-    pfltab = (med_ssize *) malloc (sizeof(med_ssize)*psize);
+    pfltab = (med_size *) malloc (sizeof(med_size)*psize);
     for (i=0;i<psize;i++)
-      pfltab[i] = (med_ssize) pfltabtmp[i];
+      pfltab[i] = (med_size) pfltabtmp[i];
   }
 
   /*

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h> 
 #include <string.h>
 #include <stdlib.h>
@@ -34,7 +35,9 @@
  *                         de points de Gauss (c'est demandé à l'utilisateur ds la doc) 
                            mais pas le nbre de composantes)
  *     - locname  (IN)  : clé utilisée pour la définition de la localisation 
-                          des points de GAUSS (MED_NOGAUSS si aucun) doit exister avant l'appel à MEDchampEcr.
+                          des points de GAUSS (MED_NOGAUSS si aucun, MED_GAUSS_ELNO si les points de Gauss
+ *                        portent sur les noeuds de l'element). La localisation doit exister 
+ *                        avant l'appel à MEDchampEcr.
  *     - numco    (IN)  : n° de la composante à stocker (MED_ALL si toutes)
  *     - profil   (IN)  : nom du profil utilisé (MED_NOPFL si inutilisé)
  *     - pflmod   (IN)  : Indique comment lire les informations en mémoire { MED_COMPACT, MED_GLOBAL }. 
@@ -64,7 +67,7 @@ med_err MEDchampEcr(med_idt fid, char *maa, char *cha,
   char tmp1[MED_TAILLE_NOM_ENTITE+1]="";
   med_size dimd[1],psize=0,lsize=0;
   med_int   *pfltabtmp=0;
-  med_ssize *pfltab=0;
+  med_size *pfltab=0;
   char chemin[MED_TAILLE_CHA+MED_TAILLE_NOM+1]="";
   char chemin_loc[MED_TAILLE_GAUSS+MED_TAILLE_NOM+1]=""; 
   med_geometrie_element type_geo_g;
@@ -200,7 +203,13 @@ med_err MEDchampEcr(med_idt fid, char *maa, char *cha,
     /* Ecriture de MED_NOGAUSSi car MED_NOM_GAUSS est forcément de taille MED_TAILLE_NOM*/
     strcpy(locname_i,MED_NOGAUSSi);
     ngauss = MED_NOPG ;
-  } else {
+  } else if (! strcmp(locname,MED_GAUSS_ELNO)) { 
+    /* Les points de Gauss sont définis sur les noeuds de l'element (mot cle) */
+    /* le nombre de points de Gauss est egal au nombre de noeuds de l'element */
+    ngauss = type_geo % 100;
+    strcpy(locname_i,locname);
+
+  } else { 
     strcpy(locname_i,locname);
 
     strcpy(chemin_loc,MED_GAUSS);
@@ -237,7 +246,7 @@ med_err MEDchampEcr(med_idt fid, char *maa, char *cha,
   }
 
   /* Cree ou ouvre l'attribut MED_NOM_NGA         */ 
-  /* Ecriture de la localisation des pts de gauss  */
+  /* Ecriture de l'attribut portant le nombre de points de gauss  */
   if ( _MEDattrEntierEcrire(datagroup3,MED_NOM_NGA,&ngauss) < 0) {
     MESSAGE("Erreur d'écriture de l'attribut MED_NOM_NGA : ");
     SSCRUTE(ngauss); goto ERROR;
@@ -249,19 +258,21 @@ med_err MEDchampEcr(med_idt fid, char *maa, char *cha,
   /* Gestion des profils*/
   if ( pfluse ) {
    
-    if ( ( i = MEDnValProfil(fid,pflname) ) < 0 )
+    if ( ( i = MEDnValProfil(fid,pflname) ) < 0 ) {
+      MESSAGE("Erreur à la lecture du nombre de valeurs sur le profil : ");
+      SSCRUTE(pflname);
       goto ERROR;
-    else
+    } else
       psize = i;
     
     pfltabtmp = (med_int *)   malloc (sizeof(med_int)*psize);
-    pfltab    = (med_ssize *) malloc (sizeof(med_ssize)*psize);
+    pfltab    = (med_size *) malloc (sizeof(med_size)*psize);
     if (MEDprofilLire(fid,pfltabtmp,pflname) < 0) {
       MESSAGE("Erreur à la lecture du profil : ");
       SSCRUTE(pflname);goto ERROR;
     };
     for (i=0;i<psize;i++)
-      pfltab[i] = (med_ssize) pfltabtmp[i];
+      pfltab[i] = (med_size) pfltabtmp[i];
     
   }
   else
@@ -283,7 +294,7 @@ med_err MEDchampEcr(med_idt fid, char *maa, char *cha,
       break;
       
     case MED_INT32 :
-#if defined(F77INT64) 
+#if defined(HAVE_F77INT64) 
       if ( _MEDdatasetNumEcrire(datagroup3,MED_NOM_CO,MED_INT64,interlace,
 				ncomp,numco,psize,pflmod,pfltab,ngauss,dimd,val) < 0) {
 	MESSAGE("Impossible d'ecrire le dataset : ");
@@ -299,7 +310,7 @@ med_err MEDchampEcr(med_idt fid, char *maa, char *cha,
       break;
 
     case MED_INT64 :
-#if defined(F77INT64) 
+#if defined(HAVE_F77INT64) 
       if ( _MEDdatasetNumEcrire(datagroup3,MED_NOM_CO,MED_INT64,interlace,
 				ncomp,numco,psize,pflmod,pfltab,ngauss,dimd,val) < 0){
 	MESSAGE("Impossible d'ecrire le dataset : ");

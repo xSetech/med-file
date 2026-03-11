@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -69,7 +70,7 @@ MEDequivLire(med_idt fid, char *maa, char *eq, med_int *corr, med_int n,
     }
   if ((datagroup = _MEDdatagroupOuvrir(eqid,nomdatagroup)) < 0)
     return -1;
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
   if ((ret =  _MEDdatasetNumLire(datagroup,MED_NOM_COR,MED_INT64,
 				 MED_NO_INTERLACE,1,MED_ALL,
 				 MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,

@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -47,7 +48,7 @@ MEDprofilLire(med_idt fid,med_int *pflval, char *profilname)
   /*
    * Lecture du profil
    */
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
   if ( _MEDdatasetNumLire(gid,MED_NOM_PFL,MED_INT64,
 				 MED_NO_INTERLACE,1,MED_ALL,
 				 MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,

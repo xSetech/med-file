@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -14,7 +14,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
-Documentation de la biliothèque MED-fichier V2.2 : Guide d'utilisation - Module "MED_Fichier".
+Documentation de la biliothèque MED-fichier V2.3 : Guide d'utilisation - Module "MED_Fichier".
 </CENTER> 
 </FONT>
 </H2>
@@ -151,16 +151,16 @@ La lecture d'un en-tête d'un fichier MED est optionnelle.
 
 <P>
 Avant d'ouvrir un fichier existant, il est possible de tester sa conformité
-avec le format MED-fichier V2.2 :
+avec le format MED-fichier V2.3 :
 <ul>
 <li> La routine <i>MEDformatConforme/effoco</i> permet de vérifier si 
      le fichier est au bon format HDF (HDF 5). Cela permet de détecter 
      par exemple un fichier MED V1.0 au format HDF V4.
 <li> La routine <i>MEDversionConforme/efveco</i> permet de vérifier si le
-     fichier a été créé avec la bibliothèque MED-fichier V2.2. 
-     Avertissement : il y a pas de compatibilité entre un fichier MED V2.1 et un fichier V2.2.
+     fichier a été créé avec la bibliothèque MED-fichier V2.3. 
+     Avertissement : il y a pas de compatibilité entre un fichier MED V2.1 et un fichier V2.3.
      L'utilitaire "medimport" permet de convertir un fichier au format MED-fichier V2.1
-     dans un fichier au format V2.2.  
+     dans un fichier au format V2.3.  
 </ul>
 </P>
 
@@ -168,12 +168,11 @@ avec le format MED-fichier V2.2 :
 De plus les deux fonctionnalités suivantes sont fournies par l'API :
 <ul>
 <li> La routine <i>MEDversionDonner/efvedo</i> permet de récupérer 
-     les trois entiers composant le numéro de version de la bibliothèque MED-fichier utilisée, 
-     en l'occurence :
+     les trois entiers composant le numéro de version de la bibliothèque MED-fichier utilisée :
      <ul>
-     <li> numéro majeur : 2.
-     <li> numéro mineur : 2.
-     <li> numéro de release : 1.
+     <li> numéro majeur.
+     <li> numéro mineur.
+     <li> numéro de release.
      </ul>
 <li> La routine <i>MEDversionLire/efveli</i> permet de lire dans un fichier 
      MED que l'on a ouvert au préalable, les entiers composant le numéro de version 
@@ -182,7 +181,7 @@ De plus les deux fonctionnalités suivantes sont fournies par l'API :
      <ul>
      <li> numéro majeur : 2.
      <li> numéro mineur : 2.
-     <li> numéro de release : 1.
+     <li> numéro de release : 2.
      </ul>
      
 </ul>

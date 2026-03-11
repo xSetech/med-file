@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2005  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,6 +17,7 @@
 *************************************************************************/
   
 #include <med.h>
+#include <med_config.h>
 
 med_err
 MEDnoeudsLire(med_idt fid,char *maa,med_int mdim, med_float *coord,
@@ -55,7 +56,8 @@ MEDnoeudsLire(med_idt fid,char *maa,med_int mdim, med_float *coord,
    *   tous egaux a 0 (convention définie à partir de MED V2.2) 
    */
   if (MEDfamLire(fid,maa,fam,nnoeuds,MED_NOEUD,MED_POINT1) < 0)
-    return -1;
+    for (i=0;i<nnoeuds;i++)
+      *(fam+i) = 0;
 
   /*
    * Tout s'est bien passe

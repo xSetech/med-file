@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -18,34 +18,21 @@
 
 #include <med_outils.h>
 #include <med.h>
+#include <med_config.h>
 #include <string.h>
 #include <stdlib.h>
 
-#ifdef MAJUSCULES
-#define nedfouvr NOMF(EDFOUVR)
-#define nedfferm NOMF(EDFFERM)
-#define nedflfde NOMF(EDFLFDE)
-#define nedffien NOMF(EDFFIEN)
-#define nedffide NOMF(EDFFIDE)
-#define nedffoco NOMF(EDFFOCO)
-#define nedfveco NOMF(EDFVECO)
-#define nedfveli NOMF(EDFVELI)
-#define nedfvedo NOMF(EDFVEDO)
-#define nedfmont NOMF(EDFMONT)
-#define nedfdemo NOMF(EDFDEMO)
-#else
-#define nedfouvr NOMF(edfouvr)
-#define nedfferm NOMF(edfferm)
-#define nedflfde NOMF(edflfde)
-#define nedffien NOMF(edffien)
-#define nedffide NOMF(edffide)
-#define nedffoco NOMF(edffoco)
-#define nedfveco NOMF(edfveco)
-#define nedfveli NOMF(edfveli)
-#define nedfvedo NOMF(edfvedo)
-#define nedfmont NOMF(edfmont)
-#define nedfdemo NOMF(edfdemo)
-#endif
+#define nedfouvr F77_FUNC(edfouvr,EDFOUVR)
+#define nedfferm F77_FUNC(edfferm,EDFFERM)
+#define nedflfde F77_FUNC(edflfde,EDFLFDE)
+#define nedffien F77_FUNC(edffien,EDFFIEN)
+#define nedffide F77_FUNC(edffide,EDFFIDE)
+#define nedffoco F77_FUNC(edffoco,EDFFOCO)
+#define nedfveco F77_FUNC(edfveco,EDFVECO)
+#define nedfveli F77_FUNC(edfveli,EDFVELI)
+#define nedfvedo F77_FUNC(edfvedo,EDFVEDO)
+#define nedfmont F77_FUNC(edfmont,EDFMONT)
+#define nedfdemo F77_FUNC(edfdemo,EDFDEMO)
 
 #ifdef PPRO_NT
 med_int
@@ -63,7 +50,7 @@ nedfouvr (char *nom,med_int * acces,med_int *lon)
   if (!fn)
 	return(-1);
 
-  ret = (med_int) MEDouvrir(fn,(med_idt) *acces); 
+  ret = (med_int) MEDouvrir(fn,(med_mode_acces) *acces); 
 
   _MEDcstringFree(fn);
 

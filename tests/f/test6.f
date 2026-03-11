@@ -44,7 +44,8 @@ C
 	data se2     / 1,2,1,3,2,4,3,4,2,3 /    
 	data nomse2  /"se1","se2","se3","se4","se5" / 
 	data numse2  / 1,2,3,4,5 /, nufase2 /-1,-1,0,-2,-3/
-	data tr3     /1,2,-5,-5,3,-4 /, nomtr3 /"tr1","tr2"/, numtr3 /4,5/
+	data tr3     /1,2,-5,-5,3,-4 /, nomtr3 /"tr1","tr2"/,
+     &                                  numtr3 /4,5/
 	data nufatr3 /0,-1/,  maa /"maa1"/
 
 C       ** Ouverture du fichier                            **

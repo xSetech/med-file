@@ -16,7 +16,8 @@
 *
 *************************************************************************/
 
-#include<med.h>
+#include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <stdlib.h>
@@ -140,7 +141,7 @@ MEDfamInfo(med_idt fid,char *maa,int indice, char *famille,
       /*
        * Le Data Set "IDE"
        */
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
       if ((ret = _MEDdatasetNumLire(datagroup,MED_NOM_IDE,MED_INT64,
 				    MED_NO_INTERLACE,1,MED_ALL,
 				    MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
@@ -157,7 +158,7 @@ MEDfamInfo(med_idt fid,char *maa,int indice, char *famille,
       /*
        * Le Data Set "VAL"
        */
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
       if ((ret = _MEDdatasetNumLire(datagroup,MED_NOM_VAL,MED_INT64,
 				    MED_NO_INTERLACE,1,MED_ALL,
 				    MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,

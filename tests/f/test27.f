@@ -87,7 +87,8 @@ C
 C       On specifie la nature du maillage structure
 	call efnage(fid,maa,MED_GRILLE_CARTESIENNE,cret)
 	print *,cret
-	print *,'On definit la nature de la grille : MED_GRILLE_CARTESIENNE'
+	print *,'On definit la nature de la grille :
+     & MED_GRILLE_CARTESIENNE'
 	if (cret .ne. 0 ) then
 	   print *,'Erreur ecriture de la nature de la grille'
 	   call efexit(-1)

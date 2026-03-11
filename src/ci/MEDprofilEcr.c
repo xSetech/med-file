@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -43,7 +44,7 @@ MEDprofilEcr(med_idt fid,med_int *pflval,med_int n,char *profilname)
   if ((gid = _MEDdatagroupOuvrir(fid,chemin)) < 0)
     if ((gid = _MEDdatagroupCreer(fid,chemin)) < 0) {
       MESSAGE("Impossible de creer le groupe MED_PROFILS : ");
-      SSCRUTE(chemin); return -1;
+      SSCRUTE(chemin); goto ERROR;
     }
 
   /* 
@@ -51,25 +52,27 @@ MEDprofilEcr(med_idt fid,med_int *pflval,med_int n,char *profilname)
    * Sinon => erreur
    */
   if ((chid = _MEDdatagroupOuvrir(gid,profilname)) >= 0) {
-    MESSAGE("Le profil existe déjà : ");
-    SSCRUTE(profilname); return -1;
-  }
-  if ((chid = _MEDdatagroupCreer(gid,profilname)) < 0)
-    return -1;
+    if ( MED_MODE_ACCES != MED_LECTURE_ECRITURE ) {
+      MESSAGE("Le profil existe déjà : ");
+      SSCRUTE(profilname); goto ERROR;
+    }
+  } else
+    if ((chid = _MEDdatagroupCreer(gid,profilname)) < 0)
+      goto ERROR;
 
   /*
    * On stocke "n" sous forme d'attribut
    */
   if ((ret = _MEDattrEntierEcrire(chid,MED_NOM_NBR,&n)) < 0) {
     MESSAGE("Erreur à l'écriture de l'attribut MED_NOM_NBR : ");
-    ISCRUTE(n); return -1;
+    ISCRUTE(n); goto ERROR;
   };
 
   /*
    * On stocke le profil dans un dataset
    */
   dimd[0] = n;
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
   ret =  _MEDdatasetNumEcrire(chid,MED_NOM_PFL,MED_INT64,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 			      (unsigned char*) pflval);
 #else
@@ -78,18 +81,25 @@ MEDprofilEcr(med_idt fid,med_int *pflval,med_int n,char *profilname)
 #endif
   if (ret < 0 ) {
     MESSAGE("Impossible d'ecrire le dataset pflval de taille  : ");
-    ISCRUTE(n); return -1;
+    ISCRUTE(n); goto ERROR;
   }
 
+  ret = 0;
+ ERROR:
   /*
    * On ferme tout
    */
-  if ((ret = _MEDdatagroupFermer(chid)) < 0)
-    return -1;
-  if ((ret = _MEDdatagroupFermer(gid)) < 0)
-    return -1;
+  if (chid>0)     if (_MEDdatagroupFermer(chid) < 0) {
+    MESSAGE("Impossible de fermer le datagroup : ");
+    ISCRUTE(chid); ret = -1;
+  }
 
-  return 0; 
+  if (gid>0)     if (_MEDdatagroupFermer(gid) < 0) {
+    MESSAGE("Impossible de fermer le datagroup : ");
+    ISCRUTE(gid); ret = -1;
+  }
+
+  return ret;
 }
 
 

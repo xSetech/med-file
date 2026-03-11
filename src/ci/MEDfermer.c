@@ -18,6 +18,7 @@
 
 #include <med_outils.h> 
 #include <med.h>
+#include <med_config.h>
 
 med_err 
 MEDfermer(med_idt fid)

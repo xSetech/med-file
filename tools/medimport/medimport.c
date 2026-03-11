@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -16,6 +16,7 @@
 *
 *************************************************************************/
 #include <med.h>
+#include <med_config.h>
 #include <med_utils.h>
 #include <med_outils.h> 
 
@@ -40,23 +41,14 @@ med_err OLD_MEDattrNumLire(med_idt pere,med_type_champ type,char *nom,unsigned c
   switch(type) 
     {
     case MED_FLOAT64 :
-#if defined(PCLINUX) || defined(OSF1)
-/*       type_hdf = H5T_IEEE_F64BE; */
       if (H5Tequal(hdf_file,H5T_IEEE_F64BE))
 	type_hdf = H5T_IEEE_F64LE;
       if (H5Tequal(hdf_file,H5T_IEEE_F64LE))
 	type_hdf = H5T_IEEE_F64BE;
-#else 
-/*       type_hdf = H5T_IEEE_F64LE; */
-      if (H5Tequal(hdf_file,H5T_IEEE_F64BE))
-	type_hdf = H5T_IEEE_F64LE;
-      if (H5Tequal(hdf_file,H5T_IEEE_F64LE))
-	type_hdf = H5T_IEEE_F64BE;
-#endif
       break;
       
     case MED_INT :
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
       type_hdf = H5T_NATIVE_LONG; 
 #else
       type_hdf = H5T_NATIVE_INT;
@@ -83,7 +75,7 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 			   unsigned char *val,hid_t hdf_file)
 {
   med_idt    dataset, dataspace = 0, memspace = 0;
-  med_ssize  start_mem[1],start_data[1],*pflmem=0,*pfldsk=0;
+  med_size  start_mem[1],start_data[1],*pflmem=0,*pfldsk=0;
   med_size   stride[1],count[1],pcount[1],size[1],pflsize[1];
   med_err    ret;
   int        i,j,index,type_hdf;
@@ -93,7 +85,7 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
   med_mode_profil pflmod;
 
   /* Verify fixdim is between [0, nbdim] ( 0 is MED_ALL ) */
-  if ( ( fixdim < 0 ) || ( fixdim > nbdim ) ) 
+  if (  fixdim > nbdim ) 
     return -1;
  
   /* block pflmod to MED_COMPACT (until med2.2) */
@@ -102,23 +94,10 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
   switch(type)
     {
     case MED_FLOAT64 :
-      /* 1) IA32 is LE but due to an (?HDF convertion BUG?) when using H5T_NATIVE_DOUBLE/MED_REEL64? under PCLINUX
-	 the file read under SGI is incorrect
-	 2) Compaq OSF/1 is LE, since we force SGI64,SUN4SOL2,HP to write double in LE even if they are BE, mips OSF/1 must be BE
-	 REM  : Be careful of compatibility between MED files when changing this (med2.2)                    */
-#if defined(PCLINUX) || defined(OSF1)
-/*       type_hdf = H5T_IEEE_F64BE; */
       if (H5Tequal(hdf_file,H5T_IEEE_F64BE))
 	type_hdf = H5T_IEEE_F64LE;
       if (H5Tequal(hdf_file,H5T_IEEE_F64LE))
 	type_hdf = H5T_IEEE_F64BE;
-#else 
-/*       type_hdf = H5T_IEEE_F64LE; */
-      if (H5Tequal(hdf_file,H5T_IEEE_F64BE))
-	type_hdf = H5T_IEEE_F64LE;
-      if (H5Tequal(hdf_file,H5T_IEEE_F64LE))
-	type_hdf = H5T_IEEE_F64BE;
-#endif
       break;
 
     case MED_INT32 :
@@ -138,8 +117,8 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
     return -1;
 
   /* Interrogation de la taille du dataset */
-  if ( (datatype  = H5Dget_type(dataset )) < 0) return -1;
-  if ( (typesize  = H5Tget_size(datatype)) < 0) return -1;
+  if ( (datatype  = H5Dget_type(dataset )) < 0)  return -1;
+  if ( (typesize  = H5Tget_size(datatype)) == 0) return -1;
   size[0] = H5Dget_storage_size(dataset) / typesize; 
   if ( H5Tclose(datatype) < 0) return -1;
 
@@ -196,8 +175,8 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 
 	pflsize [0] = psize*ngauss*nbdim;
 	pcount  [0] = psize*ngauss*dimutil;
-	pflmem     = (med_ssize *) malloc (sizeof(med_ssize)*pcount[0]);
-	pfldsk     = (med_ssize *) malloc (sizeof(med_ssize)*pcount[0]);
+	pflmem     = (med_size *) malloc (sizeof(med_size)*pcount[0]);
+	pfldsk     = (med_size *) malloc (sizeof(med_size)*pcount[0]);
 	
 	switch(pflmod)
 	  { /* switch pflmod pour FULL_INTERLACE*/
@@ -217,10 +196,10 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 		}
 	    }
 	    
-	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET, pcount[0], (const hssize_t **) pflmem ) ) <0) 
+	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET, pcount[0], (const hsize_t **) pflmem ) ) <0) 
 	      return -1; 
 	    
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hssize_t **) pfldsk ) ) <0) 
+	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pfldsk ) ) <0) 
 	      return -1; 
 	    
 	    break;
@@ -244,10 +223,10 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 		}	      
 	    }
 	    
-	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET, pcount[0], (const hssize_t **) pflmem ) ) <0) 
+	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET, pcount[0], (const hsize_t **) pflmem ) ) <0) 
 	      return -1; 
 	    
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hssize_t **) pfldsk ) ) <0) 
+	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pfldsk ) ) <0) 
 	      return -1; 
 	    
 	    break;
@@ -303,7 +282,7 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 
 	pflsize [0] = psize*ngauss*nbdim;	
   	pcount  [0] = psize*ngauss*dimutil; /* nom pas très coherent avec count !!! A revoir */	
-	pfldsk      = (med_ssize *) malloc(sizeof(med_ssize)*pcount[0]);
+	pfldsk      = (med_size *) malloc(sizeof(med_size)*pcount[0]);
 	
 	switch(pflmod)
 	  { /*switch plfmod pour NO_INTERLACE */
@@ -318,7 +297,7 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 		}
 	    }
 	    
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hssize_t **) pfldsk ) ) <0) 
+	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hsize_t **) pfldsk ) ) <0) 
 	      return -1;
 	    
 	    if ((ret = H5Dread(dataset,type_hdf,dataspace,dataspace,H5P_DEFAULT, val)) < 0)
@@ -335,7 +314,7 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 	    if ( (memspace = H5Screate_simple (1, pflsize, NULL)) <0)
 	      return -1;
 
-	    pflmem     = (med_ssize *) malloc (sizeof(med_ssize)*pcount[0]);
+	    pflmem     = (med_size *) malloc (sizeof(med_size)*pcount[0]);
 	    
 	    /* Le profil COMPACT est contigüe, mais il est possible que l'on selectionne uniquemenent une dimension*/
 
@@ -349,10 +328,10 @@ med_err OLD_MEDdatasetNumLire(med_idt pere,char *nom,med_type_champ type,
 		}
 	    }
 	    
-	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET, pcount[0], (const hssize_t **) pflmem ) ) <0) 
+	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET, pcount[0], (const hsize_t **) pflmem ) ) <0) 
 	      return -1; 
 	    
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hssize_t **) pfldsk ) ) <0) 
+	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hsize_t **) pfldsk ) ) <0) 
 	      return -1;	  
 	    
 	    if ((ret = H5Dread(dataset,type_hdf,memspace,dataspace,H5P_DEFAULT, val)) < 0)
@@ -609,7 +588,7 @@ void MAJ_elements_maillage(med_idt mid, med_int dimension)
       taille = typmai[i]%100 + 1;
       old_conn = (med_int *) malloc(sizeof(med_int)*taille*n);
       EXIT_IF(old_conn == NULL,NULL,NULL);
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
       ret = OLD_MEDdatasetNumLire(gid,MED_NOM_NOD,MED_INT64,
 				  MED_NO_INTERLACE,(med_size)taille,MED_ALL,
 				  0,NULL,MED_NOPG,
@@ -627,7 +606,7 @@ void MAJ_elements_maillage(med_idt mid, med_int dimension)
       for (j=0;j<n*taille;j++)
 	*(conn+j) = *(old_conn+j);
       dimd[0] = n*taille;
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
       ret = _MEDdatasetNumEcrire(gid,"TMP",MED_INT64,MED_NO_INTERLACE,
 				 taille,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 				 (unsigned char*) conn);
@@ -975,6 +954,7 @@ void MAJ_champs(med_idt fid)
   med_int att;
   char profil[MED_TAILLE_NOM+1];
   char gauss[MED_TAILLE_NOM+1];
+  char modele[3];
   med_float *valr;
   med_int nval;
   hid_t hdf_type;
@@ -1126,10 +1106,15 @@ void MAJ_champs(med_idt fid)
 	if (att < 2)
 	  strcpy(gauss,MED_NOM_BLANC);
 	else {
-	  /* on prend en compte que les 3 dernières lettres de noment : 
-	     Exemple : "MAI.QU4" => gauss="QU4_LocalisationDefaut_MEDIMPORT */
+	  /* on prend en compte que les 3 dernières lettres de noment + nb de points de Gauss : 
+	     Exemple : "MAI.QU4" et 4 points => gauss="QU4_04_LocalisationDefaut_IMPORT */
 	  strcpy(gauss,noment+4);
-	  strcat(gauss,"_LocalisationDefaut_MEDIMPORT");
+	  /* on recupere dans le nom, le nombre de points de Gauss */
+	  sprintf(modele,"%2d",att);
+	  modele[2] = '\0';
+	  strcat(gauss,"_");
+	  strcat(gauss,modele);
+	  strcat(gauss,"_LocalisationDefaut_IMPORT");
 	  /* On ecrit en plus la localisation bidon des points de Gauss */
 	  MAJ_localisation_Gauss(fid,gauss,att);
 	}
@@ -1257,13 +1242,13 @@ int main(int argc, char *argv[]) {
   EXIT_IF(MEDformatConforme(argv[1]) < 0,
 	  "Le fichier n'est pas au format HDF 5 : ", argv[1]);
 
-  /* Creation et ouverture du fichier que l'on va convertire au format MED V2.2 */
-  commande = (char *) malloc(sizeof(char)*(strlen("cp ")+2*strlen(argv[1])+strlen(" ")+strlen("2.2")+1));
+  /* Creation et ouverture du fichier que l'on va convertire au format MED V2.3 */
+  commande = (char *) malloc(sizeof(char)*(strlen("cp ")+2*strlen(argv[1])+strlen(" ")+strlen("2.3")+1));
   EXIT_IF(commande == NULL,NULL,NULL);
-  nom = (char *) malloc(sizeof(char)*(strlen(argv[1])+strlen("2.2")+1));
+  nom = (char *) malloc(sizeof(char)*(strlen(argv[1])+strlen("2.3")+1));
   EXIT_IF(nom == NULL,NULL,NULL);
   strcpy(nom,argv[1]);
-  strcat(nom,"2.2");
+  strcat(nom,"2.3");
   strcpy(commande,"cp ");
   strcat(commande,argv[1]);
   strcat(commande," ");
@@ -1279,15 +1264,15 @@ int main(int argc, char *argv[]) {
   /* Verification du numero de version */
   ret = MEDversionLire(fid,&majeur,&mineur,&release); 
   EXIT_IF(ret < 0,"Lecture du numero de version de MED-fichier",NULL);  
-  if (majeur == 2 && mineur == 2) {  
-    fprintf(stdout,"Le fichier %s est déjà au format V2.2 !!! \n",nom);  
+  if (majeur == 2 && mineur >= 2) {  
+    fprintf(stdout,"Le fichier %s est déjà au bon format !!! \n",nom);  
     ret = MEDfermer(fid);  
     EXIT_IF(ret < 0,"Fermeture du fichier",argv[1]); 
     return 0;  
   }  
   
   /* On avertit qu'on commence la conversion */
-  fprintf(stdout,">>> Lancement de la normalisation du fichier selon le format MED V2.2 ...\n");
+  fprintf(stdout,">>> Lancement de la normalisation du fichier selon le format MED V2.3 ...\n");
 
   /* On inhibe le gestionnaire d'erreur HDF5 */
   _MEDmodeErreurVerrouiller();  
@@ -1336,7 +1321,7 @@ int main(int argc, char *argv[]) {
   EXIT_IF(ret < 0,"Fermeture du fichier",nom);
 
   /* On avertit que c'est fini */
-  fprintf(stdout,">>> Conversion du fichier %s au format MED V2.2. terminée\n",
+  fprintf(stdout,">>> Conversion du fichier %s au format MED V2.3 terminée\n",
 	  nom);
 
   /* On libere la memoire */

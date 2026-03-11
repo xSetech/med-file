@@ -100,14 +100,14 @@ GROUP "/INFOS_GENERALES" {
       DATATYPE  H5T_STD_I32LE
       DATASPACE  SCALAR
       DATA {
-      (0): 2
+      (0): 3
       }
    }
    ATTRIBUTE "REL" {
       DATATYPE  H5T_STD_I32LE
       DATASPACE  SCALAR
       DATA {
-      (0): 3
+      (0): 1
       }
    }
 }

@@ -1,0 +1,165 @@
+<html>
+<head>
+<title>/logiciels/clearcase/vobstore/vobmed/med.src/med/tests/f/test30.f90.html</title>
+<meta name="Generator" content="Vim/6.1">
+</head>
+<body bgcolor="#ffffff" text="#000000">
+<pre>
+<font color="#0000ff">!*************************************************************************</font>
+<font color="#0000ff">! COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
+<font color="#0000ff">! THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#0000ff">! IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#0000ff">! AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#0000ff">! EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#0000ff">!</font>
+<font color="#0000ff">! THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#0000ff">! WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#0000ff">! MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#0000ff">! LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#0000ff">!</font>
+<font color="#0000ff">! YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#0000ff">! ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#0000ff">! INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#0000ff">!</font>
+<font color="#0000ff">!**************************************************************************</font>
+
+<font color="#0000ff">! ******************************************************************************</font>
+<font color="#0000ff">! * - Nom du fichier : test30.f90</font>
+<font color="#0000ff">! *</font>
+<font color="#0000ff">! * - Description : lecture des joints dans un maillage MED.</font>
+<font color="#0000ff">! *</font>
+<font color="#0000ff">! ******************************************************************************</font>
+
+<span style="background-color: #ff0000"><font color="#ffffff">p</font></span>rogr<span style="background-color: #ffff00"><font color="#0000ff">a</font></span>m test30
+
+<span style="background-color: #ff0000"><font color="#ffffff">  i</font></span>mp<span style="background-color: #ffff00"><font color="#0000ff">l</font></span>icit <font color="#2e8b57"><b>none</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">  i</font></span>nc<span style="background-color: #ffff00"><font color="#0000ff">l</font></span>ude <font color="#ff00ff">'med.hf'</font>
+<font color="#0000ff">!</font>
+<font color="#0000ff">!</font>
+<span style="background-color: #ff0000"><font color="#ffffff">  i</font></span>nt<span style="background-color: #ffff00"><font color="#0000ff">e</font></span>ger      ret,cret,fid
+<span style="background-color: #ff0000"><font color="#ffffff">  c</font></span>ha<span style="background-color: #ffff00"><font color="#0000ff">r</font></span>acter<font color="#a52a2a"><b>*</b></font><font color="#ff00ff">32</font> maa,maadst,corr, jnt
+<span style="background-color: #ff0000"><font color="#ffffff">  i</font></span>nt<span style="background-color: #ffff00"><font color="#0000ff">e</font></span>ger      mdim,njnt,ncor,domdst,nc,nent
+<span style="background-color: #ff0000"><font color="#ffffff">  c</font></span>ha<span style="background-color: #ffff00"><font color="#0000ff">r</font></span>acter<font color="#a52a2a"><b>*</b></font><font color="#ff00ff">32</font>  equ,ent, nodenn, nodent
+<span style="background-color: #ff0000"><font color="#ffffff">  c</font></span>ha<span style="background-color: #ffff00"><font color="#0000ff">r</font></span>acter<font color="#a52a2a"><b>*</b></font><font color="#ff00ff">200</font> des, dcornn, dcornt
+<span style="background-color: #ff0000"><font color="#ffffff">  i</font></span>nt<span style="background-color: #ffff00"><font color="#0000ff">e</font></span>ger       i,j,k
+<span style="background-color: #ff0000"><font color="#ffffff">  c</font></span>ha<span style="background-color: #ffff00"><font color="#0000ff">r</font></span>acter<font color="#a52a2a"><b>*</b></font><font color="#ff00ff">255</font> argc
+<span style="background-color: #ff0000"><font color="#ffffff">   c</font></span>h<span style="background-color: #ffff00"><font color="#0000ff">a</font></span>racter<font color="#a52a2a"><b>*</b></font><font color="#ff00ff">200</font> desc
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">t</font></span>eger <font color="#2e8b57"><b>type</b></font>
+
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">t</font></span>eger entlcl,geolcl, entdst, geodst
+
+<span style="background-color: #ff0000"><font color="#ffffff">   d</font></span>a<span style="background-color: #ffff00"><font color="#0000ff">t</font></span>a nodent <font color="#a52a2a"><b>/</b></font><font color="#ff00ff">&quot;CorresTria3&quot;</font><font color="#a52a2a"><b>/</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">   d</font></span>a<span style="background-color: #ffff00"><font color="#0000ff">t</font></span>a nodenn <font color="#a52a2a"><b>/</b></font><font color="#ff00ff">&quot;CorresNodes&quot;</font><font color="#a52a2a"><b>/</b></font>
+
+<span style="background-color: #ff0000"><font color="#ffffff">   p</font></span>r<span style="background-color: #ffff00"><font color="#0000ff">i</font></span>nt <font color="#ff00ff">'(A)'</font>,<font color="#ff00ff">&quot;Indiquez le fichier med a decrire : &quot;</font>
+<span style="background-color: #ff0000"><font color="#ffffff">   !</font></span><font color="#0000ff">!read(*,*) argc</font>
+<span style="background-color: #ff0000"><font color="#ffffff">   a</font></span>r<span style="background-color: #ffff00"><font color="#0000ff">g</font></span>c <font color="#a52a2a"><b>=</b></font> <font color="#ff00ff">&quot;test29.med&quot;</font>
+
+<span style="background-color: #ff0000"><font color="#ffffff">   !</font></span>  <font color="#a52a2a"><b>**</b></font> Ouverture du fichier en lecture seule <font color="#a52a2a"><b>**</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">   c</font></span>a<span style="background-color: #ffff00"><font color="#0000ff">l</font></span>l efouvr(fid,argc,MED_LECTURE, cret)
+<span style="background-color: #ff0000"><font color="#ffffff">   p</font></span>r<span style="background-color: #ffff00"><font color="#0000ff">i</font></span>nt <font color="#ff00ff">'(I1)'</font>,cret
+
+
+<span style="background-color: #ff0000"><font color="#ffffff">   !</font></span>  <font color="#a52a2a"><b>**</b></font> Lecture des infos sur le premier maillage <font color="#a52a2a"><b>**</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>f (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+      <font color="#a020f0">call</font> efmaai(fid,<font color="#ff00ff">1</font>,maa,mdim,<font color="#2e8b57"><b>type</b></font>,desc,cret)
+      <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,A,A,I3)'</font>,<font color="#ff00ff">&quot;Maillage de nom : &quot;</font>,maa,<font color="#ff00ff">&quot; et de dimension : &quot;</font>,<span style="background-color: #ffff00"><font color="#0000ff"> mdim</font></span>
+<span style="background-color: #ff0000"><font color="#ffffff">   e</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">d</font></span>if
+<span style="background-color: #ff0000"><font color="#ffffff">   p</font></span>r<span style="background-color: #ffff00"><font color="#0000ff">i</font></span>nt <font color="#ff00ff">'(I1)'</font>,cret
+
+
+<span style="background-color: #ff0000"><font color="#ffffff">   !</font></span>  <font color="#a52a2a"><b>**</b></font> Lecture du nombre de joints <font color="#a52a2a"><b>**</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>f (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+      <font color="#a020f0">call</font> efnjnt(fid,maa,njnt,cret)
+      <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+         <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,I3)'</font>,<font color="#ff00ff">&quot;Nombre de joints : &quot;</font>,njnt
+      <font color="#a52a2a"><b>endif</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">   e</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">d</font></span>if
+
+<span style="background-color: #ff0000"><font color="#ffffff">   !</font></span><font color="#a52a2a"><b>*</b></font><span style="background-color: #ffff00"><font color="#0000ff">*</font></span> Lecture de tous les joints <font color="#a52a2a"><b>**</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>f (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+      <font color="#a52a2a"><b>do</b></font> i<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>,njnt
+         <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,I3)'</font>,<font color="#ff00ff">&quot;Joint numero : &quot;</font>,i
+         <font color="#0000ff">!** Lecture des infos sur le joint **</font>
+         <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+            <font color="#a020f0">call</font> efjnti(fid,maa,i,jnt,des,domdst,maadst,cret)
+         <font color="#a52a2a"><b>endif</b></font>
+         <font color="#6a5acd">print</font> <font color="#ff00ff">'(I1)'</font>,cret
+         <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>.eq.</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+            <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,A)'</font>,<font color="#ff00ff">&quot;Nom du joint               : &quot;</font>,jnt
+            <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,A)'</font> ,<font color="#ff00ff">&quot;Description du joint       : &quot;</font>,des
+            <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,I3)'</font>,<font color="#ff00ff">&quot;Domaine en regard          : &quot;</font>,domdst
+            <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,A)'</font> ,<font color="#ff00ff">&quot;Maillage en regard         : &quot;</font>,maadst
+         <font color="#a52a2a"><b>endif</b></font>
+
+         nc<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">1</font>
+
+         <font color="#a52a2a"><b>do</b></font> <font color="#a52a2a"><b>while</b></font> (cret<font color="#a52a2a"><b>&gt;=</b></font><font color="#ff00ff">0</font>)
+
+            <font color="#a020f0">call</font> efjtco(fid,maa,jnt,nc,entlcl,geolcl,entdst,geodst,cret)
+            <font color="#6a5acd">print</font> <font color="#ff00ff">'(I3)'</font>,cret
+
+            nc<font color="#a52a2a"><b>=</b></font>nc<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>
+            <font color="#a52a2a"><b>if</b></font> (cret<font color="#a52a2a"><b>&gt;=</b></font><font color="#ff00ff">0</font>) <font color="#a52a2a"><b>then</b></font>
+               <font color="#a020f0">call</font> affCorr(fid,maa,jnt,entlcl,geolcl,entdst,geodst)
+            <font color="#a52a2a"><b>endif</b></font>
+
+         <font color="#a52a2a"><b>end do</b></font>
+
+
+
+      <font color="#a52a2a"><b>end do</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">   e</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">d</font></span> <font color="#a52a2a"><b>if</b></font>
+
+<font color="#0000ff">!  ** Fermeture du fichier   **</font>
+<span style="background-color: #ff0000"><font color="#ffffff">   c</font></span>a<span style="background-color: #ffff00"><font color="#0000ff">l</font></span>l efferm (fid,cret)
+<span style="background-color: #ff0000"><font color="#ffffff">   p</font></span>r<span style="background-color: #ffff00"><font color="#0000ff">i</font></span>nt <font color="#ff00ff">'(I2)'</font>,cret
+
+<font color="#0000ff">!  ** Code retour</font>
+<span style="background-color: #ff0000"><font color="#ffffff">   c</font></span>a<span style="background-color: #ffff00"><font color="#0000ff">l</font></span>l efexit(cret)
+
+<span style="background-color: #ff0000"><font color="#ffffff"> e</font></span>nd <span style="background-color: #ffff00"><font color="#0000ff">p</font></span>rogram test30
+
+
+<span style="background-color: #ff0000"><font color="#ffffff"> s</font></span>ubr<span style="background-color: #ffff00"><font color="#0000ff">o</font></span>utine affCorr(fid,maa,jnt,entlcl,geolcl,entdst,geodst)
+
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>m<span style="background-color: #ffff00"><font color="#0000ff">p</font></span>licit <font color="#2e8b57"><b>none</b></font>
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">c</font></span>lude <font color="#ff00ff">'med.hf'</font>
+
+<span style="background-color: #ff0000"><font color="#ffffff">   c</font></span>h<span style="background-color: #ffff00"><font color="#0000ff">a</font></span>racter<font color="#a52a2a"><b>*</b></font>(<font color="#a52a2a"><b>*</b></font>) maa,jnt
+<span style="background-color: #ff0000"><font color="#ffffff">   c</font></span>h<span style="background-color: #ffff00"><font color="#0000ff">a</font></span>racter<font color="#a52a2a"><b>*</b></font><font color="#ff00ff">200</font> des;
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">t</font></span>eger ret,cret,ncor,ntypnent,i,j,fid,nent,ntypent
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">t</font></span>eger entlcl,geolcl, entdst, geodst
+<span style="background-color: #ff0000"><font color="#ffffff">   i</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">t</font></span>eger, <font color="#2e8b57"><b>allocatable</b></font>, <font color="#2e8b57"><b>dimension</b></font>(:) :: cortab
+
+
+<span style="background-color: #ff0000"><font color="#ffffff">   c</font></span>a<span style="background-color: #ffff00"><font color="#0000ff">l</font></span>l efjnco(fid,maa,jnt,entlcl,geolcl,entdst,geodst,ncor,cret)
+<span style="background-color: #ff0000"><font color="#ffffff">   p</font></span>r<span style="background-color: #ffff00"><font color="#0000ff">i</font></span>nt <font color="#ff00ff">'(I3,i5)'</font>,cret,ncor
+
+
+<span style="background-color: #ff0000"><font color="#ffffff">   !</font></span><font color="#a52a2a"><b>*</b></font><span style="background-color: #ffff00"><font color="#0000ff">*</font></span> Lecture des correspondances sur les differents types d<font color="#ff00ff">'entites co</font><span style="background-color: #ffff00"><font color="#0000ff">nnus a priori **</font></span>
+<font color="#ff00ff">   if (cret.eq.0) then</font>
+
+<font color="#ff00ff">      print '</font>(A,I4,A,I4,A,I4,A,I4,A)<font color="#ff00ff">','</font>correspondance entre les types : <span style="background-color: #ffff00"><font color="#0000ff">(',entlcl,'/',geolcl,') et (',entdst,'/',geodst,')'</font></span>
+      <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,I4)'</font>,<font color="#ff00ff">'nombre de type de couples d''entite en regard '</font>,nc<span style="background-color: #ffff00"><font color="#0000ff">or</font></span>
+
+      <font color="#a020f0">call</font> flush(<font color="#ff00ff">6</font>)
+
+      <font color="#a52a2a"><b>allocate</b></font>(cortab(ncor<font color="#a52a2a"><b>*</b></font><font color="#ff00ff">2</font>),STAT<font color="#a52a2a"><b>=</b></font>ret)
+      <font color="#a020f0">call</font> efjntl(fid,maa,jnt,cortab,ncor,entlcl,geolcl,entdst,geodst,cr<span style="background-color: #ffff00"><font color="#0000ff">et)</font></span>
+      <font color="#a52a2a"><b>do</b></font> j<font color="#a52a2a"><b>=</b></font><font color="#ff00ff">0</font>,(ncor<font color="#a52a2a"><b>-</b></font><font color="#ff00ff">1</font>)
+         <font color="#6a5acd">print</font> <font color="#ff00ff">'(A,I3,A,I4,A,I4)'</font>,<font color="#ff00ff">&quot;Correspondance &quot;</font>,j<font color="#a52a2a"><b>+</b></font><font color="#ff00ff">1</font>,<font color="#ff00ff">&quot; : &quot;</font>,cortab(<font color="#ff00ff">2</font><font color="#a52a2a"><b>*</b></font>j<span style="background-color: #ffff00"><font color="#0000ff">+1),&quot; et &quot;,cortab(2*j+2)</font></span>
+      <font color="#a52a2a"><b>end do</b></font>
+      <font color="#a52a2a"><b>deallocate</b></font>(cortab)
+<span style="background-color: #ff0000"><font color="#ffffff">   e</font></span>n<span style="background-color: #ffff00"><font color="#0000ff">d</font></span> <font color="#a52a2a"><b>if</b></font>
+
+
+
+<span style="background-color: #ff0000"><font color="#ffffff">   r</font></span>e<span style="background-color: #ffff00"><font color="#0000ff">t</font></span>urn
+<span style="background-color: #ff0000"><font color="#ffffff"> e</font></span>nd <span style="background-color: #ffff00"><font color="#0000ff">s</font></span>ubroutine affCorr
+
+
+
+</pre>
+</body>
+</html>

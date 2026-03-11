@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -18,24 +18,17 @@
 
 #include <med_outils.h>
 #include <med.h>
+#include <med_config.h>
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef MAJUSCULES
-#define nedfnent NOMF(EDFNENT)
-#define nedfnoel NOMF(EDFNOEL)
-#define nedfnoee NOMF(EDFNOEE)
-#define nedfelee NOMF(EDFELEE)
-#define nedfelel NOMF(EDFELEL)
-#define nedfg2fc NOMF(EDFG2FC)
-#else
-#define nedfnent NOMF(edfnent)
-#define nedfnoel NOMF(edfnoel)
-#define nedfnoee NOMF(edfnoee)
-#define nedfelee NOMF(edfelee)
-#define nedfelel NOMF(edfelel)
-#define nedfg2fc NOMF(edfg2fc)
-#endif
+#define nedfnent F77_FUNC(edfnent,EDFNENT)
+#define nedfnoel F77_FUNC(edfnoel,EDFNOEL)
+#define nedfnoee F77_FUNC(edfnoee,EDFNOEE)
+#define nedfelee F77_FUNC(edfelee,EDFELEE)
+#define nedfelel F77_FUNC(edfelel,EDFELEL)
+#define nedfg2fc F77_FUNC(edfg2fc,EDFG2FC)
+
 
 #ifdef PPRO_NT
 med_int 

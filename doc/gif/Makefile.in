@@ -40,14 +40,16 @@ DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
 	$(top_srcdir)/config/automake.common
 subdir = doc/gif
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_f90.m4 \
-	$(top_srcdir)/config/ac_check_hdf5.m4 \
-	$(top_srcdir)/config/ac_check_hosttag.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
+	$(top_srcdir)/config/med_check_f90.m4 \
+	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_mesgerr.m4 \
+	$(top_srcdir)/config/med_check_sizeof_medint.m4 \
 	$(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
-CONFIG_HEADER = $(top_builddir)/include/med/med_config.h
+CONFIG_HEADER = $(top_builddir)/include/med_config.h
 CONFIG_CLEAN_FILES =
 SOURCES =
 DIST_SOURCES =
@@ -104,6 +106,7 @@ LIBOBJS = @LIBOBJS@
 LIBS = @LIBS@
 LIBTOOL = @LIBTOOL@
 LN_S = @LN_S@
+LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
 OBJEXT = @OBJEXT@

@@ -17,13 +17,11 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
-#include <string.h>
 #include <stdlib.h>
-
 #include <stdio.h>
-#include <time.h>
 
 #ifdef PPRO_NT
 // Windows Header Files:
@@ -89,7 +87,7 @@ MEDunvCr(med_idt fid, char *maa)
   nSize = strlen(nomu)-1;
   if ( sprintf(&nomu[nSize]," %hu",tp.millitm) < 0 ) return -1;
 #else
-  if (cuserid(nomu) == (void*) NULL) return -1;
+  if ( !cuserid(nomu) ) return -1;
   strcat(nomu," ");
   temps=time(&temps);
   strcat(nomu,ctime(&temps));

@@ -125,7 +125,8 @@ C          Lecture des numeros de familles
      &                       cret)
 	   print *,cret
 	   if (cret .ne. 0 ) then
-	      print *,'Erreur lecture des numeros de famille des polygones'
+	      print *,'Erreur lecture des numeros de famille des
+     & polygones'
 	      call efexit(-1)
 	   endif      
 	   print *,'Lecture des numeros de famille'

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -18,50 +18,30 @@
 
 #include <med_outils.h>
 #include <med.h>
+#include <med_config.h>
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef MAJUSCULES
-#define nedfcone NOMF(EDFCONE)
-#define nedfconl NOMF(EDFCONL)
-#define nedfcooe NOMF(EDFCOOE)
-#define nedfcool NOMF(EDFCOOL)
-#define nedfnema NOMF(EDFNEMA)
-#define nedfnome NOMF(EDFNOME)
-#define nedfnoml NOMF(EDFNOML)
-#define nedfnume NOMF(EDFNUME)
-#define nedfnuml NOMF(EDFNUML)
-#define nedfpgce NOMF(EDFPGCE)
-#define nedfpgcl NOMF(EDFPGCL)
-#define nedfpygi NOMF(EDFPYGI)
-#define nedfpece NOMF(EDFPECE)
-#define nedfpecl NOMF(EDFPECL)
-#define nedfpyei NOMF(EDFPYEI)
-#define nedficoe NOMF(EDFICOE)
-#define nedficol NOMF(EDFICOL)
-#define nedfscoe NOMF(EDFSCOE)
-#define nedfscol NOMF(EDFSCOL)
-#else
-#define nedfcone NOMF(edfcone)
-#define nedfconl NOMF(edfconl)
-#define nedfcooe NOMF(edfcooe)
-#define nedfcool NOMF(edfcool)
-#define nedfnema NOMF(edfnema)
-#define nedfnome NOMF(edfnome)
-#define nedfnoml NOMF(edfnoml)
-#define nedfnume NOMF(edfnume)
-#define nedfnuml NOMF(edfnuml)
-#define nedfpgce NOMF(edfpgce)
-#define nedfpgcl NOMF(edfpgcl)
-#define nedfpygi NOMF(edfpygi)
-#define nedfpece NOMF(edfpece)
-#define nedfpecl NOMF(edfpecl)
-#define nedfpyei NOMF(edfpyei)
-#define nedficoe NOMF(edficoe)
-#define nedficol NOMF(edficol)
-#define nedfscoe NOMF(edfscoe)
-#define nedfscol NOMF(edfscol)
-#endif
+#define nedfcone F77_FUNC(edfcone,EDFCONE)
+#define nedfconl F77_FUNC(edfconl,EDFCONL)
+#define nedfcooe F77_FUNC(edfcooe,EDFCOOE)
+#define nedfcool F77_FUNC(edfcool,EDFCOOL)
+#define nedfnema F77_FUNC(edfnema,EDFNEMA)
+#define nedfnome F77_FUNC(edfnome,EDFNOME)
+#define nedfnoml F77_FUNC(edfnoml,EDFNOML)
+#define nedfnume F77_FUNC(edfnume,EDFNUME)
+#define nedfnuml F77_FUNC(edfnuml,EDFNUML)
+#define nedfpgce F77_FUNC(edfpgce,EDFPGCE)
+#define nedfpgcl F77_FUNC(edfpgcl,EDFPGCL)
+#define nedfpygi F77_FUNC(edfpygi,EDFPYGI)
+#define nedfpece F77_FUNC(edfpece,EDFPECE)
+#define nedfpecl F77_FUNC(edfpecl,EDFPECL)
+#define nedfpyei F77_FUNC(edfpyei,EDFPYEI)
+#define nedficoe F77_FUNC(edficoe,EDFICOE)
+#define nedficol F77_FUNC(edficol,EDFICOL)
+#define nedfscoe F77_FUNC(edfscoe,EDFSCOE)
+#define nedfscol F77_FUNC(edfscol,EDFSCOL)
+
 
 #ifdef PPRO_NT
 med_int 

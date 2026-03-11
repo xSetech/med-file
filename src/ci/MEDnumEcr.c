@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <stdlib.h>
@@ -84,7 +85,7 @@ MEDnumEcr(med_idt fid,char *maa, med_int *num, med_int n,
    else
      root = geoid;
    dimd[0] = n;
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
    if ((ret = _MEDdatasetNumEcrire(root,MED_NOM_NUM,MED_INT64,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 				(unsigned char*) num)) < 0)
      return -1;

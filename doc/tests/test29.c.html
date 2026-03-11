@@ -1,0 +1,103 @@
+<html>
+<head>
+<title>~/SRC/med_fichier2.3.0.src/tests/c/test29.c.html</title>
+<meta name="Generator" content="Vim/6.3">
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-15">
+</head>
+<body bgcolor="#ffffff" text="#000000">
+<pre>
+<font color="#ff0000ff">/*</font><font color="#ff0000ff">************************************************************************</font>
+<font color="#ff0000ff">* COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
+<font color="#ff0000ff">* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#ff0000ff">* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#ff0000ff">* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#ff0000ff">* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#ff0000ff">*  </font>
+<font color="#ff0000ff">* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#ff0000ff">* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#ff0000ff">* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#ff0000ff">* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#ff0000ff">*</font>
+<font color="#ff0000ff">* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#ff0000ff">* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#ff0000ff">* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#ff0000ff">*</font>
+<font color="#ff0000ff">************************************************************************</font><font color="#ff0000ff">*/</font>
+
+<font color="#ff0000ff">/*</font><font color="#ff0000ff">*****************************************************************************</font>
+<font color="#ff0000ff"> * - Nom du fichier : test29.c</font>
+<font color="#ff0000ff"> *</font>
+<font color="#ff0000ff"> * - Description : ecriture d'un joint dans un maillage MED </font>
+<font color="#ff0000ff"> *</font>
+<font color="#ff0000ff"> ****************************************************************************</font><font color="#ff0000ff">*/</font>
+
+<font color="#ffa020f0">#include </font><font color="#ffff00ff">&lt;med.h&gt;</font>
+<font color="#ffa020f0">#include </font><font color="#ffff00ff">&lt;med_utils.h&gt;</font>
+<font color="#ffa020f0">#include </font><font color="#ffff00ff">&lt;stdio.h&gt;</font>
+<font color="#ffa020f0">#include </font><font color="#ffff00ff">&lt;string.h&gt;</font>
+<font color="#ffa020f0">#include </font><font color="#ffff00ff">&lt;stdlib.h&gt;</font>
+
+<font color="#ff2e8b57"><b>int</b></font> main (<font color="#ff2e8b57"><b>int</b></font> argc, <font color="#ff2e8b57"><b>char</b></font> **argv)
+{
+  med_idt fid;
+
+  <font color="#ff2e8b57"><b>char</b></font> maa[MED_TAILLE_NOM+<font color="#ffff00ff">1</font>]= <font color="#ffff00ff">&quot;maa1&quot;</font>;
+  <font color="#ff2e8b57"><b>char</b></font> jnt[MED_TAILLE_NOM+<font color="#ffff00ff">1</font>] = <font color="#ffff00ff">&quot;joint&quot;</font>;
+  <font color="#ff2e8b57"><b>char</b></font> des_jnt[MED_TAILLE_DESC+<font color="#ffff00ff">1</font>] = <font color="#ffff00ff">&quot;joint avec le sous-domaine 2&quot;</font>;
+  <font color="#ff2e8b57"><b>char</b></font> maa_distant[MED_TAILLE_NOM+<font color="#ffff00ff">1</font>]= <font color="#ffff00ff">&quot;maa1&quot;</font>;
+  med_int dom_dist = <font color="#ffff00ff">2</font>;
+
+  med_int mdim = <font color="#ffff00ff">3</font>;
+  med_int ncor = <font color="#ffff00ff">3</font>;
+  med_int cor[<font color="#ffff00ff">6</font>] = {<font color="#ffff00ff">1</font>,<font color="#ffff00ff">2</font>,<font color="#ffff00ff">3</font>,<font color="#ffff00ff">4</font>,<font color="#ffff00ff">5</font>,<font color="#ffff00ff">6</font>};
+  med_int cor2[<font color="#ffff00ff">6</font>] = {<font color="#ffff00ff">10</font>,<font color="#ffff00ff">20</font>,<font color="#ffff00ff">30</font>,<font color="#ffff00ff">40</font>,<font color="#ffff00ff">50</font>,<font color="#ffff00ff">60</font>};
+
+  <font color="#ff0000ff">/*</font><font color="#ff0000ff"> Creation du fichier &quot;test29.med&quot; </font><font color="#ff0000ff">*/</font>
+  <font color="#ffa52a2a"><b>if</b></font> ((fid = MEDouvrir(<font color="#ffff00ff">&quot;test29.med&quot;</font>,MED_CREATION)) &lt; <font color="#ffff00ff">0</font>) {
+    MESSAGE(<font color="#ffff00ff">&quot;Erreur a la creation du fichier test29.med&quot;</font>);
+    <font color="#ffa52a2a"><b>return</b></font> -<font color="#ffff00ff">1</font>;
+  }
+
+  <font color="#ff0000ff">/*</font><font color="#ff0000ff"> Creation du maillage </font><font color="#ff0000ff">*/</font>
+  <font color="#ffa52a2a"><b>if</b></font> (MEDmaaCr(fid,maa,<font color="#ffff00ff">3</font>,MED_NON_STRUCTURE,
+                   <font color="#ffff00ff">&quot;Un maillage pour test29&quot;</font>) &lt; <font color="#ffff00ff">0</font>) {
+    MESSAGE(<font color="#ffff00ff">&quot;Erreur a la creation du maillage&quot;</font>);
+    <font color="#ffa52a2a"><b>return</b></font> -<font color="#ffff00ff">1</font>;
+  }
+
+  <font color="#ff0000ff">/*</font><font color="#ff0000ff"> Creation du joint </font><font color="#ff0000ff">*/</font>
+  <font color="#ffa52a2a"><b>if</b></font> (MEDjointCr(fid,maa,jnt,des_jnt,dom_dist,maa_distant) &lt; <font color="#ffff00ff">0</font>) {
+    MESSAGE(<font color="#ffff00ff">&quot;Erreur a la creation du joint&quot;</font>);
+    <font color="#ffa52a2a"><b>return</b></font> -<font color="#ffff00ff">1</font>;
+  }
+
+  <font color="#ff0000ff">/*</font><font color="#ff0000ff"> Ecriture de la correspondance Noeud, Noeud </font><font color="#ff0000ff">*/</font>
+  <font color="#ffa52a2a"><b>if</b></font> (MEDjointEcr(fid,maa,jnt,cor,ncor,
+                      MED_NOEUD,<font color="#ffff00ff">0</font>,MED_NOEUD,<font color="#ffff00ff">0</font>) &lt; <font color="#ffff00ff">0</font>) {
+    MESSAGE(<font color="#ffff00ff">&quot;Erreur a l'ecriture du tableau des correspondances (noeud,noeud)&quot;</font>);
+    <font color="#ffa52a2a"><b>return</b></font> -<font color="#ffff00ff">1</font>;
+  }
+
+
+  <font color="#ff0000ff">/*</font><font color="#ff0000ff"> Ecriture de la correspondance Noeud Maille </font><font color="#ff0000ff">*/</font>
+  <font color="#ffa52a2a"><b>if</b></font> (MEDjointEcr(fid,maa,jnt,cor2,ncor,
+                      MED_NOEUD,<font color="#ffff00ff">0</font>,MED_MAILLE,MED_TRIA3) &lt; <font color="#ffff00ff">0</font>) {
+    MESSAGE(<font color="#ffff00ff">&quot;Erreur a l'ecriture du tableau des correspondances (noeud,maille TRIA3)&quot;</font>);
+    <font color="#ffa52a2a"><b>return</b></font> -<font color="#ffff00ff">1</font>;
+  }
+
+  <font color="#ff0000ff">/*</font><font color="#ff0000ff"> Fermeture du fichier </font><font color="#ff0000ff">*/</font>
+  <font color="#ffa52a2a"><b>if</b></font> (MEDfermer(fid) &lt; <font color="#ffff00ff">0</font>) {
+    MESSAGE(<font color="#ffff00ff">&quot;Erreur a la fermeture du fichier&quot;</font>);
+    <font color="#ffa52a2a"><b>return</b></font> -<font color="#ffff00ff">1</font>;
+  }
+
+  <font color="#ffa52a2a"><b>return</b></font> <font color="#ffff00ff">0</font>;
+}
+
+
+
+
+</pre>
+</body>
+</html>

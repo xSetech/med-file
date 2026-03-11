@@ -22,6 +22,7 @@
       integer MED_NOPG, MED_NOPF,MED_NOPDT
       integer MED_NONOR,MED_DIM1,MED_ALL
       character*32 MED_NOPFL,MED_NOGAUSS, MED_NOREF
+      character*32 MED_GAUSS_ELNO
 
       parameter (MED_MAILLE=0,MED_FACE=1,MED_ARETE=2,MED_NOEUD=3)
       parameter (MED_FULL_INTERLACE=0, MED_NO_INTERLACE=1)
@@ -52,6 +53,7 @@
       parameter (MED_NOPFL='                                ')
       parameter (MED_NOGAUSS='                                ')
       parameter (MED_NOREF='                                ')
+      parameter (MED_GAUSS_ELNO='MED_GAUSS_ELNO                  ')
 
       integer MED_NBR_GEOMETRIE_MAILLE
       integer MED_NBR_GEOMETRIE_FACE

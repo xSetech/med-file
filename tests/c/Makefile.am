@@ -9,21 +9,27 @@ testcdir = $(bindir)/testc
 testc_PROGRAMS = test1 test2 test3 test4 test5 test6  \
 test7  test8  test9  test10 test11 test12 \
 test13  test14 test15 test16 test17 test18 \
-test19 test20 test21 test22 test23 test24 test25 test26 test27 test28
+test19 test20 test21 test22 test23 test24 test25 test26 test27 test28 \
+test29 test30 test31 test32 test33
+
 
 
 TESTS = test1.sh test2.sh test3.sh test4.sh test5.sh test6.sh  \
 test7.sh  test8.sh  test9.sh  test10.sh test11.sh test12.sh \
 test13.sh  test14.sh test15.sh test16.sh test17.sh test18.sh \
 test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh \
-test25.sh test26.sh test27.sh test28.sh
+test25.sh test26.sh test27.sh test28.sh \
+test29.sh test30.sh test31.sh test32.sh test33.sh
+
 
 
 EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test5.sh test6.sh  \
 test7.sh  test8.sh  test9.sh  test10.sh test11.sh test12.sh \
 test13.sh  test14.sh test15.sh test16.sh test17.sh test18.sh \
 test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh \
-test25.sh test26.sh test27.sh test28.sh
+test25.sh test26.sh test27.sh test28.sh \
+test29.sh test30.sh test31.sh test32.sh test33.sh
+
 
 
 test1_LDADD = $(top_builddir)/src/libmed.la 
@@ -54,6 +60,11 @@ test25_LDADD = $(top_builddir)/src/libmed.la
 test26_LDADD = $(top_builddir)/src/libmed.la
 test27_LDADD = $(top_builddir)/src/libmed.la
 test28_LDADD = $(top_builddir)/src/libmed.la
+test29_LDADD = $(top_builddir)/src/libmed.la
+test30_LDADD = $(top_builddir)/src/libmed.la
+test31_LDADD = $(top_builddir)/src/libmed.la
+test32_LDADD = $(top_builddir)/src/libmed.la
+test33_LDADD = $(top_builddir)/src/libmed.la
 
 CLEANFILES = \
 ./test1.med\
@@ -72,6 +83,8 @@ CLEANFILES = \
 ./test23.med\
 ./test25.med\
 ./test27.med\
+./test29.med\
+./test31.med\
 ./test10.dump\
 ./test12.dump\
 ./test14.dump\
@@ -84,6 +97,8 @@ CLEANFILES = \
 ./test23.dump\
 ./test25.dump\
 ./test27.dump\
+./test29.dump\
+./test31.dump\
 ./test2.dump\
 ./test4.dump\
 ./test6.dump\

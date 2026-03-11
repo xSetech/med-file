@@ -19,6 +19,7 @@
 
 #include <med_outils.h>
 #include <med.h>
+#include <med_config.h>
 
 #include <stdlib.h>
 #include <string.h>

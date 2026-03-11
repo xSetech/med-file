@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,32 +17,22 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 #include <stdlib.h>
 #include <string.h>
 
 
-#ifdef MAJUSCULES
-#define nedfscac NOMF(EDFSCAC)
-#define nedfscee NOMF(EDFSCEE)
-#define nedfscfe NOMF(EDFSCFE)
-#define nedfnsca NOMF(EDFNSCA)
-#define nedfscai NOMF(EDFSCAI)
-#define nedfnspd NOMF(EDFNSPD)
-#define nedfspdi NOMF(EDFSPDI)
-#define nedfscel NOMF(EDFSCEL)
-#define nedfscfl NOMF(EDFSCFL)
-#else
-#define nedfscac NOMF(edfscac)
-#define nedfscee NOMF(edfscee)
-#define nedfscfe NOMF(edfscfe)
-#define nedfnsca NOMF(edfnsca)
-#define nedfscai NOMF(edfscai)
-#define nedfnspd NOMF(edfnspd)
-#define nedfspdi NOMF(edfspdi)
-#define nedfscel NOMF(edfscel)
-#define nedfscfl NOMF(edfscfl)
-#endif
+#define nedfscac F77_FUNC(edfscac,EDFSCAC)
+#define nedfscee F77_FUNC(edfscee,EDFSCEE)
+#define nedfscfe F77_FUNC(edfscfe,EDFSCFE)
+#define nedfnsca F77_FUNC(edfnsca,EDFNSCA)
+#define nedfscai F77_FUNC(edfscai,EDFSCAI)
+#define nedfnspd F77_FUNC(edfnspd,EDFNSPD)
+#define nedfspdi F77_FUNC(edfspdi,EDFSPDI)
+#define nedfscel F77_FUNC(edfscel,EDFSCEL)
+#define nedfscfl F77_FUNC(edfscfl,EDFSCFL)
+		      
 
 #ifdef PPRO_NT
 med_int

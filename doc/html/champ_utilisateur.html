@@ -1,6 +1,6 @@
 <HTML>
 <HEAD>
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
 <!--debut bandeau-->&nbsp;
@@ -12,7 +12,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
- Documentation de la bibliothèque MED-fichier V2.2 : Guide d'utilisation - Module "MED_Champ".
+ Documentation de la bibliothèque MED-fichier V2.3 : Guide d'utilisation - Module "MED_Champ".
 </CENTER> 
 </FONT>
 </H2>
@@ -73,8 +73,7 @@
 Les routines disponibles permettent de :
 <UL>
 <LI> Créer un champ.
-<LI> Créer un lien vers un fichier distant (les résultats peuvent porter sur les entités d'un maillage stocké dans un fichier distant) 
-     (NOUVELLE FONCTIONNALITE).
+<LI> Créer un lien vers un fichier distant (les résultats peuvent porter sur les entités d'un maillage stocké dans un fichier distant).
 <LI> Ecrire des valeurs de résultat dans un champ portant sur les entités d'un maillage qui peut être local (dans le même fichier) ou distant (le maillage
      est contenu dans un autre fichier). 
      Les valeurs peuvent porter sur :
@@ -87,18 +86,18 @@ Les routines disponibles permettent de :
      <ul>
      <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
      <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
-     <li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+     <li> Une référence à un élément de référence de la localisation des points de Gauss.
      </uL>
-<LI> Lire le nombre de lien vers des fichiers distants dans un fichier (NOUVELLE FONCTIONNALITE).
-<LI> Lire les informations sur un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
-<LI> Lire la taille d'un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
-<LI> Lire un lien vers un fichier distant (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de lien vers des fichiers distants dans un fichier.
+<LI> Lire les informations sur un lien vers un fichier distant.
+<LI> Lire la taille d'un lien vers un fichier distant.
+<LI> Lire un lien vers un fichier distant.
 <LI> Lire le nombre de champ dans un fichier ou de composantes dans un champ.
 <LI> Lire les informations sur un champ.
 <LI> Lire le nombre de pas de temps (séquence de calcul) dans un champ.
 <LI> Lire les informations sur un pas de temps (séquence de calcul).
-<LI> Lire le nombre de maillages référencés dans un pas de temps (séquence de calcul) (NOUVELLE FONCTIONNALITE).
-<LI> Lire les informations sur les valeurs référencées par un maillage dans une séquence de calcul (NOUVELLE FONCTIONNALITE).
+<LI> Lire le nombre de maillages référencés dans un pas de temps (séquence de calcul).
+<LI> Lire les informations sur les valeurs référencées par un maillage dans une séquence de calcul.
 <LI> Lire le nombre de valeur à lire dans un champ pour un type géométrique d'entité donné, une  
      séquence de calcul donnée et un maillage donné.
 <LI> Lire des valeurs dans un champ sur les entités d'un maillage qui peut être local (dans le même fichier) ou distant (le maillage
@@ -113,7 +112,7 @@ Les routines disponibles permettent de :
      <ul>
      <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
      <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
-     <li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+     <li> Une référence à un élément de référence de la localisation des points de Gauss.
      </uL>
 </UL>
 </P> 
@@ -166,7 +165,7 @@ Ces valeurs peuvent être associées à
 <ul>
 <li> Une séquence de calcul : pas de temps et/ou numéro d'ordre.
 <li> Une référence à un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
-<li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+<li> Une référence à un élément de référence de la localisation des points de Gauss.
 </uL>
 </P>
 
@@ -178,7 +177,7 @@ Remarques :
      distant.
 <LI> Pour un même type d'entité et pour une même séquence de calcul, il est
      possible d'écrire des valeurs portant sur les entités de plusieurs
-     maillages (NOUVEAU !). Le premier appel à <i>MEDchampEcr/efchae</i>
+     maillages. Le premier appel à <i>MEDchampEcr/efchae</i>
      pour une même séquence de calcul sur un type d'entité définit le maillage
      par défaut. 
 <LI> Dans un même champ, il n'est pas possible de référencer un maillage local
@@ -381,7 +380,7 @@ Le modèle d'accès complet en lecture au(x) champ(s) d'un fichier MED consiste à 
 Remarques :
 <ul>
 <li> Ce mode d'accès aux champs d'une fichier MED est un mode d'accès exhaustif qui garantit
-     de pouvoir lire tous les champs de tous les fichiers MED V2.2.
+     de pouvoir lire tous les champs de tous les fichiers MED V2.3.
      Vous pouvez cependant choisir de définir un mode d'accès plus restreint notamment si vous ne pouvez pas gérer :
      <ul>
      <li> Les séquences de calcul. 
@@ -548,7 +547,7 @@ Les valeurs peuvent porter sur :
 Les valeurs lues peuvent être associées à
 <ul>
 <li> Un profil : sélection selon une composante du champ et/ou un sous-ensemble des entités d'un même type géométrique.
-<li> Une référence à un élément de référence de la localisation des points de Gauss (NOUVEAU !).
+<li> Une référence à un élément de référence de la localisation des points de Gauss.
 </uL>
 </P>
 
@@ -707,6 +706,10 @@ Remarques :
 <LI> A une séquence de calcul donnée, un type d'entité donné et pour un maillage donné, on ne peut référencer
      qu'un seul élément de référence de localisation des points de Gauss. La définition de la localisation
      des points de Gauss est obligatoire si on définit des valeurs sur les points de Gauss dans un champ.
+     Cependant si les points de Gauss se confondent avec les noeuds de l'élément, 
+     le mot clé <i>MED_GAUSS_ELNO</i> doit être utilisé dans la routine <i>MEDchampEcr/efchae</i>. 
+     Ce mot clé indique qu'il est inutile de créer une localisation factice avec des poids qui ne signifient rien 
+     et des coordonnées des points de Gauss identiques à celles des noeuds.
 </ul>
 </P>
 

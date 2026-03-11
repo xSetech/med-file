@@ -13,6 +13,8 @@ EXTRA_DIST = \
 ./test23.dump\
 ./test25.dump\
 ./test27.dump\
+./test29.dump\
+./test31.dump\
 ./test2.dump\
 ./test4.dump\
 ./test6.dump\

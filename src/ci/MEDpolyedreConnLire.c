@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -95,7 +96,7 @@ MEDpolyedreConnLire(med_idt fid,char *maa,med_int *indexp,med_int np,med_int *in
        return -1;
      }
 
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
    if ((ret = _MEDdatasetNumLire(geoid,nom_dataset1,MED_INT64,MED_NO_INTERLACE,1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,
 				 (unsigned char*) indexp)) < 0)
      return -1;

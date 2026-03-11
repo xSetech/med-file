@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,45 +17,29 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include <stdio.h>
 
-#ifdef MAJUSCULES
-#define nedfchac  NOMF(EDFCHAC)
-#define nedfchae  NOMF(EDFCHAE)
-#define nedfchal  NOMF(EDFCHAL)
-#define nedfchai  NOMF(EDFCHAI)
-#define nedfncha  NOMF(EDFNCHA)
-#define nedfnref  NOMF(EDFNREF)
-#define nedfnval  NOMF(EDFNVAL)
-#define nedfnpdt  NOMF(EDFNPDT)
-#define nedfpdti  NOMF(EDFPDTI)
-#define nedfrefi  NOMF(EDFREFI)
-#define nedfliee  NOMF(EDFLIEE)
-#define nedfnlie  NOMF(EDFNLIE)
-#define nedfliei  NOMF(EDFLIEI)
-#define nedfnvli  NOMF(EDFNVLI)
-#define nedfliel  NOMF(EDFLIEL)
-#else
-#define nedfchac  NOMF(edfchac)
-#define nedfchae  NOMF(edfchae)
-#define nedfchal  NOMF(edfchal)
-#define nedfchai  NOMF(edfchai)
-#define nedfncha  NOMF(edfncha)
-#define nedfnref  NOMF(edfnref)
-#define nedfnval  NOMF(edfnval)
-#define nedfnpdt  NOMF(edfnpdt)
-#define nedfpdti  NOMF(edfpdti)
-#define nedfrefi  NOMF(edfrefi)
-#define nedfliee  NOMF(edfliee)
-#define nedfnlie  NOMF(edfnlie)
-#define nedfliei  NOMF(edfliei)
-#define nedfnvli  NOMF(edfnvli)
-#define nedfliel  NOMF(edfliel)
-#endif
+#define nedfchac  F77_FUNC(edfchac,EDFCHAC)
+#define nedfchae  F77_FUNC(edfchae,EDFCHAE)
+#define nedfchal  F77_FUNC(edfchal,EDFCHAL)
+#define nedfchai  F77_FUNC(edfchai,EDFCHAI)
+#define nedfncha  F77_FUNC(edfncha,EDFNCHA)
+#define nedfnref  F77_FUNC(edfnref,EDFNREF)
+#define nedfnval  F77_FUNC(edfnval,EDFNVAL)
+#define nedfnpdt  F77_FUNC(edfnpdt,EDFNPDT)
+#define nedfpdti  F77_FUNC(edfpdti,EDFPDTI)
+#define nedfrefi  F77_FUNC(edfrefi,EDFREFI)
+#define nedfliee  F77_FUNC(edfliee,EDFLIEE)
+#define nedfnlie  F77_FUNC(edfnlie,EDFNLIE)
+#define nedfliei  F77_FUNC(edfliei,EDFLIEI)
+#define nedfnvli  F77_FUNC(edfnvli,EDFNVLI)
+#define nedfliel  F77_FUNC(edfliel,EDFLIEL)
+		       
 
 #ifdef PPRO_NT
 med_int
@@ -218,7 +202,7 @@ nedfchal(med_int *fid, char *maa, med_int *lon1, char *cha, med_int *lon2,
 
   ret = (med_int) MEDchampLire((med_idt) *fid, 
 			       (char *)fn1,(char *)fn2, (unsigned char *) val,
-			       (med_int) *interlace,
+			       (med_mode_switch) *interlace,
 			       (med_int) *numco,
 			       (char *) fs4,(char *) fs3,(med_mode_profil) *pflmod,
 			       (med_entite_maillage) *type_ent, 
@@ -227,13 +211,17 @@ nedfchal(med_int *fid, char *maa, med_int *lon1, char *cha, med_int *lon2,
 
   if (! strcmp(fs3,MED_NOPFL))
     strncpy(profil,MED_NOM_BLANC,MED_TAILLE_NOM);
-  else
+  else {
     strncpy(profil,fs3,MED_TAILLE_NOM);
+    _MEDfstring(profil,MED_TAILLE_NOM);
+  }
 
   if (! strcmp(fs4,MED_NOGAUSS))
     strncpy(locname,MED_NOM_BLANC,MED_TAILLE_NOM);
-  else
+  else {
     strncpy(locname,fs4,MED_TAILLE_NOM);
+    _MEDfstring(locname,MED_TAILLE_NOM);
+  }
 
   ret = 0;
 

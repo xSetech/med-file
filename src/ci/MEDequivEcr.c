@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -84,7 +85,7 @@ MEDequivEcr(med_idt fid, char *maa, char *eq, med_int *corr, med_int n,
 
   dimd[0] = 2*n;
 
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
   if ((ret =  _MEDdatasetNumEcrire(datagroup,MED_NOM_COR,MED_INT64,MED_NO_INTERLACE,MED_DIM1,MED_ALL,MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,dimd,
 				(unsigned char*) corr)) < 0)
     return -1;

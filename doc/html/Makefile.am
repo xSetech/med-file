@@ -20,6 +20,8 @@ doc_DATA = \
 ./menu.html\
 ./include_f.html\
 ./introduction.html\
+./joint_reference.html\
+./joint_utilisateur.html\
 ./maillage_reference.html\
 ./maillage_utilisateur.html\
 ./med_dump.html\
@@ -35,6 +37,7 @@ doc_DATA = \
 ./installation.html\
 ./scalaire_utilisateur.html\
 ./passageV2.1_V2.2.html\
+./passageV2.2_V2.3.html\
 ./exemple_utilisateur.html\
 ./profil_reference.html\
 ./point_de_gauss_reference.html\
@@ -60,6 +63,8 @@ EXTRA_DIST = \
 ./menu.html\
 ./include_f.html\
 ./introduction.html\
+./joint_reference.html\
+./joint_utilisateur.html\
 ./maillage_reference.html\
 ./maillage_utilisateur.html\
 ./med_dump.html\
@@ -75,6 +80,7 @@ EXTRA_DIST = \
 ./installation.html\
 ./scalaire_utilisateur.html\
 ./passageV2.1_V2.2.html\
+./passageV2.2_V2.3.html\
 ./exemple_utilisateur.html\
 ./profil_reference.html\
 ./point_de_gauss_reference.html\

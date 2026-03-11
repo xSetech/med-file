@@ -1,0 +1,285 @@
+ <HTML>
+<HEAD>
+
+   <TITLE>MED-fichier V2.3</TITLE>
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<!--debut bandeau-->&nbsp;
+
+<HR NOSHADE>
+
+<CENTER>
+<TABLE width=80%>
+<TR>
+<TD>
+<H2> <FONT COLOR="#FF0000">
+<CENTER>
+Documentation de la bibliothèque MED-fichier V2.3 : De la V2.2 à la V2.3
+</CENTER> 
+</FONT>
+</H2>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+<HR NOSHADE>
+
+<TABLE BGCOLOR=cyan width="100%" border="0" cellspacing="0" cellpading="3">
+<TR>
+<TH bgcolor=steelblue><font size=+1 color="white">Sommaire de la rubrique</font></TH>
+</TR>
+<TR>
+<TD>
+<UL>
+<LI> <A HREF="#1.">Introduction</A> 
+<LI> <A HREF="#2.">Evolutions apportées au modèle de données</A>
+<UL>
+<LI> <A HREF="#2.1">Support des maillages distribués</A>
+</ul>
+<LI> <A HREF="#2.2">Evolution apportées aux types pré-existants</A>
+<UL>
+<LI> <A HREF="#2.2.1">Numérotation globale des entités</A>
+</UL>
+<LI> <A HREF="#3.">Evolutions apportées à l'API de la bibliothèque</A>
+<UL>
+<LI> <A HREF="#3.1">Nouvelles fonctionnalités</A>
+<UL>
+<LI> <A HREF="#3.1.1">joints</A>
+<LI> <A HREF="#3.1.6">numérotation globale</A>
+</UL>
+</UL>
+<LI> <A HREF="#4.">Evolutions apportées aux utilitaires livrés avec la V2.3</A>
+<UL>
+<LI> <A HREF="#4.1">Utilitaire MDUMP</A>
+<LI> <A HREF="#4.2">Utilitaire MEDCONFORME</A>
+<LI> <A HREF="#4.3">Utilitaire MEDIMPORT</A>
+</UL>
+<LI> <A HREF="#maj">Mettre à jour une interface MED-fichier V2.2</A>
+<UL>
+<LI> <A HREF="#maj_joints">Prise en compte des joints</A>
+<LI> <A HREF="#maj_globale">Prise en compte de la numérotation globale des entités</A>
+</UL>
+</UL> 
+</TD>
+</TR>
+</TABLE>
+
+
+
+<HR NOSHADE><!-- ======================================================================= --><!--debut zone speciale a cette page-->
+
+<H1> <A NAME="1.">Introduction</A></H1>
+
+<p>
+Cette rubrique a pour objectif de faciliter le passage de 
+MED-fichier V2.2 à MED-fichier V2.3, elle s'adresse en premier lieu aux
+développeurs qui veulent mettre à niveau leur interface 
+avec la bibliothèque MED-fichier au sein d'un code.
+</p>
+
+<p>
+Précisons immédiatement que l'API de MED-fichier V2.3 
+est compatible a 100% par rapport  à MED-fichier V2.2 car 
+elle résulte uniquement de l'ajout de nouvelles fonctions 
+prenant en compte les joints et la numérotation globale.
+
+</p>
+
+<H1> <A NAME="2.">Evolutions apportées au modèle de données</A></H1>
+
+<H3> <A NAME="2.1">Support des maillages distribués</A></H3>
+
+<P>
+MED-fichier V2.3 donne la possibilité de stocker les informations nécessaires à
+la définition de maillages distribués sur plusieurs sous-domaines. Chaque maillage
+distribué peut être sauvegardé dans un fichier MED classique auquel peuvent 
+s'ajouter la définition :
+<ul>
+<li>      de « joints », les  raccords entre le maillage décrit et les maillages de sous-domaines voisins,
+<li>      d'une numérotation globale optionnelle des entités pour repérer les entités du domaine
+          considéré par rapport au domaine global.
+</ul>
+
+
+
+
+</P>
+
+<P>
+Pour plus de détails, 
+on peut consulter le <A target=root HREF="modele_de_donnees.html#package_joint">modèle de données</A>
+et le <A target=root HREF="joint_utilisateur.html"> guide d'utilisation du module "joint"</A>.
+
+</P>
+
+
+<H1> <A NAME="2.2">Evolutions apportées aux types de données pré-existants</A></H1>
+
+<H4> <A NAME="2.2.1">Numérotation globale des entités</A></H4>
+
+<P>
+Dans MED-fichier 2.3, on peut ajouter une numérotation globale optionnelleee à toute
+entité du maillage (noeud, arrete, ou maille). Le modèle de donnée a donc evolué pour
+supporter cette nouvelle fonctionalité, ceci en restant totalement compatible
+avec la version précédente de MED-fichier. Pour plus de détails, 
+on peut consulter le <A target=root HREF="modele_de_donnees.html#package_joint">modèle de données</A>.
+</P>
+
+<H1> <A NAME="3.">Evolutions apportées à l'API de la bibliothèque</A></H1>
+
+<H3> <A NAME="3.1">Nouvelles fonctionnalités</A></H3>
+
+<H4> <A NAME="3.1.1">Ecriture et lecture des joints associés à un maillage particulier</A></H4>
+
+
+<P>
+L'API de MED-fichier V2.3 propose des routines pour écrire/lire le 
+contenu de joints associés à un maillage. Comme décrit dans le 
+<a href="modele_de_donnees.html#package_joint"> modele
+de données</a>, un joint est une aggrégation de correspondances 
+entre entités de même type ou non :
+<ul>
+<li> A l'écriture :
+<ul>
+<li> La routine <i><a href="joint_reference.html#MEDjointCr">MEDjointCr</a>/<a href="joint_reference.html#efjntc">efjntc</a></i> permet de créer
+un joint dans un fichier.
+<li> La routine <i><a href="joint_reference.html#MEDjointEcr">MEDjointEcr</a>/<a href="joint_reference.html#efjnte">efjnte</a></i> permet 
+d'écrire le contenu d'une correspondance dans un joint
+</UL>
+<LI> A la lecture :
+<ul>
+<li> La routine <i><a href="joint_reference.html#MEDnJoint">MEDnJoint</a>/<a href="joint_reference.html#efnjnt">efnjnt</a></i> 
+   permet de lire le nombre de joints associé à un maillage dans un fichier.
+<li> La routine <i><a href="joint_reference.html#MEDjointInfo">MEDjointInfo</a>/<a href="joint_reference.html#efjnti">efjnti</a></i> 
+   permet de lire les informations sur un joint.
+<li> La routine <i><a href="joint_reference.html#MEDjointnCorres">MEDjointnCorres</a>/<a href="joint_reference.html#efjnco">efjnco</a></i> 
+   permet de lire le nombre de correspondances d'un type donné qui composent un joint.
+<li> La routine <i><a href="joint_reference.html#MEDjointTypeCorres">MEDjointTypeCorres</a>/<a href="joint_reference.html#efjtco">efjtco</a></i> 
+   permet de lire les informations sur une correspondance qui compose un joint.
+<li> La routine <i><a href="joint_reference.html#MEDjointLire">MEDjointLire</a>/<a href="joint_reference.html#efjntl">efjntl</a></i> permet 
+de lire le contenu d'une correspondance qui compose un joint.
+   
+</ul>
+
+</ul>
+</P>
+
+<P>
+La description de ces routines est disponible dans le <a href="joint_reference.html">guide de référence</a>.
+Le mode d'utilisation de ces routines est fourni par le <a href="joint_utilisateur.html">guide d'utilisation</A>. 
+</P>
+
+
+<H4> <A NAME="3.1.1">Ecriture et lecture d'une numérotation globale associée à des entités du maillage</A></H4>
+
+
+<ul>
+<li> A l'écriture :
+<ul>
+<li> La routine <i><a href="joint_reference.html#MEDglobalNumEcr">MEDglobalNumEcr</a>/<a href="joint_reference.html#efgnme">efgnme</a></i> permet 
+d'ajouter une numérotation globale optionnelle sur des entités composant un maillage.
+</UL>
+<LI> A la lecture :
+<ul>
+<li> La routine <i><a href="joint_reference.html#MEDglobalNumLire">MEDglobalNumLire</a>/<a href="joint_reference.html#efgnml">efgnml</a></i> permet 
+de lire  une numérotation globale éventuellement associée  sur des entités composant un maillage.
+</UL>
+</UL>
+
+
+
+<H1> <A NAME="4.">Evolutions apportées aux utilitaires</A></H1>
+
+<H3> <A NAME="4.1">Utilitaire MDUMP</A></H3>
+
+<P>
+L'utilitaire <i>mdump</i> prend compte l'ensemble des évolutions
+du modèle et fonctionnelles pré-citées.
+</P>
+
+<H3> <A NAME="4.2">Utilitaire MEDCONFORME</A></H3>
+
+<P> 
+L'utilitaire <i>medconforme</i> permet de vérifier la conformité d'un fichier MED
+vis-à-vis de la bibliothèque MED-fichier V2.3.
+</P>
+
+<P> Pour un fichier donné, l'utilitaire <i>medconforme</i> :
+<UL>
+<LI> Précise à quelle version de MED-fichier, <i>medconforme</i> est associé (ici MED-fichier V2.3).
+<LI> Vérifie le format du fichier (HDF) passé en paramètre (est-il au format HDF V5 ?).
+<LI> Vérifie si le fichier a été créé  avec la même version de la bibliothèque MED-fichier (MED V2.3).
+</UL>
+</P>
+
+<H3> <A NAME="4.3">Utilitaire MEDIMPORT</A></H3>
+
+<P> 
+Aucun utilitaire "d'importation" n'est nécessaire 
+comme le format MED V2.3 est totalement compatible avec le format
+MED V2.2
+</P>
+
+<H1> <A NAME="maj">Mettre à jour une interface MED-fichier V2.3</A></H1>
+
+
+<H3> <A NAME="maj_joints">Prise en compte des Joints</A></H3>
+
+<P>
+On a 2 possibilit&eacute;s :
+<ul>
+<li> La premi&egrave;re est de ne pas prendre en compte
+les joints. Dans ce cas de figure, on ne change rien &agrave; l'interface.
+<li> La seconde est de pouvoir &eacute;crire/lire ces informations.
+</UL>
+</P>
+
+<P>
+Dans cette seconde optique, vous devez prendre en compte les routines
+sur les joints fournies par MED-fichier V2.3 :
+<ul>
+<li> A l'écriture :
+<ul>
+<li> La routine <i><a href="joint_reference.html#MEDjointCr">MEDjointCr</a>/<a href="joint_reference.html#efjntc">efjntc</a></i> permet de créer
+un joint dans un fichier.
+<li> La routine <i><a href="joint_reference.html#MEDjointCorrEcr">MEDjointCorrEcr</a>/<a href="joint_reference.html#efjcoe">efjcoe</a></i> permet 
+d'écrire le contenu d'une correspondance dans un joint
+</UL>
+<LI> A la lecture :
+<ul>
+<li> La routine <i><a href="joint_reference.html#MEDnJoint">MEDnJoint</a>/<a href="joint_reference.html#efnjnt">efnjnt</a></i> 
+   permet de lire le nombre de joints associé à un maillage dans un fichier.
+<li> La routine <i><a href="joint_reference.html#MEDjointInfo">MEDjointInfo</a>/<a href="joint_reference.html#efjnti">efjnti</a></i> 
+   permet de lire les informations sur un joint.
+<li> La routine <i><a href="joint_reference.html#MEDjointnCorr">MEDjointnCorr</a>/<a href="joint_reference.html#efjnco">efjnco</a></i> 
+   permet de lire le nombre de correspondances qui compose un joint.
+<li> La routine <i><a href="joint_reference.html#MEDjointCorrInfo">MEDjointCorrInfo</a>/<a href="joint_reference.html#efjcoi">efjcoi</a></i> 
+   permet de lire les informations sur une correspondance qui compose un joint.
+<li> La routine <i><a href="joint_reference.html#MEDjointCorrLire">MEDjointCorrLire</a>/<a href="joint_reference.html#efjcol">efjcol</a></i> permet 
+de lire le contenu d'une correspondance qui compose un joint.
+<li> La routine <i><a href="joint_reference.html#MEDjointCorrnEnt">MEDjointCorrnEnt</a>/<a href="joint_reference.html#efjcne">efjcne</a></i> 
+   permet de lire le nombre de couples de type d'entité en regard différent qui composent une correspondance.
+<li> La routine <i><a href="joint_reference.html#MEDjointCorrEntInfo">MEDjointCorrEntInfo</a>/<a href="joint_reference.html#efjcei">efjcei</a></i> 
+   permet de lire les informations sur un type de couple d'entité en regard qui composent une correspondance.
+   
+</ul>
+</ul>
+
+</P>
+
+<H3> <A NAME="maj_globale">Prise en compte de la numérotation globale des entités</A></H3>
+
+<ul>
+<li> La routine <i><a href="joint_reference.html#MEDglobalNumEcr">MEDglobalNumEcr</a>/<a href="joint_reference.html#efgnme">efgnme</a></i> permet 
+d'ajouter une numérotation globale optionnelle sur des entités composant un maillage.
+<li> La routine <i><a href="joint_reference.html#MEDglobalNumLire">MEDglobalNumLire</a>/<a href="joint_reference.html#efgnml">efgnml</a></i> permet 
+de lire  une numérotation globale éventuellement associée  sur des entités composant un maillage.
+</UL>
+
+
+<HR NOSHADE>
+
+</BODY>
+</HTML>

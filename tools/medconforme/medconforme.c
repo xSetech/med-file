@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_utils.h>
 #include <stdlib.h>
 
@@ -55,7 +56,7 @@ int main(int argc, char *argv[]) {
   if (! MEDversionConforme(argv[1]))
     fprintf(stdout,"- Version MED du fichier [%s] conforme a la bibliothèque MED utilisée \n",argv[1]);
   else 
-    fprintf(stdout,"- Version MED du fichier [%s] différente de celle de la bibliothèque utilisée \n",argv[1]);
+    fprintf(stdout,"- Version MED du fichier [%s] non conforme avec celle de la bibliothèque utilisée \n",argv[1]);
 
   fid = MEDouvrir(argv[1],MED_LECTURE);
   if (fid < 0)

@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -15,7 +15,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
-Documentation de la bibliothèque MED-fichier V2.2 : Paramètres de base de l'interface FORTRAN
+Documentation de la bibliothèque MED-fichier V2.3 : Paramètres de base de l'interface FORTRAN
 </CENTER> 
 </FONT>
 </H2>
@@ -360,12 +360,17 @@ champs de résultats.
 </P>
 
 <PRE>
-C Pas de point de Gauss 
+C Pas de point de Gauss a prendre en compte
 integer MED_NOPG
 parameter (MED_NOPG = 1)
 
 character*32 MED_NOGAUSS
 parameter (MED_NOGAUSS='                                ')
+
+C Points de Gauss portant sur les noeuds de l'element
+C Mot cle employe pour pour les champs aux points de Gauss
+character*32 MED_GAUSS_ELNO
+parameter (MED_GAUSS_ELNO='MED_GAUSS_ELNO                  ')
 
 C  Pas de profils utilisateur
 integer MED_NOPF

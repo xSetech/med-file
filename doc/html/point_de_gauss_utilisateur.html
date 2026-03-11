@@ -1,7 +1,7 @@
 <HTML>
 <HEAD>
 
-   <TITLE>MED-fichier V2.2</TITLE>
+   <TITLE>MED-fichier V2.3</TITLE>
 
 </HEAD>
 <BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
@@ -15,7 +15,7 @@
 <TD>
 <H2> <FONT COLOR="#FF0000">
 <CENTER>
- Documentation de la bibliothèque MED-fichier V2.2 : Guide d'utilisation - Module "MED_Point_De_Gauss".
+ Documentation de la bibliothèque MED-fichier V2.3 : Guide d'utilisation - Module "MED_Point_De_Gauss".
 </CENTER> 
 </FONT>
 </H2>
@@ -64,11 +64,10 @@
 <P>
 Les routines disponibles permettent de :
 <UL>
-<LI> Créer un élément de référence de localisation de points Gauss dans un fichier (NOUVELLE FONCTIONNALITE).
-<LI> Savoir combien d'élément de référence de localisation de points de Gauss contient un fichier (NOUVELLE FONCTIONNALITE).
-<LI> Lire les informations sur un élément de référence de localisation des points de Gauss (type géométrique, nombre de point de Gauss)
-     (NOUVELLE FONCTIONNALITE).
-<LI> Lire un élement de référence de localisation des points de Gauss dans un fichier (NOUVELLE FONCTIONNALITES).
+<LI> Créer un élément de référence de localisation de points Gauss dans un fichier.
+<LI> Savoir combien d'élément de référence de localisation de points de Gauss contient un fichier.
+<LI> Lire les informations sur un élément de référence de localisation des points de Gauss (type géométrique, nombre de point de Gauss).
+<LI> Lire un élement de référence de localisation des points de Gauss dans un fichier.
 </UL>
 Ces routines sont détaillées dans le 
 <A HREF="point_de_gauss_reference.html" target="root">guide de référence du module "MED_Point_De_Gauss"</A>.
@@ -252,7 +251,7 @@ Accès aux sources :
 
 <P>
 Dans le cadre des &eacute;changes de champs de r&eacute;sultats exprim&eacute;s sur les points de Gauss,
-MED-fichier V2.2 fournit la possibilit&eacute; de localiser ces points sur des
+MED-fichier V2.3 fournit la possibilit&eacute; de localiser ces points sur des
 &eacute;l&eacute;ments de r&eacute;f&eacute;rence en des lieux diff&eacute;rents selon la mod&eacute;lisation num&eacute;rique choisie.
 Pour chaque type de mod&eacute;lisation, il
 est possible de sp&eacute;cifier cette localisation sur des &eacute;l&eacute;ments de r&eacute;f&eacute;rence.
@@ -262,8 +261,9 @@ est possible de sp&eacute;cifier cette localisation sur des &eacute;l&eacute;men
 On distingue diff&eacute;rentes familles de points de Gauss en fonction du
 nombre de points d'int&eacute;gration. Chaque point d'int&eacute;gration 
 est localis&eacute; au sein d'un &eacute;l&eacute;ment de r&eacute;f&eacute;rence par ses coordonn&eacute;es et se voit associer
-un poids.
+un poids. 
 </P>
+
 
 <P>
 La localisation des points de Gauss pour un &eacute;l&eacute;ment de r&eacute;f&eacute;rence n&eacute;cessite donc
@@ -274,6 +274,14 @@ de conna&icirc;tre :
 <LI> Les coordonn&eacute;es et le poids de chaque point de Gauss. 
 </UL>
 </P>
+
+<P> 
+Si les points de Gauss se confondent avec les noeuds de l'élément, 
+il est inutile de créer une localisation factice avec des poids qui ne signifient rien 
+et des coordonnées des points de Gauss identiques à celles des noeuds. Dans ce cas de figure,
+il faut utiliser le mot clé réservé <i>MED_GAUSS_ELNO</i> à l'écriture des valeurs d'un champ
+pour indiquer le type de localisation (paramètre <i>locname</i> de la routine <i>MEDchampEcr/efchae</i>.
+</P> 
 
 <HR NOSHADE>
 

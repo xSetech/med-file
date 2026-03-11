@@ -36,23 +36,24 @@ POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
 DIST_COMMON = README $(am__configure_deps) $(srcdir)/Makefile.am \
-	$(srcdir)/Makefile.in $(top_srcdir)/configure \
-	$(top_srcdir)/include/med/med_config.h.in AUTHORS COPYING \
+	$(srcdir)/Makefile.in $(top_srcdir)/configure AUTHORS COPYING \
 	ChangeLog INSTALL NEWS TODO config/config.guess \
 	config/config.sub config/depcomp config/install-sh \
 	config/ltmain.sh config/missing
 subdir = .
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_f90.m4 \
-	$(top_srcdir)/config/ac_check_hdf5.m4 \
-	$(top_srcdir)/config/ac_check_hosttag.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
+	$(top_srcdir)/config/med_check_f90.m4 \
+	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_mesgerr.m4 \
+	$(top_srcdir)/config/med_check_sizeof_medint.m4 \
 	$(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 am__CONFIG_DISTCLEAN_FILES = config.status config.cache config.log \
  configure.lineno configure.status.lineno
 mkinstalldirs = $(install_sh) -d
-CONFIG_HEADER = $(top_builddir)/include/med/med_config.h
+CONFIG_HEADER = $(top_builddir)/include/med_config.h
 CONFIG_CLEAN_FILES =
 SOURCES =
 DIST_SOURCES =
@@ -119,6 +120,7 @@ LIBOBJS = @LIBOBJS@
 LIBS = @LIBS@
 LIBTOOL = @LIBTOOL@
 LN_S = @LN_S@
+LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
 OBJEXT = @OBJEXT@
@@ -194,7 +196,7 @@ AUX_DIST = $(ac_aux_dir)/config.guess \
 		  $(ac_aux_dir)/mkinstalldirs \
 		  $(ac_aux_dir)/depcomp
 
-EXTRA_DIST = bootstrap LGPL.txt $(ac_aux_dir)/automake.common
+EXTRA_DIST = bootstrap LGPL $(ac_aux_dir)/automake.common
 MAINTAINERCLEANFILES = Makefile.in aclocal.m4 configure config-h.in stamp-h.in config.cache config.h.in config.log config.status $(AUX_DIST)
 
 # Process the following directories
@@ -235,23 +237,6 @@ $(top_srcdir)/configure:  $(am__configure_deps)
 	cd $(srcdir) && $(AUTOCONF)
 $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
 	cd $(srcdir) && $(ACLOCAL) $(ACLOCAL_AMFLAGS)
-
-include/med/med_config.h: include/med/stamp-h1
-	@if test ! -f $@; then \
-	  rm -f include/med/stamp-h1; \
-	  $(MAKE) include/med/stamp-h1; \
-	else :; fi
-
-include/med/stamp-h1: $(top_srcdir)/include/med/med_config.h.in $(top_builddir)/config.status
-	@rm -f include/med/stamp-h1
-	cd $(top_builddir) && $(SHELL) ./config.status include/med/med_config.h
-$(top_srcdir)/include/med/med_config.h.in:  $(am__configure_deps) 
-	cd $(top_srcdir) && $(AUTOHEADER)
-	rm -f include/med/stamp-h1
-	touch $@
-
-distclean-hdr:
-	-rm -f include/med/med_config.h include/med/stamp-h1
 
 mostlyclean-libtool:
 	-rm -f *.lo
@@ -398,7 +383,7 @@ distclean-tags:
 distdir: $(DISTFILES)
 	$(am__remove_distdir)
 	mkdir $(distdir)
-	$(mkdir_p) $(distdir)/$(ac_aux_dir) $(distdir)/config $(distdir)/include/med $(distdir)/tools/mdump
+	$(mkdir_p) $(distdir)/$(ac_aux_dir) $(distdir)/config $(distdir)/include $(distdir)/tools/mdump
 	@srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`; \
 	topsrcdirstrip=`echo "$(top_srcdir)" | sed 's|.|.|g'`; \
 	list='$(DISTFILES)'; for file in $$list; do \
@@ -574,8 +559,8 @@ clean-am: clean-generic clean-libtool mostlyclean-am
 distclean: distclean-recursive
 	-rm -f $(am__CONFIG_DISTCLEAN_FILES)
 	-rm -f Makefile
-distclean-am: clean-am distclean-generic distclean-hdr \
-	distclean-libtool distclean-tags
+distclean-am: clean-am distclean-generic distclean-libtool \
+	distclean-tags
 
 dvi: dvi-recursive
 
@@ -623,13 +608,13 @@ uninstall-info: uninstall-info-recursive
 	check-am clean clean-generic clean-libtool clean-recursive \
 	ctags ctags-recursive dist dist-all dist-bzip2 dist-gzip \
 	dist-shar dist-tarZ dist-zip distcheck distclean \
-	distclean-generic distclean-hdr distclean-libtool \
-	distclean-recursive distclean-tags distcleancheck distdir \
-	distuninstallcheck dvi dvi-am html html-am info info-am \
-	install install-am install-data install-data-am install-exec \
-	install-exec-am install-info install-info-am install-man \
-	install-strip installcheck installcheck-am installdirs \
-	installdirs-am maintainer-clean maintainer-clean-generic \
+	distclean-generic distclean-libtool distclean-recursive \
+	distclean-tags distcleancheck distdir distuninstallcheck dvi \
+	dvi-am html html-am info info-am install install-am \
+	install-data install-data-am install-exec install-exec-am \
+	install-info install-info-am install-man install-strip \
+	installcheck installcheck-am installdirs installdirs-am \
+	maintainer-clean maintainer-clean-generic \
 	maintainer-clean-recursive mostlyclean mostlyclean-generic \
 	mostlyclean-libtool mostlyclean-recursive pdf pdf-am ps ps-am \
 	tags tags-recursive uninstall uninstall-am uninstall-info-am

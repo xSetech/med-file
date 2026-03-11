@@ -1,0 +1,115 @@
+<html>
+<head>
+<title>~/SRC/med_fichier2.3.0.src/tests/f/test31.f.html</title>
+<meta name="Generator" content="Vim/6.3">
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-15">
+</head>
+<body bgcolor="#ffffff" text="#000000">
+<pre>
+<font color="#ff0000ff">C*************************************************************************</font>
+<font color="#ff0000ff">C COPYRIGHT (C) 1999 - 2003  EDF R&amp;D</font>
+<font color="#ff0000ff">C THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY</font>
+<font color="#ff0000ff">C IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE </font>
+<font color="#ff0000ff">C AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; </font>
+<font color="#ff0000ff">C EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.</font>
+<font color="#ff0000ff">C</font>
+<font color="#ff0000ff">C THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT</font>
+<font color="#ff0000ff">C WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF</font>
+<font color="#ff0000ff">C MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU</font>
+<font color="#ff0000ff">C LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.</font>
+<font color="#ff0000ff">C</font>
+<font color="#ff0000ff">C YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE</font>
+<font color="#ff0000ff">C ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,</font>
+<font color="#ff0000ff">C INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA</font>
+<font color="#ff0000ff">C</font>
+<font color="#ff0000ff">C**************************************************************************</font>
+
+
+<font color="#ff0000ff">C ******************************************************************************</font>
+<font color="#ff0000ff">C * - Nom du fichier : test31.f</font>
+<font color="#ff0000ff">C *</font>
+<font color="#ff0000ff">C * - Description : ecriture d'une numerotation globale dans un maillage MED</font>
+<font color="#ff0000ff">C *</font>
+<font color="#ff0000ff">C ******************************************************************************</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa020f0">program</font> test31
+<font color="#ff0000ff">C     </font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ff2e8b57"><b>implicit</b></font> <font color="#ff2e8b57"><b>none</b></font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa020f0">include</font> <font color="#ffff00ff">'med.hf'</font>
+<font color="#ff0000ff">C</font>
+<font color="#ff0000ff">C</font>
+        <font color="#ff2e8b57"><b>integer</b></font> cret,fid, domdst
+        <font color="#ff2e8b57"><b>character</b></font><font color="#ffa52a2a"><b>*</b></font><font color="#ffff00ff">32</font> maa , jnt, maadst,nodenn,nodent
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ff2e8b57"><b>character</b></font><font color="#ffa52a2a"><b>*</b></font><font color="#ffff00ff">200</font> des,dcornn,dcornt
+        <font color="#ff2e8b57"><b>integer</b></font> nmaa, mdim ,ncor, nnoe, <font color="#ff2e8b57"><b>type</b></font>, ind
+        <font color="#ff2e8b57"><b>integer</b></font> cor(<font color="#ffff00ff">6</font>),numglb(<font color="#ffff00ff">100</font>),i
+
+
+<font color="#ff0000ff">C  ** Ouverture du fichier test31.med **</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa020f0">call</font> efouvr(fid,<font color="#ffff00ff">'test31.med'</font>,MED_LECTURE_ECRITURE, cret)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,cret
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>if</b></font> (<span style="background-color: #ffffff00"><font color="#ff0000ff">c</font></span>ret <font color="#ffa52a2a"><b>.ne.</b></font> <font color="#ffff00ff">0</font> ) <font color="#ffa52a2a"><b>then</b></font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,<font color="#ffff00ff">'Erreur ouverture du fichier test31.med'</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ffa020f0">call</font> efexit(<font color="#ffa52a2a"><b>-</b></font><font color="#ffff00ff">1</font>)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>endif</b></font>
+
+
+<font color="#ff0000ff">C ** lecture du nombre de maillage                      **</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa020f0">call</font> efnmaa(fid,nmaa,cret)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,cret
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>if</b></font> (<span style="background-color: #ffffff00"><font color="#ff0000ff">c</font></span>ret <font color="#ffa52a2a"><b>.ne.</b></font> <font color="#ffff00ff">0</font> ) <font color="#ffa52a2a"><b>then</b></font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,<font color="#ffff00ff">'Erreur lecture du nombre de maillage'</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ffa020f0">call</font> efexit(<font color="#ffa52a2a"><b>-</b></font><font color="#ffff00ff">1</font>)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>endif</b></font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,<font color="#ffff00ff">'Nombre de maillages = '</font>,nmaa
+
+<font color="#ff0000ff">C ** lecture des infos pour le premier maillage</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>ind<font color="#ffa52a2a"><b>=</b></font><span style="background-color: #ffffff00"><font color="#ff0000ff">1</font></span>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa020f0">call</font> efmaai(fid,ind,maa,mdim,<font color="#ff2e8b57"><b>type</b></font>,des,cret)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,cret
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>if</b></font> (<span style="background-color: #ffffff00"><font color="#ff0000ff">c</font></span>ret <font color="#ffa52a2a"><b>.ne.</b></font> <font color="#ffff00ff">0</font> ) <font color="#ffa52a2a"><b>then</b></font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,<font color="#ffff00ff">'Erreur acces au premier maillage'</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ffa020f0">call</font> efexit(<font color="#ffa52a2a"><b>-</b></font><font color="#ffff00ff">1</font>)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>endif</b></font>
+
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>nnoe <font color="#ffa52a2a"><b>=</b></font> <font color="#ffff00ff">0</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa020f0">call</font> efnema(fid,maa,MED_COOR,MED_NOEUD,<font color="#ffff00ff">0</font>,<font color="#ffff00ff">0</font>,nnoe,cret)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>if</b></font> (<span style="background-color: #ffffff00"><font color="#ff0000ff">c</font></span>ret <font color="#ffa52a2a"><b>.ne.</b></font> <font color="#ffff00ff">0</font> ) <font color="#ffa52a2a"><b>then</b></font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,<font color="#ffff00ff">'Erreur acces au nombre de noeud du premier maillage'</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ffa020f0">call</font> efexit(<font color="#ffa52a2a"><b>-</b></font><font color="#ffff00ff">1</font>)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>endif</b></font>
+
+
+         <font color="#ff6a5acd">print</font> <font color="#ffff00ff">'(A,I1,A,A4,A,I1,A,I4)'</font>,<font color="#ffff00ff">'maillage '</font>
+     <span style="background-color: #ffffff00"><font color="#ff0000ff">&amp;</font></span>        ,i,<font color="#ffff00ff">' de nom '</font>,maa,<font color="#ffff00ff">' et de dimension '</font>,mdim,
+     <span style="background-color: #ffffff00"><font color="#ff0000ff">&amp;</font></span>        <font color="#ffff00ff">' comportant le nombre de noeud '</font>,nnoe
+
+<font color="#ff0000ff">C ** construction des numeros globaux</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span> <font color="#ffa52a2a"><b>if</b></font> <span style="background-color: #ffffff00"><font color="#ff0000ff">(</font></span>nnoe<font color="#ffa52a2a"><b>.gt.</b></font><font color="#ffff00ff">100</font><span style="background-color: #ffff0000"><font color="#ffffffff">)</font></span> nnoe<font color="#ffa52a2a"><b>=</b></font><font color="#ffff00ff">100</font>
+
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span> <font color="#ffa52a2a"><b>do</b></font> <span style="background-color: #ffffff00"><font color="#ff0000ff">i</font></span><font color="#ffa52a2a"><b>=</b></font><font color="#ffff00ff">1</font>,nnoe
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>    <span style="background-color: #ffffff00"><font color="#ff0000ff">n</font></span>umglb(i)<font color="#ffa52a2a"><b>=</b></font>i<font color="#ffa52a2a"><b>+</b></font><font color="#ffff00ff">100</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span> <font color="#ffa52a2a"><b>enddo</b></font>
+
+<font color="#ff0000ff">C ** ecriture de la numerotation globale</font>
+
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span> <font color="#ffa020f0">call</font> efgnme(fid,maa,numglb,nnoe,MED_NOEUD,<font color="#ffff00ff">0</font>,cret)
+
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>if</b></font> (<span style="background-color: #ffffff00"><font color="#ff0000ff">c</font></span>ret <font color="#ffa52a2a"><b>.ne.</b></font> <font color="#ffff00ff">0</font> ) <font color="#ffa52a2a"><b>then</b></font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,<font color="#ffff00ff">'Erreur ecriture numerotation globale '</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ffa020f0">call</font> efexit(<font color="#ffa52a2a"><b>-</b></font><font color="#ffff00ff">1</font>)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>endif</b></font>
+<font color="#ff0000ff">C ** Fermeture du fichier                                **</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff"> </font></span><span style="background-color: #ffff0000"><font color="#ffffffff">       </font></span><font color="#ffa020f0">call</font> efferm (fid,cret)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,cret
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>if</b></font> (<span style="background-color: #ffffff00"><font color="#ff0000ff">c</font></span>ret <font color="#ffa52a2a"><b>.ne.</b></font> <font color="#ffff00ff">0</font> ) <font color="#ffa52a2a"><b>then</b></font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ff6a5acd">print</font> <font color="#ffa52a2a"><b>*</b></font>,<font color="#ffff00ff">'Erreur fermeture du fichier'</font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span>   <font color="#ffa020f0">call</font> efexit(<font color="#ffa52a2a"><b>-</b></font><font color="#ffff00ff">1</font>)
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa52a2a"><b>endif</b></font>
+<font color="#ff0000ff">C     </font>
+<span style="background-color: #ffff0000"><font color="#ffffffff">        </font></span><font color="#ffa020f0">end</font>
+</pre>
+</body>
+</html>

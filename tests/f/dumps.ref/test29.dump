@@ -1,0 +1,124 @@
+HDF5 "test29.med" {
+GROUP "/" {
+   GROUP "ENS_MAA" {
+      GROUP "maa1" {
+         ATTRIBUTE "DIM" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 3
+            }
+         }
+         ATTRIBUTE "DES" {
+            DATATYPE  H5T_STRING {
+                  STRSIZE 201;
+                  STRPAD H5T_STR_NULLTERM;
+                  CSET H5T_CSET_ASCII;
+                  CTYPE H5T_C_S1;
+               }
+            DATASPACE  SCALAR
+            DATA {
+            (0): "Un maillage pour test29"
+            }
+         }
+         ATTRIBUTE "TYP" {
+            DATATYPE  H5T_STD_I32LE
+            DATASPACE  SCALAR
+            DATA {
+            (0): 0
+            }
+         }
+         GROUP "JNT" {
+            GROUP "joint" {
+               ATTRIBUTE "DES" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 201;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "joint avec le sous-domaine 2                                                                                                                                                                            "
+                  }
+               }
+               ATTRIBUTE "MAI" {
+                  DATATYPE  H5T_STRING {
+                        STRSIZE 10;
+                        STRPAD H5T_STR_NULLTERM;
+                        CSET H5T_CSET_ASCII;
+                        CTYPE H5T_C_S1;
+                     }
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): "maa1"
+                  }
+               }
+               ATTRIBUTE "DOM" {
+                  DATATYPE  H5T_STD_I32LE
+                  DATASPACE  SCALAR
+                  DATA {
+                  (0): 2
+                  }
+               }
+               GROUP "NOE.MAI.TR3" {
+                  ATTRIBUTE "NBR" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 3
+                     }
+                  }
+                  DATASET "COR" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SIMPLE { ( 6 ) / ( 6 ) }
+                     DATA {
+                     (0): 1, 2, 3, 4, 5, 6
+                     }
+                  }
+               }
+               GROUP "NOE.NOE" {
+                  ATTRIBUTE "NBR" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SCALAR
+                     DATA {
+                     (0): 3
+                     }
+                  }
+                  DATASET "COR" {
+                     DATATYPE  H5T_STD_I32LE
+                     DATASPACE  SIMPLE { ( 6 ) / ( 6 ) }
+                     DATA {
+                     (0): 1, 2, 3, 4, 5, 6
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+   GROUP "INFOS_GENERALES" {
+      ATTRIBUTE "MAJ" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 2
+         }
+      }
+      ATTRIBUTE "MIN" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 3
+         }
+      }
+      ATTRIBUTE "REL" {
+         DATATYPE  H5T_STD_I32LE
+         DATASPACE  SCALAR
+         DATA {
+         (0): 1
+         }
+      }
+   }
+}
+}

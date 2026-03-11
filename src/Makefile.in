@@ -42,14 +42,16 @@ DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
 	$(top_srcdir)/config/automake.common
 subdir = src
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_f90.m4 \
-	$(top_srcdir)/config/ac_check_hdf5.m4 \
-	$(top_srcdir)/config/ac_check_hosttag.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
+	$(top_srcdir)/config/med_check_f90.m4 \
+	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_mesgerr.m4 \
+	$(top_srcdir)/config/med_check_sizeof_medint.m4 \
 	$(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
-CONFIG_HEADER = $(top_builddir)/include/med/med_config.h
+CONFIG_HEADER = $(top_builddir)/include/med_config.h
 CONFIG_CLEAN_FILES =
 am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
 am__vpath_adj = case $$p in \
@@ -68,7 +70,7 @@ libmed_la_OBJECTS = $(am_libmed_la_OBJECTS)
 libmedC_la_DEPENDENCIES = ci/libci.la misc/libmisc.la hdfi/libhdfi.la
 am_libmedC_la_OBJECTS = MEDaffiche.lo
 libmedC_la_OBJECTS = $(am_libmedC_la_OBJECTS)
-DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)/include/med
+DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)/include
 depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__depfiles_maybe = depfiles
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
@@ -134,6 +136,7 @@ LIBOBJS = @LIBOBJS@
 LIBS = @LIBS@
 LIBTOOL = @LIBTOOL@
 LN_S = @LN_S@
+LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
 OBJEXT = @OBJEXT@
@@ -205,10 +208,10 @@ AUTOMAKE_OPTIONS = foreign
 SUBDIRS = ci fi cfi misc hdfi .
 lib_LTLIBRARIES = libmed.la libmedC.la
 libmed_la_SOURCES = MEDaffiche.c
-libmed_la_LDFLAGS = -no-undefined -version-info 1:2:0
+libmed_la_LDFLAGS = -no-undefined -version-info 2:1:1
 libmed_la_LIBADD = ci/libci.la fi/libfi.la cfi/libcfi.la misc/libmisc.la hdfi/libhdfi.la $(FLIBS)
 libmedC_la_SOURCES = MEDaffiche.c
-libmedC_la_LDFLAGS = -no-undefined -version-info 1:2:0
+libmedC_la_LDFLAGS = -no-undefined -version-info 2:1:1
 libmedC_la_LIBADD = ci/libci.la misc/libmisc.la hdfi/libhdfi.la
 all: all-recursive
 

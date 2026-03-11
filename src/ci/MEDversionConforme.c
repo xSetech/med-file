@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 med_err
@@ -57,7 +58,7 @@ MEDversionConforme(const char *nom) {
   if ((ret = _MEDfichierFermer(fid)) < 0)
     return -1;
   
-  if ((majeur == MED_NUM_MAJEUR) && (mineur == MED_NUM_MINEUR))
+  if ((majeur == MED_NUM_MAJEUR) && (mineur >= MED_NUM_MINEUR-1)) 
     return 0;
   else
     return -1;

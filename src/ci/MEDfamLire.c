@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <stdlib.h>
@@ -107,7 +108,7 @@ MEDfamLire(med_idt fid,char *maa, med_int *fam, med_int n,
      root = entid;
    else
      root = geoid;
-#if defined(F77INT64)
+#if defined(HAVE_F77INT64)
    if (_MEDdatasetNumLire(root,MED_NOM_FAM,MED_INT64,
 			  MED_NO_INTERLACE,1,MED_ALL,
 			  MED_NOPF,MED_NO_PFLMOD,0,MED_NOPG,

@@ -1,0 +1,464 @@
+/*************************************************************************
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
+* THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
+* IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
+* AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
+* EITHER VERSION 2.1 OF THE LICENSE, OR (AT YOUR OPTION) ANY LATER VERSION.
+*  
+* THIS LIBRARY IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT
+* WITHOUT ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF
+* MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. SEE THE GNU
+* LESSER GENERAL PUBLIC LICENSE FOR MORE DETAILS.
+*
+* YOU SHOULD HAVE RECEIVED A COPY OF THE GNU LESSER GENERAL PUBLIC LICENSE
+* ALONG WITH THIS LIBRARY; IF NOT, WRITE TO THE FREE SOFTWARE FOUNDATION,
+* INC., 59 TEMPLE PLACE, SUITE 330, BOSTON, MA 02111-1307 USA
+*
+*************************************************************************/
+
+#include <med.h>
+#include <med_config.h>
+#include <med_outils.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define nedfjntc F77_FUNC(edfjntc,EDFJNTC)
+#define nedfnjnt F77_FUNC(edfnjnt,EDFNJNT)
+#define nedfjnti F77_FUNC(edfjnti,EDFJNTI)
+#define nedfjnte F77_FUNC(edfjnte,EDFJNTE)
+#define nedfjntl F77_FUNC(edfjntl,EDFJNTL)
+#define nedfjnco F77_FUNC(edfjnco,EDFJNCO)
+#define nedfjtco F77_FUNC(edfjtco,EDFJTCO)
+#define nedfgnme F77_FUNC(edfgnme,EDFGNME)
+#define nedfgnml F77_FUNC(edfgnml,EDFGNML)
+
+/* creation d'un joint */
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFJNTC (med_int *fid,
+                   char *maa_lcl,  unsigned int bidon1, med_int *lon1,
+                   char *jn,   unsigned int bidon2, med_int *lon2, 
+                   char *desc, unsigned int bidon3, med_int *lon3,
+		   med_int *dom,
+		   char *maa_dist,  unsigned int bidon4, med_int *lon4
+		   )
+#else
+med_int 
+nedfjntc (med_int *fid, 
+	  char *maa_lcl,med_int *lon1,
+	  char *jn,med_int *lon2, 
+	  char *desc, med_int *lon3,
+	  med_int *dom,
+	  char *maa_dist, med_int *lon4
+	  )
+#endif
+{
+  med_int ret;
+  char *fn1, *fn2, *fn3, *fn4;
+
+  fn1 = _MED2cstring(maa_lcl, (int) * lon1);
+  fn2 = _MED2cstring(jn,  (int) * lon2);
+  fn3 = _MED1cstring(desc, (int) * lon3,MED_TAILLE_DESC);
+  fn4 = _MED2cstring(maa_dist, (int) * lon4);
+
+  if (!fn1 || !fn2 || !fn3 || !fn4)
+    return(-1); 
+
+  ret = (med_int) MEDjointCr((med_idt) *fid,
+			     (char *)fn1,(char *)fn2,
+			     (char *)fn3,(med_int) *dom,
+			     (char *)fn4); 
+
+  _MEDcstringFree(fn1);
+  _MEDcstringFree(fn2);
+  _MEDcstringFree(fn3);
+  _MEDcstringFree(fn4);
+
+  return(ret);   
+}
+
+
+
+/* Lecture du nombre de joints dans un maillage */
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFNJNT (med_int *fid,
+                   char *maa_lcl,  unsigned int bidon1, med_int *lon1,
+		   med_int *n
+		   )
+#else
+med_int 
+nedfnjnt (med_int *fid, 
+	  char *maa_lcl,med_int *lon1,
+	  med_int *n
+	  )
+#endif
+{
+  char *fn1;
+
+  fn1 = _MED2cstring(maa_lcl, (int) * lon1);
+
+
+  if (!fn1)
+    return(-1); 
+
+  *n = (med_int) MEDnJoint((med_idt) *fid,
+			   (char *)fn1);
+
+  _MEDcstringFree(fn1);
+
+  return(*n);   
+}
+
+
+/* Lecture des informations relatives à un joint */
+
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFJNTI (med_int *fid,
+                   char *maa_lcl,  unsigned int bidon1, med_int *lon1,
+		   med_int *ind,
+                   char *jn,  
+                   char *desc,
+		   med_int *dom,
+		   char *maa_dist
+		   )
+#else
+med_int 
+nedfjnti (med_int *fid, 
+	  char *maa_lcl,med_int *lon1,
+	  med_int *ind,
+	  char *jn,
+	  char *desc,
+	  med_int *dom,
+	  char *maa_dist
+	  )
+#endif
+{
+  med_int ret;
+  char *fn1;
+  char fs1[MED_TAILLE_NOM+1];   /* nom du joint OUT */
+  char fs2[MED_TAILLE_DESC+1];  /* nom de la description OUT */
+  char fs3[MED_TAILLE_NOM+1];  /* nom du maillage distant OUT */
+
+
+  /* nom maillage IN */
+  fn1 = _MED2cstring(maa_lcl, (int) * lon1);
+
+  if (!fn1)
+    return(-1); 
+
+  ret = (med_int) MEDjointInfo((med_idt) *fid,
+			       (char *)   fn1,     /* maillage local IN */
+			       (med_int) *ind,      /* indice du joint dans le maillage IN */
+			       (char *)fs1,        /* nom joint OUT */
+			       (char *)fs2,        /* desc joint OUT */
+			       (med_int * ) dom,   /* numero ss domaine distant OUT */
+			       (char *)fs3);        /* nom maillage distant OUT */
+
+  strncpy(jn,fs1,MED_TAILLE_NOM);
+  _MEDfstring(jn,MED_TAILLE_NOM);
+  strncpy(desc,fs2,MED_TAILLE_DESC);
+  _MEDfstring(desc,MED_TAILLE_DESC);
+  strncpy(maa_dist,fs3,MED_TAILLE_NOM);
+  _MEDfstring(maa_dist,MED_TAILLE_NOM);
+
+
+  _MEDcstringFree(fn1);
+
+
+  return(ret);   
+}
+
+
+
+
+
+
+
+/* ecriture du contenu d'une correspondance */
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFJNTE (med_int *fid, 
+		   char *maa_local,unsigned int bidon1, med_int *lon1,
+		   char *jn,     unsigned int bidon2, med_int *lon2, 
+		   med_int *corrtab, med_int *n,
+		   med_int * typ_ent_local, med_int * typ_geo_local,
+		   med_int * typ_ent_distant, med_int * typ_geo_distant)
+#else
+med_int 
+nedfjnte (med_int *fid, 
+	  char *maa_local,med_int *lon1,
+	  char *jn,med_int *lon2, 
+	  med_int *corrtab, med_int *n,
+	  med_int * typ_ent_local, med_int * typ_geo_local,
+	  med_int * typ_ent_distant, med_int * typ_geo_distant)
+#endif
+{
+  med_int ret;
+  char *fn1, *fn2;
+
+  fn1 = _MED2cstring(maa_local, (int) *lon1);
+  fn2 = _MED2cstring(jn,  (int) *lon2);
+
+  if (!fn1 || !fn2)
+    return(-1); 
+
+  ret = (med_int) MEDjointEcr((med_idt) *fid, (char *)fn1, (char *) fn2,  (med_int *) corrtab, (med_int) *n,
+				  (med_entite_maillage) *typ_ent_local,   (med_geometrie_element) *typ_geo_local,
+				  (med_entite_maillage) *typ_ent_distant, (med_geometrie_element) *typ_geo_distant);
+
+  _MEDcstringFree(fn1);
+  _MEDcstringFree(fn2);
+
+  return(ret);   
+}
+
+
+/* lecture du contenu d'une correspondance */
+
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFJNTL (med_int *fid, 
+		   char *maa_local,unsigned int bidon1, med_int *lon1,
+		   char *jn,     unsigned int bidon2, med_int *lon2, 
+		   med_int *corrtab, med_int *n,
+		   med_int * typ_ent_local, med_int * typ_geo_local,
+		   med_int * typ_ent_distant, med_int * typ_geo_distant)
+#else
+med_int 
+nedfjntl (med_int *fid, 
+	  char *maa_local,med_int *lon1,
+	  char *jn,med_int *lon2, 
+	  med_int *corrtab, med_int *n,
+	  med_int * typ_ent_local, med_int * typ_geo_local,
+	  med_int * typ_ent_distant, med_int * typ_geo_distant)
+#endif
+{
+  med_int ret;
+  char *fn1, *fn2;
+
+  fn1 = _MED2cstring(maa_local, (int) * lon1);
+  fn2 = _MED2cstring(jn,  (int) * lon2);
+
+  if (!fn1 || !fn2 )
+    return(-1); 
+
+  ret = (med_int) MEDjointLire((med_idt) *fid, (char *)fn1, (char *) fn2, (med_int *) corrtab, (med_int) *n,
+			       (med_entite_maillage) *typ_ent_local,   (med_geometrie_element) *typ_geo_local,
+			       (med_entite_maillage) *typ_ent_distant, (med_geometrie_element) *typ_geo_distant);
+
+  _MEDcstringFree(fn1);
+  _MEDcstringFree(fn2);
+
+  return(ret);   
+}
+
+
+
+
+/* Lecture du nombre de correspondances pour deux types en regard dans   un joint */
+
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFJNCO (med_int *fid,
+                   char *maa_lcl,  unsigned int bidon1, med_int *lon1,
+                   char *jn,   unsigned int bidon2, med_int *lon2, 
+		   med_int * typ_ent_local, med_int * typ_geo_local,
+		   med_int * typ_ent_distant, med_int * typ_geo_distant
+		   )
+#else
+med_int 
+nedfjnco (med_int *fid, 
+	  char *maa_lcl,med_int *lon1,
+	  char *jn, med_int *lon2,
+	  med_int * typ_ent_local, med_int * typ_geo_local,
+	  med_int * typ_ent_distant, med_int * typ_geo_distant
+	  )
+#endif
+{
+  med_int ret;
+  char *fn1;
+  char *fn2;                   /* nom joint IN */ 
+
+
+  /* nom maillage IN */
+  fn1 = _MED2cstring(maa_lcl, (int) * lon1);
+
+  /* nom joint IN */
+  fn2 = _MED2cstring(jn, (int) * lon2);
+
+  if (!fn1)
+    return(-1); 
+
+  ret = (med_int) MEDjointnCorres((med_idt) *fid,
+  			          (char *)   fn1,     /* maillage local IN */
+			          (char *)   fn2,    /* nom du joint IN */
+				  (med_entite_maillage)   *typ_ent_local,
+				  (med_geometrie_element) *typ_geo_local,
+				  (med_entite_maillage)   *typ_ent_distant,
+				  (med_geometrie_element) *typ_geo_distant
+				  );      
+		
+
+
+  _MEDcstringFree(fn1);
+  _MEDcstringFree(fn2);
+
+
+  return(ret);   
+}
+
+
+
+
+
+
+
+/* Lecture du type des elements en regard dans un joint */
+
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFJTCO (med_int *fid,
+                   char *maa_lcl,  unsigned int bidon1, med_int *lon1,
+                   char *jn,   unsigned int bidon2, med_int *lon2, 
+		   int *ind,
+		   med_int * typ_ent_local, med_int * typ_geo_local,
+		   med_int * typ_ent_distant, med_int * typ_geo_distant
+		   )
+#else
+med_int 
+nedfjtco (med_int *fid, 
+	  char *maa_lcl,med_int *lon1,
+	  char *jn, med_int *lon2,
+	  int *ind,
+	  med_int * typ_ent_local, med_int * typ_geo_local,
+	  med_int * typ_ent_distant, med_int * typ_geo_distant
+	  )
+#endif
+{
+  med_int ret;
+  char *fn1;
+  char *fn2;                   /* nom joint IN */ 
+
+
+  /* nom maillage IN */
+  fn1 = _MED2cstring(maa_lcl, (int) * lon1);
+
+  /* nom joint IN */
+  fn2 = _MED2cstring(jn, (int) * lon2);
+
+  if (!fn1)
+    return(-1); 
+
+  ret = (med_int) MEDjointTypeCorres((med_idt) *fid,
+  			           (char *)   fn1,     /* maillage local IN */
+				   (char *)   fn2,    /* nom du joint IN */
+				     (int) *ind,       /* numero de la correspondance  IN*/
+				     (med_entite_maillage*) typ_ent_local, /* type entite local OUT */
+				   (med_entite_maillage*) typ_geo_local,   /* type geometrie local OUT */
+				   (med_entite_maillage*) typ_ent_distant, /* type entite distant OUT */
+				   (med_entite_maillage*) typ_geo_distant  /* type geometrie distant OUT */
+				  );      
+		
+
+
+  _MEDcstringFree(fn1);
+  _MEDcstringFree(fn2);
+
+
+  return(ret);   
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ecriture d'une numerotation globale */
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFGNME (med_int *fid, 
+		   char *maa, unsigned int bidon1, med_int *lon1,
+		   med_int *numtab, med_int *n,
+		   med_int * typ_ent, med_int * typ_geo)
+#else
+med_int 
+nedfgnme (med_int *fid, 
+	  char *maa,med_int *lon1,
+	  med_int *numtab, med_int *n,
+	  med_int * typ_ent, med_int * typ_geo)
+
+#endif
+{
+  med_int ret;
+  char *fn1;
+
+  fn1 = _MED2cstring(maa, (int) * lon1);
+
+  if (!fn1 )
+    return(-1); 
+
+  ret = (med_int) MEDglobalNumEcr((med_idt) *fid, (char *)fn1, 
+				  (med_int *) numtab, (med_int) *n,
+				  (med_entite_maillage) *typ_ent,   (med_geometrie_element) *typ_geo);
+
+  _MEDcstringFree(fn1);
+
+  return(ret);   
+}
+
+
+
+/* lecture d'une numerotation globale */
+
+#ifdef PPRO_NT
+med_int 
+__stdcall EDFGNML (med_int *fid, 
+		   char *maa, unsigned int bidon1, med_int *lon1,
+		   med_int *numtab, med_int *n,
+		   med_int * typ_ent, med_int * typ_geo)
+#else
+med_int 
+nedfgnml (med_int *fid, 
+	  char *maa,med_int *lon1,
+	  med_int *numtab, med_int *n,
+	  med_int * typ_ent, med_int * typ_geo)
+
+#endif
+{
+  med_int ret;
+  char *fn1;
+
+  fn1 = _MED2cstring(maa, (int) * lon1);
+
+  if (!fn1 )
+    return(-1); 
+
+  ret = (med_int) MEDglobalNumLire((med_idt) *fid, (char *)fn1, 
+				  (med_int *) numtab, (med_int) *n,
+				  (med_entite_maillage) *typ_ent,   (med_geometrie_element) *typ_geo);
+
+  _MEDcstringFree(fn1);
+
+  return(ret);   
+}
+
+
+
+
+

@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <stdlib.h>
@@ -59,7 +60,7 @@ MEDindicesCoordEcr(med_idt fid,char *maillage,med_int mdim,med_float *indices,
    */
   if ((ret = _MEDattrEntierLire(maaid,MED_NOM_TYP,&att)) < 0)
     return -1;
-  maillage_type = (med_int) att;
+  maillage_type = (med_maillage) att;
   if (maillage_type == MED_NON_STRUCTURE)
     return -1;
 
@@ -69,6 +70,11 @@ MEDindicesCoordEcr(med_idt fid,char *maillage,med_int mdim,med_float *indices,
    */
   if ((ret = _MEDattrEntierLire(maaid,MED_NOM_GTY,&att)) < 0)
     return -1;
+  /* sizeof(enum) tjrs = sizeof(int) en C, or
+     sur machines 64 bits par défaut med_int==long (normalement 64bits),
+     du coup sur  machines 64 bits _MEDattrEntierLire utilise
+     le type hdf NATIVE_LONG, ce genere parfois un warning
+  */
   type = (med_type_grille) att;
   if ((type != MED_GRILLE_CARTESIENNE) && (type != MED_GRILLE_POLAIRE))
     return -1;

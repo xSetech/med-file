@@ -12,9 +12,10 @@ SUFFIXES = .f90
 
 if WITHF90
 
-mycheckPROGRAMS = test5 test7 test9 test11 test13 test15 test17
+mycheckPROGRAMS = test5 test7 test9 test11 test13 test15 test17 test30
 
-myTESTS = test5.sh test7.sh test9.sh test11.sh test13.sh test15.sh test17.sh 
+myTESTS = test5.sh test7.sh test9.sh test11.sh test13.sh test15.sh test17.sh test30.sh
+
 
 test5_LDADD = $(top_builddir)/src/libmed.la
 test5_SOURCES = test5.f90
@@ -51,14 +52,19 @@ test17_SOURCES = test17.f90
 test17_LINK = $(LIBTOOL) --tag=$(F90) --mode=link $(F90) $(AM_FFLAGS) \
         $(FFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
 
+test30_LDADD = $(top_builddir)/src/libmed.la
+test30_SOURCES = test30.f90
+test30_LINK = $(LIBTOOL) --tag=$(F90) --mode=link $(F90) $(AM_FFLAGS) \
+        $(FFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
+
 endif
 
 
-testf_PROGRAMS = test1 test2 test3 test4 test6 test8  test10 test12 test14 test16 test18 test19 test20 test21 test22 test23 test24 test25 test26 test27 test28  $(mycheckPROGRAMS)
+testf_PROGRAMS = test1 test2 test3 test4 test6 test8  test10 test12 test14 test16 test18 test19 test20 test21 test22 test23 test24 test25 test26 test27 test28 test29 test31 test32 test33   $(mycheckPROGRAMS)
 
-TESTS = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh $(myTESTS)
+TESTS = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh test29.sh test31.sh test32.sh test33.sh $(myTESTS)
 
-EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh test5.sh test7.sh test9.sh test11.sh test13.sh test15.sh test17.sh
+EXTRA_DIST = test1.sh test2.sh test3.sh test4.sh test6.sh test8.sh  test10.sh test12.sh test14.sh test16.sh test18.sh test19.sh test20.sh test21.sh test22.sh test23.sh test24.sh test25.sh test26.sh test27.sh test28.sh test29.sh test5.sh test7.sh test9.sh test11.sh test13.sh test15.sh test17.sh test30.sh test31.sh test32.sh test33.sh
 
 test1_LDADD = $(top_builddir)/src/libmed.la
 test1_SOURCES = test1.f
@@ -123,6 +129,18 @@ test27_SOURCES = test27.f
 test28_LDADD = $(top_builddir)/src/libmed.la
 test28_SOURCES = test28.f
 
+test29_LDADD = $(top_builddir)/src/libmed.la
+test29_SOURCES = test29.f
+
+test31_LDADD = $(top_builddir)/src/libmed.la
+test31_SOURCES = test31.f
+
+test32_LDADD = $(top_builddir)/src/libmed.la
+test32_SOURCES = test32.f
+
+test33_LDADD = $(top_builddir)/src/libmed.la
+test33_SOURCES = test33.f
+
 CLEANFILES= \
 ./test1.med\
 ./test2.med\
@@ -140,6 +158,8 @@ CLEANFILES= \
 ./test23.med\
 ./test25.med\
 ./test27.med\
+./test29.med\
+./test31.med\
 ./test10.dump\
 ./test12.dump\
 ./test14.dump\
@@ -152,6 +172,12 @@ CLEANFILES= \
 ./test23.dump\
 ./test25.dump\
 ./test27.dump\
+./test28.dump\
+./test29.dump\
+./test30.dump\
+./test31.dump\
+./test32.dump\
+./test33.dump\
 ./test2.dump\
 ./test4.dump\
 ./test6.dump\

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -16,14 +16,10 @@
 *
 *************************************************************************/
 #include <med.h>
+#include <med_config.h>
 #include <stdlib.h>
 
-#ifdef MAJUSCULES
-#define nedfexit NOMF(EDFEXIT)
-#else
-#define nedfexit NOMF(edfexit)
-
-#endif
+#define nedfexit F77_FUNC(edfexit,EDFEXIT)
 
 #ifdef PPRO_NT
 med_int 

@@ -40,14 +40,16 @@ DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
 	$(top_srcdir)/config/automake.common
 subdir = doc/tests
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_f90.m4 \
-	$(top_srcdir)/config/ac_check_hdf5.m4 \
-	$(top_srcdir)/config/ac_check_hosttag.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/config/ac_check_sizeof_fortran.m4 \
+	$(top_srcdir)/config/med_check_f90.m4 \
+	$(top_srcdir)/config/med_check_hdf5.m4 \
+	$(top_srcdir)/config/med_check_mesgerr.m4 \
+	$(top_srcdir)/config/med_check_sizeof_medint.m4 \
 	$(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
-CONFIG_HEADER = $(top_builddir)/include/med/med_config.h
+CONFIG_HEADER = $(top_builddir)/include/med_config.h
 CONFIG_CLEAN_FILES =
 SOURCES =
 DIST_SOURCES =
@@ -104,6 +106,7 @@ LIBOBJS = @LIBOBJS@
 LIBS = @LIBS@
 LIBTOOL = @LIBTOOL@
 LN_S = @LN_S@
+LONG_OR_INT = @LONG_OR_INT@
 LTLIBOBJS = @LTLIBOBJS@
 MAKEINFO = @MAKEINFO@
 OBJEXT = @OBJEXT@
@@ -173,63 +176,6 @@ AM_CPPFLAGS = -I$(top_srcdir)/include
 AM_FFLAGS = -I$(top_srcdir)/include
 docdir = $(datadir)/doc/tests
 doc_DATA = \
-./test1.c\
-./test10.c\
-./test11.c\
-./test12.c\
-./test13.c\
-./test14.c\
-./test15.c\
-./test16.c\
-./test17.c\
-./test18.c\
-./test2.c\
-./test3.c\
-./test4.c\
-./test5.c\
-./test6.c\
-./test7.c\
-./test8.c\
-./test9.c\
-./test1.f\
-./test10.f\
-./test11.f90\
-./test12.f\
-./test13.f90\
-./test14.f\
-./test15.f90\
-./test16.f\
-./test17.f90\
-./test18.f\
-./test2.f\
-./test3.f\
-./test4.f\
-./test5.f90\
-./test6.f\
-./test7.f90\
-./test8.f\
-./test9.f90\
-./mdump.c\
-./test19.c\
-./test20.c\
-./test21.c\
-./test22.c\
-./test23.c\
-./test24.c\
-./test25.c\
-./test26.c\
-./test27.c\
-./test28.c\
-./test19.f\
-./test20.f\
-./test21.f\
-./test22.f\
-./test23.f\
-./test24.f\
-./test25.f\
-./test26.f\
-./test27.f\
-./test28.f\
 ./test1.c.html\
 ./mdump.c.html\
 ./test1.f.html\
@@ -279,73 +225,24 @@ doc_DATA = \
 ./test25.c.html\
 ./test25.f.html\
 ./test26.f.html\
+./test26.c.html\
 ./test27.c.html\
 ./test27.f.html\
 ./test28.c.html\
 ./test28.f.html\
-./test26.c.html\
+./test29.c.html\
+./test29.f.html\
+./test30.c.html\
+./test30.f90.html\
+./test31.c.html\
+./test31.f.html\
+./test32.c.html\
+./test32.f.html\
 ./test10.c.html\
 ./test10.f.html\
 ./test11.c.html
 
 EXTRA_DIST = \
-./test1.c\
-./test10.c\
-./test11.c\
-./test12.c\
-./test13.c\
-./test14.c\
-./test15.c\
-./test16.c\
-./test17.c\
-./test18.c\
-./test2.c\
-./test3.c\
-./test4.c\
-./test5.c\
-./test6.c\
-./test7.c\
-./test8.c\
-./test9.c\
-./test1.f\
-./test10.f\
-./test11.f90\
-./test12.f\
-./test13.f90\
-./test14.f\
-./test15.f90\
-./test16.f\
-./test17.f90\
-./test18.f\
-./test2.f\
-./test3.f\
-./test4.f\
-./test5.f90\
-./test6.f\
-./test7.f90\
-./test8.f\
-./test9.f90\
-./mdump.c\
-./test19.c\
-./test20.c\
-./test21.c\
-./test22.c\
-./test23.c\
-./test24.c\
-./test25.c\
-./test26.c\
-./test27.c\
-./test28.c\
-./test19.f\
-./test20.f\
-./test21.f\
-./test22.f\
-./test23.f\
-./test24.f\
-./test25.f\
-./test26.f\
-./test27.f\
-./test28.f\
 ./test1.c.html\
 ./mdump.c.html\
 ./test1.f.html\
@@ -400,6 +297,14 @@ EXTRA_DIST = \
 ./test28.c.html\
 ./test28.f.html\
 ./test26.c.html\
+./test29.c.html\
+./test29.f.html\
+./test30.c.html\
+./test30.f90.html\
+./test31.c.html\
+./test31.f.html\
+./test32.c.html\
+./test32.f.html\
 ./test10.c.html\
 ./test10.f.html\
 ./test11.c.html

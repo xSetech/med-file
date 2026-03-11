@@ -69,7 +69,8 @@ C       ** Ecriture de la connectivite des mailles polygones **
 	   call efexit(-1)
 	endif      
 	print *,cret
-	print *,'Ecriture des connectivites des mailles de type MED_POLYGONE'
+	print *,'Ecriture des connectivites des mailles de type
+     & MED_POLYGONE'
 
 C       ** Ecriture des noms des mailles polygones          **
 	call efnome(fid,maa,nom,n,MED_MAILLE,MED_POLYGONE,

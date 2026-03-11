@@ -122,8 +122,9 @@ C
 	      endif      
 	      print *,'- Structure de la grille : ',strgri
 C
-	      call efcool(fid,maa,mdim,coo,MED_FULL_INTERLACE,MED_ALL,tmp,
-     &                          0,rep,comp2,unit2,cret)
+	      call efcool(fid,maa,mdim,coo,
+     &                        MED_FULL_INTERLACE,MED_ALL,tmp,
+     &                        0,rep,comp2,unit2,cret)
 	      print *,cret
 	      if (cret .ne. 0 ) then
 		 print *,'Erreur lecture des coordonnees des noeuds'

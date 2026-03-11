@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -19,7 +19,6 @@
 #ifndef MED_H
 #define MED_H
 
-#include <med/med_config.h>
 #include <hdf5.h>
 
 #define MED_NULL       (void *) NULL
@@ -98,6 +97,8 @@ typedef enum {MED_HDF_VERSION, MED_VERSION, MED_FICH_DES} med_fich_info;
 #define MED_NOPG    1                   /* Variable Interne                            */
 #define MED_NOGAUSS  ""                 /* -> pas de point de Gauss                    */
 #define MED_NOGAUSSi  MED_NOM_BLANC     /* Variable Interne                            */
+#define MED_GAUSS_ELNO "MED_GAUSS_ELNO" /* localisation aux points de Gauss definis
+					    sur les noeuds de l'element */              
 #define MED_NOPFL   ""                  /* -> pas de profils utilisateur               */
 #define MED_NOPFLi  MED_NOM_BLANC       /* Variable Interne                            */
 #define MED_NOLIEN  ""
@@ -110,74 +111,18 @@ typedef enum {MED_HDF_VERSION, MED_VERSION, MED_FICH_DES} med_fich_info;
 #define MED_NOREF  ""
 #define MED_DEFAUT ""                  /* Toutes les donnees champs ou maillage pour le montage */
 
-#if defined(SUN4SOL2) || defined(PCLINUX) || defined(PCLINUX64_32) ||defined(OSF1_32) || defined(IRIX64_32) || defined(RS6000)  || defined(F77INT32)
-/* interface C/FORTRAN */
-/* SEPARER LA GESTION des _ de la taille du int f77, laisser la gestion des _ à l'utilisateur */
-#define NOMF_POST_UNDERSCORE 
-
 /* correspondance des types avec HDF 5 */
+
 typedef hsize_t        med_size;
 typedef hssize_t       med_ssize;
 typedef hid_t          med_idt;
 typedef herr_t         med_err;
 
 /* types elementaires */
-typedef int            med_int;
+
 typedef double         med_float;
-#endif
-
-#if defined(HP9000)
-/* correspondance des types avec HDF 5 */
-typedef hsize_t        med_size;
-typedef hssize_t       med_ssize;
-typedef hid_t          med_idt;
-typedef herr_t         med_err;
-
-/* types elementaires */
-typedef int            med_int;
-typedef double         med_float;
-#endif
-
-#if defined(IRIX64) || defined(OSF1) || defined(VPP5000) || defined(PCLINUX64) || defined(F77INT64)
-#define NOMF_POST_UNDERSCORE
-
-/* correspondance des types avec HDF 5 */
-typedef hsize_t        med_size;
-typedef hssize_t       med_ssize;
-typedef hid_t          med_idt;
-typedef herr_t         med_err;
-
-/* types elementaires */
-typedef long           med_int;
-typedef double         med_float;
-#endif
-
-
-#if defined(PPRO_NT) 
-/* correspondance des types avec HDF 5 */
-typedef hsize_t        med_size;
-typedef hssize_t       med_ssize;
-typedef hid_t          med_idt;
-typedef herr_t         med_err;
-
-/* types elementaires */
-typedef int	       med_int;
-typedef double         med_float;
-#endif
-
-
-#if defined(NOMF_PRE_UNDERSCORE) && defined(NOMF_POST_UNDERSCORE)
-#   define NOMF(x)     _##x##_
-#endif
-#if defined(NOMF_PRE_UNDERSCORE) && !defined(NOMF_POST_UNDERSCORE)
-#   define NOMF(x)     _##x
-#endif
-#if !defined(NOMF_PRE_UNDERSCORE) && defined(NOMF_POST_UNDERSCORE)
-#   define NOMF(x)     x##_
-#endif
-#if !defined(NOMF_PRE_UNDERSCORE) && !defined(NOMF_POST_UNDERSCORE)
-#   define NOMF(x)     x
-#endif
+/*La ligne suivante est déterminée à l'étape de configuration*/
+typedef int  med_int;
 
 #include "med_proto.h"
 

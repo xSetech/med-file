@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 
 #include <string.h>
@@ -153,7 +154,7 @@ MEDgro2famCr(med_idt fid,char *maillage,char *groupes,med_int *index,med_int ngr
    */
   if (ret == 0) {
     if (type_ent == MED_NOEUD) 
-      ret = MEDfamEcr(fid,maillage,numfam,nent,MED_NOEUD,0);
+      ret = MEDfamEcr(fid,maillage,numfam,nent,MED_NOEUD,(med_geometrie_element) 0);
     if (type_ent == MED_MAILLE || MED_FACE || MED_ARETE) {
       som = 0;
       for (i=0;i<ngeo;i++) {

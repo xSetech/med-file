@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2005  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 
 med_err
 MEDelementsLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mode_switch mode_switch,
@@ -51,11 +52,12 @@ MEDelementsLire(med_idt fid,char *maa,med_int mdim,med_int *connectivite,med_mod
     *inum = MED_VRAI;
 
   /* Lecture des numeros de familles :
-   *  - Desormais si pas de numeros de familles, cela siginifie qu'ils 
-   *    tous egaux a 0 (convention à partir de MED V2.2)
+   *  - si pas de numeros de familles, cela siginifie qu'ils 
+   *    tous egaux a 0
    */
   if (MEDfamLire(fid,maa,fam,nele,typ_ent,typ_geo) < 0)
-    return -1;
+    for (i=0;i<nele;i++)
+      *(fam+i) = 0;
   
   /*
    * Tout s'est bien passé

@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -17,47 +17,28 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 #include <stdlib.h>
 #include <string.h>
 
 
-#ifdef MAJUSCULES
-#define nedfdiml NOMF(EDFDIML)
-#define nedfmaac NOMF(EDFMAAC)
-#define nedfnmaa NOMF(EDFNMAA)
-#define nedfmaai NOMF(EDFMAAI)
-#define nedfnnsl NOMF(EDFNNSL)
-#define nedfnnse NOMF(EDFNNSE)
-#define nedfnnil NOMF(EDFNNIL)
-#define nedfnnie NOMF(EDFNNIE)
-#define nedfnnml NOMF(EDFNNML)
-#define nedfnnme NOMF(EDFNNME)
-#define nedfunvc NOMF(EDFUNVC)
-#define nedfunvl NOMF(EDFUNVL)
-#define nedfespc NOMF(EDFESPC)
-#define nedfespl NOMF(EDFESPL)
-#define nedfnage NOMF(EDFNAGE)
-#define nedfnagl NOMF(EDFNAGL)
-#else
-#define nedfdiml NOMF(edfdiml)
-#define nedfmaac NOMF(edfmaac)
-#define nedfnmaa NOMF(edfnmaa)
-#define nedfmaai NOMF(edfmaai)
-#define nedfnnsl NOMF(edfnnsl)
-#define nedfnnse NOMF(edfnnse)
-#define nedfnnil NOMF(edfnnil)
-#define nedfnnie NOMF(edfnnie)
-#define nedfnnml NOMF(edfnnml)
-#define nedfnnme NOMF(edfnnme)
-#define nedfunvc NOMF(edfunvc)
-#define nedfunvl NOMF(edfunvl)
-#define nedfespc NOMF(edfespc)
-#define nedfespl NOMF(edfespl)
-#define nedfnage NOMF(edfnage)
-#define nedfnagl NOMF(edfnagl)
-#endif
-
+#define nedfdiml F77_FUNC(edfdiml,EDFDIML)
+#define nedfmaac F77_FUNC(edfmaac,EDFMAAC)
+#define nedfnmaa F77_FUNC(edfnmaa,EDFNMAA)
+#define nedfmaai F77_FUNC(edfmaai,EDFMAAI)
+#define nedfnnsl F77_FUNC(edfnnsl,EDFNNSL)
+#define nedfnnse F77_FUNC(edfnnse,EDFNNSE)
+#define nedfnnil F77_FUNC(edfnnil,EDFNNIL)
+#define nedfnnie F77_FUNC(edfnnie,EDFNNIE)
+#define nedfnnml F77_FUNC(edfnnml,EDFNNML)
+#define nedfnnme F77_FUNC(edfnnme,EDFNNME)
+#define nedfunvc F77_FUNC(edfunvc,EDFUNVC)
+#define nedfunvl F77_FUNC(edfunvl,EDFUNVL)
+#define nedfespc F77_FUNC(edfespc,EDFESPC)
+#define nedfespl F77_FUNC(edfespl,EDFESPL)
+#define nedfnage F77_FUNC(edfnage,EDFNAGE)
+#define nedfnagl F77_FUNC(edfnagl,EDFNAGL)
 
 
 #ifdef PPRO_NT

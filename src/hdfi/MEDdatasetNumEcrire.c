@@ -17,6 +17,7 @@
 *************************************************************************/
 
 #include <med.h>
+#include <med_config.h>
 #include <med_outils.h>
 #include <hdf5.h>
 
@@ -44,18 +45,18 @@
 
 med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 			     med_mode_switch interlace, med_size nbdim, med_size fixdim, 
-			     med_size psize, med_mode_profil pflmod, med_ssize * pfltab,
+			     med_size psize, med_mode_profil pflmod, med_size * pfltab,
 			     med_int ngauss, med_size *size,  unsigned char *val)
 {
   med_idt    dataset, dataspace = 0, memspace = 0;
-  med_ssize  start_mem[1],start_data[1],*pflmem,*pfldsk;
+  med_size  start_mem[1],start_data[1],*pflmem,*pfldsk;
   med_size   stride[1],count[1],pcount[1],pflsize[1];
   med_err    ret;
   int        i,j,index,type_hdf;
   int        dim, firstdim, dimutil, lastdim ;
 
   /* Verify fixdim is between [0, nbdim] ( 0 is MED_ALL ) */
-  if ( ( fixdim < 0 ) || ( fixdim > nbdim ) ) 
+  if ( fixdim > nbdim ) 
     return -1;
 
   switch(type) 
@@ -148,8 +149,8 @@ med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 	
 	pflsize [0] = psize*ngauss*nbdim;
 	pcount  [0] = psize*ngauss*dimutil;
-	pflmem      = (med_ssize *) malloc (sizeof(med_ssize)*pcount[0]);
-	pfldsk      = (med_ssize *) malloc (sizeof(med_ssize)*pcount[0]);
+	pflmem      = (med_size *) malloc (sizeof(med_size)*pcount[0]);
+	pfldsk      = (med_size *) malloc (sizeof(med_size)*pcount[0]);
 	
 	switch(pflmod)
 	  { /* switch pflmod pout FULL_INTERLACE*/
@@ -169,10 +170,10 @@ med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 		}
 	    }
 	     
-	    if ( (ret = H5Sselect_elements(memspace,H5S_SELECT_SET, pcount[0], (const hssize_t **) pflmem ) ) <0) 
+	    if ( (ret = H5Sselect_elements(memspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pflmem ) ) <0) 
 	      return -1; 
 	      
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hssize_t **) pfldsk ) ) <0) 
+	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pfldsk ) ) <0) 
 	      return -1; 
 	    
 	    break;
@@ -196,10 +197,10 @@ med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 		}
 	    }
 	    
-	    if ( (ret = H5Sselect_elements(memspace,H5S_SELECT_SET, pcount[0], (const hssize_t **) pflmem ) ) <0) 
+	    if ( (ret = H5Sselect_elements(memspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pflmem ) ) <0) 
 	      return -1; 
 	    
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hssize_t **) pfldsk ) ) <0) 
+	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET, pcount[0], (const hsize_t **) pfldsk ) ) <0) 
 	      return -1; 
 	     
 	    break;
@@ -256,7 +257,7 @@ med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 	
 	pflsize [0] = psize*ngauss*nbdim;
   	pcount  [0] = psize*ngauss*dimutil; /* nom pas très coherent avec count !!! A revoir */	
-	pfldsk     = (med_ssize *) malloc(sizeof(med_ssize)*pcount[0]);
+	pfldsk     = (med_size *) malloc(sizeof(med_size)*pcount[0]);
 
 	switch(pflmod)
 	  { /*switch plfmod pour NO_INTERLACE */
@@ -271,7 +272,7 @@ med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 		}
 	    }
 	    
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hssize_t **) pfldsk ) ) <0) 
+	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hsize_t **) pfldsk ) ) <0) 
 	      return -1;
 	    
 	    if ((ret = H5Dwrite(dataset,type_hdf,dataspace,dataspace,H5P_DEFAULT, val)) < 0)
@@ -288,7 +289,7 @@ med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 	    if ( (memspace = H5Screate_simple (1, pflsize, NULL)) <0)
 	      return -1;
 
-	    pflmem     = (med_ssize *) malloc (sizeof(med_ssize)*pcount[0]);
+	    pflmem     = (med_size *) malloc (sizeof(med_size)*pcount[0]);
 	    
 	    /* Le profil COMPACT est contigüe, mais il est possible que l'on selectionne uniquemenent une dimension*/
 	   
@@ -305,10 +306,10 @@ med_err _MEDdatasetNumEcrire(med_idt pere,char *nom, med_type_champ type,
 		}
 	    }
 	     
-	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET,pcount[0], (const hssize_t **) pflmem ) ) <0) 
+	    if ( (ret = H5Sselect_elements(memspace ,H5S_SELECT_SET,pcount[0], (const hsize_t **) pflmem ) ) <0) 
 	      return -1; 
 	      
-	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hssize_t **) pfldsk ) ) <0) 
+	    if ( (ret = H5Sselect_elements(dataspace,H5S_SELECT_SET,pcount[0], (const hsize_t **) pfldsk ) ) <0) 
 	      return -1;
 	   
 	    if ((ret = H5Dwrite(dataset,type_hdf,memspace,dataspace,H5P_DEFAULT, val)) < 0)

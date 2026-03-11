@@ -1,5 +1,5 @@
 /*************************************************************************
-* COPYRIGHT (C) 1999 - 2003  EDF R&D
+* COPYRIGHT (C) 1999 - 2006  EDF R&D
 * THIS LIBRARY IS FREE SOFTWARE; YOU CAN REDISTRIBUTE IT AND/OR MODIFY
 * IT UNDER THE TERMS OF THE GNU LESSER GENERAL PUBLIC LICENSE 
 * AS PUBLISHED BY THE FREE SOFTWARE FOUNDATION; 
@@ -29,7 +29,7 @@
  *     - ngauss   (IN) : Nombre de points de Gauss pour l'élément de référence considéré
  *     - gscoo    (IN) : Les coordonnées des points de Gauss pour l'élément de référence (tableau de taille ngauss*type_geo/100)
  *     - wg       (IN) : Poids à appliquer aux points d'intégration (tableau de taille ngauss)
- *     - locname (IN) : Nom à associer à la localisation (MED_TAILLe_NOM) 
+ *     - locname (IN) : Nom à associer à la localisation (MED_TAILLE_NOM) 
 
  REM :
    <locname> est à passer en paramètre de MEDchampEcrire.
@@ -37,6 +37,7 @@
 
 #include <med_outils.h>
 #include <med.h>
+#include <med_config.h>
 
 #include <string.h>
 #include <stdlib.h>
@@ -56,6 +57,14 @@ MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_
    */
   _MEDmodeErreurVerrouiller();
 
+  /*
+   * MED_GAUSS_ELNO est un mot cle reserve
+   */
+  if (! strcmp(locname,MED_GAUSS_ELNO)) {
+    MESSAGE("MED_GAUSS_ELNO est un mot cle reserve : points Gauss sur les noeuds de l'element");
+    goto ERROR;   
+   }
+
   /* 
    * Si le groupe "GAUSS" n'existe pas, on le cree
    */
@@ -72,12 +81,14 @@ MEDgaussEcr(med_idt fid, med_geometrie_element type_geo, med_float *refcoo, med_
    * Sinon => erreur
    */
   if ((chid = _MEDdatagroupOuvrir(gid,locname)) >= 0) {
-    MESSAGE("Le nom de localisation existe déjà : ");
-    SSCRUTE(locname); goto ERROR;
-  }
-  if ((chid = _MEDdatagroupCreer(gid,locname)) < 0)
-    goto ERROR;
-  
+    if ( MED_MODE_ACCES != MED_LECTURE_ECRITURE ) {
+      MESSAGE("Le nom de localisation existe déjà : ");
+      SSCRUTE(locname); goto ERROR;
+    }
+  } else
+    if ((chid = _MEDdatagroupCreer(gid,locname)) < 0)
+      goto ERROR;
+
   /*
    * On stocke <ngauss> sous forme d'attribut
    */
