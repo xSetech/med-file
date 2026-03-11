@@ -486,9 +486,12 @@ medstructelement_@LONG_OR_INT@_wrap.cc : $(MED_SWIG_SRC)
 
 MAINTAINERCLEANFILES += $(local_depfiles)
 
+medinfodir = $(pkgpyexecdir)/../med-$(MED_VERSION)-dist.info
+medinfo_DATA = METADATA
+
 endif
 
-EXTRA_DIST += CMakeLists.txt
+EXTRA_DIST += CMakeLists.txt METADATA
 
 DISTCLEANFILES+=\
 ./medlink_int.py               \

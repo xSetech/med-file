@@ -66,11 +66,11 @@ int main (int argc, char **argv)
   /* Verification de la conformite du format med du fichier test1.med */
   ret = MEDfileCompatibility("test1.med",&hdfok,&medok);
   if (!hdfok) {
-    MESSAGE("Format HDF non conforme ou fichier inexistant");
+    MESSAGE("Format HDF non conforme.");
     return -1;
   }
   if (!medok) {
-    MESSAGE("Format MED non conforme ou fichier inexistant");
+    MESSAGE("Format MED non conforme.");
     return -1;
   }
 

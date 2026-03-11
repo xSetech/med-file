@@ -83,6 +83,7 @@ int HAVE_MEDimport=1;
 #include "MAJ_310_320.h"
 #include "MAJ_320_330.h"
 #include "MAJ_400_410.h"
+#include "MAJ_500_510.h"
 
 
 #ifdef __cplusplus
@@ -107,7 +108,7 @@ int MEDimport(const char * filein, const char *  fileout) {
   char chemin_profils[MED_PROFILE_GRP_SIZE+1];
   char chemin_liens[MED_TAILLE_LIENS+1];
   char version[9];
-  int MAJ_21_22 = 0, MAJ_231_232 = 0, MAJ_236_300 = 0, MAJ_300_310 = 0, MAJ_310_320 = 0, MAJ_320_330 = 0, MAJ_400_410 = 0 ;
+  int MAJ_21_22 = 0, MAJ_231_232 = 0, MAJ_236_300 = 0, MAJ_300_310 = 0, MAJ_310_320 = 0, MAJ_320_330 = 0, MAJ_400_410 = 0, MAJ_500_510 = 0 ;
 #ifdef PPRO_NT
   char *drive, *dir, *ext;
 #endif
@@ -177,6 +178,7 @@ int MEDimport(const char * filein, const char *  fileout) {
   system(commande);
   free(commande);
 
+  /*TODO: vérifier le comportement d'ouverture RW de fichier hdf au format 1.6 */ 
   fid = MEDfileOpen(_fileout,MED_ACC_RDWR);
   EXIT_IF(fid < 0,"Ouverture du fichier : ", _fileout);
 
@@ -205,15 +207,20 @@ int MEDimport(const char * filein, const char *  fileout) {
     MAJ_320_330 = 1;
   if (strcmp(version, "4_1_0") < 0)
     MAJ_400_410 = 1;
+  if (strcmp(version, "5_1_0") < 0)
+    MAJ_500_510 = 1;
 
   /* Ne pas oublier que la version cible du fichier à convertir est celui de la bibliothèque. */
-  if (MAJ_400_410 == 0) {
-    fprintf(stdout,"Le fichier %s est au format 4.1.0. \n",_fileout);
-    fprintf(stdout,"L'import au format " PACKAGE_VERSION " est à venir... \n",_fileout);
-    ret = MEDfileClose(fid);
-    EXIT_IF(ret < 0,"Fermeture du fichier",filein);
-    return 0;
-  }
+  /* if (MAJ_400_410 == 0) { */
+  /*   fprintf(stdout,"Le fichier %s est au moins au format 4.1.0. \n",_fileout); */
+  /*   /\* Attention si le fichier effectue des maj inférieures le fichier crée sera indiqué avec la version *\/ */
+  /*   /\*   de la bibliothque en cours  *\/ */
+  /*   /\* Celà n'a donc pas de sens de l'empêcher de faire une maj *\/ */
+  /*   /\* fprintf(stdout,"L'import au format " PACKAGE_VERSION " est à venir... \n",_fileout); *\/ */
+  /*   ret = MEDfileClose(fid); */
+  /*   EXIT_IF(ret < 0,"Fermeture du fichier",filein); */
+  /*   return 0; */
+  /* } */
 
   /* On avertit qu'on commence la conversion */
   fprintf(stdout,">>> Lancement de la normalisation du fichier selon le format " PACKAGE_VERSION " ...\n");
@@ -354,6 +361,20 @@ int MEDimport(const char * filein, const char *  fileout) {
     fprintf(stdout,"- Lancement de la mise à jour des meta-données sur les champs (400_410) ... \n");
     MAJ_400_410_champs(fid);
     fprintf(stdout,"  Champs meta-data : ... OK ...\n");
+  }
+
+  if (MAJ_500_510) {
+    /* Le système de cache de version a été developpé à partir de la 3.0*/
+    /* Initialise le cache sur une 5.0.0 (cas d'absence d'INFO)*/
+    /* s'il n'a pas été déjà été instanciée ds les MAJ_ précédentes */
+    MAJ_write_version_num(fid,5,0,0);
+    _MEDfileVersion(fid);
+    /* Si le cache était dèjà instancié, met à jour le cache */
+    MAJ_version_num(fid,5,0,0);
+    /* Mise a jour des champs */
+    fprintf(stdout,"- Lancement de la mise à jour des meta-données sur les datasets (500_510) ... \n");
+    MAJ_500_510_dataset_attr_ILC(fid);
+    fprintf(stdout,"  datasets meta-data : ... OK ...\n");
   }
 
   /* A l'écriture d'une nouvelle version de MAJ ex 310_320,

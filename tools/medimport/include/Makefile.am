@@ -14,6 +14,7 @@ MAJ_300_310.h \
 MAJ_310_320.h \
 MAJ_320_330.h \
 MAJ_400_410.h \
+MAJ_500_510.h \
 med21.h \
 med_hdfi21.h \
 med_hdfi231.h

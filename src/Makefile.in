@@ -129,7 +129,7 @@ am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 DIST_COMMON = $(srcdir)/Makefile.am $(am__DIST_COMMON)
 mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = $(top_builddir)/include/med_config.h
-CONFIG_CLEAN_FILES = libmed5.settings CMakeLists.txt
+CONFIG_CLEAN_FILES = libmed6.settings CMakeLists.txt
 CONFIG_CLEAN_VPATH_FILES =
 am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
 am__vpath_adj = case $$p in \
@@ -297,7 +297,7 @@ am__define_uniq_tagged_files = \
   done | $(am__uniquify_input)`
 DIST_SUBDIRS = 2.3.6 ci misc hdfi . fi cfi
 am__DIST_COMMON = $(srcdir)/CMakeLists.txt.in $(srcdir)/Makefile.in \
-	$(srcdir)/libmed5.settings.in \
+	$(srcdir)/libmed6.settings.in \
 	$(top_srcdir)/config/automake.common \
 	$(top_srcdir)/config/depcomp
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
@@ -431,6 +431,8 @@ MED_4_LATEST_MINOR = @MED_4_LATEST_MINOR@
 MED_50_LATEST_RELEASE = @MED_50_LATEST_RELEASE@
 MED_51_LATEST_RELEASE = @MED_51_LATEST_RELEASE@
 MED_5_LATEST_MINOR = @MED_5_LATEST_MINOR@
+MED_60_LATEST_RELEASE = @MED_60_LATEST_RELEASE@
+MED_6_LATEST_MINOR = @MED_6_LATEST_MINOR@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
@@ -453,6 +455,7 @@ MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
 MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
+MED_VERSION = @MED_VERSION@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -587,8 +590,8 @@ nodist_EXTRA_libmedC_la_SOURCES = dummy.cxx
 libmedC_la_LDFLAGS = -no-undefined -version-info @MED_LIBTOOL_MAJ@:@MED_LIBTOOL_MIN@:@MED_LIBTOOL_REL@ @HDF5_LDFLAGS@ @HDF5_LIBS@
 libmedC_la_LIBADD = 2.3.6/libmedC23.la 2.3.6/libmedVV.la ci/libci.la misc/libmisc.la hdfi/libhdfi.la
 settingsdir = $(libdir)
-nodist_settings_DATA = libmed5.settings
-EXTRA_DIST = CMakeLists.txt CMakeLists.txt.in libmed5.settings.in
+nodist_settings_DATA = libmed6.settings
+EXTRA_DIST = CMakeLists.txt CMakeLists.txt.in libmed6.settings.in
 CLEANFILES = libmed5.settings
 all: all-recursive
 
@@ -624,7 +627,7 @@ $(top_srcdir)/configure:  $(am__configure_deps)
 $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
-libmed5.settings: $(top_builddir)/config.status $(srcdir)/libmed5.settings.in
+libmed6.settings: $(top_builddir)/config.status $(srcdir)/libmed6.settings.in
 	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
 CMakeLists.txt: $(top_builddir)/config.status $(srcdir)/CMakeLists.txt.in
 	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
@@ -1057,7 +1060,7 @@ uninstall-am: uninstall-libLTLIBRARIES uninstall-nodist_settingsDATA
 @ENABLE_FORTRAN_TRUE@MEDiteratorsF.lo: Makefile
 #Astuce pour forcer la reconstruction de la bibliothèque en cas de changement du Makefile (ex:dépendance)
 MEDiterators.lo: Makefile
-libmed3.settings: Makefile
+libmed6.settings: Makefile
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

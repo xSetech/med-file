@@ -129,7 +129,8 @@ am__CONFIG_DISTCLEAN_FILES = config.status config.cache config.log \
  configure.lineno config.status.lineno
 mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = $(top_builddir)/include/med_config.h
-CONFIG_CLEAN_FILES = CMakeLists.txt
+CONFIG_CLEAN_FILES = config/cmake_files/medMacros.cmake \
+	config/cmake_files/MEDFileConfig.cmake CMakeLists.txt
 CONFIG_CLEAN_VPATH_FILES =
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
@@ -185,6 +186,8 @@ am__define_uniq_tagged_files = \
   done | $(am__uniquify_input)`
 DIST_SUBDIRS = $(SUBDIRS)
 am__DIST_COMMON = $(srcdir)/CMakeLists.txt.in $(srcdir)/Makefile.in \
+	$(top_srcdir)/config/cmake_files/MEDFileConfig.cmake.in \
+	$(top_srcdir)/config/cmake_files/medMacros.cmake.in \
 	$(top_srcdir)/config/compile $(top_srcdir)/config/config.guess \
 	$(top_srcdir)/config/config.sub \
 	$(top_srcdir)/config/install-sh $(top_srcdir)/config/ltmain.sh \
@@ -341,6 +344,8 @@ MED_4_LATEST_MINOR = @MED_4_LATEST_MINOR@
 MED_50_LATEST_RELEASE = @MED_50_LATEST_RELEASE@
 MED_51_LATEST_RELEASE = @MED_51_LATEST_RELEASE@
 MED_5_LATEST_MINOR = @MED_5_LATEST_MINOR@
+MED_60_LATEST_RELEASE = @MED_60_LATEST_RELEASE@
+MED_6_LATEST_MINOR = @MED_6_LATEST_MINOR@
 MED_API_23 = @MED_API_23@
 MED_CHECK_23FORMAT = @MED_CHECK_23FORMAT@
 MED_CMAKE_SO_MAJ = @MED_CMAKE_SO_MAJ@
@@ -363,6 +368,7 @@ MED_PYTHON_VERSION_REF = @MED_PYTHON_VERSION_REF@
 MED_SWIG_MIN_VERSION_REF = @MED_SWIG_MIN_VERSION_REF@
 MED_SWIG_VERSION_REF = @MED_SWIG_VERSION_REF@
 MED_UTILS_LONG_OR_INT = @MED_UTILS_LONG_OR_INT@
+MED_VERSION = @MED_VERSION@
 MESGERR = @MESGERR@
 MKDIR_P = @MKDIR_P@
 MPICC = @MPICC@
@@ -513,6 +519,10 @@ $(top_srcdir)/configure:  $(am__configure_deps)
 $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
 	$(am__cd) $(srcdir) && $(ACLOCAL) $(ACLOCAL_AMFLAGS)
 $(am__aclocal_m4_deps):
+config/cmake_files/medMacros.cmake: $(top_builddir)/config.status $(top_srcdir)/config/cmake_files/medMacros.cmake.in
+	cd $(top_builddir) && $(SHELL) ./config.status $@
+config/cmake_files/MEDFileConfig.cmake: $(top_builddir)/config.status $(top_srcdir)/config/cmake_files/MEDFileConfig.cmake.in
+	cd $(top_builddir) && $(SHELL) ./config.status $@
 CMakeLists.txt: $(top_builddir)/config.status $(srcdir)/CMakeLists.txt.in
 	cd $(top_builddir) && $(SHELL) ./config.status $@
 

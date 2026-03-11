@@ -78,8 +78,8 @@ SET(_export_group "medfileTargets")
 IF(MEDFILE_BUILD_SHARED_LIBS)
   ADD_LIBRARY(medC SHARED ${medC_SOURCES})
   SET_TARGET_PROPERTIES(medC PROPERTIES
-    SOVERSION 11
-    VERSION   11.2.0)
+    SOVERSION 14
+    VERSION   14.0.0)
   TARGET_LINK_LIBRARIES(medC ${HDF5_LIBS} ${MPI_LIBS})
   MED_SET_DEFINITIONS(medC NOGDI)
   
@@ -110,16 +110,16 @@ IF(CMAKE_Fortran_COMPILER_WORKS)
     ## if we want the Fortran wrapper to build correctly under win.
     ADD_LIBRARY(medfwrap SHARED ${medfort_wrap_SOURCES})
     SET_TARGET_PROPERTIES(medfwrap PROPERTIES
-      SOVERSION 11
-      VERSION   11.2.0)
+      SOVERSION 14
+      VERSION   14.0.0)
     TARGET_LINK_LIBRARIES(medfwrap medC)
     INSTALL(TARGETS medfwrap EXPORT ${_export_group} DESTINATION lib${LIB_SUFFIX})
 
     # Add Shared MED library
     ADD_LIBRARY(med SHARED MEDiterators.c)
     SET_TARGET_PROPERTIES(med PROPERTIES
-      SOVERSION 11
-      VERSION   11.2.0)
+      SOVERSION 14
+      VERSION   14.0.0)
     TARGET_LINK_LIBRARIES(medfwrap medC)
     TARGET_LINK_LIBRARIES(med medfwrap)    
    

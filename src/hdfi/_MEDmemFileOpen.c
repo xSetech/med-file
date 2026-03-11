@@ -402,7 +402,7 @@ out:
 
 
 med_idt _MEDmemFileOpen(const char * const filename, med_memfile * const memfile, const med_bool filesync,
-			  const med_access_mode accessmode)
+			const med_access_mode accessmode)
 {
   med_err _ret                  = -1;
   med_idt _fid                  = -1,_gid=-1;
@@ -439,10 +439,10 @@ med_idt _MEDmemFileOpen(const char * const filename, med_memfile * const memfile
     goto ERROR;
   }
 
-#if H5_VERS_MINOR > 12
+#if H5_VERS_MINOR > 14
 #error "Don't forget to change the compatibility version of the library !"
 #endif
-  if ( H5Pset_libver_bounds( _fapl, H5F_LIBVER_V112, H5F_LIBVER_V112 ) ) {
+  if ( H5Pset_libver_bounds( _fapl, H5F_LIBVER_V114, H5F_LIBVER_V114 ) ) {
     MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
     goto ERROR;
   }
@@ -465,7 +465,7 @@ med_idt _MEDmemFileOpen(const char * const filename, med_memfile * const memfile
   }
 
   /* Si une image mémoire est donnée, elle est utilisée.
-      - Si le mode d'accès est la création, l'image est réinitialisée (version MED/HDF (courant,1.12))
+      - Si le mode d'accès est la création, l'image est réinitialisée (version MED/HDF (courant,1.14))
       - Si aucun fichier n'existe,
            elle sera utilisée avec création de fichier si sync == true (mode RW, erreur si RDONLY).
            (version MED/HDF (celle du fichier mémoire (automatique), forcer 1.8 si MED<5))
@@ -507,23 +507,47 @@ med_idt _MEDmemFileOpen(const char * const filename, med_memfile * const memfile
       }
       _fversionMM = 100*_fmajor+10*_fminor;
       
-#if H5_VERS_MINOR > 12
+#if H5_VERS_MINOR > 14
 #error "Don't forget to change the compatibility version of the library !"
 #endif
       if (_accessmode != MED_ACC_RDONLY) {
-	if ( _fversionMM < 500 ) { /*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*/
-	  if ( H5Fset_libver_bounds( _fid, H5F_LIBVER_V18, H5F_LIBVER_V18 ) ) {
-	    MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
+    
+	if ( _fversionMM < 500 ) { /*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*/ 
+	  if (H5Fset_libver_bounds(_fid, H5F_LIBVER_V18, H5F_LIBVER_V18) < 0) {
+	    MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
 	    goto ERROR;
 	  }
-	} else {
-	  if ( H5Fset_libver_bounds( _fid, H5F_LIBVER_V112, H5F_LIBVER_V112 ) ) {
-	    MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
-	    goto ERROR;
-	  }
+	  goto BREAK;
 	}
+    
+	if ( _fversionMM < 600 ) {
+	  if ( H5Fset_libver_bounds(_fid, H5F_LIBVER_V112, H5F_LIBVER_V112) < 0) {
+	    MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
+	    goto ERROR;
+	  }
+	  goto BREAK;
+	}
+
+	if ( H5Fset_libver_bounds(_fid, H5F_LIBVER_V114, H5F_LIBVER_V114) < 0) {
+	  MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
+	  goto ERROR;
+	}
+	
+	/* if ( _fversionMM < 500 ) { /\*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*\/ */
+	/*   if ( H5Fset_libver_bounds( _fid, H5F_LIBVER_V18, H5F_LIBVER_V18 ) ) { */
+	/*     MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG); */
+	/*     goto ERROR; */
+	/*   } */
+	/* } else { */
+	/*   if ( H5Fset_libver_bounds( _fid, H5F_LIBVER_V112, H5F_LIBVER_V112 ) ) { */
+	/*     MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG); */
+	/*     goto ERROR; */
+	/*   } */
+	/* } */
+	
       }
-    /*MESSAGE("-------- 2b ---------");*/
+    BREAK:
+      /*MESSAGE("-------- 2b ---------");*/
       break;
 
     case MED_ACC_CREAT :

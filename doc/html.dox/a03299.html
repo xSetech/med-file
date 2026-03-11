@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier: parallel/getBlocksOfEntitiesPartition.c</title>
+<title>MED fichier: parallel/generateFilterArray.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -39,7 +39,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">parallel/getBlocksOfEntitiesPartition.c</div>  </div>
+<div class="title">parallel/generateFilterArray.c</div>  </div>
 </div><!--header-->
 <div class="contents">
 <div class="fragment"><div class="line"><span class="comment">/*  This file is part of MED.</span></div>
@@ -59,145 +59,96 @@ $(function() {
 <div class="line"><span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
 <div class="line"><span class="comment"> */</span></div>
 <div class="line"> </div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a02414.html">med.h</a>&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="a02408.html">med.h</a>&gt;</span></div>
 <div class="line"><span class="preprocessor">#define MESGERR 1</span></div>
-<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a02420.html">med_utils.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a02414.html">med_utils.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;time.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;assert.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">static</span> <span class="keywordtype">int</span> <a name="a0"></a><a class="code" href="a01076_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>(<span class="keyword">const</span> <a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *p1, <span class="keyword">const</span> <a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *p2) { <span class="keywordflow">return</span> *p1-*p2; }</div>
+<div class="line"> </div>
+<div class="line"><a class="code" href="a02408_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a> <a name="a1"></a><a class="code" href="a01076_a388c7cc13e2d139b5518828c5979b041.html#a388c7cc13e2d139b5518828c5979b041">generateFilterArray</a>( <span class="keyword">const</span> <a class="code" href="a02408_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nentities, <span class="keyword">const</span> <a class="code" href="a02408_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nvaluesperentity, <span class="keyword">const</span> <a class="code" href="a02408_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> nconstituentpervalue,</div>
+<div class="line">                             <span class="keyword">const</span> <a class="code" href="a02408_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> profilearraysize, <span class="keyword">const</span> <a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span> profilearray,</div>
+<div class="line">                             <a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>  * <span class="keyword">const</span> nentitiesfiltered, <a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> **filterarray ) {</div>
 <div class="line"> </div>
 <div class="line"> </div>
-<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="a01094.html">getBlocksOfEntitiesPartition.h</a>&quot;</span></div>
+<div class="line">  <a class="code" href="a02408_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a>    _ret=-1;</div>
+<div class="line">  <a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    _nentitiesfiltered=0,_maxfilternentities=0;</div>
+<div class="line">  <a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>    *_indexarray=NULL;</div>
+<div class="line">  <span class="keywordtype">int</span>        _i=0;</div>
+<div class="line">  <span class="keyword">struct </span>tm  *_tm ;</div>
+<div class="line">  time_t _tt=time(0);</div>
+<div class="line"> </div>
+<div class="line">  _tm = localtime(&amp;_tt);</div>
 <div class="line"> </div>
 <div class="line"> </div>
-<div class="line"><span class="keywordtype">void</span> <a name="a0"></a><a class="code" href="a01091_a553c93d149cf8d3d1e1ae1a6998e2703.html#a553c93d149cf8d3d1e1ae1a6998e2703">getContinuousBlocksOfEntities</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> myrank, <span class="keyword">const</span> <span class="keywordtype">int</span> nproc, <span class="keyword">const</span> <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nentities,</div>
-<div class="line">                                    <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> start, <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> stride, <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> count, <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * blocksize,</div>
-<div class="line">                                    <span class="keywordtype">int</span> * <span class="keyword">const</span> lastusedrank, <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> lastblocksize ) {</div>
+<div class="line">  <span class="comment">/*Taille du tableau des numéros d&#39;entités à filtrer */</span></div>
+<div class="line">  <span class="comment">/* ISCRUTE(profilearraysize); */</span></div>
+<div class="line">  <span class="keywordflow">if</span> ( profilearraysize ) {</div>
+<div class="line">    _maxfilternentities = profilearraysize;</div>
+<div class="line">  } <span class="keywordflow">else</span> {</div>
+<div class="line">    _maxfilternentities = nentities;</div>
+<div class="line">  }</div>
+<div class="line">  <span class="comment">/* ISCRUTE(_maxfilternentities); */</span></div>
+<div class="line">  <span class="comment">/* Allocation du tableau de filtre */</span></div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordtype">int</span>      _nusedproc      = nproc;</div>
-<div class="line">    <span class="keywordtype">int</span>      _lastusedrank   = 0;</div>
-<div class="line">    <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> _blocksize      = nentities/nproc;</div>
-<div class="line">    <span class="comment">/* _nblocks_pproc vaut 1 ou 0 si l&#39;on utilise pas tous les processus */</span></div>
-<div class="line">    <span class="keywordtype">int</span>      _nblocks_pproc  = 0;</div>
+<div class="line">  srandom((*_tm).tm_sec * (*_tm).tm_min );</div>
+<div class="line">  _nentitiesfiltered         = 1 + (int) ((<span class="keywordtype">float</span>)(_maxfilternentities) * (random() / (RAND_MAX + 1.0)));</div>
+<div class="line">  <span class="comment">/*       _nentitiesfiltered         = 2; */</span></div>
 <div class="line"> </div>
+<div class="line">  (*filterarray)         = malloc(_nentitiesfiltered*<span class="keyword">sizeof</span>(<a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>));</div>
 <div class="line"> </div>
-<div class="line">    <span class="comment">/*Tant que la taille des blocks est nulle on diminue le</span></div>
-<div class="line"><span class="comment">      nombre de processus utilisé jusqu&#39;au minimum d&#39;un processus</span></div>
-<div class="line"><span class="comment">    */</span></div>
-<div class="line">    <span class="keywordflow">for</span> (; (_blocksize &lt; 1) &amp;&amp; ( _nusedproc &gt; 1 ) ; ) {</div>
-<div class="line">      <a name="a1"></a><a class="code" href="a02420_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a>(<span class="stringliteral">&quot;NOT USING ALL PROCESS&quot;</span>);</div>
-<div class="line">      --_nusedproc;</div>
-<div class="line">      <a name="a2"></a><a class="code" href="a02420_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a>(_nusedproc);</div>
-<div class="line">      _blocksize = nentities/_nusedproc;</div>
-<div class="line">    }</div>
-<div class="line">    _lastusedrank   = _nusedproc-1;</div>
+<div class="line"><span class="comment">/*   if ( profilearraysize) { */</span></div>
+<div class="line"><span class="comment">/*     _indexarray     = malloc(_nentitiesfiltered*sizeof(med_int)); */</span></div>
+<div class="line"><span class="comment">/*   } else { */</span></div>
+<div class="line"><span class="comment">/*     _indexarray=(*filterarray); */</span></div>
+<div class="line"><span class="comment">/*   } */</span></div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordflow">if</span> ( myrank &lt; _nusedproc)</div>
-<div class="line">      _nblocks_pproc = 1;</div>
-<div class="line">    <span class="keywordflow">else</span></div>
-<div class="line">      _blocksize = 0;</div>
+<div class="line">  _indexarray=(*filterarray);</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">/*     if ( _blocksize == 0 ) { */</span></div>
-<div class="line"><span class="comment">/*       if (myrank == 0 ) { _nblocks_pproc=1;_blocksize=nentities;} */</span></div>
-<div class="line"><span class="comment">/*       _lastusedrank = 0; */</span></div>
-<div class="line"><span class="comment">/*       _nusedproc = 1; */</span></div>
-<div class="line"><span class="comment">/*       _blocksize    = nentities; */</span> <span class="comment">/*TODO : essayer de l&#39;enlever maintenant : Ajouté pour symétrie des opération MPI_File, *count == 0*/</span></div>
-<div class="line"><span class="comment">/*     } else { */</span></div>
-<div class="line"><span class="comment">/*       _nblocks_pproc = 1; */</span></div>
+<div class="line">  <span class="keywordflow">for</span> (_i=0; _i &lt; _nentitiesfiltered; ++_i ) {</div>
+<div class="line">    _indexarray[_i] =  1 + (int) ((<span class="keywordtype">double</span>)(_maxfilternentities) * (random() / (RAND_MAX + 1.0)));</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/*N&#39;enlève pas les doublons, mais celà fonctionne*/</span></div>
+<div class="line">  qsort(_indexarray, _nentitiesfiltered, <span class="keyword">sizeof</span>(<a class="code" href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>), (<span class="keywordtype">int</span>(*)(<span class="keyword">const</span> <span class="keywordtype">void</span> *, <span class="keyword">const</span> <span class="keywordtype">void</span> *) ) <a class="code" href="a01076_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a>);</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/*   for (_i=0; _i &lt; _nentitiesfiltered; ++_i ) { */</span></div>
+<div class="line"><span class="comment">/*     ISCRUTE(_indexarray[_i]); */</span></div>
+<div class="line"><span class="comment">/*   } */</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">/* Cette indirection ne doit jamais être faite car le tableau filtre contient des indices de profils.*/</span></div>
+<div class="line"><span class="comment">/*   if ( profilearraysize) */</span></div>
+<div class="line"><span class="comment">/*     for (_i=0; _i &lt; _nentitiesfiltered; ++_i ) { */</span></div>
+<div class="line"><span class="comment">/*       (*filterarray)[_i] = profilearray[_indexarray[_i]]; */</span></div>
+<div class="line"><span class="comment">/*       ISCRUTE((*filterarray)[_i]); */</span></div>
 <div class="line"><span class="comment">/*     } */</span></div>
 <div class="line"> </div>
-<div class="line">    *start         = myrank*_nblocks_pproc*_blocksize;</div>
-<div class="line">    *stride        = _blocksize;</div>
-<div class="line">    *count         = _nblocks_pproc;</div>
-<div class="line">    *lastblocksize = 0;</div>
+<div class="line">  *nentitiesfiltered=_nentitiesfiltered;</div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordflow">if</span> ( myrank == _lastusedrank ) {</div>
-<div class="line">      *blocksize = nentities+_blocksize*(1-_nusedproc);</div>
-<div class="line">    } <span class="keywordflow">else</span> {</div>
-<div class="line">      *blocksize =_blocksize;</div>
-<div class="line">    }</div>
-<div class="line">    ++(*start);</div>
-<div class="line">    *lastusedrank=_lastusedrank;</div>
-<div class="line">    printf(<span class="stringliteral">&quot;My rank %d , start %lld , stride %lld , blocksize %lld , count %lld , lastblocksize %lld\n&quot;</span>,</div>
-<div class="line">            myrank,*start,*stride,*blocksize,*count,*lastblocksize);</div>
-<div class="line">    <span class="keywordflow">return</span>;</div>
+<div class="line">  _ret=0;</div>
+<div class="line"> </div>
+<div class="line"> ERROR:</div>
+<div class="line"><span class="comment">/*   if ( profilearraysize) free(_indexarray); */</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> _ret;</div>
+<div class="line"> </div>
 <div class="line">}</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">void</span> <a name="a3"></a><a class="code" href="a01091_a6958f1a74dfda3ca696d2ebc33611bc0.html#a6958f1a74dfda3ca696d2ebc33611bc0">getCyclicBlocksOfEntities</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> myrank          , <span class="keyword">const</span> <span class="keywordtype">int</span> nproc, <span class="keyword">const</span> <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> nentities,</div>
-<div class="line">                               <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> start    , <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> stride,</div>
-<div class="line">                               <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> io_count , <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * blocksize,</div>
-<div class="line">                               <span class="keywordtype">int</span> * <span class="keyword">const</span> lastusedrank  , <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> * <span class="keyword">const</span> lastblocksize ) {</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">/* int      _nusedproc      = nproc; */</span></div>
-<div class="line">    <span class="keywordtype">int</span>      _lastusedrank   = nproc-1;</div>
-<div class="line">    <span class="keywordtype">int</span>      _nblocks_pproc  = *io_count;</div>
-<div class="line">    <span class="keywordtype">int</span>      _nblocks        = _nblocks_pproc*nproc;</div>
-<div class="line">    <a class="code" href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a> _blocksize      = 0;</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordflow">if</span> (_nblocks) _blocksize=nentities/_nblocks;</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">/*Tant que la taille des block est nulle on diminue le</span></div>
-<div class="line"><span class="comment">     nombre de blocks affecté par processus jusqu&#39;au minimum</span></div>
-<div class="line"><span class="comment">     d&#39;un block par processus</span></div>
-<div class="line"><span class="comment">    */</span></div>
-<div class="line">    <span class="keywordflow">for</span> (; (_blocksize &lt; 1) &amp;&amp; ( _nblocks_pproc &gt; 1 ) ; ) {</div>
-<div class="line">      --_nblocks_pproc;</div>
-<div class="line">      _nblocks   = _nblocks_pproc*nproc;</div>
-<div class="line">      _blocksize = nentities/_nblocks;</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">/*     ISCRUTE(_nblocks_pproc); */</span></div>
-<div class="line"><span class="comment">/*     ISCRUTE(_blocksize); */</span></div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">/*Si la taille des blocks est toujours nulle,</span></div>
-<div class="line"><span class="comment">      c&#39;est qu&#39;il y a trop de processus pour le nombre d&#39;entités :</span></div>
-<div class="line"><span class="comment">      -&gt; On effectue alors une répartition par block contigüs qui prend</span></div>
-<div class="line"><span class="comment">      en compte la possible non affectation de certains processus.</span></div>
-<div class="line"><span class="comment">    */</span></div>
-<div class="line">    <span class="keywordflow">if</span> ( _blocksize == 0 ) {</div>
-<div class="line">      <a name="a4"></a><a class="code" href="a02420_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a>(<span class="stringliteral">&quot;Downcasting getCyclicBlocksOfEntities to getContinuousBlocksOfEntities&quot;</span>);</div>
-<div class="line">      <a class="code" href="a01091_a553c93d149cf8d3d1e1ae1a6998e2703.html#a553c93d149cf8d3d1e1ae1a6998e2703">getContinuousBlocksOfEntities</a>(myrank, nproc, nentities,</div>
-<div class="line">                                    start, stride, io_count, blocksize, lastusedrank, lastblocksize );</div>
-<div class="line">      <span class="keywordflow">return</span>;</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">/* A partir d&#39;ici on est en mesure de calculer une répartition cyclique par block*/</span></div>
-<div class="line">    *blocksize     = _blocksize;</div>
-<div class="line">    *stride        = _blocksize*nproc;</div>
-<div class="line">    *start         = _blocksize*myrank;</div>
-<div class="line">    *io_count      = _nblocks_pproc;</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordflow">if</span> (myrank == _lastusedrank) {</div>
-<div class="line">      *lastblocksize = nentities + _blocksize*(1-nproc*_nblocks_pproc);</div>
-<div class="line">      <span class="comment">/*Dans le cas _nblocks_pproc==1 on a en fait une répartition contigüe des blocks</span></div>
-<div class="line"><span class="comment">       lastblocksize vaut alors 0 car il n&#39;est pas utilisé.*/</span></div>
-<div class="line">      <span class="keywordflow">if</span> ( _nblocks_pproc == 1 ) {*blocksize=*lastblocksize;*lastblocksize=0;}</div>
-<div class="line">    } <span class="keywordflow">else</span></div>
-<div class="line">      *lastblocksize=0;</div>
-<div class="line"> </div>
-<div class="line">    ++(*start);</div>
-<div class="line">    *lastusedrank=_lastusedrank;</div>
-<div class="line"><span class="comment">/*     printf(&quot;My rank %d, start %d, stride %d, blocksize %d, io_count %d, lastblocksize %d\n&quot;,myrank,*start,*stride,*blocksize,*io_count,*lastblocksize); */</span></div>
-<div class="line">    <span class="keywordflow">return</span>;</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line"> </div>
-<div class="line"> </div>
-<div class="line"> </div>
-<div class="line"> </div>
-<div class="line"> </div>
 </div><!-- fragment --> </div><!-- contents -->
-<div class="ttc" id="aa01094_html"><div class="ttname"><a href="a01094.html">getBlocksOfEntitiesPartition.h</a></div></div>
-<div class="ttc" id="aa02414_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00358">med.h:358</a></div></div>
-<div class="ttc" id="aa02414_abc4b2f6b68a545b7b3441b0d3d860629_html_abc4b2f6b68a545b7b3441b0d3d860629"><div class="ttname"><a href="a02414_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a></div><div class="ttdeci">hsize_t med_size</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00345">med.h:345</a></div></div>
-<div class="ttc" id="aa02420_a3756046b0a6a7e51b8eb544d0d77c17c_html_a3756046b0a6a7e51b8eb544d0d77c17c"><div class="ttname"><a href="a02420_a3756046b0a6a7e51b8eb544d0d77c17c.html#a3756046b0a6a7e51b8eb544d0d77c17c">MESSAGE</a></div><div class="ttdeci">#define MESSAGE(chaine)</div><div class="ttdef"><b>Definition:</b> <a href="a02420_source.html#l00324">med_utils.h:324</a></div></div>
-<div class="ttc" id="aa02420_a818470a84d2ad18a3fbb48170296cd95_html_a818470a84d2ad18a3fbb48170296cd95"><div class="ttname"><a href="a02420_a818470a84d2ad18a3fbb48170296cd95.html#a818470a84d2ad18a3fbb48170296cd95">ISCRUTE</a></div><div class="ttdeci">#define ISCRUTE(entier)</div><div class="ttdef"><b>Definition:</b> <a href="a02420_source.html#l00313">med_utils.h:313</a></div></div>
-<div class="ttc" id="aa02420_a257959db0a78623caa051d11ceb2f8cb_html_a257959db0a78623caa051d11ceb2f8cb"><div class="ttname"><a href="a02420_a257959db0a78623caa051d11ceb2f8cb.html#a257959db0a78623caa051d11ceb2f8cb">SSCRUTE</a></div><div class="ttdeci">#define SSCRUTE(chaine)</div><div class="ttdef"><b>Definition:</b> <a href="a02420_source.html#l00323">med_utils.h:323</a></div></div>
-<div class="ttc" id="aa01091_a6958f1a74dfda3ca696d2ebc33611bc0_html_a6958f1a74dfda3ca696d2ebc33611bc0"><div class="ttname"><a href="a01091_a6958f1a74dfda3ca696d2ebc33611bc0.html#a6958f1a74dfda3ca696d2ebc33611bc0">getCyclicBlocksOfEntities</a></div><div class="ttdeci">void getCyclicBlocksOfEntities(const int myrank, const int nproc, const med_int nentities, med_size *const start, med_size *const stride, med_size *const io_count, med_size *blocksize, int *const lastusedrank, med_size *const lastblocksize)</div><div class="ttdef"><b>Definition:</b> <a href="a01091_source.html#l00080">getBlocksOfEntitiesPartition.c:80</a></div></div>
-<div class="ttc" id="aa02414_html"><div class="ttname"><a href="a02414.html">med.h</a></div></div>
-<div class="ttc" id="aa02420_html"><div class="ttname"><a href="a02420.html">med_utils.h</a></div></div>
-<div class="ttc" id="aa01091_a553c93d149cf8d3d1e1ae1a6998e2703_html_a553c93d149cf8d3d1e1ae1a6998e2703"><div class="ttname"><a href="a01091_a553c93d149cf8d3d1e1ae1a6998e2703.html#a553c93d149cf8d3d1e1ae1a6998e2703">getContinuousBlocksOfEntities</a></div><div class="ttdeci">void getContinuousBlocksOfEntities(const int myrank, const int nproc, const med_int nentities, med_size *const start, med_size *const stride, med_size *const count, med_size *blocksize, int *const lastusedrank, med_size *const lastblocksize)</div><div class="ttdef"><b>Definition:</b> <a href="a01091_source.html#l00027">getBlocksOfEntitiesPartition.c:27</a></div></div>
+<div class="ttc" id="aa02408_html"><div class="ttname"><a href="a02408.html">med.h</a></div></div>
+<div class="ttc" id="aa02408_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02408_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02408_source.html#l00361">med.h:361</a></div></div>
+<div class="ttc" id="aa02408_abc4b2f6b68a545b7b3441b0d3d860629_html_abc4b2f6b68a545b7b3441b0d3d860629"><div class="ttname"><a href="a02408_abc4b2f6b68a545b7b3441b0d3d860629.html#abc4b2f6b68a545b7b3441b0d3d860629">med_size</a></div><div class="ttdeci">hsize_t med_size</div><div class="ttdef"><b>Definition:</b> <a href="a02408_source.html#l00348">med.h:348</a></div></div>
+<div class="ttc" id="aa02408_abd29d7c6abaef5da2a5ed1b73464f0ba_html_abd29d7c6abaef5da2a5ed1b73464f0ba"><div class="ttname"><a href="a02408_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div><div class="ttdeci">herr_t med_err</div><div class="ttdef"><b>Definition:</b> <a href="a02408_source.html#l00351">med.h:351</a></div></div>
+<div class="ttc" id="aa01076_a388c7cc13e2d139b5518828c5979b041_html_a388c7cc13e2d139b5518828c5979b041"><div class="ttname"><a href="a01076_a388c7cc13e2d139b5518828c5979b041.html#a388c7cc13e2d139b5518828c5979b041">generateFilterArray</a></div><div class="ttdeci">med_err generateFilterArray(const med_size nentities, const med_size nvaluesperentity, const med_size nconstituentpervalue, const med_size profilearraysize, const med_int *const profilearray, med_int *const nentitiesfiltered, med_int **filterarray)</div><div class="ttdef"><b>Definition:</b> <a href="a01076_source.html#l00030">generateFilterArray.c:30</a></div></div>
+<div class="ttc" id="aa01076_ad9b9441c91feaac7e744f01438b01016_html_ad9b9441c91feaac7e744f01438b01016"><div class="ttname"><a href="a01076_ad9b9441c91feaac7e744f01438b01016.html#ad9b9441c91feaac7e744f01438b01016">cmp</a></div><div class="ttdeci">static int cmp(const med_int *p1, const med_int *p2)</div><div class="ttdef"><b>Definition:</b> <a href="a01076_source.html#l00028">generateFilterArray.c:28</a></div></div>
+<div class="ttc" id="aa02414_html"><div class="ttname"><a href="a02414.html">med_utils.h</a></div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mercredi 24 Septembre 2025 17:29:22 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Vendredi 10 Octobre 2025 15:57:05 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

@@ -101,9 +101,9 @@ med_err _MED21datasetNumLire(med_idt pere,char *nom,med_type_champ type,
       /*rem: Pas de vérification de l'assertion (*size)=n*nbdim */
       if ( psize == MED_NOPF ) {  
 
-      /* Creation d'un data space mémoire de dimension 1, de longeur size, et de longeur maxi size */
-      if ( (memspace = H5Screate_simple (1, size, NULL)) <0)
-	return -1;
+	/* Creation d'un data space mémoire de dimension 1, de longeur size, et de longeur maxi size */
+	if ( (memspace = H5Screate_simple (1, size, NULL)) <0)
+	  return -1;
 
 	stride[0] = nbdim;  
 

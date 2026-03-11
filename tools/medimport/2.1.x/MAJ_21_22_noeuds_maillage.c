@@ -41,7 +41,8 @@ void MAJ_21_22_noeuds_maillage(med_idt mid, med_int dimension)
   med_err ret;
   int i;
   hid_t hdf_type;
-  med_repere repere;
+  med_int    _int_repere;
+  /* med_repere repere; */
 
   /* Accès aux noeuds du maillage */
   nid = _MEDdatagroupOuvrir(mid,(char *)(MED_NOM_NOE));
@@ -89,9 +90,10 @@ void MAJ_21_22_noeuds_maillage(med_idt mid, med_int dimension)
   EXIT_IF(tid < 0,"Ouverture du dataset HDF TMP",NULL);
   ret = _MEDattrEntierEcrire(tid,(char *)(MED_NOM_NBR),&n);
   EXIT_IF(ret < 0,"Ecriture du nombre de noeuds dans le dataset HDF TMP",NULL);
-  ret = _MEDattrEntierLire(gid,(char *)(MED_NOM_REP),&repere);
+  ret = _MEDattrEntierLire(gid,(char *)(MED_NOM_REP),&_int_repere);
+  /* repere = (med_repere)(_int_repere); */
   EXIT_IF(ret < 0,"Lecture du type de repere des coordonnées", NULL);
-  ret = _MEDattrEntierEcrire(tid,(char *)(MED_NOM_REP),&repere);
+  ret = _MEDattrEntierEcrire(tid,(char *)(MED_NOM_REP),&_int_repere);
   EXIT_IF(ret < 0,"Ecriture du type de répertoire dans le dataset HDF TMP",NULL);
 
   /* Mise a jour des noms et types des unités des coordonnees */

@@ -3,7 +3,7 @@
 ## Initialize Autoconf & defined package name...
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Mettre à jour le numéro de package
-AC_INIT([MED Fichier],[5.1.0beta2],[eric.fayolle@edf.fr],[med])
+AC_INIT([MED Fichier],[6.0.0],[eric.fayolle@edf.fr],[med])
 
 ##Lors de la sortie d'une nouvelle release mettre à jour les champs suivants
 ##Ne pas oubliez de modifier  -version-info x:y:z dans src/Makefile.am tools/medimport/Makefile.am 
@@ -13,37 +13,46 @@ AC_INIT([MED Fichier],[5.1.0beta2],[eric.fayolle@edf.fr],[med])
 ##Mettre à jour le ChangeLog et le README
 ##Mettre à jour l'algo. (misc/) et la table de versionement des APIs internes (en C et en F)
 ##Mettre à jour les tests de compatibilité dans MEDfileCompatibility (chgt de majeur/mineur)
-MED_NUM_MAJEUR=5
-MED_NUM_MINEUR=1
+MED_NUM_MAJEUR=6
+MED_NUM_MINEUR=0
 MED_NUM_RELEASE=0
+MED_6_LATEST_MINOR=0
+MED_60_LATEST_RELEASE=0
+
+#Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-4 (après intégration des developpements de la version 4 dans la version 5).
+#Ceci est pour avoir la capacité de créer des fichier de mineurs antérieurs.
+#Ceci est aussi utile pour le versionement des implémentations (cf. MEDversionedApi3.c).
+#Mettre à jour CMakeLists.txt.in et med.h.in également
 MED_5_LATEST_MINOR=1
 MED_50_LATEST_RELEASE=2
 MED_51_LATEST_RELEASE=0
 
-
-#Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-4 (après intégration des developpements de la version 4 dans la version 5). Ceci est pour la capacité de créer des fichier de mineurs antérieurs.
-#Mettre à jour CMakeLists.txt.in et med.h.in également
+MED_VERSION="${MED_NUM_MAJEUR}.${MED_NUM_MINEUR}.${MED_NUM_RELEASE}"
 MED_4_LATEST_MINOR=2
 MED_40_LATEST_RELEASE=1
 MED_41_LATEST_RELEASE=2
 MED_42_LATEST_RELEASE=0
 
-MED_50_LATEST_RELEASE=2
-#Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-3 (après intégration des developpements de la version 3 dans la version 5). Ceci est pour la capacité de créer des fichier de mineurs antérieurs.
+#Mettre à jour à chaque nouvelle release de version 5 pour prendre en compte les dernières évolutions des versions med-3 (après intégration des developpements de la version 3 dans la version 5).
+#Ceci est pour avoir la capacité de créer des fichier de mineurs antérieurs.
+#Ceci est aussi utile pour le versionement des implémentations (cf. MEDversionedApi3.c).
 #Mettre à jour CMakeLists.txt.in et med.h.in également
 MED_3_LATEST_MINOR=3
 
 AC_SUBST(MED_NUM_MAJEUR)
 AC_SUBST(MED_NUM_MINEUR)
 AC_SUBST(MED_NUM_RELEASE)
+AC_SUBST(MED_VERSION)
 AC_SUBST(MED_3_LATEST_MINOR)
 AC_SUBST(MED_4_LATEST_MINOR)
 AC_SUBST(MED_5_LATEST_MINOR)
+AC_SUBST(MED_6_LATEST_MINOR)
 
 AC_SUBST(MED_40_LATEST_RELEASE)
 AC_SUBST(MED_41_LATEST_RELEASE)
 AC_SUBST(MED_50_LATEST_RELEASE)
 AC_SUBST(MED_51_LATEST_RELEASE)
+AC_SUBST(MED_60_LATEST_RELEASE)
 
 # info libtool/versioning:
 # 3. If the library source code has changed at all since the last
@@ -76,7 +85,7 @@ AC_SUBST(MED_51_LATEST_RELEASE)
 #       de se lier avec la version antérieure X.Y.Z de la bibliothèque.
 #       Ce n'est pas le comportement que l'on souhaite pour med car on ne voudrait pas qu'un executable lié à une version
 #       mineure X.Y+1. de med se mette à écrire par defaut une version X.Y s'il ne trouvait
-#       plus la bibliothèque X.Y actuelle mais trouvait la version plus ancienne X.Y-1.
+#       plus la bibliothèque X.Y+1 actuelle mais trouvait la version plus ancienne X.Y.
 #       Ca serait plus perturbant encore pour la relecture de fichiers produits auparavant par la bibliothèque X.Y+1
 #       qui ne serait pas relisibles une fois lié à la bibliotthèque X.Y. Il vaut mieux avoir l'information
 #       d'une bibliothèque manquante.
@@ -84,9 +93,9 @@ AC_SUBST(MED_51_LATEST_RELEASE)
 # de la bibliothèque 
 #
 #MAJ : Changer le versionement libtool et mettre à jour celui de cmake
-MED_LIBTOOL_MAJ=13
+MED_LIBTOOL_MAJ=14
 MED_LIBTOOL_MIN=0
-MED_LIBTOOL_REL=2
+MED_LIBTOOL_REL=0
 AC_SUBST(MED_LIBTOOL_MAJ)
 AC_SUBST(MED_LIBTOOL_MIN)
 AC_SUBST(MED_LIBTOOL_REL)
@@ -95,11 +104,12 @@ AC_SUBST(MED_LIBTOOL_REL)
 #Don't try to have the same numbers below and before this comment
 #Don't use med-fichier product number for .so numbers, this is a nonsense
 #The .so numbers defined for CMake are for Unixes
+
 #TODO : A METTRE A JOUR !!!!!
-MED_CMAKE_SO_MAJ=11
-MED_CMAKE_SO_MIN=2
+MED_CMAKE_SO_MAJ=14
+MED_CMAKE_SO_MIN=0
 MED_CMAKE_SO_REL=0
-dnl MED_CMAKE_SO_VERSION="11.2.0"
+dnl MED_CMAKE_SO_VERSION="14.0.0"
 AC_SUBST(MED_CMAKE_SO_MAJ)
 AC_SUBST(MED_CMAKE_SO_MIN)
 AC_SUBST(MED_CMAKE_SO_REL)
@@ -107,7 +117,7 @@ dnl AC_SUBST(MED_CMAKE_SO_VERSION)
 
 #MAJ : Changer le versionement libtool et mettre à jour celui de cmake
 MEDIMPORT_LIBTOOL_MAJ=4
-MEDIMPORT_LIBTOOL_MIN=1
+MEDIMPORT_LIBTOOL_MIN=3
 MEDIMPORT_LIBTOOL_REL=4
 AC_SUBST(MEDIMPORT_LIBTOOL_MAJ)
 AC_SUBST(MEDIMPORT_LIBTOOL_MIN)
@@ -118,9 +128,10 @@ AC_SUBST(MEDIMPORT_LIBTOOL_REL)
 #Don't try to have the same numbers below and before this comment
 #Don't use med-fichier product number for .so numbers, this a nonsense
 #The .so numbers defined for CMake are for Linux
+
 MEDIMPORT_CMAKE_SO_MAJ=0
 MEDIMPORT_CMAKE_SO_MIN=4
-MEDIMPORT_CMAKE_SO_REL=1
+MEDIMPORT_CMAKE_SO_REL=3
 dnl MEDIMPORT_CMAKE_SO_VERSION="0.3.0"
 AC_SUBST(MEDIMPORT_CMAKE_SO_MAJ)
 AC_SUBST(MEDIMPORT_CMAKE_SO_MIN)
@@ -130,9 +141,9 @@ dnl AC_SUBST(MEDIMPORT_CMAKE_SO_VERSION)
 #Une modification de HDF_VERSION_NUM
 #demande une modification du test de version ds
 #med_check_hdf5.m4
-HDF_VERSION_REF=5-1.12.0
+HDF_VERSION_REF=5-1.14.0
 HDF_VERSION_MAJOR_REF=1
-HDF_VERSION_MINOR_REF=12
+HDF_VERSION_MINOR_REF=14
 HDF_VERSION_RELEASE_REF=0
 AC_SUBST(HDF_VERSION_REF)
 AC_SUBST(HDF_VERSION_MAJOR_REF)
@@ -318,7 +329,7 @@ MED_CHECK_SWIG(MED_SWIG_VERSION_REF)
 MED_CHECK_PYTHON
 
 # Initialize Autotest
-# Transmet les inforamtions de configurations
+# Transmet les informations de configurations
 # aux différents groupes de tests
 # génère atconfig et atlocal à partir d'atlocal.in (on crée aussi un atconfig.in)
 # Les deux fichiers générés sont utililisés par le script testsuite généré 
@@ -382,6 +393,8 @@ MED_SUMMARY
 
 AC_CONFIG_FILES([Makefile
 	   config/Makefile
+           config/cmake_files/medMacros.cmake
+           config/cmake_files/MEDFileConfig.cmake
 	   include/2.3.6/Makefile
 	   include/2.3.6/med.h
 	   include/2.3.6/med23v30.h
@@ -391,7 +404,7 @@ AC_CONFIG_FILES([Makefile
 	   include/med.h
            include/med_parameter.hf
 	   include/med_utils.h
-           src/libmed5.settings
+           src/libmed6.settings
            src/Makefile
 	   src/ci/Makefile
            src/fi/Makefile
@@ -409,6 +422,8 @@ AC_CONFIG_FILES([Makefile
            tests/python/atlocal
            tests/c/Makefile
 	   tests/c/dumps.ref/Makefile
+           tests/c/5.1.0/Makefile
+           tests/c/5.1.0/dumps.ref/Makefile
            tests/c/5.0.2/Makefile
            tests/c/5.0.2/dumps.ref/Makefile
            tests/c/4.2.0/Makefile
@@ -491,6 +506,7 @@ AC_CONFIG_FILES([Makefile
            tools/medimport/3.1.0/Makefile
            tools/medimport/3.2.0/Makefile
            tools/medimport/4.0.0/Makefile
+           tools/medimport/5.0.0/Makefile
            doc/Makefile
            doc/dox/Makefile
            doc/dox/aliases.als
@@ -502,12 +518,14 @@ AC_CONFIG_FILES([Makefile
 	   doc/jpg/Makefile
 	   doc/png/Makefile
 	   doc/odt/Makefile
+	   python/__init__.py
 	   python/Makefile
+           python/METADATA
 	   src/CMakeLists.txt
 	   tools/medimport/CMakeLists.txt
            CMakeLists.txt])
 	   
 AC_OUTPUT
 
-cat src/libmed5.settings
+cat src/libmed6.settings
 

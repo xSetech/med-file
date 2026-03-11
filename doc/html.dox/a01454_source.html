@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier:  Fichier source de medfamily.h</title>
+<title>MED fichier:  Fichier source de MEDfileVersion.hxx</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -38,12 +38,12 @@ $(function() {
 <div id="main-nav"></div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_25311ca10a1d5995df4ae63181288dde.html">include</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_12be23761e918b848debf1063930fb16.html">include</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="headertitle">
-<div class="title">medfamily.h</div>  </div>
+<div class="title">MEDfileVersion.hxx</div>  </div>
 </div><!--header-->
 <div class="contents">
 <a href="a01454.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="comment">/*  This file is part of MED.</span></div>
@@ -62,80 +62,48 @@ $(function() {
 <div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="comment"> *  You should have received a copy of the GNU Lesser General Public License</span></div>
 <div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="comment"> *  along with MED.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span></div>
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="comment"> */</span></div>
-<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160; </div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#ifndef MED_MEDFAMILY_H</span></div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#define MED_MEDFAMILY_H</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160; </div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="a01445.html">medC_win_dll.h</a>&quot;</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160; </div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160; </div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;<span class="preprocessor">#ifndef MED_FILE_VERSION_HXX</span></div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#define MED_FILE_VERSION_HXX</span></div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160; </div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;<a class="code" href="a02408.html">med.h</a>&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160; </div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &lt;map&gt;</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160; </div>
+<div class="line"><a name="l00024"></a><span class="lineno"><a class="line" href="a01454_a2d83a9d6677f42e2572510c1a14e58ed.html#a2d83a9d6677f42e2572510c1a14e58ed">   24</a></span>&#160;<span class="keyword">typedef</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>     <a class="code" href="a01454_a2d83a9d6677f42e2572510c1a14e58ed.html#a2d83a9d6677f42e2572510c1a14e58ed">keyType</a>;</div>
+<div class="line"><a name="l00025"></a><span class="lineno"><a class="line" href="a01454_a3a30232ee47b7b08cb315168e9b34b7d.html#a3a30232ee47b7b08cb315168e9b34b7d">   25</a></span>&#160;<span class="keyword">typedef</span> <a class="code" href="a03055.html">med_file_version</a>  <a class="code" href="a01454_a3a30232ee47b7b08cb315168e9b34b7d.html#a3a30232ee47b7b08cb315168e9b34b7d">valueType</a>;</div>
+<div class="line"><a name="l00026"></a><span class="lineno"><a class="line" href="a01454_aa6adaf2e7beba8018c03e2c31cdede51.html#aa6adaf2e7beba8018c03e2c31cdede51">   26</a></span>&#160;<span class="keyword">typedef</span> <a class="code" href="a03015.html">keyType</a>           <a class="code" href="a01454_aa6adaf2e7beba8018c03e2c31cdede51.html#aa6adaf2e7beba8018c03e2c31cdede51">fileNo</a>;</div>
 <div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160; </div>
-<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">/* Family  */</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160; </div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<a class="code" href="a01445_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a02414_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<a class="code" href="a02424_ga0873b54d0dc1472eee12c42aaf4fbca3.html#ga0873b54d0dc1472eee12c42aaf4fbca3">MEDfamilyCr</a>(<span class="keyword">const</span> <a class="code" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>      fid,</div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;            <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> meshname,</div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;            <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> familyname,</div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;            <span class="keyword">const</span> <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>      familynumber,</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;            <span class="keyword">const</span> <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a>      ngroup,</div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;            <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> groupname);</div>
+<div class="line"><a name="l00028"></a><span class="lineno"><a class="line" href="a03023.html">   28</a></span>&#160;<span class="keyword">class </span><a class="code" href="a03023.html">MED_FILE_VERSION</a> : <span class="keyword">public</span> std::map&lt; keyType, valueType &gt;</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;{</div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="keyword">public</span>:</div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;  <span class="keyword">static</span> <a class="code" href="a03023.html">MED_FILE_VERSION</a>&amp; <a class="code" href="a03023_a80254791e22e2a206e5f6a10c9461da8.html#a80254791e22e2a206e5f6a10c9461da8">Instance</a>();</div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160; </div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;private :</div>
+<div class="line"><a name="l00034"></a><span class="lineno"><a class="line" href="a03023_a5454c0041e6ba0deb2d7f5da2b203cbf.html#a5454c0041e6ba0deb2d7f5da2b203cbf">   34</a></span>&#160;  <a class="code" href="a03023_a5454c0041e6ba0deb2d7f5da2b203cbf.html#a5454c0041e6ba0deb2d7f5da2b203cbf">MED_FILE_VERSION</a>(){};</div>
+<div class="line"><a name="l00035"></a><span class="lineno"><a class="line" href="a03023_a1e1064af4de881f85458f59fd034b4bb.html#a1e1064af4de881f85458f59fd034b4bb">   35</a></span>&#160;  <a class="code" href="a03023_a1e1064af4de881f85458f59fd034b4bb.html#a1e1064af4de881f85458f59fd034b4bb">MED_FILE_VERSION</a>(<span class="keyword">const</span> <a class="code" href="a03023.html">MED_FILE_VERSION</a> &amp;){};</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;  <a class="code" href="a03023_a5290f558e87fadd609b74001b13fd675.html#a5290f558e87fadd609b74001b13fd675">~MED_FILE_VERSION</a>();</div>
 <div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160; </div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<a class="code" href="a01445_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<a class="code" href="a02424_gac1b7e6f5ff0cb0ab1b4e1839a6ba5429.html#gac1b7e6f5ff0cb0ab1b4e1839a6ba5429">MEDnFamily</a>(<span class="keyword">const</span> <a class="code" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>      fid,</div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;           <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> meshname);</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<a class="code" href="a01445_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<a class="code" href="a02424_gada394e14b0a6d90bdd7d31b7547c9d0f.html#gada394e14b0a6d90bdd7d31b7547c9d0f">MEDnFamilyGroup</a>(<span class="keyword">const</span> <a class="code" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>      fid,</div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;                <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> meshname,</div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;                <span class="keyword">const</span> <span class="keywordtype">int</span>          famit);</div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160; </div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<a class="code" href="a01445_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a02414_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<a class="code" href="a02424_gaaeff77d1e7e92a27f6fd293bcbcee329.html#gaaeff77d1e7e92a27f6fd293bcbcee329">MEDfamilyInfo</a>(<span class="keyword">const</span> <a class="code" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>      fid,</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;              <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> meshname,</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;              <span class="keyword">const</span> <span class="keywordtype">int</span>          famit,</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;              <span class="keywordtype">char</span> * <span class="keyword">const</span>       familyname,</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;              <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> * <span class="keyword">const</span>    familynumber,</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;              <span class="keywordtype">char</span> * <span class="keyword">const</span>       groupname);</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<a class="code" href="a01445_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<a class="code" href="a02424_ga9599695ea7b661d2d033a8a5b0c092c1.html#ga9599695ea7b661d2d033a8a5b0c092c1">MEDnFamily23Attribute</a>(<span class="keyword">const</span> <a class="code" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>      fid,</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;                      <span class="keyword">const</span> <span class="keywordtype">char</span> * <span class="keyword">const</span> meshname,</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;                      <span class="keyword">const</span> <span class="keywordtype">int</span>          famit);</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<a class="code" href="a01445_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a> <a class="code" href="a02414_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;<a class="code" href="a02424_ga493f05a7ac205730415fe92068db20ec.html#ga493f05a7ac205730415fe92068db20ec">MEDfamily23Info</a>( <span class="keyword">const</span> <a class="code" href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a>       fid,</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;                 <span class="keyword">const</span> <span class="keywordtype">char</span> *  <span class="keyword">const</span> meshname,</div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;                 <span class="keyword">const</span> <span class="keywordtype">int</span>           famit,</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;                 <span class="keywordtype">char</span> *        <span class="keyword">const</span> familyname,</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;                 <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *     <span class="keyword">const</span> attributenumber,</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;                 <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *     <span class="keyword">const</span> attributevalue,</div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;                 <span class="keywordtype">char</span> *        <span class="keyword">const</span> attributedes,</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;                 <a class="code" href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a> *     <span class="keyword">const</span> familynumber,</div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;                 <span class="keywordtype">char</span> *        <span class="keyword">const</span> groupname);</div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;}</div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160; </div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* MED_MEDFAMILY_H */</span><span class="preprocessor"></span></div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;};</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">// extern &quot;C&quot; valueType  _MEDfileVersion(const med_idt);</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">// extern &quot;C&quot; med_err    _MEDfileVersionSetCache(const med_idt, const valueType&amp; v);</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="preprocessor">#endif</span></div>
 </div><!-- fragment --></div><!-- contents -->
-<div class="ttc" id="aa02424_ga493f05a7ac205730415fe92068db20ec_html_ga493f05a7ac205730415fe92068db20ec"><div class="ttname"><a href="a02424_ga493f05a7ac205730415fe92068db20ec.html#ga493f05a7ac205730415fe92068db20ec">MEDfamily23Info</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfamily23Info(const med_idt fid, const char *const meshname, const int famit, char *const familyname, med_int *const attributenumber, med_int *const attributevalue, char *const attributedes, med_int *const familynumber, char *const groupname)</div><div class="ttdoc">Cette routine permet de lire les informations relatives à une famille d'un maillage créé avec MED 2....</div><div class="ttdef"><b>Definition:</b> <a href="a01532_source.html#l00042">MEDfamily23Info.c:42</a></div></div>
-<div class="ttc" id="aa02414_a88dc15143f934cc7b771bc89f46372dc_html_a88dc15143f934cc7b771bc89f46372dc"><div class="ttname"><a href="a02414_a88dc15143f934cc7b771bc89f46372dc.html#a88dc15143f934cc7b771bc89f46372dc">med_int</a></div><div class="ttdeci">int med_int</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00358">med.h:358</a></div></div>
-<div class="ttc" id="aa02414_abd29d7c6abaef5da2a5ed1b73464f0ba_html_abd29d7c6abaef5da2a5ed1b73464f0ba"><div class="ttname"><a href="a02414_abd29d7c6abaef5da2a5ed1b73464f0ba.html#abd29d7c6abaef5da2a5ed1b73464f0ba">med_err</a></div><div class="ttdeci">herr_t med_err</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00348">med.h:348</a></div></div>
-<div class="ttc" id="aa02414_afa4ec8284026c8c5545e5333475fb65a_html_afa4ec8284026c8c5545e5333475fb65a"><div class="ttname"><a href="a02414_afa4ec8284026c8c5545e5333475fb65a.html#afa4ec8284026c8c5545e5333475fb65a">med_idt</a></div><div class="ttdeci">hid_t med_idt</div><div class="ttdef"><b>Definition:</b> <a href="a02414_source.html#l00347">med.h:347</a></div></div>
-<div class="ttc" id="aa01445_html"><div class="ttname"><a href="a01445.html">medC_win_dll.h</a></div></div>
-<div class="ttc" id="aa02424_ga0873b54d0dc1472eee12c42aaf4fbca3_html_ga0873b54d0dc1472eee12c42aaf4fbca3"><div class="ttname"><a href="a02424_ga0873b54d0dc1472eee12c42aaf4fbca3.html#ga0873b54d0dc1472eee12c42aaf4fbca3">MEDfamilyCr</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfamilyCr(const med_idt fid, const char *const meshname, const char *const familyname, const med_int familynumber, const med_int ngroup, const char *const groupname)</div><div class="ttdoc">Cette routine permet la création d'une famille portant sur les entités d'un maillage.</div><div class="ttdef"><b>Definition:</b> <a href="a01535_source.html#l00040">MEDfamilyCr.c:40</a></div></div>
-<div class="ttc" id="aa01445_a2654f7f99b488f53e6b08f588ea438ae_html_a2654f7f99b488f53e6b08f588ea438ae"><div class="ttname"><a href="a01445_a2654f7f99b488f53e6b08f588ea438ae.html#a2654f7f99b488f53e6b08f588ea438ae">MEDC_EXPORT</a></div><div class="ttdeci">#define MEDC_EXPORT</div><div class="ttdef"><b>Definition:</b> <a href="a01445_source.html#l00029">medC_win_dll.h:29</a></div></div>
-<div class="ttc" id="aa02424_gac1b7e6f5ff0cb0ab1b4e1839a6ba5429_html_gac1b7e6f5ff0cb0ab1b4e1839a6ba5429"><div class="ttname"><a href="a02424_gac1b7e6f5ff0cb0ab1b4e1839a6ba5429.html#gac1b7e6f5ff0cb0ab1b4e1839a6ba5429">MEDnFamily</a></div><div class="ttdeci">MEDC_EXPORT med_int MEDnFamily(const med_idt fid, const char *const meshname)</div><div class="ttdoc">Cette routine permet de lire le nombre de famille dans un maillage.</div><div class="ttdef"><b>Definition:</b> <a href="a01955_source.html#l00035">MEDnFamily.c:35</a></div></div>
-<div class="ttc" id="aa02424_gada394e14b0a6d90bdd7d31b7547c9d0f_html_gada394e14b0a6d90bdd7d31b7547c9d0f"><div class="ttname"><a href="a02424_gada394e14b0a6d90bdd7d31b7547c9d0f.html#gada394e14b0a6d90bdd7d31b7547c9d0f">MEDnFamilyGroup</a></div><div class="ttdeci">MEDC_EXPORT med_int MEDnFamilyGroup(const med_idt fid, const char *const meshname, const int famit)</div><div class="ttdoc">Cette routine permet de lire le nombre de groupe dans une famille.</div><div class="ttdef"><b>Definition:</b> <a href="a01961_source.html#l00036">MEDnFamilyGroup.c:36</a></div></div>
-<div class="ttc" id="aa02424_ga9599695ea7b661d2d033a8a5b0c092c1_html_ga9599695ea7b661d2d033a8a5b0c092c1"><div class="ttname"><a href="a02424_ga9599695ea7b661d2d033a8a5b0c092c1.html#ga9599695ea7b661d2d033a8a5b0c092c1">MEDnFamily23Attribute</a></div><div class="ttdeci">MEDC_EXPORT med_int MEDnFamily23Attribute(const med_idt fid, const char *const meshname, const int famit)</div><div class="ttdoc">Cette routine permet de lire le nombre d'attribut dans une famille dans un maillage créé avec MED 2....</div><div class="ttdef"><b>Definition:</b> <a href="a01958_source.html#l00036">MEDnFamily23Attribute.c:36</a></div></div>
-<div class="ttc" id="aa02424_gaaeff77d1e7e92a27f6fd293bcbcee329_html_gaaeff77d1e7e92a27f6fd293bcbcee329"><div class="ttname"><a href="a02424_gaaeff77d1e7e92a27f6fd293bcbcee329.html#gaaeff77d1e7e92a27f6fd293bcbcee329">MEDfamilyInfo</a></div><div class="ttdeci">MEDC_EXPORT med_err MEDfamilyInfo(const med_idt fid, const char *const meshname, const int famit, char *const familyname, med_int *const familynumber, char *const groupname)</div><div class="ttdoc">Cette routine permet de lire les informations relatives à une famille d'un maillage.</div><div class="ttdef"><b>Definition:</b> <a href="a01538_source.html#l00039">MEDfamilyInfo.c:39</a></div></div>
+<div class="ttc" id="aa01454_a3a30232ee47b7b08cb315168e9b34b7d_html_a3a30232ee47b7b08cb315168e9b34b7d"><div class="ttname"><a href="a01454_a3a30232ee47b7b08cb315168e9b34b7d.html#a3a30232ee47b7b08cb315168e9b34b7d">valueType</a></div><div class="ttdeci">med_file_version valueType</div><div class="ttdef"><b>Definition:</b> <a href="a01454_source.html#l00025">MEDfileVersion.hxx:25</a></div></div>
+<div class="ttc" id="aa03023_a1e1064af4de881f85458f59fd034b4bb_html_a1e1064af4de881f85458f59fd034b4bb"><div class="ttname"><a href="a03023_a1e1064af4de881f85458f59fd034b4bb.html#a1e1064af4de881f85458f59fd034b4bb">MED_FILE_VERSION::MED_FILE_VERSION</a></div><div class="ttdeci">MED_FILE_VERSION(const MED_FILE_VERSION &amp;)</div><div class="ttdef"><b>Definition:</b> <a href="a01454_source.html#l00035">MEDfileVersion.hxx:35</a></div></div>
+<div class="ttc" id="aa03023_a80254791e22e2a206e5f6a10c9461da8_html_a80254791e22e2a206e5f6a10c9461da8"><div class="ttname"><a href="a03023_a80254791e22e2a206e5f6a10c9461da8.html#a80254791e22e2a206e5f6a10c9461da8">MED_FILE_VERSION::Instance</a></div><div class="ttdeci">static MED_FILE_VERSION &amp; Instance()</div></div>
+<div class="ttc" id="aa02408_html"><div class="ttname"><a href="a02408.html">med.h</a></div></div>
+<div class="ttc" id="aa01454_a2d83a9d6677f42e2572510c1a14e58ed_html_a2d83a9d6677f42e2572510c1a14e58ed"><div class="ttname"><a href="a01454_a2d83a9d6677f42e2572510c1a14e58ed.html#a2d83a9d6677f42e2572510c1a14e58ed">keyType</a></div><div class="ttdeci">unsigned long keyType</div><div class="ttdef"><b>Definition:</b> <a href="a01454_source.html#l00024">MEDfileVersion.hxx:24</a></div></div>
+<div class="ttc" id="aa03055_html"><div class="ttname"><a href="a03055.html">med_file_version</a></div><div class="ttdoc">Structure d'acceuil du numéro de version MED d'un fichier.</div><div class="ttdef"><b>Definition:</b> <a href="a02408_source.html#l00436">med.h:436</a></div></div>
+<div class="ttc" id="aa03023_a5454c0041e6ba0deb2d7f5da2b203cbf_html_a5454c0041e6ba0deb2d7f5da2b203cbf"><div class="ttname"><a href="a03023_a5454c0041e6ba0deb2d7f5da2b203cbf.html#a5454c0041e6ba0deb2d7f5da2b203cbf">MED_FILE_VERSION::MED_FILE_VERSION</a></div><div class="ttdeci">MED_FILE_VERSION()</div><div class="ttdef"><b>Definition:</b> <a href="a01454_source.html#l00034">MEDfileVersion.hxx:34</a></div></div>
+<div class="ttc" id="aa03023_a5290f558e87fadd609b74001b13fd675_html_a5290f558e87fadd609b74001b13fd675"><div class="ttname"><a href="a03023_a5290f558e87fadd609b74001b13fd675.html#a5290f558e87fadd609b74001b13fd675">MED_FILE_VERSION::~MED_FILE_VERSION</a></div><div class="ttdeci">~MED_FILE_VERSION()</div></div>
+<div class="ttc" id="aa03015_html"><div class="ttname"><a href="a03015.html">keyType</a></div><div class="ttdef"><b>Definition:</b> <a href="a01448_source.html#l00025">MEDfieldChecked.hxx:25</a></div></div>
+<div class="ttc" id="aa01454_aa6adaf2e7beba8018c03e2c31cdede51_html_aa6adaf2e7beba8018c03e2c31cdede51"><div class="ttname"><a href="a01454_aa6adaf2e7beba8018c03e2c31cdede51.html#aa6adaf2e7beba8018c03e2c31cdede51">fileNo</a></div><div class="ttdeci">keyType fileNo</div><div class="ttdef"><b>Definition:</b> <a href="a01454_source.html#l00026">MEDfileVersion.hxx:26</a></div></div>
+<div class="ttc" id="aa03023_html"><div class="ttname"><a href="a03023.html">MED_FILE_VERSION</a></div><div class="ttdef"><b>Definition:</b> <a href="a01454_source.html#l00028">MEDfileVersion.hxx:28</a></div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mercredi 24 Septembre 2025 17:29:22 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Vendredi 10 Octobre 2025 15:57:06 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

@@ -1,3 +1,14 @@
+Modifications dans la version 6.0.0 :
+
+- Portage HDF5-1.14: med-6 est capable de lire/modifier/créer les fichier med 3.y.z/4.y.z/5.y.z 
+  mais les bibliothèques med 3.y.z/4.y.z/6.y.z ne peuvent pas relire des fichiers med-6
+- Interdiction de compiler Med-6 avec une version autre que hdf5-1.14.z
+- Autorise la création de fichier 3.y/4.y/5.y par MEDfileVersionOpen
+   Le fichier crée est bien respectivement en hdf5-1.8/hdf5-1.10/hdf5-1.12 independamment du fait que la bibiliothèque utilise HDF5-1.14 (magie)
+   La version mineure est choisie par l'utilisateur (impact sur le modèle interne utilisé)
+   La version release est forcément nulle car n'a aucun inpact sur le modèle interne
+
+
 Modifications dans la version 5.1.0 :
 
 - Nouveau mode d'entrelacement fichier. 

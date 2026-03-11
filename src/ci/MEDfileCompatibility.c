@@ -69,8 +69,8 @@ MEDfileCompatibility(const char* const filename,
      ... on test aussi la version du modèle med */
   
   _hversionMMR=10000*_hmajeur+100*_hmineur+_hrelease;
-  /* ISCRUTE(_hversionMMR); */
-  /* ISCRUTE(HDF_VERSION_NUM_REF); */
+  /* ISCRUTE(_hversionMMR);    */
+  /* ISCRUTE(HDF_VERSION_NUM_REF);*/
   if ( (_hversionMMR >= HDF_VERSION_NUM_REF) &&
        (_hmajeur == HDF_VERSION_MAJOR_REF  )  && 
        (_hmineur == HDF_VERSION_MINOR_REF  ) ) *hdfok = MED_TRUE;
@@ -109,14 +109,15 @@ MEDfileCompatibility(const char* const filename,
      la bibliothèque n'est pas capable de relire le modèle.*/
   /* Les versions 3.y.z des fichiers med sont compatibles avec la bibliothèque 4.
      La bibliothèque 4 autorise la création de fichiers 3.y.z et sait les gérer.
-     Celà est dû au fait que l'on a figé le modèle interne hdf à la version 1.8
+     Celà est dû au fait que l'on a figé le modèle interne hdf à la version 1.8 
+     jusqu'à med-5 où la version HDF interne est passée à 1.12.
   */
   if ( _fversionMM > 100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR ) *medok = MED_FALSE;
 
-#if MED_NUM_MAJEUR != 5
+#if MED_NUM_MAJEUR != 6
 #error "Don't forget to update the test version here when you change the major version of the library !"
 #endif
-#if H5_VERS_MINOR > 12
+#if H5_VERS_MINOR > 14
 #error "Don't forget to check the compatibility version of the library, depending on the internal hdf model choice !"
 #error "Cf. _MEDfileCreate ..."
 #endif

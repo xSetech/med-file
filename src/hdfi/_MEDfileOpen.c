@@ -94,56 +94,36 @@ med_idt _MEDfileOpen(const char * const filename,const med_access_mode accessmod
 
   _fversionMM = 100*_fmajor+10*_fminor;
 
-  /* OLD: EN MED4/HDF5-1.10 -> transposer en MED5/HDF5-1.12
-    Cette ligne, présente depuis la 3.0.5, impose l'utilisation du modèle de données HDF 1.8 pour :
-     - Utiliser les nouvelles représentations HDF plus efficaces que dans les versions précédentes
-     - Empêcher l'utilisation de nvlles représentations d'une future bibliothèque HDF 1.10
-       qui poserait d'eventuels problèmes de relecture aux bibliothèques med
-       utilisant encore la 1.8 (ce choix doit être manuel) :
-    Les fichiers HDF 1.8 utilisent la nouvelle représentation des liens au sein des groupes :
-    compact (header) ou dense (hors header)
-  */
-  /* if ( H5Pset_libver_bounds( _fapl, H5F_LIBVER_18, H5F_LIBVER_18 ) ) { */
-  /*   MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG); */
-  /*   goto ERROR; */
-  /* } */
 
-  /* HDF-5 : UG
-    Groups will be initially created in the compact‐or‐indexed format only when one or more of the following
-    conditions is met:
-   •    The low version bound value of the library version bounds property has been set to Release 1.8.0
-        or later in the file access property list (see H5Pset_libver_bounds). Currently, that would
-        require an H5Pset_libver_bounds call with the low parameter set to H5F_LIBVER_LATEST.
-        When this property is set for an HDF5 file, all objects in the file will be created using the latest
-        available format; no effort will be made to create a file that can be read by older libraries.
-
-   •   The creation order tracking property, H5P_CRT_ORDER_TRACKED,
-       has been set in the group creation property list (see H5Pset_link_creation_order).
-  */
-
-#if H5_VERS_MINOR > 12
+#if H5_VERS_MINOR > 14
 #error "Don't forget to change the compatibility version of the library !"
 #endif
-/* Avant l'apprition de l'API H5Fset_libver_bounds et de pouvoir positionner
-   le modèle HDF en fonction de la version du fichier .med traité :
-    L'avantage de bloquer le modèle interne HDF5
-    est que l'on peut modifier des fichiers med de différentes versions majeures de fichiers.
-    L'inconvénient est que l'on ne profite pas des évolutions de performances d'HDF (ou des bugs ;).
-*/
   if (_hdf_mode != H5F_ACC_RDONLY) {
-    if ( _fversionMM < 500 ) /*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*/ {
+    
+    if ( _fversionMM < 500 ) { /*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*/ 
       if (H5Fset_libver_bounds(_fid, H5F_LIBVER_V18, H5F_LIBVER_V18) < 0) {
 	MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
 	goto ERROR;
       }
-    } else {
+      goto BREAK;
+    }
+    
+    if ( _fversionMM < 600 ) {
       if ( H5Fset_libver_bounds(_fid, H5F_LIBVER_V112, H5F_LIBVER_V112) < 0) {
 	MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
 	goto ERROR;
       }
+      goto BREAK;
+    }
+
+    if ( H5Fset_libver_bounds(_fid, H5F_LIBVER_V114, H5F_LIBVER_V114) < 0) {
+      MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
+      goto ERROR;
     }
   }
 
+ BREAK:
+  
 /* Adjust the size of metadata cache */
 /* config.version = H5AC__CURR_CACHE_CONFIG_VERSION; */
 /* H5Fget_mdc_config(_fid, &config); */
@@ -184,3 +164,38 @@ med_idt _MEDfileOpen(const char * const filename,const med_access_mode accessmod
   /* return _fid; */
   
 }
+
+
+  /* OLD: EN MED4/HDF5-1.10 -> transposer en MED5/HDF5-1.12
+    Cette ligne, présente depuis la 3.0.5, impose l'utilisation du modèle de données HDF 1.8 pour :
+     - Utiliser les nouvelles représentations HDF plus efficaces que dans les versions précédentes
+     - Empêcher l'utilisation de nvlles représentations d'une future bibliothèque HDF 1.10
+       qui poserait d'eventuels problèmes de relecture aux bibliothèques med
+       utilisant encore la 1.8 (ce choix doit être manuel) :
+    Les fichiers HDF 1.8 utilisent la nouvelle représentation des liens au sein des groupes :
+    compact (header) ou dense (hors header)
+  */
+
+  /* Avant l'apprition de l'API H5Fset_libver_bounds et de pouvoir positionner
+     le modèle HDF en fonction de la version du fichier .med traité :
+     - L'avantage de bloquer le modèle interne HDF5
+     est que l'on peut modifier des fichiers med de différentes versions majeures de fichiers.
+     - L'inconvénient est que l'on ne profite pas des évolutions de performances d'HDF (ou des bugs ;).
+  */
+  /* if ( H5Pset_libver_bounds( _fapl, H5F_LIBVER_18, H5F_LIBVER_18 ) ) {	*/
+  /*   MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);	*/
+  /*   goto ERROR;								*/
+  /* }										*/
+
+  /* HDF-5 : UG
+    Groups will be initially created in the compact‐or‐indexed format only when one or more of the following
+    conditions is met:
+   •    The low version bound value of the library version bounds property has been set to Release 1.8.0
+        or later in the file access property list (see H5Pset_libver_bounds). Currently, that would
+        require an H5Pset_libver_bounds call with the low parameter set to H5F_LIBVER_LATEST.
+        When this property is set for an HDF5 file, all objects in the file will be created using the latest
+        available format; no effort will be made to create a file that can be read by older libraries.
+
+   •   The creation order tracking property, H5P_CRT_ORDER_TRACKED,
+       has been set in the group creation property list (see H5Pset_link_creation_order).
+  */

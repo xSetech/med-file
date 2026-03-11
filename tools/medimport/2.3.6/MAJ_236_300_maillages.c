@@ -36,11 +36,11 @@ void MAJ_236_300_maillages(med_idt fid)
   med_err _ret  = -1;
   med_err  ret  = -1;
   med_err _fret = -1;
-  med_err _err  = -1;
+  /* med_err _err  = -1; */
   int     dummy=0;
   char _pathi[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1+2*MED_TAILLE_NOM_ENTITE+1+3+1]=MED_MESH_GRP;
   char _pathf[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1+2*MED_MAX_PARA+1+2*MED_TAILLE_NOM_ENTITE+1+1]=MED_MESH_GRP;
-  char _pathgridf[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1+2*MED_MAX_PARA+1+2*MED_TAILLE_NOM_ENTITE+1+1]=MED_MESH_GRP;
+  /* char _pathgridf[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1+2*MED_MAX_PARA+1+2*MED_TAILLE_NOM_ENTITE+1+1]=MED_MESH_GRP; */
   char _pathgridi[MED_MESH_GRP_SIZE+MED_NAME_SIZE+1+2*MED_TAILLE_NOM_ENTITE+1+3+1]=MED_MESH_GRP;
   char _pathfam[MED_FAMILY_GRP_SIZE+MED_NAME_SIZE+1+MED_NAME_SIZE+1]=MED_FAMILY_GRP;
   med_size           _n=0;
@@ -62,7 +62,7 @@ void MAJ_236_300_maillages(med_idt fid)
   int                _itmplen=0;
   int                _ftmplen=0;
   int                _gitmplen=0;
-  int                _gftmplen=0;
+  /* int                _gftmplen=0; */
   med_int            _1=1;
   med_bool           _datagroupexist=MED_FALSE,_isasoftlink=MED_FALSE;
   med_type_grille    _gridtype;
@@ -79,12 +79,11 @@ void MAJ_236_300_maillages(med_idt fid)
   ret=_MEDnObjects(fid,MED_MESH_GRP,&_n);
   MED_ERR_EXIT_IF( ( ret == (MED_ERR_COUNT + MED_ERR_DATAGROUP)),
 		     MED_ERR_COUNT,MED_ERR_MESH,MED_MESH_GRP);
-
   /*
    * Mise a jour des maillages :
    *
    */
-/*   SSCRUTE(_pathi); */
+  /*   SSCRUTE(_pathi); */
   _groupexist= H5Aexists_by_name( fid, _pathi, MED_COMMENT_NAME, H5P_DEFAULT  );
   if (_groupexist > 0) {
     MED_ERR_EXIT_IF( _MEDattributeStringRdByName(fid,_pathi,MED_COMMENT_NAME,MED_COMMENT_SIZE,
@@ -105,11 +104,23 @@ void MAJ_236_300_maillages(med_idt fid)
      */
     MED_ERR_EXIT_IF( _MEDobjectGetName(fid, MED_MESH_GRP ,_meshit, _imeshname) < 0 ,
 		     MED_ERR_ACCESS,MED_ERR_DATAGROUP,_imeshname);
-
+    
     MAJ_version_num(fid,2,3,6);
     _MEDmeshInfoByName236(dummy,fid, _imeshname, &_spacedim, &_meshdim, &_meshtype,
 			  _description, _dtunit, &_sortingtype, &_nstep,
 			  &_axistype, _axisname, _axisunit, &_fret);
+    /* SSCRUTE(_imeshname); */
+    /* ISCRUTE(_spacedim); */
+    /* ISCRUTE(_meshdim); */
+    /* ISCRUTE(_meshtype); */
+    /* SSCRUTE(_description); */
+    /* SSCRUTE(_dtunit); */
+    /* ISCRUTE_int(_sortingtype); */
+    /* ISCRUTE(_nstep); */
+    /* ISCRUTE_int(_axistype); */
+    /* SSCRUTE(_axisname); */
+    /* SSCRUTE(_axisunit); */
+
     MED_ERR_EXIT_IF(_fret < 0, MED_ERR_CALL, MED_ERR_API, "MEDmeshInfoByName236");
     MAJ_version_num(fid,3,0,8);
 
@@ -123,7 +134,7 @@ void MAJ_236_300_maillages(med_idt fid)
       strcpy(&_pathi[MED_MESH_GRP_SIZE],_imeshname);
       strcpy(&_pathf[MED_MESH_GRP_SIZE],_fmeshname);
 
-      ret = H5Gmove(fid, _pathi, _pathf  );
+      ret = H5Gmove(fid, _pathi, _pathf );
       EXIT_IF(ret < 0,"Renommage du maillage en",_fmeshname);
       _meshname=_fmeshname;
       fprintf(stdout,"  >>> Normalisation du nom du maillage [%s] ... OK ... \n",_fmeshname);
@@ -218,15 +229,16 @@ void MAJ_236_300_maillages(med_idt fid)
     strcat(_pathi,"/");
     _itmplen=strlen(_pathi);
 
-        /* SSCRUTE(_pathi); */
-        /* SSCRUTE(_pathf); */
+    /* SSCRUTE(_pathi); */
+    /* SSCRUTE(_pathf); */
 
     /* Normalisation des familles */
     strcpy(&_pathi[_itmplen-1],MED_FAMILY_GRP);
     /* SSCRUTE(_pathi); */
     MED_ERR_EXIT_IF( _MEDdatagroupExist(fid,_pathi,&_datagroupexist,&_isasoftlink) < 0 ,
 		     MED_ERR_CALL,MED_ERR_API,"_MEDdatagroupExist");
-
+    /* ISCRUTE_int(_datagroupexist); */
+    /* ISCRUTE_int(_isasoftlink); */
     fprintf(stdout,"  >>> Normalisation des familles du maillage [%s] \n",_imeshname);
 
     _datagroup = _MEDdatagroupCreer(fid,_pathfam);
@@ -243,15 +255,22 @@ void MAJ_236_300_maillages(med_idt fid)
       _ocp_plist_id = H5Pcreate( H5P_OBJECT_COPY );
       _lcp_plist_id = H5Pcreate( H5P_LINK_CREATE );
 
+      /* SSCRUTE(_pathi); */
+      /* SSCRUTE(_pathfam); */
+      /* Pour un fichier de la base MED homard_MEDV2.1.5_9.med en format 2.1.5 */
+      /* pour med_int==long, une erreur survient                               */
+      /* Je n'ai pas trouvé pourquoi                                           */
       ret =  H5Ocopy(fid,_pathi,fid,_pathfam,_ocp_plist_id,_lcp_plist_id);
-      /* H5Eprint1(stderr); */
+      /* H5Eprint1(stderr);  */
       /* ISCRUTE_int(ret); */
       EXIT_IF(ret < 0,"Copie des familles dans ","/");
 
+      H5Pclose(_ocp_plist_id);
+      H5Pclose(_lcp_plist_id);
       MED_ERR_EXIT_IF ( _MEDvisit(fid,_pathi,_pathfam,(medvisitorfunc) _MEDconvertStringDatasets ) < 0,
 			MED_ERR_VISIT,MED_ERR_DATAGROUP,_pathfam);
       MED_ERR_EXIT_IF ( H5Ldelete(fid,_pathi,H5P_DEFAULT) < 0, MED_ERR_DELETE,MED_ERR_LINK,_pathi);
-
+      
     }
 
     strcat(_pathfam,"FAMILLE_ZERO");

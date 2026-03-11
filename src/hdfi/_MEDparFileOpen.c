@@ -86,23 +86,36 @@ med_idt _MEDparFileOpen(const char * const filename,const med_access_mode access
   }
   _fversionMM = 100*_fmajor+10*_fminor;
 
-#if H5_VERS_MINOR > 12
+  
+#if H5_VERS_MINOR > 14
 #error "Don't forget to change the compatibility version of the library !"
 #endif
   if (_hdf_mode != H5F_ACC_RDONLY) {
-    if ( _fversionMM < 500 ) { /*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*/
-      if ( H5Fset_libver_bounds( _fid, H5F_LIBVER_V18, H5F_LIBVER_V18 ) ) {
+    
+    if ( _fversionMM < 500 ) { /*100*MED_NUM_MAJEUR+10*MED_NUM_MINEUR*/ 
+      if (H5Fset_libver_bounds(_fid, H5F_LIBVER_V18, H5F_LIBVER_V18) < 0) {
 	MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
-      /*H5Eprint1(stderr);*/
+	/*H5Eprint1(stderr);*/
 	goto ERROR;
       }
-    } else {
-      if ( H5Fset_libver_bounds( _fid, H5F_LIBVER_V112, H5F_LIBVER_V112 ) ) {
+      goto BREAK;
+    }
+    
+    if ( _fversionMM < 600 ) {
+      if ( H5Fset_libver_bounds(_fid, H5F_LIBVER_V112, H5F_LIBVER_V112) < 0) {
 	MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
 	goto ERROR;
       }
+      goto BREAK;
+    }
+
+    if ( H5Fset_libver_bounds(_fid, H5F_LIBVER_V114, H5F_LIBVER_V114) < 0) {
+      MED_ERR_(_ret,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
+      goto ERROR;
     }
   }
+
+ BREAK:
 
 /* Adjust the size of metadata cache */
 /* config.version = H5AC__CURR_CACHE_CONFIG_VERSION; */

@@ -20,6 +20,7 @@ ADD_SUBDIRECTORY("3.0.0")
 ADD_SUBDIRECTORY("3.1.0")
 ADD_SUBDIRECTORY("3.2.0")
 ADD_SUBDIRECTORY("4.0.0")
+ADD_SUBDIRECTORY("5.0.0")
 
 SET(medimporttop_SOURCES
   libmedimport.c
@@ -34,6 +35,7 @@ SET(medimport_SOURCES
   $<TARGET_OBJECTS:_medimport310>
   $<TARGET_OBJECTS:_medimport320>
   $<TARGET_OBJECTS:_medimport400>
+  $<TARGET_OBJECTS:_medimport500>
   ${medimporttop_SOURCES}
 )
 
@@ -45,6 +47,7 @@ SET(medimport_static_SOURCES
   $<TARGET_OBJECTS:_medimport310_static>
   $<TARGET_OBJECTS:_medimport320_static>
   $<TARGET_OBJECTS:_medimport400_static>
+  $<TARGET_OBJECTS:_medimport500_static>
   ${medimporttop_SOURCES}
 )
 
@@ -56,7 +59,7 @@ IF(MEDFILE_BUILD_SHARED_LIBS)
   ENDIF()
   SET_TARGET_PROPERTIES(medimportengine PROPERTIES
     SOVERSION   0
-    VERSION 0.4.1)
+    VERSION 0.4.3)
   TARGET_LINK_LIBRARIES(medimportengine medC)
   SET_TARGET_PROPERTIES(medimportengine PROPERTIES OUTPUT_NAME medimport)
   INSTALL(TARGETS medimportengine DESTINATION lib${LIB_SUFFIX})

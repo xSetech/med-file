@@ -161,8 +161,10 @@ med_idt _MEDfileCreate(const char * const filename, const med_access_mode access
   MED_CREATE_HDF_FILE_FOR_PREVIOUS_MED_VERSION(4,0,5110)
   MED_CREATE_HDF_FILE_FOR_PREVIOUS_MED_VERSION(4,1,5110)
   MED_CREATE_HDF_FILE_FOR_PREVIOUS_MED_VERSION(4,2,5110)
+  MED_CREATE_HDF_FILE_FOR_PREVIOUS_MED_VERSION(5,0,5112)
+  MED_CREATE_HDF_FILE_FOR_PREVIOUS_MED_VERSION(5,1,5112)
 
-#if MED_NUM_MAJEUR != 5
+#if MED_NUM_MAJEUR != 6
 #error "Don't forget to add the MED_CREATE_HDF_FILE_FOR... line version here when you change the major version of the library !"
 #endif
 
@@ -177,21 +179,22 @@ med_idt _MEDfileCreate(const char * const filename, const med_access_mode access
   _minor = minor;
   switch(minor)
     {
-    case 0: _release = MED_50_LATEST_RELEASE; break;
+    case 0: _release = MED_60_LATEST_RELEASE; break;
 
 /* Vérification de MED_50_LATEST_RELEASE */
-#if (MED_NUM_MINEUR == 0) && (MED_NUM_RELEASE > 2)
-#error "Don't forget to change the value of MED_50_LATEST_RELEASE when you change the release of version 5.0 of the library !"
+#if (MED_NUM_MINEUR == 0) && (MED_NUM_RELEASE > 0)
+#error "Don't forget to change the value of MED_60_LATEST_RELEASE when you change the release of version 6.0 of the library !"
 #endif
 
-    case 1: _release = MED_51_LATEST_RELEASE; break;
+/*     case 1: _release = MED_61_LATEST_RELEASE; break; */
 
-#if MED_NUM_MINEUR > 1
-#error "Don't forget to add a case line version here when you change the minor version of the library !"
-#endif
+/* #if MED_NUM_MINEUR > 1 */
+/* #error "Don't forget to add a case line version here when you change the minor version of the library !" */
+/* #endif */
+
     /* case 2: _release = 1; break; */
-#if MED_NUM_MAJEUR != 5
-#error "Don't forget to modify the  case line version here when you change the major version of the library !"
+#if MED_NUM_MAJEUR != 6
+#error "Don't forget to modify the case line version here when you change the major version of the library !"
 #endif
     /* case MED_NUM_MINEUR: _release = MED_NUM_RELEASE; break; */
     default:
@@ -215,11 +218,11 @@ med_idt _MEDfileCreate(const char * const filename, const med_access_mode access
    * Cette ligne est censée obliger HDF à ne pas utiliser un modèle interne différent de 1.12.z
    * Un test autoconf permet de fixer un intervalle de version HDF à MED.
    */
-#if H5_VERS_MINOR > 12
+#if H5_VERS_MINOR > 14
 #error "Don't forget to change the compatibility version of the library !"
 #endif
    
-  if ( H5Pset_libver_bounds( _fapl, H5F_LIBVER_V112, H5F_LIBVER_V112 ) ) {
+  if ( H5Pset_libver_bounds( _fapl, H5F_LIBVER_V114, H5F_LIBVER_V114 ) ) {
     MED_ERR_(_fid,MED_ERR_INIT,MED_ERR_PROPERTY,MED_ERR_FILEVERSION_MSG);
     goto ERROR;
   }

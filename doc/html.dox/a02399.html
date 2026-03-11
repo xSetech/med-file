@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MED fichier: Référence du fichier libmedimport.c</title>
+<title>MED fichier: Référence du fichier medimport.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -38,119 +38,41 @@ $(function() {
 <div id="main-nav"></div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_a830f741db581dcaa304159e4719a4c1.html">tools</a></li><li class="navelem"><a class="el" href="dir_ba9cbb9186f9f1d19db2fcfab21a9df7.html">medimport</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_12364b6a5aae72588a8e50c09e54e668.html">tools</a></li><li class="navelem"><a class="el" href="dir_ae0893933f2ce30c0fa2f8a31596e7aa.html">medimport</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#define-members">Macros</a> &#124;
-<a href="#func-members">Fonctions</a> &#124;
-<a href="#var-members">Variables</a>  </div>
+<a href="#func-members">Fonctions</a>  </div>
   <div class="headertitle">
-<div class="title">Référence du fichier libmedimport.c</div>  </div>
+<div class="title">Référence du fichier medimport.c</div>  </div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="a02417_source.html">med_config.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="a02414_source.html">med.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="a01418_source.html">med_outils.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a02381_source.html">MEDimport.h</a>&quot;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
-<code>#include &lt;string.h&gt;</code><br />
-<code>#include &lt;2.3.6/med23v30.h&gt;</code><br />
-<code>#include &lt;2.3.6/med23v30_proto.h&gt;</code><br />
-<code>#include &quot;2.3.6/med23v30_misc.h&quot;</code><br />
-<code>#include &lt;libgen.h&gt;</code><br />
-<code>#include &quot;<a class="el" href="a02387_source.html">MEDimport.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a02375_source.html">MAJ_version.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a02354_source.html">MAJ_21_22.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a02357_source.html">MAJ_231_232.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a02360_source.html">MAJ_236_300.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a02363_source.html">MAJ_300_310.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a02366_source.html">MAJ_310_320.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a02369_source.html">MAJ_320_330.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a02372_source.html">MAJ_400_410.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Graphe des dépendances par inclusion de libmedimport.c:</div>
+Graphe des dépendances par inclusion de medimport.c:</div>
 <div class="dyncontent">
-<div class="center"><img src="a02400.jpg" border="0" usemap="#libmedimport_8c" alt=""/></div>
-<map name="libmedimport_8c" id="libmedimport_8c">
-<area shape="rect" title=" " alt="" coords="1718,5,1825,32"/>
-<area shape="rect" href="a02417.html" title=" " alt="" coords="625,229,725,256"/>
-<area shape="rect" href="a02414.html" title=" " alt="" coords="826,229,885,256"/>
-<area shape="rect" href="a01418.html" title=" " alt="" coords="865,80,961,107"/>
-<area shape="rect" title=" " alt="" coords="985,80,1046,107"/>
-<area shape="rect" title=" " alt="" coords="1071,80,1136,107"/>
-<area shape="rect" title=" " alt="" coords="1160,80,1287,107"/>
-<area shape="rect" title=" " alt="" coords="1311,80,1474,107"/>
-<area shape="rect" title=" " alt="" coords="1499,80,1660,107"/>
-<area shape="rect" title=" " alt="" coords="1685,80,1751,107"/>
-<area shape="rect" href="a02387.html" title=" " alt="" coords="1775,80,1874,107"/>
-<area shape="rect" href="a02375.html" title=" " alt="" coords="1898,80,2007,107"/>
-<area shape="rect" href="a02354.html" title=" " alt="" coords="2032,80,2135,107"/>
-<area shape="rect" href="a02357.html" title=" " alt="" coords="2159,80,2275,107"/>
-<area shape="rect" href="a02360.html" title=" " alt="" coords="2299,80,2415,107"/>
-<area shape="rect" href="a02363.html" title=" " alt="" coords="2439,80,2555,107"/>
-<area shape="rect" href="a02366.html" title=" " alt="" coords="2579,80,2695,107"/>
-<area shape="rect" href="a02369.html" title=" " alt="" coords="2719,80,2835,107"/>
-<area shape="rect" href="a02372.html" title=" " alt="" coords="2859,80,2975,107"/>
-<area shape="rect" title=" " alt="" coords="725,304,783,331"/>
-<area shape="rect" href="a01421.html" title=" " alt="" coords="808,304,903,331"/>
-<area shape="rect" href="a01445.html" title=" " alt="" coords="797,453,911,480"/>
-<area shape="rect" href="a01478.html" title=" " alt="" coords="24,379,116,405"/>
-<area shape="rect" href="a01463.html" title=" " alt="" coords="141,379,215,405"/>
-<area shape="rect" href="a01490.html" title=" " alt="" coords="239,379,330,405"/>
-<area shape="rect" href="a01457.html" title=" " alt="" coords="354,379,437,405"/>
-<area shape="rect" href="a01454.html" title=" " alt="" coords="461,379,553,405"/>
-<area shape="rect" href="a01448.html" title=" " alt="" coords="577,379,704,405"/>
-<area shape="rect" href="a01505.html" title=" " alt="" coords="728,379,849,405"/>
-<area shape="rect" href="a01499.html" title=" " alt="" coords="874,379,967,405"/>
-<area shape="rect" href="a01469.html" title=" " alt="" coords="991,379,1074,405"/>
-<area shape="rect" href="a01484.html" title=" " alt="" coords="1098,379,1221,405"/>
-<area shape="rect" href="a01481.html" title=" " alt="" coords="1245,379,1324,405"/>
-<area shape="rect" href="a01502.html" title=" " alt="" coords="1348,379,1485,405"/>
-<area shape="rect" href="a01496.html" title=" " alt="" coords="1509,379,1625,405"/>
-<area shape="rect" href="a01475.html" title=" " alt="" coords="1650,379,1741,405"/>
-<area shape="rect" href="a01424.html" title=" " alt="" coords="669,155,767,181"/>
-<area shape="rect" title=" " alt="" coords="1236,155,1307,181"/>
-<area shape="rect" href="a01415.html" title=" " alt="" coords="1005,155,1098,181"/>
-<area shape="rect" href="a01409.html" title=" " alt="" coords="893,155,980,181"/>
-<area shape="rect" href="a02420.html" title=" " alt="" coords="1123,155,1212,181"/>
-<area shape="rect" title=" " alt="" coords="966,229,1035,256"/>
-<area shape="rect" href="a01403.html" title=" " alt="" coords="1060,229,1160,256"/>
-<area shape="rect" title=" " alt="" coords="1185,229,1249,256"/>
-<area shape="rect" href="a01400.html" title=" " alt="" coords="1273,229,1353,256"/>
-<area shape="rect" href="a02393.html" title=" " alt="" coords="1754,155,1895,181"/>
+<div class="center"><img src="a02400.jpg" border="0" usemap="#medimport_8c" alt=""/></div>
+<map name="medimport_8c" id="medimport_8c">
+<area shape="rect" title=" " alt="" coords="81,5,175,32"/>
+<area shape="rect" href="a02381.html" title=" " alt="" coords="27,80,125,107"/>
+<area shape="rect" title=" " alt="" coords="149,80,211,107"/>
+<area shape="rect" href="a02387.html" title=" " alt="" coords="5,155,147,181"/>
 </map>
 </div>
 </div>
 <p><a href="a02399_source.html">Aller au code source de ce fichier.</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:aeaff0db5524987a2f50d71ac0162ceb2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02399_aeaff0db5524987a2f50d71ac0162ceb2.html#aeaff0db5524987a2f50d71ac0162ceb2">_Bool</a>&#160;&#160;&#160;signed char</td></tr>
-<tr class="separator:aeaff0db5524987a2f50d71ac0162ceb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abb452686968e48b67397da5f97445f5b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02399_abb452686968e48b67397da5f97445f5b.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;&#160;&#160;<a class="el" href="a02399_aeaff0db5524987a2f50d71ac0162ceb2.html#aeaff0db5524987a2f50d71ac0162ceb2">_Bool</a></td></tr>
-<tr class="separator:abb452686968e48b67397da5f97445f5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a65e9886d74aaee76545e83dd09011727"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02399_a65e9886d74aaee76545e83dd09011727.html#a65e9886d74aaee76545e83dd09011727">false</a>&#160;&#160;&#160;0</td></tr>
-<tr class="separator:a65e9886d74aaee76545e83dd09011727"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41f9c5fb8b08eb5dc3edce4dcb37fee7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02399_a41f9c5fb8b08eb5dc3edce4dcb37fee7.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a>&#160;&#160;&#160;1</td></tr>
-<tr class="separator:a41f9c5fb8b08eb5dc3edce4dcb37fee7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a665b0cc9ee2ced31785321d55cde349e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02399_a665b0cc9ee2ced31785321d55cde349e.html#a665b0cc9ee2ced31785321d55cde349e">__bool_true_false_are_defined</a>&#160;&#160;&#160;1</td></tr>
-<tr class="separator:a665b0cc9ee2ced31785321d55cde349e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Fonctions</h2></td></tr>
-<tr class="memitem:a3af8a598230f5e2028443c148f34cd9d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02399_a3af8a598230f5e2028443c148f34cd9d.html#a3af8a598230f5e2028443c148f34cd9d">MEDimport</a> (const char *filein, const char *fileout)</td></tr>
-<tr class="separator:a3af8a598230f5e2028443c148f34cd9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:addbfa7540e2d024008e842991c1648f5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02399_addbfa7540e2d024008e842991c1648f5.html#addbfa7540e2d024008e842991c1648f5">HAVE_MEDimport</a> =1</td></tr>
-<tr class="separator:addbfa7540e2d024008e842991c1648f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="a02399_a0ddf1224851353fc92bfbff6f499fa97.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
+<tr class="separator:a0ddf1224851353fc92bfbff6f499fa97"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Généré le Mercredi 24 Septembre 2025 17:29:23 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
+Généré le Vendredi 10 Octobre 2025 15:57:08 pour MED fichier par &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.16
 </small></address>

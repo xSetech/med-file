@@ -67,7 +67,7 @@ void MAJ_21_22_localisation_Gauss(med_idt fid,char *nom_modele,med_int ngauss)
     type = MED_TETRA4; 
   if (! strcmp(nom_type,(char *)(MED_NOM_T10)))
     type = MED_TETRA10; 
-    if (! strcmp(nom_type,(char *)(MED_NOM_HE8)))
+  if (! strcmp(nom_type,(char *)(MED_NOM_HE8)))
     type = MED_HEXA8; 
   if (! strcmp(nom_type,(char *)(MED_NOM_H20)))
     type = MED_HEXA20;
